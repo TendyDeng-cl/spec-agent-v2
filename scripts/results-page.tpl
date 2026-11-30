@@ -103,6 +103,7 @@ a.bug:hover { border-color: var(--fail); color: var(--fail) }
     <div class="meta" id="meta"></div>
     <p class="small" id="note" style="margin:0" hidden></p>
     <div class="bar" id="bar"></div>
+    <p class="small" id="ui" style="margin:0" hidden></p>
   </header>
   <div class="tools" id="tools">
     <span id="rchips" style="display:contents"></span>
@@ -138,7 +139,10 @@ const T = {
     review: 'cases', plan: 'progress', runPlan: 'Progress of this run', spec: 'coverage', report: 'report.md in the run folder', at: 'recorded', prio: 'priority', needs: 'needs', shot: 'screenshots',
     problem: 'Problem', problems: 'Problems', seen: 'What the run recorded', ebug: 'eBug', kind: { filed: 'filed from this run', known: 'existing ticket', mentioned: 'named in the result' }, noBug: 'No eBug linked', held: 'PM question · not filed', withBug: 'With an eBug',
     kindT: { filed: 'Filed from this run: the eBug draft names this case as a report step.', known: 'An existing ticket this failure repeats (the batch\'s dedupe list), so no new eBug was filed.', mentioned: 'An eBug code named in the recorded result.' },
-    noBugT: 'No filed batch names this case and its result names no eBug code.' },
+    noBugT: 'No filed batch names this case and its result names no eBug code.',
+    ui: (c, n, u) => `UI coverage: this run's cases are traced to press <b>${c}</b> of ${n} control groups (${n ? Math.round(c / n * 100) : 0}%)${u ? `, ${u} still untraced` : ''}. Design coverage from the control trace, not presses proven by taps.`,
+    uiStale: ids => `Stale: ${ids.length} row(s) changed after the trace was reviewed (${ids.join(', ')}); these figures use the old mapping.`,
+    uiNoHash: 'Freshness unknown: the control trace has no row hashes yet (rerun controls.ts).', uiCase: n => `UI ${n}`, uiCaseT: 'Control groups this case is traced to press' },
   zh: { eyebrow: '測試表執行結果', title: f => `${f} · 結果`, run: '執行', build: '版本', cases: '個案例', recorded: '記錄時間', all: '全部',
     latest: '最新結果', latestMeta: n => `每個案例取 ${n} 次執行中最新的結果`, from: '來自',
     allSeg: '全部段落', allDisp: '全部歸類', search: '搜尋 ID、區段、操作、結果或 eBug', only: '只看有截圖的',
@@ -148,7 +152,10 @@ const T = {
     review: '案例', plan: '進度', runPlan: '這次執行的進度', spec: '覆蓋率', report: '執行資料夾內的 report.md', at: '記錄於', prio: '優先度', needs: '需要', shot: '張截圖',
     problem: '問題', problems: '問題', seen: '執行紀錄', ebug: 'eBug', kind: { filed: '本次執行開立', known: '既有單', mentioned: '結果中提及' }, noBug: '未連結 eBug', held: 'PM 問題 · 未開單', withBug: '有 eBug 的',
     kindT: { filed: '本次執行開立：eBug 草稿把此案例列為報告步驟。', known: '此失敗重複的既有單（該批的去重清單），因此沒有另開新單。', mentioned: '記錄的結果中提到的 eBug 編號。' },
-    noBugT: '沒有任何已開立的批次列出此案例，結果中也沒有 eBug 編號。' },
+    noBugT: '沒有任何已開立的批次列出此案例，結果中也沒有 eBug 編號。',
+    ui: (c, n, u) => `UI 覆蓋：本次執行的案例在控制項追蹤中涵蓋 <b>${c}</b> / ${n} 個控制項群組（${n ? Math.round(c / n * 100) : 0}%）${u ? `，另有 ${u} 個尚未追蹤` : ''}。這是依追蹤表的設計覆蓋，不是點擊紀錄證實的操作。`,
+    uiStale: ids => `已過期：有 ${ids.length} 個案例在追蹤審閱後被修改（${ids.join('、')}），以上數字仍是舊的對應。`,
+    uiNoHash: '無法判斷是否過期：控制項追蹤還沒有案例雜湊（請重跑 controls.ts）。', uiCase: n => `UI ${n}`, uiCaseT: '此案例在追蹤中操作的控制項群組數' },
 };
 const t = k => T[L][k] ?? T.en[k];
 const RES = ['Pass', 'Fail', 'Blocked', 'Inconclusive', 'Not run'];   // the order of Progress's bar and legend too
@@ -214,6 +221,9 @@ function header() {
     planOf(run) && `<span><a href="${esc(planOf(run))}">${t('runPlan')} →</a></span>`].filter(Boolean).join('');
   const gone = run.cases.filter(c => !c.shots.length && c.files.some(f => IMG.test(f))).length;
   $('note').hidden = !gone; $('note').textContent = gone ? t('gone')(gone) : '';
+  const ui = run.ui && D.ui, stale = ui ? [...D.ui.changed, ...D.ui.missing] : [];
+  $('ui').hidden = !ui;
+  $('ui').innerHTML = ui ? t('ui')(run.ui.covered, run.ui.denominator, run.ui.untraced) + (stale.length ? ` <b style="color:var(--fail)">${esc(t('uiStale')(stale))}</b>` : D.ui.hashed ? '' : ` ${esc(t('uiNoHash'))}`) : '';
   const n = run.cases.length || 1, c = tally(run.cases);
   $('bar').innerHTML = RES.filter(r => c[r]).map(r => `<span style="width:${c[r] / n * 100}%;background:${COLOR(r)}" title="${resName(r)} ${c[r]}"></span>`).join('');
 }
@@ -254,7 +264,7 @@ const oneLine = c => { const s = String((c.result === 'Fail' && c.ebugs.find(b =
   const x = m ? m[0] : s; return x.length > 170 ? `${x.slice(0, 169)}…` : x; };
 function card(c) {
   const k = esc(c.result.replace(' ', '')), on = isOpen(c.id), bug = c.ebugs[0];
-  return `<details class="case ${k}${c.id === focus ? ' focus' : ''}" id="c-${esc(c.id)}" data-id="${esc(c.id)}"${on ? ' open' : ''}><summary><span class="cid">${esc(c.id)}</span><span class="res ${k}">${esc(resName(c.result))}</span><span class="one">${esc(oneLine(c))}</span><span class="facts">${c.from ? `<span class="disp" title="${esc(c.from)}">${t('from')} ${esc(c.fromName)}</span>` : ''}<span class="sec">${esc(ZT(c, 'section'))}</span>${c.prio ? `<span class="disp">${t('prio')} ${esc(c.prio)}</span>` : ''}${c.needs ? `<span class="disp">${t('needs')} ${esc(c.needs)}</span>` : ''}${c.disp ? `<span class="disp">${esc(c.disp)}</span>` : ''}</span>${bug ? `<a class="bug" href="${ECL(bug.code)}" target="_blank" rel="noopener noreferrer">${esc(bug.code)}</a>${c.ebugs.length > 1 ? `<span class="disp">+${c.ebugs.length - 1}</span>` : ''}` : ''}</summary><div class="cbody">${on ? cardBody(c) : ''}</div></details>`;
+  return `<details class="case ${k}${c.id === focus ? ' focus' : ''}" id="c-${esc(c.id)}" data-id="${esc(c.id)}"${on ? ' open' : ''}><summary><span class="cid">${esc(c.id)}</span><span class="res ${k}">${esc(resName(c.result))}</span><span class="one">${esc(oneLine(c))}</span><span class="facts">${c.from ? `<span class="disp" title="${esc(c.from)}">${t('from')} ${esc(c.fromName)}</span>` : ''}<span class="sec">${esc(ZT(c, 'section'))}</span>${c.prio ? `<span class="disp">${t('prio')} ${esc(c.prio)}</span>` : ''}${c.needs ? `<span class="disp">${t('needs')} ${esc(c.needs)}</span>` : ''}${c.ui ? `<span class="disp" title="${esc(t('uiCaseT'))}">${esc(t('uiCase')(c.ui))}</span>` : ''}${c.disp ? `<span class="disp">${esc(c.disp)}</span>` : ''}</span>${bug ? `<a class="bug" href="${ECL(bug.code)}" target="_blank" rel="noopener noreferrer">${esc(bug.code)}</a>${c.ebugs.length > 1 ? `<span class="disp">+${c.ebugs.length - 1}</span>` : ''}` : ''}</summary><div class="cbody">${on ? cardBody(c) : ''}</div></details>`;
 }
 function list() {
   if (!run) { $('list').innerHTML = `<p class="empty">${t('noRuns')}</p>`; $('count').textContent = ''; return; }

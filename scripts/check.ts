@@ -17,6 +17,7 @@ import { parseCsv } from './lib/csv.ts';
 import { parseQuestions, readAnswers, readSettled } from './lib/questions.ts';
 import { linkBlocks } from './lib/links.ts';
 import { skillDiffs } from './lib/skills.ts';
+import { traceFreshness } from './lib/coverage.ts';
 import { KB_ID, applicable, knowledgeHash, loadKnowledge } from './lib/knowledge.ts';
 
 const [feature, platform] = process.argv.slice(2);
@@ -175,7 +176,12 @@ if (reqText && reqIds) {
   if (invPath && existsSync(invPath)) {
     if (!existsSync(tracePath)) (draft ? errors : warnings).push(`No control-trace.json: run node scripts/controls.ts ${feature} ${platform}${draft ? ` --draft ${draft}` : ''} and trace every control (REQ-038)`);
     else {
-      const entries: { group: string; kind: string; name: string; label: string; press: string; dismiss?: string }[] = JSON.parse(readFileSync(tracePath, 'utf8')).entries;
+      const trace = JSON.parse(readFileSync(tracePath, 'utf8'));
+      const entries: { group: string; kind: string; name: string; label: string; press: string; dismiss?: string }[] = trace.entries;
+      // freshness (user, 2026-11-30): a cited row edited after the trace was reviewed keeps its old mapping until re-read
+      const fr = traceFreshness(trace, rows);
+      if (!fr.hashed) warnings.push(`control-trace.json has no row_hashes: rerun node scripts/controls.ts ${feature} ${platform}${draft ? ` --draft ${draft}` : ''} to stamp the rows it cites`);
+      else if (fr.changed.length) warnings.push(`Control trace stale: ${fr.changed.length} cited row(s) changed since the trace was reviewed (${fr.changed.slice(0, 10).join(', ')}${fr.changed.length > 10 ? ', …' : ''}); re-read their entries, then rerun controls.ts … --reviewed`);
       const untraced = entries.filter(e => !e.press?.trim());
       if (untraced.length) (draft ? errors : warnings).push(`Controls with no pressing row (${untraced.length} of ${entries.length}): ${untraced.slice(0, 8).map(e => `${e.group} ${e.name}${e.label ? ` 「${e.label.slice(0, 20)}」` : ''}`).join(', ')}${untraced.length > 8 ? ', …' : ''}`);
       const noDismiss = entries.filter(e => e.kind === 'input' && e.press?.trim() && !/^n\/a:/.test(e.press) && !e.dismiss?.trim());

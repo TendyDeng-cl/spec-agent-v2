@@ -216,6 +216,11 @@ Enhance's Q-14 said 「No row asserts it」 and stayed open through three runs f
      「00:00」 bubble) was traced as the trim handle, so no row scrubbed the playhead.
    - Check every `how: label` or `how: arrow` auto trace against the same rule: an auto trace that names a row
      pressing the control's twin or look-alike is replaced by a row that presses this one.
+   - **Stale traces (user, 2026-11-30).** `control-trace.json` keeps `row_hashes`, each cited row's Precondition,
+     Action and Expected Result as they were when the trace was reviewed. A row edited later (same ID, new text) makes
+     the trace stale: `check.ts` warns and the Results page's UI coverage line says so with the row IDs. Re-read the
+     entries naming those rows, fix their `press`, then `node scripts/controls.ts <feature> <platform> [--draft <id>]
+     --reviewed` re-stamps every cited row. Never re-stamp without that re-read.
 12. **Every entry point, every control once (user, 2026-11-26).** A feature reached from more than one place gets
    its full flow from the primary entry, and from every other entry a UI pass that presses each control once. Never
    assume two entries lead to the same screen or behave the same way.

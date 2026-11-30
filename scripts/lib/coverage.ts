@@ -131,3 +131,36 @@ export function matchTaps(taps: TapLog[], groups: MatchGroup[], threshold = 0.6)
   }
   return { assigned, unmatched };
 }
+
+// ---- Trace freshness and run coverage (user, 2026-11-30; from the web runner's test-case-ui-coverage skill) ----
+// control-trace.json keeps `row_hashes`: for each row its entries name, a hash of the row's Precondition, Action and
+// Expected Result when the trace was reviewed. A row whose text changed since (same ID, new meaning) or that is gone
+// makes the trace stale for the entries naming it: their press is the old mapping until someone re-reads the row.
+import { createHash } from 'node:crypto';
+export type TraceEntry = { group: string; name: string; label: string; kind: string; press: string; dismiss?: string };
+export const rowHash = (r: Record<string, string>) =>
+  createHash('sha256').update([r.Precondition, r.Action, r['Expected Result']].map(s => (s ?? '').trim()).join('\u0000')).digest('hex').slice(0, 16);
+export const traceRows = (e: TraceEntry) => [...tcList(e.press?.startsWith('n/a') ? '' : e.press ?? ''), ...tcList(e.dismiss ?? '')];
+export function traceFreshness(trace: { entries: TraceEntry[]; row_hashes?: Record<string, string> }, rows: Record<string, string>[]) {
+  const by = new Map(rows.filter(r => r.Change !== 'removed').map(r => [r.ID, r]));
+  const hashes = trace.row_hashes ?? {};
+  const cited = [...new Set(trace.entries.flatMap(traceRows))];
+  const changed = cited.filter(id => by.has(id) && hashes[id] && hashes[id] !== rowHash(by.get(id)!));
+  const missing = cited.filter(id => !by.has(id));
+  const unhashed = cited.filter(id => by.has(id) && !hashes[id]);
+  return { fresh: !changed.length && !missing.length, changed, missing, unhashed, hashed: !!trace.row_hashes };
+}
+// UI coverage of a set of cases (a run's): the fixed denominator is every traced control group that is not n/a; a group
+// is covered when one of its pressing rows is in the set. Design coverage only, not whether the press happened (the
+// Coverage page proves presses from tap logs).
+export function caseSetCoverage(entries: TraceEntry[], ids: Iterable<string>) {
+  const set = new Set(ids), scope = entries.filter(e => !e.press?.trim().startsWith('n/a'));
+  const perCase: Record<string, number> = {};
+  let covered = 0;
+  for (const e of scope) {
+    const rs = tcList(e.press ?? '').filter(t => set.has(t));
+    if (rs.length) covered++;
+    for (const r of rs) perCase[r] = (perCase[r] ?? 0) + 1;
+  }
+  return { denominator: scope.length, covered, untraced: scope.filter(e => !e.press?.trim()).length, perCase };
+}

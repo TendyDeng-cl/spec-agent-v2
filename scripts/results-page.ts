@@ -13,6 +13,10 @@
 // names the case → its ISS → filed_bugcodes.json) and `known` (dedupe.txt: the existing ticket a Fail row repeats);
 // any other eBug code in the row's Actual or Disposition is `mentioned`. Links use the eCL address the ebug-tr-filer
 // skill prescribes (HandleMainEbug.asp?BugCode=).
+// UI coverage (user, 2026-11-30; from the web runner's evidence report): with a control-trace.json, each run shows how
+// many of the table's control groups (n/a left out: the fixed denominator) its cases are traced to press, and each case
+// how many groups it presses. Design coverage from the trace only, never rebuilt here; when a row the trace cites was
+// edited after the trace was reviewed (row_hashes, lib/coverage.ts traceFreshness), the section says stale and names it.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
@@ -22,6 +26,7 @@ import { thumbnail } from './lib/thumbs.ts';
 import { ROOT, arg, assertIds, readManifest, readTable, tableDir } from './lib/library.ts';
 import { zhCaseText } from './lib/zh.ts';
 import { withShared } from './lib/page-shared.ts';
+import { caseSetCoverage, traceFreshness } from './lib/coverage.ts';
 
 const [feature, platform] = process.argv.slice(2);
 assertIds(feature, platform);
@@ -121,7 +126,11 @@ function buildData(link: (abs: string) => string) {
       ids: list.map(c => c.id), cases: list.map(({ t, ...c }) => c) });
   }
   runs.sort((a, b) => (b.first || b.id).localeCompare(a.first || a.id));
-  return { feature, title, platform, built_at: new Date().toISOString(), runs, latest: latestOf(runs, cases) };
+  const tp = join(table, 'control-trace.json'), trace = existsSync(tp) ? JSON.parse(readFileSync(tp, 'utf8')) : null;
+  const latest = latestOf(runs, cases);
+  if (trace) for (const r of [...runs, latest].filter(Boolean)) { const { perCase, ...ui } = caseSetCoverage(trace.entries, r.ids); r.ui = ui; for (const c of r.cases) c.ui = perCase[c.id] ?? 0; }
+  const ui = trace ? (({ fresh, changed, missing, hashed }) => ({ fresh, changed, missing, hashed }))(traceFreshness(trace, cases)) : null;
+  return { feature, title, platform, ui, built_at: new Date().toISOString(), runs, latest };
 }
 
 // 「Latest results」 (user, 2026-11-27): each case of the approved table (MUI left out) at its newest result from any run,

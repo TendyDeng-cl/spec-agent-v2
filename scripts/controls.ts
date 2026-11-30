@@ -1,6 +1,6 @@
 // Control trace (REQ-038): every tappable control in the Figma inventory names the rows that press it, so each run
 // presses every control at least once. Inputs also name the row that dismisses them (keyboard down / Done / tap outside).
-// Usage: node scripts/controls.ts <product>/<feature> <ios|android> [--draft <id>]
+// Usage: node scripts/controls.ts <product>/<feature> <ios|android> [--draft <id>] [--reviewed]
 // Reads specs/<set>/extracted/inventory.json (scripts/inventory.ts) and writes control-trace.json next to the table or
 // draft. One entry per group (inventory.ts): the same button on any number of screens or boards is one entry, and a
 // choice set (chips, options, template or scene cards) is one entry that one press of any choice covers. Fill each
@@ -19,11 +19,14 @@
 // `app` lists the app's accessibility ids or labels for the control when they differ from the Figma label (e.g.
 // "creditsHomePage.UIButton.detail"); coverage-page.ts matches a tap on one of them to this entry first. Add one when
 // the page lists a tap that pressed the control under "Taps that matched no control".
+// `row_hashes` (user, 2026-11-30) records each cited row's text as it was when the trace was reviewed; a row cited for the
+// first time gets its hash now, a known row keeps its old hash, so a row edited later shows as stale (check.ts, Results
+// page) until its entries are re-read and `--reviewed` re-stamps every cited row.
 // check.ts fails a draft with an entry that has no press (or an input with no dismiss) or names a row that is not active.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { arg, assertIds, draftsDir, featureDir, readManifest, readTable, tableDir, writeJsonRows } from './lib/library.ts';
-import { arrowRequirement, requirementRows, tcList } from './lib/coverage.ts';
+import { arrowRequirement, requirementRows, rowHash, tcList, traceRows } from './lib/coverage.ts';
 
 const [feature, platform] = process.argv.slice(2);
 assertIds(feature, platform);
@@ -37,7 +40,8 @@ const rows = readTable(join(dir, draft ? 'draft.csv' : 'cases.csv')).filter(r =>
 const req = existsSync(join(dir, 'requirements.md')) ? readFileSync(join(dir, 'requirements.md'), 'utf8') : '';
 const outPath = join(dir, 'control-trace.json');
 type Entry = { group: string; kind: string; board: string; boards: string[]; name: string; label: string; set: boolean; instances: number; screens: string[]; controls: string[]; app: string[]; press: string; dismiss?: string; how?: string; carried_from?: string; other?: string[] };
-const own: Entry[] = existsSync(outPath) ? JSON.parse(readFileSync(outPath, 'utf8')).entries : [];
+const ownFile = existsSync(outPath) ? JSON.parse(readFileSync(outPath, 'utf8')) : {};
+const own: Entry[] = ownFile.entries ?? [];
 const drafts = draftsDir(feature, platform);
 // carry from the newest earlier draft; the approved table carries from nothing (its trace comes from the draft it was
 // saved from, and a newer draft's rows may not exist in it)
@@ -94,7 +98,11 @@ for (const [group, cs] of groups) {
   entries.push(e);
 }
 entries.sort((a, b) => a.board.localeCompare(b.board) || a.name.localeCompare(b.name));
-writeJsonRows(outPath, { spec_folder: specFolder, platform, inventory: invPath.slice(featureDir(feature).length + 1).replace(/\\/g, '/'), entries });   // inventory path with '/' on Windows too
+const reviewed = process.argv.includes('--reviewed'), oldHashes: Record<string, string> = reviewed ? {} : ownFile.row_hashes ?? {};
+const rowBy = new Map(rows.map(r => [r.ID, r]));
+const row_hashes = Object.fromEntries([...new Set(entries.flatMap(traceRows))].filter(id => rowBy.has(id)).sort()
+  .map(id => [id, oldHashes[id] ?? rowHash(rowBy.get(id)!)]));
+writeJsonRows(outPath, { spec_folder: specFolder, platform, inventory: invPath.slice(featureDir(feature).length + 1).replace(/\\/g, '/'), row_hashes, entries });   // inventory path with '/' on Windows too
 const by = (f: (e: Entry) => boolean) => entries.filter(f).length;
 console.log(JSON.stringify({ out: outPath, groups: entries.length, traced: by(e => !!e.press), auto_arrow: by(e => e.how === 'arrow'), auto_label: by(e => e.how === 'label'),
   not_applicable: by(e => e.press.startsWith('n/a')), untraced: by(e => !e.press), inputs_without_dismiss: by(e => e.kind === 'input' && !e.dismiss), carried_from: earlier ?? null }, null, 1));

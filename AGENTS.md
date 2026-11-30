@@ -134,6 +134,10 @@ lines; put the full rule in the skill or reference file that applies it and poin
   behaviours (「4/E IOS」, 「(iOS)」, 「Android沒有」, 「only Android」); a table reads it for its own platform only
   (`entry-points.ts … --platform`) and never checks, questions or files the other platform's items (KP-107,
   `analysis.md` pass 12; DRA262611P0341 reported the iOS-only 「AI Remove」 missing on Android).
+- **UI coverage on Results, stale traces (user, 2026-11-30; from the web runner's `[UICoverage]` / `[EvidenceReport]`).**
+  Each run on Results shows how many control groups (n/a left out) its cases are traced to press, and each case its
+  count; a row edited after its trace was reviewed (`row_hashes`) marks the trace stale until re-read and re-stamped
+  with `controls.ts … --reviewed` (`analysis.md` pass 11, `lib/coverage.ts`).
 - **Figma access (user, 2026-10-28/29).** Design only through the `figma-design` MCP server (qa-dm@cyberlink.com), PM
   and MX only through `figma-pm` (qa1@cyberlink.com); never swap accounts by hand or use a claude.ai Figma connector (`.claude/settings.json` blocks it for terminal and IDE
   sessions; desktop app users disconnect it at claude.ai › Settings › Connectors);
