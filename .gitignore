@@ -141,3 +141,6 @@ zh-work/
 # (config/at-credentials.json, lib/at-results.ts). Only the *.example.json templates are shared.
 config/*
 !config/*.example.json
+
+# scratch root of the create-ebug / verify-ebug scripts (user, 2026-11-30)
+.scratch/

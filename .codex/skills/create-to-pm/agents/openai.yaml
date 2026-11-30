@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create to PM"
+  short_description: "Create RD-filed eBugs and route them to PM"
+  default_prompt: "Use $create-to-pm to publish this RD issue as an eBug, route BugBelong to PM, and record its eBug code."

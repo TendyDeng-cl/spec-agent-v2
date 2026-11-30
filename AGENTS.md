@@ -393,7 +393,7 @@ lines; put the full rule in the skill or reference file that applies it and poin
 - **Consent dialogs on test accounts (user, 2026-11-26).** The app's data-processing and consent dialogs on a test
   account or test phone (MyEdit 「Allow Data Processing for Better Experience」: tick the box, Continue; cookie
   banners) are accepted by the agent in any case or task, without asking; passwords and purchases keep their rules.
-- **MyEdit web flow (user, 2026-11-25).** MyEdit / MyEdit Biz eBugs follow the user's `ebug-writing` and `create-ebug` skills, copied into this repo with `myedit-qa-knowledge` (user, 2026-11-30: `.claude/skills/`, from the Contract Runner at 16c339596; scripts run with plain Node, no `tsx`), not
+- **MyEdit web flow (user, 2026-11-25).** MyEdit / MyEdit Biz eBugs follow the user's `ebug-writing` and `create-ebug` skills, copied into this repo with `myedit-qa-knowledge` and the skills they hand on to (`review-ebug`, `verify-ebug`, `publish-ebug-verification`, `create-to-pm`) (user, 2026-11-30: `.claude/skills/`, from the Contract Runner at 16c339596; plain Node, no `tsx`; scratch in git-ignored `.scratch/`), not
   overlay rules 1–3 and 5 (overlay › *MyEdit and MyEdit Biz*; `check_ebug_format.py --product MyEdit`); their
   analyses also read the Knowledge Center MCP (`analysis.md` standing input 7); credits are read with
   `device-web.ts credits` and the build from `version.json` (`run-web.md`). OCR and page thumbnails work on
