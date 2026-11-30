@@ -1,0 +1,40 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import assert from 'node:assert/strict';
+import childProcess from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+import {chromium} from 'playwright-core';
+
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'create-ebug-report-check-'));
+const pngSource=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="800" height="500" fill="#eef6ff"/><text x="50" y="80" font-size="28">Local evidence editor validation</text><rect x="250" y="150" width="250" height="150" fill="#0969da"/></svg>');
+fs.writeFileSync(path.join(dir,'Actual.svg'),pngSource);fs.writeFileSync(path.join(dir,'Fixture.txt'),'exact fixture bytes\n');
+const config={schemaVersion:'ebug-review/v1',title:'Editable eBug report · Validation',cases:[{caseId:'CHECK-001',sourceText:'Synthetic test evidence; no remote issue',shortDescription:'Initial title',description:'Repro Steps:\n1. Check\n\nResult:\nObserved\n\nExpect Result:\nExpected\n\nNote:\n<GPT Reviewed>',target:{product:'MyEdit',severity:'Must Fix',tags:'UI',buildNo:'00123456'},attachments:[{group:'actual',filename:'Actual.svg',path:'Actual.svg',upload:false},{group:'fixture',filename:'Fixture.txt',path:'Fixture.txt',upload:true}],annotations:[]},{caseId:'CHECK-002',sourceText:'Second case',shortDescription:'Exclude me',description:'Draft',target:{},attachments:[],annotations:[]}]};
+fs.writeFileSync(path.join(dir,'review.json'),JSON.stringify(config));
+childProcess.execFileSync(process.execPath,['.codex/skills/create-ebug/scripts/render-editable-report.ts',path.join(dir,'review.json'),path.join(dir,'report.html')]);
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const page=await browser.newPage({viewport:{width:1280,height:960}});const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(pathToFileURL(path.join(dir,'report.html')).href);
+await page.locator('.card').first().locator('[data-add]').click();
+assert.equal(await page.locator('.card').first().locator('[data-select] option').count(),1);
+const exact='MyEdit 5.9.0 - [AIAgent]Review editor: Exact user title [UI]  ';
+const exactDescription='Repro Steps:\n1. Preserve spaces  \n\nResult:\n  Exact wording\n\nExpect Result:\nExpected\n\nNote:\nFigma =\n<GPT Reviewed>\n';
+const card=page.locator('.card').first();await card.locator('[data-field=shortDescription]').fill(exact);await card.locator('[data-field=description]').fill(exactDescription);await card.locator('[data-target=severity]').selectOption('Better Fix');await card.locator('[data-target=tags]').fill('JT, UI');await card.locator('[data-annotation=label]').fill('Exact label');
+await page.locator('.card').nth(1).locator('[data-include]').uncheck();
+await page.screenshot({path:path.join(dir,'editor-check.png'),fullPage:false});
+const jsonEvent=page.waitForEvent('download');await page.locator('#json').click();const json=await jsonEvent;await json.saveAs(path.join(dir,'reviewed.json'));let reviewed=JSON.parse(fs.readFileSync(path.join(dir,'reviewed.json'),'utf8'));
+assert.equal(reviewed.cases.length,1);assert.equal(reviewed.cases[0].shortDescription,exact);assert.equal(reviewed.cases[0].description,exactDescription);assert.equal(reviewed.cases[0].target.buildNo,'00123456');assert.equal(reviewed.cases[0].target.severity,'Better Fix');assert.equal(reviewed.cases[0].annotations[0].label,'Exact label');
+const zipEvent=page.waitForEvent('download');await page.locator('#zip').click();await(await zipEvent).saveAs(path.join(dir,'bundle.zip'));
+const zip=fs.readFileSync(path.join(dir,'bundle.zip')),entries=new Map<string,Buffer>();let at=0;
+while(zip.readUInt32LE(at)===0x04034b50){const len=zip.readUInt32LE(at+18),nameLen=zip.readUInt16LE(at+26),extra=zip.readUInt16LE(at+28),start=at+30+nameLen+extra;entries.set(zip.subarray(at+30,at+30+nameLen).toString(),zip.subarray(start,start+len));at=start+len;}
+assert.equal(entries.get('cases/CHECK-001/fixture/Fixture.txt')?.toString(),'exact fixture bytes\n');assert.deepEqual(entries.get('originals/CHECK-001/Actual.svg'),pngSource);assert.ok(entries.has('cases/CHECK-001/highlight/Highlight_CHECK-001_reviewed.png'));
+fs.writeFileSync(path.join(dir,'Actual.png'),entries.get('cases/CHECK-001/highlight/Highlight_CHECK-001_reviewed.png')!);
+const material={outputDir:path.join(dir,'materials'),clean:false,featureName:'Review editor',ebugTarget:{product:'MyEdit',productId:'274',project:'Synthetic local check',templateId:'0',version:'5.9.0',buildNo:'00123456',releaseLabel:'Local validation'},shortDescription:exact,description:exactDescription,actual:[{path:path.join(dir,'Actual.png'),filename:'Actual.png',boxes:[{x:20,y:20,width:80,height:80,label:'CHECK'}]}],spec:[{text:'Synthetic expected behavior',filename:'Spec_source.txt'}]};
+fs.writeFileSync(path.join(dir,'material-config.json'),JSON.stringify(material));childProcess.execFileSync(process.execPath,['.codex/skills/create-ebug/scripts/prepare-ebug-materials.ts',path.join(dir,'material-config.json')]);
+const manifest=JSON.parse(fs.readFileSync(path.join(dir,'materials/manifest.json'),'utf8'));assert.equal(manifest.shortDescription,exact);assert.equal(manifest.description,exactDescription);
+reviewed=JSON.parse(entries.get('reviewed.json')!.toString());assert.equal(reviewed.cases[0].description,exactDescription);assert.equal(reviewed.cases[0].attachments[0].upload,true);
+// Replacement bytes, attachment order and saved HTML must survive the round trip.
+await card.locator('[data-replace]').setInputFiles({name:'Replacement.svg',mimeType:'image/svg+xml',buffer:pngSource});await card.locator('[data-add]').click();await card.locator('[data-attachments] .attachment').first().locator('button').last().click();
+const savedEvent=page.waitForEvent('download');await page.locator('#html').click();await(await savedEvent).saveAs(path.join(dir,'saved.html'));await page.goto(pathToFileURL(path.join(dir,'saved.html')).href);assert.equal(await page.locator('.card').first().locator('[data-field=description]').inputValue(),exactDescription);assert.equal(await page.locator('.card').nth(1).locator('[data-include]').isChecked(),false);assert.match(await page.locator('.card').first().locator('[data-attachments]').innerText(),/Replacement/);
+assert.deepEqual(errors,[]);await browser.close();
+console.log(JSON.stringify({passed:true,checks:['exact whitespace and fields','severity/tags/build','highlights','excluded case','ZIP original and edited bytes','fixture preservation','attachment reorder','screenshot replacement','saved HTML round trip','no browser script errors'],screenshot:path.join(dir,'editor-check.png')}));

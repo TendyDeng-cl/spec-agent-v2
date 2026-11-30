@@ -86,9 +86,11 @@ filed with a wording bug tagged `[UI]` and Figma nodes without their images.
 Before drafting, and again before filing, in every session and every subagent that writes or files a MyEdit bug:
 1. Read in full, from disk: `ebug-writing/SKILL.md` and every file it names (`ebug-format-template.md`, the
    prompt snippet, lessons learned), and `create-ebug/SKILL.md` with `references/if3-tr-ebug.md`,
-   `references/ebug-creation-sop.md`, `references/ui-comparison-image.md` and the scripts its final gate names. The
-   installed copies in `~/.claude/skills/` are the same files (refreshed 2026-11-25); if they differ from the
-   Contract Runner's `.codex/skills/`, the Contract Runner copy wins — say so and refresh the installed copy.
+   `references/ebug-creation-sop.md`, `references/ui-comparison-image.md` and the scripts its final gate names. They
+   live in this repo (`.claude/skills/`, mirrored to `.codex/skills/`; copied from the Contract Runner at 16c339596,
+   user 2026-11-30): read and run those copies, not the Contract Runner's or `~/.claude/skills/`. To take a newer
+   Contract Runner version, copy the skill folders again, drop `--import tsx` (plain Node runs them), and run
+   `node scripts/sync-skills.ts` and `node --test .codex/skills/create-ebug/tests/*.ts`.
 2. Follow their workflow, not the casebook's shortcut: Knowledge Center gate; Parent TR from the live IF3 TR query;
    build from `version.json`; Figma evidence **fetched** for every bug whose Expect Result has a Figma node (the PM
    board through `figma-pm`, the Design board through `figma-design`; "no saved image" is not "no design"), and the
