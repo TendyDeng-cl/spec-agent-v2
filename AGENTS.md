@@ -69,10 +69,17 @@ lines; put the full rule in the skill or reference file that applies it and poin
   (wrong, missing, left in English, half-translated screen, capitalisation or punctuation of a translation, a filed
   translation doubt) is BugBelong PC-Doc, never PM; RD keeps truncation, mid-word breaks and layout. The English
   source text keeps the rule above (`ebug-draft-generator` › Owner, overlay rules 5 and 8, `mui.md` §4).
+- **Better translations are filed (user, 2026-11-30).** A translation doubt the run is confident has a better wording
+  (shown on a screen the walk reached, the better wording stated) is filed to PC-Doc without waiting for File / Fine
+  as is, one bug per language listing all its strings; a doubt that may be an intended brand or short form, or that no
+  walk showed, stays on the review page for the user (`mui.md` §4).
 - **Visible defects and open questions are filed (user, 2026-11-11).** A plainly wrong screen is filed even when its
   exact expected wording is only a PM proposal or open question; a question the run cannot settle (an undecided
   string, a proposal the app differs from) is filed to PM (BugBelong PM) for a decision, not held; one already
   answered by a ruling or ticket is cited instead (`ebugs.md` step 1, overlay rule 5).
+- **PM decisions propose a solution (user, 2026-11-27).** An eBug asking PM to decide has an Expect Result that
+  proposes the behaviour (`Proposal: Back from My Artwork returns to the Menu it was opened from (PM to confirm).`),
+  never only 「PM to decide whether …」; `check_ebug_format.py` fails it (`ebug-draft-generator` › Expect Result).
 - **PM decisions on user experience are `[UX]` (user, 2026-11-11).** A problem filed only to PM for a decision that is
   a user-experience problem is `[AIAgent][UX]`, BugBelong PM; text stays `[UI]`, broken behaviour Functional (overlay
   rule 5; `check_ebug_format.py` allows `[AIAgent][UX]` only with BugBelong PM).
@@ -184,6 +191,9 @@ lines; put the full rule in the skill or reference file that applies it and poin
   entries, `source.json` and extracted text are committed. Intake and upkeep are the `domain-knowledge` skill; during a
   run knowledge is only parked (`knowledge.ts … inbox add`) and processed by a fresh subagent at the phase wrap-up.
 - **QA Reports (user, 2026-11-03, REQ-072 / REQ-073).** A TR's QR is written with the `qa-report` skill (`scripts/qa-report.ts`): only OK and Fail rows; a bug not fully verified is left off the QR and left alone (still "Not yet verified"), never filed as NotVerified. A scenario that can no longer be completed or triggered by any means counts as fixed (OK, with a Note saying why). Lettered Details like the team's QRs, `qr-review.html` approved by the tester before the IF3 Standard Report is filled and saved once. Replaces the Spec agent's `verify-tr-ebugs` report format here.
+- **QR review page images (user, 2026-11-30).** `qr-review.html` carries its images inline and is shown from
+  `http://127.0.0.1:<port>/` (the run folder served locally), never `file://`; every image is checked loaded before
+  hand-over (`qa-report/SKILL.md` step 3).
 - **Verify in one journey (user, 2026-11-05, REQ-093).** `/qa-report <TR>` verifies the tester's bugs on the TR's
   build first when they have no verdicts; the checks are ordered along the flow in `verify-plan.md` so one drama
   carries as many bugs as it passes, shared steps and long waits are reused, never a fresh start per bug
@@ -228,7 +238,8 @@ lines; put the full rule in the skill or reference file that applies it and poin
   the translation, else `[AIAgent][JPN][DEU]…`, one bug for missing translations, one per language for truncation
   (`spec-casebook/references/mui.md`, overlay rule 8). **PowerDirector** (user, 2026-11-24): every feature is tested
   in the 26 languages of `library/pdr/product.json` › `mui` (tags ENU…UKR); there is no translation sheet, so the run
-  judges each translation and lists doubtful ones on the eBug review page for the user to file or accept. **MUI is its
+  judges each translation, files the doubts it has a better wording for (2026-11-30, above) and lists the rest on
+  the eBug review page for the user to file or accept. **MUI is its
   own phase (user, 2026-11-24)**, run on request and never in a full run; Android translations are read from the
   build's APK (`scripts/mui-strings.ts`, no phone), the phone walks each language for truncation (iOS: translation
   too) and starts no new task.
@@ -356,6 +367,8 @@ lines; put the full rule in the skill or reference file that applies it and poin
   `feat/figma-android-ui-conformance`, copied by hand: Figma replies cut by the host are refused on save; Android
   design captures clear FLAG_SECURE for the screenshot and refuse a blank one; `unspecced` lists tappable app controls
   where Figma draws nothing; icon buttons are measured by the icon they paint (`figma/references/conformance.md`).
+- **Design questions are problems to decide (user, 2026-11-30).** A Design-tab question says what is wrong and shows
+  Figma and the app side by side; OK against N/A is no question (settles N/A). `figma/references/conformance.md` §4.
 - **Design tab items for Design and RD (user, 2026-11-06).** Each item opens with a plain sentence (what differs,
   Design's value, the app's); raw values sit under 「How it was measured」; review notes avoid ΔE and tool terms
   (`figma/references/conformance.md` §4).

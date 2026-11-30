@@ -325,7 +325,10 @@ the Design tab's token use).
 - **Reviewer.** The same inputs plus only the ids, kinds and boxes of the builder's `visual` items: judges every
   candidate and visual item afresh. Writes `design/reviewer.json`.
 - `design.ts … settle <run dir>` → `findings.json`: the same verdict on both stands; a split, or a candidate either
-  pass skipped, is a `question`. Settling again keeps every user decision.
+  pass skipped, is a `question`, except OK against N/A: neither pass found a bug, so it settles as `n/a` with the split
+  kept (user, 2026-11-30: a question must be a problem to decide). Settling again keeps every user decision. On the
+  Design tab every question shows what is wrong (the first pass's note, else the second's) and both crops; an item with a
+  Figma box only gets the same area on the app, placed by the screen's fit and labelled 「App · same area」.
 
 ```json
 { "screens": { "3946:72100": {
@@ -336,7 +339,10 @@ the Design tab's token use).
 Verdicts: `bug` (the app departs from the frame), `ok` (sample content such as names, credits or generated text; a
 wider phone's reflow that keeps the same lines), `n/a` (the capture is not the frame's state), `question`. A bug's
 severity: `major` (missing text, a missing control, truncation), `minor` (padding, centring, border, spacing, size,
-colour, wrapping), `cosmetic`. Wording and a text's own place are not bugs here (user, 2026-11-06). The frame is the spec under the casebook's rules: a dated frame older than the newest PM file loses to it,
+colour, wrapping), `cosmetic`. In the full check (the default since 2026-11-19) `copy` and `position` items are judged
+like any other, with the severities of the table in §3 (`copy` major, minor when one text holds the other or only a
+number's format differs; `position` minor); only a run checked `--standard` leaves wording and a text's own place out
+(user, 2026-11-06). The frame is the spec under the casebook's rules: a dated frame older than the newest PM file loses to it,
 a superseded frame is not the spec, and a conflict is a question (AGENTS.md *Design vs PM*).
 
 ## 5. Decisions and eBugs
@@ -393,7 +399,8 @@ Everything the Figma Agent's QA covers is covered here, by a different route:
 - **Capture and arrival**: captures in runs or a design pass, scrolled parts, the `state` check.
 - **Measurement**: presence (texts and icon controls), padding and centring in each box, borders, gaps between
   buttons, font size and weight, colour, radius, wrapping, truncation, unspecified text; the rest visual, on the sheet.
-  Text content and a text's own position are left out on purpose (user, 2026-11-06).
+  Text content (`copy`) and a text's own position (`position`) too, in the default full check (user, 2026-11-19);
+  a `--standard` check leaves them out (user, 2026-11-06).
 - **Independent review**: builder and reviewer passes, every candidate answered, splits to the user.
 - **Report and decisions**: the Design tab with filters, zoom, boxes and per-item decisions.
 - **eBugs and fix verification**: `ebugs` into the casebook's eBug flow; `--recheck` on the next build.
