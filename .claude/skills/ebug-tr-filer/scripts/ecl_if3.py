@@ -63,7 +63,7 @@ BELONG_WEB_TO_API.update({"RDSK": "Setup Kit", "PCArt": "PC-Art", "PCDoc": "PC-D
 # ECL ProductCode (the BugCode prefix) -> the product token the Short Description
 # format uses. These are NOT the same string and are easy to conflate.
 CODE_TO_SHORT_PRODUCT = {
-    "DRI": "PDR-I", "DRA": "PDR-A", "VDE": "PDR", "PDP": "PHD",
+    "DRI": "PDR-I", "DRA": "PDR-A", "VDE": "PDR", "PDP": "PHD", "MYB": "MyEdit Biz",
 }
 
 
@@ -392,6 +392,8 @@ def cmd_create(a):
             cmd.append("--allow-agent-ux")
         if a.mui:   # MUI language tags ([DEU] [NLD]…) are valid only against the feature's mui.json
             cmd += ["--mui", a.mui]
+        if a.videos_requested:   # the user asked for recordings on these tickets (reviewer rule 3)
+            cmd += ["--videos-requested"]
         print(f"Format check: {short_product} {a.version}", flush=True)
         if subprocess.call(cmd) != 0:
             raise ECLError(
@@ -936,6 +938,8 @@ def main():
                    help="allow a Creator with no prior eBugs (first-time filer)")
     s.add_argument("--mui", help="the feature's mui.json, passed to the format check so MUI "
                    "language tags ([DEU] [NLD]…) are accepted")
+    s.add_argument("--videos-requested", action="store_true",
+                   help="the user asked for video attachments; passed to the format check")
     s.add_argument("--skip-format-check", action="store_true",
                    help="bypass check_ebug_format.py (every batch that did shipped malformed)")
     s.add_argument("--format-arg", action="append", default=[],

@@ -35,7 +35,7 @@ import { createGzip, gzipSync } from 'node:zlib';
 import { filedBugs, hasDraft, listBoards, newestPlan, openDrafts } from './lib/boards.ts';
 import { trPending } from './lib/tr-info.ts';
 import { housekeeping } from './lib/housekeeping.ts';
-import { LIBRARY, PLATFORMS, arg, assertIds, platformName, readManifest, tableDir } from './lib/library.ts';
+import { LIBRARY, PLATFORMS, arg, assertIds, platformName, readManifest, siblingPlatforms, tableDir } from './lib/library.ts';
 import { isLocal } from './lib/local.ts';
 import { setRegression } from './lib/regression.ts';
 import { refreshAt, refreshSuites, setAtSource } from './lib/at-results.ts';
@@ -214,12 +214,12 @@ const tabHtml = (d: Def, r: Ref, current: string) => { const why = problem(d, r)
   ? `<span class="off" data-cb-tab="${d.id}" title="${esc(why)}">${tabName(d, r)}</span>`
   : `<a data-cb-tab="${d.id}" href="${base(r)}/${d.path}/"${d.id === current ? ' aria-current="page"' : ''}>${tabName(d, r)}</a>`; };
 // the same page on the table's other platform: its draft of the same id if it has one, else the approved table, else its newest draft
-const otherPlatform = (r: Ref, path: string) => { const p = PLATFORMS.find(x => x !== r.platform)!;
+const otherPlatform = (r: Ref, path: string) => { const p = siblingPlatforms(r.platform).find(x => x !== r.platform); if (!p) return '';
   const draft = r.draft && hasDraft(r.feature, p, r.draft) ? r.draft : readManifest(r.feature, p) ? undefined : openDrafts(r.feature, p).at(-1);
   return draft || readManifest(r.feature, p) ? `${base({ ...r, platform: p, draft })}/${path}/` : ''; };
 // iOS | Android beside the language switch, the table's platform lit like the language (user, 2026-11-06)
 const platformSwitch = (r: Ref, path: string) => { const other = otherPlatform(r, path);
-  return `<span class="cb-lang cb-pf" role="group" aria-label="Platform">${PLATFORMS.map(p => p === r.platform ? `<span aria-current="true">${platformName(p)}</span>` : other ? `<a href="${other}">${platformName(p)}</a>` : `<span class="no" title="${esc(`No ${platformName(p)} table`)}">${platformName(p)}</span>`).join('')}</span>`; };
+  return `<span class="cb-lang cb-pf" role="group" aria-label="Platform">${siblingPlatforms(r.platform).map(p => p === r.platform ? `<span aria-current="true">${platformName(p)}</span>` : other ? `<a href="${other}">${platformName(p)}</a>` : `<span class="no" title="${esc(`No ${platformName(p)} table`)}">${platformName(p)}</span>`).join('')}</span>`; };
 const barCss = `<style>
 .cb-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:6px 12px;background:#1d2733;color:#c9d3dd;font:500 13px/1.4 system-ui,-apple-system,"Segoe UI","PingFang TC",sans-serif;border-bottom:1px solid #2f3b4a;box-sizing:border-box}
 .cb-tabs b{font-weight:650;color:#fff}

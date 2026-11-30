@@ -53,7 +53,7 @@ type Body = { entry: string; iss: string; title: string; type: string; sev: stri
   short: string; desc: string; files: string[]; images_dir: string; qa_note: string; ux: boolean | string };
 const bodies: Record<string, Body> = JSON.parse(readFileSync(join(DIR, 'upload/bodies.json'), 'utf8'));
 const first = Object.values(bodies)[0];
-const pv = first?.short.match(/^(\S+) (\d+\.\d+\.\d+) -/);
+const pv = first?.short.match(/^([A-Z][A-Za-z-]*(?: [A-Z][A-Za-z-]*)*) (\d+\.\d+\.\d+) -/); // two-word products (MyEdit Biz)
 if (!args.includes('--no-check') && pv) {
   // MUI entries (user, 2026-11-24): the feature's mui.json holds the language tags they may carry
   const mui = join(ROOT, 'library', product, feature, 'mui.json');

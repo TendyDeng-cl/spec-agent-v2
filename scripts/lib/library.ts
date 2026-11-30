@@ -17,6 +17,9 @@ export const CHANGES = ['new', 'modified', 'removed', 'unchanged'];
 export const PLATFORMS = ['ios', 'android', 'web'];
 /** Display name of a platform id: ios → iOS, android → Android, web → Web. */
 export const platformName = (p: string) => p === 'ios' ? 'iOS' : p === 'android' ? 'Android' : p === 'web' ? 'Web' : p;
+export const platformLabel = platformName;
+/** The platforms shown side by side with this one: the two phones, or web alone. */
+export const siblingPlatforms = (p: string) => p === 'web' ? ['web'] : ['ios', 'android'];
 
 export type SpecFile = { name: string; sha256: string; bytes: number };
 export type HistoryEntry = { version: number; approved_at: string; spec_set_sha256: string; draft: string; cases: number; csv: string; requirements: string };

@@ -70,7 +70,7 @@ QUOTED = re.compile(r"「[^」]*」|“[^”]*”|\"[^\"]*\"|『[^』]*』")
 PLACEHOLDERS = re.compile(r"\b(TBD|TODO|XXX|FIXME|\?\?\?|<[a-z ]+>)\b", re.I)
 # tags, then a feature name, then a colon
 SHORT_RE = re.compile(
-    r"^(?P<product>[A-Z][A-Za-z\-]*)\s+(?P<version>\d+(?:\.\d+)+)\s+-\s+"
+    r"^(?P<product>[A-Z][A-Za-z\-]*(?: [A-Z][A-Za-z\-]*)*)\s+(?P<version>\d+(?:\.\d+)+)\s+-\s+"  # two-word products: "MyEdit Biz"
     r"(?P<tags>(?:\[[A-Za-z0-9_\-]+\])+)\s+"
     r"(?P<feature>[^:]{2,60}?):\s+(?P<symptom>\S.*)$"
 )
@@ -111,7 +111,7 @@ def check_short(key, short, product, version, rep, features):
     m = SHORT_RE.match(short)
     if not m:
         # work out which part is missing, so the message is actionable
-        if not re.match(r"^[A-Z][A-Za-z\-]*\s+\d+(\.\d+)+\s+-\s+", short):
+        if not re.match(r"^[A-Z][A-Za-z\-]*(?: [A-Z][A-Za-z\-]*)*\s+\d+(\.\d+)+\s+-\s+", short):
             rep.err(key, "Short Description is missing the '<PRODUCT> <VERSION> - ' prefix",
                     f"prepend '{product} {version} - '")
         if not re.search(r"\[[A-Za-z0-9_\-]+\]", short):
