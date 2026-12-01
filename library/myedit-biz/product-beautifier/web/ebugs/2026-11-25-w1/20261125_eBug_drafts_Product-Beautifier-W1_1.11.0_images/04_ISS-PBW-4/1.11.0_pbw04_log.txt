@@ -1,0 +1,16 @@
+Product Beautifier - unsupported aspect ratio (TC-105, TC-106), business-demo.myedit.online, 2026-11-25 UTC
+Browser console and page state as recorded by the casebook run (W1-i) at the time; the console was read in the page, not saved as a file.
+
+TC-105  3253x734.jpg (about 4.43:1), Original, 1K (2144 x 480 px), Background Original, no instructions, Generate 3
+08:46:44  Generate clicked; canvas "Generating your image... 20%", Recent Gen loading thumbnail
+~08:46:52 console: TASK_POLLING_ERROR (ImageToImageProcess, aspect_ratio original, 1k, total_credit 3)
+~08:46:52 dialog: "Warning" / "Could not link to server. Check your network connection and then try again." / "OK"
+          other requests on the page kept answering normally (network up); Recent Gen empty afterwards
+
+TC-106  734x3253.jpg (about 1:4.43), Original, 1K (480 x 2144 px), Background Original, no instructions, Generate 3
+08:48:23  Generate clicked; canvas "Generating your image... 5%"
++5.15 s   console: TASK_POLLING_ERROR (aspect_ratio original, 1k, total_credit 3)
+~08:48:31 dialog: "Warning" / "Could not link to server. Check your network connection and then try again." / "OK"
+
+Credits: 95300 before both submissions and 95300 after both (nothing charged).
+Expected (Figma Error Message Table 2337:3721, row 5, API 1003): "Unsupported Aspect Ratio" / "Supported aspect ratios: 1:3 ~ 3:1. Try choosing another photo." / "Got it"

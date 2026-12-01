@@ -1,0 +1,241 @@
+{
+ "_note": "REQ-002 (2026-11-25): rules from the MyEdit Biz Knowledge Center that the converted rows missed or that differ from them (kc-comparison.md). Requirements continue from R-233, new rows from TC-197, placed after the row they extend; edits add Expected lines or Notes to converted rows.",
+ "section": "Knowledge Center 2026-11-25 (REQ-002)",
+ "requirements": [
+  {
+   "rid": "R-233",
+   "tag": "[PM:KC myedit-biz/features/product-beautifier.md › User Flow]",
+   "text": "The Product Beautifier SEO page entry is marked 「NEW」 (all three entries carry NEW)."
+  },
+  {
+   "rid": "R-234",
+   "tag": "[PM:KC myedit-biz/features/product-beautifier.md › User Flow]",
+   "text": "The top menu item 「Product」 › 「Product Beautifier」 is marked 「NEW」."
+  },
+  {
+   "rid": "R-235",
+   "tag": "[PM:KC myedit-biz/features/product-beautifier.md › Continue Editing table]",
+   "text": "Product Beautifier is not supported on phones: the SEO page on a phone says only the desktop version is supported (site-wide behaviour).",
+   "not_testable": "phone only: web tables run in a PC browser (REQ-004)"
+  },
+  {
+   "rid": "R-236",
+   "tag": "[PM:KC myedit-biz/features/photo-editor-v2-product-beautifier.md › User Flow 1]",
+   "text": "With an image selected in Photo Editor, the 「AI Tools」 panel lists 「Flat Lay」, 「Ghost Mannequin」 and 「Product Beautifier」."
+  },
+  {
+   "rid": "R-237",
+   "tag": "[KB: KC myedit-biz/product-rules/derived-photo-editor-ai-tools.md › Entry And Exit (from code)]",
+   "text": "When the selected layer is the background image, 「AI Tools」 lists only AI Replace and AI Removal: Product Beautifier is not offered."
+  },
+  {
+   "rid": "R-238",
+   "tag": "[KB: KC myedit-biz/product-rules/derived-photo-editor-ai-tools.md › Entry And Exit (from code)]",
+   "text": "After Cutout has been applied to the image, every tool in the 「AI Tools」 panel, Product Beautifier included, is greyed out and cannot be opened."
+  },
+  {
+   "rid": "R-239",
+   "tag": "[KB: KC myedit-biz/product-rules/derived-photo-editor-ai-tools.md › Product Tools In Photo Editor (from code)]",
+   "text": "In the Photo Editor Product Beautifier panel, 「Done」 and 「Discard」 cannot be clicked while a result is generating, and 「Done」 can be clicked only with a finished result selected in 「Recent Gen」."
+  },
+  {
+   "rid": "R-240",
+   "tag": "[KB: KC myedit-biz/product-rules/derived-photo-editor-ai-tools.md › Entry And Exit (from code)]",
+   "text": "「Discard」 shows no confirmation: it leaves the panel at once and drops the session (generated results stay in My Generated Assets)."
+  },
+  {
+   "rid": "R-241",
+   "tag": "[KB: KC myedit-biz/product-rules/derived-photo-editor-ai-tools.md › Product Tools In Photo Editor (from code), #8a1d9d4726e1]",
+   "text": "In the Photo Editor panel, 「Compare」 (Show Original) is disabled on the 「Edit」 tab and works only on 「Recent Gen」 with a finished result selected, outside generation."
+  },
+  {
+   "rid": "R-242",
+   "tag": "[KB: KC myedit-biz/product-rules/derived-photo-editor-ai-tools.md › Product Tools In Photo Editor (from code)]",
+   "text": "A 「Recent Gen」 thumbnail that is still generating shows only a spinner, with no cloud icon."
+  },
+  {
+   "rid": "R-243",
+   "tag": "[KB: KC myedit-biz/product-rules/derived-photo-editor-ai-tools.md › Product Tools In Photo Editor (from code)]",
+   "text": "When the account's cloud storage is full, no 「Recent Gen」 thumbnail shows the cloud icon (the icon reflects free space, not whether that result was saved).",
+   "not_testable": "left for now by the user (REQ-003); needs an account whose cloud storage is full"
+  },
+  {
+   "rid": "R-244",
+   "tag": "[PM:KC myedit-biz/features/product-beautifier.md › Continue Editing table]",
+   "text": "The MyEdit Business Agent runs Product Beautifier in chat with the tool defaults (Original ratio, 2K, Original background) for anything the conversation does not state, and offers no button that opens the result in the Product Beautifier tool page.",
+   "not_testable": "Agent feature, out of this table's scope (REQ-002); covered by the Agent's own table"
+  }
+ ],
+ "questions": [
+  {
+   "question_en": "The minimum-size error body differs between the spec and the app: the spec (#c7007d292e73) says 「Minimum image size: 300 x 300 pixels. Try choosing a different photo.」, while the code since 2026-11-20 (PR #2568, KC upload-limits, not confirmed by a person) shows 「… Try choosing another photo.」, like the format and maximum-size messages. Which wording is final?",
+   "assumption_en": "The spec wording; a run that sees 「another photo」 records it against this question.",
+   "refs": [
+    "BIZ-PB-1030-S027-B003",
+    "TC-017",
+    "TC-018",
+    "TC-019"
+   ]
+  },
+  {
+   "question_en": "The Photo Editor progress text differs: the spec says 「Generating your image...」, while the code (KC photo-editor-ai-tools, 2026-11-17) shows 「Generating your images...」, the text shared with Product Background. Which wording is final?",
+   "assumption_en": "The spec wording 「Generating your image...」.",
+   "refs": [
+    "TC-187"
+   ]
+  }
+ ],
+ "new_rows": [
+  {
+   "id": "TC-197",
+   "after": "TC-003",
+   "section": "Entry",
+   "precondition": "1. Signed in to MyEdit Business with the test account\n2. Desktop browser, English UI, window wider than 1200 px\n3. A Product Beautifier tool page is open",
+   "action": "At the top of the page, open the 「Product」 menu",
+   "expected": "The 「Product Beautifier」 item carries a 「NEW」 badge",
+   "priority": "P3",
+   "refs": [
+    "R-234"
+   ],
+   "notes": "Knowledge Center: all three entries are marked NEW (REQ-002)."
+  },
+  {
+   "id": "TC-198",
+   "after": "TC-005",
+   "section": "Entry",
+   "precondition": "Desktop browser, English UI, window wider than 1200 px",
+   "action": "Open the Product Beautifier SEO entry page",
+   "expected": "The page marks Product Beautifier as 「NEW」",
+   "priority": "P3",
+   "refs": [
+    "R-233"
+   ],
+   "notes": "Knowledge Center: all three entries are marked NEW; the board does not show where the badge sits on the SEO page (REQ-002)."
+  },
+  {
+   "id": "TC-200",
+   "after": "TC-185",
+   "section": "Photo Editor",
+   "precondition": "1. A Photo Editor project whose background layer is an image\n2. The background image layer is selected",
+   "action": "Open 「AI Tools」",
+   "expected": "The panel lists only 「AI Replace」 and 「AI Removal」\n「Product Beautifier」 is not listed",
+   "priority": "P2",
+   "refs": [
+    "R-237"
+   ],
+   "notes": "Knowledge Center (from code, not yet confirmed by a person) (REQ-002)."
+  },
+  {
+   "id": "TC-201",
+   "after": "TC-200",
+   "section": "Photo Editor",
+   "precondition": "1. A Photo Editor project with a product photo layer (not the background)\n2. The photo layer is selected",
+   "action": "1. Apply 「Cutout」 to the photo layer\n2. Open 「AI Tools」\n3. Click 「Product Beautifier」",
+   "expected": "Step 2: Every tool in the 「AI Tools」 panel is greyed out, 「Product Beautifier」 included\nStep 3: The Product Beautifier panel does not open",
+   "priority": "P2",
+   "refs": [
+    "R-238"
+   ],
+   "notes": "Knowledge Center (from code, not yet confirmed by a person) (REQ-002)."
+  }
+ ],
+ "edits": [
+  {
+   "id": "TC-017",
+   "notes": "Q (REQ-002): the code since 2026-11-20 shows 「… Try choosing another photo.」; the spec wording is kept until PM decides."
+  },
+  {
+   "id": "TC-018",
+   "notes": "Q (REQ-002): the code since 2026-11-20 shows 「… Try choosing another photo.」; the spec wording is kept until PM decides."
+  },
+  {
+   "id": "TC-019",
+   "notes": "Q (REQ-002): the code since 2026-11-20 shows 「… Try choosing another photo.」; the spec wording is kept until PM decides."
+  },
+  {
+   "id": "TC-105",
+   "notes": "Knowledge Center: the Error Handling table is not yet in the spec (KC open question); the site-wide import limit is 1:256, so the image imports and the error comes at generation (REQ-002)."
+  },
+  {
+   "id": "TC-106",
+   "notes": "Knowledge Center: the Error Handling table is not yet in the spec (KC open question); the site-wide import limit is 1:256, so the image imports and the error comes at generation (REQ-002)."
+  },
+  {
+   "id": "TC-183",
+   "expected_after": "Step 6: The panel closes and the Photo Editor main canvas is shown",
+   "expected": "Step 6: No confirmation dialog appears before the panel closes",
+   "refs": [
+    "R-240"
+   ]
+  },
+  {
+   "id": "TC-185",
+   "expected": "Step 7: The panel lists 「Flat Lay」, 「Ghost Mannequin」 and 「Product Beautifier」",
+   "refs": [
+    "R-236"
+   ]
+  },
+  {
+   "id": "TC-186",
+   "expected": "Step 6: 「Compare」 is disabled on the 「Edit」 tab",
+   "refs": [
+    "R-241"
+   ]
+  },
+  {
+   "id": "TC-187",
+   "expected": "Step 6: The generating thumbnail in 「Recent Gen」 shows only a spinner, with no cloud icon\nStep 6: 「Done」 cannot be clicked while generating\nStep 6: 「Discard」 cannot be clicked while generating\nStep 6: 「Compare」 cannot be used while generating",
+   "refs": [
+    "R-239",
+    "R-241",
+    "R-242"
+   ],
+   "notes": "Q (REQ-002): the code shows 「Generating your images...」 (plural); the spec wording is kept until PM decides."
+  },
+  {
+   "id": "TC-188",
+   "expected": "With R1 selected, holding 「Compare」 shows the original image\n「Done」 can be clicked",
+   "refs": [
+    "R-239",
+    "R-241"
+   ]
+  },
+  {
+   "id": "TC-192",
+   "expected": "Step 4: 「Done」 cannot be clicked",
+   "refs": [
+    "R-239"
+   ]
+  }
+ ],
+ "credit_rows": [
+  "TC-038",
+  "TC-055",
+  "TC-056",
+  "TC-057",
+  "TC-058",
+  "TC-059",
+  "TC-060",
+  "TC-061",
+  "TC-062",
+  "TC-091",
+  "TC-092",
+  "TC-094",
+  "TC-095",
+  "TC-097",
+  "TC-098",
+  "TC-099",
+  "TC-187"
+ ],
+ "credit_note": "Credit amounts (1K 3, 2K 6, 4K 6) come from the user's credit table (2026-10-30); the Knowledge Center only says they differ by resolution (REQ-002).",
+ "phase_rows": {
+  "W1-b": [
+   "TC-197",
+   "TC-198"
+  ],
+  "W3-a": [
+   "TC-200",
+   "TC-201"
+  ]
+ }
+}

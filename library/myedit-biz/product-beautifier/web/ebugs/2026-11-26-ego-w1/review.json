@@ -1,0 +1,6 @@
+{
+  "trNote": "Deduped against the 2026-11-25 filings (MYB261124P0002–P0005) and MYB261030P0085 / P0041 / MYB261112P0012; only TC-181/182 is new (drafted 2026-11-25 as ISS-PBW-6, never filed). Version 1.11.0 assumed; confirm the build before filing.",
+  "lede": "Web run in ego-lite (Chromium) on business-demo.myedit.online; the Device line names the PC and browser.",
+  "why": { "ISS-PBWE-1": "Names are right; the file is PNG, the naming sheet says JPG." },
+  "related": { "ISS-PBWE-1": "Closed MYB261030P0086 fixed the same rule for the tool page's Download only." }
+}

@@ -1,0 +1,453 @@
+[
+ {
+  "case": "TC-BIZPB-1113-CUSTOM-COLOR-ROW",
+  "title_en": "Adding custom colors in a row, overflow arrows and reset on re-entry",
+  "rows": [
+   {
+    "section": "Background colors",
+    "precondition": "1. Signed in to a MyEdit Business test account\n2. Desktop Chrome, English UI, window wider than 1200 px\n3. A new tab opened for this case",
+    "action": "1. On the Launcher, click the 「Product Beautifier」 card\n2. Import the product photo in the import window\n3. Close the Notice with its visible control\n4. Note the Background options color row: 「Original」, 「+」 and the five presets, in order\n5. Use the color row's left/right arrows until 「+」 is visible\n6. Click 「+」\n7. Enter #112233 in the HEX field\n8. Submit the color with the picker's visible done/close control",
+    "expected": "Step 8: #112233 appears in the color row right after 「+」\nStep 8: 「+」 stays enabled and no color-limit message appears",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1113-COLOR-CAPACITY",
+     "BIZ-PB-1113-COLOR-INSERT"
+    ],
+    "fixtures": [
+     "product-photo"
+    ],
+    "notes": "0 generations, 0 credits. Use distinct colors only: duplicate-color rules are not defined yet.",
+    "source": "TC-BIZPB-1113-CUSTOM-COLOR-ROW C00-DEFAULT+C01-ADD"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "1. #112233 added in the same tool page (previous row)\n2. Same tab: no reload, Replace or source change",
+    "action": "1. Use the color row arrows until 「+」 is visible\n2. Click 「+」\n3. Enter #224466 in the HEX field\n4. Submit the color\n5. Repeat steps 1–4 with #336699, #4488AA, #55AACC, #66CCEE, #773355, #885577, #997799, #AA99BB, #BBCCDD and #CC7722, in this order\n6. Look at the whole color row and its visible range",
+    "expected": "Steps 4–5: each new color appears right after 「+」\nSteps 4–5: 「+」 stays enabled and no color-limit message appears after any addition (12 custom colors in total)\nStep 6: the color row runs past one line and has left and right arrows to browse it\nStep 6: no horizontal scroll bar is shown",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1113-COLOR-CAPACITY",
+     "BIZ-PB-1113-COLOR-INSERT",
+     "BIZ-PB-1113-COLOR-OVERFLOW"
+    ],
+    "fixtures": [
+     "product-photo"
+    ],
+    "notes": "Design: no fixed limit, 12 is a sample, not the limit. If the row does not overflow, do not resize or add colors: the arrow rows are blocked.",
+    "source": "TC-BIZPB-1113-CUSTOM-COLOR-ROW C02-ADD+C03-ADD+C04-ADD+C05-ADD+C06-ADD+C07-ADD+C08-ADD+C09-ADD+C10-ADD+C11-ADD+C12-ADD+C13-OVERFLOW"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "1. 12 custom colors added in the same tool page (previous rows)\n2. The color row overflows",
+    "action": "1. Click the right arrow (up to 12 times) until one added custom color is hidden past the left edge\n2. Note that color\n3. Click the left arrow (up to 12 times) until that color appears\n4. Click that color",
+    "expected": "Step 3: the color hidden on the left comes back into view\nStep 4: that color becomes the selected color (its color code matches the noted one)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1113-COLOR-NAV-LEFT"
+    ],
+    "fixtures": [
+     "product-photo"
+    ],
+    "notes": "Use the arrows only, no scroll bar.",
+    "source": "TC-BIZPB-1113-CUSTOM-COLOR-ROW C14-LEFT-BASE+C15-LEFT"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "1. 12 custom colors added in the same tool page (previous rows)\n2. The color row overflows",
+    "action": "1. Click the left arrow (up to 12 times) until one added custom color is hidden past the right edge\n2. Note that color\n3. Click the right arrow (up to 12 times) until that color appears\n4. Click that color",
+    "expected": "Step 3: the color hidden on the right comes back into view\nStep 4: that color becomes the selected color (its color code matches the noted one)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1113-COLOR-NAV-RIGHT"
+    ],
+    "fixtures": [
+     "product-photo"
+    ],
+    "notes": "Independent branch; blocked if no color can be hidden on the right.",
+    "source": "TC-BIZPB-1113-CUSTOM-COLOR-ROW C16-RIGHT-BASE+C17-RIGHT"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "The 12 custom colors from the earlier rows added in the same tool page",
+    "action": "1. Use the left/right arrows (up to 24 clicks) to find #112233\n2. Click #112233\n3. Repeat steps 1–2 for #224466, #336699, #4488AA, #55AACC, #66CCEE, #773355, #885577, #997799, #AA99BB, #BBCCDD and #CC7722",
+    "expected": "Steps 2–3: each of the 12 custom colors is still in the color row and can be selected again (selection frame on it, its color code matches)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1113-COLOR-RESELECT"
+    ],
+    "fixtures": [
+     "product-photo"
+    ],
+    "notes": "Do not re-add a color to find it; a similar color does not count.",
+    "source": "TC-BIZPB-1113-CUSTOM-COLOR-ROW RESELECT-01+RESELECT-02+RESELECT-03+RESELECT-04+RESELECT-05+RESELECT-06+RESELECT-07+RESELECT-08+RESELECT-09+RESELECT-10+RESELECT-11+RESELECT-12"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "1. Custom colors added in this tool visit (earlier rows)\n2. No generation done in this visit",
+    "action": "1. Note the color row before leaving: the custom colors, the selected color and the five presets\n2. Click the Home / logo control to return to the Launcher\n3. If a leave confirmation appears, choose to leave\n4. Click the 「Product Beautifier」 card\n5. Import the same product photo\n6. Look at the whole Background options row",
+    "expected": "Step 6: none of the custom colors added in the previous visit are kept\nStep 6: the color row is back to the default noted at first entry (「Original」, 「+」 and the five presets)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1113-COLOR-RESET"
+    ],
+    "fixtures": [
+     "product-photo"
+    ],
+    "notes": "Leave the tool for real: Replace or clearing storage does not count.",
+    "source": "TC-BIZPB-1113-CUSTOM-COLOR-ROW C18-EXIT-BASE+C19-REENTER"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-003-IMPORT-ERRORS",
+  "title_en": "Import rejects an unsupported format and images outside 300–16384 px, including width-only and height-only cases",
+  "rows": [
+   {
+    "section": "Entry",
+    "precondition": "1. Signed in to a MyEdit Business test account\n2. Desktop browser, English UI, window wider than 1200 px",
+    "action": "1. Open the Launcher\n2. In the 「Product」 category, click the 「Product Beautifier」 card",
+    "expected": "An import window titled 「Product Beautifier」 opens over the Launcher\nThe import window holds an image upload area and sample images\nThe tool's Edit page is not open until an image is chosen",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1103-IMPORT-B001"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-003-IMPORT-ERRORS J-FORMAT-OPEN"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "The 「Product Beautifier」 import window is open (previous row)",
+    "action": "Choose unsupported.svg with the import window's upload control",
+    "expected": "A 「Unsupported File Format」 dialog appears\nIts content reads 「Supported file formats: JPG, PNG, GIF, WebP, BMP. Try choosing another photo.」\nIts button is 「Got it」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S027-B001"
+    ],
+    "fixtures": [
+     "unsupported.svg"
+    ],
+    "notes": "If the file picker hides SVG files and has no All files option, record blocked; do not rename the file.",
+    "source": "TC-BIZPB-003-IMPORT-ERRORS J-FORMAT-IMPORT"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "The 「Unsupported File Format」 dialog from the previous row is open",
+    "action": "1. Click 「Got it」\n2. Close the import window with its visible close control\n3. On the Launcher, click the 「Product Beautifier」 card\n4. Choose below-min-299.png with the upload control",
+    "expected": "Step 4: the image is not imported\nStep 4: a 「Photo Resolution Not Supported」 dialog appears\nStep 4: its content reads 「Minimum image size: 300 x 300 pixels. Try choosing a different photo.」\nStep 4: its button is 「Got it」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S027-B003"
+    ],
+    "fixtures": [
+     "below-min-299.png"
+    ],
+    "notes": "Both sides below 300 px.",
+    "source": "TC-BIZPB-003-IMPORT-ERRORS J-LOW-SQUARE-OPEN+J-LOW-SQUARE-IMPORT"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "The 「Photo Resolution Not Supported」 dialog from the previous row is open",
+    "action": "1. Click 「Got it」\n2. Close the import window with its visible close control\n3. On the Launcher, click the 「Product Beautifier」 card\n4. Choose below-min-width-299.png with the upload control",
+    "expected": "Step 4: the image is not imported\nStep 4: a 「Photo Resolution Not Supported」 dialog appears\nStep 4: its content reads 「Minimum image size: 300 x 300 pixels. Try choosing a different photo.」\nStep 4: its button is 「Got it」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S027-B003"
+    ],
+    "fixtures": [
+     "below-min-width-299.png"
+    ],
+    "notes": "Only the width is below 300 px.",
+    "source": "TC-BIZPB-003-IMPORT-ERRORS J-LOW-WIDTH-OPEN+J-LOW-WIDTH-IMPORT"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "The 「Photo Resolution Not Supported」 dialog from the previous row is open",
+    "action": "1. Click 「Got it」\n2. Close the import window with its visible close control\n3. On the Launcher, click the 「Product Beautifier」 card\n4. Choose below-min-height-299.png with the upload control",
+    "expected": "Step 4: the image is not imported\nStep 4: a 「Photo Resolution Not Supported」 dialog appears\nStep 4: its content reads 「Minimum image size: 300 x 300 pixels. Try choosing a different photo.」\nStep 4: its button is 「Got it」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S027-B003"
+    ],
+    "fixtures": [
+     "below-min-height-299.png"
+    ],
+    "notes": "Only the height is below 300 px.",
+    "source": "TC-BIZPB-003-IMPORT-ERRORS J-LOW-HEIGHT-OPEN+J-LOW-HEIGHT-IMPORT"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "The 「Photo Resolution Not Supported」 dialog from the previous row is open",
+    "action": "1. Click 「Got it」\n2. Close the import window with its visible close control\n3. On the Launcher, click the 「Product Beautifier」 card\n4. Choose above-max-16385.png with the upload control",
+    "expected": "Step 4: a 「Photo Resolution Not Supported」 dialog appears\nStep 4: its content reads 「Maximum image size: 16384 x 16384 pixels. Try choosing another photo.」\nStep 4: its button is 「Got it」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S027-B002"
+    ],
+    "fixtures": [
+     "above-max-16385.png"
+    ],
+    "notes": "Both sides above 16384 px. If this computer cannot decode the image, record a blocked precondition, not a product rejection.",
+    "source": "TC-BIZPB-003-IMPORT-ERRORS J-HIGH-SQUARE-OPEN+J-HIGH-SQUARE-IMPORT"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "The 「Photo Resolution Not Supported」 dialog from the previous row is open",
+    "action": "1. Click 「Got it」\n2. Close the import window with its visible close control\n3. On the Launcher, click the 「Product Beautifier」 card\n4. Choose above-max-width-16385.png with the upload control",
+    "expected": "Step 4: a 「Photo Resolution Not Supported」 dialog appears\nStep 4: its content reads 「Maximum image size: 16384 x 16384 pixels. Try choosing another photo.」\nStep 4: its button is 「Got it」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S027-B002"
+    ],
+    "fixtures": [
+     "above-max-width-16385.png"
+    ],
+    "notes": "Only the width is above 16384 px. If this computer cannot decode the image, record a blocked precondition.",
+    "source": "TC-BIZPB-003-IMPORT-ERRORS J-HIGH-WIDTH-OPEN+J-HIGH-WIDTH-IMPORT"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "The 「Photo Resolution Not Supported」 dialog from the previous row is open",
+    "action": "1. Click 「Got it」\n2. Close the import window with its visible close control\n3. On the Launcher, click the 「Product Beautifier」 card\n4. Choose above-max-height-16385.png with the upload control",
+    "expected": "Step 4: a 「Photo Resolution Not Supported」 dialog appears\nStep 4: its content reads 「Maximum image size: 16384 x 16384 pixels. Try choosing another photo.」\nStep 4: its button is 「Got it」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S027-B002"
+    ],
+    "fixtures": [
+     "above-max-height-16385.png"
+    ],
+    "notes": "Only the height is above 16384 px. If this computer cannot decode the image, record a blocked precondition.",
+    "source": "TC-BIZPB-003-IMPORT-ERRORS J-HIGH-HEIGHT-OPEN+J-HIGH-HEIGHT-IMPORT"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "The 「Photo Resolution Not Supported」 dialog from the previous row is open",
+    "action": "1. Click 「Got it」\n2. Close the import window with its visible close control\n3. On the Launcher, click the 「Product Beautifier」 card\n4. Choose at-min-300.png with the upload control",
+    "expected": "Step 4: the import window closes and at-min-300.png opens in the Product Beautifier Edit page",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-IMPORT-B003"
+    ],
+    "fixtures": [
+     "at-min-300.png"
+    ],
+    "notes": "300 px is the inclusive lower bound; no error alone does not count as an import.",
+    "source": "TC-BIZPB-003-IMPORT-ERRORS J-MIN-OPEN+J-MIN-IMPORT"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "at-min-300.png is open in the Product Beautifier Edit page (previous row)",
+    "action": "1. Leave the tool with its visible close control\n2. On the Launcher, click the 「Product Beautifier」 card\n3. Choose at-max-16384.png with the upload control",
+    "expected": "Step 3: the import window closes and at-max-16384.png opens in the Product Beautifier Edit page",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-IMPORT-B003"
+    ],
+    "fixtures": [
+     "at-max-16384.png"
+    ],
+    "notes": "16384 px is the inclusive upper bound. If this computer cannot decode the image, record a blocked precondition.",
+    "source": "TC-BIZPB-003-IMPORT-ERRORS J-MAX-OPEN+J-MAX-IMPORT"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-030-ASSETS-DOWNLOAD",
+  "title_en": "Download from Assets as a JPG named after the current asset name, for a default-named and a renamed asset",
+  "rows": [
+   {
+    "section": "My Generated Assets",
+    "precondition": "1. Signed in to the test account, en-US, desktop window wider than 1200 px\n2. The Product Beautifier album holds a result A that was never renamed, with a checkable source (for example created by TC025)",
+    "action": "1. Open 「My Generated Assets」\n2. Select 「Image」\n3. Open the 「Product Beautifier」 album\n4. Note result A's current name\n5. Click result A to open its preview\n6. Click 「Download」 once",
+    "expected": "Step 6: the download of A completes (one complete, non-empty file)\nStep 6: the file name is myedit_business_<A's current name>.jpg, with no download time added (not product_beautifier_<download time>)\nStep 6: the file is a real JPEG (.jpg) that opens and shows A's image",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1108-ASSET-DOWNLOAD-B001",
+     "BIZ-PB-1108-ASSET-FILENAME-B001",
+     "BIZ-PB-1108-ASSET-FORMAT-B001"
+    ],
+    "fixtures": [],
+    "notes": "1 download, no retry. Do not rename A; a YYMMDD_hhmm-looking name alone does not prove A was never renamed.",
+    "source": "TC-BIZPB-030-ASSETS-DOWNLOAD J1+J-A-PRE+J-A-DOWNLOAD"
+   },
+   {
+    "section": "My Generated Assets",
+    "precondition": "1. Signed in to the test account, en-US, desktop window wider than 1200 px\n2. The Product Beautifier album holds a renamed result B (not A), or the user has authorized renaming one existing test result once in this row",
+    "action": "1. Close A's preview and return to the 「Product Beautifier」 album\n2. If no renamed result exists, use 「Rename」 on one existing test result other than A\n3. Enter the new name TC030_B_20261109\n4. Confirm the rename once\n5. Click result B to open its preview\n6. Click 「Download」 once",
+    "expected": "Step 6: the download of B completes (one complete, non-empty file)\nStep 6: the file name is myedit_business_<B's current name>.jpg using the renamed name (myedit_business_TC030_B_20261109.jpg when renamed here), with no download time added\nStep 6: the file is a real JPEG (.jpg) that opens and shows B's image",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1108-ASSET-DOWNLOAD-B001",
+     "BIZ-PB-1108-ASSET-FILENAME-B001",
+     "BIZ-PB-1108-ASSET-FORMAT-B001"
+    ],
+    "fixtures": [],
+    "notes": "1 download (2 in the case), no retry. Rename at most once, only when no renamed result exists; a browser duplicate-name suffix is not product naming.",
+    "source": "TC-BIZPB-030-ASSETS-DOWNLOAD J-B-SELECT+J-B-RENAME-PRE+J-B-RENAME+J-B-PRE+J-B-DOWNLOAD"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-015-CONTINUE-INCOMING",
+  "title_en": "Continue editing another tool's result in Product Beautifier",
+  "rows": [
+   {
+    "section": "Continue in other tools",
+    "precondition": "1. Signed in to the account named when the case is dispatched (the source case is authoring-only until then)\n2. Desktop browser, English UI, window wider than 1200 px\n3. Credit balance covers up to 3 credits",
+    "action": "1. On the Launcher, select the 「AI Image」 category\n2. Click the 「AI Image Generator」 card\n3. Select the 「FLUX.1」 model\n4. Select the 「1:1」 ratio\n5. Set 「Number of images」 to 「1 image」\n6. Keep the default Style and add no reference image\n7. Enter the prompt 「A studio product photograph of one orange ceramic mug on a blue table, a small silver spoon beside the mug, soft lighting, no text.」\n8. Read the cost on 「Generate Images」; continue only if it is more than 0 and at most 3 credits\n9. Click 「Generate Images」 once\n10. Wait up to 300 seconds for the result (R1)\n11. Keep R1 selected\n12. Open the top menu (the tool navigation at the top of the page)\n13. Click 「Product Beautifier」 in its category\n14. If a dialog offers to keep the current image and continue editing, click its continue control (not Start New or discard)\n15. Look at the Product Beautifier Edit page",
+    "expected": "Step 15: Product Beautifier's Edit page opens with R1 as its input image (the same image as R1, not another result)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-SUP-CONTINUE-B002"
+    ],
+    "fixtures": [],
+    "notes": "1 generation, at most 3 credits (cost read from the screen). Top menu only: not Launcher, Open in Editor, Turn into Video or download and re-upload; no generation in Product Beautifier.",
+    "source": "TC-BIZPB-015-CONTINUE-INCOMING J1+J2+J3+J4-COST+J4+J5+J6-INCOMING-MENU+J7-INCOMING-CONFIRM+J7-INCOMING"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-010-GATE-LOGIN",
+  "title_en": "Sign out in Product Beautifier, then Generate opens the sign-in gate",
+  "rows": [
+   {
+    "section": "Account and credit gates",
+    "precondition": "1. Signed in to a dedicated test session prepared by the user\n2. Run alone, after every other case that needs sign-in (the case does not sign back in)\n3. Desktop browser, English UI, window wider than 1200 px",
+    "action": "1. On the Launcher, in the 「Product」 category, click the 「Product Beautifier」 card\n2. Choose mug-dust-label.png in the import window\n3. Select 「1:1」\n4. Select 「1K」\n5. Select the 「Original」 background\n6. Leave the instructions empty\n7. Note the tool page URL\n8. Open the account menu at the top right\n9. Click 「Sign out」\n10. If a sign-out or leave confirmation appears, confirm it\n11. If you were taken away from the tool, open the noted tool URL\n12. If the image is gone and the tool lets you choose a file, import mug-dust-label.png again\n13. Make sure 「Sign In」 shows, the image is loaded and the settings are 1:1, 1K, Original background, empty instructions\n14. Click 「Generate」 once",
+    "expected": "Step 14: a sign-in dialog opens\nStep 14: this generation is blocked: no progress and no new result appears (watch up to 30 seconds)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-SUP-GATE-B001"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "0 credits; one sign-out, authorized. Blocked if the signed-out tool has no valid image: a redirect or missing input does not pass.",
+    "source": "TC-BIZPB-010-GATE-LOGIN J1+J2+J3+J-SIGNOUT-MENU+J-SIGNOUT+J-LOGGEDOUT-TOOL+J3-GATE-BASELINE+J4-GATE"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-SAFARI-COLOR-ARROW",
+  "title_en": "Safari custom background color scroll arrow",
+  "rows": [
+   {
+    "section": "Background colors",
+    "precondition": "1. Runs in Safari: real Safari on macOS with a 2× display\n2. Signed in to a test account on the build under test\n3. Safari version, product build and display setting recorded",
+    "action": "1. In Safari, open Product Beautifier from the Launcher in a new tab\n2. Import the product photo\n3. If the Notice appears, click 「Got It」 without changing its reminder preference\n4. Click 「+」 in Background options\n5. Add the custom color #112233\n6. If the right scroll arrow is not shown, adjust the Safari window width until it is (keep that width and zoom)\n7. Click the right scroll arrow once\n8. Wait until the swatches stop moving\n9. Move the pointer away from the arrow\n10. Look at the edge beside the right arrow at original resolution",
+    "expected": "Step 10: once scrolling has stopped, no stray swatch-colored line is visible beside the right arrow",
+    "priority": "P3",
+    "claims": [
+     "BIZ-PB-SAFARI-COLOR-ARROW"
+    ],
+    "fixtures": [
+     "product-photo"
+    ],
+    "notes": "Safari-only cosmetic check. Inconclusive if the arrow disappears or the row did not move.",
+    "source": "TC-BIZPB-SAFARI-COLOR-ARROW J1-IMPORT+J2-OVERFLOW+J3-RIGHT-ARROW"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-029-ASSETS-PREVIEW",
+  "title_en": "Assets preview shows the selected result and its details",
+  "rows": [
+   {
+    "section": "My Generated Assets",
+    "precondition": "1. Signed in to the test account, desktop English UI, window wider than 1200 px\n2. The Product Beautifier album holds at least two visually distinct finished results A and B with a known pixel size and date and time",
+    "action": "1. Open 「My Generated Assets」\n2. Select 「Image」\n3. Open the 「Product Beautifier」 album\n4. Note results A and B: thumbnail, size, date and time\n5. Click result A",
+    "expected": "Step 5: the preview shows A's image\nStep 5: the preview shows the tool name 「Product Beautifier」\nStep 5: the preview shows A's pixel size (1704 × 2560 in the design is only an example)\nStep 5: the preview shows A's date and time (2026/10/12 17:00 in the design is only an example)\nStep 5: the preview has a 「Download」 control\nStep 5: the preview has an 「Open in Editor」 control\nStep 5: the preview has a delete control",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1108-ASSET-PREVIEW-B001",
+     "BIZ-PB-1030-S024-B001",
+     "BIZ-PB-1030-S024-B002",
+     "BIZ-PB-1030-S024-B003",
+     "BIZ-PB-1030-S024-B004",
+     "BIZ-PB-1108-ASSET-EDITOR-CONTROL-B001",
+     "BIZ-PB-1030-S024-B006"
+    ],
+    "fixtures": [],
+    "notes": "Check the controls are there only: do not click delete or Download. The spec does not define the delete confirmation.",
+    "source": "TC-BIZPB-029-ASSETS-PREVIEW J1+J2"
+   },
+   {
+    "section": "My Generated Assets",
+    "precondition": "A's preview is open (previous row)",
+    "action": "1. Close A's preview\n2. In the 「Product Beautifier」 album, click result B",
+    "expected": "Step 2: the preview shows B's image, not A's\nStep 2: the preview shows the tool name 「Product Beautifier」\nStep 2: the preview shows B's pixel size\nStep 2: the preview shows B's date and time\nStep 2: the preview has a 「Download」 control\nStep 2: the preview has an 「Open in Editor」 control\nStep 2: the preview has a delete control",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1108-ASSET-PREVIEW-B001",
+     "BIZ-PB-1030-S024-B001",
+     "BIZ-PB-1030-S024-B002",
+     "BIZ-PB-1030-S024-B003",
+     "BIZ-PB-1030-S024-B004",
+     "BIZ-PB-1108-ASSET-EDITOR-CONTROL-B001",
+     "BIZ-PB-1030-S024-B006"
+    ],
+    "fixtures": [],
+    "notes": "Inconclusive if A and B cannot be told apart.",
+    "source": "TC-BIZPB-029-ASSETS-PREVIEW J3-B-BEFORE+J3"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-1111-RECENT-NONE",
+  "title_en": "Recent Gen keeps its scroll position when no result is selected",
+  "rows": [
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "1. A Product Beautifier tool room from the same session is still open, with at least five finished results and a scrollable Recent Gen list\n2. No new room opened and no reload\n3. Desktop English UI, window wider than 1200 px",
+    "action": "1. Open 「Recent Gen」\n2. Clear the selection with the visible deselect control\n3. Scroll the list away from the top\n4. Note the results at the top and bottom edges of the list\n5. Switch to 「Edit」\n6. Switch back to 「Recent Gen」 without clicking a thumbnail or scrolling",
+    "expected": "Step 6: with no result selected, the list keeps the scroll position it had before switching (same results at the top and bottom edges) and does not go back to the top",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1108-RECENT-NONE-B001"
+    ],
+    "fixtures": [],
+    "notes": "0 generations. Blocked if there is no visible way to clear the selection.",
+    "source": "TC-BIZPB-1111-RECENT-NONE S1+S2+S3"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-020-UNDO-REDO",
+  "title_en": "Product Beautifier tool room hides Undo and Redo",
+  "rows": [
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "1. Signed in to a MyEdit Business test account\n2. Desktop English UI, window wider than 1200 px",
+    "action": "1. On the Launcher, in the 「Product」 category, click the 「Product Beautifier」 card\n2. Import mug-dust-label.png with the visible file control\n3. Close the Notice\n4. Look at the whole toolbar on the Edit page",
+    "expected": "Step 4: no 「Undo」 control is shown (a greyed-out one does not pass)\nStep 4: no 「Redo」 control is shown (a greyed-out one does not pass)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1111-ROOM-NO-UNDO",
+     "BIZ-PB-1111-ROOM-NO-REDO"
+    ],
+    "fixtures": [
+     "source"
+    ],
+    "notes": "0 generations.",
+    "source": "TC-BIZPB-020-UNDO-REDO H1"
+   },
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "The image is imported and nothing has been generated (previous row)",
+    "action": "1. Switch to 「Recent Gen」\n2. Look at the whole toolbar",
+    "expected": "Step 2: still no 「Undo」 control\nStep 2: still no 「Redo」 control",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1111-ROOM-NO-UNDO",
+     "BIZ-PB-1111-ROOM-NO-REDO"
+    ],
+    "fixtures": [
+     "source"
+    ],
+    "notes": "0 generations, 0 downloads.",
+    "source": "TC-BIZPB-020-UNDO-REDO H2"
+   }
+  ]
+ }
+]

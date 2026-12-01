@@ -1,0 +1,257 @@
+[
+ {
+  "id": "OQ-BIZ-PB-UPLOAD-001",
+  "status": "resolved",
+  "question_en": "What is the maximum file size, in MB, of a single image imported into Product Beautifier? The SEO entry mock-up shows 50 MB, and Error Handling item 2 triggers above 50 MB but its message says 10 MB.",
+  "assumption_en": "Resolved: on 2026-11-02 the user directed, following the MyEdit Biz knowledge base, that the limit is 50 MB per image.",
+  "affects": [
+   "BIZ-PB-1030-S002-B003"
+  ]
+ },
+ {
+  "id": "OQ-BIZ-PB-UPLOAD-002",
+  "status": "resolved",
+  "question_en": "Which title, full message and button text appear when an image exceeds the confirmed size limit? Error Handling item 2 reads File Size Too Large / Got it but its content says 10 MB, while the trigger value and the entry mock-up say 50 MB.",
+  "assumption_en": "Resolved: on 2026-11-02 the user directed using the copy in table cells A4:H4 with 10 MB changed to 50 MB: Title File Size Too Large; Content 「The selected {media} file exceeds the 50 MB file size limit. Try choosing a smaller {media} file.」; CTA Got it.",
+  "affects": [
+   "BIZ-PB-1030-S027-B007"
+  ]
+ },
+ {
+  "id": "OQ-BIZ-PB-EH-R005",
+  "status": "resolved",
+  "question_en": "When Aspect Ratio is Original and the image's ratio is outside 1:3 to 3:1, should the import be blocked, or should the ratio be adjusted automatically with a warning and the user allowed to continue? The table note on row 5* (API 1003) asked RD to confirm reject versus clamp, saying a clamp would become a warning that allows the import.",
+  "assumption_en": "Resolved: on 2026-11-08 the current Figma Error Message Table (2337:3721) row 5 defines it as a generation-stage API 1003 error, Unsupported Aspect Ratio, checked only with Original. The old import reject/clamp note is superseded and no import clamp rule was added; the missing execution precondition is tracked by a limitation contract and the deferred plan.",
+  "affects": [
+   "BIZ-PB-1030-S027-B008"
+  ]
+ },
+ {
+  "id": "OQ-BIZ-PB-EH-REFUND-006",
+  "status": "open",
+  "question_en": "Are credits refunded when generation fails with Error Handling item 6 (content moderation block, API 1004)? If so, is 「The credits have been refunded.」 added to the message? The table note marks this TBD.",
+  "assumption_en": "Existing rows check only the base message and assume no refund outcome.",
+  "affects": [
+   "BIZ-PB-1030-EH-R006",
+   "BIZ-PB-1030-S027-B009"
+  ]
+ },
+ {
+  "id": "OQ-BIZ-PB-EH-REFUND-007",
+  "status": "open",
+  "question_en": "Are credits refunded when generation fails with Error Handling item 7 (backend rate limit, API 2001)? If so, is 「The credits have been refunded.」 added to the message? The table note marks this TBD, same as #6.",
+  "assumption_en": "Existing rows check only the base message and assume no refund outcome.",
+  "affects": [
+   "BIZ-PB-1030-EH-R007",
+   "BIZ-PB-1030-S027-B009"
+  ]
+ },
+ {
+  "id": "OQ-BIZ-PB-EH-REFUND-008",
+  "status": "open",
+  "question_en": "Are credits refunded when generation fails with Error Handling item 8 (backend or unknown error: API 2002, 2003, 3001, and 1001, 1002, which should not occur in the normal flow)? If so, is 「The credits have been refunded.」 added to the message? The table note marks this TBD, same as #6.",
+  "assumption_en": "Existing rows check only the base message and assume no refund outcome.",
+  "affects": [
+   "BIZ-PB-1030-EH-R008",
+   "BIZ-PB-1030-S027-B009"
+  ]
+ },
+ {
+  "id": "OQ-BIZ-PB-EH-RETRY-LIMIT",
+  "status": "open",
+  "question_en": "Is the Retry limit for API 2001 five attempts, does the first generation count toward it, and when does the final failure message take over once the limit is reached? Table row 7-1* triggers when API 2001 still fails after 5 Retries, but its note says RD must confirm whether the limit of 5 is kept.",
+  "assumption_en": "The 7-1* candidate is not used as a firm expected result.",
+  "affects": [
+   "BIZ-PB-1030-EH-R007",
+   "BIZ-PB-1030-S027-B010"
+  ]
+ },
+ {
+  "id": "OQ-BIZ-PB-EH-RETRY-TITLE",
+  "status": "open",
+  "question_en": "After retries still fail with API 2001, is the final message titled 「Generation Failed to Complete」? The table note marks the title TBD and says it should follow the image wording of items #8 and #9.",
+  "assumption_en": "The 7-1* candidate is not used as a firm expected result.",
+  "affects": [
+   "BIZ-PB-1030-S027-B010"
+  ]
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-NOTICE-SCOPE",
+  "status": "open",
+  "question_en": "After 「Don’t show again」 is checked, which entry points, tools and sessions stop showing the Notice? The spec provides the checkbox but defines neither its scope nor how the Notice can be shown again.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-NOTICE-TIMING",
+  "status": "open",
+  "question_en": "When does the Notice appear for the example images, Replace Image and the Photo Editor entry? The spec says the Notice is shown on upload but does not describe these entry points one by one.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-NOTICE-ART",
+  "status": "open",
+  "question_en": "Which final UI image is the reference for the Notice's six illustrations and its layout? The PM spec fixes the text and order but leaves the final images and styling to the UI spec, which currently has TBD placeholder images.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-NOTICE-KEYBOARD",
+  "status": "open",
+  "question_en": "Can the Notice be closed with Esc or by clicking outside the dialog? Only closing with Got It is defined.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-REPLACE-SETTINGS",
+  "status": "open",
+  "question_en": "After a new photo is swapped in, are the ratio, resolution and Additional instructions each kept or reset? Clearing Recent Gen and keeping older cloud-saved results are defined; these settings are not.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-EXIT-BUSY",
+  "status": "open",
+  "question_en": "What happens to the task and its finished results if the user goes back in the browser, reloads or closes the tab during generation? The spec disables the tool's controls during generation but does not define what happens after leaving through the browser.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-REENTRY",
+  "status": "open",
+  "question_en": "When Product Beautifier is entered again, which of the original photo, instructions, settings and Recent Gen are kept? The spec defines that settings are remembered when switching back to Edit in the same room, but not on re-entry.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-PE-INPUT",
+  "status": "open",
+  "question_en": "After cropping, masking or applying a filter in Photo Editor, does Product Beautifier use the image as shown or the original full image? The Photo Editor PM spec lists this as undecided by RD.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-PE-UNDO",
+  "status": "open",
+  "question_en": "After Done returns to the main canvas, can Undo restore the image from before the result was applied? The Photo Editor PM spec lists main-canvas Undo as undecided by RD; that the room itself shows no Undo is settled.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-CLOUD-FAIL",
+  "status": "open",
+  "question_en": "When an image is generated successfully but saving it to the cloud fails, what message is shown, and can the user retry saving or download it? The spec says results are saved to My Generated Assets but does not define a cloud-save failure.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-CLOUD-FULL",
+  "status": "open",
+  "question_en": "When cloud storage is full, can the user still generate, and where are finished images saved? The spec has cloud saving and the cloud assets flow but no branch for insufficient space.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-TIMEOUT",
+  "status": "open",
+  "question_en": "How long can generation run before it times out, and what message and next actions does the user see? The spec has processing and failure screens but sets no timeout and no way out.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-MULTISUBMIT",
+  "status": "open",
+  "question_en": "When Generate is clicked several times quickly, how many tasks are created and how many times are credits charged? The spec describes generation for a single Generate click and does not define repeated clicks.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-UPLOAD-CORRUPT",
+  "status": "open",
+  "question_en": "When a file has a supported extension but is corrupt or empty, which error is shown and how does the user get back to choosing an image? Format, resolution and size errors are defined, but corrupt files are not listed for this feature.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-SIZE-BYTES",
+  "status": "open",
+  "question_en": "Is the 50 MB limit measured as 50,000,000 or 52,428,800 bytes? The user confirmed 50 MB but explicitly left the decimal versus binary boundary open.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-PROMPT-UNICODE",
+  "status": "open",
+  "question_en": "How does the 800-character count treat emoji, line breaks and combining characters? The spec defines 800 characters and truncation but not how composed characters are counted.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-PROMPT-WHITESPACE",
+  "status": "open",
+  "question_en": "When Additional instructions holds only spaces or line breaks, is it treated as empty or as a valid instruction? Generating with the field left blank is defined; whitespace-only input is not.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-RECENT-CAPACITY",
+  "status": "open",
+  "question_en": "What is the maximum number of results Recent Gen keeps, and which items are removed when it is exceeded? The drawings show several results but give no maximum and no removal rule.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-FILENAME-TIMEZONE",
+  "status": "open",
+  "question_en": "Which time zone does MMDDhhmmss in the download file name use? PM defined a 10-digit time of download but no time zone.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-KEYBOARD",
+  "status": "open",
+  "question_en": "How does the keyboard reach and operate the ratio, resolution, the text field and the Edit / Recent Gen tabs? The spec defines the visible controls but not focus order or keyboard operation.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-COMPARE",
+  "status": "open",
+  "question_en": "In Recent Gen of the standalone Product Beautifier, does Compare work by press-and-hold or by click to toggle? Only its disabled state on Edit and its tooltip are defined; how it works in the standalone tool is not fully defined.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-REPLACE-CANCEL",
+  "status": "open",
+  "question_en": "After the Replace Image file selection is cancelled or the replacement is declined, how are the original image, results and settings kept? Clearing local results and keeping cloud results after a successful replacement are defined; the cancel and warning branches are not.",
+  "assumption_en": "",
+  "affects": []
+ },
+ {
+  "id": "OQ-BIZ-PB-1113-RECENT-COLORS",
+  "status": "open",
+  "question_en": "When the same custom background colour is added again, is it de-duplicated, moved to a new position, or kept as a duplicate swatch? Design has confirmed no fixed limit, new colours after ＋, overflow arrows and the reset to default on re-entry; only adding a duplicate colour is undefined.",
+  "assumption_en": "Existing cases assume Design's 2026-11-13 answer (Mini Chiang, #6d391ad82168): no fixed custom colour limit, ＋ keeps working and shows no limit-reached message; a new colour goes after ＋; an overflowing row uses left and right arrows with no horizontal scroll bar; the row returns to default on the next entry. The five Preset colour codes and their order are confirmed; custom colours sit before the Presets, but the full recently-used rule is undefined.",
+  "affects": [
+   "BIZ-PB-1113-COLOR-CAPACITY",
+   "BIZ-PB-1113-COLOR-INSERT",
+   "BIZ-PB-1113-COLOR-OVERFLOW",
+   "BIZ-PB-1113-COLOR-NAV-LEFT",
+   "BIZ-PB-1113-COLOR-NAV-RIGHT",
+   "BIZ-PB-1113-COLOR-RESET",
+   "BIZ-PB-1113-COLOR-RESELECT"
+  ]
+ },
+ {
+  "id": "BIZPB-OQ-CLOUD-SOURCE-CONFLICT",
+  "status": "resolved",
+  "question_en": "Does the Knowledge Center's lower-left position for the cloud-save icon replace the lower-right position the user confirmed earlier? An archived user decision of 2026-10-30 requires lower-right, while the approved Knowledge Center text said lower-left and no PM reply had settled the conflict.",
+  "assumption_en": "Resolved: on 2026-11-13 PM (Erin Chiu, #2a9eb6a35651) confirmed the 2026-10-30 lower-right position; the Knowledge Center's lower-left text was an error and has been corrected. This applies to both the standalone tool and Photo Editor of all three tools.",
+  "affects": [
+   "BIZ-PB-1030-S018-B004",
+   "BIZ-PB-1113-PE-CLOUD-POSITION"
+  ]
+ }
+]

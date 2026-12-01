@@ -1,0 +1,8 @@
+Product Beautifier - My Generated Assets preview Download (TC-181, TC-182), business-demo.myedit.online, 2026-11-26
+File check of the downloaded files (first bytes read from disk).
+
+name                                                bytes     first bytes   format  pixels
+myedit_business_261126_1142.png (asset preview)    1348180   89 50 4E 47   PNG     1024 x 1024
+myedit_business_TC030_B_20261109.png (renamed)     1085225   89 50 4E 47   PNG     1024 x 1024
+myedit_business_product_beautifier_1126114303.jpg   172467   FF D8         JPEG    1024 x 1024
+  (the same result as the first file, downloaded from the tool page's Download at 11:43: JPEG, as specified)

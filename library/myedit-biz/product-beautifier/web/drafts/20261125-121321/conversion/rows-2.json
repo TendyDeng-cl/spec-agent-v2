@@ -1,0 +1,601 @@
+[
+ {
+  "case": "TC-BIZPB-1111-PHOTO-EDITOR",
+  "title_en": "Product Beautifier in Photo Editor: tool panel and saved results",
+  "rows": [
+   {
+    "section": "Photo Editor",
+    "precondition": "1. Signed in to a test MyEdit Business account with Photo Editor, AI Tools and Product Beautifier access\n2. At least 18 credits available (6 generations at 1K, 3 credits each)\n3. Desktop browser, English UI, window wider than 1200 px",
+    "action": "1. Open 「My Generated Assets」 › 「Image」 › 「Product Beautifier」 and note the existing items with their dates\n2. From the Launcher, open 「Product Beautifier」\n3. Import the source image (mug-dust-label.png)\n4. Close any Notice or tutorial with its close control (leave 「Don’t show again」 as it is)\n5. Before generating, click 「Open in Editor」\n6. In the new Photo Editor tab, select the image layer\n7. Open 「AI Tools」",
+    "expected": "Step 7: The AI Tools side panel shows an entry named 「Product Beautifier」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1111-PE-ENTRY"
+    ],
+    "fixtures": [
+     "source"
+    ],
+    "notes": "Check the entry name only (its thumbnail is not final). If the project has only a background, add the same image with 「Add Image」 or 「Upload」 as an image layer",
+    "source": "TC-BIZPB-1111-PHOTO-EDITOR P0+P1"
+   },
+   {
+    "section": "Photo Editor",
+    "precondition": "1. The Photo Editor project from the previous row is open\n2. The image layer is selected",
+    "action": "1. Close the 「AI Tools」 panel so the whole image layer and the canvas edges are visible\n2. Move the image layer off-centre with the layer controls\n3. Rotate the image layer to a clearly non-zero angle (no crop, mask or filter)\n4. Note the layer's centre position, rotation angle, long and short sides, the zoom level and the window size\n5. Reopen 「AI Tools」\n6. Click 「Product Beautifier」",
+    "expected": "Step 6: The Product Beautifier panel opens\nStep 6: The panel has the tabs 「Edit」 and 「Recent Gen」\nStep 6: The 「Edit」 fields appear in this order: 「Select an aspect ratio」, 「Select resolution」, 「Background options」, 「Additional instructions (optional)」\nStep 6: The aspect ratio defaults to 「Original」\nStep 6: The resolution defaults to 「2K」\nStep 6: 「Background options」 defaults to 「Original」\nStep 6: The empty 「Additional instructions (optional)」 box shows 「E.g. Show the product from the front, and add a soft shadow underneath.」\nStep 6: The panel toolbar shows no Undo control (not even a disabled one)\nStep 6: The panel toolbar shows no Redo control (not even a disabled one)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1111-PE-ENTRY",
+     "BIZ-PB-1111-PE-TABS",
+     "BIZ-PB-1111-PE-LABELS",
+     "BIZ-PB-1111-PE-RATIO",
+     "BIZ-PB-1111-PE-RESOLUTION",
+     "BIZ-PB-1111-PE-BACKGROUND",
+     "BIZ-PB-1111-PE-PLACEHOLDER",
+     "BIZ-PB-1111-PE-NO-UNDO",
+     "BIZ-PB-1111-PE-NO-REDO"
+    ],
+    "fixtures": [],
+    "notes": "First entry: check the defaults before changing any option. The image's aspect ratio must differ from 2:3 (used later)",
+    "source": "TC-BIZPB-1111-PHOTO-EDITOR PE-LAYER-BASE+P2"
+   },
+   {
+    "section": "Photo Editor",
+    "precondition": "The Product Beautifier panel is open in Photo Editor on 「Edit」 (previous row)",
+    "action": "1. Select 「2:3」\n2. Select 「1K」\n3. Enter 「Keep the original subject and improve the presentation.」 in 「Additional instructions (optional)」\n4. In 「Background options」, select the preset colour #FFFFFF\n5. Check that 「Generate」 shows 3 credits and the balance covers 18 credits\n6. Click 「Generate」 once",
+    "expected": "Step 6: 「Generating your image...」 is shown\nStep 6: The panel switches to 「Recent Gen」 automatically\nStep 6: The 「Generating your image...」 progress box has no cancel button\nStep 6: The panel toolbar shows no Undo control\nStep 6: The panel toolbar shows no Redo control",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1111-PE-GENERATING",
+     "BIZ-PB-1111-PE-AUTO-RECENT",
+     "BIZ-PB-1111-PE-NO-CANCEL",
+     "BIZ-PB-1111-PE-NO-UNDO",
+     "BIZ-PB-1111-PE-NO-REDO"
+    ],
+    "fixtures": [],
+    "notes": "1 generation, 3 credits (1 of 6); this result is R1",
+    "source": "TC-BIZPB-1111-PHOTO-EDITOR P3+G1-BUSY"
+   },
+   {
+    "section": "Photo Editor",
+    "precondition": "Generation R1 from the previous row is in progress",
+    "action": "Wait for R1 to finish",
+    "expected": "The panel toolbar still shows no Undo control\nThe panel toolbar still shows no Redo control\nIn 「Recent Gen」, R1's thumbnail shows the cloud-save icon at its bottom-right corner",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1111-PE-NO-UNDO",
+     "BIZ-PB-1111-PE-NO-REDO",
+     "BIZ-PB-1113-PE-CLOUD-POSITION"
+    ],
+    "fixtures": [],
+    "notes": "Bottom-right confirmed by PM on 2026-11-13 (Knowledge Center said bottom-left). If generation fails, stop; do not retry",
+    "source": "TC-BIZPB-1111-PHOTO-EDITOR G1-DONE"
+   },
+   {
+    "section": "Photo Editor",
+    "precondition": "1. R1 has finished in the Photo Editor Product Beautifier panel\n2. Settings used: 「2:3」, 「1K」, the instructions from the earlier row, background #FFFFFF",
+    "action": "1. Click 「Edit」 without changing any setting\n2. Click 「Generate」\n3. Wait for the result to finish\n4. Repeat steps 1 to 3 until results R2, R3, R4 and R5 exist\n5. Select R3\n6. Reduce the window height until the five results need scrolling (width stays above 1200 px)\n7. Scroll the list so R3 is fully visible but not centred\n8. Note R3's place in the list and its neighbours\n9. Click 「Edit」",
+    "expected": "Step 9: The aspect ratio is still 「2:3」\nStep 9: The resolution is still 「1K」\nStep 9: 「Additional instructions (optional)」 still holds 「Keep the original subject and improve the presentation.」\nStep 9: 「Background options」 is still #FFFFFF",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1111-PE-RETAIN-RATIO",
+     "BIZ-PB-1111-PE-RETAIN-RESOLUTION",
+     "BIZ-PB-1111-PE-RETAIN-PROMPT",
+     "BIZ-PB-1111-PE-RETAIN-BACKGROUND"
+    ],
+    "fixtures": [],
+    "notes": "4 generations, 12 credits (2 to 5 of 6)",
+    "source": "TC-BIZPB-1111-PHOTO-EDITOR P2-SET+G2-BUSY+G2-DONE+P3-SET+G3-BUSY+G3-DONE+P4-SET+G4-BUSY+G4-DONE+P5-SET+G5-BUSY+G5-DONE+M1+M2"
+   },
+   {
+    "section": "Photo Editor",
+    "precondition": "On 「Edit」 after the previous row, with R3 selected and fully visible in the result list",
+    "action": "Click 「Recent Gen」",
+    "expected": "R3 is still selected\nThe canvas still shows R3\nThe list keeps the scroll position it had before leaving, with R3 fully visible and no jump",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1111-PE-SELECTION",
+     "BIZ-PB-1111-PE-CANVAS",
+     "BIZ-PB-1111-PE-VISIBLE"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-1111-PHOTO-EDITOR M3"
+   },
+   {
+    "section": "Photo Editor",
+    "precondition": "On 「Recent Gen」 with R3 selected (previous row)",
+    "action": "1. Scroll only the list until R3 is completely out of view (do not click another result)\n2. Click 「Edit」 without changing any setting\n3. Click 「Recent Gen」",
+    "expected": "Step 3: R3 is still selected\nStep 3: The canvas still shows R3\nStep 3: The list scrolls just enough for R3 to be fully visible, not centred and not to the top",
+    "priority": "P3",
+    "claims": [
+     "BIZ-PB-1111-PE-SELECTION",
+     "BIZ-PB-1111-PE-CANVAS",
+     "BIZ-PB-1111-PE-REVEAL"
+    ],
+    "fixtures": [],
+    "notes": "Inconclusive if the end of the list makes the smallest scroll look the same as centring or scrolling to the top",
+    "source": "TC-BIZPB-1111-PHOTO-EDITOR M4+M5+M6"
+   },
+   {
+    "section": "Photo Editor",
+    "precondition": "On 「Recent Gen」 with the five results in a scrollable list",
+    "action": "1. Deselect the result with a visible control (for example, click the selected thumbnail again)\n2. Scroll the list away from the top\n3. Click 「Edit」 without changing any setting\n4. Click 「Recent Gen」",
+    "expected": "Step 4: No result is selected\nStep 4: The list keeps the scroll position it had before leaving and does not return to the top",
+    "priority": "P3",
+    "claims": [
+     "BIZ-PB-1111-PE-NONE"
+    ],
+    "fixtures": [],
+    "notes": "Blocked if there is no visible way to deselect a result",
+    "source": "TC-BIZPB-1111-PHOTO-EDITOR M7+M8+M9"
+   },
+   {
+    "section": "Photo Editor",
+    "precondition": "1. The image layer's position, angle and sides were noted before the panel was opened (second row)\n2. R5's 2:3 aspect ratio differs from the original image's",
+    "action": "1. Select R5\n2. Restore the window size noted earlier\n3. Click 「Done」\n4. Select the replaced image layer\n5. Set the zoom level noted earlier",
+    "expected": "Step 3: The Photo Editor main canvas returns with R5 applied\nStep 5: The result replaces the original image at the original image's position\nStep 5: The result keeps the original image's rotation angle\nStep 5: The result keeps the length of the original image's longer side",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1111-PE-DONE",
+     "BIZ-PB-1113-PE-DONE-POSITION",
+     "BIZ-PB-1113-PE-DONE-ANGLE",
+     "BIZ-PB-1113-PE-DONE-LONG-SIDE"
+    ],
+    "fixtures": [],
+    "notes": "Main-canvas Undo after 「Done」 is not tested (open RD item in the PM spec); do not move, rotate or resize the result to match",
+    "source": "TC-BIZPB-1111-PHOTO-EDITOR A1+A2"
+   },
+   {
+    "section": "My Generated Assets",
+    "precondition": "1. The Photo Editor project after 「Done」 (previous row) is open\n2. The existing items of the 「Product Beautifier」 asset folder were noted in the first row\n3. At least 3 credits left",
+    "action": "1. Select the image layer\n2. Open 「AI Tools」 › 「Product Beautifier」\n3. Set 「2:3」, 「1K」, the same instructions and the 「Original」 background\n4. Click 「Generate」\n5. Wait for result D1 to finish\n6. With D1 selected, click 「Discard」\n7. In another tab, open the Launcher\n8. Open 「My Generated Assets」 › 「Image」 › 「Product Beautifier」",
+    "expected": "Step 6: The panel closes and the Photo Editor main canvas is shown\nStep 8: R5, generated in the panel and applied with 「Done」, is saved in the Product Beautifier folder as a new item\nStep 8: D1 is still in the Product Beautifier folder after 「Discard」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1111-PE-CLOUD",
+     "BIZ-PB-1111-PE-DISCARD-CLOUD"
+    ],
+    "fixtures": [],
+    "notes": "1 generation, 3 credits (6 of 6). Match R5 and D1 by image, creation time and size, not by item count",
+    "source": "TC-BIZPB-1111-PHOTO-EDITOR A3+A4+A4-DONE+A5+A6+A7"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-PM-20261116",
+  "title_en": "PM update: Product Beautifier field labels and custom background colours",
+  "rows": [
+   {
+    "section": "Settings",
+    "precondition": "1. Signed in to a test MyEdit Business account\n2. Desktop browser, English UI",
+    "action": "1. In the Launcher's 「Product」 category, click 「Product Beautifier」\n2. In the upload window, choose the SOURCE image\n3. If a Notice appears, click 「Got It」",
+    "expected": "Step 3: The Product Beautifier 「Edit」 page shows the field labels 「Select an aspect ratio」, 「Select resolution」, 「Background options」 and 「Additional instructions (optional)」",
+    "priority": "P3",
+    "claims": [
+     "BIZ-PB-1116-LABELS"
+    ],
+    "fixtures": [
+     "SOURCE"
+    ],
+    "notes": "",
+    "source": "TC-BIZPB-PM-20261116 LABELS"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "Product Beautifier 「Edit」 is open with the SOURCE image (previous row)",
+    "action": "1. Before adding any colour, note the colour row: 「Original」, 「+」 and the five preset colours\n2. Click 「+」\n3. Enter #123456 in the HEX field\n4. Confirm the colour",
+    "expected": "Step 4: The colour #123456 is added\nStep 4: 「+」 is still available and no limit message appears\nStep 4: The new colour appears after 「+」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1116-CUSTOM-ADD",
+     "BIZ-PB-1116-CUSTOM-PLUS",
+     "BIZ-PB-1116-CUSTOM-POSITION"
+    ],
+    "fixtures": [],
+    "notes": "If custom colours from earlier sessions are present, do not delete them; leave and re-enter the tool for a fresh state",
+    "source": "TC-BIZPB-PM-20261116 COLOR-BASELINE+ADD-1"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "#123456 was added in the previous row",
+    "action": "1. Add each of these colours in order with 「+」, the HEX field and confirm: #2468AC, #A13579, #BC2468, #397B15, #5A2B8C, #73A924, #8C541A, #AF731D, #C92754, #D85A26, #E69137\n2. When the colour row overflows one line, click the right arrow",
+    "expected": "Step 1: Every colour is added\nStep 1: The five presets are not a limit and there is no fixed limit\nStep 1: After each colour, 「+」 is still available and no limit message appears\nStep 1: Each new colour appears after 「+」\nStep 2: The colour row moves to show more colours, browsed with left and right arrows\nStep 2: No horizontal scroll bar is shown",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1116-CUSTOM-ADD",
+     "BIZ-PB-1116-CUSTOM-PLUS",
+     "BIZ-PB-1116-CUSTOM-POSITION",
+     "BIZ-PB-1113-COLOR-OVERFLOW"
+    ],
+    "fixtures": [],
+    "notes": "If 12 colours do not overflow the row, the arrow check is blocked, not failed",
+    "source": "TC-BIZPB-PM-20261116 ADD-2+ADD-3+ADD-4+ADD-5+ADD-6+ADD-7+ADD-8+ADD-9+ADD-10+ADD-11+ADD-12+BROWSE-RIGHT"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "The colour row is moved to the right after the previous row",
+    "action": "Click the last added colour #E69137",
+    "expected": "#E69137 is selected",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1116-CUSTOM-RESELECT"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-PM-20261116 RESELECT-LAST"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "Twelve custom colours were added and #E69137 is selected (previous rows)",
+    "action": "1. Click the left arrow until the first custom colour #123456 is visible\n2. Click #123456\n3. Note the colour row with the custom colours and the selection\n4. Leave Product Beautifier through the site's Launcher or home entry (confirm leaving if asked)\n5. In the Launcher, click 「Product Beautifier」\n6. Import the same SOURCE image\n7. If a Notice appears, click 「Got It」",
+    "expected": "Step 1: The colour row moves back with the left arrow\nStep 1: No horizontal scroll bar is shown\nStep 2: #123456 is selected\nStep 2: Adding later colours did not remove it\nStep 7: The colour row is back to default: 「Original」, 「+」 and the five preset colours\nStep 7: None of the custom colours added before are kept",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1113-COLOR-OVERFLOW",
+     "BIZ-PB-1116-CUSTOM-RESELECT",
+     "BIZ-PB-1116-COLOR-RESET"
+    ],
+    "fixtures": [
+     "SOURCE"
+    ],
+    "notes": "Leave the tool for real: 「Replace Image」 or switching 「Edit」 and 「Recent Gen」 does not count",
+    "source": "TC-BIZPB-PM-20261116 BROWSE-LEFT+RESELECT-FIRST+BEFORE-EXIT+EXIT+REENTER"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-017-VIEWER-ZOOM-PAN",
+  "title_en": "Zoom limits, Fit, window resize and pan bounds",
+  "rows": [
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "1. Signed in to a test MyEdit Business account\n2. Desktop browser, English UI, window wider than 1200 px",
+    "action": "1. In the Launcher's 「Product」 category, click 「Product Beautifier」\n2. In the upload area, choose mug-dust-label.png\n3. Wait for the image to load (orange mug labelled PB MUG 42, coffee pot, sugar jar)\n4. Note the image size at Fit and the window size\n5. Raise the zoom slider",
+    "expected": "Step 5: The image in the view gets larger",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-ZOOM-B001"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "Zoom is measured against Fit = 1×, not 100% pixel size",
+    "source": "TC-BIZPB-017-VIEWER-ZOOM-PAN J1+J2+J3+J4+J5"
+   },
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "The image is zoomed in with the slider (previous row)",
+    "action": "Lower the zoom slider, staying above Fit",
+    "expected": "The image in the view gets smaller",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-ZOOM-B002"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-017-VIEWER-ZOOM-PAN J6"
+   },
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "The image is zoomed in above Fit (previous row)",
+    "action": "1. Move the zoom slider to its minimum\n2. Try to lower it further",
+    "expected": "Step 2: The image does not get smaller than its Fit size (minimum zoom is 1× Fit)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-ZOOM-B003"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-017-VIEWER-ZOOM-PAN J7"
+   },
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "The image is at Fit (previous row)",
+    "action": "1. Move the zoom slider to its maximum\n2. Try to raise it further",
+    "expected": "Step 2: The maximum zoom is 10× the Fit size\nStep 2: The image does not get any larger",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-ZOOM-B004"
+    ],
+    "fixtures": [],
+    "notes": "Without a readable zoom value, only the existence of a limit can be confirmed; the exact 10× is inconclusive",
+    "source": "TC-BIZPB-017-VIEWER-ZOOM-PAN J8"
+   },
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "The image is at maximum zoom (previous row)",
+    "action": "1. Lower the zoom to between Fit and the maximum\n2. Place the cursor on the mug's label (away from the centre)\n3. Scroll the mouse wheel up",
+    "expected": "Step 3: The image zooms in with the cursor position as the centre\nStep 3: The label stays under the cursor",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-ZOOM-B005"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-017-VIEWER-ZOOM-PAN J9-BASELINE+J9"
+   },
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "The image is zoomed in with the wheel and the cursor is on the mug's label (previous row)",
+    "action": "1. Keeping the cursor on the label, scroll the mouse wheel down\n2. Make sure the image is still zoomed in and not wholly visible\n3. Click 「Fit」",
+    "expected": "Step 1: The image zooms out with the cursor position as the centre\nStep 3: The image returns to the size at which the whole image just fits in the view (same as at the start)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-ZOOM-B005",
+     "BIZ-PB-1103-VIEW-FIT-B001"
+    ],
+    "fixtures": [],
+    "notes": "Use the mouse wheel in step 1, not the slider",
+    "source": "TC-BIZPB-017-VIEWER-ZOOM-PAN J10+J11+J12"
+   },
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "The image is at Fit (previous row)",
+    "action": "1. Zoom in with the slider\n2. Note the zoom and the window size\n3. Resize the browser window, keeping the width above 1200 px",
+    "expected": "Step 3: The image returns to the Fit size for the new view",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-FIT-B002"
+    ],
+    "fixtures": [],
+    "notes": "The new Fit size need not match the old one in pixels",
+    "source": "TC-BIZPB-017-VIEWER-ZOOM-PAN J13+J14"
+   },
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "Product Beautifier is open with the imported image and no results",
+    "action": "1. Click 「Recent Gen」\n2. Hover over the Pan icon",
+    "expected": "Step 2: The tooltip reads 「Click and drag to pan」",
+    "priority": "P3",
+    "claims": [
+     "BIZ-PB-1103-VIEW-PAN-B001"
+    ],
+    "fixtures": [],
+    "notes": "Pan is always on in this tab",
+    "source": "TC-BIZPB-017-VIEWER-ZOOM-PAN J15"
+   },
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "On 「Recent Gen」 with Pan on (previous row)",
+    "action": "1. Zoom the image in until it is larger than the view\n2. Drag the image up until it stops\n3. Drag the image down until it stops\n4. Drag the image left until it stops\n5. Drag the image right until it stops",
+    "expected": "Steps 2 to 5: In each direction the image moves only up to its edge\nSteps 2 to 5: No blank space beyond the image is shown",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-PAN-B002"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-017-VIEWER-ZOOM-PAN J16"
+   },
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "On 「Recent Gen」 with Pan on (previous row)",
+    "action": "1. Click 「Fit」 so the image is smaller than the view in at least one direction\n2. Note the image's edges and centre\n3. Drag the image with Pan",
+    "expected": "Step 3: The image stays centred and does not move",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-PAN-B003"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-017-VIEWER-ZOOM-PAN J17-BASELINE+J17"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-009-REPLACE-DOWNLOAD",
+  "title_en": "Replace Image clears local results and keeps cloud-saved ones; Download before any result",
+  "rows": [
+   {
+    "section": "Replace, download and open",
+    "precondition": "1. Signed in to a test MyEdit Business account with at least 3 credits\n2. No other generation running on this account\n3. Desktop browser, English UI, window wider than 1200 px",
+    "action": "1. In the Launcher's 「Product」 category, click 「Product Beautifier」\n2. In the import window, choose mug-dust-label.png\n3. Select 「1:1」\n4. Select 「1K」\n5. Keep the 「Original」 background and leave the instructions empty",
+    "expected": "Step 5: With no result yet, 「Download」 is greyed out and disabled\nStep 5: 「Download」 shows the 「No Watermark」 label",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-SUP-DOWNLOAD-B001",
+     "BIZ-PB-1103-SUP-DOWNLOAD-B002"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "",
+    "source": "TC-BIZPB-009-REPLACE-DOWNLOAD J1+J2+J3+J3-DOWNLOAD"
+   },
+   {
+    "section": "Replace, download and open",
+    "precondition": "The tool page from the previous row is open with 「1:1」, 「1K」, 「Original」 background and empty instructions",
+    "action": "1. Check that 「Generate」 shows 3 credits and the balance covers it\n2. Click 「Generate」 once\n3. Wait for result R1 to finish\n4. Open 「My Generated Assets」 from its link in another tab\n5. Open 「Image」 › 「Product Beautifier」\n6. Find R1 by its creation time and image, and note its size and time\n7. Return to the tool tab\n8. Click 「Replace Image」\n9. Confirm the replacement if asked\n10. Choose cosmetic-original.png\n11. Click 「Recent Gen」",
+    "expected": "Step 11: 「Recent Gen」 no longer shows R1\nStep 11: The previous image's results are cleared",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-SUP-REPLACE-B001"
+    ],
+    "fixtures": [
+     "cosmetic-original.png"
+    ],
+    "notes": "1 generation, 3 credits. If R1 is not in the folder, stop before replacing. Do not generate after replacing",
+    "source": "TC-BIZPB-009-REPLACE-DOWNLOAD J4+J5+J6-CLOUD-BEFORE+J7-REPLACE-CONTROL+J8-REPLACE+J9-CLEARED"
+   },
+   {
+    "section": "My Generated Assets",
+    "precondition": "The image was replaced in the previous row and the 「Product Beautifier」 asset folder is open in another tab",
+    "action": "1. Reload the folder list (refresh or reopen the folder)\n2. Open R1 (same time, size and image as noted before)",
+    "expected": "Step 2: R1 is still in the Product Beautifier folder of 「My Generated Assets」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-SUP-REPLACE-B002"
+    ],
+    "fixtures": [],
+    "notes": "Do not rely on the cached preview from before",
+    "source": "TC-BIZPB-009-REPLACE-DOWNLOAD J10-CLOUD-AFTER"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-018-OPEN-ORIGINAL",
+  "title_en": "Open in Editor before generating brings the original image",
+  "rows": [
+   {
+    "section": "Replace, download and open",
+    "precondition": "1. Signed in to a test MyEdit Business account with 0 to 2 credits (not enough to generate)\n2. The browser allows the product to open new tabs\n3. Desktop browser, English UI, window wider than 1200 px",
+    "action": "1. In the Launcher's 「Product」 category, click 「Product Beautifier」\n2. In the upload area, choose mug-dust-label.png\n3. Wait for the image to load (orange mug labelled PB MUG 42, coffee pot, sugar jar)\n4. Note the open tabs, the image and the 「Edit」 settings\n5. Hover over 「Open in Editor」",
+    "expected": "Step 5: The tooltip reads 「Open in Editor」",
+    "priority": "P3",
+    "claims": [
+     "BIZ-PB-1103-VIEW-EDITOR-B008"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "Do not click 「Generate」 in this case",
+    "source": "TC-BIZPB-018-OPEN-ORIGINAL J1+J2+J3+J4"
+   },
+   {
+    "section": "Replace, download and open",
+    "precondition": "The tool page from the previous row is open with no generated result",
+    "action": "1. Click 「Open in Editor」 once\n2. While the handoff is still in progress, click 「Open in Editor」 once more",
+    "expected": "Step 1: No paid-style or watermark limit dialog for generated results appears (only sign-in is required)\nStep 2: Only one new tab opens\nStep 2: The second click does not create a duplicate tab",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-EDITOR-B003",
+     "BIZ-PB-1103-VIEW-EDITOR-B006"
+    ],
+    "fixtures": [],
+    "notes": "If the handoff is too fast to click again, the duplicate-tab check is inconclusive",
+    "source": "TC-BIZPB-018-OPEN-ORIGINAL J5"
+   },
+   {
+    "section": "Replace, download and open",
+    "precondition": "A new tab opened from 「Open in Editor」 (previous row)",
+    "action": "Switch to the new Photo Editor tab",
+    "expected": "Photo Editor opens a new project with the original imported image (orange mug labelled PB MUG 42, coffee pot, sugar jar), not a generated image\nThe image in Photo Editor has no watermark",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-EDITOR-B001",
+     "BIZ-PB-1103-VIEW-EDITOR-B002"
+    ],
+    "fixtures": [],
+    "notes": "Do not edit or save the Photo Editor project",
+    "source": "TC-BIZPB-018-OPEN-ORIGINAL J6"
+   },
+   {
+    "section": "Replace, download and open",
+    "precondition": "The new Photo Editor tab is open (previous row)",
+    "action": "Return to the original Product Beautifier tab",
+    "expected": "The tool page is unchanged: the same original image, the same 「Edit」 settings and still no generated result",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-EDITOR-B007"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-018-OPEN-ORIGINAL J7"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-006-UPLOAD-SIZE",
+  "title_en": "50 MB single-image import limit and over-limit error text",
+  "rows": [
+   {
+    "section": "Entry",
+    "precondition": "1. Signed in to a test MyEdit Business account\n2. Desktop browser, English UI, window wider than 1200 px",
+    "action": "1. Open the Launcher\n2. In the 「Product」 category, click the 「Product Beautifier」 card",
+    "expected": "Step 2: An import window titled 「Product Beautifier」 opens on the Launcher with an image upload area and example images\nStep 2: The tool's Edit page is not entered before an image is chosen",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1103-IMPORT-B001"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-006-UPLOAD-SIZE J0-IMPORT"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "The 「Product Beautifier」 import window is open on the Launcher (previous row)",
+    "action": "In the upload area, choose over-50mb.bmp (52,920,054 bytes, 4200 × 4200)",
+    "expected": "The file is not imported (the single-image limit is 50 MB)\nThe error 「File Size Too Large」 appears\nThe message reads 「The selected photo file exceeds the 50 MB file size limit. Try choosing a smaller photo file.」\nThe button is 「Got it」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S002-B003",
+     "BIZ-PB-1030-S027-B007"
+    ],
+    "fixtures": [
+     "over-50mb.bmp"
+    ],
+    "notes": "If a Notice appears, continue with its visible control. Whether 50 MB means 50,000,000 or 52,428,800 bytes is still open; both fixtures are clear of it",
+    "source": "TC-BIZPB-006-UPLOAD-SIZE J1"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "The 「File Size Too Large」 error from the previous row is shown",
+    "action": "1. Click 「Got it」\n2. Close the import window\n3. In the Launcher's 「Product」 category, click 「Product Beautifier」\n4. Click 「Choose a File」\n5. Choose under-50mb.bmp (48,000,054 bytes, 4000 × 4000)",
+    "expected": "Step 5: The image is imported and the 「Edit」 page shows it (a file over 10 MB and under 50 MB is accepted)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S002-B003"
+    ],
+    "fixtures": [
+     "under-50mb.bmp"
+    ],
+    "notes": "Do not click 「Generate」",
+    "source": "TC-BIZPB-006-UPLOAD-SIZE J1-REOPEN+J2"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-011-GATE-PRO",
+  "title_en": "Generate gate: signed-in Biz Pro account with 0 to 2 credits",
+  "rows": [
+   {
+    "section": "Account and credit gates",
+    "precondition": "1. Signed in to a Biz Pro test account with 0 to 2 credits available\n2. Desktop browser, English UI, window wider than 1200 px",
+    "action": "1. In the Launcher's 「Product」 category, click 「Product Beautifier」\n2. In the import window, choose mug-dust-label.png\n3. Select 「1:1」\n4. Select 「1K」\n5. Keep the 「Original」 background and leave the instructions empty\n6. In the account menu, check that the plan is Biz Pro and the balance is below 3 credits\n7. Close the account menu\n8. Check that 「Generate」 shows 3 credits\n9. Click 「Generate」 once",
+    "expected": "Step 9: A buy-credits dialog opens\nStep 9: The generation is blocked: no progress and no new result appear",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-SUP-GATE-B002"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "Stop at the dialog: do not buy, claim a trial or continue generating",
+    "source": "TC-BIZPB-011-GATE-PRO J1+J2+J3+J3-GATE-BASELINE+J4-GATE"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-028-PRICING-SEO",
+  "title_en": "Pricing page Product Beautifier entry leads to the SEO page",
+  "rows": [
+   {
+    "section": "Entry",
+    "precondition": "1. Signed in to a test MyEdit Business account\n2. Desktop browser, English UI, window wider than 1200 px",
+    "action": "1. Open the English MyEdit Business pricing page\n2. Look through the pricing feature list",
+    "expected": "Step 2: The list has a Product Beautifier entry",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1108-PRICING-ENTRY-B001"
+    ],
+    "fixtures": [],
+    "notes": "Do not use the Launcher as the entry",
+    "source": "TC-BIZPB-028-PRICING-SEO J1"
+   },
+   {
+    "section": "Entry",
+    "precondition": "The pricing page with the Product Beautifier entry is open (previous row)",
+    "action": "Click the Product Beautifier entry",
+    "expected": "The Product Beautifier SEO page of the same environment opens",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1108-PRICING-NAV-B001"
+    ],
+    "fixtures": [],
+    "notes": "The same tab or a new tab are both fine; the source requires neither",
+    "source": "TC-BIZPB-028-PRICING-SEO J2"
+   }
+  ]
+ }
+]

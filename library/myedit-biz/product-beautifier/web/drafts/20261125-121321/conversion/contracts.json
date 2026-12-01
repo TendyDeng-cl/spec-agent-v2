@@ -1,0 +1,2302 @@
+[
+ {
+  "id": "BIZ-PB-1030-S001-B001",
+  "rid": "R-001",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 1,
+  "node": "Launcher",
+  "node_id": "2108:9870",
+  "text_en": "The Launcher's Product category shows the Product Beautifier card."
+ },
+ {
+  "id": "BIZ-PB-1030-S001-B002",
+  "rid": "R-002",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 1,
+  "node": "Launcher",
+  "node_id": "2108:9870",
+  "text_en": "The Product Beautifier card subtitle is 「Turn a Phone Snapshot into a Catalogue Photo」."
+ },
+ {
+  "id": "BIZ-PB-1030-S001-B003",
+  "rid": "R-003",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 1,
+  "node": "Launcher",
+  "node_id": "2108:9870",
+  "text_en": "The Product Beautifier card shows a NEW badge; this source does not define when the badge expires."
+ },
+ {
+  "id": "BIZ-PB-1030-S002-B001",
+  "rid": "R-004",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "The Product Beautifier SEO entry page shows the 「Choose a file」 import button."
+ },
+ {
+  "id": "BIZ-PB-1030-S002-B002",
+  "rid": "R-005",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "The SEO entry page shows the supported formats JPG, PNG, GIF, WebP, BMP."
+ },
+ {
+  "id": "BIZ-PB-1030-S002-B004",
+  "rid": "R-006",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "The SEO entry page shows 「Try with an example」 and three example thumbnails."
+ },
+ {
+  "id": "BIZ-PB-1030-S002-B009",
+  "rid": "R-007",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "The SEO import area text is 「Drag and drop a photo file here to upload」."
+ },
+ {
+  "id": "BIZ-PB-1030-S003-B001",
+  "rid": "R-008",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 3,
+  "node": "Top Menu",
+  "node_id": "2108:9872",
+  "text_en": "When the top Product menu is expanded, the Product category includes a Product Beautifier item."
+ },
+ {
+  "id": "BIZ-PB-1030-S004-B001",
+  "rid": "R-009",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 4,
+  "node": "Aspect Ratio",
+  "node_id": "2090:5152",
+  "text_en": "The Aspect Ratio options are, in order: Original, 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9."
+ },
+ {
+  "id": "BIZ-PB-1030-S005-B001",
+  "rid": "R-010",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 5,
+  "node": "Resolution",
+  "node_id": "2090:5153",
+  "text_en": "Resolution offers three options: 1K, 2K, 4K."
+ },
+ {
+  "id": "BIZ-PB-1030-S005-B002",
+  "rid": "R-011",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 5,
+  "node": "Resolution",
+  "node_id": "2090:5153",
+  "text_en": "Each Resolution option shows the pixel size for the current Aspect Ratio; fixed ratios follow the RD table: 1:1: 1K 1024 × 1024 px, 2K 2048 × 2048 px, 4K 2880 × 2880 px; 2:3: 1K 832 × 1248 px, 2K 1664 × 2496 px, 4K 2336 × 3504 px; 3:2: 1K 1248 × 832 px, 2K 2496 × 1664 px, 4K 3504 × 2336 px; 3:4: 1K 864 × 1152 px, 2K 1728 × 2304 px, 4K 2448 × 3264 px; 4:3: 1K 1152 × 864 px, 2K 2304 × 1728 px, 4K 3264 × 2448 px; 9:16: 1K 720 × 1280 px, 2K 1440 × 2560 px, 4K 2160 × 3840 px; 16:9: 1K 1280 × 720 px, 2K 2560 × 1440 px, 4K 3840 × 2160 px. Original is calculated from the imported image's aspect ratio with the same resolution rules."
+ },
+ {
+  "id": "BIZ-PB-1030-S005-B003",
+  "rid": "R-012",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 5,
+  "node": "Resolution",
+  "node_id": "2090:5153",
+  "text_en": "With the 1:1 ratio stated by the source, the Resolution options show 1K (1024 × 1024 px), 2K (2048 × 2048 px), 4K (2880 × 2880 px); they must not be changed to 4096 × 4096."
+ },
+ {
+  "id": "BIZ-PB-1030-S006-B001",
+  "rid": "R-013",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "Background offers Original, a Custom colour 「+」 add entry and Preset swatches."
+ },
+ {
+  "id": "BIZ-PB-1104-COLOR-OPEN-B001",
+  "rid": "R-014",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "Clicking the Custom colour 「+」 in Background options opens a colour picker for choosing a colour."
+ },
+ {
+  "id": "BIZ-PB-1104-COLOR-ADD-B001",
+  "rid": "R-015",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "After a colour is chosen in the Custom colour picker and the selection is completed, a swatch for that custom background colour is added."
+ },
+ {
+  "id": "BIZ-PB-1030-S006-B004",
+  "rid": "R-016",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "After a Preset background colour is selected, that swatch shows a selected state."
+ },
+ {
+  "id": "BIZ-PB-1030-S007-B001",
+  "rid": "R-017",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After import, the Product Beautifier page offers two tabs: Edit and Recent Gen."
+ },
+ {
+  "id": "BIZ-PB-1030-S007-B002",
+  "rid": "R-018",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "On first entering the settings page after import, the Edit tab is selected."
+ },
+ {
+  "id": "BIZ-PB-1030-S007-B003",
+  "rid": "R-019",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The Edit tab provides the Aspect Ratio control."
+ },
+ {
+  "id": "BIZ-PB-1030-S007-B004",
+  "rid": "R-020",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The Edit tab provides the Resolution control."
+ },
+ {
+  "id": "BIZ-PB-1030-S007-B005",
+  "rid": "R-021",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The Edit tab provides the Background control."
+ },
+ {
+  "id": "BIZ-PB-1030-S007-B006",
+  "rid": "R-022",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The Edit tab provides the Additional Instructions (Optional) input field."
+ },
+ {
+  "id": "BIZ-PB-1030-S007-B007",
+  "rid": "R-023",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The initial Aspect Ratio shows Original."
+ },
+ {
+  "id": "BIZ-PB-1030-S007-B008",
+  "rid": "R-024",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "On first entering the settings page after import, Select resolution defaults to 2K; the pixel size follows the current Aspect Ratio and is not fixed to a square size."
+ },
+ {
+  "id": "BIZ-PB-1030-S007-B009",
+  "rid": "R-025",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "Background initially has Original selected."
+ },
+ {
+  "id": "BIZ-PB-1030-S007-B010",
+  "rid": "R-026",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "An empty Additional Instructions field shows the placeholder 「E.g. Show the product from the front, and add a soft shadow underneath.」."
+ },
+ {
+  "id": "BIZ-PB-1030-S007-B011",
+  "rid": "R-027",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "An empty Additional Instructions field shows the character count 0/800."
+ },
+ {
+  "id": "BIZ-PB-1030-S007-B012",
+  "rid": "R-028",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "A credit icon is shown next to the Generate button with the credits per generated image for the selected Resolution: 3 credits for 1K, 6 credits for 2K, 6 credits for 4K; it does not always show the 2 credits drawn in the Figma mock-up."
+ },
+ {
+  "id": "BIZ-PB-1030-S008-B001",
+  "rid": "R-029",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 8,
+  "node": "Additional Instructions",
+  "node_id": "2090:5394",
+  "text_en": "Additional Instructions is optional; the user can enter extra instructions for the adjustments they want in the generation."
+ },
+ {
+  "id": "BIZ-PB-1030-S008-B002",
+  "rid": "R-030",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 8,
+  "node": "Additional Instructions",
+  "node_id": "2090:5394",
+  "text_en": "Additional Instructions shows the character limit and the current character count."
+ },
+ {
+  "id": "BIZ-PB-1030-S008-B003",
+  "rid": "R-031",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 8,
+  "node": "Additional Instructions",
+  "node_id": "2090:5394",
+  "text_en": "Additional Instructions has a limit of 800 characters; input beyond the limit is truncated, keeping the first 800 characters."
+ },
+ {
+  "id": "BIZ-PB-1030-S008-B004",
+  "rid": "R-032",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 8,
+  "node": "Additional Instructions",
+  "node_id": "2090:5394",
+  "text_en": "The Clear all control of Additional Instructions clears the field."
+ },
+ {
+  "id": "BIZ-PB-1030-S012-B001",
+  "rid": "R-033",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 12,
+  "node": "User Flow - 無Additional Instructions - 1",
+  "node_id": "2093:9517",
+  "text_en": "After a valid image is imported, the Product Beautifier default settings page opens and the canvas shows the imported image."
+ },
+ {
+  "id": "BIZ-PB-1030-S014-B001",
+  "rid": "R-034",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 14,
+  "node": "User Flow - 無Additional Instructions - 3",
+  "node_id": "2093:9519",
+  "text_en": "After an image is imported, clicking Generate starts generation even when Additional Instructions is empty."
+ },
+ {
+  "id": "BIZ-PB-1030-S015-B001",
+  "rid": "R-035",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 15,
+  "node": "User Flow - 搭配Additional Instructions - 3",
+  "node_id": "2093:9524",
+  "text_en": "After Additional Instructions is entered, clicking Generate starts generation."
+ },
+ {
+  "id": "BIZ-PB-1030-S016-B001",
+  "rid": "R-036",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 16,
+  "node": "User Flow - 無Additional Instructions - 4",
+  "node_id": "2093:9520",
+  "text_en": "When generation starts, the page switches to the Recent Gen tab automatically."
+ },
+ {
+  "id": "BIZ-PB-1030-S016-B002",
+  "rid": "R-037",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 16,
+  "node": "User Flow - 無Additional Instructions - 4",
+  "node_id": "2093:9520",
+  "text_en": "During generation the left menu is disabled."
+ },
+ {
+  "id": "BIZ-PB-1030-S016-B003",
+  "rid": "R-038",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 16,
+  "node": "User Flow - 無Additional Instructions - 4",
+  "node_id": "2093:9520",
+  "text_en": "During generation the Replace image tool is disabled."
+ },
+ {
+  "id": "BIZ-PB-1030-S016-B004",
+  "rid": "R-039",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 16,
+  "node": "User Flow - 無Additional Instructions - 4",
+  "node_id": "2093:9520",
+  "text_en": "Product Beautifier shows no Undo control during generation."
+ },
+ {
+  "id": "BIZ-PB-1030-S016-B005",
+  "rid": "R-040",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 16,
+  "node": "User Flow - 無Additional Instructions - 4",
+  "node_id": "2093:9520",
+  "text_en": "Product Beautifier shows no Redo control during generation."
+ },
+ {
+  "id": "BIZ-PB-1030-S016-B006",
+  "rid": "R-041",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 16,
+  "node": "User Flow - 無Additional Instructions - 4",
+  "node_id": "2093:9520",
+  "text_en": "During generation the Open in Editor tool is disabled; this only covers the control's state inside Product Beautifier."
+ },
+ {
+  "id": "BIZ-PB-1030-S016-B007",
+  "rid": "R-042",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 16,
+  "node": "User Flow - 無Additional Instructions - 4",
+  "node_id": "2093:9520",
+  "text_en": "During generation the canvas shows 「Generating your images...」 and a percentage progress; 57% is an example value."
+ },
+ {
+  "id": "BIZ-PB-1030-S016-B008",
+  "rid": "R-043",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 16,
+  "node": "User Flow - 無Additional Instructions - 4",
+  "node_id": "2093:9520",
+  "text_en": "During generation, the position of the new result in Recent Gen shows a loading thumbnail."
+ },
+ {
+  "id": "BIZ-PB-1030-S018-B001",
+  "rid": "R-044",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 18,
+  "node": "User Flow - 無Additional Instructions - 5",
+  "node_id": "2093:9521",
+  "text_en": "After generation completes, Recent Gen shows the result thumbnail."
+ },
+ {
+  "id": "BIZ-PB-1030-S018-B002",
+  "rid": "R-045",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 18,
+  "node": "User Flow - 無Additional Instructions - 5",
+  "node_id": "2093:9521",
+  "text_en": "After generation completes, the canvas shows the selected generated result."
+ },
+ {
+  "id": "BIZ-PB-1030-S018-B003",
+  "rid": "R-046",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 18,
+  "node": "User Flow - 無Additional Instructions - 5",
+  "node_id": "2093:9521",
+  "text_en": "After generation completes, the Recent Gen result thumbnail shows a cloud-save icon."
+ },
+ {
+  "id": "BIZ-PB-1030-S018-B004",
+  "rid": "R-047",
+  "kind": "testable",
+  "section": "PM answer",
+  "doc": "pm-pm-cloud-position-20261113.md",
+  "text_en": "After Product Beautifier generation completes, the cloud-save icon on the Recent Gen result thumbnail is shown in the lower-right corner."
+ },
+ {
+  "id": "BIZ-PB-1030-S020-B001",
+  "rid": "R-048",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 20,
+  "node": "User Flow - 搭配Additional Instructions - 1",
+  "node_id": "2100:9584",
+  "text_en": "After generation completes, switching back to the Edit tab keeps the option settings used for the generation."
+ },
+ {
+  "id": "BIZ-PB-1030-S020-B002",
+  "rid": "R-049",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 20,
+  "node": "User Flow - 搭配Additional Instructions - 1",
+  "node_id": "2100:9584",
+  "text_en": "After generation completes, switching back to the Edit tab keeps the Additional Instructions content used for the generation."
+ },
+ {
+  "id": "BIZ-PB-1030-S020-B003",
+  "rid": "R-050",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 20,
+  "node": "User Flow - 搭配Additional Instructions - 1",
+  "node_id": "2100:9584",
+  "text_en": "After generation completes and the user returns to Edit, the settings can be changed and a new generation started."
+ },
+ {
+  "id": "BIZ-PB-1030-S020-B004",
+  "rid": "R-051",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 20,
+  "node": "User Flow - 搭配Additional Instructions - 1",
+  "node_id": "2100:9584",
+  "text_en": "After generation completes and the user returns to Edit, Additional Instructions can be changed and a new generation started."
+ },
+ {
+  "id": "BIZ-PB-1030-S020-B005",
+  "rid": "R-052",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 20,
+  "node": "User Flow - 搭配Additional Instructions - 1",
+  "node_id": "2100:9584",
+  "text_en": "Back on the Edit tab, the setting labels read 「Select an aspect ratio」, 「Select resolution」, 「Background options」 and 「Additional instructions (optional)」."
+ },
+ {
+  "id": "BIZ-PB-1030-S021-B001",
+  "rid": "R-053",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 21,
+  "node": "User Flow - 搭配Additional Instructions - 5",
+  "node_id": "2093:9522",
+  "text_en": "After another generation with Additional Instructions completes, Recent Gen shows thumbnails of both this result and the earlier results; the source does not define the maximum number kept."
+ },
+ {
+  "id": "BIZ-PB-1030-S022-B001",
+  "rid": "R-054",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 22,
+  "node": "My Generated Assets - 1",
+  "node_id": "2093:9527",
+  "text_en": "The Image category of My Generated Assets has a Product Beautifier folder."
+ },
+ {
+  "id": "BIZ-PB-1030-S023-B001",
+  "rid": "R-055",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 23,
+  "node": "My Generated Assets - 2",
+  "node_id": "2093:9528",
+  "text_en": "The Product Beautifier folder shows generated images as thumbnails, in the same style as other image tool folders."
+ },
+ {
+  "id": "BIZ-PB-1030-S023-B002",
+  "rid": "R-056",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 23,
+  "node": "My Generated Assets - 2",
+  "node_id": "2093:9528",
+  "text_en": "Clicking Create New in the Product Beautifier folder opens Product Beautifier in a new tab."
+ },
+ {
+  "id": "BIZ-PB-1030-S024-B001",
+  "rid": "R-057",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 24,
+  "node": "My Generated Assets - 3",
+  "node_id": "2093:9529",
+  "text_en": "The Product Beautifier result preview shows the tool name Product Beautifier."
+ },
+ {
+  "id": "BIZ-PB-1030-S024-B002",
+  "rid": "R-058",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 24,
+  "node": "My Generated Assets - 3",
+  "node_id": "2093:9529",
+  "text_en": "The Product Beautifier result preview shows the result's pixel size; 1704 × 2560 is an example, not a fixed output."
+ },
+ {
+  "id": "BIZ-PB-1030-S024-B003",
+  "rid": "R-059",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 24,
+  "node": "My Generated Assets - 3",
+  "node_id": "2093:9529",
+  "text_en": "The Product Beautifier result preview shows the result's date and time; 2026/10/12 17:00 is an example."
+ },
+ {
+  "id": "BIZ-PB-1030-S024-B004",
+  "rid": "R-060",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 24,
+  "node": "My Generated Assets - 3",
+  "node_id": "2093:9529",
+  "text_en": "The Product Beautifier result preview provides a Download control."
+ },
+ {
+  "id": "BIZ-PB-1030-S024-B005",
+  "rid": "R-061",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 24,
+  "node": "My Generated Assets - 3",
+  "node_id": "2093:9529",
+  "text_en": "Clicking Open in Editor in the Product Beautifier result preview opens Photo Editor in a new tab with the currently selected image loaded."
+ },
+ {
+  "id": "BIZ-PB-1030-S024-B006",
+  "rid": "R-062",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 24,
+  "node": "My Generated Assets - 3",
+  "node_id": "2093:9529",
+  "text_en": "The Product Beautifier result preview provides a delete control; this static screen does not define the delete confirmation or its result."
+ },
+ {
+  "id": "BIZ-PB-1030-S025-B001",
+  "rid": "R-063",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 25,
+  "node": "My Generated Assets - 4",
+  "node_id": "2093:9530",
+  "text_en": "With no assets, the Product Beautifier folder shows 「You don't have any assets here」."
+ },
+ {
+  "id": "BIZ-PB-1030-S025-B002",
+  "rid": "R-064",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 25,
+  "node": "My Generated Assets - 4",
+  "node_id": "2093:9530",
+  "text_en": "The empty Product Beautifier folder shows 「Click below to create your first design.」."
+ },
+ {
+  "id": "BIZ-PB-1030-S025-B003",
+  "rid": "R-065",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 25,
+  "node": "My Generated Assets - 4",
+  "node_id": "2093:9530",
+  "text_en": "Clicking Start New Design in the empty Product Beautifier folder opens the Product Beautifier tool page in a new tab."
+ },
+ {
+  "id": "BIZ-PB-1030-S026-B001",
+  "rid": "R-066",
+  "kind": "testable",
+  "section": "Recent Gen - Empty Status",
+  "slide": 26,
+  "node": "Recent Gen - Empty Status",
+  "node_id": "2160:3593",
+  "text_en": "With no generated results, Recent Gen shows 「Click “Generate” to create your own polished product images」."
+ },
+ {
+  "id": "BIZ-PB-1030-S027-B001",
+  "rid": "R-067",
+  "kind": "testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "Importing a file that is not JPG, JPEG, PNG, GIF, WebP or BMP shows Unsupported File Format; content 「Supported file formats: JPG, PNG, GIF, WebP, BMP. Try choosing another photo.」, CTA Got it."
+ },
+ {
+  "id": "BIZ-PB-1030-S027-B002",
+  "rid": "R-068",
+  "kind": "testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "Importing an image larger than 16384 × 16384 px shows Photo Resolution Not Supported; content 「Maximum image size: 16384 x 16384 pixels. Try choosing another photo.」, CTA Got it."
+ },
+ {
+  "id": "BIZ-PB-1030-S027-B003",
+  "rid": "R-069",
+  "kind": "testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "When the imported photo's width or height is below 300 px, the image is not imported and the 「Photo Resolution Not Supported」 dialog is shown with the body 「Minimum image size: 300 x 300 pixels. Try choosing a different photo.」 and the CTA 「Got it」."
+ },
+ {
+  "id": "BIZ-PB-1030-S027-B004",
+  "rid": "R-070",
+  "kind": "testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "When an animated GIF is imported, its first frame is used for generation; this rule comes from the note on item 1 of the Error Handling table."
+ },
+ {
+  "id": "BIZ-PB-1030-S028-B001",
+  "rid": "R-071",
+  "kind": "testable",
+  "section": "Other Behaviors",
+  "slide": 28,
+  "node": "Other Behaviors",
+  "node_id": "2166:3754",
+  "text_en": "On the Edit tab, the Compare button is disabled."
+ },
+ {
+  "id": "BIZ-PB-1030-S028-B002",
+  "rid": "R-072",
+  "kind": "testable",
+  "section": "Other Behaviors",
+  "slide": 28,
+  "node": "Other Behaviors",
+  "node_id": "2166:3754",
+  "text_en": "On the Recent Gen tab, Pan mode is always on."
+ },
+ {
+  "id": "BIZ-PB-1030-CREDIT-B001",
+  "rid": "R-073",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "Each Product Beautifier generation of one image (Quantity 1, Unit img) deducts credits by the selected Resolution: 3 credits for 1K, 6 credits for 2K, 6 credits for 4K."
+ },
+ {
+  "id": "BIZ-PB-1030-S002-B003",
+  "rid": "R-074",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "The maximum file size of a single image that can be imported into Product Beautifier is 50 MB."
+ },
+ {
+  "id": "BIZ-PB-1030-S027-B007",
+  "rid": "R-075",
+  "kind": "testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "Importing a single image file larger than 50 MB shows File Size Too Large; content 「The selected photo file exceeds the 50 MB file size limit. Try choosing a smaller photo file.」, CTA Got it."
+ },
+ {
+  "id": "BIZ-PB-1102-DOWNLOAD-B001",
+  "rid": "R-076",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 18,
+  "node": "User Flow - 無Additional Instructions - 5",
+  "node_id": "2093:9521",
+  "text_en": "When Download is clicked on the standalone Product Beautifier tool page to download the selected result, the full file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」; MMDDhhmmss is the month, day, hour, minute and second at the time of download (10 digits, no year); the original uploaded file's base name is not kept and no sequence number is added."
+ },
+ {
+  "id": "BIZ-PB-1102-DOWNLOAD-B002",
+  "rid": "R-077",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 18,
+  "node": "User Flow - 無Additional Instructions - 5",
+  "node_id": "2093:9521",
+  "text_en": "When Download is clicked on the standalone Product Beautifier tool page to download the selected result, the downloaded image's actual format is JPG (JPEG)."
+ },
+ {
+  "id": "BIZ-PB-1103-IMPORT-B001",
+  "rid": "R-078",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 1,
+  "node": "Launcher",
+  "node_id": "2108:9870",
+  "text_en": "Clicking the Product Beautifier card in the Launcher shows an import window titled 「Product Beautifier」 with an image upload area and example images; until an image is chosen, this does not count as having entered the tool's Edit page."
+ },
+ {
+  "id": "BIZ-PB-1103-IMPORT-B002",
+  "rid": "R-079",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 12,
+  "node": "User Flow - 無Additional Instructions - 1",
+  "node_id": "2093:9517",
+  "text_en": "Selecting an example image in the Product Beautifier Launcher import window opens the Product Beautifier tool page, and the Edit canvas shows the selected example image."
+ },
+ {
+  "id": "BIZ-PB-1103-IMPORT-B003",
+  "rid": "R-080",
+  "kind": "testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "When the image meets the other import limits, an image whose width and height are both within 300 to 16384 px (inclusive) can be imported into the Product Beautifier tool page."
+ },
+ {
+  "id": "BIZ-PB-1103-OUTPUT-B001",
+  "rid": "R-081",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 5,
+  "node": "Resolution",
+  "node_id": "2090:5153",
+  "text_en": "When a Product Beautifier result is generated and downloaded, the actual pixel width and height for a fixed Aspect Ratio are compared side by side with the RD fixed size table (the ef866d957d91 reply attached to the source); the actual UI values do not override the expectation. Original is calculated from the imported image's ratio; each side of the downloaded image must differ from the calculated expected size by less than 16 px, and the total pixel count must not exceed the cap of the selected Resolution: 1K 1,048,576, 2K 4,194,304, 4K 8,294,400."
+ },
+ {
+  "id": "BIZ-PB-1103-SUP-REPLACE-B001",
+  "rid": "R-082",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 16,
+  "node": "User Flow - 無Additional Instructions - 4",
+  "node_id": "2093:9520",
+  "text_en": "After Product Beautifier successfully imports another valid image through Replace Image, Recent Gen clears the results of the previous image."
+ },
+ {
+  "id": "BIZ-PB-1103-SUP-REPLACE-B002",
+  "rid": "R-083",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 23,
+  "node": "My Generated Assets - 2",
+  "node_id": "2093:9528",
+  "text_en": "After a successful Replace Image in Product Beautifier, results already saved to the cloud remain in the Product Beautifier folder of My Generated Assets."
+ },
+ {
+  "id": "BIZ-PB-1103-SUP-DOWNLOAD-B001",
+  "rid": "R-084",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "While the Product Beautifier tool page has no generated result, the Download button is disabled."
+ },
+ {
+  "id": "BIZ-PB-1103-SUP-DOWNLOAD-B002",
+  "rid": "R-085",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The Download button on the Product Beautifier tool page shows a No Watermark label."
+ },
+ {
+  "id": "BIZ-PB-1103-SUP-GATE-B001",
+  "rid": "R-086",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When signed out, clicking Generate on the Product Beautifier tool page with valid input opens the sign-in dialog and blocks this generation."
+ },
+ {
+  "id": "BIZ-PB-1103-SUP-GATE-B002",
+  "rid": "R-087",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When a signed-in Biz Pro user has fewer credits than this Product Beautifier generation costs, clicking Generate opens the buy-credits dialog and blocks this generation."
+ },
+ {
+  "id": "BIZ-PB-1103-SUP-GATE-B003",
+  "rid": "R-088",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When a signed-in user without Biz Pro has fewer credits than this Product Beautifier generation costs, clicking Generate opens the upgrade-plan dialog and blocks this generation."
+ },
+ {
+  "id": "BIZ-PB-1103-SUP-CONTINUE-B001",
+  "rid": "R-089",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 18,
+  "node": "User Flow - 無Additional Instructions - 5",
+  "node_id": "2093:9521",
+  "text_en": "The selected Product Beautifier result can be passed through Continue Editing to other tools that support continuing from an image, as that tool's input image."
+ },
+ {
+  "id": "BIZ-PB-1103-SUP-CONTINUE-B002",
+  "rid": "R-090",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 12,
+  "node": "User Flow - 無Additional Instructions - 1",
+  "node_id": "2093:9517",
+  "text_en": "Results from other tools can be passed through Continue Editing into Product Beautifier as its input image."
+ },
+ {
+  "id": "BIZ-PB-1103-SUP-CONTINUE-B003",
+  "rid": "R-091",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 18,
+  "node": "User Flow - 無Additional Instructions - 5",
+  "node_id": "2093:9521",
+  "text_en": "The selected Product Beautifier result can be passed to video tools that support image import (for example Image to Video) as the input image."
+ },
+ {
+  "id": "BIZ-PB-1103-SUP-CONTINUE-B004",
+  "rid": "R-092",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 18,
+  "node": "User Flow - 無Additional Instructions - 5",
+  "node_id": "2093:9521",
+  "text_en": "Product Beautifier's image continue-editing targets do not include tools that only accept a reference image and do not support continuing from an imported image."
+ },
+ {
+  "id": "BIZ-PB-1103-COLOR-B001",
+  "rid": "R-093",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "Product Beautifier's Background options provide five Preset swatches by default, with the colour codes #FFFFFF, #EAE0CF, #E5CAC7, #DBDBDB, #D4CDE5; this item does not specify their order."
+ },
+ {
+  "id": "BIZ-PB-1103-COLOR-B002",
+  "rid": "R-094",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "After a custom background colour is added in Product Beautifier, the custom swatch is shown before the Preset swatches; this item does not define a recently-used order among several custom colours."
+ },
+ {
+  "id": "BIZ-PB-1103-COLOR-B003",
+  "rid": "R-095",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "When the custom background colour picker is opened in Product Beautifier and closed without choosing or changing a colour, no custom swatch is added."
+ },
+ {
+  "id": "BIZ-PB-1103-COLOR-B004",
+  "rid": "R-096",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "After leaving the Product Beautifier tool and entering it again, the current selection in Background options resets to the default Original; whether previously added custom swatches are kept is governed by BIZ-PB-1117-COLOR-B008."
+ },
+ {
+  "id": "BIZ-PB-1117-COLOR-B001",
+  "rid": "R-097",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "After more than five custom background colours have been added in Product Beautifier, clicking Custom ＋ and completing a colour selection still adds a new custom swatch; the five Preset swatches are not a limit on custom colours."
+ },
+ {
+  "id": "BIZ-PB-1117-COLOR-B002",
+  "rid": "R-098",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "After more than five custom background colours have been added in Product Beautifier, Custom ＋ is still clickable and not disabled."
+ },
+ {
+  "id": "BIZ-PB-1117-COLOR-B003",
+  "rid": "R-099",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "While more than five custom background colours are added one after another in Product Beautifier, no 'limit reached' message or other custom colour count limit message appears."
+ },
+ {
+  "id": "BIZ-PB-1117-COLOR-B004",
+  "rid": "R-100",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "When the Product Beautifier Background options colour row overflows one row, left and right arrows for browsing the row are shown."
+ },
+ {
+  "id": "BIZ-PB-1117-COLOR-B005",
+  "rid": "R-101",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "When the Product Beautifier Background options colour row overflows one row, no horizontal scroll bar appears."
+ },
+ {
+  "id": "BIZ-PB-1117-COLOR-B006",
+  "rid": "R-102",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "When the Product Beautifier Background options colour row overflows one row, clicking the left and right arrows reveals swatches that were outside the visible area."
+ },
+ {
+  "id": "BIZ-PB-1117-COLOR-B007",
+  "rid": "R-103",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "A custom background swatch added in Product Beautifier is shown after Custom ＋; this item does not define the order among several custom colours or whether they sit directly next to ＋."
+ },
+ {
+  "id": "BIZ-PB-1117-COLOR-B008",
+  "rid": "R-104",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "After a custom background colour is added in Product Beautifier and the tool is left and entered again, the colour row returns to its default: previously added custom swatches are no longer shown, only Original, Custom ＋ and the five Preset swatches."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-REPLACE-B001",
+  "rid": "R-105",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After a new valid image is selected through Replace Image in Product Beautifier and the replacement completes, the Edit canvas shows the newly imported image."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-COMPARE-B001",
+  "rid": "R-106",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The tooltip of the Product Beautifier Compare icon is Compare before and after results."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-ZOOM-B001",
+  "rid": "R-107",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "Raising the zoom with the zoom slider in Product Beautifier enlarges the image in the viewer."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-ZOOM-B002",
+  "rid": "R-108",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "Lowering the zoom with the zoom slider in Product Beautifier shrinks the image in the viewer."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-ZOOM-B003",
+  "rid": "R-109",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The minimum zoom in Product Beautifier is 1× the Fit size; it cannot zoom out further."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-ZOOM-B004",
+  "rid": "R-110",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The maximum zoom in Product Beautifier is 10× the Fit size; it cannot zoom in further."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-ZOOM-B005",
+  "rid": "R-111",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "In Product Beautifier the mouse wheel zooms the image, centred on the cursor position."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-FIT-B001",
+  "rid": "R-112",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After zooming in on the image in Product Beautifier and pressing Fit, the image returns to the size that fits entirely in the viewer."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-FIT-B002",
+  "rid": "R-113",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After the browser window is resized, the Product Beautifier image returns to Fit size."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-PAN-B001",
+  "rid": "R-114",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The tooltip of the Product Beautifier Pan icon is Click and drag to pan."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-PAN-B002",
+  "rid": "R-115",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When a zoomed-in image is panned in Product Beautifier, it moves at most to the image edge and cannot be dragged past the image to expose extra blank space."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-PAN-B003",
+  "rid": "R-116",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When the image is smaller than the viewer, Product Beautifier keeps it centred and dragging to pan does not move it off-centre."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-EDITOR-B001",
+  "rid": "R-117",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When signed in, with the original image loaded and no result generated yet, clicking Open in Editor on the Product Beautifier tool page creates a new project in Photo Editor in a new tab with the original imported image loaded."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-EDITOR-B002",
+  "rid": "R-118",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When Product Beautifier opens the original image with Open in Editor before any result is generated, the original image passed to Photo Editor has no watermark."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-EDITOR-B003",
+  "rid": "R-119",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When Product Beautifier opens the original image with Open in Editor before any result is generated, no paid-style or watermark restriction dialog for generated results appears; sign-in is still required."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-EDITOR-B004",
+  "rid": "R-120",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When signed out, clicking Open in Editor in Product Beautifier shows the sign-in dialog and does not open a Photo Editor tab."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-EDITOR-B005",
+  "rid": "R-121",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When signed in with a completed result selected, clicking Open in Editor on the Product Beautifier tool page creates a new project in Photo Editor in a new tab with that selected result loaded."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-EDITOR-B006",
+  "rid": "R-122",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "Clicking Product Beautifier's Open in Editor again while the hand-off is in progress does not create extra duplicate tabs."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-EDITOR-B007",
+  "rid": "R-123",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After Open in Editor on the Product Beautifier tool page opens a new tab, the original tool page stays as it was."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-EDITOR-B008",
+  "rid": "R-124",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The tooltip of the Product Beautifier Open in Editor icon is Open in Editor."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-CREDITS-B001",
+  "rid": "R-125",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When signed in and Product Beautifier is in a usable editing state, the tool page shows the Get Credits button."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-CREDITS-B002",
+  "rid": "R-126",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "Clicking Get Credits on the Product Beautifier tool page opens the buy-credits dialog."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-CREDITS-B003",
+  "rid": "R-127",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "While the Product Beautifier tool is not ready yet, the Get Credits button cannot be used."
+ },
+ {
+  "id": "BIZ-PB-1108-LAUNCH-THUMB-B001",
+  "rid": "R-128",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 1,
+  "node": "Launcher",
+  "node_id": "2108:9870",
+  "text_en": "The static thumbnail of the Product Beautifier card in the Launcher must not duplicate any other tool card's thumbnail."
+ },
+ {
+  "id": "BIZ-PB-1108-ASSET-THUMB-B001",
+  "rid": "R-129",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 22,
+  "node": "My Generated Assets - 1",
+  "node_id": "2093:9527",
+  "text_en": "The cover thumbnail of the Product Beautifier album card in My Generated Assets must not duplicate any other tool album card's thumbnail."
+ },
+ {
+  "id": "BIZ-PB-1108-LAUNCH-VIDEO-B001",
+  "rid": "R-130",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 1,
+  "node": "Launcher",
+  "node_id": "2108:9870",
+  "text_en": "The intro video played on hover over the Product Beautifier card in the Launcher must not duplicate any other tool card's intro video."
+ },
+ {
+  "id": "BIZ-PB-1108-EXIF-PREVIEW-B001",
+  "rid": "R-131",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After a supported image with valid EXIF data is imported, the Product Beautifier preview shows the image correctly; when it has an Orientation tag, it is shown in that orientation with no extra rotation or mirroring."
+ },
+ {
+  "id": "BIZ-PB-1108-EXIF-GENERATE-B001",
+  "rid": "R-132",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 18,
+  "node": "User Flow - 無Additional Instructions - 5",
+  "node_id": "2093:9521",
+  "text_en": "After a supported image with valid EXIF data is imported into Product Beautifier, generation completes successfully."
+ },
+ {
+  "id": "BIZ-PB-1108-EXIF-DOWNLOAD-B001",
+  "rid": "R-133",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 18,
+  "node": "User Flow - 無Additional Instructions - 5",
+  "node_id": "2093:9521",
+  "text_en": "After Product Beautifier generation completes with an image with valid EXIF data, the selected result can be downloaded from the tool page."
+ },
+ {
+  "id": "BIZ-PB-1108-EXAMPLE-PREVIEW-B001",
+  "rid": "R-134",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "After a Try with an example image is clicked in the Product Beautifier import entry, the preview shows the selected example image correctly."
+ },
+ {
+  "id": "BIZ-PB-1108-EXAMPLE-GENERATE-B001",
+  "rid": "R-135",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 18,
+  "node": "User Flow - 無Additional Instructions - 5",
+  "node_id": "2093:9521",
+  "text_en": "After a Try with an example image is imported into Product Beautifier, generation completes successfully."
+ },
+ {
+  "id": "BIZ-PB-1108-EXAMPLE-DOWNLOAD-B001",
+  "rid": "R-136",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 18,
+  "node": "User Flow - 無Additional Instructions - 5",
+  "node_id": "2093:9521",
+  "text_en": "After Product Beautifier generation completes with a Try with an example image, the selected result can be downloaded from the tool page."
+ },
+ {
+  "id": "BIZ-PB-1108-RECENT-SELECTION-B001",
+  "rid": "R-137",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 20,
+  "node": "User Flow - 搭配Additional Instructions - 1",
+  "node_id": "2100:9584",
+  "text_en": "When Product Beautifier switches from Edit back to Recent Gen, the previously selected result stays selected."
+ },
+ {
+  "id": "BIZ-PB-1108-RECENT-CANVAS-B001",
+  "rid": "R-138",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 20,
+  "node": "User Flow - 搭配Additional Instructions - 1",
+  "node_id": "2100:9584",
+  "text_en": "When Product Beautifier switches from Edit back to Recent Gen, the canvas keeps showing the previously selected result."
+ },
+ {
+  "id": "BIZ-PB-1108-RECENT-REVEAL-B001",
+  "rid": "R-139",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 20,
+  "node": "User Flow - 搭配Additional Instructions - 1",
+  "node_id": "2100:9584",
+  "text_en": "When Product Beautifier switches from Edit back to Recent Gen and the previously selected result is outside the visible area of the list, the list scrolls automatically just far enough to show it in full, not further to centre it or put it at the top."
+ },
+ {
+  "id": "BIZ-PB-1108-RECENT-VISIBLE-B001",
+  "rid": "R-140",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 20,
+  "node": "User Flow - 搭配Additional Instructions - 1",
+  "node_id": "2100:9584",
+  "text_en": "When Product Beautifier switches from Edit back to Recent Gen and the previously selected result is already fully within the visible area of the list, the scroll position from before leaving is kept and the view does not jump."
+ },
+ {
+  "id": "BIZ-PB-1108-RECENT-NONE-B001",
+  "rid": "R-141",
+  "kind": "testable",
+  "section": "User Flow",
+  "slide": 20,
+  "node": "User Flow - 搭配Additional Instructions - 1",
+  "node_id": "2100:9584",
+  "text_en": "When Product Beautifier switches from Edit back to Recent Gen with no result selected, the list scroll position from before leaving is kept and does not return to the top."
+ },
+ {
+  "id": "BIZ-PB-1108-ASSET-PREVIEW-B001",
+  "rid": "R-142",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 24,
+  "node": "My Generated Assets - 3",
+  "node_id": "2093:9529",
+  "text_en": "After a generated result is clicked in the Product Beautifier album of My Generated Assets, the preview window shows the image of the selected result."
+ },
+ {
+  "id": "BIZ-PB-1108-PRICING-ENTRY-B001",
+  "rid": "R-143",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "The MyEdit Business pricing page provides a Product Beautifier entry."
+ },
+ {
+  "id": "BIZ-PB-1108-PRICING-NAV-B001",
+  "rid": "R-144",
+  "kind": "testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "Clicking the Product Beautifier entry on the MyEdit Business pricing page goes to the Product Beautifier SEO page of the same environment."
+ },
+ {
+  "id": "BIZ-PB-1108-ASSET-EDITOR-CONTROL-B001",
+  "rid": "R-145",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 24,
+  "node": "My Generated Assets - 3",
+  "node_id": "2093:9529",
+  "text_en": "The Product Beautifier result preview in My Generated Assets provides an Open in Editor control."
+ },
+ {
+  "id": "BIZ-PB-1108-ASSET-DOWNLOAD-B001",
+  "rid": "R-146",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 24,
+  "node": "My Generated Assets - 3",
+  "node_id": "2093:9529",
+  "text_en": "Clicking Download in the Product Beautifier result preview in My Generated Assets completes the file download of the selected result."
+ },
+ {
+  "id": "BIZ-PB-1108-ASSET-FILENAME-B001",
+  "rid": "R-147",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 24,
+  "node": "My Generated Assets - 3",
+  "node_id": "2093:9529",
+  "text_en": "When a Product Beautifier result is downloaded from My Generated Assets, the full file name is myedit_business_<current work name>.jpg; the work name currently displayed is used, a renamed work uses its new name, and the tool page's download time is not added."
+ },
+ {
+  "id": "BIZ-PB-1108-ASSET-FORMAT-B001",
+  "rid": "R-148",
+  "kind": "testable",
+  "section": "My Generated Assets",
+  "slide": 24,
+  "node": "My Generated Assets - 3",
+  "node_id": "2093:9529",
+  "text_en": "A Product Beautifier result downloaded from My Generated Assets is actually in JPEG (.jpg) format."
+ },
+ {
+  "id": "BIZ-PB-1108-PRESET-ORDER-B001",
+  "rid": "R-149",
+  "kind": "testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "The five Product Beautifier Preset swatches are, in order, #FFFFFF, #EAE0CF, #E5CAC7, #DBDBDB, #D4CDE5; this order covers only the Preset area, not Original, Custom + or custom colours."
+ },
+ {
+  "id": "BIZ-PB-1030-S027-B008",
+  "rid": "R-150",
+  "kind": "testable",
+  "section": "Error Handling",
+  "slide": 30,
+  "node": "Error Message Table",
+  "node_id": "2337:3721",
+  "text_en": "When Original is selected at the generation stage and the image's aspect ratio is outside 1:3 to 3:1, Unsupported Aspect Ratio is shown; content 「Supported aspect ratios: 1:3 ~ 3:1. Try choosing another photo.」, CTA Got it. API 1003 is the code the spec gives for this case; the dialog is not required to show the code."
+ },
+ {
+  "id": "BIZ-PB-1111-NOTICE-OPEN",
+  "rid": "R-151",
+  "kind": "testable",
+  "section": "Input Format / Notice",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When a photo is imported into Product Beautifier, an upload tips dialog titled 「Notice」 is shown."
+ },
+ {
+  "id": "BIZ-PB-1111-NOTICE-RECOMMENDED",
+  "rid": "R-152",
+  "kind": "testable",
+  "section": "Input Format / Notice",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The Recommended section of the Product Beautifier Notice shows 「For the best results, follow this advice:」 and lists, in order, Casual Snapshots, Clear Product View and Whole Product, each with one illustration."
+ },
+ {
+  "id": "BIZ-PB-1111-NOTICE-AVOID",
+  "rid": "R-153",
+  "kind": "testable",
+  "section": "Input Format / Notice",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The Avoid section of the Product Beautifier Notice shows 「Avoid the following:」 and lists, in order, Cropped Product, Wrinkled Clothes and Blurry Photo, each with one illustration."
+ },
+ {
+  "id": "BIZ-PB-1111-NOTICE-CHECKBOX",
+  "rid": "R-154",
+  "kind": "testable",
+  "section": "Input Format / Notice",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The Product Beautifier Notice provides a 「Don’t show again」 checkbox that can be checked."
+ },
+ {
+  "id": "BIZ-PB-1111-NOTICE-CLOSE",
+  "rid": "R-155",
+  "kind": "testable",
+  "section": "Input Format / Notice",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After 「Got It」 is clicked in the Product Beautifier Notice, the Notice closes."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-ENTRY",
+  "rid": "R-156",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "In Photo Editor, after an image is selected and AI Tools is opened, the side panel provides an entry of the same name that opens the Product Beautifier room."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-TABS",
+  "rid": "R-157",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The Product Beautifier room in Photo Editor provides the Edit and Recent Gen tabs."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-LABELS",
+  "rid": "R-158",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The Product Beautifier Edit setting labels in Photo Editor are, in order, 「Select an aspect ratio」, 「Select resolution」, 「Background options」, 「Additional instructions (optional)」."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-RATIO",
+  "rid": "R-159",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When the Product Beautifier room in Photo Editor is entered for the first time, the ratio defaults to Original."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-RESOLUTION",
+  "rid": "R-160",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When the Product Beautifier room in Photo Editor is entered for the first time, the resolution defaults to 2K."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-PLACEHOLDER",
+  "rid": "R-161",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The empty Additional instructions field of Product Beautifier in Photo Editor shows 「E.g. Show the product from the front, and add a soft shadow underneath.」."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-NO-UNDO",
+  "rid": "R-162",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The Product Beautifier room in Photo Editor shows no Undo control."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-NO-REDO",
+  "rid": "R-163",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The Product Beautifier room in Photo Editor shows no Redo control."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-GENERATING",
+  "rid": "R-164",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After generation starts in the Product Beautifier room in Photo Editor, 「Generating your image...」 is shown."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-AUTO-RECENT",
+  "rid": "R-165",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After generation starts in the Product Beautifier room in Photo Editor, the room switches to Recent Gen automatically."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-RETAIN-RATIO",
+  "rid": "R-166",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After generating with Product Beautifier in Photo Editor and switching back to Edit, the ratio keeps the option chosen when Generate was pressed."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-RETAIN-RESOLUTION",
+  "rid": "R-167",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After generating with Product Beautifier in Photo Editor and switching back to Edit, the resolution keeps the option chosen when Generate was pressed."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-RETAIN-PROMPT",
+  "rid": "R-168",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After generating with Product Beautifier in Photo Editor and switching back to Edit, Additional instructions keeps the content entered when Generate was pressed."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-SELECTION",
+  "rid": "R-169",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When Product Beautifier in Photo Editor switches from Edit back to Recent Gen, the previously selected result stays selected."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-CANVAS",
+  "rid": "R-170",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When Product Beautifier in Photo Editor switches from Edit back to Recent Gen, the canvas keeps showing the previously selected result."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-VISIBLE",
+  "rid": "R-171",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When Product Beautifier in Photo Editor switches from Edit back to Recent Gen and the selected result is fully visible, the list scroll position from before leaving is kept."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-REVEAL",
+  "rid": "R-172",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When Product Beautifier in Photo Editor switches from Edit back to Recent Gen and the selected result is outside the visible area, the list scrolls automatically just far enough to show it in full, without forcing it to the centre or the top."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-NONE",
+  "rid": "R-173",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When Product Beautifier in Photo Editor switches from Edit back to Recent Gen with no result selected, the list scroll position from before leaving is kept and does not return to the top."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-DONE",
+  "rid": "R-174",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "Selecting a completed result in the Product Beautifier room in Photo Editor and pressing Done applies the result to the Photo Editor main canvas."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-CLOUD",
+  "rid": "R-175",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "Results generated in the Product Beautifier room in Photo Editor are saved to the Product Beautifier folder of My Generated Assets."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-DISCARD-CLOUD",
+  "rid": "R-176",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After generation completes in the Product Beautifier room in Photo Editor and Discard is pressed to leave, the generated results remain in the Product Beautifier folder of My Generated Assets."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-BACKGROUND",
+  "rid": "R-177",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When the Product Beautifier room in Photo Editor is entered for the first time, Background options defaults to Original."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-RETAIN-BACKGROUND",
+  "rid": "R-178",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After generating with Product Beautifier in Photo Editor and switching back to Edit, Background options keeps the option chosen when Generate was pressed."
+ },
+ {
+  "id": "BIZ-PB-1111-PE-NO-CANCEL",
+  "rid": "R-179",
+  "kind": "testable",
+  "section": "Photo Editor User Flow",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The 「Generating your image...」 progress box of Product Beautifier in Photo Editor has no cancel button."
+ },
+ {
+  "id": "BIZ-PB-1111-ROOM-NO-UNDO",
+  "rid": "R-180",
+  "kind": "testable",
+  "section": "Input Format / Notice",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The standalone Product Beautifier tool room shows no Undo control before generation."
+ },
+ {
+  "id": "BIZ-PB-1111-ROOM-NO-REDO",
+  "rid": "R-181",
+  "kind": "testable",
+  "section": "Input Format / Notice",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The standalone Product Beautifier tool room shows no Redo control before generation."
+ },
+ {
+  "id": "BIZ-PB-1111-RESULT-NO-UNDO",
+  "rid": "R-182",
+  "kind": "testable",
+  "section": "Input Format / Notice",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The standalone Product Beautifier tool room shows no Undo control while it shows a completed result."
+ },
+ {
+  "id": "BIZ-PB-1111-RESULT-NO-REDO",
+  "rid": "R-183",
+  "kind": "testable",
+  "section": "Input Format / Notice",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "The standalone Product Beautifier tool room shows no Redo control while it shows a completed result."
+ },
+ {
+  "id": "BIZ-PB-1113-PE-DONE-POSITION",
+  "rid": "R-184",
+  "kind": "testable",
+  "section": "User Flow / Photo Editor 流程 / Done",
+  "doc": "pm-knowledge-center-20261111.md",
+  "text_en": "After a completed result is selected in the Product Beautifier room in Photo Editor and Done is pressed, the result replaces the original image and keeps the original image's position."
+ },
+ {
+  "id": "BIZ-PB-1113-PE-DONE-ANGLE",
+  "rid": "R-185",
+  "kind": "testable",
+  "section": "User Flow / Photo Editor 流程 / Done",
+  "doc": "pm-knowledge-center-20261111.md",
+  "text_en": "After a completed result is selected in the Product Beautifier room in Photo Editor and Done is pressed, the result keeps the original image's rotation angle."
+ },
+ {
+  "id": "BIZ-PB-1113-PE-DONE-LONG-SIDE",
+  "rid": "R-186",
+  "kind": "testable",
+  "section": "User Flow / Photo Editor 流程 / Done",
+  "doc": "pm-knowledge-center-20261111.md",
+  "text_en": "When a result generated in the Product Beautifier room in Photo Editor has a different aspect ratio from the original image, applying it with Done keeps the length of the original image's longer side."
+ },
+ {
+  "id": "BIZ-PB-1113-PE-CLOUD-POSITION",
+  "rid": "R-187",
+  "kind": "testable",
+  "section": "PM answer",
+  "doc": "pm-pm-cloud-position-20261113.md",
+  "text_en": "After generation completes in the Product Beautifier room in Photo Editor, the cloud-save icon on the Recent Gen result thumbnail is shown in the lower-right corner."
+ },
+ {
+  "id": "BIZ-PB-1113-COLOR-CAPACITY",
+  "rid": "R-188",
+  "kind": "testable",
+  "section": "Answer",
+  "doc": "pm-design-color-row-20261113.md",
+  "text_en": "During one use of the Product Beautifier tool, the user can add valid, distinct custom background colours one after another with no fixed limit; the number of colours never brings up a limit-reached message or disables ＋."
+ },
+ {
+  "id": "BIZ-PB-1113-COLOR-INSERT",
+  "rid": "R-189",
+  "kind": "testable",
+  "section": "Answer",
+  "doc": "pm-design-color-row-20261113.md",
+  "text_en": "After one custom background colour is added, the new colour is shown after ＋ in the Background options colour row."
+ },
+ {
+  "id": "BIZ-PB-1113-COLOR-OVERFLOW",
+  "rid": "R-190",
+  "kind": "testable",
+  "section": "Answer",
+  "doc": "pm-design-color-row-20261113.md",
+  "text_en": "When the Product Beautifier Background options colour row overflows one row, left and right arrows are provided for browsing and no horizontal scroll bar is shown."
+ },
+ {
+  "id": "BIZ-PB-1113-COLOR-NAV-LEFT",
+  "rid": "R-191",
+  "kind": "testable",
+  "section": "Answer",
+  "doc": "pm-design-color-row-20261113.md",
+  "text_en": "When the Background options colour row has hidden swatches to the left, clicking the left arrow reveals the swatches on the left and lets the user select them."
+ },
+ {
+  "id": "BIZ-PB-1113-COLOR-NAV-RIGHT",
+  "rid": "R-192",
+  "kind": "testable",
+  "section": "Answer",
+  "doc": "pm-design-color-row-20261113.md",
+  "text_en": "When the Background options colour row has hidden swatches to the right, clicking the right arrow reveals the swatches on the right and lets the user select them."
+ },
+ {
+  "id": "BIZ-PB-1113-COLOR-RESET",
+  "rid": "R-193",
+  "kind": "testable",
+  "section": "Answer",
+  "doc": "pm-design-color-row-20261113.md",
+  "text_en": "The next time Product Beautifier is entered after leaving it, the Background options colour row returns to default and does not keep the custom colours added before."
+ },
+ {
+  "id": "BIZ-PB-1113-COLOR-RESELECT",
+  "rid": "R-194",
+  "kind": "testable",
+  "section": "QA validation explicitly stated by Design",
+  "doc": "pm-design-color-row-20261113.md",
+  "text_en": "During one use of the Product Beautifier tool, custom background colours added successfully earlier can still be selected again in the colour row."
+ },
+ {
+  "id": "BIZ-PB-1116-LABELS",
+  "rid": "R-195",
+  "kind": "testable",
+  "section": "Input Format",
+  "doc": "pm-kc-product-beautifier-20261116.md",
+  "text_en": "The standalone Product Beautifier Edit shows the labels 「Select an aspect ratio」, 「Select resolution」, 「Background options」 and 「Additional instructions (optional)」."
+ },
+ {
+  "id": "BIZ-PB-1116-CUSTOM-ADD",
+  "rid": "R-196",
+  "kind": "testable",
+  "section": "Input Format",
+  "doc": "pm-kc-product-beautifier-20261116.md",
+  "text_en": "Product Beautifier: when different custom background colours are added one after another, each addition succeeds; there is no fixed limit."
+ },
+ {
+  "id": "BIZ-PB-1116-CUSTOM-PLUS",
+  "rid": "R-197",
+  "kind": "testable",
+  "section": "Input Format",
+  "doc": "pm-kc-product-beautifier-20261116.md",
+  "text_en": "Product Beautifier: after custom background colours are added one after another, + is still usable and no limit-reached message is shown."
+ },
+ {
+  "id": "BIZ-PB-1116-CUSTOM-POSITION",
+  "rid": "R-198",
+  "kind": "testable",
+  "section": "Input Format",
+  "doc": "pm-kc-product-beautifier-20261116.md",
+  "text_en": "Product Beautifier: an added custom background colour is shown after +."
+ },
+ {
+  "id": "BIZ-PB-1116-COLOR-RESET",
+  "rid": "R-199",
+  "kind": "testable",
+  "section": "Input Format",
+  "doc": "pm-kc-product-beautifier-20261116.md",
+  "text_en": "Product Beautifier: when the tool is left and entered again, the colour row returns to default and does not keep the custom colours added last time."
+ },
+ {
+  "id": "BIZ-PB-1116-CUSTOM-RESELECT",
+  "rid": "R-200",
+  "kind": "testable",
+  "section": "Input Format",
+  "doc": "pm-kc-product-beautifier-20261116.md",
+  "text_en": "Product Beautifier: after several different custom background colours are added one after another, the colours added earlier can still be selected again."
+ },
+ {
+  "id": "BIZ-PB-1030-S002-B005",
+  "rid": "R-201",
+  "kind": "human-testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "Product Beautifier's product processing description requires the product's shape to be preserved."
+ },
+ {
+  "id": "BIZ-PB-1030-S002-B006",
+  "rid": "R-202",
+  "kind": "human-testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "Product Beautifier's product processing description requires the product's proportions to be preserved."
+ },
+ {
+  "id": "BIZ-PB-1030-S002-B007",
+  "rid": "R-203",
+  "kind": "human-testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "Product Beautifier's product processing description requires the text on the product to be preserved."
+ },
+ {
+  "id": "BIZ-PB-1030-S002-B008",
+  "rid": "R-204",
+  "kind": "human-testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "Product Beautifier's product processing description requires the product's surface texture and appearance (finish) to be preserved."
+ },
+ {
+  "id": "BIZ-PB-1030-S002-B010",
+  "rid": "R-205",
+  "kind": "human-testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "Product beautification can clean dust and scuff marks off the product surface."
+ },
+ {
+  "id": "BIZ-PB-1030-S002-B011",
+  "rid": "R-206",
+  "kind": "human-testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "Product beautification gives the product a shot look with bright studio lighting."
+ },
+ {
+  "id": "BIZ-PB-1030-S002-B012",
+  "rid": "R-207",
+  "kind": "human-testable",
+  "section": "Entry",
+  "slide": 2,
+  "node": "SEO Page",
+  "node_id": "2108:9871",
+  "text_en": "The product shot look in the source SEO description includes a three-quarter view."
+ },
+ {
+  "id": "BIZ-PB-1030-S006-B002",
+  "rid": "R-208",
+  "kind": "human-testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "When the Original background is selected, the generated result keeps the original background scene."
+ },
+ {
+  "id": "BIZ-PB-1030-S006-B005",
+  "rid": "R-209",
+  "kind": "human-testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "When a solid background colour is chosen for generation, the output uses the specified background colour."
+ },
+ {
+  "id": "BIZ-PB-1030-S009-B001",
+  "rid": "R-210",
+  "kind": "human-testable",
+  "section": "Feature介紹",
+  "slide": 9,
+  "node": "隨手一拍就能做商品圖",
+  "node_id": "2106:9867",
+  "text_en": "The feature can turn a casually taken product photo into a more polished product image; the source Before/After is a quality reference, reproducing the same pixels is not required."
+ },
+ {
+  "id": "BIZ-PB-1030-S010-B001",
+  "rid": "R-211",
+  "kind": "human-testable",
+  "section": "Feature介紹",
+  "slide": 10,
+  "node": "新品圖整組換成成一致背景色",
+  "node_id": "2106:9868",
+  "text_en": "Different product photos can be generated as a series with consistent tones by choosing the same background colour; this use case does not create a batch upload requirement."
+ },
+ {
+  "id": "BIZ-PB-1030-S011-B001",
+  "rid": "R-212",
+  "kind": "human-testable",
+  "section": "Feature介紹",
+  "slide": 11,
+  "node": "保留原場景的前提下提升拍商品&拍攝質感",
+  "node_id": "2106:9869",
+  "text_en": "When the original scene is kept, the feature improves the product and the photographic quality."
+ },
+ {
+  "id": "BIZ-PB-1030-S021-B002",
+  "rid": "R-213",
+  "kind": "human-testable",
+  "section": "User Flow",
+  "slide": 21,
+  "node": "User Flow - 搭配Additional Instructions - 5",
+  "node_id": "2093:9522",
+  "text_en": "After the source example 「Add a little steam rising from the top of the mug.」 is entered and the image is generated, the result shows a little steam above the top of the mug."
+ },
+ {
+  "id": "BIZ-PB-SAFARI-COLOR-ARROW",
+  "rid": "R-214",
+  "kind": "safari-color-arrow-regression",
+  "section": "Background colors (RD eBug ruling)",
+  "doc": "RD answer to eBug MYB261116P0047 (2026-11-19) https://rdccwebengine.clt.gocyberlink.com/questions/36cefbc35e0e",
+  "text_en": "After adding a custom background color and scrolling the overflowing palette with the right arrow in macOS Safari, no stray swatch-colored line is visible beside the right arrow once scrolling stops."
+ },
+ {
+  "id": "BIZ-PB-1030-S006-B006",
+  "rid": "R-215",
+  "kind": "limitation-to-testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "The 10/15 note requires the colour code to be converted to RGB and sent to the API, and the API supports RGB or keeping the original background.",
+  "reason_en": "A stated request-data rule; UI-only evidence cannot prove the API payload, it needs authorized observation of the network requests."
+ },
+ {
+  "id": "BIZ-PB-1030-S027-B005",
+  "rid": "R-216",
+  "kind": "limitation-to-testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "GIF and BMP are converted by the AP before being sent to the API.",
+  "reason_en": "The note on table item 1 is a transfer-format rule; the UI alone cannot prove the AP conversion or the API input format."
+ },
+ {
+  "id": "BIZ-PB-1030-S027-B006",
+  "rid": "R-217",
+  "kind": "limitation-to-testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "When the network drops at any stage and the server cannot be reached, Connection Error is shown; content 「Could not link to server. Check your network connection and then try again.」, CTA Got it.",
+  "reason_en": "Needs a controllable network failure and recovery; no safe, reproducible way to control this for evidence has been set up yet."
+ },
+ {
+  "id": "BIZ-PB-1030-EH-R006",
+  "rid": "R-218",
+  "kind": "limitation-to-testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "At the generation stage, when content moderation blocks the request (API 1004), 「Unable to Generate Result」 is shown; the base message is 「Your image or prompt may have triggered certain system restrictions. Try choosing another photo or rephrasing your prompt.」, CTA Got it. Refunds and whether a refund sentence is added are a separate open question; this item does not presume a refund outcome.",
+  "reason_en": "Needs a controllable API error response or a reproducible backend precondition; the current UI evidence has no reliable way to trigger it."
+ },
+ {
+  "id": "BIZ-PB-1030-EH-R007",
+  "rid": "R-219",
+  "kind": "limitation-to-testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "At the generation stage, when the backend rate limit is hit (API 2001), 「Temporary Server Overload」 is shown; the base message is 「We couldn’t generate your image due to a temporary server overload. Please try again in a few minutes.」, CTA Cancel / Retry. Refunds and whether a refund sentence is added are a separate open question; this item does not presume a refund outcome.",
+  "reason_en": "Needs a controllable API error response or a reproducible backend precondition; the current UI evidence has no reliable way to trigger it."
+ },
+ {
+  "id": "BIZ-PB-1030-EH-R008",
+  "rid": "R-220",
+  "kind": "limitation-to-testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "At the generation stage, on a backend or unknown error (API 2002, 2003, 3001, and 1001, 1002, which should not occur in the normal flow), 「Generation Failed to Complete」 is shown; the base message is 「We couldn’t complete the generation with the current image. Try choosing another photo.」, CTA Got it. Refunds and whether a refund sentence is added are a separate open question; this item does not presume a refund outcome.",
+  "reason_en": "Needs a controllable API error response or a reproducible backend precondition; the current UI evidence has no reliable way to trigger it."
+ },
+ {
+  "id": "BIZ-PB-1030-EH-R009",
+  "rid": "R-221",
+  "kind": "limitation-to-testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "At the generation stage, when the AP receives a blank image, 「Generation Failed to Complete」 is shown; the base message is 「The image failed to generate. Try generating again.」, CTA Got it.",
+  "reason_en": "Needs a controllable blank generation response; there is no reliable way to trigger it without altering product behaviour."
+ },
+ {
+  "id": "BIZ-PB-1103-SUP-REGENERATE-B001",
+  "rid": "R-222",
+  "kind": "limitation-to-testable",
+  "section": "User Flow",
+  "slide": 20,
+  "node": "User Flow - 搭配Additional Instructions - 1",
+  "node_id": "2100:9584",
+  "text_en": "When Product Beautifier generates again on the same imported image, it always uses the original imported image as the base and never builds on a previous generated result.",
+  "reason_en": "The spec is clear, but image similarity in the UI alone cannot prove the actual generation input. It needs authorized request or server-side evidence that ties the original image to the source of each submission; the current web evidence collector does not track this input."
+ },
+ {
+  "id": "BIZ-PB-1030-S006-B007",
+  "rid": "R-223",
+  "kind": "not-testable",
+  "section": "Default Page",
+  "slide": 6,
+  "node": "Background",
+  "node_id": "2090:5154",
+  "text_en": "The 「10/15 update」 in the Background note is an update marker.",
+  "reason_en": "An update date is not product behaviour."
+ },
+ {
+  "id": "BIZ-PB-1030-S027-B009",
+  "rid": "R-224",
+  "kind": "not-testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "The refunds and refund wording of Error Handling items 6*, 7* and 8* are still to be confirmed.",
+  "reason_en": "The refund and the refund sentence of 6*, 7* and 8* are explicitly TBD; they map to three open questions: OQ-BIZ-PB-EH-REFUND-006 / 007 / 008."
+ },
+ {
+  "id": "BIZ-PB-1030-S027-B010",
+  "rid": "R-225",
+  "kind": "not-testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "Error Handling item 7-1* candidate: when API 2001 still fails after 5 Retries, Generation Failed to Complete is shown; content 「We couldn’t generate your image due to server issues. Please try again in a few minutes.」, CTA Got it. The limit of 5 and the title await RD confirmation and are not a firm expected result.",
+  "reason_en": "See OQ-BIZ-PB-EH-RETRY-LIMIT and OQ-BIZ-PB-EH-RETRY-TITLE."
+ },
+ {
+  "id": "BIZ-PB-1030-S027-B011",
+  "rid": "R-226",
+  "kind": "not-testable",
+  "section": "Error Handling",
+  "slide": 27,
+  "node": "Error Handling",
+  "node_id": "2113:9873",
+  "text_en": "In Error Handling, an asterisk marks a generation-stage API error (API code in brackets); TBD marks items still to be confirmed. The asterisk itself does not mean the whole row is unconfirmed.",
+  "reason_en": "A legend for source marks, not product behaviour; corrects an earlier over-reading that excluded every starred row entirely."
+ },
+ {
+  "id": "BIZ-PB-1030-S029-B001",
+  "rid": "R-227",
+  "kind": "not-testable",
+  "section": "Feature介紹",
+  "slide": 29,
+  "node": "Feature introduction",
+  "node_id": "2077:4732",
+  "text_en": "Product Beautifier: Transform casual product photos into polished product images.",
+  "reason_en": "Feature introduction title; the specific UI and quality requirements are classified separately."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-HISTORY-B001",
+  "rid": "R-228",
+  "kind": "not-testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "Product Beautifier's Undo can go back to the previous valid image step in the continue-editing history, including the previous tool's result.",
+  "reason_en": "On 2026-11-11 PM confirmed that the spec explicitly shows no Undo/Redo at all in the standalone tool room; this old history behaviour is superseded and no longer a current product requirement. Original text kept for traceability."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-HISTORY-B002",
+  "rid": "R-229",
+  "kind": "not-testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "After an Undo in Product Beautifier, when no new edit has been made and a redo step exists, Redo restores the image step just undone.",
+  "reason_en": "On 2026-11-11 PM confirmed that the spec explicitly shows no Undo/Redo at all in the standalone tool room; this old history behaviour is superseded and no longer a current product requirement. Original text kept for traceability."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-HISTORY-B003",
+  "rid": "R-230",
+  "kind": "not-testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When Product Beautifier makes a new edit at an intermediate history step after an Undo, the later Redo steps of the original branch are cleared.",
+  "reason_en": "On 2026-11-11 PM confirmed that the spec explicitly shows no Undo/Redo at all in the standalone tool room; this old history behaviour is superseded and no longer a current product requirement. Original text kept for traceability."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-HISTORY-L001",
+  "rid": "R-231",
+  "kind": "not-testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "If the previous tool's history image reached by Product Beautifier's Undo does not meet the current tool's format or size limits, the tool stays at the current step and does not go back to that image.",
+  "reason_en": "On 2026-11-11 PM confirmed that the spec explicitly removes Undo/Redo from the standalone tool room. This old history branch is no longer a current expectation; original text kept for traceability."
+ },
+ {
+  "id": "BIZ-PB-1103-VIEW-HISTORY-L002",
+  "rid": "R-232",
+  "kind": "not-testable",
+  "section": "Default Page",
+  "slide": 7,
+  "node": "Default Page",
+  "node_id": "2090:5151",
+  "text_en": "When Product Beautifier's Undo loads a previous tool's history image that can be scaled down to the limit, it first scales the image down to the current tool's applicable limit and then loads it.",
+  "reason_en": "On 2026-11-11 PM confirmed that the spec explicitly removes Undo/Redo from the standalone tool room. This old history branch is no longer a current expectation; original text kept for traceability."
+ }
+]

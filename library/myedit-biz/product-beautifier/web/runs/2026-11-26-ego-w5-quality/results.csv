@@ -1,0 +1,24 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Recorded At
+TC-194,W5,W5-a,,Manual quality review,"1. Note the source mug's details: outline, handle, proportions, the PB MUG 42 text, ceramic finish, five dust spots, two scratches, and the coffee pot, sugar jar and table behind it
+2. Compare R1 with the source item by item","Step 2: The product's shape is kept
+Step 2: The product's proportions are kept
+Step 2: The text on the product (PB MUG 42) is kept
+Step 2: The product's surface finish is kept
+Step 2: Dust and wear marks on the product are cleaned up
+Step 2: The product looks shot under bright studio lighting
+Step 2: The product shot includes a three-quarter view, as the source SEO text describes
+Step 2: With 「Original」 background, the original background scene (coffee pot, sugar jar, table) is kept
+Step 2: The casual product photo is improved into a more polished product image (the source Before/After is a quality reference, not a pixel match)
+Step 2: With the original scene kept, the product and photo quality are improved",Inconclusive,,"Agent judgment, rebuilt fixture. R1 = today's W1-d TC-093 result (1:1 1K Original, no instructions), downloads myedit_business_product_beautifier_1126110647.jpg, 1024 x 1024. Met: shape, proportions, 「PB MUG 42」 text, matte ceramic finish, original scene (kettle/coffee pot, sugar jar, plant, towel, granite counter) kept. Not judgeable/weak: the 4 white dots and 2 dashes stay in the same layout, but in the rebuilt fixture they read as printed marks, not dust or scratches; lighting stays soft kitchen light, not clearly bright studio; view is near-frontal, not a three-quarter view; polish only slight. Needs a human with the original fixture.",screenshots/TC-194-R1.jpg,2026-11-26T04:36:54.626Z
+TC-195,W5,W5-a,,Manual quality review,Compare R2 with the source image and its settings,"The background uses the chosen colour #E1D5C6 (normal light and shade differences are fine; not every pixel must equal the RGB value)
+A little steam rises from the top of the mug, as asked by 「Add a little steam rising from the top of the mug.」",Pass,,"Agent judgment, rebuilt fixture. R2 = today's W1-d TC-095/096 result (1:1 2K, background #E1D5C6, steam.txt instructions as in the fixture 「Add soft steam rising above the hot coffee mug.」), downloads myedit_business_product_beautifier_1126110856.jpg, 2048 x 2048. Background is a plain warm beige matching #E1D5C6 by eye (pixel sampling tool not available on this PC), with normal soft shading; a little white steam rises from the coffee at the top of the mug. Note: fixture steam text differs from the row's quoted sentence.",screenshots/TC-195-R2.jpg,2026-11-26T04:36:54.890Z
+TC-196,W5,W5-a,,Manual quality review,"1. In the Launcher, click the 「Product Beautifier」 card
+2. Upload cosmetic-original.png with 「Choose a File」
+3. Set 「Select an aspect ratio」 to 「1:1」
+4. Set 「Select resolution」 to 「2K」
+5. Set the Custom background to #E1D5C6
+6. Leave 「Additional instructions」 empty
+7. Click 「Generate」 once
+8. When the result appears, click 「Download」 once
+9. Compare the cosmetic result with R2 (orange mug)","Step 9: The cosmetic result uses the chosen background colour #E1D5C6
+Step 9: The cosmetic result and R2 share a consistent background colour as a product series, while each stays a recognisably different product",Pass,,"Agent judgment, rebuilt fixture. Launcher > Product Beautifier, cosmetic-original.png set on the import input, 「1:1」, 「2K (2048 × 2048 px)」, custom colour E1D5C6 entered in the colour picker HEX field (new swatch E1D5C6 selected), instructions empty, Generate 6, one generation 27.1 s; 「Download」 once: myedit_business_product_beautifier_1126123634.jpg (2048 x 2048). Result: HANDMADE SOAP bar in kraft band on a plain warm beige background matching #E1D5C6 by eye; same background tone as R2 (orange mug) so the two read as one product series, each clearly a different product.",screenshots/TC-196-result.jpg,2026-11-26T04:36:55.235Z

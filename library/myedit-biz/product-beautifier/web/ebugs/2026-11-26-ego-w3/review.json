@@ -1,0 +1,6 @@
+{
+  "trNote": "Deduped against the 2026-11-25 filings (MYB261124P0002–P0005); TC-187 and TC-193 cited, only TC-190/191 is drafted (2026-11-25 ISS-PBW3-2, never filed). Version 1.11.0 assumed; confirm the build before filing.",
+  "lede": "Web run in ego-lite (Chromium) on business-demo.myedit.online; the Device line names the PC and browser.",
+  "why": { "ISS-PBW3E-1": "The rule keeps the scroll position or scrolls just enough; the list always resets to the top." },
+  "related": { "ISS-PBW3E-1": "MYB261124P0003 is the same reset on the standalone tool page; the reviewer may merge." }
+}

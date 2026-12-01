@@ -1,0 +1,106 @@
+{
+  "recheck": "Product Beautifier (MyEdit Biz web) bug recheck, 4 bugs",
+  "site": "https://business-demo.myedit.online",
+  "browser": "Chrome 157 via Claude in Chrome, Windows 11 Pro 10.0.26300; CSS viewport 1920x911 (tool page) / 1920x855 (Photo Editor); screenshots 1568x744 / 1568x698",
+  "account": "tendy_deng@cyberlink.com, Pro Plan Active (avatar menu at start and end); stayed signed in",
+  "window_utc": ["2026-11-25T11:05:24Z", "2026-11-25T11:26:32Z"],
+  "credits": {
+    "start": 95177,
+    "after_pbw04": 95177,
+    "after_14_generations": 95135,
+    "end": 95132,
+    "used": 45,
+    "breakdown": "ISS-PBW-4: 2 failed submissions, 0; ISS-PBW-5 setup: 14 x PB 1K 1:1 = 42; ISS-PBW3-1/3-3: 1 x PB 2:3 1K in Photo Editor = 3; no outside change",
+    "start_screenshot": "screenshots/_recheck_start_credits.jpg",
+    "end_screenshot": "screenshots/_recheck_end_credits.jpg"
+  },
+  "bugs": {
+    "ISS-PBW-4": {
+      "verdict": "CONFIRMED",
+      "reproduce": "2/2",
+      "time_utc": {
+        "wide_generate": "2026-11-25T11:07:00Z",
+        "wide_warning": "2026-11-25T11:07:10Z",
+        "tall_generate": "2026-11-25T11:09:21Z",
+        "tall_warning": "2026-11-25T11:09:33Z"
+      },
+      "steps": "Launcher > Product > Product Beautifier card > Choose a file (3253x734.jpg; then 734x3253.jpg in a fresh tool visit) > Original kept > 1K selected (「1K (2144 × 480 px)」 / 「1K (480 × 2144 px)」) > Generate 3",
+      "on_screen": ["Generating your image... 22%", "Warning", "Could not link to server. Check your network connection and then try again.", "OK"],
+      "console": "TASK_POLLING_ERROR after about 5.15 s of polling (5153.7 ms and 5172.4 ms); apiConfig params resolution 1k, aspect_ratio original, total_credit 3; see 1.11.0_pbw04_console_recheck.txt",
+      "credits": "95177 before and after both attempts: 0 charged",
+      "recent_gen": "stays empty (「Click “Generate” to create your own polished product images」)",
+      "positive_control": "navigator.onLine true; fetch('/en/home') from the same page returned 200 at 11:07:30Z; the source upload and task creation succeeded (the task was polled); 14 1K generations of mug-dust-label.png on the same network 11:11:49-11:18:47Z all succeeded (ISS-PBW-5 setup), and the Photo Editor generation at 11:25 succeeded",
+      "expected": "「Unsupported Aspect Ratio」 dialog (Figma Error Message Table 2337:3721, row 5)",
+      "screenshots": [
+        {"file": "screenshots/1.11.0_pbw04_wide_warning_recheck.jpg", "bytes": 36214},
+        {"file": "screenshots/1.11.0_pbw04_tall_warning_recheck.jpg", "bytes": 28050}
+      ],
+      "log": {"file": "1.11.0_pbw04_console_recheck.txt", "bytes": 1684},
+      "recording": {"file": "recordings/1.11.0_pbw04_repro.mp4", "bytes": 776951, "duration_s": 51.0, "size": "1568x744", "covers": "both attempts (wide and tall), Launcher to Warning; source GIF recordings/1.11.0_pbw04_repro.gif (6945247 B)"}
+    },
+    "ISS-PBW-5": {
+      "verdict": "CONFIRMED",
+      "reproduce": "2/2 (hidden case and visible case)",
+      "time_utc": {"trial_A": "2026-11-25T11:19:44Z-11:20:35Z", "trial_B": "2026-11-25T11:21:19Z-11:21:42Z"},
+      "setup": "mug-dust-label.png, Original, 1K (1024 x 1024 px), 14 generations 11:11:49-11:18:47Z (24.1-31.4 s each, none failed). Recent Gen list (.css-whze5b): 14 results in a 2 x 7 grid, scrollHeight 1185, clientHeight 710 (475 px overflow), list box y 117-827 (CSS px). S = item 11 (row 6, left column), rect y 968-1119 at scrollTop 0. Window not resized.",
+      "trial_A_hidden": {
+        "selected": {"scrollTop": 475, "S": [493, 644], "visible": "fully"},
+        "before_edit": {"scrollTop": 0, "S": [968, 1119], "visible": "hidden"},
+        "after_return_at_0_100_300_800_2000_5000_10000_ms": {"scrollTop": 0, "S": [968, 1119], "visible": "hidden"},
+        "expected_minimal_scroll": 292,
+        "selection_kept": true
+      },
+      "trial_B_visible": {
+        "before_edit": {"scrollTop": 300, "S": [668, 819], "visible": "fully"},
+        "after_return_at_0_100_300_800_2000_5000_10000_ms": {"scrollTop": 0, "S": [968, 1119], "visible": "hidden"},
+        "jump_px": 300,
+        "selection_kept": true
+      },
+      "on_screen": "「Recent Gen」 tab with the first rows; selected result 11 off-screen below",
+      "screenshots": [
+        {"file": "screenshots/1.11.0_pbw05_before_edit_recheck.jpg", "bytes": 116885, "note": "trial A before Edit (list at top, S hidden); byte-identical to both after-return shots (view unchanged)"},
+        {"file": "screenshots/1.11.0_pbw05_s_hidden_after_return_recheck.jpg", "bytes": 116885},
+        {"file": "screenshots/1.11.0_pbw05_visible_before_edit_recheck.jpg", "bytes": 56158, "note": "trial B before Edit, scrollTop 300, S bordered at the bottom (0.6 scale)"},
+        {"file": "screenshots/1.11.0_pbw05_visible_after_return_recheck.jpg", "bytes": 116885}
+      ],
+      "recording": {"file": "recordings/1.11.0_pbw05_repro.mp4", "bytes": 597957, "duration_s": 23.7, "size": "1568x744", "covers": "trials A and B on the 14-result list (generations cut); source GIF recordings/1.11.0_pbw05_repro.gif (10528492 B)"},
+      "credits": "42 (14 x 3)"
+    },
+    "ISS-PBW3-1": {
+      "verdict": "CONFIRMED",
+      "reproduce": "1/1",
+      "time_utc": {"open_in_editor": "2026-11-25T11:23:30Z", "generate": "2026-11-25T11:25:02Z", "done": "2026-11-25T11:25:42Z"},
+      "steps": "Tool page with mug-dust-label.png (before any generation) > 「Open in Editor」 (new tab, new project 20261125-3, 1200 x 1200) > drag the layer up-left > drag the rotate handle (snapped to 30°) > 「AI Tools」 > 「Product Beautifier」 > 2:3 > 「1K (832 × 1248 px)」 > Generate 3 > wait > 「Done」",
+      "measurement_source": "editor canvas objects (the app's canvas wrapper found via React hook state from #backgroundCanvas, getObjects()); project 1200 x 1200; zoom 0.5675 unchanged",
+      "initial": {"cx": 600, "cy": 600, "angle": 0, "w": 1200, "h": 1200, "scale": 1},
+      "before_done": {"cx": 362.11, "cy": 427.31, "angle": 30, "w": 1200, "h": 1200, "scale": 1, "long_side": 1200},
+      "after_done": {"cx": 600, "cy": 600, "angle": 30, "w": 832, "h": 1248, "scale": 1.0096, "display": "840 x 1260", "long_side": 1260},
+      "on_screen": "result applied at the project centre, rotated 30°, larger than the original layer",
+      "expected": "position and angle kept, longer side kept (1200)",
+      "screenshots": [
+        {"file": "screenshots/1.11.0_pbw3_01_before_done_rotated_recheck.jpg", "bytes": 56708, "note": "layer dragged and rotated, before AI Tools (0.6 scale)"},
+        {"file": "screenshots/1.11.0_pbw3_01_result_before_done_recheck.jpg", "bytes": 69644},
+        {"file": "screenshots/1.11.0_pbw3_01_after_done_recheck.jpg", "bytes": 94547}
+      ],
+      "recording": {"file": "recordings/1.11.0_pbw3_01_repro.mp4", "bytes": 590829, "duration_s": 32.4, "size": "1568x698", "covers": "drag, rotate, AI Tools, 2:3 1K, Generate, progress text, result, Done (one journey with ISS-PBW3-3); source GIF recordings/1.11.0_pbw3_01_repro.gif (9169705 B)"},
+      "project_left": "20261125-3 (/en/solutions/online-image-editor/edit/c1dc58a1-7663-4bba-83b3-30459120fb1b), cloud project made by Open in Editor; left as is, not renamed or deleted",
+      "credits": "3"
+    },
+    "ISS-PBW3-3": {
+      "verdict": "CONFIRMED",
+      "reproduce": "1/1 (every sampled string plural)",
+      "time_utc": {"0%": "2026-11-25T11:25:02.687Z", "20% screenshot": "2026-11-25T11:25:04Z", "100%": "2026-11-25T11:25:23.636Z"},
+      "on_screen": ["Generating your images... 0%", "Generating your images... 20%", "Generating your images... 100%"],
+      "measurement": "page text sampled every 200 ms through the generation: 33 distinct strings, all 「Generating your images... N%」, none singular",
+      "expected": "「Generating your image...」 (MYB261112P0012)",
+      "screenshots": [{"file": "screenshots/1.11.0_pbw3_03_generating_text_recheck.jpg", "bytes": 58115}],
+      "recording": {"file": "recordings/1.11.0_pbw3_03_repro.mp4", "bytes": 590829, "duration_s": 32.4, "size": "1568x698", "covers": "copy of 1.11.0_pbw3_01_repro.mp4 (one journey); its progress frames show the plural text"},
+      "credits": "0 extra (same generation as ISS-PBW3-1)"
+    }
+  },
+  "notes": [
+    "The tool page's Replace Image icon opened 「Allow Data Processing for Better Experience」; closed with its x, not ticked.",
+    "Both own tabs left via logo > 「Do you want to leave the room?」 > 「Leave」 and closed; tab 812829806 untouched.",
+    "15 new Product Beautifier assets in My Generated Assets (14 x 1K 1:1, 1 x 2:3 1K); nothing renamed or deleted; nothing filed or commented."
+  ]
+}

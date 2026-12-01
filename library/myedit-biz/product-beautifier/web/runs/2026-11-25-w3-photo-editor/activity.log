@@ -1,0 +1,39 @@
+2026-11-25T09:54:47.158Z run-log set TC-185 Pass
+2026-11-25T09:56:34.346Z run-log set TC-186 Pass
+2026-11-25T09:58:25.127Z run-log set TC-187 Fail
+2026-11-25T09:58:25.242Z run-log set TC-188 Pass
+2026-11-25T10:04:01.647Z run-log set TC-189 Pass
+2026-11-25T10:04:25.362Z run-log set TC-190 Fail
+2026-11-25T10:04:57.228Z run-log set TC-191 Fail
+2026-11-25T10:05:26.457Z run-log set TC-192 Blocked
+2026-11-25T10:06:00.158Z run-log set TC-193 Fail
+2026-11-25T10:09:30.701Z run-log set TC-183 Pass
+2026-11-25T10:10:25.146Z run-log set TC-200 Pass
+2026-11-25T10:11:05.466Z run-log set TC-201 Pass
+2026-11-25T09:52:54.991Z file screenshots\_W3-a-start.jpg
+2026-11-25T09:53:27.939Z file screenshots\TC-185-1.jpg
+2026-11-25T09:54:47.006Z file screenshots\TC-185-2.jpg
+2026-11-25T09:54:47.035Z file screenshots\TC-185-3.jpg
+2026-11-25T09:56:34.211Z file screenshots\TC-186-1.jpg
+2026-11-25T09:56:34.239Z file screenshots\TC-186-2.jpg
+2026-11-25T09:58:24.965Z file screenshots\TC-187-1.jpg
+2026-11-25T09:58:24.990Z file screenshots\TC-188-1.jpg
+2026-11-25T09:58:25.018Z file screenshots\TC-188-2.jpg
+2026-11-25T10:04:01.482Z file screenshots\TC-189-1.jpg
+2026-11-25T10:04:01.506Z file screenshots\TC-189-2.jpg
+2026-11-25T10:04:01.532Z file screenshots\TC-189-3.jpg
+2026-11-25T10:04:25.243Z file screenshots\TC-190-1.jpg
+2026-11-25T10:04:57.088Z file screenshots\TC-191-1.jpg
+2026-11-25T10:04:57.115Z file screenshots\TC-191-2.jpg
+2026-11-25T10:05:26.348Z file screenshots\TC-192-1.jpg
+2026-11-25T10:06:00.016Z file screenshots\TC-193-1.jpg
+2026-11-25T10:06:00.047Z file screenshots\TC-193-2.jpg
+2026-11-25T10:09:30.505Z file screenshots\TC-183-1.jpg
+2026-11-25T10:09:30.541Z file screenshots\TC-183-2.jpg
+2026-11-25T10:09:30.564Z file screenshots\TC-183-3.jpg
+2026-11-25T10:09:30.590Z file screenshots\TC-183-4.jpg
+2026-11-25T10:10:25.040Z file screenshots\TC-200-1.jpg
+2026-11-25T10:11:05.298Z file screenshots\TC-201-1.jpg
+2026-11-25T10:11:05.322Z file screenshots\TC-201-2.jpg
+2026-11-25T10:11:05.347Z file screenshots\TC-201-3.jpg
+2026-11-25T10:11:23.551Z file screenshots\_W3-a-end.jpg

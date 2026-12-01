@@ -1,0 +1,34 @@
+# Product Beautifier web W3 (2026-11-25) — dedupe
+
+ECL pool: NOT searched (no ~/.ecl_token or $ECL_TOKEN on this computer; library/myedit-biz/product.json has no `ecl_product`),
+same as the W1 batch. Run `ecl_query.py dedupe upload/bodies.json --product "<MyEdit Biz ECL product>"` and read the
+whole pool before filing.
+
+Related entries in the unfiled W1 batch (../2026-11-25-w1/), not duplicates (different screen: standalone tool page):
+- ISS-PBW-5 (Recent Gen list jumps to the top) ~ ISS-PBW3-2 here (Photo Editor room); the reviewer may merge.
+- ISS-PBW-3 (standalone progress text singular vs Figma plural) ~ ISS-PBW3-3 here (Photo Editor plural vs KC singular).
+Known MYB tickets from the W1 Knowledge Center search (MYB261030P0014 / P0024 / P0030 / P0037 / P0039): none is
+about Photo Editor Done placement, the Photo Editor Recent Gen scroll or the Photo Editor progress text.
+Nothing left off the drafts. Not commented on any ticket (rule 6).
+
+## TR261021-0083 check (2026-11-25, user request)
+
+Same read as the W1 batch (327 filed + 247 attached on TR261021-0083).
+
+| Draft | Ticket | Verdict |
+|---|---|---|
+| ISS-PBW3-1 Done placement | none | No duplicate. Kept. |
+| ISS-PBW3-2 Photo Editor Recent Gen scroll | none | No duplicate. Kept. |
+| ISS-PBW3-3 Photo Editor progress plural | MYB261112P0012 (Close, verify PASS 11/21 on 1.11.0-11182029); MYB261030P0022 (Close) | Same bug, closed, and back: new card naming MYB261112P0012 (Dedupe per OS rule), owner RD instead of PM. |
+
+Not commented on any ticket (team rule).
+
+## MyEdit Biz Knowledge Center check (2026-11-25, user request; KC data checked to 11/25)
+
+| Draft | Knowledge Center | Verdict |
+|---|---|---|
+| ISS-PBW3-1 Done placement | PB spec Photo Editor step 4 and Photo Editor AI Tools › Entry And Exit: Done replaces the image; position, angle, opacity, flip, mask, filters and layer order kept; the longer side kept when the ratio changes. (#047d8f1e2372 on ratio change was closed unanswered.) | Supported. Kept, RD. |
+| ISS-PBW3-2 Photo Editor Recent Gen scroll | #a4d02cce6992 (promoted): same rule in the standalone room and Photo Editor | Supported. Kept, RD. |
+| ISS-PBW3-3 Photo Editor progress plural | PM specs (Product Beautifier step 3, Photo Editor V2: Product Beautifier step 3): 「Generating your image...」. The code-derived Photo Editor AI Tools doc (code checked to 11/25) says the dialog text is fixed to the plural shared with Product Background — the code is plural today, against the PM spec and closed MYB261112P0012 | Supports the regression. Kept, RD. The code-derived KC line will need correcting once fixed. |
+
+list_ebugs (all, open): 0 registered.

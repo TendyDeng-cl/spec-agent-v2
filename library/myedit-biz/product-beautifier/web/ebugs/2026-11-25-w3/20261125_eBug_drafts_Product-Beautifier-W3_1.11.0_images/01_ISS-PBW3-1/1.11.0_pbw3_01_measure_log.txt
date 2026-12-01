@@ -1,0 +1,8 @@
+Photo Editor project 20261125-2 (1200 x 1200), image layer read from the editor's canvas objects (fabric.js), 2026-11-25 UTC
+Before opening Product Beautifier (after moving and rotating the layer by hand):
+  image 1200 x 1200, scale 1, angle 33, centre (406.17, 492.51), zoom 0.5675, window 1920 x 855
+Result R5 chosen in Product Beautifier: 832 x 1248 (2:3, 1K)
+After Done (10:05:40):
+  image 832 x 1248, scale 1.0096, angle 33, centre (600.00, 600.00), zoom 0.5675, window 1920 x 855
+  drawn size 840 x 1260 (long side 1260)
+Expected by the rule: centre (406.17, 492.51), angle 33, long side 1200

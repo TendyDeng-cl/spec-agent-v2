@@ -1,0 +1,756 @@
+[
+ {
+  "case": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS",
+  "title_en": "Three generations at 1K / 2K / 4K: credit charges, settings kept, history, assets and handing the image to other pages",
+  "rows": [
+   {
+    "section": "My Generated Assets",
+    "precondition": "1. Signed in to a test MyEdit Business account\n2. Desktop browser, English UI, window wider than 1200 px",
+    "action": "1. Open 「My Generated Assets」\n2. Select 「Image」\n3. Open the 「Product Beautifier」 folder",
+    "expected": "Step 3: The 「Image」 category of My Generated Assets offers a 「Product Beautifier」 folder",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S022-B001"
+    ],
+    "fixtures": [],
+    "notes": "Note the folder's existing assets (none is fine) and the start time as the baseline for the asset rows; do not create or delete assets",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J1"
+   },
+   {
+    "section": "Entry",
+    "precondition": "1. Signed in to a test MyEdit Business account\n2. The Launcher is open",
+    "action": "In the Launcher's 「Product」 category, click the 「Product Beautifier」 card",
+    "expected": "An import window titled 「Product Beautifier」 opens on the Launcher with an image upload area and example images\nThe tool's Edit page is not entered before an image is chosen",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1103-IMPORT-B001"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J-IMPORT-OPEN"
+   },
+   {
+    "section": "Generation and credits",
+    "precondition": "1. The 「Product Beautifier」 import window is open (previous row)\n2. The account has at least 15 credits and no other generation, purchase, bonus or credit expiry during the case",
+    "action": "1. Upload mug-dust-label.png from the import window's upload area\n2. Set 「Select an aspect ratio」 to 「1:1」\n3. Set 「Select resolution」 to 「1K」\n4. Set 「Background options」 to 「Original」\n5. Leave 「Additional instructions」 empty\n6. Open the avatar menu at the top right and note the credit balance (B0)\n7. Close the menu",
+    "expected": "Step 7: A credit icon beside 「Generate」 shows 3 credits for 1K (2K 6, 4K 6), not the fixed 2 credits shown in Figma",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1030-S007-B012"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "Do not click 「Get Credits」 or claim a bonus. Note the selected size for 1:1 / 1K (RD fixed table: 1024 × 1024 px) for the download row",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J2"
+   },
+   {
+    "section": "Generation and credits",
+    "precondition": "1. mug-dust-label.png is imported (previous row)\n2. 「1:1」, 「1K」, 「Original」 background, empty 「Additional instructions」\n3. Balance B0 noted",
+    "action": "1. Click 「Generate」 once\n2. Look at the screen before generation finishes",
+    "expected": "Step 1: Generation starts although 「Additional instructions」 is empty\nStep 2: The 「Recent Gen」 tab is selected automatically\nStep 2: The left menu is disabled\nStep 2: 「Replace image」 is disabled\nStep 2: No 「Undo」 control is shown\nStep 2: No 「Redo」 control is shown\nStep 2: 「Open in Editor」 is disabled\nStep 2: The canvas shows 「Generating your images...」 with a percentage (57% in the design is only an example)\nStep 2: A loading thumbnail shows in the new result's place in 「Recent Gen」\nStep 2: Pan mode is on (always on in 「Recent Gen」)",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1030-S014-B001",
+     "BIZ-PB-1030-S016-B001",
+     "BIZ-PB-1030-S016-B002",
+     "BIZ-PB-1030-S016-B003",
+     "BIZ-PB-1030-S016-B004",
+     "BIZ-PB-1030-S016-B005",
+     "BIZ-PB-1030-S016-B006",
+     "BIZ-PB-1030-S016-B007",
+     "BIZ-PB-1030-S016-B008",
+     "BIZ-PB-1030-S028-B002"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "1 generation, 3 credits (submission 1 of 3); if the generating state passes too fast to see, record it inconclusive and do not generate again",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J3"
+   },
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "Generation 1 (1:1, 1K, 「Original」, no instructions) has been submitted (previous row)",
+    "action": "1. Wait up to 300 seconds for the result (R1)\n2. Look at 「Recent Gen」, the canvas and the toolbar",
+    "expected": "Step 2: 「Recent Gen」 shows the generated result thumbnail\nStep 2: The canvas shows the selected generated result\nStep 2: The result thumbnail in 「Recent Gen」 shows a save-to-cloud icon\nStep 2: The save-to-cloud icon is at the thumbnail's bottom-right corner\nStep 2: No 「Undo」 control is shown (a greyed-out one does not pass)\nStep 2: No 「Redo」 control is shown (a greyed-out one does not pass)",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1030-S018-B001",
+     "BIZ-PB-1030-S018-B002",
+     "BIZ-PB-1030-S018-B003",
+     "BIZ-PB-1030-S018-B004",
+     "BIZ-PB-1111-RESULT-NO-UNDO",
+     "BIZ-PB-1111-RESULT-NO-REDO"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "No retry on failure or timeout (300 s is a collection limit). R1 is an input of the manual quality review (HTC-BIZPB-QUALITY-001)",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J4"
+   },
+   {
+    "section": "Generation and credits",
+    "precondition": "1. Generation 1 (1K) finished with result R1 (previous row)\n2. Balance B0 noted before generating",
+    "action": "1. Open the avatar menu and note the balance (B1)\n2. Close the menu",
+    "expected": "Step 1: B0 - B1 = 3 credits (one image, 1K)",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1030-CREDIT-B001"
+    ],
+    "fixtures": [],
+    "notes": "If the balance does not update or another transaction interferes, the credit check is inconclusive",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J4"
+   },
+   {
+    "section": "Replace, download and open",
+    "precondition": "1. R1 (1:1, 1K) is selected in 「Recent Gen」 on the Product Beautifier tool page\n2. 「Download」 is visible",
+    "action": "1. Note the local date, time and time zone\n2. Click 「Download」 once\n3. Open the downloaded file",
+    "expected": "Step 2: The file name is myedit_business_product_beautifier_<MMDDhhmmss>.jpg: lower case, underscores, a 10-digit month-day-hour-minute-second time of the download (no year), without the uploaded file's name (mug-dust-label) or a sequence number\nStep 3: The file is really a JPEG (decoded, not only the .jpg extension)\nStep 3: The image is 1024 × 1024 px (RD fixed table for 1:1 / 1K; exact, no 16 px tolerance) and no more than 1,048,576 pixels",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1102-DOWNLOAD-B001",
+     "BIZ-PB-1102-DOWNLOAD-B002",
+     "BIZ-PB-1103-OUTPUT-B001"
+    ],
+    "fixtures": [],
+    "notes": "1 download. Name and JPG format per the PM answer of 2026-11-02; tell a browser suffix such as (1) apart from the product's name",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J5"
+   },
+   {
+    "section": "Settings",
+    "precondition": "Generation 1 finished with 「1:1」, 「1K」, 「Original」 background and empty 「Additional instructions」",
+    "action": "Click 「Edit」",
+    "expected": "「Select an aspect ratio」 is still 「1:1」, 「Select resolution」 「1K」 and 「Background options」 「Original」, as when generating\n「Additional instructions」 is still empty, as when generating\nThe setting names read 「Select an aspect ratio」, 「Select resolution」, 「Background options」 and 「Additional instructions (optional)」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S020-B001",
+     "BIZ-PB-1030-S020-B002",
+     "BIZ-PB-1030-S020-B005"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J6"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "The Edit tab is open after generation 1 (previous row)",
+    "action": "In 「Background options」, click the Custom 「+」",
+    "expected": "A colour picker opens",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1104-COLOR-OPEN-B001"
+    ],
+    "fixtures": [],
+    "notes": "Keep the picker open for the next row",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J7-COLOR-OPEN"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "The Custom colour picker is open (previous row)",
+    "action": "1. Enter #E1D5C6 in the colour picker\n2. Complete the colour choice",
+    "expected": "Step 2: A new custom background swatch #E1D5C6 is added",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1104-COLOR-ADD-B001"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J7"
+   },
+   {
+    "section": "Generation and credits",
+    "precondition": "1. The Edit tab is open after generation 1\n2. The custom background #E1D5C6 is selected (previous row)",
+    "action": "1. Set 「Select resolution」 to 「2K」\n2. Enter the text of steam.txt in 「Additional instructions」",
+    "expected": "Step 1: The credit icon beside 「Generate」 shows 6 credits for 2K",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1030-S007-B012"
+    ],
+    "fixtures": [
+     "steam.txt"
+    ],
+    "notes": "Note the selected size for 1:1 / 2K (RD fixed table: 2048 × 2048 px) for the download row",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J7"
+   },
+   {
+    "section": "Generation and credits",
+    "precondition": "1. 「1:1」, 「2K」, custom background #E1D5C6\n2. 「Additional instructions」 holds the steam.txt text\n3. R1 is in 「Recent Gen」",
+    "action": "1. Click 「Generate」 once\n2. Look at the screen before generation finishes",
+    "expected": "Step 1: Generation starts with the changed settings and the entered 「Additional instructions」\nStep 2: The 「Recent Gen」 tab is selected automatically\nStep 2: The canvas shows 「Generating your images...」 with a percentage\nStep 2: A loading thumbnail shows in the new result's place in 「Recent Gen」",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1030-S015-B001",
+     "BIZ-PB-1030-S020-B003",
+     "BIZ-PB-1030-S020-B004",
+     "BIZ-PB-1030-S016-B001",
+     "BIZ-PB-1030-S016-B007",
+     "BIZ-PB-1030-S016-B008"
+    ],
+    "fixtures": [
+     "steam.txt"
+    ],
+    "notes": "1 generation, 6 credits (submission 2 of 3); no retry",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J8"
+   },
+   {
+    "section": "Result viewer and toolbar",
+    "precondition": "Generation 2 (2K, #E1D5C6, steam instructions) has been submitted (previous row)",
+    "action": "1. Wait up to 300 seconds for the result (R2)\n2. Look at 「Recent Gen」 and the canvas",
+    "expected": "Step 1: The regeneration with the changed settings and 「Additional instructions」 completes\nStep 2: 「Recent Gen」 shows the new R2 thumbnail and the earlier R1 thumbnail together\nStep 2: The canvas shows the selected R2\nStep 2: The R2 thumbnail shows a save-to-cloud icon at its bottom-right corner",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1030-S021-B001",
+     "BIZ-PB-1030-S018-B001",
+     "BIZ-PB-1030-S018-B002",
+     "BIZ-PB-1030-S018-B003",
+     "BIZ-PB-1030-S018-B004",
+     "BIZ-PB-1030-S020-B003",
+     "BIZ-PB-1030-S020-B004",
+     "BIZ-PB-1030-S015-B001"
+    ],
+    "fixtures": [
+     "steam.txt"
+    ],
+    "notes": "No retry. The source sets no maximum for kept results. Steam quality is judged in the manual quality review, not here",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J9"
+   },
+   {
+    "section": "Generation and credits",
+    "precondition": "1. Generation 2 (2K) finished with R2 (previous row)\n2. Balance B1 noted after generation 1",
+    "action": "1. Open the avatar menu and note the balance (B2)\n2. Close the menu",
+    "expected": "Step 1: B1 - B2 = 6 credits (one image, 2K)",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1030-CREDIT-B001"
+    ],
+    "fixtures": [],
+    "notes": "If the balance does not update or another transaction interferes, the credit check is inconclusive",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J9"
+   },
+   {
+    "section": "Replace, download and open",
+    "precondition": "1. R2 (1:1, 2K) is selected in 「Recent Gen」 on the Product Beautifier tool page\n2. 「Download」 is visible",
+    "action": "1. Note the local date, time and time zone\n2. Click 「Download」 once\n3. Open the downloaded file",
+    "expected": "Step 2: The file name is myedit_business_product_beautifier_<MMDDhhmmss>.jpg: lower case, underscores, a 10-digit month-day-hour-minute-second time of the download (no year), without the uploaded file's name (mug-dust-label) or a sequence number\nStep 3: The file is really a JPEG (decoded, not only the .jpg extension)\nStep 3: The image is 2048 × 2048 px (RD fixed table for 1:1 / 2K; exact, no 16 px tolerance) and no more than 4,194,304 pixels",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1102-DOWNLOAD-B001",
+     "BIZ-PB-1102-DOWNLOAD-B002",
+     "BIZ-PB-1103-OUTPUT-B001"
+    ],
+    "fixtures": [],
+    "notes": "2K variant of the R1 download row; 1 download. The R2 file is compared in the asset preview row and used by the manual quality review",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J10"
+   },
+   {
+    "section": "Settings",
+    "precondition": "Generation 2 finished with 「1:1」, 「2K」, custom background #E1D5C6 and the steam.txt text in 「Additional instructions」",
+    "action": "Click 「Edit」",
+    "expected": "「Select an aspect ratio」 is still 「1:1」, 「Select resolution」 「2K」 and the custom background #E1D5C6 is still selected, as when generating\n「Additional instructions」 still holds the full steam.txt text (compare the whole text, not only that the field is not empty)\nThe setting names read 「Select an aspect ratio」, 「Select resolution」, 「Background options」 and 「Additional instructions (optional)」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S020-B001",
+     "BIZ-PB-1030-S020-B002",
+     "BIZ-PB-1030-S020-B005"
+    ],
+    "fixtures": [
+     "steam.txt"
+    ],
+    "notes": "Variant of the generation 1 row with a non-empty prompt and a custom colour; change nothing here",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J11"
+   },
+   {
+    "section": "Generation and credits",
+    "precondition": "1. The Edit tab is open after generation 2 (previous row)\n2. Balance B2 noted after generation 2",
+    "action": "1. Set 「Select resolution」 to 「4K」\n2. Keep the #E1D5C6 background\n3. Clear 「Additional instructions」\n4. Click 「Generate」 once\n5. Look at the screen before generation finishes\n6. Wait up to 300 seconds for the result (R3)\n7. Open the avatar menu and note the balance (B3)",
+    "expected": "Step 3: The credit icon beside 「Generate」 shows 6 credits for 4K\nStep 4: Generation starts with the changed settings and empty 「Additional instructions」\nStep 5: The 「Recent Gen」 tab is selected automatically\nStep 5: The canvas shows 「Generating your images...」 with a percentage\nStep 5: A loading thumbnail shows in the new result's place in 「Recent Gen」\nStep 6: 「Recent Gen」 shows the R3 thumbnail with a save-to-cloud icon at its bottom-right corner\nStep 6: The canvas shows the selected R3\nStep 7: B2 - B3 = 6 credits (one image, 4K) and B0 - B3 = 15 credits for the three generations",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1030-S007-B012",
+     "BIZ-PB-1030-S020-B003",
+     "BIZ-PB-1030-CREDIT-B001",
+     "BIZ-PB-1030-S014-B001",
+     "BIZ-PB-1030-S016-B001",
+     "BIZ-PB-1030-S016-B007",
+     "BIZ-PB-1030-S016-B008",
+     "BIZ-PB-1030-S018-B001",
+     "BIZ-PB-1030-S018-B002",
+     "BIZ-PB-1030-S018-B003",
+     "BIZ-PB-1030-S018-B004"
+    ],
+    "fixtures": [],
+    "notes": "1 generation, 6 credits (submission 3 of 3); no retry. Selected size for 1:1 / 4K per RD fixed table: 2880 × 2880 px. If a generation failed, record it; the refund rule is not defined",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J12+J13+J14"
+   },
+   {
+    "section": "My Generated Assets",
+    "precondition": "1. R1, R2 and R3 were generated in this case\n2. The Product Beautifier folder baseline from the first row is noted",
+    "action": "1. Open the avatar menu\n2. Click 「My Generated Assets」\n3. Select 「Image」\n4. Open the 「Product Beautifier」 folder",
+    "expected": "Step 4: The 「Image」 category offers the 「Product Beautifier」 folder\nStep 4: The folder shows generated images as thumbnails, in the same style as other image tool folders, with this case's new R2 (orange mug with steam) among them",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S022-B001",
+     "BIZ-PB-1030-S023-B001"
+    ],
+    "fixtures": [],
+    "notes": "Match R2 by generation time and image; if other new items make it ambiguous, the asset rows are inconclusive. Do not delete or rename assets",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J15"
+   },
+   {
+    "section": "My Generated Assets",
+    "precondition": "The Product Beautifier folder is open with this case's R2 identified (previous row)",
+    "action": "Click R2's thumbnail",
+    "expected": "The preview shows the tool name 「Product Beautifier」\nThe preview shows R2's pixel size, matching the downloaded R2 file (1704 × 2560 in the design is only an example)\nThe preview shows the date and time, within this case's generation time (2026/10/12 17:00 in the design is only an example)\nThe preview has a 「Download」 control\nThe preview has an 「Open in Editor」 control\nThe preview has a delete control",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S024-B001",
+     "BIZ-PB-1030-S024-B002",
+     "BIZ-PB-1030-S024-B003",
+     "BIZ-PB-1030-S024-B004",
+     "BIZ-PB-1030-S024-B006"
+    ],
+    "fixtures": [],
+    "notes": "Do not press delete: its confirmation and result are not defined by the source",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J16"
+   },
+   {
+    "section": "Photo Editor",
+    "precondition": "R2's preview is open in My Generated Assets (previous row)",
+    "action": "Click 「Open in Editor」 once",
+    "expected": "A new tab opens the Photo Editor with the selected image (R2, orange mug with steam)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S024-B005"
+    ],
+    "fixtures": [],
+    "notes": "Do not edit, generate or save in the Photo Editor",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J17"
+   },
+   {
+    "section": "My Generated Assets",
+    "precondition": "The My Generated Assets tab still shows R2's preview (previous row)",
+    "action": "1. Close the preview with its close button\n2. In the Product Beautifier folder, click 「Create New」 once",
+    "expected": "Step 2: Product Beautifier opens in a new tab (its 「Choose a File」 entry)\nStep 2: The folder stays in the original tab",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S023-B002"
+    ],
+    "fixtures": [],
+    "notes": "Do not import or generate in the new tab",
+    "source": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS J18+J19"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-016-BACKGROUND-COLORS",
+  "title_en": "Background colours: five presets, picking from the spectrum and by HEX, no limit on custom colours, arrow browsing, position, closing without a choice, and reset after leaving",
+  "rows": [
+   {
+    "section": "Background colors",
+    "precondition": "1. Signed in to a test MyEdit Business account\n2. Desktop browser, English UI, window wider than 1200 px\n3. The Launcher is open",
+    "action": "1. In the Launcher's 「Product」 category, click the 「Product Beautifier」 card\n2. Upload mug-dust-label.png from the import window\n3. Without changing the background, read the colour value of each preset swatch in 「Background options」",
+    "expected": "Step 3: There are five preset swatches: #FFFFFF, #EAE0CF, #E5CAC7, #DBDBDB and #D4CDE5\nStep 3: The presets are in the order #FFFFFF, #EAE0CF, #E5CAC7, #DBDBDB, #D4CDE5 (presets only, not 「Original」, Custom 「+」 or custom colours)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-COLOR-B001",
+     "BIZ-PB-1108-PRESET-ORDER-B001"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "Read exact values from the UI (shown value or swatch tooltip), not from screenshot colours; if none is readable the exact codes are inconclusive. Note any custom swatches already there on entry",
+    "source": "TC-BIZPB-016-BACKGROUND-COLORS J1+J2+J3+J4"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "The Edit page shows mug-dust-label.png with the swatch row noted (previous row)",
+    "action": "1. Click the Custom 「+」\n2. Close the colour picker without choosing or changing a colour (its close control or a click outside)",
+    "expected": "Step 2: No custom swatch is added (same number and swatches as before)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-COLOR-B003"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "",
+    "source": "TC-BIZPB-016-BACKGROUND-COLORS J5+J6"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "The Edit page shows mug-dust-label.png (previous row)",
+    "action": "1. Click the Custom 「+」\n2. Pick a colour A clearly different from the presets with the picker's hue control and colour field (do not type a HEX value)\n3. Complete the colour choice (or close the picker if the choice applies at once)",
+    "expected": "Step 3: A new custom swatch is added in colour A, as picked in step 2\nStep 3: The custom swatch is before the preset swatches\nStep 3: The custom swatch is after the Custom 「+」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1104-COLOR-ADD-B001",
+     "BIZ-PB-1103-COLOR-B002",
+     "BIZ-PB-1117-COLOR-B007"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "Note colour A's value shown in the picker. If the picker has no hue or colour field control, the row is blocked; do not type a HEX value instead",
+    "source": "TC-BIZPB-016-BACKGROUND-COLORS J7+J8+PICKER-SAVE"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "Custom colour A is in the swatch row (previous row)",
+    "action": "1. Click the Custom 「+」\n2. Enter #C8492D (colour B)\n3. Complete the colour choice or close the picker",
+    "expected": "Step 3: A new custom swatch #C8492D is added, and A is still shown\nStep 3: The custom swatches are before the preset swatches\nStep 3: B is after the Custom 「+」 (B need not be before A or next to 「+」)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-COLOR-B002",
+     "BIZ-PB-1104-COLOR-ADD-B001",
+     "BIZ-PB-1117-COLOR-B007"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "HEX-entry variant of the spectrum row. If only one custom colour is kept, record it and stop adding colours",
+    "source": "TC-BIZPB-016-BACKGROUND-COLORS J9+J10"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "Custom colours A and B are in the swatch row (previous row)",
+    "action": "1. Click the Custom 「+」\n2. Enter #2E8B57 (colour C)\n3. Complete the colour choice or close the picker",
+    "expected": "Step 3: No message about a limit on custom colours appears, including short toasts\nStep 3: C is after the Custom 「+」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1117-COLOR-B003",
+     "BIZ-PB-1117-COLOR-B007"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "",
+    "source": "TC-BIZPB-016-BACKGROUND-COLORS J10-ADD-C"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "Custom colours A, B and C are in the swatch row (previous row)",
+    "action": "1. Add custom colour #8A2BE2 (D) with the Custom 「+」\n2. Add custom colour #F4B400 (E) with the Custom 「+」\n3. Add custom colour #1F3A93 (F) with the Custom 「+」\n4. Compare the Custom 「+」 with how it looked before any custom colour was added\n5. Hover over the Custom 「+」\n6. Click the Custom 「+」",
+    "expected": "Step 1: D is after the Custom 「+」, with no custom-colour limit message (including short toasts)\nStep 2: E is after the Custom 「+」, with no custom-colour limit message (including short toasts)\nStep 3: F is after the Custom 「+」, with no custom-colour limit message (including short toasts)\nStep 4: With six custom colours (more than five), the Custom 「+」 does not look disabled\nStep 6: The colour picker opens (the Custom 「+」 is still clickable)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1117-COLOR-B003",
+     "BIZ-PB-1117-COLOR-B007",
+     "BIZ-PB-1117-COLOR-B002"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "E makes five custom colours (as many as the presets), F makes six. Keep the picker open for the next row",
+    "source": "TC-BIZPB-016-BACKGROUND-COLORS J10-ADD-D+J10-ADD-E+J10-ADD-F+J10-SIX-PLUS"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "1. Six custom colours (A to F) were added in this case\n2. The colour picker is open (previous row)",
+    "action": "1. Enter #E91E63 (colour G)\n2. Complete the colour choice or close the picker",
+    "expected": "Step 2: A new custom swatch G is added: this case's custom colours go from 6 to 7 (browse with the arrows if needed)\nStep 2: G is after the Custom 「+」\nStep 2: The Custom 「+」 still does not look disabled\nStep 2: No message about a limit on custom colours appears",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1117-COLOR-B001",
+     "BIZ-PB-1117-COLOR-B002",
+     "BIZ-PB-1117-COLOR-B003",
+     "BIZ-PB-1117-COLOR-B007"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "",
+    "source": "TC-BIZPB-016-BACKGROUND-COLORS J10-ADD-G"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "Seven custom colours (A to G) are in the swatch row (previous row)",
+    "action": "1. If the colour row still fits on one line, add more custom colours one at a time (H to L) until it runs past one line\n2. Hover over the colour row",
+    "expected": "Step 1: After each added colour, no message about a limit on custom colours appears\nStep 1: Each new colour is after the Custom 「+」\nStep 1: Once the row runs past one line, left and right arrows for browsing it are shown\nStep 2: No horizontal scroll bar appears, including an overlay scroll bar shown on hover",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1117-COLOR-B003",
+     "BIZ-PB-1117-COLOR-B004",
+     "BIZ-PB-1117-COLOR-B005",
+     "BIZ-PB-1117-COLOR-B007"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "At most 12 custom colours in this case; if the row still fits after L, the arrow rows are blocked. The source preconditions listing the H to L values are cut off",
+    "source": "TC-BIZPB-016-BACKGROUND-COLORS J10-OVERFLOW"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "The colour row runs past one line and shows arrows (previous row)",
+    "action": "1. Note the outermost visible swatch\n2. Click the arrow on the side of the hidden swatches (usually the right arrow)",
+    "expected": "Step 2: Swatches that were outside the visible area before the click are shown",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1117-COLOR-B006"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "",
+    "source": "TC-BIZPB-016-BACKGROUND-COLORS J10-ARROW"
+   },
+   {
+    "section": "Background colors",
+    "precondition": "Custom colours added in this case are in the swatch row (previous row)",
+    "action": "1. Select one of this case's custom colours as the background\n2. Leave Product Beautifier through the site's Launcher or home entry (confirm leaving if asked)\n3. In the Launcher, click the 「Product Beautifier」 card\n4. Upload mug-dust-label.png from the import window\n5. Look at 「Background options」 before selecting any background (browse with the arrows if shown)",
+    "expected": "Step 5: The current background is reset to the default 「Original」\nStep 5: The colour row is back to the default: only 「Original」, Custom 「+」 and the five presets\nStep 5: No custom swatch added earlier is shown",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-COLOR-B004",
+     "BIZ-PB-1117-COLOR-B008"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "Do not leave or reset with 「Replace image」, browser Back or clearing storage. Any custom swatch still shown fails, including ones there on entry",
+    "source": "TC-BIZPB-016-BACKGROUND-COLORS J11+J12+J13+J14"
+   }
+  ]
+ },
+ {
+  "case": "HTC-BIZPB-QUALITY-001",
+  "title_en": "Manual quality review of the main-flow source and results, plus one more product for a series",
+  "rows": [
+   {
+    "section": "Manual quality review",
+    "precondition": "1. A completed evidence run of TC-BIZPB-004-GENERATE-CREDITS-ASSETS is chosen by the tester\n2. Its source image (mug-dust-label), R1 (Original background, no instructions) and R2 files are at hand and match that run's records",
+    "action": "1. Note the source mug's details: outline, handle, proportions, the PB MUG 42 text, ceramic finish, five dust spots, two scratches, and the coffee pot, sugar jar and table behind it\n2. Compare R1 with the source item by item",
+    "expected": "Step 2: The product's shape is kept\nStep 2: The product's proportions are kept\nStep 2: The text on the product (PB MUG 42) is kept\nStep 2: The product's surface finish is kept\nStep 2: Dust and wear marks on the product are cleaned up\nStep 2: The product looks shot under bright studio lighting\nStep 2: The product shot includes a three-quarter view, as the source SEO text describes\nStep 2: With 「Original」 background, the original background scene (coffee pot, sugar jar, table) is kept\nStep 2: The casual product photo is improved into a more polished product image (the source Before/After is a quality reference, not a pixel match)\nStep 2: With the original scene kept, the product and photo quality are improved",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1030-S002-B005",
+     "BIZ-PB-1030-S002-B006",
+     "BIZ-PB-1030-S002-B007",
+     "BIZ-PB-1030-S002-B008",
+     "BIZ-PB-1030-S002-B010",
+     "BIZ-PB-1030-S002-B011",
+     "BIZ-PB-1030-S002-B012",
+     "BIZ-PB-1030-S006-B002",
+     "BIZ-PB-1030-S009-B001",
+     "BIZ-PB-1030-S011-B001"
+    ],
+    "fixtures": [
+     "mug-dust-label"
+    ],
+    "notes": "Manual judgment: give a visible reason for each line separately; a detail too small or hidden is inconclusive; no automatic similarity score",
+    "source": "HTC-BIZPB-QUALITY-001 H1+H2"
+   },
+   {
+    "section": "Manual quality review",
+    "precondition": "1. Same evidence run as the previous row\n2. R2 was generated with background #E1D5C6 and the full steam.txt instructions",
+    "action": "Compare R2 with the source image and its settings",
+    "expected": "The background uses the chosen colour #E1D5C6 (normal light and shade differences are fine; not every pixel must equal the RGB value)\nA little steam rises from the top of the mug, as asked by 「Add a little steam rising from the top of the mug.」",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1030-S006-B005",
+     "BIZ-PB-1030-S021-B002"
+    ],
+    "fixtures": [
+     "mug-dust-label"
+    ],
+    "notes": "Manual judgment: if R2 cannot be tied to the main-flow run, stop; do not use an older image of the same colour",
+    "source": "HTC-BIZPB-QUALITY-001 H3"
+   },
+   {
+    "section": "Manual quality review",
+    "precondition": "1. At least 6 credits, with generation and cloud storage access\n2. R2 from the main-flow run is at hand",
+    "action": "1. In the Launcher, click the 「Product Beautifier」 card\n2. Upload cosmetic-original.png with 「Choose a File」\n3. Set 「Select an aspect ratio」 to 「1:1」\n4. Set 「Select resolution」 to 「2K」\n5. Set the Custom background to #E1D5C6\n6. Leave 「Additional instructions」 empty\n7. Click 「Generate」 once\n8. When the result appears, click 「Download」 once\n9. Compare the cosmetic result with R2 (orange mug)",
+    "expected": "Step 9: The cosmetic result uses the chosen background colour #E1D5C6\nStep 9: The cosmetic result and R2 share a consistent background colour as a product series, while each stays a recognisably different product",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S010-B001",
+     "BIZ-PB-1030-S006-B005"
+    ],
+    "fixtures": [
+     "cosmetic-original"
+    ],
+    "notes": "Manual judgment: 1 generation, 6 credits, 1 download; no retry. Batch upload is not required by this use case",
+    "source": "HTC-BIZPB-QUALITY-001 H4+H5-RESULT+H5"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-024-CARD-MEDIA",
+  "title_en": "Launcher and Assets card media not repeated across tools",
+  "rows": [
+   {
+    "section": "Entry",
+    "precondition": "1. Signed in to a test MyEdit Business account\n2. The Launcher is open",
+    "action": "1. Go through every tool category and card in the Launcher, scrolling to reach all cards\n2. Move the pointer off the cards and wait until the static thumbnails are steady\n3. Compare the 「Product Beautifier」 card's thumbnail with every other tool card's thumbnail",
+    "expected": "Step 3: The 「Product Beautifier」 card's static thumbnail is not the same as any other tool card's thumbnail",
+    "priority": "P3",
+    "claims": [
+     "BIZ-PB-1108-LAUNCH-THUMB-B001"
+    ],
+    "fixtures": [],
+    "notes": "Compare image content, not URLs or file names; tool cards only, not promotion banners. A card that does not load makes the result inconclusive",
+    "source": "TC-BIZPB-024-CARD-MEDIA J1"
+   },
+   {
+    "section": "Entry",
+    "precondition": "The Launcher is open",
+    "action": "1. Hover over the 「Product Beautifier」 card and watch its intro video\n2. Move the pointer off the card\n3. Hover over each other tool card that has an intro video and watch it\n4. Compare the Product Beautifier video with each of the others",
+    "expected": "Step 1: The 「Product Beautifier」 card plays an intro video on hover\nStep 4: The Product Beautifier intro video is not the same as any other tool card's intro video",
+    "priority": "P3",
+    "claims": [
+     "BIZ-PB-1108-LAUNCH-VIDEO-B001"
+    ],
+    "fixtures": [],
+    "notes": "Cards without a hover video are not applicable. Compare whole videos, not posters, URLs or lengths",
+    "source": "TC-BIZPB-024-CARD-MEDIA J2+J3+J4"
+   },
+   {
+    "section": "My Generated Assets",
+    "precondition": "Signed in to a test MyEdit Business account",
+    "action": "1. Open 「My Generated Assets」\n2. Select 「Image」\n3. Look at each tool's album card cover\n4. Select 「Video」\n5. Look at each tool's album card cover",
+    "expected": "Step 3: The 「Product Beautifier」 album cover is not the same as any other Image tool's album cover\nStep 5: The 「Product Beautifier」 album cover is not the same as any Video tool's album cover",
+    "priority": "P3",
+    "claims": [
+     "BIZ-PB-1108-ASSET-THUMB-B001"
+    ],
+    "fixtures": [],
+    "notes": "Compare album card covers only, not Recent Creations or the results inside an album. A shared placeholder or an unloaded card is inconclusive",
+    "source": "TC-BIZPB-024-CARD-MEDIA J5+J6-VIDEO-ALBUMS"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-019-OPEN-LOGIN",
+  "title_en": "Sign out inside Product Beautifier, then the Open in Editor sign-in gate",
+  "rows": [
+   {
+    "section": "Account and credit gates",
+    "precondition": "1. Signed in with a dedicated test session\n2. The user allows one sign-out in this case\n3. No other case or person uses the browser's sign-in at the same time\n4. The Launcher is open",
+    "action": "1. In the Launcher's 「Product」 category, click the 「Product Beautifier」 card\n2. Upload mug-dust-label.png from the import window\n3. Note the tool page's URL\n4. Open the account menu at the top right\n5. Click 「Sign out」 once (confirm if asked)\n6. If the page left the tool, open the noted tool URL again and upload mug-dust-label.png\n7. Check that 「Sign In」 shows and the image is loaded\n8. Click 「Open in Editor」 once",
+    "expected": "Step 8: A sign-in dialog appears\nStep 8: No new Photo Editor tab opens",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-VIEW-EDITOR-B004"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "Run after all signed-in cases; the session is not signed back in. If the signed-out tool cannot load the image, the row is blocked (the source does not define staying in the tool after sign-out)",
+    "source": "TC-BIZPB-019-OPEN-LOGIN J1+J2+J3+J-SIGNOUT-MENU+J-SIGNOUT+J-LOGGEDOUT-TOOL+J4+J5"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-005-GIF-FIRST-FRAME",
+  "title_en": "GIF import uses the first frame (a two-frame GIF of two different products)",
+  "rows": [
+   {
+    "section": "Entry",
+    "precondition": "1. Signed in to a test MyEdit Business account\n2. The Launcher is open",
+    "action": "In the Launcher's 「Product」 category, click the 「Product Beautifier」 card",
+    "expected": "An import window titled 「Product Beautifier」 opens on the Launcher with an image upload area and example images\nThe tool's Edit page is not entered before an image is chosen",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1103-IMPORT-B001"
+    ],
+    "fixtures": [],
+    "notes": "",
+    "source": "TC-BIZPB-005-GIF-FIRST-FRAME J1"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "The 「Product Beautifier」 import window is open (previous row)",
+    "action": "Upload two-product-frames.gif with 「Choose a File」",
+    "expected": "The canvas shows the GIF's first frame (orange mug, as gif-first-frame.png), not the second frame (cosmetic palette, as gif-second-frame.png)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S027-B004"
+    ],
+    "fixtures": [
+     "two-product-frames.gif",
+     "gif-first-frame.png",
+     "gif-second-frame.png"
+    ],
+    "notes": "The preview alone does not prove which frame is used for generation; see the generation row",
+    "source": "TC-BIZPB-005-GIF-FIRST-FRAME J2"
+   },
+   {
+    "section": "Generation and credits",
+    "precondition": "two-product-frames.gif is imported (previous row)",
+    "action": "1. Wait at least one full 2.4-second two-frame cycle\n2. Set 「Select an aspect ratio」 to 「1:1」\n3. Set 「Select resolution」 to 「1K」\n4. Set 「Background options」 to 「Original」\n5. Leave 「Additional instructions」 empty",
+    "expected": "Step 1: The preview still shows the first frame (orange mug)\nStep 5: A credit icon beside 「Generate」 shows 3 credits for 1K",
+    "priority": "P1",
+    "claims": [
+     "BIZ-PB-1030-S027-B004",
+     "BIZ-PB-1030-S007-B012"
+    ],
+    "fixtures": [
+     "two-product-frames.gif",
+     "gif-first-frame.png"
+    ],
+    "notes": "Needs at least 3 credits (check the avatar menu). If the preview shows the second frame, do not generate",
+    "source": "TC-BIZPB-005-GIF-FIRST-FRAME J3"
+   },
+   {
+    "section": "Import and upload errors",
+    "precondition": "1. two-product-frames.gif is imported and shows the first frame\n2. 「1:1」, 「1K」, 「Original」 background, empty 「Additional instructions」 (previous row)",
+    "action": "1. Click 「Generate」 once\n2. Wait up to 300 seconds for the result",
+    "expected": "Step 2: The result shows the first frame's product (orange mug), not the second frame's cosmetic palette",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S027-B004"
+    ],
+    "fixtures": [
+     "two-product-frames.gif",
+     "gif-first-frame.png",
+     "gif-second-frame.png"
+    ],
+    "notes": "1 generation, 3 credits; no retry. If the product in the result cannot be recognised, the row is inconclusive",
+    "source": "TC-BIZPB-005-GIF-FIRST-FRAME J4"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-012-GATE-NONPRO",
+  "title_en": "Generate gate: signed in, not Biz Pro, 0 to 2 credits, no Product Beautifier free trial",
+  "rows": [
+   {
+    "section": "Account and credit gates",
+    "precondition": "1. Signed in with an account that is not Biz Pro\n2. The account has 0 to 2 credits\n3. No Product Beautifier free trial is available\n4. The Launcher is open",
+    "action": "1. In the Launcher's 「Product」 category, click the 「Product Beautifier」 card\n2. Upload mug-dust-label.png from the import window\n3. Set 「Select an aspect ratio」 to 「1:1」\n4. Set 「Select resolution」 to 「1K」\n5. Set 「Background options」 to 「Original」\n6. Leave 「Additional instructions」 empty\n7. Open the account menu and check the plan and the balance (less than 3 credits)\n8. Close the menu\n9. Click 「Generate」 once",
+    "expected": "Step 9: An upgrade plan dialog opens\nStep 9: This generation is blocked: no progress or new result appears (watch up to 30 seconds)",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1103-SUP-GATE-B003"
+    ],
+    "fixtures": [
+     "mug-dust-label.png"
+    ],
+    "notes": "The generation costs 3 credits (1K). Stop at the dialog: do not buy, claim a trial or continue. Do not change sign-in, plan or credits to meet the precondition; if it is not met, the row is blocked",
+    "source": "TC-BIZPB-012-GATE-NONPRO J1+J2+J3+J3-GATE-BASELINE+J4-GATE"
+   }
+  ]
+ },
+ {
+  "case": "TC-BIZPB-008-SEO-ENTRY",
+  "title_en": "Standalone SEO entry: upload text and examples",
+  "rows": [
+   {
+    "section": "Entry",
+    "precondition": "Signed in to a test MyEdit Business account",
+    "action": "Open the Product Beautifier SEO entry page",
+    "expected": "A 「Choose a file」 import button is shown\nThe supported formats JPG, PNG, GIF, WebP and BMP are shown\n「Try with an example」 is shown with three example thumbnails\nThe import area text reads 「Drag and drop a photo file here to upload」",
+    "priority": "P2",
+    "claims": [
+     "BIZ-PB-1030-S002-B001",
+     "BIZ-PB-1030-S002-B002",
+     "BIZ-PB-1030-S002-B004",
+     "BIZ-PB-1030-S002-B009"
+    ],
+    "fixtures": [],
+    "notes": "Use the SEO page itself, not the Launcher import window; if the SEO page is missing (404) the row is blocked. Do not choose a file or generate",
+    "source": "TC-BIZPB-008-SEO-ENTRY J1"
+   }
+  ]
+ }
+]

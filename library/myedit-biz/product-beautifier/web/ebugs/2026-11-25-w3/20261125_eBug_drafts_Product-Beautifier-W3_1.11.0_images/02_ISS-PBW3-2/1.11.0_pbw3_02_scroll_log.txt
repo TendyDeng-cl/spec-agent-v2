@@ -1,0 +1,8 @@
+Photo Editor, Product Beautifier panel, Recent Gen list with 11 results (2 columns), list view 640 px high, content 1018 px
+R3 = 9th result (5th row), at 684-835 px in the list content
+Case A (R3 visible): list at scrollTop 200, R3 at 484-635 of the 640 px view, R3 selected
+  click Edit, click Recent Gen: scrollTop 0 from the first frame (480 ms), R3 at 684-835: hidden below the view
+Case B (R3 hidden): list at scrollTop 0, R3 below the view, R3 selected
+  click Edit, click Recent Gen: scrollTop 0 in every frame for 4 s; R3 stays hidden
+  smallest scroll that shows R3 in full: scrollTop 195 (centring would be the end of the list, 378)
+In both cases R3 stays selected and the canvas still shows R3.

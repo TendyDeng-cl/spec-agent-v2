@@ -1,0 +1,769 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Recorded At
+TC-170,W1,W1-a,,My Generated Assets,"1. On the Launcher's left side, click 「My Generated Assets」
+2. Click the 「Image」 tab",Step 2: The 「Image」 category has a 「Product Beautifier」 folder,Pass,,"Chrome: Launcher left 「My Generated Assets」 -> /en/assets/image; 「Image」 tab selected, folders incl. 「Product Beautifier」 (also AI Design Studio, AI Extender, ... Photo Edit by Chat). Avatar: tendy test account, Credits: 94949.",screenshots/TC-170-1.jpg,2026-11-26T06:26:18.755Z
+TC-171,W1,W1-a,,My Generated Assets,Open the 「Product Beautifier」 folder,"The folder shows 「You don't have any assets here」
+The folder shows 「Click below to create your first design.」",Blocked,test-data,"Product Beautifier folder (/en/assets/image/product-beautifier) is not empty: many assets, newest 261126_1235; empty-state strings cannot be checked; nothing deleted.",screenshots/TC-171-1.jpg,2026-11-26T06:26:19.029Z
+TC-172,W1,W1-a,,My Generated Assets,Click 「Start New Design」 once,"The Product Beautifier tool page opens in one new tab, showing its 「Choose a File」 entry
+The empty folder page stays open in the original tab",Blocked,test-data,Needs the empty folder's 「Start New Design」 empty state; folder holds assets (newest 261126_1235); nothing deleted.,,2026-11-26T06:26:19.287Z
+TC-001,W1,W1-b,,Entry,"1. Open the Launcher
+2. In the left 「Create」 area, select 「Product」","Step 2: The 「Product」 category shows the 「Product Beautifier」 card
+Step 2: The card subtitle is 「Turn a Phone Snapshot into a Catalogue Photo」
+Step 2: The card shows a 「NEW」 badge",Fail,defect,"Chrome: /en/create#product: 「Product」 category shows the 「Product Beautifier」 card with 「NEW」 badge, but subtitle is 「Turn snapshots into studio-ready product shots」, not 「Turn a Phone Snapshot into a Catalogue Photo」 (same as 2026-11-25/26 ego; cited MYB261030P0085).",screenshots/TC-001-1.jpg,2026-11-26T06:30:45.203Z
+TC-002,W1,W1-b,,Entry,Click the 「Product Beautifier」 card,"An import window titled 「Product Beautifier」 opens on the Launcher, with an image upload area and sample images
+The tool's 「Edit」 page is not open yet (no image chosen)",Pass,,"Card click -> /en/create?tool=product-beautifier: dialog 「Product Beautifier」 over the Launcher with 「Drag and drop a photo file here to upload」, 「Choose a file」, 「Supported file formats: JPG, PNG, GIF, WebP, BMP.」, 「Maximum file size: 50 MB」, 「Try with an example」 + 3 images; Edit page not open.",screenshots/TC-002-1.jpg,2026-11-26T06:30:45.483Z
+TC-038,W1,W1-b,,Settings,"1. In the upload area, choose mug-dust-label.png
+2. Close the upload 「Notice」 if it appears, without changing any setting","Step 1: The tool's Edit page opens (not the import window) and the canvas shows the imported image (orange PB MUG 42 mug, coffee pot and sugar jar)
+Step 2: The page has 「Edit」 and 「Recent Gen」 tabs
+Step 2: 「Edit」 is selected
+Step 2: The Edit tab has the Aspect Ratio control (「Select an aspect ratio」)
+Step 2: The Edit tab has the Resolution control (「Select resolution」)
+Step 2: The Edit tab has the Background control (「Background options」)
+Step 2: The Edit tab has the 「Additional Instructions (Optional)」 input field
+Step 2: Aspect Ratio shows 「Original」
+Step 2: 「Select resolution」 shows 「2K」, with the pixel size for the current aspect ratio (2048 × 2048 px for this square image)
+Step 2: Background has 「Original」 selected
+Step 2: The empty Additional Instructions field shows the placeholder 「E.g. Show the product from the front, and add a soft shadow underneath.」
+Step 2: The character counter shows 「0/800」
+Step 2: A credit icon next to 「Generate」 shows the credits per image for the selected resolution: 6 for 2K (1K 3, 2K 6, 4K 6, not the 2 credits drawn in Figma)
+Step 2: 「Compare」 is disabled on the Edit tab",Pass,,"file_upload mug-dust-label.png -> /en/solutions/product-beautifier/edit, canvas shows the PB MUG 42 mug (rebuilt fixture: kettle + sugar jar). No Notice (only a 「Remember to visit MyEdit Business every day…」 tooltip, dismissed with 「Got it」). Tabs 「Edit」(selected)/「Recent Gen」; 「Select an aspect ratio」 Original; 「Select resolution」 「2K (2048 × 2048 px)」; 「Background options」 Original selected; label 「Additional instructions (optional)」; placeholder 「E.g. Show the product from the front, and add a soft shadow underneath.」; 「0/800」; Generate credit 6; Compare icon top right greyed (disabled).",screenshots/TC-038-1.jpg screenshots/TC-038-2.jpg,2026-11-26T06:30:45.864Z
+TC-003,W1,W1-b,,Entry,"At the top of the tool page, open the 「Product」 menu",The 「Product」 category in the menu includes 「Product Beautifier」,Pass,,"Tool page top 「Product」 menu: 「Product」 column lists 「Product Beautifier」 first (with NEW), then AI Product Background, Product Video, Product Shadow, AI Virtual Model, AI Try On, Ghost Mannequin, Flat Lay.",screenshots/TC-003-1.jpg,2026-11-26T06:30:46.108Z
+TC-115,W1,W1-b,,Result viewer and toolbar,Click 「Recent Gen」,"Recent Gen shows 「Click “Generate” to create your own polished product images」
+Pan mode is enabled",Pass,,「Recent Gen」 shows 「Click,Generate to create your own polished product images」; bottom-right pan (hand) icon turned purple = Pan mode enabled. screenshots/TC-115-1.jpg,2026-11-26T06:30:58.947Z
+TC-039,W1,W1-b,,Settings,"1. Click 「Edit」
+2. Open 「Select an aspect ratio」","Step 2: The options are, in order: 「Original」, 「1:1」, 「2:3」, 「3:2」, 「3:4」, 「4:3」, 「9:16」, 「16:9」",Pass,,"Edit > 「Select an aspect ratio」 options in order: Original, 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9 (Original selected).",screenshots/TC-039-1.jpg,2026-11-26T06:30:46.760Z
+TC-040,W1,W1-b,,Settings,"1. Select 「1:1」
+2. Open 「Select resolution」","Step 2: Resolution offers 「1K」, 「2K」 and 「4K」
+Step 2: The options show 「1K (1024 × 1024 px)」, 「2K (2048 × 2048 px)」 and 「4K (2880 × 2880 px)」 (not 4096 × 4096)",Pass,,"1:1 selected; 「Select resolution」 options 「1K (1024 × 1024 px)」, 「2K (2048 × 2048 px)」, 「4K (2880 × 2880 px)」.",screenshots/TC-040-1.jpg,2026-11-26T06:30:47.092Z
+TC-091,W1,W1-b,,Generation and credits,"1. In 「Select resolution」, select 「1K」
+2. In 「Select resolution」, select 「2K」
+3. In 「Select resolution」, select 「4K」","Step 1: The credit icon next to 「Generate」 shows 3 credits
+Step 2: The credit icon next to 「Generate」 shows 6 credits
+Step 3: The credit icon next to 「Generate」 shows 6 credits",Pass,,"1:1: 1K -> Generate credit 3; 2K -> 6; 4K -> 6 (display only, no generation).",screenshots/TC-091-1.png screenshots/TC-091-2.png screenshots/TC-091-3.jpg,2026-11-26T06:30:47.395Z
+TC-041,W1,W1-b,,Settings,"1. In 「Select an aspect ratio」, select 「Original」
+2. Open 「Select resolution」","Step 2: 「1K」 shows 1024 × 1024 px (Original follows the 1:1 ratio of the 1200 × 1200 source)
+Step 2: 「2K」 shows 2048 × 2048 px
+Step 2: 「4K」 shows 2880 × 2880 px",Pass,,"Original (1200×1200 source): 「1K (1024 × 1024 px)」, 「2K (2048 × 2048 px)」, 「4K (2880 × 2880 px)」.",screenshots/TC-041-1.jpg,2026-11-26T06:30:47.702Z
+TC-042,W1,W1-b,,Settings,"1. In 「Select an aspect ratio」, select 「2:3」
+2. Open 「Select resolution」","Step 2: 「1K」 shows 832 × 1248 px
+Step 2: 「2K」 shows 1664 × 2496 px
+Step 2: 「4K」 shows 2336 × 3504 px",Pass,,"2:3: 「1K (832 × 1248 px)」, 「2K (1664 × 2496 px)」, 「4K (2336 × 3504 px)」 (option texts read from the open menu).",screenshots/TC-042-1.jpg,2026-11-26T06:30:47.972Z
+TC-043,W1,W1-b,,Settings,"1. In 「Select an aspect ratio」, select 「3:2」
+2. Open 「Select resolution」","Step 2: 「1K」 shows 1248 × 832 px
+Step 2: 「2K」 shows 2496 × 1664 px
+Step 2: 「4K」 shows 3504 × 2336 px",Pass,,"3:2: 「1K (1248 × 832 px)」, 「2K (2496 × 1664 px)」, 「4K (3504 × 2336 px)」.",screenshots/TC-043-1.jpg,2026-11-26T06:30:48.362Z
+TC-044,W1,W1-b,,Settings,"1. In 「Select an aspect ratio」, select 「3:4」
+2. Open 「Select resolution」","Step 2: 「1K」 shows 864 × 1152 px
+Step 2: 「2K」 shows 1728 × 2304 px
+Step 2: 「4K」 shows 2448 × 3264 px",Pass,,"3:4: 「1K (864 × 1152 px)」, 「2K (1728 × 2304 px)」, 「4K (2448 × 3264 px)」.",screenshots/TC-044-1.png,2026-11-26T06:30:48.609Z
+TC-045,W1,W1-b,,Settings,"1. In 「Select an aspect ratio」, select 「4:3」
+2. Open 「Select resolution」","Step 2: 「1K」 shows 1152 × 864 px
+Step 2: 「2K」 shows 2304 × 1728 px
+Step 2: 「4K」 shows 3264 × 2448 px",Pass,,"4:3: 「1K (1152 × 864 px)」, 「2K (2304 × 1728 px)」, 「4K (3264 × 2448 px)」.",screenshots/TC-045-1.png,2026-11-26T06:30:48.897Z
+TC-046,W1,W1-b,,Settings,"1. In 「Select an aspect ratio」, select 「9:16」
+2. Open 「Select resolution」","Step 2: 「1K」 shows 720 × 1280 px
+Step 2: 「2K」 shows 1440 × 2560 px
+Step 2: 「4K」 shows 2160 × 3840 px",Pass,,"9:16: 「1K (720 × 1280 px)」, 「2K (1440 × 2560 px)」, 「4K (2160 × 3840 px)」.",screenshots/TC-046-1.png,2026-11-26T06:30:49.208Z
+TC-047,W1,W1-b,,Settings,"1. In 「Select an aspect ratio」, select 「16:9」
+2. Open 「Select resolution」","Step 2: 「1K」 shows 1280 × 720 px
+Step 2: 「2K」 shows 2560 × 1440 px
+Step 2: 「4K」 shows 3840 × 2160 px",Pass,,"16:9: 「1K (1280 × 720 px)」, 「2K (2560 × 1440 px)」, 「4K (3840 × 2160 px)」.",screenshots/TC-047-1.png,2026-11-26T06:30:49.538Z
+TC-064,W1,W1-b,,Background colors,Close the 「Select resolution」 menu,"「Background options」 shows 「Original」, a Custom color 「+」 entry and Preset color swatches",Pass,,"Resolution menu closed; 「Background options」 shows 「Original」, Custom 「+」 and 5 preset swatches.",screenshots/TC-064-1.png,2026-11-26T06:30:49.876Z
+TC-065,W1,W1-b,,Background colors,"In 「Background options」, click the Custom color 「+」",A color picker opens where a color can be chosen,Pass,,"Custom 「+」 opens a colour picker: saturation/value field, hue slider, HEX input 「#FFFFFF」 and eyedropper.",screenshots/TC-065-1.jpg,2026-11-26T06:30:50.083Z
+TC-066,W1,W1-b,,Background colors,"1. Enter #C9EDCF in the color picker (or pick that color with the visible color control)
+2. Confirm with the picker's visible confirm control (if the color applies at once, click outside the picker to close it)",Step 2: A new custom background swatch with color #C9EDCF is added,Pass,,"Picker HEX set to #C9EDCF + Enter, click outside: new swatch Swatch_C9EDCF rgb(201,237,207) added right after 「+」 before the presets, shown selected (2px purple border); browse arrow appeared.",screenshots/TC-066-1.png,2026-11-26T06:30:50.383Z
+TC-067,W1,W1-b,,Background colors,"In 「Background options」, select an existing light-yellow Preset swatch",The selected Preset swatch shows the selected state,Pass,,"Clicked light-yellow preset #EAE0CF: selected state (2px border rgb(86,60,233)); C9EDCF loses it.",screenshots/TC-067-1.png,2026-11-26T06:30:50.672Z
+TC-048,W1,W1-b,,Settings,"In 「Additional instructions」, enter the full text of steam.txt","The text is accepted (Additional Instructions is optional free input for extra generation guidance)
+The field shows the character limit and the current count (「<count>/800」)",Pass,,"Inserted steam.txt text (50 chars incl. newline) into 「Additional instructions (optional)」: accepted, counter 「50/800」.",screenshots/TC-048-1.png,2026-11-26T06:30:50.906Z
+TC-049,W1,W1-b,,Settings,"1. Select all text in 「Additional instructions」
+2. Paste the 800 「A」 characters from prompt-800.txt","Step 2: The field holds all 800 characters
+Step 2: The counter shows 「800/800」 (limit 800)",Pass,,"Select all + insert 800 「A」 (prompt-800.txt): value length 800, counter 「800/800」 (red).",screenshots/TC-049-1.png,2026-11-26T06:30:51.277Z
+TC-050,W1,W1-b,,Settings,Type 「Z」 at the end of the text,"The counter stays at 「800/800」
+The field keeps the first 800 characters
+The text does not end with 「Z」",Pass,,"Typed 「Z」 at the end: counter stays 「800/800」, length 800, text ends 「AAAAA」 (no Z).",screenshots/TC-050-1.png,2026-11-26T06:30:51.585Z
+TC-051,W1,W1-b,,Settings,"1. Select all text in 「Additional instructions」
+2. Paste the 801 characters from prompt-801.txt in one paste","Step 2: The text is cut to the first 800 characters (800 「A」), with no trailing 「Z」
+Step 2: The counter shows 「800/800」",Pass,,"Select all + one insert of 801 「A」 (prompt-801.txt): cut to 800 A, counter 「800/800」.",screenshots/TC-051-1.png,2026-11-26T06:30:51.958Z
+TC-052,W1,W1-b,,Settings,Click 「Clear all」 (the trash icon at the bottom left of the field) once,"The field content is cleared
+The placeholder 「E.g. Show the product from the front, and add a soft shadow underneath.」 shows
+The counter shows 「0/800」",Pass,,"Clicked the trash 「Clear all」 once (tooltip 「Clear All」): field empty, placeholder 「E.g. Show the product from the front, and add a soft shadow underneath.」, counter 「0/800」.",screenshots/TC-052-1.png,2026-11-26T06:30:52.367Z
+TC-004,W1,W1-b,,Entry,"1. In the Launcher 「Product」 category, click the 「Product Beautifier」 card
+2. In the import window, click the first sample image",Step 2: The Product Beautifier tool page opens and the Edit canvas shows the selected sample image,Pass,,"New tab: Launcher Product > PB card > first sample (toaster): /en/solutions/product-beautifier/edit opens, Edit canvas shows the green toaster sample.",screenshots/TC-004-1.jpg,2026-11-26T06:34:28.770Z
+TC-068,W1,W1-b,,Background colors,"1. In the Launcher's 「Product」 category, click the 「Product Beautifier」 card
+2. Upload mug-dust-label.png from the import window
+3. Without changing the background, read the colour value of each preset swatch in 「Background options」","Step 3: There are five preset swatches: #FFFFFF, #EAE0CF, #E5CAC7, #DBDBDB and #D4CDE5
+Step 3: The presets are in the order #FFFFFF, #EAE0CF, #E5CAC7, #DBDBDB, #D4CDE5 (presets only, not 「Original」, Custom 「+」 or custom colours)",Pass,,"New tab, Launcher Product > PB card, mug-dust-label.png uploaded; 5 preset swatches in order #FFFFFF, #EAE0CF, #E5CAC7, #DBDBDB, #D4CDE5 (element ids Swatch_<hex>, computed rgb(255,255,255), (234,224,207), (229,202,199), (219,219,219), (212,205,229)); no custom swatch on entry.",screenshots/TC-068-1.jpg,2026-11-26T06:34:29.046Z
+TC-069,W1,W1-b,,Background colors,"1. Click the Custom 「+」
+2. Close the colour picker without choosing or changing a colour (its close control or a click outside)",Step 2: No custom swatch is added (same number and swatches as before),Pass,,"Custom 「+」 opened, closed by a click outside without changing the colour: swatches unchanged (Original, +, FFFFFF, EAE0CF, E5CAC7, DBDBDB, D4CDE5; no custom).",screenshots/TC-069-1.png,2026-11-26T06:34:29.342Z
+TC-070,W1,W1-b,,Background colors,"1. Click the Custom 「+」
+2. Pick a colour A clearly different from the presets with the picker's hue control and colour field (do not type a HEX value)
+3. Complete the colour choice (or close the picker if the choice applies at once)","Step 3: A new custom swatch is added in colour A, as picked in step 2
+Step 3: The custom swatch is before the preset swatches
+Step 3: The custom swatch is after the Custom 「+」",Pass,,"Custom 「+」, colour chosen by clicking the picker's colour field (hue left at red, no HEX typed): A = #502121 (picker value). Closed by a click outside: swatch 502121 added right after 「+」 and before the presets, selected; browse arrow (ScrollNext) shown.",screenshots/TC-070-1.png screenshots/TC-070-2.png,2026-11-26T06:34:29.789Z
+TC-071,W1,W1-b,,Background colors,"1. Click the Custom 「+」
+2. Enter #C8492D (colour B)
+3. Complete the colour choice or close the picker","Step 3: A new custom swatch #C8492D is added, and A is still shown
+Step 3: The custom swatches are before the preset swatches
+Step 3: B is after the Custom 「+」 (B need not be before A or next to 「+」)",Pass,,"HEX #C8492D + click outside: swatch C8492D added right after 「+」, A (502121) still shown, both before the presets; no toast.",screenshots/TC-071-1.png,2026-11-26T06:34:30.073Z
+TC-072,W1,W1-b,,Background colors,"1. Click the Custom 「+」
+2. Enter #2E8B57 (colour C)
+3. Complete the colour choice or close the picker","Step 3: No message about a limit on custom colours appears, including short toasts
+Step 3: C is after the Custom 「+」",Pass,,"HEX #2E8B57: added right after 「+」 (Original,+,2E8B57,C8492D,502121,presets…); no limit message or toast (MutationObserver on body caught none).",screenshots/TC-072-1.png,2026-11-26T06:34:30.285Z
+TC-073,W1,W1-b,,Background colors,"1. Add custom colour #8A2BE2 (D) with the Custom 「+」
+2. Add custom colour #F4B400 (E) with the Custom 「+」
+3. Add custom colour #1F3A93 (F) with the Custom 「+」
+4. Compare the Custom 「+」 with how it looked before any custom colour was added
+5. Hover over the Custom 「+」
+6. Click the Custom 「+」","Step 1: D is after the Custom 「+」, with no custom-colour limit message (including short toasts)
+Step 2: E is after the Custom 「+」, with no custom-colour limit message (including short toasts)
+Step 3: F is after the Custom 「+」, with no custom-colour limit message (including short toasts)
+Step 4: With six custom colours (more than five), the Custom 「+」 does not look disabled
+Step 6: The colour picker opens (the Custom 「+」 is still clickable)",Pass,,"D #8A2BE2, E #F4B400, F #1F3A93 each added right after 「+」, no limit message/toast (observer: 0); with 6 custom colours 「+」 unchanged (opacity 1, cursor pointer, white bg, border #CCC, not disabled); hover OK; click opened the picker (HEX #1F3A93).",screenshots/TC-073-1.png screenshots/TC-073-2.png,2026-11-26T06:34:30.507Z
+TC-074,W1,W1-b,,Background colors,"1. Enter #E91E63 (colour G)
+2. Complete the colour choice or close the picker","Step 2: A new custom swatch G is added: this case's custom colours go from 6 to 7 (browse with the arrows if needed)
+Step 2: G is after the Custom 「+」
+Step 2: The Custom 「+」 still does not look disabled
+Step 2: No message about a limit on custom colours appears",Pass,,"G #E91E63 entered, click outside: custom swatches 6 -> 7, G right after 「+」 (E91E63,1F3A93,F4B400,8A2BE2,2E8B57,C8492D,502121); 「+」 not disabled (opacity 1, pointer); no limit message.",screenshots/TC-074-1.png,2026-11-26T06:34:30.711Z
+TC-075,W1,W1-b,,Background colors,"1. If the colour row still fits on one line, add more custom colours one at a time (H to L) until it runs past one line
+2. Hover over the colour row","Step 1: After each added colour, no message about a limit on custom colours appears
+Step 1: Each new colour is after the Custom 「+」
+Step 1: Once the row runs past one line, left and right arrows for browsing it are shown
+Step 2: No horizontal scroll bar appears, including an overlay scroll bar shown on hover",Pass,,"Row already ran past one line from the first custom colour (no H–L needed); each new colour after 「+」, no limit message; right arrow (ScrollNext) shown; hovering the row shows no horizontal/overlay scroll bar (strip overflow-x auto but clientHeight = offsetHeight 30, scroll bar hidden; browsing by arrows).",screenshots/TC-075-1.png,2026-11-26T06:34:30.958Z
+TC-076,W1,W1-b,,Background colors,"1. Note the outermost visible swatch
+2. Click the arrow on the side of the hidden swatches (usually the right arrow)",Step 2: Swatches that were outside the visible area before the click are shown,Pass,,"Outermost visible swatch before: 2E8B57 (partly); clicked right arrow: strip scrolled 120 px, hidden swatches C8492D, 502121, FFFFFF now shown; left arrow (ScrollPrev) appears.",screenshots/TC-076-1.png,2026-11-26T06:34:31.319Z
+TC-077,W1,W1-b,,Background colors,"1. Select one of this case's custom colours as the background
+2. Leave Product Beautifier through the site's Launcher or home entry (confirm leaving if asked)
+3. In the Launcher, click the 「Product Beautifier」 card
+4. Upload mug-dust-label.png from the import window
+5. Look at 「Background options」 before selecting any background (browse with the arrows if shown)","Step 5: The current background is reset to the default 「Original」
+Step 5: The colour row is back to the default: only 「Original」, Custom 「+」 and the five presets
+Step 5: No custom swatch added earlier is shown",Pass,,"Selected custom 2E8B57, logo -> 「Do you want to leave the room?」 / 「You're about to leave the current tool.」 -> 「Leave」 -> Launcher; Product > PB card > mug-dust-label.png: background 「Original」 selected, row only Original, +, FFFFFF, EAE0CF, E5CAC7, DBDBDB, D4CDE5; no custom swatch.",screenshots/TC-077-1.jpg screenshots/TC-077-2.jpg,2026-11-26T06:34:31.692Z
+TC-005,W1,W1-b,,Entry,Open the Product Beautifier SEO entry page,"A 「Choose a file」 import button is shown
+The supported formats JPG, PNG, GIF, WebP and BMP are shown
+「Try with an example」 is shown with three example thumbnails
+The import area text reads 「Drag and drop a photo file here to upload」",Pass,,"SEO page /en/solutions/product-beautifier (redirects to /solutions/product-beautifier): 「Choose a file」 button; 「Supported file formats: GIF, BMP, PNG, JPG, WebP」 (all five, different order); 「Maximum file size: 50 MB」; 「Try with an example」 with 3 thumbnails; 「Drag and drop a photo file here to upload」.",screenshots/TC-005-1.jpg,2026-11-26T06:34:32.059Z
+TC-197,W1,W1-b,,Entry,"At the top of the page, open the 「Product」 menu",The 「Product Beautifier」 item carries a 「NEW」 badge,Pass,,SEO page top 「Product」 menu: 「Product Beautifier」 carries an orange 「NEW」 badge.,screenshots/TC-197-1.jpg,2026-11-26T06:34:32.303Z
+TC-198,W1,W1-b,,Entry,Open the Product Beautifier SEO entry page,The page marks Product Beautifier as 「NEW」,Fail,question,"SEO page content has no 「NEW」 mark for Product Beautifier: hero 「Product Beautifier」 / 「Turn a Phone Snapshot into a Product Photo」 without badge; the only 「NEW」 texts (4) are inside the top 「Product」/「Marketing」 nav menu. Same as 2026-11-25/26; user ruled REQ-008 (2026-11-25) that no NEW mark is needed on the SEO page: row needs updating, not an eBug.",screenshots/TC-198-1.jpg,2026-11-26T06:34:32.537Z
+TC-006,W1,W1-c,,Entry,"1. Open the Launcher
+2. In the 「Product」 category, click the 「Product Beautifier」 card","An import window titled 「Product Beautifier」 opens over the Launcher
+The import window holds an image upload area and sample images
+The tool's Edit page is not open until an image is chosen",Pass,,"New tab: Launcher Product > PB card -> /en/create?tool=product-beautifier: import window 「Product Beautifier」 over the Launcher with upload area (「Drag and drop a photo file here to upload」, 「Choose a file」, formats, 「Maximum file size: 50 MB」) and 「Try with an example」 3 samples; Edit page not open.",screenshots/TC-006-1.jpg,2026-11-26T06:38:26.127Z
+TC-016,W1,W1-c,,Import and upload errors,Choose unsupported.svg with the import window's upload control,"A 「Unsupported File Format」 dialog appears
+Its content reads 「Supported file formats: JPG, PNG, GIF, WebP, BMP. Try choosing another photo.」
+Its button is 「Got it」",Pass,,"unsupported.svg set on the import file input: dialog 「Unsupported File Format」 / 「Supported file formats: JPG, PNG, GIF, WebP, BMP. Try choosing another photo.」 / button 「Got it」.",screenshots/TC-016-1.jpg,2026-11-26T06:38:26.397Z
+TC-017,W1,W1-c,,Import and upload errors,"1. Click 「Got it」
+2. Close the import window with its visible close control
+3. On the Launcher, click the 「Product Beautifier」 card
+4. Choose below-min-299.png with the upload control","Step 4: the image is not imported
+Step 4: a 「Photo Resolution Not Supported」 dialog appears
+Step 4: its content reads 「Minimum image size: 300 x 300 pixels. Try choosing a different photo.」
+Step 4: its button is 「Got it」",Fail,defect,"Got it, import window closed (x), PB card, below-min-299.png (both <300): not imported (stays /en/create); dialog 「Photo Resolution Not Supported」 / 「Minimum image size: 300 x 300 pixels. Try choosing another photo.」 / 「Got it」; row expects 「… Try choosing a different photo.」 (same as 2026-11-25/26; cited MYB261030P0041, KC question #b4d2bf2e8e61 open).",screenshots/TC-017-1.jpg,2026-11-26T06:38:26.721Z
+TC-018,W1,W1-c,,Import and upload errors,"1. Click 「Got it」
+2. Close the import window with its visible close control
+3. On the Launcher, click the 「Product Beautifier」 card
+4. Choose below-min-width-299.png with the upload control","Step 4: the image is not imported
+Step 4: a 「Photo Resolution Not Supported」 dialog appears
+Step 4: its content reads 「Minimum image size: 300 x 300 pixels. Try choosing a different photo.」
+Step 4: its button is 「Got it」",Fail,defect,"Got it, import window closed (x), PB card, below-min-width-299.png (width <300): not imported; dialog 「Photo Resolution Not Supported」 / 「Minimum image size: 300 x 300 pixels. Try choosing another photo.」 / 「Got it」; row expects 「… Try choosing a different photo.」 (cited MYB261030P0041).",screenshots/TC-018-1.jpg,2026-11-26T06:38:27.077Z
+TC-019,W1,W1-c,,Import and upload errors,"1. Click 「Got it」
+2. Close the import window with its visible close control
+3. On the Launcher, click the 「Product Beautifier」 card
+4. Choose below-min-height-299.png with the upload control","Step 4: the image is not imported
+Step 4: a 「Photo Resolution Not Supported」 dialog appears
+Step 4: its content reads 「Minimum image size: 300 x 300 pixels. Try choosing a different photo.」
+Step 4: its button is 「Got it」",Fail,defect,"Got it, import window closed (x), PB card, below-min-height-299.png (height <300): not imported; dialog 「Photo Resolution Not Supported」 / 「Minimum image size: 300 x 300 pixels. Try choosing another photo.」 / 「Got it」; row expects 「… Try choosing a different photo.」 (cited MYB261030P0041).",screenshots/TC-019-1.jpg,2026-11-26T06:38:27.338Z
+TC-020,W1,W1-c,,Import and upload errors,"1. Click 「Got it」
+2. Close the import window with its visible close control
+3. On the Launcher, click the 「Product Beautifier」 card
+4. Choose above-max-16385.png with the upload control","Step 4: a 「Photo Resolution Not Supported」 dialog appears
+Step 4: its content reads 「Maximum image size: 16384 x 16384 pixels. Try choosing another photo.」
+Step 4: its button is 「Got it」",Pass,,"Got it, import closed, PB card, above-max-16385.png (both >16384, rebuilt fixture): dialog 「Photo Resolution Not Supported」 / 「Maximum image size: 16384 x 16384 pixels. Try choosing another photo.」 / 「Got it」; not imported.",screenshots/TC-020-1.jpg,2026-11-26T06:38:27.602Z
+TC-021,W1,W1-c,,Import and upload errors,"1. Click 「Got it」
+2. Close the import window with its visible close control
+3. On the Launcher, click the 「Product Beautifier」 card
+4. Choose above-max-width-16385.png with the upload control","Step 4: a 「Photo Resolution Not Supported」 dialog appears
+Step 4: its content reads 「Maximum image size: 16384 x 16384 pixels. Try choosing another photo.」
+Step 4: its button is 「Got it」",Pass,,"Got it, import closed, PB card, above-max-width-16385.png: dialog 「Photo Resolution Not Supported」 / 「Maximum image size: 16384 x 16384 pixels. Try choosing another photo.」 / 「Got it」.",screenshots/TC-021-1.jpg,2026-11-26T06:38:27.974Z
+TC-022,W1,W1-c,,Import and upload errors,"1. Click 「Got it」
+2. Close the import window with its visible close control
+3. On the Launcher, click the 「Product Beautifier」 card
+4. Choose above-max-height-16385.png with the upload control","Step 4: a 「Photo Resolution Not Supported」 dialog appears
+Step 4: its content reads 「Maximum image size: 16384 x 16384 pixels. Try choosing another photo.」
+Step 4: its button is 「Got it」",Pass,,"Got it, import closed, PB card, above-max-height-16385.png: dialog 「Photo Resolution Not Supported」 / 「Maximum image size: 16384 x 16384 pixels. Try choosing another photo.」 / 「Got it」.",screenshots/TC-022-1.jpg,2026-11-26T06:38:28.232Z
+TC-023,W1,W1-c,,Import and upload errors,"1. Click 「Got it」
+2. Close the import window with its visible close control
+3. On the Launcher, click the 「Product Beautifier」 card
+4. Choose at-min-300.png with the upload control",Step 4: the import window closes and at-min-300.png opens in the Product Beautifier Edit page,Pass,,"Got it, import closed, PB card, at-min-300.png: no error, import window closed and the Edit page (/en/solutions/product-beautifier/edit) shows the 300×300 image (orange square on beige).",screenshots/TC-023-1.jpg,2026-11-26T06:38:28.544Z
+TC-024,W1,W1-c,,Import and upload errors,"1. Leave the tool with its visible close control
+2. On the Launcher, click the 「Product Beautifier」 card
+3. Choose at-max-16384.png with the upload control",Step 3: the import window closes and at-max-16384.png opens in the Product Beautifier Edit page,Pass,,"Edit page has no close control; left via the logo > 「Do you want to leave the room?」 > 「Leave」, Launcher Product > PB card, at-max-16384.png (rebuilt fixture): import window closed, Edit page shows the image within 6 s; no error.",screenshots/TC-024-1.jpg,2026-11-26T06:38:28.865Z
+TC-007,W1,W1-c,,Entry,"1. Open the Launcher
+2. In the 「Product」 category, click the 「Product Beautifier」 card","Step 2: An import window titled 「Product Beautifier」 opens on the Launcher with an image upload area and example images
+Step 2: The tool's Edit page is not entered before an image is chosen",Pass,,"New tab: Launcher Product > PB card (first Product click after page load did not register; repeated once): import window 「Product Beautifier」 with upload area and 「Try with an example」 3 images, /en/create?tool=product-beautifier; Edit page not entered.",screenshots/TC-007-1.jpg,2026-11-26T06:38:29.132Z
+TC-025,W1,W1-c,,Import and upload errors,"In the upload area, choose over-50mb.bmp (52,920,054 bytes, 4200 × 4200)","The file is not imported (the single-image limit is 50 MB)
+The error 「File Size Too Large」 appears
+The message reads 「The selected photo file exceeds the 50 MB file size limit. Try choosing a smaller photo file.」
+The button is 「Got it」",Pass,,"over-50mb.bmp rebuilt in the page byte for byte (52,920,054 B, SHA-256 42CE2741… equal to the fixture; file_upload caps ~10 MB) and set on the import input: not imported; dialog 「File Size Too Large」 / 「The selected photo file exceeds the 50 MB file size limit. Try choosing a smaller photo file.」 / 「Got it」.",screenshots/TC-025-1.jpg,2026-11-26T06:38:29.390Z
+TC-026,W1,W1-c,,Import and upload errors,"1. Click 「Got it」
+2. Close the import window
+3. In the Launcher's 「Product」 category, click 「Product Beautifier」
+4. Click 「Choose a File」
+5. Choose under-50mb.bmp (48,000,054 bytes, 4000 × 4000)",Step 5: The image is imported and the 「Edit」 page shows it (a file over 10 MB and under 50 MB is accepted),Pass,,"Got it, import closed, PB card, under-50mb.bmp (48,000,054 B, 4000×4000, in-page byte-identical copy, SHA-256 7E044F67… equal) set on the import file input (「Choose a file」 click skipped: it opens a native chooser the agent cannot drive): imported, Edit page shows the uniform beige image; no consent dialog this time. Generate not clicked.",screenshots/TC-026-1.jpg,2026-11-26T06:38:29.793Z
+TC-173,W1,W1-d,,My Generated Assets,"1. Open 「My Generated Assets」
+2. Select 「Image」
+3. Open the 「Product Beautifier」 folder",Step 3: The 「Image」 category of My Generated Assets offers a 「Product Beautifier」 folder,Pass,,"Image tab of My Generated Assets offers 「Product Beautifier」 folder; baseline newest asset 261126_1235 (soap), start 14:43 +08",screenshots/TC-173-1.jpg,2026-11-26T06:40:25.255Z
+TC-008,W1,W1-d,,Entry,"In the Launcher's 「Product」 category, click the 「Product Beautifier」 card","An import window titled 「Product Beautifier」 opens on the Launcher with an image upload area and example images
+The tool's Edit page is not entered before an image is chosen",Pass,,"Import window 「Product Beautifier」 on the Launcher (/create?tool=product-beautifier): drop area 「Choose a file」, 「Try with an example」 3 images; Edit page not entered",screenshots/TC-008-1.jpg,2026-11-26T06:40:43.128Z
+TC-092,W1,W1-d,,Generation and credits,"1. Upload mug-dust-label.png from the import window's upload area
+2. Set 「Select an aspect ratio」 to 「1:1」
+3. Set 「Select resolution」 to 「1K」
+4. Set 「Background options」 to 「Original」
+5. Leave 「Additional instructions」 empty
+6. Open the avatar menu at the top right and note the credit balance (B0)
+7. Close the menu","Step 7: A credit icon beside 「Generate」 shows 3 credits for 1K (2K 6, 4K 6), not the fixed 2 credits shown in Figma",Pass,,"mug-dust-label.png imported; 1:1, 「1K (1024 × 1024 px)」, Original, empty instructions; Generate credit icon shows 3 (2K showed 6 by default); B0 = 94949 (avatar menu 「Credits: 94949」)",screenshots/TC-092-1.jpg screenshots/TC-092-2.jpg,2026-11-26T06:42:16.370Z
+TC-093,W1,W1-d,,Generation and credits,"1. Click 「Generate」 once
+2. Look at the screen before generation finishes","Step 1: Generation starts although 「Additional instructions」 is empty
+Step 2: The 「Recent Gen」 tab is selected automatically
+Step 2: The left menu is disabled
+Step 2: 「Replace image」 is disabled
+Step 2: No 「Undo」 control is shown
+Step 2: No 「Redo」 control is shown
+Step 2: 「Open in Editor」 is disabled
+Step 2: The canvas shows 「Generating your images...」 with a percentage (57% in the design is only an example)
+Step 2: A loading thumbnail shows in the new result's place in 「Recent Gen」
+Step 2: Pan mode is on (always on in 「Recent Gen」)",Pass,,"Generation started with empty instructions; Recent Gen auto-selected, left menu and Edit/Recent Gen tabs greyed, Replace image and Open in Editor icons disabled, no Undo/Redo, canvas 「Generating your image... 22%」 (singular accepted per REQ-009), loading thumbnail in Recent Gen, Pan icon on",screenshots/TC-093-1.jpg screenshots/TC-093-2.jpg,2026-11-26T06:42:16.638Z
+TC-116,W1,W1-d,,Result viewer and toolbar,"1. Wait up to 300 seconds for the result (R1)
+2. Look at 「Recent Gen」, the canvas and the toolbar","Step 2: 「Recent Gen」 shows the generated result thumbnail
+Step 2: The canvas shows the selected generated result
+Step 2: The result thumbnail in 「Recent Gen」 shows a save-to-cloud icon
+Step 2: The save-to-cloud icon is at the thumbnail's bottom-right corner
+Step 2: No 「Undo」 control is shown (a greyed-out one does not pass)
+Step 2: No 「Redo」 control is shown (a greyed-out one does not pass)",Pass,,R1 in ~30 s; Recent Gen shows R1 thumbnail with cloud icon at bottom-right; canvas shows R1; no Undo/Redo controls in toolbar,screenshots/TC-116-1.jpg,2026-11-26T06:42:17.006Z
+TC-094,W1,W1-d,,Generation and credits,"1. Open the avatar menu and note the balance (B1)
+2. Close the menu","Step 1: B0 - B1 = 3 credits (one image, 1K)",Pass,,B1 = 94946 (「Credits: 94946」); B0 - B1 = 3,screenshots/TC-094-1.png,2026-11-26T06:42:17.381Z
+TC-135,W1,W1-d,,"Replace, download and open","1. Note the local date, time and time zone
+2. Click 「Download」 once
+3. Open the downloaded file","Step 2: The file name is myedit_business_product_beautifier_<MMDDhhmmss>.jpg: lower case, underscores, a 10-digit month-day-hour-minute-second time of the download (no year), without the uploaded file's name (mug-dust-label) or a sequence number
+Step 3: The file is really a JPEG (decoded, not only the .jpg extension)
+Step 3: The image is 1024 × 1024 px (RD fixed table for 1:1 / 1K; exact, no 16 px tolerance) and no more than 1,048,576 pixels",Pass,,"Download at 2026-11-26 14:42:49 Taipei (UTC+8): myedit_business_product_beautifier_1126144249.jpg (no upload name, no sequence), 249,992 bytes, magic FFD8FF JPEG decoded, 1024 × 1024 px; saved downloads/",screenshots/TC-135-1.jpg,2026-11-26T06:43:05.145Z
+TC-053,W1,W1-d,,Settings,Click 「Edit」,"「Select an aspect ratio」 is still 「1:1」, 「Select resolution」 「1K」 and 「Background options」 「Original」, as when generating
+「Additional instructions」 is still empty, as when generating
+The setting names read 「Select an aspect ratio」, 「Select resolution」, 「Background options」 and 「Additional instructions (optional)」",Pass,,"After gen 1, Edit shows 「1:1」, 「1K (1024 × 1024 px)」, 「Original」 selected, instructions empty (0/800); labels 「Select an aspect ratio」, 「Select resolution」, 「Background options」, 「Additional instructions (optional)」",screenshots/TC-053-1.jpg,2026-11-26T06:43:56.589Z
+TC-078,W1,W1-d,,Background colors,"In 「Background options」, click the Custom 「+」",A colour picker opens,Pass,,"Custom 「+」 opens a colour picker (saturation square, hue bar, hex field 「#FFFFFF」, eyedropper)",screenshots/TC-078-1.jpg,2026-11-26T06:43:56.933Z
+TC-079,W1,W1-d,,Background colors,"1. Enter #E1D5C6 in the colour picker
+2. Complete the colour choice",Step 2: A new custom background swatch #E1D5C6 is added,Pass,,"Entered #E1D5C6 + Enter, closed picker: new swatch added first after 「+」 and selected; DOM swatch background rgb(225, 213, 198) = #E1D5C6",screenshots/TC-079-1.jpg,2026-11-26T06:43:57.208Z
+TC-095,W1,W1-d,,Generation and credits,"1. Set 「Select resolution」 to 「2K」
+2. Enter the text of steam.txt in 「Additional instructions」",Step 1: The credit icon beside 「Generate」 shows 6 credits for 2K,Pass,,「2K (2048 × 2048 px)」 → Generate credit icon 6; steam.txt text entered (47/800; set via the field's input event because Chrome keystrokes did not reach the textarea),screenshots/TC-095-1.jpg,2026-11-26T06:43:57.498Z
+TC-096,W1,W1-d,,Generation and credits,"1. Click 「Generate」 once
+2. Look at the screen before generation finishes","Step 1: Generation starts with the changed settings and the entered 「Additional instructions」
+Step 2: The 「Recent Gen」 tab is selected automatically
+Step 2: The canvas shows 「Generating your images...」 with a percentage
+Step 2: A loading thumbnail shows in the new result's place in 「Recent Gen」",Pass,,"Generation 2 started with 2K, #E1D5C6, steam text; Recent Gen auto-selected, canvas 「Generating your image... 15%」 (singular accepted per REQ-009), loading thumbnail first beside R1",screenshots/TC-096-1.jpg,2026-11-26T06:45:28.796Z
+TC-117,W1,W1-d,,Result viewer and toolbar,"1. Wait up to 300 seconds for the result (R2)
+2. Look at 「Recent Gen」 and the canvas","Step 1: The regeneration with the changed settings and 「Additional instructions」 completes
+Step 2: 「Recent Gen」 shows the new R2 thumbnail and the earlier R1 thumbnail together
+Step 2: The canvas shows the selected R2
+Step 2: The R2 thumbnail shows a save-to-cloud icon at its bottom-right corner",Pass,,"R2 in ~30 s: orange mug with steam on beige; Recent Gen shows R2 (selected, first) and R1 together, both with cloud icon bottom-right; canvas shows R2",screenshots/TC-117-1.jpg,2026-11-26T06:45:29.092Z
+TC-097,W1,W1-d,,Generation and credits,"1. Open the avatar menu and note the balance (B2)
+2. Close the menu","Step 1: B1 - B2 = 6 credits (one image, 2K)",Pass,,B2 = 94940; B1 - B2 = 94946 - 94940 = 6,screenshots/TC-097-1.png,2026-11-26T06:45:29.416Z
+TC-136,W1,W1-d,,"Replace, download and open","1. Note the local date, time and time zone
+2. Click 「Download」 once
+3. Open the downloaded file","Step 2: The file name is myedit_business_product_beautifier_<MMDDhhmmss>.jpg: lower case, underscores, a 10-digit month-day-hour-minute-second time of the download (no year), without the uploaded file's name (mug-dust-label) or a sequence number
+Step 3: The file is really a JPEG (decoded, not only the .jpg extension)
+Step 3: The image is 2048 × 2048 px (RD fixed table for 1:1 / 2K; exact, no 16 px tolerance) and no more than 4,194,304 pixels",Pass,,"Download at 2026-11-26 14:45:16 Taipei: myedit_business_product_beautifier_1126144516.jpg, 360,789 bytes, magic FFD8FF JPEG decoded, 2048 × 2048 px; saved downloads/ (a first Download click right after closing the avatar menu did nothing; second click downloaded once)",screenshots/TC-136-1.jpg,2026-11-26T06:45:29.720Z
+TC-054,W1,W1-d,,Settings,Click 「Edit」,"「Select an aspect ratio」 is still 「1:1」, 「Select resolution」 「2K」 and the custom background #E1D5C6 is still selected, as when generating
+「Additional instructions」 still holds the full steam.txt text (compare the whole text, not only that the field is not empty)
+The setting names read 「Select an aspect ratio」, 「Select resolution」, 「Background options」 and 「Additional instructions (optional)」",Pass,,"After gen 2, Edit shows 「1:1」, 「2K (2048 × 2048 px)」, custom #E1D5C6 swatch selected (outlined), instructions value exactly 「Add soft steam rising above the hot coffee mug.」 (47/800, full steam.txt); four setting labels as expected",screenshots/TC-054-1.jpg,2026-11-26T06:46:39.339Z
+TC-098,W1,W1-d,,Generation and credits,"1. Set 「Select resolution」 to 「4K」
+2. Keep the #E1D5C6 background
+3. Clear 「Additional instructions」
+4. Click 「Generate」 once
+5. Look at the screen before generation finishes
+6. Wait up to 300 seconds for the result (R3)
+7. Open the avatar menu and note the balance (B3)","Step 3: The credit icon beside 「Generate」 shows 6 credits for 4K
+Step 4: Generation starts with the changed settings and empty 「Additional instructions」
+Step 5: The 「Recent Gen」 tab is selected automatically
+Step 5: The canvas shows 「Generating your images...」 with a percentage
+Step 5: A loading thumbnail shows in the new result's place in 「Recent Gen」
+Step 6: 「Recent Gen」 shows the R3 thumbnail with a save-to-cloud icon at its bottom-right corner
+Step 6: The canvas shows the selected R3
+Step 7: B2 - B3 = 6 credits (one image, 4K) and B0 - B3 = 15 credits for the three generations",Pass,,"4K (2880 × 2880 px) → credit icon 6; #E1D5C6 kept; 「Clear All」 emptied instructions (0/800); Generate: Recent Gen auto-selected, 「Generating your image... 15%」 (singular per REQ-009), loading thumbnail first; R3 in ~30 s with cloud icon, canvas shows R3; B3 = 94934: B2 - B3 = 6, B0 - B3 = 94949 - 94934 = 15",screenshots/TC-098-1.jpg screenshots/TC-098-2.jpg screenshots/TC-098-3.jpg screenshots/TC-098-4.png,2026-11-26T06:46:39.598Z
+TC-174,W1,W1-d,,My Generated Assets,"1. Open the avatar menu
+2. Click 「My Generated Assets」
+3. Select 「Image」
+4. Open the 「Product Beautifier」 folder","Step 4: The 「Image」 category offers the 「Product Beautifier」 folder
+Step 4: The folder shows generated images as thumbnails, in the same style as other image tool folders, with this case's new R2 (orange mug with steam) among them",Pass,,My Generated Assets > Image > 「Product Beautifier」 folder shows thumbnails in the same grid style (name 261126_HHMM under each); R2 steam mug 261126_1444 on beige present next to 261126_1445 (R3).,screenshots/TC-174-1.jpg,2026-11-26T07:36:32.362Z
+TC-175,W1,W1-d,,My Generated Assets,Click R2's thumbnail,"The preview shows the tool name 「Product Beautifier」
+The preview shows R2's pixel size, matching the downloaded R2 file (1704 × 2560 in the design is only an example)
+The preview shows the date and time, within this case's generation time (2026/10/12 17:00 in the design is only an example)
+The preview has a 「Download」 control
+The preview has an 「Open in Editor」 control
+The preview has a delete control",Pass,,"Preview of 261126_1444: 「Product Beautifier」, 「2048 × 2048」 (matches downloaded R2 2048²), 「2026/11/26 14:44」 (generation ~14:44:50), 「Open in Editor」, 「Download」, trash icon bottom right.",screenshots/TC-175-1.jpg,2026-11-26T07:36:43.485Z
+TC-184,W1,W1-d,,Photo Editor,Click 「Open in Editor」 once,"A new tab opens the Photo Editor with the selected image (R2, orange mug with steam)",Pass,,"One click on 「Open in Editor」 opened one new tab: Photo Editor (/en/solutions/online-image-editor/edit/…, project 「20261126-3」) with R2 (steam mug, PB MUG 42) on canvas.",screenshots/TC-184-1.jpg,2026-11-26T07:37:03.300Z
+TC-176,W1,W1-d,,My Generated Assets,"1. Close the preview with its close button
+2. In the Product Beautifier folder, click 「Create New」 once","Step 2: Product Beautifier opens in a new tab (its 「Choose a File」 entry)
+Step 2: The folder stays in the original tab",Pass,,Preview closed; 「Create New」 opened one new tab at /solutions/product-beautifier with 「Choose a file」 entry (「Drag and drop a photo file here to upload」); folder tab stayed on /en/assets/image/product-beautifier.,screenshots/TC-176-1.jpg,2026-11-26T07:37:22.750Z
+TC-009,W1,W1-d,,Entry,"In the Launcher's 「Product」 category, click the 「Product Beautifier」 card","An import window titled 「Product Beautifier」 opens on the Launcher with an image upload area and example images
+The tool's Edit page is not entered before an image is chosen",Pass,,"Launcher Product category > 「Product Beautifier」 card opens an import window titled 「Product Beautifier」 on the Launcher (/en/create?tool=product-beautifier): 「Drag and drop a photo file here to upload」, 「Choose a file」, 「Try with an example」 with 3 images; no Edit page entered.",screenshots/TC-009-1.jpg,2026-11-26T07:37:51.143Z
+TC-027,W1,W1-d,,Import and upload errors,Upload two-product-frames.gif with 「Choose a File」,"The canvas shows the GIF's first frame (orange mug, as gif-first-frame.png), not the second frame (cosmetic palette, as gif-second-frame.png)",Pass,,"two-product-frames.gif via Launcher import 「Choose a file」 opened the Edit page; canvas shows the first frame (orange mug on counter, as gif-first-frame.png), not the cosmetic palette frame.",screenshots/TC-027-1.jpg,2026-11-26T07:38:15.017Z
+TC-099,W1,W1-d,,Generation and credits,"1. Wait at least one full 2.4-second two-frame cycle
+2. Set 「Select an aspect ratio」 to 「1:1」
+3. Set 「Select resolution」 to 「1K」
+4. Set 「Background options」 to 「Original」
+5. Leave 「Additional instructions」 empty","Step 1: The preview still shows the first frame (orange mug)
+Step 5: A credit icon beside 「Generate」 shows 3 credits for 1K",Pass,,"After >2.4 s the preview still shows the first frame (orange mug); 1:1, 「1K (1024 × 1024 px)」, Background 「Original」, instructions empty (0/800); 「Generate」 credit icon shows 3.",screenshots/TC-099-1.jpg,2026-11-26T07:38:38.561Z
+TC-028,W1,W1-d,,Import and upload errors,"1. Click 「Generate」 once
+2. Wait up to 300 seconds for the result","Step 2: The result shows the first frame's product (orange mug), not the second frame's cosmetic palette",Pass,,"One 「Generate」 (3 credits, 1K 1:1 Original) finished in ~50 s (「Generating your image... 45%」 seen); result is the orange mug (PB MUG 42), not the cosmetic palette; listed in 「Recent Gen」.",screenshots/TC-028-1.jpg,2026-11-26T07:39:49.351Z
+TC-137,W1,W1-e,,"Replace, download and open","1. In the Launcher's 「Product」 category, click 「Product Beautifier」
+2. In the import window, choose mug-dust-label.png
+3. Select 「1:1」
+4. Select 「1K」
+5. Keep the 「Original」 background and leave the instructions empty","Step 5: With no result yet, 「Download」 is greyed out and disabled
+Step 5: 「Download」 shows the 「No Watermark」 label",Pass,,"Launcher import of mug-dust-label.png; 1:1, 「1K (1024 × 1024 px)」, 「Original」, empty instructions; header 「Download」 greyed (disabled) with 「No Watermark」 label, no result yet.",screenshots/TC-137-1.jpg,2026-11-26T07:41:05.505Z
+TC-138,W1,W1-e,,"Replace, download and open","1. Check that 「Generate」 shows 3 credits and the balance covers it
+2. Click 「Generate」 once
+3. Wait for result R1 to finish
+4. Open 「My Generated Assets」 from its link in another tab
+5. Open 「Image」 › 「Product Beautifier」
+6. Find R1 by its creation time and image, and note its size and time
+7. Return to the tool tab
+8. Click 「Replace Image」
+9. Confirm the replacement if asked
+10. Choose cosmetic-original.png
+11. Click 「Recent Gen」","Step 11: 「Recent Gen」 no longer shows R1
+Step 11: The previous image's results are cleared",Blocked,test-data,"Steps 1-7 done: Generate showed 3, R1 (1K mug) finished ~50 s, in My Generated Assets as 261126_1541. Step 8 「Replace Image」 opens 「Allow Data Processing for Better Experience」 biometric-consent dialog; consent not given (known test-data block, as TC-177/141), dialog closed; steps 9-11 not reached.",screenshots/TC-138-1.jpg screenshots/TC-138-2.jpg,2026-11-26T07:42:32.804Z
+TC-177,W1,W1-e,,My Generated Assets,"1. Reload the folder list (refresh or reopen the folder)
+2. Open R1 (same time, size and image as noted before)",Step 2: R1 is still in the Product Beautifier folder of 「My Generated Assets」,Blocked,test-data,"Depends on TC-138's image replacement, which stops at the 「Allow Data Processing for Better Experience」 consent dialog (consent not given); R1 261126_1541 seen in the folder before the replace attempt.",screenshots/TC-138-2.jpg,2026-11-26T07:42:37.014Z
+TC-159,W1,W1-e,,Continue in other tools,"1. In the Launcher's Product category, click the 「Product Beautifier」 card
+2. Upload mug-dust-label.png from the import window
+3. Set 「Select an aspect ratio」 to 「1:1」
+4. Set 「Select resolution」 to 「1K」
+5. Set 「Background options」 to 「Original」
+6. Leave 「Additional instructions」 empty
+7. Click 「Generate」 once
+8. Wait up to 300 seconds and keep the result (R1) selected
+9. Open the top menu at the top of the page and find 「Ghost Mannequin」 in its tool categories, without clicking it
+10. Go through every image-continue candidate in the top menu and compare it with the target list",Step 10: The image-continue targets do not include tools that accept only a reference image and do not support image import,Blocked,test-data,"R1 (mug-dust-label 1:1 1K Original, 261126_1541) kept selected; top menu lists 「Ghost Mannequin」 NEW under Product with 8 Product, 5 Marketing, 9 AI Image, 5 AI Video tools; no complete image-continue target-use list to compare against (known test-data gap, as earlier rounds).",screenshots/TC-159-1.jpg,2026-11-26T07:42:50.681Z
+TC-160,W1,W1-e,,Continue in other tools,"1. In the top menu, click 「Ghost Mannequin」
+2. If a dialog offers to keep the current image, click its continue control (not 「Start New」)",Step 2: 「Ghost Mannequin」 opens with the selected Product Beautifier result R1 as its input image,Pass,,「Ghost Mannequin」 in top menu showed 「Do you want to continue editing?」 (Start New / Continue); 「Continue」 > 「Processing…」 > Ghost Mannequin edit page with R1 (1:1 mug PB MUG 42) as input.,screenshots/TC-160-1.jpg screenshots/TC-160-2.jpg,2026-11-26T07:43:20.436Z
+TC-161,W1,W1-e,,Continue in other tools,"1. In the Launcher 「Product」 category, click the 「Product Beautifier」 card
+2. In the import window, choose mug-dust-label.png
+3. In 「Select an aspect ratio」, select 「1:1」
+4. In 「Select resolution」, select 「1K」
+5. In 「Background options」, select 「Original」
+6. Leave 「Additional instructions」 empty
+7. Click 「Generate」 once (3 credits)
+8. When the result is ready, keep it selected
+9. Open the top menu of the tool page and find 「Image to Video」 in its tool category
+10. Click 「Image to Video」
+11. If a dialog to keep the current image and continue editing appears, click its continue control (e.g. 「Continue」)","Step 11: Image to Video opens with the selected Product Beautifier result as its input image (in the main / start image slot, not only as a reference image)",Pass,,"New PB R1 (mug-dust-label 1:1 1K Original, 3 credits) kept selected; top menu 「Image to Video」 > 「Do you want to continue editing?」 > 「Continue」 opened /en/solutions/image-to-video/edit with R1 in the main 「Upload your photo」 slot (not a reference slot).",screenshots/TC-161-1.jpg,2026-11-26T07:45:52.619Z
+TC-162,W1,W1-e,,Continue in other tools,"1. On the Launcher, select the 「AI Image」 category
+2. Click the 「AI Image Generator」 card
+3. Select the 「FLUX.1」 model
+4. Select the 「1:1」 ratio
+5. Set 「Number of images」 to 「1 image」
+6. Keep the default Style and add no reference image
+7. Enter the prompt 「A studio product photograph of one orange ceramic mug on a blue table, a small silver spoon beside the mug, soft lighting, no text.」
+8. Read the cost on 「Generate Images」; continue only if it is more than 0 and at most 3 credits
+9. Click 「Generate Images」 once
+10. Wait up to 300 seconds for the result (R1)
+11. Keep R1 selected
+12. Open the top menu (the tool navigation at the top of the page)
+13. Click 「Product Beautifier」 in its category
+14. If a dialog offers to keep the current image and continue editing, click its continue control (not Start New or discard)
+15. Look at the Product Beautifier Edit page","Step 15: Product Beautifier's Edit page opens with R1 as its input image (the same image as R1, not another result)",Pass,,"AI Image Generator FLUX.1, 1:1, 「1 image」, Style None, no reference, prompt set (typed keystrokes dropped g, set via page); 「Generate」 cost 1; R1 orange mug + spoon on blue in ~25 s; top menu 「Product Beautifier」 > 「Do you want to continue editing?」 > 「Continue」 opened the PB Edit page with R1 as input.",screenshots/TC-162-1.jpg screenshots/TC-162-2.jpg,2026-11-26T07:48:17.185Z
+TC-118,W1,W1-f,,Result viewer and toolbar,"1. In the Launcher's 「Product」 category, click 「Product Beautifier」
+2. In the upload area, choose mug-dust-label.png
+3. Wait for the image to load (orange mug labelled PB MUG 42, coffee pot, sugar jar)
+4. Note the image size at Fit and the window size
+5. Raise the zoom slider",Step 5: The image in the view gets larger,Pass,,"mug-dust-label.png loaded (PB MUG 42, coffee pot, sugar jar); Fit image ~563 px square in a 1568x698 view (page 1920x855, zoom range 1-10 step 0.01, value 1); raising the slider to 4.9 enlarged the image (mug fills view).",screenshots/TC-118-1.jpg screenshots/TC-118-2.jpg,2026-11-26T07:49:33.382Z
+TC-119,W1,W1-f,,Result viewer and toolbar,"Lower the zoom slider, staying above Fit",The image in the view gets smaller,Pass,,Lowering the slider 4.9 -> 2.4 (above Fit) made the image smaller (whole mug and label visible).,screenshots/TC-119-1.jpg,2026-11-26T07:49:33.504Z
+TC-120,W1,W1-f,,Result viewer and toolbar,"1. Move the zoom slider to its minimum
+2. Try to lower it further",Step 2: The image does not get smaller than its Fit size (minimum zoom is 1× Fit),Pass,,"Dragging the slider past its left end stops at value 1; image is back at its Fit size (~563 px), not smaller.",screenshots/TC-120-1.jpg,2026-11-26T07:49:33.614Z
+TC-121,W1,W1-f,,Result viewer and toolbar,"1. Move the zoom slider to its maximum
+2. Try to raise it further","Step 2: The maximum zoom is 10× the Fit size
+Step 2: The image does not get any larger",Pass,,Dragging past the right end stops at value 10 (range max 10 = 10x Fit); image no larger beyond that.,screenshots/TC-121-1.jpg,2026-11-26T07:49:33.722Z
+TC-122,W1,W1-f,,Result viewer and toolbar,"1. Lower the zoom to between Fit and the maximum
+2. Place the cursor on the mug's label (away from the centre)
+3. Scroll the mouse wheel up","Step 3: The image zooms in with the cursor position as the centre
+Step 3: The label stays under the cursor",Pass,,"At zoom 1.8 with the cursor on 「PB MUG 42」 (915,497), wheel up -> 1.9; the image grew around the cursor and the label stayed under it (before/after screenshots).",screenshots/TC-122-1.jpg screenshots/TC-122-2.jpg,2026-11-26T07:50:24.944Z
+TC-123,W1,W1-f,,Result viewer and toolbar,"1. Keeping the cursor on the label, scroll the mouse wheel down
+2. Make sure the image is still zoomed in and not wholly visible
+3. Click 「Fit」","Step 1: The image zooms out with the cursor position as the centre
+Step 3: The image returns to the size at which the whole image just fits in the view (same as at the start)",Pass,,"Wheel down at the label -> 1.8, zoomed out around the cursor (label still under it, image still larger than view); 「Fit」 -> value 1, whole image fits (~563 px, as at start).",screenshots/TC-123-1.jpg screenshots/TC-123-2.jpg,2026-11-26T07:50:25.052Z
+TC-124,W1,W1-f,,Result viewer and toolbar,"1. Zoom in with the slider
+2. Note the zoom and the window size
+3. Resize the browser window, keeping the width above 1200 px",Step 3: The image returns to the Fit size for the new view,Blocked,test-data,Chrome window is maximized and Claude in Chrome cannot resize it to another width above 1200 px here (as round W); not run.,,2026-11-26T07:50:25.162Z
+TC-125,W1,W1-f,,Result viewer and toolbar,"1. Click 「Recent Gen」
+2. Hover over the Pan icon",Step 2: The tooltip reads 「Click and drag to pan」,Pass,,"On 「Recent Gen」, hovering the Pan icon shows tooltip 「Click and drag to pan」.",screenshots/TC-125-1.png,2026-11-26T07:50:25.273Z
+TC-126,W1,W1-f,,Result viewer and toolbar,"1. Zoom the image in until it is larger than the view
+2. Drag the image up until it stops
+3. Drag the image down until it stops
+4. Drag the image left until it stops
+5. Drag the image right until it stops","Steps 2 to 5: In each direction the image moves only up to its edge
+Steps 2 to 5: No blank space beyond the image is shown",Pass,,"At zoom ~2.4 with Pan on, dragging up/down/left/right (twice each) stops at the image edges (towel/counter bottom, kettle top, small left/right travel since the image is only slightly wider than the view); no blank space beyond the image shown.",screenshots/TC-126-1.jpg screenshots/TC-126-2.jpg screenshots/TC-126-3.jpg screenshots/TC-126-4.jpg,2026-11-26T07:50:25.382Z
+TC-127,W1,W1-f,,Result viewer and toolbar,"1. Click 「Fit」 so the image is smaller than the view in at least one direction
+2. Note the image's edges and centre
+3. Drag the image with Pan",Step 3: The image stays centred and does not move,Pass,,"After 「Fit」 (image narrower than view), dragging with Pan from (930,370) to (600,200) left the image centred in the same place (edges unchanged).",screenshots/TC-127-1.jpg screenshots/TC-127-2.jpg,2026-11-26T07:50:25.492Z
+TC-128,W1,W1-f,,Result viewer and toolbar,"1. On the Launcher, in the 「Product」 category, click the 「Product Beautifier」 card
+2. Import mug-dust-label.png with the visible file control
+3. Close the Notice
+4. Look at the whole toolbar on the Edit page","Step 4: no 「Undo」 control is shown (a greyed-out one does not pass)
+Step 4: no 「Redo」 control is shown (a greyed-out one does not pass)",Pass,,"Same Launcher import of mug-dust-label.png (tab of TC-118, no Notice shown); Edit page toolbar: Replace Image, Open in Editor, Compare (top right), zoom icon/slider, 「Fit」, Pan; no Undo or Redo control at all.",screenshots/TC-118-1.jpg,2026-11-26T07:50:37.677Z
+TC-129,W1,W1-f,,Result viewer and toolbar,"1. Switch to 「Recent Gen」
+2. Look at the whole toolbar","Step 2: still no 「Undo」 control
+Step 2: still no 「Redo」 control",Pass,,"On 「Recent Gen」 the toolbar is the same (Replace, Open in Editor, Compare, zoom, Fit, Pan); still no Undo or Redo control.",screenshots/TC-127-1.jpg,2026-11-26T07:50:37.800Z
+TC-130,W1,W1-f,,Result viewer and toolbar,"1. In the Launcher 「Product」 category, click the 「Product Beautifier」 card
+2. In the import window, choose mug-dust-label.png
+3. In 「Select an aspect ratio」, select 「1:1」
+4. In 「Select resolution」, select 「1K」
+5. In 「Background options」, select the white #FFFFFF background
+6. Leave 「Additional instructions」 empty
+7. Click 「Generate」 once (3 credits)
+8. When the result is ready, hover over 「Compare」",Step 8: The Compare tooltip reads 「Compare before and after results」,Pass,,"Same Launcher-imported mug-dust-label.png (TC-118 tab); 1:1, 1K, white swatch, empty instructions, 「Generate」 3 -> mug on white in ~50 s; hovering Compare shows 「Compare before and after results」.",screenshots/TC-130-1.jpg screenshots/TC-130-2.png,2026-11-26T07:52:33.330Z
+TC-139,W1,W1-f,,"Replace, download and open",Click 「Open in Editor」 on the tool page once,"Photo Editor opens in a new tab
+Photo Editor creates a new project with the selected result loaded (not the original upload)",Pass,,One click on 「Open in Editor」 opened one new tab: Photo Editor project 「20261126-4」 (/online-image-editor/edit/4c74…) with the white-background result loaded (not the original counter photo).,screenshots/TC-139-1.jpg,2026-11-26T07:52:33.455Z
+TC-140,W1,W1-f,,"Replace, download and open",Switch back to the Product Beautifier tab,The Product Beautifier tool page is unchanged: the same result is still selected and the settings are as before,Pass,,"Back on the Product Beautifier tab: unchanged, 「Recent Gen」 with the same white result selected, Generate still 3 (1:1 1K white kept); editor tab then closed.",screenshots/TC-140-1.jpg,2026-11-26T07:52:33.566Z
+TC-163,W1,W1-f,,Account and credit gates,"1. In the Launcher 「Product」 category, click the 「Product Beautifier」 card
+2. In the import window, choose mug-dust-label.png
+3. While the tool is still loading, check 「Get Credits」",Step 3: 「Get Credits」 cannot be used while the tool is not ready,Pass,,"Right after choosing mug-dust-label.png the page shows 「Processing… It may take a few seconds. Please don't leave this page.」 0% with no 「Get Credits」 button at all (none in the DOM), so it cannot be used while loading.",screenshots/TC-163-1.jpg,2026-11-26T07:53:58.854Z
+TC-164,W1,W1-f,,Account and credit gates,Wait until the image has loaded and the tool is ready for editing,The tool page shows the 「Get Credits」 button,Pass,,"Once loaded (Edit page with the mug), the header shows 「Get Credits」.",screenshots/TC-164-1.jpg,2026-11-26T07:53:58.965Z
+TC-165,W1,W1-f,,Account and credit gates,Click 「Get Credits」 on the tool page once,A buy credits dialog opens,Pass,,"One click on 「Get Credits」 opened 「Choose Your Credit Pack」 (50 / 100 / 200 Best Value / 500 / 1000 credits, 「Buy Now」); closed without buying.",screenshots/TC-165-1.jpg,2026-11-26T07:53:59.074Z
+TC-141,W1,W1-f,,"Replace, download and open","1. In the Launcher's Product category, click the 「Product Beautifier」 card
+2. Upload mug-dust-label.png and wait for it to load
+3. In 「Edit」, click 「Replace Image」
+4. If a replace confirmation appears, continue with its visible control
+5. Choose cosmetic-original.png and wait for the import to finish",Step 5: The 「Edit」 canvas shows the new cosmetics image instead of the orange mug image,Blocked,test-data,"「Replace Image」 opens 「Allow Data Processing for Better Experience」 biometric-data consent; consent not given (needs the user), closed; cosmetic-original.png not imported.",screenshots/TC-141-1.jpg,2026-11-26T07:53:59.187Z
+TC-010,W1,W1-g,,Entry,"1. Go through every tool category and card in the Launcher, scrolling to reach all cards
+2. Move the pointer off the cards and wait until the static thumbnails are steady
+3. Compare the 「Product Beautifier」 card's thumbnail with every other tool card's thumbnail",Step 3: The 「Product Beautifier」 card's static thumbnail is not the same as any other tool card's thumbnail,Pass,,"Launcher /en/create, all categories scrolled: 30 tool-card thumbnails fetched and SHA-256 compared after pointer moved off; 「Product Beautifier」 biz_launcher_Product_Beautifier-CE7RXVJB.webp (11cb7d42…) matches no other card. Only duplicate pair is AI Product Post / AI Marketing Post (same marketing_post webp), not PB.",screenshots/TC-010-1.jpg,2026-11-26T07:58:43.156Z
+TC-011,W1,W1-g,,Entry,"1. Hover over the 「Product Beautifier」 card and watch its intro video
+2. Move the pointer off the card
+3. Hover over each other tool card that has an intro video and watch it
+4. Compare the Product Beautifier video with each of the others","Step 1: The 「Product Beautifier」 card plays an intro video on hover
+Step 4: The Product Beautifier intro video is not the same as any other tool card's intro video",Pass,,"Hover on 「Product Beautifier」 card plays Product Beautifier-DtUdu5oD.webm (t=2.0 s, playing, 2,595,908 B). Hover on each of the 27 cards gives 27 intro videos; PB video hash 7fbcef8d… unique (only AI Product Post / AI Marketing Post share a video).",screenshots/TC-011-1.jpg,2026-11-26T07:58:43.294Z
+TC-178,W1,W1-g,,My Generated Assets,"1. Open 「My Generated Assets」
+2. Select 「Image」
+3. Look at each tool's album card cover
+4. Select 「Video」
+5. Look at each tool's album card cover","Step 3: The 「Product Beautifier」 album cover is not the same as any other Image tool's album cover
+Step 5: The 「Product Beautifier」 album cover is not the same as any Video tool's album cover",Pass,,"My Generated Assets › 「Image」: 13 tool album covers, SHA-256 all distinct; 「Product Beautifier」 cover biz_launcher_Product_Beautifier webp (11cb7d42…) unique. 「Video」: 3 albums (AI Video Generator, Product Video, Video Edit by Chat), covers 8529…, b7fc…, cf30… all differ from PB cover.",screenshots/TC-178-1.jpg screenshots/TC-178-2.jpg,2026-11-26T07:59:09.102Z
+TC-029,W1,W1-g,,Import and upload errors,"1. On the Launcher, click the 「Product Beautifier」 card
+2. In the import window, click 「Choose a file」
+3. Select mug-exif-orientation1.jpg (EXIF Orientation = 1)","Step 3: The Product Beautifier preview shows the imported image correctly
+Step 3: The image is shown in its EXIF Orientation 1 direction, matching the upright reference (product and PB MUG 42 label), with no extra rotation or mirroring",Pass,,"Launcher 「Product Beautifier」 › 「Choose a file」 › mug-exif-orientation1.jpg: Edit page preview shows the mug upright, 「PB MUG 42」 readable left-to-right, kettle top-left, handle right — same as the upright reference; no rotation or mirroring (rebuilt fixture).",screenshots/TC-029-1.jpg,2026-11-26T08:00:50.210Z
+TC-100,W1,W1-g,,Generation and credits,Click 「Generate」 once,Generation of the EXIF Orientation 1 image completes successfully,Pass,,"EXIF 1 mug, 1:1 「1K (1024 × 1024 px)」, Original, Generate (credit icon 3) at ~16:00:25; 「Generating your image... 20%」 then result (upright PB MUG 42 mug) after <45 s, in 「Recent Gen」. (First Generate click right after closing the resolution dropdown did not submit; no credit used.)",screenshots/TC-100-1.jpg,2026-11-26T08:01:56.530Z
+TC-142,W1,W1-g,,"Replace, download and open","1. Note the local date and time
+2. Click 「Download」 on the tool page once
+3. Open the downloaded file","Step 2: The selected result downloads from the tool page
+Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」: MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), without the original upload file name and without a sequence number
+Step 3: The file's actual format is JPG (JPEG), not only its extension
+Step 3: The image is the expected 1024 × 1024 px for 1:1 / 1K (RD fixed size table): each side differs by less than 16 px and the total pixels do not exceed the 1K limit of 1,048,576",Pass,,"Local time 16:01:36 (+08). 「Download」 saved myedit_business_product_beautifier_1126160136.jpg (MMDDhhmmss = 11-26 16:01:36, no source name, no sequence); 244,403 B, magic FF D8 = JPEG, 1024 × 1024 px; image is the upright mug R1. Moved to downloads/.",screenshots/TC-142-1.jpg downloads/myedit_business_product_beautifier_1126160136.jpg,2026-11-26T08:01:56.653Z
+TC-030,W1,W1-g,,Import and upload errors,"1. On the Launcher, click the 「Product Beautifier」 card
+2. In the import window, click 「Choose a file」
+3. Select mug-exif-orientation3.jpg (EXIF Orientation = 3)","Step 3: The Product Beautifier preview shows the imported image correctly
+Step 3: The image is shown in its EXIF Orientation 3 direction, matching the upright reference (product and PB MUG 42 label), with no extra rotation or mirroring",Pass,,"Launcher 「Product Beautifier」 › 「Choose a file」 › mug-exif-orientation3.jpg: preview shows the mug upright, 「PB MUG 42」 readable, handle right — matches the upright reference; no extra rotation or mirroring (rebuilt fixture).",screenshots/TC-030-1.jpg,2026-11-26T08:03:48.236Z
+TC-101,W1,W1-g,,Generation and credits,Click 「Generate」 once,Generation of the EXIF Orientation 3 image completes successfully,Pass,,"EXIF 3 mug, 1:1 1K, Original, Generate (3) ~16:02:40: 「Generating your image... 20%」, result (upright mug) within ~45 s, in 「Recent Gen」.",screenshots/TC-101-1.jpg,2026-11-26T08:03:48.360Z
+TC-143,W1,W1-g,,"Replace, download and open","1. Note the local date and time
+2. Click 「Download」 on the tool page once
+3. Open the downloaded file","Step 2: The selected result downloads from the tool page
+Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」: MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), without the original upload file name and without a sequence number
+Step 3: The file's actual format is JPG (JPEG), not only its extension
+Step 3: The image is the expected 1024 × 1024 px for 1:1 / 1K (RD fixed size table): each side differs by less than 16 px and the total pixels do not exceed the 1K limit of 1,048,576",Pass,,"Local time 16:03:31 (+08). 「Download」 saved myedit_business_product_beautifier_1126160331.jpg (MMDDhhmmss 1126160331, no source name, no sequence); 247,472 B, FF D8 JPEG, 1024 × 1024 px, upright mug result. Moved to downloads/.",downloads/myedit_business_product_beautifier_1126160331.jpg,2026-11-26T08:03:48.488Z
+TC-031,W1,W1-g,,Import and upload errors,"1. On the Launcher, click the 「Product Beautifier」 card
+2. In the import window, click 「Choose a file」
+3. Select mug-exif-orientation6.jpg (EXIF Orientation = 6)","Step 3: The Product Beautifier preview shows the imported image correctly
+Step 3: The image is shown in its EXIF Orientation 6 direction, matching the upright reference (product and PB MUG 42 label), with no extra rotation or mirroring",Pass,,"mug-exif-orientation6.jpg imported from the Launcher card: preview shows the mug upright (kettle top-left, handle right, 「PB MUG 42」 readable), no extra rotation or mirroring; default Original reads 「2K (2304 × 1728 px)」 (4:3 as the upright image) (rebuilt fixture).",screenshots/TC-031-1.jpg,2026-11-26T08:06:02.843Z
+TC-102,W1,W1-g,,Generation and credits,Click 「Generate」 once,Generation of the EXIF Orientation 6 image completes successfully,Pass,,"EXIF 6 mug, 1:1 1K, Original, Generate (3) ~16:04:55: 「Generating your image... 20%」, upright mug result within ~45 s, in 「Recent Gen」.",screenshots/TC-102-1.jpg,2026-11-26T08:06:02.982Z
+TC-144,W1,W1-g,,"Replace, download and open","1. Note the local date and time
+2. Click 「Download」 on the tool page once
+3. Open the downloaded file","Step 2: The selected result downloads from the tool page
+Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」: MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), without the original upload file name and without a sequence number
+Step 3: The file's actual format is JPG (JPEG), not only its extension
+Step 3: The image is the expected 1024 × 1024 px for 1:1 / 1K (RD fixed size table): each side differs by less than 16 px and the total pixels do not exceed the 1K limit of 1,048,576",Pass,,"Local time 16:05:47 (+08). 「Download」 saved myedit_business_product_beautifier_1126160547.jpg (MMDDhhmmss correct, no source name, no sequence); 251,304 B, FF D8 JPEG, 1024 × 1024 px. Moved to downloads/.",downloads/myedit_business_product_beautifier_1126160547.jpg,2026-11-26T08:06:03.106Z
+TC-032,W1,W1-g,,Import and upload errors,"1. On the Launcher, click the 「Product Beautifier」 card
+2. In the import window, click 「Choose a file」
+3. Select mug-exif-orientation8.jpg (EXIF Orientation = 8)","Step 3: The Product Beautifier preview shows the imported image correctly
+Step 3: The image is shown in its EXIF Orientation 8 direction, matching the upright reference (product and PB MUG 42 label), with no extra rotation or mirroring",Pass,,"mug-exif-orientation8.jpg imported from the Launcher card: preview shows the mug upright (kettle top-left, handle right, 「PB MUG 42」 readable), no extra rotation or mirroring (rebuilt fixture).",screenshots/TC-032-1.jpg,2026-11-26T08:07:51.914Z
+TC-103,W1,W1-g,,Generation and credits,Click 「Generate」 once,Generation of the EXIF Orientation 8 image completes successfully,Pass,,"EXIF 8 mug, 1:1 1K, Original, Generate (3) ~16:06:45: 「Generating your image... 20%」, upright mug result within ~45 s, in 「Recent Gen」.",screenshots/TC-103-1.jpg,2026-11-26T08:07:52.041Z
+TC-145,W1,W1-g,,"Replace, download and open","1. Note the local date and time
+2. Click 「Download」 on the tool page once
+3. Open the downloaded file","Step 2: The selected result downloads from the tool page
+Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」: MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), without the original upload file name and without a sequence number
+Step 3: The file's actual format is JPG (JPEG), not only its extension
+Step 3: The image is the expected 1024 × 1024 px for 1:1 / 1K (RD fixed size table): each side differs by less than 16 px and the total pixels do not exceed the 1K limit of 1,048,576",Pass,,"Local time 16:07:36 (+08). 「Download」 saved myedit_business_product_beautifier_1126160736.jpg (MMDDhhmmss correct, no source name, no sequence); 240,867 B, FF D8 JPEG, 1024 × 1024 px. Moved to downloads/.",downloads/myedit_business_product_beautifier_1126160736.jpg,2026-11-26T08:07:52.167Z
+TC-012,W1,W1-g,,Entry,"1. In the Launcher, click the 「Product Beautifier」 card
+2. Under 「Try with an example」, click a clearly recognisable example image",Step 2: The Product Beautifier Edit page opens and its preview shows the chosen example image,Pass,,"Launcher 「Product Beautifier」 › 「Try with an example」 third image (purple 「Happy Birthday」 cake): Edit page opens, preview shows that cake; defaults Original / 「2K (2048 × 2048 px)」.",screenshots/TC-012-1.jpg,2026-11-26T08:09:49.575Z
+TC-104,W1,W1-g,,Generation and credits,"1. Click 「Generate」 once
+2. Wait up to 300 seconds for the result",Step 2: Generation completes successfully for the example image,Pass,,"Example cake, 1:1 1K, Original, Generate (3) ~16:08:40: 「Generating your image... 20%」, result (cake on wood, refined) within ~45 s (< 300 s), in 「Recent Gen」.",screenshots/TC-104-1.jpg,2026-11-26T08:09:49.697Z
+TC-146,W1,W1-g,,"Replace, download and open","1. Note the local date, time and time zone
+2. Click 「Download」 once
+3. Open the downloaded file and read its format and pixel size","Step 2: The selected result downloads from the tool page
+Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the original file name and no sequence number
+Step 3: The file is a real JPG (JPEG) image showing R1
+Step 3: The image is 1024 × 1024 px (1:1, 1K, RD fixed table)",Pass,,"Local 16:09:36, +08 (Taipei). 「Download」 saved myedit_business_product_beautifier_1126160936.jpg (MMDDhhmmss 1126160936, no source name, no sequence); 316,770 B, FF D8 JPEG, 1024 × 1024 px, shows R1 cake. Moved to downloads/.",downloads/myedit_business_product_beautifier_1126160936.jpg,2026-11-26T08:09:49.828Z
+TC-013,W1,W1-g,,Entry,"1. Open the English MyEdit Business pricing page
+2. Look through the pricing feature list",Step 2: The list has a Product Beautifier entry,Pass,,"English pricing page https://business-demo.myedit.online/en/pricing, comparison table › Product: 「Product Beautifier」 entry (Free 「Paid with Credits」, Pro ✓), link to /en/solutions/product-beautifier.",screenshots/TC-013-1.jpg,2026-11-26T08:10:19.983Z
+TC-014,W1,W1-g,,Entry,Click the Product Beautifier entry,The Product Beautifier SEO page of the same environment opens,Pass,,Clicking 「Product Beautifier」 on pricing opens https://business-demo.myedit.online/solutions/product-beautifier (same demo environment): SEO page 「Product Beautifier」 / 「Turn a Phone Snapshot into a Product Photo」 with upload box and 3 examples.,screenshots/TC-014-1.jpg,2026-11-26T08:10:20.109Z
+TC-179,W1,W1-h,,My Generated Assets,"1. Open 「My Generated Assets」
+2. Select 「Image」
+3. Open the 「Product Beautifier」 album
+4. Note results A and B: thumbnail, size, date and time
+5. Click result A","Step 5: the preview shows A's image
+Step 5: the preview shows the tool name 「Product Beautifier」
+Step 5: the preview shows A's pixel size (1704 × 2560 in the design is only an example)
+Step 5: the preview shows A's date and time (2026/10/12 17:00 in the design is only an example)
+Step 5: the preview has a 「Download」 control
+Step 5: the preview has an 「Open in Editor」 control
+Step 5: the preview has a delete control",Pass,,"Album 「Product Beautifier」 (40 results, newest first). A = 261126_1608 (cake, TC-104), B = 261126_1606 (EXIF 8 mug, TC-103). Clicking A: preview shows the cake, 「Product Beautifier」, 「1024 x 1024」, 「2026/11/26 16:09」, 「Open in Editor」, 「Download」, trash (delete) icon.",screenshots/TC-179-1.jpg screenshots/TC-179-2.jpg,2026-11-26T08:11:03.961Z
+TC-180,W1,W1-h,,My Generated Assets,"1. Close A's preview
+2. In the 「Product Beautifier」 album, click result B","Step 2: the preview shows B's image, not A's
+Step 2: the preview shows the tool name 「Product Beautifier」
+Step 2: the preview shows B's pixel size
+Step 2: the preview shows B's date and time
+Step 2: the preview has a 「Download」 control
+Step 2: the preview has an 「Open in Editor」 control
+Step 2: the preview has a delete control",Pass,,"Closed A, clicked B: preview shows the EXIF-8 mug (not the cake), 「Product Beautifier」, 「1024 × 1024」, 「2026/11/26 16:07」, 「Open in Editor」, 「Download」, trash icon.",screenshots/TC-180-1.jpg,2026-11-26T08:11:04.088Z
+TC-181,W1,W1-h,,My Generated Assets,"1. Open 「My Generated Assets」
+2. Select 「Image」
+3. Open the 「Product Beautifier」 album
+4. Note result A's current name
+5. Click result A to open its preview
+6. Click 「Download」 once","Step 6: the download of A completes (one complete, non-empty file)
+Step 6: the file name is myedit_business_<A's current name>.jpg, with no download time added (not product_beautifier_<download time>)
+Step 6: the file is a real JPEG (.jpg) that opens and shows A's image",Fail,defect,"A = 261126_1608 (never renamed). Preview 「Download」 completed one file myedit_business_261126_1608.png: name right (myedit_business_<A's name>, no download time) but extension .png and content PNG (magic 89 50 4E 47), 1,870,120 B, 1024 × 1024, shows A's cake — not a JPEG .jpg. Same as the ego run's draft ISS-PBWE-1 (2026-11-26-ego-w1), cited, not redrafted.",screenshots/TC-181-1.jpg downloads/myedit_business_261126_1608.png,2026-11-26T08:11:31.302Z
+TC-182,W1,W1-h,,My Generated Assets,"1. Close A's preview and return to the 「Product Beautifier」 album
+2. If no renamed result exists, use 「Rename」 on one existing test result other than A
+3. Enter the new name TC030_B_20261109
+4. Confirm the rename once
+5. Click result B to open its preview
+6. Click 「Download」 once","Step 6: the download of B completes (one complete, non-empty file)
+Step 6: the file name is myedit_business_<B's current name>.jpg using the renamed name (myedit_business_TC030_B_20261109.jpg when renamed here), with no download time added
+Step 6: the file is a real JPEG (.jpg) that opens and shows B's image",Fail,defect,"Earlier renamed TC030_B_20261109 not reachable in the album list (virtualised list ended at 261030 without it), so run-made B 261126_1606 (EXIF-8 mug) was renamed via ⋯ › 「Rename」 to TC030_B_20261109 (Enter). Preview 「Download」 completed one file myedit_business_TC030_B_20261109.png: renamed name used, no download time, but .png and real PNG (89 50 4E 47), 1,657,428 B, 1024 × 1024, shows B's mug — not a JPEG .jpg. Cited: ego run draft ISS-PBWE-1.",screenshots/TC-182-1.jpg downloads/myedit_business_TC030_B_20261109.png,2026-11-26T08:13:13.937Z
+TC-105,W1,W1-i,,Generation and credits,"1. On the Launcher, click the 「Product Beautifier」 card
+2. In the import window, click 「Choose a file」
+3. Select 3253x734.jpg (wide 3253 × 734 (about 4.43:1))
+4. In 「Select an aspect ratio」, select 「Original」
+5. In 「Select resolution」, select 「1K」
+6. In 「Background options」, select 「Original」
+7. Leave 「Additional instructions」 empty
+8. Click 「Generate」 once (it shows 3 credits)","Step 8: An 「Unsupported Aspect Ratio」 dialog appears
+Step 8: The message is 「Supported aspect ratios: 1:3 ~ 3:1. Try choosing another photo.」
+Step 8: The button is 「Got it」",Fail,defect,"3253x734.jpg imported (Original, 「1K (2144 × 480 px)」, Background Original, instructions empty, Generate showed 3). Generate gives 「Warning」 「Could not link to server. Check your network connection and then try again.」 [OK] instead of 「Unsupported Aspect Ratio」 / 「Supported aspect ratios: 1:3 ~ 3:1. Try choosing another photo.」 / 「Got it」; no result in Recent Gen. Cited MYB261124P0002.",screenshots/TC-105-1.jpg,2026-11-26T08:14:02.685Z
+TC-106,W1,W1-i,,Generation and credits,"1. On the Launcher, click the 「Product Beautifier」 card
+2. In the import window, click 「Choose a file」
+3. Select 734x3253.jpg (tall 734 × 3253 (about 1:4.43))
+4. In 「Select an aspect ratio」, select 「Original」
+5. In 「Select resolution」, select 「1K」
+6. In 「Background options」, select 「Original」
+7. Leave 「Additional instructions」 empty
+8. Click 「Generate」 once (it shows 3 credits)","Step 8: An 「Unsupported Aspect Ratio」 dialog appears
+Step 8: The message is 「Supported aspect ratios: 1:3 ~ 3:1. Try choosing another photo.」
+Step 8: The button is 「Got it」",Fail,defect,"734x3253.jpg imported (Original, 「1K (480 × 2144 px)」, Background Original, instructions empty, Generate 3). Generate shows 「Generating your image... 26%」, then ~30 s later 「Warning」 「Could not link to server. Check your network connection and then try again.」 [OK]; no 「Unsupported Aspect Ratio」 dialog, no result. Cited MYB261124P0002.",screenshots/TC-106-1.jpg screenshots/TC-106-2.jpg,2026-11-26T08:15:57.505Z
+TC-015,W1,W1-i,,Entry,"In the Launcher's Product category, click the 「Product Beautifier」 card","An import window titled 「Product Beautifier」 opens with an image upload area and example images
+The tool's Edit page is not entered before an image is chosen",Pass,,"Launcher › Product › 「Product Beautifier」 card opens an import window titled 「Product Beautifier」 (/en/create?tool=product-beautifier): 「Drag and drop a photo file here to upload」, 「Choose a file」, 「Try with an example」 with 3 images; Edit page not entered.",screenshots/TC-015-1.jpg,2026-11-26T08:16:55.876Z
+TC-055,W1,W1-i,,Settings,"1. Upload mug-dust-label.png (1200 × 1200) from the import window
+2. Set 「Select an aspect ratio」 to 「Original」
+3. Set 「Select resolution」 to 「1K」
+4. Set 「Background options」 to 「Original」
+5. Clear 「Additional instructions」 so the field is empty","Step 3: Each 「Select resolution」 option shows its pixel size for the current aspect ratio: with 「Original」 and the 1:1 source, 1K 1024 × 1024 px, 2K 2048 × 2048 px, 4K 2880 × 2880 px (Original is calculated from the imported image's ratio by the same resolution rule)
+Step 5: A credit icon beside 「Generate」 shows the credits per generated image for the selected resolution: 3 credits for 1K (2K 6, 4K 6), not the fixed 2 credits shown in Figma",Pass,,mug-dust-label.png (1200 × 1200) uploaded; Original; resolution options 「1K (1024 × 1024 px)」 | 「2K (2048 × 2048 px)」 | 「4K (2880 × 2880 px)」; 1K selected; Background Original; instructions empty (0/800); credit icon beside 「Generate」 shows 3 (2K default showed 6).,screenshots/TC-055-1.jpg,2026-11-26T08:16:55.999Z
+TC-107,W1,W1-i,,Generation and credits,"1. Click 「Generate」 once
+2. Wait up to 300 seconds for the result","Step 1: Generation starts although 「Additional instructions」 is empty
+Step 2: When generation finishes, the canvas shows the selected generated result",Pass,,Generate (3) with empty instructions started (「Generating your image... 20%」) and finished in ~45 s; canvas shows the selected result (mug) in 「Recent Gen」. Credits before 94906.,screenshots/TC-107-1.jpg,2026-11-26T08:18:11.411Z
+TC-147,W1,W1-i,,"Replace, download and open","1. Note the local date, time and time zone
+2. Click 「Download」 once
+3. Open the downloaded file and read its format and pixel size","Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number
+Step 3: The file is a real JPG (JPEG) image
+Step 3: Width and height each differ from the expected 1024 × 1024 by less than 16 px, and width × height is at most 1,048,576 (Original, 1K), whatever size the 「Select resolution」 menu showed",Pass,,"Local 16:18:02 +08. Download saved myedit_business_product_beautifier_1126161802.jpg (MMDDhhmmss, no upload name, no sequence); 256,190 B, FF D8 JPEG, 1024 × 1024 (Original 1K, ≤ 1,048,576 px).",downloads/myedit_business_product_beautifier_1126161802.jpg,2026-11-26T08:18:11.535Z
+TC-056,W1,W1-i,,Settings,"1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading
+2. Set 「Select an aspect ratio」 to 「1:1」
+3. Set 「Select resolution」 to 「2K」
+4. Set 「Background options」 to 「Original」
+5. Enter the text of steam.txt in 「Additional instructions」","Step 3: Each 「Select resolution」 option shows its pixel size for 「1:1」: 1K 1024 × 1024 px, 2K 2048 × 2048 px, 4K 2880 × 2880 px
+Step 5: A credit icon beside 「Generate」 shows 6 credits per generated image for 2K",Pass,,"Same tool page, 「Edit」 tab, no re-upload: 1:1; resolution options 「1K (1024 × 1024 px)」 | 「2K (2048 × 2048 px)」 | 「4K (2880 × 2880 px)」; 2K; Background Original; steam.txt text entered (47/800); 「Generate」 credit icon 6.",screenshots/TC-056-1.jpg,2026-11-26T08:19:26.490Z
+TC-108,W1,W1-i,,Generation and credits,"1. Click 「Generate」 once
+2. Wait up to 300 seconds for the result","Step 1: Generation starts with 「Additional instructions」 filled in
+Step 2: When generation finishes, the canvas shows the selected generated result",Pass,,Generate (6) with instructions started and finished in ~20 s; canvas shows the selected new result (mug with rising steam) first in 「Recent Gen」.,screenshots/TC-108-1.jpg,2026-11-26T08:19:26.613Z
+TC-148,W1,W1-i,,"Replace, download and open","1. Note the local date, time and time zone
+2. Click 「Download」 once
+3. Open the downloaded file and read its format and pixel size","Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number
+Step 3: The file is a real JPG (JPEG) image
+Step 3: The image is exactly 2048 × 2048 px (RD fixed table for 1:1, 2K), whatever size the 「Select resolution」 menu showed",Pass,,"Local 16:19:11 +08. myedit_business_product_beautifier_1126161911.jpg (MMDDhhmmss, no upload name/sequence); 822,626 B, FF D8 JPEG, exactly 2048 × 2048.",downloads/myedit_business_product_beautifier_1126161911.jpg,2026-11-26T08:19:26.735Z
+TC-057,W1,W1-i,,Settings,"1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading
+2. Set 「Select an aspect ratio」 to 「2:3」
+3. Set 「Select resolution」 to 「4K」
+4. Set 「Background options」 to 「Original」
+5. Clear 「Additional instructions」 so the field is empty","Step 3: Each 「Select resolution」 option shows its pixel size for 「2:3」: 1K 832 × 1248 px, 2K 1664 × 2496 px, 4K 2336 × 3504 px
+Step 5: A credit icon beside 「Generate」 shows 6 credits per generated image for 4K",Pass,,"Edit tab, same page: 2:3; options 「1K (832 × 1248 px)」 | 「2K (1664 × 2496 px)」 | 「4K (2336 × 3504 px)」; 4K; Background Original; instructions cleared (0/800); credit icon 6.",screenshots/TC-057-1.jpg,2026-11-26T08:20:26.861Z
+TC-109,W1,W1-i,,Generation and credits,"1. Click 「Generate」 once
+2. Wait up to 300 seconds for the result","Step 1: Generation starts although 「Additional instructions」 is empty
+Step 2: When generation finishes, the canvas shows the selected generated result",Pass,,"Generate (6) with empty instructions started and finished in ~30 s; canvas shows the selected new 2:3 result, first in 「Recent Gen」.",screenshots/TC-109-1.jpg,2026-11-26T08:20:26.987Z
+TC-149,W1,W1-i,,"Replace, download and open","1. Note the local date, time and time zone
+2. Click 「Download」 once
+3. Open the downloaded file and read its format and pixel size","Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number
+Step 3: The file is a real JPG (JPEG) image
+Step 3: The image is exactly 2336 × 3504 px (RD fixed table for 2:3, 4K), whatever size the 「Select resolution」 menu showed",Pass,,"Local 16:20:11 +08. myedit_business_product_beautifier_1126162011.jpg; 1,373,854 B, FF D8 JPEG, exactly 2336 × 3504.",downloads/myedit_business_product_beautifier_1126162011.jpg,2026-11-26T08:20:27.112Z
+TC-058,W1,W1-i,,Settings,"1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading
+2. Set 「Select an aspect ratio」 to 「3:2」
+3. Set 「Select resolution」 to 「1K」
+4. Set 「Background options」 to 「Original」
+5. Enter the text of steam.txt in 「Additional instructions」","Step 3: Each 「Select resolution」 option shows its pixel size for 「3:2」: 1K 1248 × 832 px, 2K 2496 × 1664 px, 4K 3504 × 2336 px
+Step 5: A credit icon beside 「Generate」 shows 3 credits per generated image for 1K",Pass,,"Edit tab, same page: 3:2; options 「1K (1248 × 832 px)」 | 「2K (2496 × 1664 px)」 | 「4K (3504 × 2336 px)」; 1K; Background Original; steam.txt entered (47/800); credit icon 3.",screenshots/TC-058-1.jpg,2026-11-26T08:21:11.756Z
+TC-110,W1,W1-i,,Generation and credits,"1. Click 「Generate」 once
+2. Wait up to 300 seconds for the result","Step 1: Generation starts with 「Additional instructions」 filled in
+Step 2: When generation finishes, the canvas shows the selected generated result",Pass,,"Generate (3) with instructions started and finished in ~18 s; canvas shows the selected new 3:2 result (mug with steam), first in 「Recent Gen」.",screenshots/TC-110-1.jpg,2026-11-26T08:21:11.882Z
+TC-150,W1,W1-i,,"Replace, download and open","1. Note the local date, time and time zone
+2. Click 「Download」 once
+3. Open the downloaded file and read its format and pixel size","Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number
+Step 3: The file is a real JPG (JPEG) image
+Step 3: The image is exactly 1248 × 832 px (RD fixed table for 3:2, 1K), whatever size the 「Select resolution」 menu showed",Pass,,"Download: myedit_business_product_beautifier_1126162058.jpg 238843 B JPEG 1248x832 mtime 16:20:58 (16:21 +08, MMDDhhmmss, no upload name/sequence); FF D8 JPEG, expected exactly 1248 × 832.",downloads/myedit_business_product_beautifier_1126162058.jpg,2026-11-26T08:21:12.006Z
+TC-059,W1,W1-i,,Settings,"1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading
+2. Set 「Select an aspect ratio」 to 「3:4」
+3. Set 「Select resolution」 to 「2K」
+4. Set 「Background options」 to 「Original」
+5. Clear 「Additional instructions」 so the field is empty","Step 3: Each 「Select resolution」 option shows its pixel size for 「3:4」: 1K 864 × 1152 px, 2K 1728 × 2304 px, 4K 2448 × 3264 px
+Step 5: A credit icon beside 「Generate」 shows 6 credits per generated image for 2K",Pass,,"Edit tab, same page: 3:4; options 「1K (864 × 1152 px)」 | 「2K (1728 × 2304 px)」 | 「4K (2448 × 3264 px)」; 2K; Background Original; instructions cleared (0/800); credit icon 6.",screenshots/TC-059-1.jpg,2026-11-26T08:22:06.580Z
+TC-111,W1,W1-i,,Generation and credits,"1. Click 「Generate」 once
+2. Wait up to 300 seconds for the result","Step 1: Generation starts although 「Additional instructions」 is empty
+Step 2: When generation finishes, the canvas shows the selected generated result",Pass,,"Generate (6) with empty instructions started and finished in ~28 s; canvas shows the selected new 3:4 result, first in 「Recent Gen」.",screenshots/TC-111-1.jpg,2026-11-26T08:22:06.711Z
+TC-151,W1,W1-i,,"Replace, download and open","1. Note the local date, time and time zone
+2. Click 「Download」 once
+3. Open the downloaded file and read its format and pixel size","Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number
+Step 3: The file is a real JPG (JPEG) image
+Step 3: The image is exactly 1728 × 2304 px (RD fixed table for 3:4, 2K), whatever size the 「Select resolution」 menu showed",Pass,,"Download: myedit_business_product_beautifier_1126162153.jpg 777957 B JPEG 1728x2304 mtime 16:21:53 (+08, MMDDhhmmss, no upload name/sequence); FF D8 JPEG, expected exactly 1728 × 2304.",downloads/myedit_business_product_beautifier_1126162153.jpg,2026-11-26T08:22:06.836Z
+TC-060,W1,W1-i,,Settings,"1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading
+2. Set 「Select an aspect ratio」 to 「4:3」
+3. Set 「Select resolution」 to 「4K」
+4. Set 「Background options」 to 「Original」
+5. Enter the text of steam.txt in 「Additional instructions」","Step 3: Each 「Select resolution」 option shows its pixel size for 「4:3」: 1K 1152 × 864 px, 2K 2304 × 1728 px, 4K 3264 × 2448 px
+Step 5: A credit icon beside 「Generate」 shows 6 credits per generated image for 4K",Pass,,"Edit tab, same page: 4:3; options 「1K (1152 × 864 px)」 | 「2K (2304 × 1728 px)」 | 「4K (3264 × 2448 px)」; 4K; Background Original; steam.txt entered (47/800); credit icon 6.",screenshots/TC-060-1.jpg,2026-11-26T08:23:05.872Z
+TC-112,W1,W1-i,,Generation and credits,"1. Click 「Generate」 once
+2. Wait up to 300 seconds for the result","Step 1: Generation starts with 「Additional instructions」 filled in
+Step 2: When generation finishes, the canvas shows the selected generated result",Pass,,"Generate (6) with instructions started and finished in ~32 s; canvas shows the selected new 4:3 result (mug with steam), first in 「Recent Gen」.",screenshots/TC-112-1.jpg,2026-11-26T08:23:06.000Z
+TC-152,W1,W1-i,,"Replace, download and open","1. Note the local date, time and time zone
+2. Click 「Download」 once
+3. Open the downloaded file and read its format and pixel size","Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number
+Step 3: The file is a real JPG (JPEG) image
+Step 3: The image is exactly 3264 × 2448 px (RD fixed table for 4:3, 4K), whatever size the 「Select resolution」 menu showed",Pass,,"Download: myedit_business_product_beautifier_1126162252.jpg 1292227 B JPEG 3264x2448 mtime 16:22:52 (+08, MMDDhhmmss, no upload name/sequence); FF D8 JPEG, expected exactly 3264 × 2448.",downloads/myedit_business_product_beautifier_1126162252.jpg,2026-11-26T08:23:06.125Z
+TC-061,W1,W1-i,,Settings,"1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading
+2. Set 「Select an aspect ratio」 to 「9:16」
+3. Set 「Select resolution」 to 「1K」
+4. Set 「Background options」 to 「Original」
+5. Clear 「Additional instructions」 so the field is empty","Step 3: Each 「Select resolution」 option shows its pixel size for 「9:16」: 1K 720 × 1280 px, 2K 1440 × 2560 px, 4K 2160 × 3840 px
+Step 5: A credit icon beside 「Generate」 shows 3 credits per generated image for 1K",Pass,,"Edit tab, same page: 9:16; options 「1K (720 × 1280 px)」 | 「2K (1440 × 2560 px)」 | 「4K (2160 × 3840 px)」; 1K; Background Original; instructions cleared (0/800); credit icon 3.",screenshots/TC-061-1.jpg,2026-11-26T08:23:53.089Z
+TC-113,W1,W1-i,,Generation and credits,"1. Click 「Generate」 once
+2. Wait up to 300 seconds for the result","Step 1: Generation starts although 「Additional instructions」 is empty
+Step 2: When generation finishes, the canvas shows the selected generated result",Pass,,"Generate (3) with empty instructions started and finished in ~22 s; canvas shows the selected new 9:16 result, first in 「Recent Gen」.",screenshots/TC-113-1.jpg,2026-11-26T08:23:53.212Z
+TC-153,W1,W1-i,,"Replace, download and open","1. Note the local date, time and time zone
+2. Click 「Download」 once
+3. Open the downloaded file and read its format and pixel size","Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number
+Step 3: The file is a real JPG (JPEG) image
+Step 3: The image is exactly 720 × 1280 px (RD fixed table for 9:16, 1K), whatever size the 「Select resolution」 menu showed",Pass,,"Download: myedit_business_product_beautifier_1126162340.jpg 212111 B JPEG 720x1280 mtime 16:23:41 (+08, MMDDhhmmss, no upload name/sequence); FF D8 JPEG, expected exactly 720 × 1280.",downloads/myedit_business_product_beautifier_1126162340.jpg,2026-11-26T08:23:53.334Z
+TC-062,W1,W1-i,,Settings,"1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading
+2. Set 「Select an aspect ratio」 to 「16:9」
+3. Set 「Select resolution」 to 「2K」
+4. Set 「Background options」 to 「Original」
+5. Enter the text of steam.txt in 「Additional instructions」","Step 3: Each 「Select resolution」 option shows its pixel size for 「16:9」: 1K 1280 × 720 px, 2K 2560 × 1440 px, 4K 3840 × 2160 px
+Step 5: A credit icon beside 「Generate」 shows 6 credits per generated image for 2K",Pass,,"Edit tab, same page: 16:9; options 「1K (1280 × 720 px)」 | 「2K (2560 × 1440 px)」 | 「4K (3840 × 2160 px)」; 2K; Background Original; steam.txt entered (47/800); credit icon 6.",screenshots/TC-062-1.jpg,2026-11-26T08:24:45.325Z
+TC-114,W1,W1-i,,Generation and credits,"1. Click 「Generate」 once
+2. Wait up to 300 seconds for the result","Step 1: Generation starts with 「Additional instructions」 filled in
+Step 2: When generation finishes, the canvas shows the selected generated result",Pass,,"Generate (6) with instructions started and finished in ~26 s; canvas shows the selected new 16:9 result (mug with steam), first in 「Recent Gen」.",screenshots/TC-114-1.jpg,2026-11-26T08:24:45.453Z
+TC-154,W1,W1-i,,"Replace, download and open","1. Note the local date, time and time zone
+2. Click 「Download」 once
+3. Open the downloaded file and read its format and pixel size","Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number
+Step 3: The file is a real JPG (JPEG) image
+Step 3: The image is exactly 2560 × 1440 px (RD fixed table for 16:9, 2K), whatever size the 「Select resolution」 menu showed",Pass,,"Download: myedit_business_product_beautifier_1126162432.jpg 726504 B JPEG 2560x1440 mtime 16:24:32 (+08, MMDDhhmmss, no upload name/sequence); FF D8 JPEG, expected exactly 2560 × 1440.",downloads/myedit_business_product_beautifier_1126162432.jpg,2026-11-26T08:24:45.579Z
+TC-131,W1,W1-i,,Result viewer and toolbar,"1. In 「Recent Gen」, select one result of this case (B)
+2. Switch to 「Edit」 without changing settings
+3. Switch back to 「Recent Gen」 without scrolling or selecting anything","Step 3: Result B is still selected
+Step 3: The canvas still shows result B",Pass,,"Recent Gen (8 results): selected B = 3:4 result (2nd row right), switched to 「Edit» without changes, back to 「Recent Gen」: B still selected (purple frame), canvas still shows B (3:4 mug).",screenshots/TC-131-1.jpg,2026-11-26T08:25:07.669Z
+TC-132,W1,W1-i,,Result viewer and toolbar,"1. In 「Recent Gen」, select result S
+2. Scroll only the 「Recent Gen」 list until S is completely out of view
+3. Switch to 「Edit」 without changing settings
+4. Click 「Recent Gen」 without scrolling","Step 4: The list scrolls automatically just enough for S to be fully visible, not further to centre or top it
+Step 4: S is still selected
+Step 4: The canvas still shows S",Fail,defect,"14 results in Recent Gen (6 extra 1:1 1K generations, 18 credits, to make the list overflow 531 px). Selected S = 3rd row right, scrolled only the list to scrollTop 531 (S fully above view), 「Edit」, then 「Recent Gen」: list comes back at scrollTop 0 (top), not just enough to show S (S happens to be visible because it is near the top); S still selected, canvas still S. Cited MYB261124P0003.",screenshots/TC-132-1.jpg screenshots/TC-132-2.jpg,2026-11-26T08:29:09.036Z
+TC-133,W1,W1-i,,Result viewer and toolbar,"1. Select S, keeping it fully visible with the list scrolled away from the top
+2. Switch to 「Edit」
+3. Switch back to 「Recent Gen」 without scrolling","Step 3: The list keeps the scroll position it had before leaving, and the view does not jump",Fail,defect,S selected and visible with the list at scrollTop 200; 「Edit」 then 「Recent Gen」 without scrolling: list jumps to scrollTop 0 instead of keeping 200. Cited MYB261124P0003.,screenshots/TC-133-1.jpg screenshots/TC-133-2.jpg,2026-11-26T08:29:09.168Z
+TC-033,W1,W1-j,,Import and upload errors,"1. In the Launcher 「Product」 category, click the 「Product Beautifier」 card
+2. In the import window, click 「Choose a file」
+3. Select mug-dust-label.png","Step 3: An upload tip dialog titled 「Notice」 appears
+Step 3: It has a 「Don’t show again」 checkbox, unchecked",Blocked,test-data,"Launcher card › 「Choose a file」 › mug-dust-label.png: 「Processing...」 then the Edit page opens directly; no 「Notice」 upload tip — this account's 「Don't show again」 was set in an earlier run and the app offers no reset (known quirk, RUN-PLAN-20261125-W / -EGO).",screenshots/TC-033-1.jpg,2026-11-26T08:30:06.467Z
+TC-034,W1,W1-j,,Import and upload errors,Scroll the Notice dialog to the 「Recommended」 area,"The area shows 「For the best results, follow this advice:」
+It lists, in order: 「Casual Snapshots」, 「Clear Product View」, 「Whole Product」
+Each item has an example image",Blocked,test-data,"Notice dialog does not appear on this account (「Don't show again」 set in an earlier run, no reset in the app); see TC-033.",screenshots/TC-033-1.jpg,2026-11-26T08:30:06.609Z
+TC-035,W1,W1-j,,Import and upload errors,Scroll the Notice dialog to the 「Avoid」 area,"The area shows 「Avoid the following:」
+It lists, in order: 「Cropped Product」, 「Wrinkled Clothes」, 「Blurry Photo」
+Each item has an example image",Blocked,test-data,"Notice dialog does not appear on this account (「Don't show again」 set in an earlier run, no reset in the app); see TC-033.",screenshots/TC-033-1.jpg,2026-11-26T08:30:06.749Z
+TC-036,W1,W1-j,,Import and upload errors,"1. Click 「Don’t show again」
+2. Click 「Don’t show again」 again","Step 1: 「Don’t show again」 becomes checked and the Notice stays open
+Step 2: 「Don’t show again」 becomes unchecked",Blocked,test-data,"Notice dialog does not appear on this account (「Don't show again」 set in an earlier run, no reset in the app); see TC-033.",screenshots/TC-033-1.jpg,2026-11-26T08:30:06.873Z
+TC-037,W1,W1-j,,Import and upload errors,Click 「Got It」 in the Notice,The Notice closes,Blocked,test-data,"Notice dialog does not appear on this account (「Don't show again」 set in an earlier run, no reset in the app); see TC-033.",screenshots/TC-033-1.jpg,2026-11-26T08:30:06.996Z
+TC-063,W1,W1-j,,Settings,"1. In the Launcher's 「Product」 category, click 「Product Beautifier」
+2. In the upload window, choose the SOURCE image
+3. If a Notice appears, click 「Got It」","Step 3: The Product Beautifier 「Edit」 page shows the field labels 「Select an aspect ratio」, 「Select resolution」, 「Background options」 and 「Additional instructions (optional)」",Pass,,"Launcher 「Product Beautifier」 › SOURCE mug-dust-label.png (no Notice shown): Edit page shows 「Select an aspect ratio」, 「Select resolution」, 「Background options」, 「Additional instructions (optional)」.",screenshots/TC-063-1.jpg,2026-11-26T08:30:07.138Z
+TC-080,W1,W1-j,,Background colors,"1. Before adding any colour, note the colour row: 「Original」, 「+」 and the five preset colours
+2. Click 「+」
+3. Enter #123456 in the HEX field
+4. Confirm the colour","Step 4: The colour #123456 is added
+Step 4: 「+」 is still available and no limit message appears
+Step 4: The new colour appears after 「+」",Pass,,"Default row: 「Original」, 「+」, white, beige, pink, grey, lilac. 「+」 › HEX #123456 › Enter › click outside: #123456 (rgb 18,52,86) added right after 「+」 and selected; 「+」 still enabled, no limit message; row now overflows with a right arrow.",screenshots/TC-080-1.png screenshots/TC-080-2.png,2026-11-26T08:30:35.574Z
+TC-081,W1,W1-j,,Background colors,"1. Add each of these colours in order with 「+」, the HEX field and confirm: #2468AC, #A13579, #BC2468, #397B15, #5A2B8C, #73A924, #8C541A, #AF731D, #C92754, #D85A26, #E69137
+2. When the colour row overflows one line, click the right arrow","Step 1: Every colour is added
+Step 1: The five presets are not a limit and there is no fixed limit
+Step 1: After each colour, 「+」 is still available and no limit message appears
+Step 1: Each new colour appears after 「+」
+Step 2: The colour row moves to show more colours, browsed with left and right arrows
+Step 2: No horizontal scroll bar is shown",Pass,,"Added #2468AC, #A13579, #BC2468, #397B15, #5A2B8C, #73A924, #8C541A, #AF731D, #C92754, #D85A26, #E69137 with 「+」 › HEX › Enter: all 12 custom colours in the row (DOM order newest first right after 「+」, then older ones, then the 5 presets), 「+」 stayed enabled, no limit message. Right arrow moves the row (left arrow appears); row container overflow-x hidden/clip, no horizontal scroll bar. (One early attempt typed the HEX into the instructions box because the picker had not opened yet; cleared, colour re-added.)",screenshots/TC-081-1.png screenshots/TC-081-2.png,2026-11-26T08:32:31.423Z
+TC-082,W1,W1-j,,Background colors,Click the last added colour #E69137,#E69137 is selected,Pass,,Clicked #E69137 (first after 「+」): purple selection frame on it.,screenshots/TC-082-1.png,2026-11-26T08:32:31.564Z
+TC-083,W1,W1-j,,Background colors,"1. Click the left arrow until the first custom colour #123456 is visible
+2. Click #123456
+3. Note the colour row with the custom colours and the selection
+4. Leave Product Beautifier through the site's Launcher or home entry (confirm leaving if asked)
+5. In the Launcher, click 「Product Beautifier」
+6. Import the same SOURCE image
+7. If a Notice appears, click 「Got It」","Step 1: The colour row moves back with the left arrow
+Step 1: No horizontal scroll bar is shown
+Step 2: #123456 is selected
+Step 2: Adding later colours did not remove it
+Step 7: The colour row is back to default: 「Original」, 「+」 and the five preset colours
+Step 7: None of the custom colours added before are kept",Pass,,"Left arrow moved the row back to the start (no horizontal scroll bar); #123456 sits at the far end (newest colours are added right after 「+」), reached with the right arrow and selected (purple frame, rgb 18,52,86) — still present after 11 later colours. Logo › 「Do you want to leave the room?」 › Leave, Launcher › 「Product Beautifier」 › same mug-dust-label.png (no Notice): row back to 「Original」, 「+」 and the 5 presets; no custom colours kept.",screenshots/TC-083-1.png screenshots/TC-083-2.png,2026-11-26T08:33:09.516Z
+TC-084,W1,W1-j,,Background colors,"1. On the Launcher, click the 「Product Beautifier」 card
+2. Import the product photo in the import window
+3. Close the Notice with its visible control
+4. Note the Background options color row: 「Original」, 「+」 and the five presets, in order
+5. Use the color row's left/right arrows until 「+」 is visible
+6. Click 「+」
+7. Enter #112233 in the HEX field
+8. Submit the color with the picker's visible done/close control","Step 8: #112233 appears in the color row right after 「+」
+Step 8: 「+」 stays enabled and no color-limit message appears",Pass,,"Fresh entry (Launcher card, mug-dust-label.png, no Notice shown — 「Don't show again」 set earlier): row 「Original」, 「+」, #FFFFFF, #EAE0CF, #E5CAC7, #DBDBDB, #D4CDE5. 「+」 visible without arrows; 「+」 › HEX #112233 › Enter › click outside: #112233 right after 「+」 (selected), 「+」 enabled, no limit message.",screenshots/TC-084-1.png,2026-11-26T08:33:25.722Z
+TC-085,W1,W1-j,,Background colors,"1. Use the color row arrows until 「+」 is visible
+2. Click 「+」
+3. Enter #224466 in the HEX field
+4. Submit the color
+5. Repeat steps 1–4 with #336699, #4488AA, #55AACC, #66CCEE, #773355, #885577, #997799, #AA99BB, #BBCCDD and #CC7722, in this order
+6. Look at the whole color row and its visible range","Steps 4–5: each new color appears right after 「+」
+Steps 4–5: 「+」 stays enabled and no color-limit message appears after any addition (12 custom colors in total)
+Step 6: the color row runs past one line and has left and right arrows to browse it
+Step 6: no horizontal scroll bar is shown",Pass,,"Added #224466, #336699, #4488AA, #55AACC, #66CCEE, #773355, #885577, #997799, #AA99BB, #BBCCDD, #CC7722: each appeared right after 「+」 (row order #CC7722 … #224466 #112233 then presets), 12 custom colours, 「+」 enabled throughout, no limit message; row runs past one line with left/right arrows; overflow hidden, no horizontal scroll bar.",screenshots/TC-085-1.png,2026-11-26T08:35:04.840Z
+TC-086,W1,W1-j,,Background colors,"1. Click the right arrow (up to 12 times) until one added custom color is hidden past the left edge
+2. Note that color
+3. Click the left arrow (up to 12 times) until that color appears
+4. Click that color","Step 3: the color hidden on the left comes back into view
+Step 4: that color becomes the selected color (its color code matches the noted one)",Pass,,"Right arrow once: #CC7722 and #BBCCDD hidden past the left edge (left arrow appears); noted #BBCCDD; left arrow once brought it back; clicked it → selected (frame on #BBCCDD, DOM colour #BBCCDD).",screenshots/TC-086-1.png screenshots/TC-086-2.png,2026-11-26T08:35:04.968Z
+TC-087,W1,W1-j,,Background colors,"1. Click the left arrow (up to 12 times) until one added custom color is hidden past the right edge
+2. Note that color
+3. Click the right arrow (up to 12 times) until that color appears
+4. Click that color","Step 3: the color hidden on the right comes back into view
+Step 4: that color becomes the selected color (its color code matches the noted one)",Pass,,"From the right end, left arrow once: #224466 hidden past the right edge; noted it; right arrow once brought it back; clicked it → selected (frame, DOM colour #224466).",screenshots/TC-087-1.png screenshots/TC-087-2.png,2026-11-26T08:35:05.094Z
+TC-088,W1,W1-j,,Background colors,"1. Use the left/right arrows (up to 24 clicks) to find #112233
+2. Click #112233
+3. Repeat steps 1–2 for #224466, #336699, #4488AA, #55AACC, #66CCEE, #773355, #885577, #997799, #AA99BB, #BBCCDD and #CC7722","Steps 2–3: each of the 12 custom colors is still in the color row and can be selected again (selection frame on it, its color code matches)",Pass,,"Using the left/right arrows (≤ 3 clicks each) every custom colour was found and clicked: #112233, #224466, #336699, #4488AA, #55AACC, #66CCEE, #773355, #885577, #997799, #AA99BB, #BBCCDD, #CC7722 — each got the purple selection frame and its DOM colour matched (read after each click).",screenshots/TC-088-1.png,2026-11-26T08:36:30.856Z
+TC-089,W1,W1-j,,Background colors,"1. Note the color row before leaving: the custom colors, the selected color and the five presets
+2. Click the Home / logo control to return to the Launcher
+3. If a leave confirmation appears, choose to leave
+4. Click the 「Product Beautifier」 card
+5. Import the same product photo
+6. Look at the whole Background options row","Step 6: none of the custom colors added in the previous visit are kept
+Step 6: the color row is back to the default noted at first entry (「Original」, 「+」 and the five presets)",Pass,,"Before leaving: 12 custom colours (#CC7722 … #112233), #CC7722 selected, 5 presets. Logo › 「Do you want to leave the room?」 › Leave (Home), Launcher › 「Product Beautifier」 › same mug-dust-label.png: row back to 「Original」 (selected), 「+」, #FFFFFF, #EAE0CF, #E5CAC7, #DBDBDB, #D4CDE5; no custom colour kept.",screenshots/TC-089-0.jpg screenshots/TC-089-1.png,2026-11-26T08:37:08.012Z

@@ -1,0 +1,17 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Recorded At
+TC-134,W4,W4-a,,Result viewer and toolbar,"1. Open 「Recent Gen」
+2. Clear the selection with the visible deselect control
+3. Scroll the list away from the top
+4. Note the results at the top and bottom edges of the list
+5. Switch to 「Edit」
+6. Switch back to 「Recent Gen」 without clicking a thumbnail or scrolling","Step 6: with no result selected, the list keeps the scroll position it had before switching (same results at the top and bottom edges) and does not go back to the top",Blocked,question,"Kept W1-i tab 812830088 (/en/solutions/product-beautifier/edit, no reload since W1-i): still signed in (avatar T, menu tendy_deng@cyberlink.com, Pro Plan Active; menu balance 「Credits: 95261」 is this tab's stale value from W1-i), 「Recent Gen」 open (aria-selected true) with the 8 matrix results R08…R01, R04 (1248x832) selected (purple border, css-mfbfhf), list scrollTop 0 (clientHeight 654, scrollHeight 684). Step 1 done. Step 2: no visible deselect control: the Recent Gen panel holds no button, input or labelled control besides the thumbnails; clicking the selected R04 thumbnail again kept it selected; clicking the empty canvas area right of the image kept it selected (same as W3 TC-192). Row Note: Blocked if there is no visible way to clear the selection. Steps 3-6 not run (no unselected state). For PM (same question as TC-192): is a no-selection state reachable in Recent Gen at all? 0 generations.",screenshots/TC-134-1.jpg screenshots/TC-134-2.jpg,2026-11-25T10:18:31.924Z
+TC-090,W4,W4-b,,Background colors,"1. In Safari, open Product Beautifier from the Launcher in a new tab
+2. Import the product photo
+3. If the Notice appears, click 「Got It」 without changing its reminder preference
+4. Click 「+」 in Background options
+5. Add the custom color #112233
+6. If the right scroll arrow is not shown, adjust the Safari window width until it is (keep that width and zoom)
+7. Click the right scroll arrow once
+8. Wait until the swatches stop moving
+9. Move the pointer away from the arrow
+10. Look at the edge beside the right arrow at original resolution","Step 10: once scrolling has stopped, no stray swatch-colored line is visible beside the right arrow",Blocked,test-data,"no macOS Safari available in this run: the run uses the user's Chrome 157 on Windows 11 Pro via Claude in Chrome; the row needs real Safari on macOS with a 2x display (Playwright WebKit does not count, run-web.md). Not started; 0 generations.",,2026-11-25T10:18:35.885Z

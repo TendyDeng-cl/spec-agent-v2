@@ -1,0 +1,512 @@
+{
+ "phases": [
+  {
+   "id": "W1",
+   "name": "Web round 1: signed-in suite on a fresh tool page per case (source execution-order.yaml)",
+   "note": "Sequential, one browser, the signed-in MyEdit Business test account, desktop English UI wider than 1200 px. Every case starts from a new Launcher tab and does not reuse an earlier case's Recent Gen, colour or prompt. Failed generations count against the case budget; no automatic retry. Never purchase, claim bonus credits, sign out, delete or rename existing assets.",
+   "segments": [
+    {
+     "id": "W1-a",
+     "name": "Empty Product Beautifier folder (before any generation)"
+    },
+    {
+     "id": "W1-b",
+     "name": "Entry, settings and background colours (no credits)"
+    },
+    {
+     "id": "W1-c",
+     "name": "Import and upload errors (no credits)"
+    },
+    {
+     "id": "W1-d",
+     "name": "Main generation 1K → 2K → 4K and GIF first frame"
+    },
+    {
+     "id": "W1-e",
+     "name": "Replace and download, continue in other tools"
+    },
+    {
+     "id": "W1-f",
+     "name": "Viewer, toolbar, open and Get Credits"
+    },
+    {
+     "id": "W1-g",
+     "name": "Card media, EXIF, example images and pricing SEO"
+    },
+    {
+     "id": "W1-h",
+     "name": "My Generated Assets preview and download"
+    },
+    {
+     "id": "W1-i",
+     "name": "Aspect-ratio error and the 8-setting generation matrix (with the result-list scroll branch)"
+    },
+    {
+     "id": "W1-j",
+     "name": "Import notice, PM 2026-11-16 update and custom colour row"
+    }
+   ]
+  },
+  {
+   "id": "W2",
+   "name": "Prepared sessions: low balance, then sign-out gates",
+   "note": "Each case needs a session the user prepares first (source account-gate-selection.md). W2-a: signed in with 0–2 credits (TC-BIZPB-011 Biz Pro; TC-BIZPB-012 non-Pro with no Product Beautifier trial; TC-BIZPB-018 any). W2-b: signs out once on the tool page, so it runs after every other signed-in case, one case at a time; the run does not sign back in.",
+   "segments": [
+    {
+     "id": "W2-a",
+     "name": "Low-balance gates (0–2 credits, no generation)"
+    },
+    {
+     "id": "W2-b",
+     "name": "Sign-out gates (one case at a time, last)"
+    }
+   ]
+  },
+  {
+   "id": "W3",
+   "name": "Product Beautifier inside Photo Editor",
+   "note": "Standalone dispatch after W1 (source knowledge-center-execution-20261111.md): at most 6 generations, 18 credits, 0 downloads.",
+   "segments": [
+    {
+     "id": "W3-a",
+     "name": "Photo Editor entry and flow"
+    }
+   ]
+  },
+  {
+   "id": "W4",
+   "name": "Hand-off and browser regressions",
+   "note": "TC-BIZPB-1111-RECENT-NONE needs the run-owned tool page of the generation matrix (W1-i) with a scrollable result list; TC-BIZPB-SAFARI-COLOR-ARROW runs in Safari.",
+   "segments": [
+    {
+     "id": "W4-a",
+     "name": "Recent Gen with no selection (W1-i tool page)"
+    },
+    {
+     "id": "W4-b",
+     "name": "Safari colour-row arrows"
+    }
+   ]
+  },
+  {
+   "id": "W5",
+   "name": "Manual quality review",
+   "note": "Human judgment on the R1 / R2 results of TC-BIZPB-004 (W1-d), bound by the run's hand-off files; one extra generation (6 credits) only for the same-colour series comparison.",
+   "segments": [
+    {
+     "id": "W5-a",
+     "name": "Result quality (manual)"
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "TC-BIZPB-001-EMPTY-ASSETS",
+   "phase": "W1",
+   "segment": "W1-a",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-002-ENTRY-SETTINGS",
+   "phase": "W1",
+   "segment": "W1-b",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-016-BACKGROUND-COLORS",
+   "phase": "W1",
+   "segment": "W1-b",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-008-SEO-ENTRY",
+   "phase": "W1",
+   "segment": "W1-b",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-003-IMPORT-ERRORS",
+   "phase": "W1",
+   "segment": "W1-c",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-006-UPLOAD-SIZE",
+   "phase": "W1",
+   "segment": "W1-c",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-004-GENERATE-CREDITS-ASSETS",
+   "phase": "W1",
+   "segment": "W1-d",
+   "budget": {
+    "gen": 3,
+    "credits": 15,
+    "downloads": 2
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-005-GIF-FIRST-FRAME",
+   "phase": "W1",
+   "segment": "W1-d",
+   "budget": {
+    "gen": 1,
+    "credits": 3,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-009-REPLACE-DOWNLOAD",
+   "phase": "W1",
+   "segment": "W1-e",
+   "budget": {
+    "gen": 1,
+    "credits": 3,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-013-CONTINUE-IMAGE",
+   "phase": "W1",
+   "segment": "W1-e",
+   "budget": {
+    "gen": 1,
+    "credits": 3,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-014-CONTINUE-VIDEO",
+   "phase": "W1",
+   "segment": "W1-e",
+   "budget": {
+    "gen": 1,
+    "credits": 3,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-015-CONTINUE-INCOMING",
+   "phase": "W1",
+   "segment": "W1-e",
+   "budget": {
+    "gen": 1,
+    "credits": 3,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-017-VIEWER-ZOOM-PAN",
+   "phase": "W1",
+   "segment": "W1-f",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-020-UNDO-REDO",
+   "phase": "W1",
+   "segment": "W1-f",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-021-OPEN-RESULT",
+   "phase": "W1",
+   "segment": "W1-f",
+   "budget": {
+    "gen": 1,
+    "credits": 3,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-022-GET-CREDITS",
+   "phase": "W1",
+   "segment": "W1-f",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-023-REPLACE-SOURCE",
+   "phase": "W1",
+   "segment": "W1-f",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-024-CARD-MEDIA",
+   "phase": "W1",
+   "segment": "W1-g",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-025-EXIF-E2E",
+   "phase": "W1",
+   "segment": "W1-g",
+   "budget": {
+    "gen": 4,
+    "credits": 12,
+    "downloads": 4
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-026-EXAMPLE-E2E",
+   "phase": "W1",
+   "segment": "W1-g",
+   "budget": {
+    "gen": 1,
+    "credits": 3,
+    "downloads": 1
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-028-PRICING-SEO",
+   "phase": "W1",
+   "segment": "W1-g",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-029-ASSETS-PREVIEW",
+   "phase": "W1",
+   "segment": "W1-h",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-030-ASSETS-DOWNLOAD",
+   "phase": "W1",
+   "segment": "W1-h",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 2
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-031-ASPECT-RATIO-ERROR",
+   "phase": "W1",
+   "segment": "W1-i",
+   "budget": {
+    "gen": 2,
+    "credits": 6,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-007-GENERATION-MATRIX",
+   "phase": "W1",
+   "segment": "W1-i",
+   "budget": {
+    "gen": 8,
+    "credits": 39,
+    "downloads": 8
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-1111-NOTICE",
+   "phase": "W1",
+   "segment": "W1-j",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-PM-20261116",
+   "phase": "W1",
+   "segment": "W1-j",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-1113-CUSTOM-COLOR-ROW",
+   "phase": "W1",
+   "segment": "W1-j",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-011-GATE-PRO",
+   "phase": "W2",
+   "segment": "W2-a",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-012-GATE-NONPRO",
+   "phase": "W2",
+   "segment": "W2-a",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-018-OPEN-ORIGINAL",
+   "phase": "W2",
+   "segment": "W2-a",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-010-GATE-LOGIN",
+   "phase": "W2",
+   "segment": "W2-b",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-019-OPEN-LOGIN",
+   "phase": "W2",
+   "segment": "W2-b",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-1111-PHOTO-EDITOR",
+   "phase": "W3",
+   "segment": "W3-a",
+   "budget": {
+    "gen": 6,
+    "credits": 18,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-1111-RECENT-NONE",
+   "phase": "W4",
+   "segment": "W4-a",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "TC-BIZPB-SAFARI-COLOR-ARROW",
+   "phase": "W4",
+   "segment": "W4-b",
+   "budget": {
+    "gen": 0,
+    "credits": 0,
+    "downloads": 0
+   },
+   "manual": false
+  },
+  {
+   "id": "HTC-BIZPB-QUALITY-001",
+   "phase": "W5",
+   "segment": "W5-a",
+   "budget": {
+    "gen": 1,
+    "credits": 6,
+    "downloads": 1
+   },
+   "manual": true
+  }
+ ]
+}

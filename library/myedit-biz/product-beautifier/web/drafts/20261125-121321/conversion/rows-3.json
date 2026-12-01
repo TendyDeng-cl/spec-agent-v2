@@ -1,0 +1,845 @@
+[
+  {
+    "case": "TC-BIZPB-025-EXIF-E2E",
+    "title_en": "EXIF Orientation 1, 3, 6 and 8: import, preview, generate and download from the tool page",
+    "rows": [
+      {
+        "section": "Import and upload errors",
+        "precondition": "1. Signed in to MyEdit Business with the test account, at least 12 credits for all four orientations\n2. Desktop browser, English UI, window wider than 1200 px\n3. A new Product Beautifier tool page for Orientation 1 (no source or Recent Gen result from another orientation)\n4. The upright reference image of the same product (PB MUG 42) is at hand for comparison",
+        "action": "1. On the Launcher, click the 「Product Beautifier」 card\n2. In the import window, click 「Choose a file」\n3. Select mug-exif-orientation1.jpg (EXIF Orientation = 1)",
+        "expected": "Step 3: The Product Beautifier preview shows the imported image correctly\nStep 3: The image is shown in its EXIF Orientation 1 direction, matching the upright reference (product and PB MUG 42 label), with no extra rotation or mirroring",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1108-EXIF-PREVIEW-B001"
+        ],
+        "fixtures": [
+          "mug-exif-orientation1.jpg",
+          "upright-reference"
+        ],
+        "notes": "Check the fixture's EXIF Orientation = 1 first; do not strip EXIF, rotate, crop or re-save it before upload.",
+        "source": "TC-BIZPB-025-EXIF-E2E O1-J1+O1-J2"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-exif-orientation1.jpg is imported in this tool page and shown on the 「Edit」 page\n3. Settings: aspect ratio 「1:1」, resolution 「1K」, background 「Original」, Additional instructions empty\n4. 「Generate」 shows 3 credits",
+        "action": "Click 「Generate」 once",
+        "expected": "Generation of the EXIF Orientation 1 image completes successfully",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1108-EXIF-GENERATE-B001"
+        ],
+        "fixtures": [
+          "mug-exif-orientation1.jpg"
+        ],
+        "notes": "1 generation, 3 credits; wait up to 300 s, no retry. Keep the full result image for the EXIF quality review against the upright reference.",
+        "source": "TC-BIZPB-025-EXIF-E2E O1-J3"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The Orientation 1 result from the previous row is selected and shown on the canvas of the tool page\n3. The local time zone is known",
+        "action": "1. Note the local date and time\n2. Click 「Download」 on the tool page once\n3. Open the downloaded file",
+        "expected": "Step 2: The selected result downloads from the tool page\nStep 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」: MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), without the original upload file name and without a sequence number\nStep 3: The file's actual format is JPG (JPEG), not only its extension\nStep 3: The image is the expected 1024 × 1024 px for 1:1 / 1K (RD fixed size table): each side differs by less than 16 px and the total pixels do not exceed the 1K limit of 1,048,576",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1108-EXIF-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002",
+          "BIZ-PB-1103-OUTPUT-B001"
+        ],
+        "fixtures": [
+          "mug-exif-orientation1.jpg"
+        ],
+        "notes": "1 download. A browser duplicate-name suffix is not the product's file name; the source runner checks 1024 × 1024 with zero tolerance, the claim allows < 16 px per side.",
+        "source": "TC-BIZPB-025-EXIF-E2E O1-J4"
+      },
+      {
+        "section": "Import and upload errors",
+        "precondition": "1. Signed in to MyEdit Business with the test account, at least 12 credits for all four orientations\n2. Desktop browser, English UI, window wider than 1200 px\n3. A new Product Beautifier tool page for Orientation 3 (no source or Recent Gen result from another orientation)\n4. The upright reference image of the same product (PB MUG 42) is at hand for comparison",
+        "action": "1. On the Launcher, click the 「Product Beautifier」 card\n2. In the import window, click 「Choose a file」\n3. Select mug-exif-orientation3.jpg (EXIF Orientation = 3)",
+        "expected": "Step 3: The Product Beautifier preview shows the imported image correctly\nStep 3: The image is shown in its EXIF Orientation 3 direction, matching the upright reference (product and PB MUG 42 label), with no extra rotation or mirroring",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1108-EXIF-PREVIEW-B001"
+        ],
+        "fixtures": [
+          "mug-exif-orientation3.jpg",
+          "upright-reference"
+        ],
+        "notes": "Same check as Orientation 1 with the Orientation 3 fixture. Check the fixture's EXIF Orientation = 3 first; do not strip EXIF, rotate, crop or re-save it before upload.",
+        "source": "TC-BIZPB-025-EXIF-E2E O3-J1+O3-J2"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-exif-orientation3.jpg is imported in this tool page and shown on the 「Edit」 page\n3. Settings: aspect ratio 「1:1」, resolution 「1K」, background 「Original」, Additional instructions empty\n4. 「Generate」 shows 3 credits",
+        "action": "Click 「Generate」 once",
+        "expected": "Generation of the EXIF Orientation 3 image completes successfully",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1108-EXIF-GENERATE-B001"
+        ],
+        "fixtures": [
+          "mug-exif-orientation3.jpg"
+        ],
+        "notes": "1 generation, 3 credits; wait up to 300 s, no retry. Keep the full result image for the EXIF quality review against the upright reference.",
+        "source": "TC-BIZPB-025-EXIF-E2E O3-J3"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The Orientation 3 result from the previous row is selected and shown on the canvas of the tool page\n3. The local time zone is known",
+        "action": "1. Note the local date and time\n2. Click 「Download」 on the tool page once\n3. Open the downloaded file",
+        "expected": "Step 2: The selected result downloads from the tool page\nStep 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」: MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), without the original upload file name and without a sequence number\nStep 3: The file's actual format is JPG (JPEG), not only its extension\nStep 3: The image is the expected 1024 × 1024 px for 1:1 / 1K (RD fixed size table): each side differs by less than 16 px and the total pixels do not exceed the 1K limit of 1,048,576",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1108-EXIF-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002",
+          "BIZ-PB-1103-OUTPUT-B001"
+        ],
+        "fixtures": [
+          "mug-exif-orientation3.jpg"
+        ],
+        "notes": "1 download. A browser duplicate-name suffix is not the product's file name; the source runner checks 1024 × 1024 with zero tolerance, the claim allows < 16 px per side.",
+        "source": "TC-BIZPB-025-EXIF-E2E O3-J4"
+      },
+      {
+        "section": "Import and upload errors",
+        "precondition": "1. Signed in to MyEdit Business with the test account, at least 12 credits for all four orientations\n2. Desktop browser, English UI, window wider than 1200 px\n3. A new Product Beautifier tool page for Orientation 6 (no source or Recent Gen result from another orientation)\n4. The upright reference image of the same product (PB MUG 42) is at hand for comparison",
+        "action": "1. On the Launcher, click the 「Product Beautifier」 card\n2. In the import window, click 「Choose a file」\n3. Select mug-exif-orientation6.jpg (EXIF Orientation = 6)",
+        "expected": "Step 3: The Product Beautifier preview shows the imported image correctly\nStep 3: The image is shown in its EXIF Orientation 6 direction, matching the upright reference (product and PB MUG 42 label), with no extra rotation or mirroring",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1108-EXIF-PREVIEW-B001"
+        ],
+        "fixtures": [
+          "mug-exif-orientation6.jpg",
+          "upright-reference"
+        ],
+        "notes": "Same check as Orientation 1 with the Orientation 6 fixture. Check the fixture's EXIF Orientation = 6 first; do not strip EXIF, rotate, crop or re-save it before upload.",
+        "source": "TC-BIZPB-025-EXIF-E2E O6-J1+O6-J2"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-exif-orientation6.jpg is imported in this tool page and shown on the 「Edit」 page\n3. Settings: aspect ratio 「1:1」, resolution 「1K」, background 「Original」, Additional instructions empty\n4. 「Generate」 shows 3 credits",
+        "action": "Click 「Generate」 once",
+        "expected": "Generation of the EXIF Orientation 6 image completes successfully",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1108-EXIF-GENERATE-B001"
+        ],
+        "fixtures": [
+          "mug-exif-orientation6.jpg"
+        ],
+        "notes": "1 generation, 3 credits; wait up to 300 s, no retry. Keep the full result image for the EXIF quality review against the upright reference.",
+        "source": "TC-BIZPB-025-EXIF-E2E O6-J3"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The Orientation 6 result from the previous row is selected and shown on the canvas of the tool page\n3. The local time zone is known",
+        "action": "1. Note the local date and time\n2. Click 「Download」 on the tool page once\n3. Open the downloaded file",
+        "expected": "Step 2: The selected result downloads from the tool page\nStep 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」: MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), without the original upload file name and without a sequence number\nStep 3: The file's actual format is JPG (JPEG), not only its extension\nStep 3: The image is the expected 1024 × 1024 px for 1:1 / 1K (RD fixed size table): each side differs by less than 16 px and the total pixels do not exceed the 1K limit of 1,048,576",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1108-EXIF-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002",
+          "BIZ-PB-1103-OUTPUT-B001"
+        ],
+        "fixtures": [
+          "mug-exif-orientation6.jpg"
+        ],
+        "notes": "1 download. A browser duplicate-name suffix is not the product's file name; the source runner checks 1024 × 1024 with zero tolerance, the claim allows < 16 px per side.",
+        "source": "TC-BIZPB-025-EXIF-E2E O6-J4"
+      },
+      {
+        "section": "Import and upload errors",
+        "precondition": "1. Signed in to MyEdit Business with the test account, at least 12 credits for all four orientations\n2. Desktop browser, English UI, window wider than 1200 px\n3. A new Product Beautifier tool page for Orientation 8 (no source or Recent Gen result from another orientation)\n4. The upright reference image of the same product (PB MUG 42) is at hand for comparison",
+        "action": "1. On the Launcher, click the 「Product Beautifier」 card\n2. In the import window, click 「Choose a file」\n3. Select mug-exif-orientation8.jpg (EXIF Orientation = 8)",
+        "expected": "Step 3: The Product Beautifier preview shows the imported image correctly\nStep 3: The image is shown in its EXIF Orientation 8 direction, matching the upright reference (product and PB MUG 42 label), with no extra rotation or mirroring",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1108-EXIF-PREVIEW-B001"
+        ],
+        "fixtures": [
+          "mug-exif-orientation8.jpg",
+          "upright-reference"
+        ],
+        "notes": "Same check as Orientation 1 with the Orientation 8 fixture. Check the fixture's EXIF Orientation = 8 first; do not strip EXIF, rotate, crop or re-save it before upload.",
+        "source": "TC-BIZPB-025-EXIF-E2E O8-J1+O8-J2"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-exif-orientation8.jpg is imported in this tool page and shown on the 「Edit」 page\n3. Settings: aspect ratio 「1:1」, resolution 「1K」, background 「Original」, Additional instructions empty\n4. 「Generate」 shows 3 credits",
+        "action": "Click 「Generate」 once",
+        "expected": "Generation of the EXIF Orientation 8 image completes successfully",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1108-EXIF-GENERATE-B001"
+        ],
+        "fixtures": [
+          "mug-exif-orientation8.jpg"
+        ],
+        "notes": "1 generation, 3 credits; wait up to 300 s, no retry. Keep the full result image for the EXIF quality review against the upright reference.",
+        "source": "TC-BIZPB-025-EXIF-E2E O8-J3"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The Orientation 8 result from the previous row is selected and shown on the canvas of the tool page\n3. The local time zone is known",
+        "action": "1. Note the local date and time\n2. Click 「Download」 on the tool page once\n3. Open the downloaded file",
+        "expected": "Step 2: The selected result downloads from the tool page\nStep 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」: MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), without the original upload file name and without a sequence number\nStep 3: The file's actual format is JPG (JPEG), not only its extension\nStep 3: The image is the expected 1024 × 1024 px for 1:1 / 1K (RD fixed size table): each side differs by less than 16 px and the total pixels do not exceed the 1K limit of 1,048,576",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1108-EXIF-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002",
+          "BIZ-PB-1103-OUTPUT-B001"
+        ],
+        "fixtures": [
+          "mug-exif-orientation8.jpg"
+        ],
+        "notes": "1 download. A browser duplicate-name suffix is not the product's file name; the source runner checks 1024 × 1024 with zero tolerance, the claim allows < 16 px per side.",
+        "source": "TC-BIZPB-025-EXIF-E2E O8-J4"
+      }
+    ]
+  },
+  {
+    "case": "TC-BIZPB-002-ENTRY-SETTINGS",
+    "title_en": "Entry from the Launcher card, initial settings, then aspect ratio, resolution, background and instruction input",
+    "rows": [
+      {
+        "section": "Entry",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. Desktop browser, English UI, window wider than 1200 px",
+        "action": "1. Open the Launcher\n2. In the left 「Create」 area, select 「Product」",
+        "expected": "Step 2: The 「Product」 category shows the 「Product Beautifier」 card\nStep 2: The card subtitle is 「Turn a Phone Snapshot into a Catalogue Photo」\nStep 2: The card shows a 「NEW」 badge",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S001-B001",
+          "BIZ-PB-1030-S001-B002",
+          "BIZ-PB-1030-S001-B003"
+        ],
+        "fixtures": [],
+        "notes": "The source does not define when the NEW badge expires.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J1"
+      },
+      {
+        "section": "Entry",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. Desktop browser, English UI, window wider than 1200 px\n3. The Launcher 「Product」 category is open",
+        "action": "Click the 「Product Beautifier」 card",
+        "expected": "An import window titled 「Product Beautifier」 opens on the Launcher, with an image upload area and sample images\nThe tool's 「Edit」 page is not open yet (no image chosen)",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1103-IMPORT-B001"
+        ],
+        "fixtures": [],
+        "notes": "",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J2"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. Desktop browser, English UI, window wider than 1200 px\n3. The 「Product Beautifier」 import window from the previous row is open",
+        "action": "1. In the upload area, choose mug-dust-label.png\n2. Close the upload 「Notice」 if it appears, without changing any setting",
+        "expected": "Step 1: The tool's Edit page opens (not the import window) and the canvas shows the imported image (orange PB MUG 42 mug, coffee pot and sugar jar)\nStep 2: The page has 「Edit」 and 「Recent Gen」 tabs\nStep 2: 「Edit」 is selected\nStep 2: The Edit tab has the Aspect Ratio control (「Select an aspect ratio」)\nStep 2: The Edit tab has the Resolution control (「Select resolution」)\nStep 2: The Edit tab has the Background control (「Background options」)\nStep 2: The Edit tab has the 「Additional Instructions (Optional)」 input field\nStep 2: Aspect Ratio shows 「Original」\nStep 2: 「Select resolution」 shows 「2K」, with the pixel size for the current aspect ratio (2048 × 2048 px for this square image)\nStep 2: Background has 「Original」 selected\nStep 2: The empty Additional Instructions field shows the placeholder 「E.g. Show the product from the front, and add a soft shadow underneath.」\nStep 2: The character counter shows 「0/800」\nStep 2: A credit icon next to 「Generate」 shows the credits per image for the selected resolution: 6 for 2K (1K 3, 2K 6, 4K 6, not the 2 credits drawn in Figma)\nStep 2: 「Compare」 is disabled on the Edit tab",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S007-B001",
+          "BIZ-PB-1030-S007-B002",
+          "BIZ-PB-1030-S007-B003",
+          "BIZ-PB-1030-S007-B004",
+          "BIZ-PB-1030-S007-B005",
+          "BIZ-PB-1030-S007-B006",
+          "BIZ-PB-1030-S007-B007",
+          "BIZ-PB-1030-S007-B008",
+          "BIZ-PB-1030-S007-B009",
+          "BIZ-PB-1030-S007-B010",
+          "BIZ-PB-1030-S007-B011",
+          "BIZ-PB-1030-S007-B012",
+          "BIZ-PB-1030-S012-B001",
+          "BIZ-PB-1030-S028-B001"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Record the initial resolution as shown; do not switch to 2K to prove the default.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J4"
+      },
+      {
+        "section": "Entry",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. Desktop browser, English UI, window wider than 1200 px\n3. The image mug-dust-label.png (1200 × 1200) is imported\n4. The tool's 「Edit」 page is open\n5. The import window is closed",
+        "action": "At the top of the tool page, open the 「Product」 menu",
+        "expected": "The 「Product」 category in the menu includes 「Product Beautifier」",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S003-B001"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Check on the tool page after import: the Launcher has no top Product menu (user, 2026-11-03).",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J3"
+      },
+      {
+        "section": "Result viewer and toolbar",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open, with no generation in this tool page\n4. The top 「Product」 menu is closed",
+        "action": "Click 「Recent Gen」",
+        "expected": "Recent Gen shows 「Click “Generate” to create your own polished product images」\nPan mode is enabled",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S026-B001",
+          "BIZ-PB-1030-S028-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "If a new tool page still shows old results, the empty-state check is inconclusive; do not delete results.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J5"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png is imported\n3. 「Recent Gen」 is open",
+        "action": "1. Click 「Edit」\n2. Open 「Select an aspect ratio」",
+        "expected": "Step 2: The options are, in order: 「Original」, 「1:1」, 「2:3」, 「3:2」, 「3:4」, 「4:3」, 「9:16」, 「16:9」",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S004-B001"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J6"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open\n4. 「Select an aspect ratio」 is open",
+        "action": "1. Select 「1:1」\n2. Open 「Select resolution」",
+        "expected": "Step 2: Resolution offers 「1K」, 「2K」 and 「4K」\nStep 2: The options show 「1K (1024 × 1024 px)」, 「2K (2048 × 2048 px)」 and 「4K (2880 × 2880 px)」 (not 4096 × 4096)",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S005-B001",
+          "BIZ-PB-1030-S005-B002",
+          "BIZ-PB-1030-S005-B003"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J7"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open\n4. Aspect ratio 「1:1」",
+        "action": "1. In 「Select resolution」, select 「1K」\n2. In 「Select resolution」, select 「2K」\n3. In 「Select resolution」, select 「4K」",
+        "expected": "Step 1: The credit icon next to 「Generate」 shows 3 credits\nStep 2: The credit icon next to 「Generate」 shows 6 credits\nStep 3: The credit icon next to 「Generate」 shows 6 credits",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S007-B012"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Display only, no generation.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J8+J9+J10"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open",
+        "action": "1. In 「Select an aspect ratio」, select 「Original」\n2. Open 「Select resolution」",
+        "expected": "Step 2: 「1K」 shows 1024 × 1024 px (Original follows the 1:1 ratio of the 1200 × 1200 source)\nStep 2: 「2K」 shows 2048 × 2048 px\nStep 2: 「4K」 shows 2880 × 2880 px",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S005-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Square source only; a non-square Original is not checked here.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J11-1"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open",
+        "action": "1. In 「Select an aspect ratio」, select 「2:3」\n2. Open 「Select resolution」",
+        "expected": "Step 2: 「1K」 shows 832 × 1248 px\nStep 2: 「2K」 shows 1664 × 2496 px\nStep 2: 「4K」 shows 2336 × 3504 px",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S005-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Sizes from the RD fixed size table; no other tolerance.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J11-2"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open",
+        "action": "1. In 「Select an aspect ratio」, select 「3:2」\n2. Open 「Select resolution」",
+        "expected": "Step 2: 「1K」 shows 1248 × 832 px\nStep 2: 「2K」 shows 2496 × 1664 px\nStep 2: 「4K」 shows 3504 × 2336 px",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S005-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Sizes from the RD fixed size table; no other tolerance.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J11-3"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open",
+        "action": "1. In 「Select an aspect ratio」, select 「3:4」\n2. Open 「Select resolution」",
+        "expected": "Step 2: 「1K」 shows 864 × 1152 px\nStep 2: 「2K」 shows 1728 × 2304 px\nStep 2: 「4K」 shows 2448 × 3264 px",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S005-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Sizes from the RD fixed size table; no other tolerance.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J11-4"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open",
+        "action": "1. In 「Select an aspect ratio」, select 「4:3」\n2. Open 「Select resolution」",
+        "expected": "Step 2: 「1K」 shows 1152 × 864 px\nStep 2: 「2K」 shows 2304 × 1728 px\nStep 2: 「4K」 shows 3264 × 2448 px",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S005-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Sizes from the RD fixed size table; no other tolerance.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J11-5"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open",
+        "action": "1. In 「Select an aspect ratio」, select 「9:16」\n2. Open 「Select resolution」",
+        "expected": "Step 2: 「1K」 shows 720 × 1280 px\nStep 2: 「2K」 shows 1440 × 2560 px\nStep 2: 「4K」 shows 2160 × 3840 px",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S005-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Sizes from the RD fixed size table; no other tolerance.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J11-6"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open",
+        "action": "1. In 「Select an aspect ratio」, select 「16:9」\n2. Open 「Select resolution」",
+        "expected": "Step 2: 「1K」 shows 1280 × 720 px\nStep 2: 「2K」 shows 2560 × 1440 px\nStep 2: 「4K」 shows 3840 × 2160 px",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S005-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Sizes from the RD fixed size table; no other tolerance.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J11-7"
+      },
+      {
+        "section": "Background colors",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open",
+        "action": "Close the 「Select resolution」 menu",
+        "expected": "「Background options」 shows 「Original」, a Custom color 「+」 entry and Preset color swatches",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S006-B001"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J12"
+      },
+      {
+        "section": "Background colors",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open",
+        "action": "In 「Background options」, click the Custom color 「+」",
+        "expected": "A color picker opens where a color can be chosen",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1104-COLOR-OPEN-B001"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J13"
+      },
+      {
+        "section": "Background colors",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open\n4. The Custom color picker is open",
+        "action": "1. Enter #C9EDCF in the color picker (or pick that color with the visible color control)\n2. Confirm with the picker's visible confirm control (if the color applies at once, click outside the picker to close it)",
+        "expected": "Step 2: A new custom background swatch with color #C9EDCF is added",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1104-COLOR-ADD-B001"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Opening the picker alone does not count as adding a color.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J14"
+      },
+      {
+        "section": "Background colors",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open",
+        "action": "In 「Background options」, select an existing light-yellow Preset swatch",
+        "expected": "The selected Preset swatch shows the selected state",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S006-B004"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Use a Preset swatch, not the custom color added in the previous row.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J15"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open",
+        "action": "In 「Additional instructions」, enter the full text of steam.txt",
+        "expected": "The text is accepted (Additional Instructions is optional free input for extra generation guidance)\nThe field shows the character limit and the current count (「<count>/800」)",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S008-B001",
+          "BIZ-PB-1030-S008-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "No generation.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J16"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open\n4. 「Additional instructions」 holds the text from the previous row",
+        "action": "1. Select all text in 「Additional instructions」\n2. Paste the 800 「A」 characters from prompt-800.txt",
+        "expected": "Step 2: The field holds all 800 characters\nStep 2: The counter shows 「800/800」 (limit 800)",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S008-B002",
+          "BIZ-PB-1030-S008-B003"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "prompt-800.txt"
+        ],
+        "notes": "",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J17"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open\n4. 「Additional instructions」 holds exactly 800 「A」 (800/800)",
+        "action": "Type 「Z」 at the end of the text",
+        "expected": "The counter stays at 「800/800」\nThe field keeps the first 800 characters\nThe text does not end with 「Z」",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S008-B003"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J18-type"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open\n4. 「Additional instructions」 holds text",
+        "action": "1. Select all text in 「Additional instructions」\n2. Paste the 801 characters from prompt-801.txt in one paste",
+        "expected": "Step 2: The text is cut to the first 800 characters (800 「A」), with no trailing 「Z」\nStep 2: The counter shows 「800/800」",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S008-B003"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "prompt-801.txt"
+        ],
+        "notes": "No generation.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J18-paste"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png (1200 × 1200) is imported\n3. The tool's 「Edit」 page is open\n4. 「Additional instructions」 holds the text from the previous row",
+        "action": "Click 「Clear all」 (the trash icon at the bottom left of the field) once",
+        "expected": "The field content is cleared\nThe placeholder 「E.g. Show the product from the front, and add a soft shadow underneath.」 shows\nThe counter shows 「0/800」",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S008-B004",
+          "BIZ-PB-1030-S007-B010",
+          "BIZ-PB-1030-S007-B011"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "No generation.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J19"
+      },
+      {
+        "section": "Entry",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. Desktop browser, English UI, window wider than 1200 px\n3. The Launcher is open",
+        "action": "1. In the Launcher 「Product」 category, click the 「Product Beautifier」 card\n2. In the import window, click the first sample image",
+        "expected": "Step 2: The Product Beautifier tool page opens and the Edit canvas shows the selected sample image",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1103-IMPORT-B002"
+        ],
+        "fixtures": [],
+        "notes": "No generation.",
+        "source": "TC-BIZPB-002-ENTRY-SETTINGS J-SAMPLE-OPEN+J-SAMPLE-SELECT"
+      }
+    ]
+  },
+  {
+    "case": "TC-BIZPB-031-ASPECT-RATIO-ERROR",
+    "title_en": "Original aspect ratio: generation error for wide and tall images beyond 1:3 to 3:1",
+    "rows": [
+      {
+        "section": "Generation and credits",
+        "precondition": "1. Signed in to MyEdit Business with the test account, at least 6 credits for both images\n2. Desktop browser, English UI, window wider than 1200 px\n3. A new Product Beautifier tool page for this image",
+        "action": "1. On the Launcher, click the 「Product Beautifier」 card\n2. In the import window, click 「Choose a file」\n3. Select 3253x734.jpg (wide 3253 × 734 (about 4.43:1))\n4. In 「Select an aspect ratio」, select 「Original」\n5. In 「Select resolution」, select 「1K」\n6. In 「Background options」, select 「Original」\n7. Leave 「Additional instructions」 empty\n8. Click 「Generate」 once (it shows 3 credits)",
+        "expected": "Step 8: An 「Unsupported Aspect Ratio」 dialog appears\nStep 8: The message is 「Supported aspect ratios: 1:3 ~ 3:1. Try choosing another photo.」\nStep 8: The button is 「Got it」",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S027-B008"
+        ],
+        "fixtures": [
+          "3253x734.jpg"
+        ],
+        "notes": "1 generation, 3 credits, wait up to 300 s; API 1003 is the spec code, the dialog need not show it. Blocked if the import itself is refused.",
+        "source": "TC-BIZPB-031-ASPECT-RATIO-ERROR J-WIDE-ENTRY+J-WIDE-IMPORT+J-WIDE-BEFORE+J-WIDE-SUBMIT+J-WIDE-RESULT"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. Signed in to MyEdit Business with the test account, at least 6 credits for both images\n2. Desktop browser, English UI, window wider than 1200 px\n3. A new Product Beautifier tool page for this image",
+        "action": "1. On the Launcher, click the 「Product Beautifier」 card\n2. In the import window, click 「Choose a file」\n3. Select 734x3253.jpg (tall 734 × 3253 (about 1:4.43))\n4. In 「Select an aspect ratio」, select 「Original」\n5. In 「Select resolution」, select 「1K」\n6. In 「Background options」, select 「Original」\n7. Leave 「Additional instructions」 empty\n8. Click 「Generate」 once (it shows 3 credits)",
+        "expected": "Step 8: An 「Unsupported Aspect Ratio」 dialog appears\nStep 8: The message is 「Supported aspect ratios: 1:3 ~ 3:1. Try choosing another photo.」\nStep 8: The button is 「Got it」",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S027-B008"
+        ],
+        "fixtures": [
+          "734x3253.jpg"
+        ],
+        "notes": "1 generation, 3 credits, wait up to 300 s; API 1003 is the spec code, the dialog need not show it. Blocked if the import itself is refused.",
+        "source": "TC-BIZPB-031-ASPECT-RATIO-ERROR J-TALL-ENTRY+J-TALL-IMPORT+J-TALL-BEFORE+J-TALL-SUBMIT+J-TALL-RESULT"
+      }
+    ]
+  },
+  {
+    "case": "TC-BIZPB-014-CONTINUE-VIDEO",
+    "title_en": "Continue a Product Beautifier result in Image to Video",
+    "rows": [
+      {
+        "section": "Continue in other tools",
+        "precondition": "1. Signed in to MyEdit Business with the test account, at least 3 credits\n2. Desktop browser, English UI, window wider than 1200 px",
+        "action": "1. In the Launcher 「Product」 category, click the 「Product Beautifier」 card\n2. In the import window, choose mug-dust-label.png\n3. In 「Select an aspect ratio」, select 「1:1」\n4. In 「Select resolution」, select 「1K」\n5. In 「Background options」, select 「Original」\n6. Leave 「Additional instructions」 empty\n7. Click 「Generate」 once (3 credits)\n8. When the result is ready, keep it selected\n9. Open the top menu of the tool page and find 「Image to Video」 in its tool category\n10. Click 「Image to Video」\n11. If a dialog to keep the current image and continue editing appears, click its continue control (e.g. 「Continue」)",
+        "expected": "Step 11: Image to Video opens with the selected Product Beautifier result as its input image (in the main / start image slot, not only as a reference image)",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1103-SUP-CONTINUE-B003"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "1 generation, 3 credits; use the tool page top menu, not a Continue Editing button, Launcher, or download and re-upload. The keep-image dialog may not appear.",
+        "source": "TC-BIZPB-014-CONTINUE-VIDEO J1+J2+J3+J4+J5+J6-HANDOFF-MENU+J7-HANDOFF-CONFIRM+J7-HANDOFF"
+      }
+    ]
+  },
+  {
+    "case": "TC-BIZPB-021-OPEN-RESULT",
+    "title_en": "Open in Editor from the tool page opens the selected result; Compare tooltip",
+    "rows": [
+      {
+        "section": "Result viewer and toolbar",
+        "precondition": "1. Signed in to MyEdit Business with the test account, at least 3 credits\n2. Desktop browser, English UI, window wider than 1200 px",
+        "action": "1. In the Launcher 「Product」 category, click the 「Product Beautifier」 card\n2. In the import window, choose mug-dust-label.png\n3. In 「Select an aspect ratio」, select 「1:1」\n4. In 「Select resolution」, select 「1K」\n5. In 「Background options」, select the white #FFFFFF background\n6. Leave 「Additional instructions」 empty\n7. Click 「Generate」 once (3 credits)\n8. When the result is ready, hover over 「Compare」",
+        "expected": "Step 8: The Compare tooltip reads 「Compare before and after results」",
+        "priority": "P3",
+        "claims": [
+          "BIZ-PB-1103-VIEW-COMPARE-B001"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "1 generation, 3 credits; the result is used by the next two rows. Tooltip only, press and hold is not checked.",
+        "source": "TC-BIZPB-021-OPEN-RESULT J1+J2+J3+J4+J5+J6"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The Product Beautifier result from the previous row is selected on the tool page",
+        "action": "Click 「Open in Editor」 on the tool page once",
+        "expected": "Photo Editor opens in a new tab\nPhoto Editor creates a new project with the selected result loaded (not the original upload)",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1103-VIEW-EDITOR-B005"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Use the tool page button, not the My Generated Assets preview; do not save or generate in the editor.",
+        "source": "TC-BIZPB-021-OPEN-RESULT J7+J8"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. Photo Editor was opened in a new tab with 「Open in Editor」 in the previous row",
+        "action": "Switch back to the Product Beautifier tab",
+        "expected": "The Product Beautifier tool page is unchanged: the same result is still selected and the settings are as before",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1103-VIEW-EDITOR-B007"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "",
+        "source": "TC-BIZPB-021-OPEN-RESULT J9"
+      }
+    ]
+  },
+  {
+    "case": "TC-BIZPB-1111-NOTICE",
+    "title_en": "Product Beautifier Notice: copy, order and closing",
+    "rows": [
+      {
+        "section": "Import and upload errors",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. Desktop browser, English UI, window wider than 1200 px\n3. The Notice has not been turned off with 「Don’t show again」 for this account",
+        "action": "1. In the Launcher 「Product」 category, click the 「Product Beautifier」 card\n2. In the import window, click 「Choose a file」\n3. Select mug-dust-label.png",
+        "expected": "Step 3: An upload tip dialog titled 「Notice」 appears\nStep 3: It has a 「Don’t show again」 checkbox, unchecked",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1111-NOTICE-OPEN",
+          "BIZ-PB-1111-NOTICE-CHECKBOX"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "If the Notice does not appear because it was turned off earlier, record Blocked; do not clear storage or change account settings.",
+        "source": "TC-BIZPB-1111-NOTICE N1"
+      },
+      {
+        "section": "Import and upload errors",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The 「Notice」 dialog from the first row of this case is open",
+        "action": "Scroll the Notice dialog to the 「Recommended」 area",
+        "expected": "The area shows 「For the best results, follow this advice:」\nIt lists, in order: 「Casual Snapshots」, 「Clear Product View」, 「Whole Product」\nEach item has an example image",
+        "priority": "P3",
+        "claims": [
+          "BIZ-PB-1111-NOTICE-RECOMMENDED"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "",
+        "source": "TC-BIZPB-1111-NOTICE N2"
+      },
+      {
+        "section": "Import and upload errors",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The 「Notice」 dialog from the first row of this case is open",
+        "action": "Scroll the Notice dialog to the 「Avoid」 area",
+        "expected": "The area shows 「Avoid the following:」\nIt lists, in order: 「Cropped Product」, 「Wrinkled Clothes」, 「Blurry Photo」\nEach item has an example image",
+        "priority": "P3",
+        "claims": [
+          "BIZ-PB-1111-NOTICE-AVOID"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Only check that an image is present; final images may not be provided yet.",
+        "source": "TC-BIZPB-1111-NOTICE N3"
+      },
+      {
+        "section": "Import and upload errors",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The 「Notice」 dialog from the first row of this case is open",
+        "action": "1. Click 「Don’t show again」\n2. Click 「Don’t show again」 again",
+        "expected": "Step 1: 「Don’t show again」 becomes checked and the Notice stays open\nStep 2: 「Don’t show again」 becomes unchecked",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1111-NOTICE-CHECKBOX"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Do not click 「Got It」 while it is checked; persistence across sessions is not tested.",
+        "source": "TC-BIZPB-1111-NOTICE N4+N5"
+      },
+      {
+        "section": "Import and upload errors",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The 「Notice」 dialog from the first row of this case is open, 「Don’t show again」 unchecked",
+        "action": "Click 「Got It」 in the Notice",
+        "expected": "The Notice closes",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1111-NOTICE-CLOSE"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "No generation or download.",
+        "source": "TC-BIZPB-1111-NOTICE N6"
+      }
+    ]
+  },
+  {
+    "case": "TC-BIZPB-022-GET-CREDITS",
+    "title_en": "Get Credits: shown, not usable until the tool is ready, opens the buy credits dialog",
+    "rows": [
+      {
+        "section": "Account and credit gates",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. Desktop browser, English UI, window wider than 1200 px",
+        "action": "1. In the Launcher 「Product」 category, click the 「Product Beautifier」 card\n2. In the import window, choose mug-dust-label.png\n3. While the tool is still loading, check 「Get Credits」",
+        "expected": "Step 3: 「Get Credits」 cannot be used while the tool is not ready",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1103-VIEW-CREDITS-B003"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Transient state: record a video from before the upload; if the tool is ready at once, the row is inconclusive.",
+        "source": "TC-BIZPB-022-GET-CREDITS J1+J2+J3"
+      },
+      {
+        "section": "Account and credit gates",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. The image mug-dust-label.png is loading in Product Beautifier (previous row)",
+        "action": "Wait until the image has loaded and the tool is ready for editing",
+        "expected": "The tool page shows the 「Get Credits」 button",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1103-VIEW-CREDITS-B001"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Check the tool page button, not the credit balance under the avatar.",
+        "source": "TC-BIZPB-022-GET-CREDITS J4"
+      },
+      {
+        "section": "Account and credit gates",
+        "precondition": "1. Signed in to MyEdit Business with the test account\n2. Product Beautifier is ready for editing with mug-dust-label.png",
+        "action": "Click 「Get Credits」 on the tool page once",
+        "expected": "A buy credits dialog opens",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1103-VIEW-CREDITS-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Stop at the dialog: do not choose a plan or buy. Record a video.",
+        "source": "TC-BIZPB-022-GET-CREDITS J5"
+      }
+    ]
+  }
+]

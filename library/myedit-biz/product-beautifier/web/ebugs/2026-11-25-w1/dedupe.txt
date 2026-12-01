@@ -1,0 +1,51 @@
+# Product Beautifier web W1 (2026-11-25) — dedupe
+
+ECL pool: NOT searched. `ecl_query.py bugs --text "Product Beautifier"` stopped with "No token" (no ~/.ecl_token or
+$ECL_TOKEN on this computer), and library/myedit-biz/product.json has no `ecl_product` yet. Run
+`ecl_query.py dedupe upload/bodies.json --product "<MyEdit Biz ECL product>"` and read the pool before filing.
+
+Instead, the MyEdit Biz Knowledge Center (2026-11-25, data checked to 11/25):
+- list_ebugs (scope all, open): 0 registered eBugs.
+- search_knowledge for the seven findings (card subtitle, Recent Gen scroll, assets download format, unsupported
+  aspect ratio / "Could not link to server", minimum-size wording, generating text, SEO NEW) found these MYB tickets,
+  none the same defect:
+  - MYB261030P0024 (1.11.0, [AIAgent][RT] Replace Image and Download: Download exports the source before generation)
+  - MYB261030P0039 (1.11.0, Edit tab field names differ from the spec)
+  - MYB261030P0037 / P0030 / P0014 (My Generated Assets Create New opens 404, PB / Ghost Mannequin / Flat Lay)
+Nothing left off the drafts. Not commented on any ticket (rule 6).
+
+## TR261021-0083 check (2026-11-25, user request)
+
+Read in the signed-in ECL page (no API token): every eBug on TR261021-0083 (MyEdit Biz v1.11, project
+[33400]MyEdit_Biz 1.11.0): 327 filed on the TR, 247 attached for verification. 36 name Product Beautifier; all were
+compared by symptom (subtitle, min-size wording, generating/progress text, aspect ratio / "Could not link to server",
+Recent Gen / scroll, download / PNG / JPG, NEW mark), and the closest five were opened and read.
+
+| Draft | Ticket | Verdict |
+|---|---|---|
+| ISS-PBW-1 card subtitle | MYB261030P0085 (Close, verified 11/09 on 1.11.0-11060839) | Answered: the ticket asked for 「Turn snapshots into studio-ready product shots.」 (MX spec); the app shows it. Not filed (Cited); TC-001 out of date. |
+| ISS-PBW-2 min-size wording | MYB261030P0041 (TRCreated, fix 1.11.0-11201913, Not yet verified) | Answered: spec wording is 「Try choosing another photo.」; the app shows it. Not filed (Cited); TC-017–019 out of date. |
+| ISS-PBW-3 standalone progress singular | MYB261112P0012, MYB261030P0022 (both Close) | Related only: those are the Photo Editor room. Kept, Related line added. |
+| ISS-PBW-4 aspect ratio / network warning | none (MYB261110P0029 labels; MYB261112P0027 Text Lift warning) | No duplicate. Kept. |
+| ISS-PBW-5 Recent Gen scroll | none | No duplicate. Kept. |
+| ISS-PBW-6 assets preview PNG | MYB261030P0086 (Close): tool page Download only | Related only. Kept, Related line added. |
+| ISS-PBW-7 SEO NEW mark | none (MYB261030P0042 top-menu entry; MYB261030P0049 AI Marketing Video NEW tag) | No duplicate. Kept. |
+
+Not commented on any ticket (team rule).
+
+## MyEdit Biz Knowledge Center check (2026-11-25, user request; KC data checked to 11/25)
+
+list_ebugs (all, open): 0 registered. search_knowledge per draft and the full Product Beautifier spec
+(features/product-beautifier.md, PM confirmed, updated 2026-11-13):
+
+| Draft | Knowledge Center | Verdict |
+|---|---|---|
+| ISS-PBW-3 standalone progress singular | KC states no standalone progress text (only the Photo Editor flow's singular); the Figma User Flow board states the plural | Not covered by KC; basis stays the Figma board. Kept, RD. |
+| ISS-PBW-4 beyond-3:1 network warning | PB spec: "Error Handling details are in an external table, not yet in this spec" (Open Question, PM, undecided). Sibling tools (Product Fixer, AI Shot List, Ironing) block 1:3–3:1 at import with 「Unsupported Aspect Ratio」; any-stage network loss is 「Connection Error / Could not link to server…」 | KC does not give PB's rule; a network-error message on a working network is wrong whatever the final wording (visible-defect rule). Kept, RD. |
+| ISS-PBW-5 Recent Gen scroll | PB spec 切回 Recent Gen (#a4d02cce6992, promoted): keep the position if visible, scroll just into view if hidden, never centre/top; same in the standalone room and Photo Editor | Fully supported. Kept, RD. |
+| ISS-PBW-6 assets preview PNG | PB spec's download rule (#4c9df9a8fb84) covers the standalone page only, and that question explicitly excluded My Library; PB's My Generated Assets row lists 「Open in Editor」 only (no Download); code-derived doc: export type png for continue-editing, only the room's Download converts to JPEG | KC silent on the preview Download; basis stays the Naming Convention sheet (column G = JPG). Kept, RD; reviewer may prefer PM if the sheet is not binding for My Library. |
+| ISS-PBW-7 SEO NEW mark | PB spec: "three entries — Launcher card, SEO page, top menu — are all marked NEW"; code-derived Launcher doc lists New tags for card / nav / side bar only | KC states the SEO entry is NEW. Kept, PM (where on the page). |
+
+KC is out of date on two points the TR tickets settled (not changed; KC writes need the user's OK):
+- Goal tagline 「Turn a Phone Snapshot into a Catalogue Photo」 vs MYB261030P0085 (MX spec 「Turn snapshots into studio-ready product shots.」, closed).
+- Input Format min-size 「… Try choosing a different photo.」 (#c7007d292e73) vs MYB261030P0041 (「… another photo.」, fixed 1.11.0-11201913).
