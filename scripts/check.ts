@@ -31,7 +31,7 @@ const header = parseCsv(readFileSync(csv, 'utf8'))[0].map(h => h.trim());
 for (const c of COLUMNS) if (!header.includes(c)) errors.push(`Missing column "${c}"`);
 const rows = readTable(csv);
 const reqPath = join(dir, 'requirements.md');
-const reqText = existsSync(reqPath) ? readFileSync(reqPath, 'utf8') : null;
+const reqText = existsSync(reqPath) ? readFileSync(reqPath, 'utf8').replace(/\r\n/g, '\n') : null;   // CRLF on a Windows checkout (core.autocrlf)
 const reqIds = reqText ? new Set(reqText.match(/\bR-\d{3,}\b/g) ?? []) : null;
 if (!reqIds) warnings.push('No requirements.md next to the table; Spec Ref cannot be checked.');
 const seen = new Set<string>();

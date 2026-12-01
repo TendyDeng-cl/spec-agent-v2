@@ -3,6 +3,7 @@
 //   contracts.json  every source contract with its R- id, kind, source slide / document and English statement
 //   openq.json      the source's open questions in English
 //   cases.json      the source cases in their execution order: id, English title, budget, phase segment
+//   rulings.json    user rulings and TR tickets after the W1 round (REQ-006 – REQ-009)
 //   rows-*.json     each source case's rows (section, precondition, action, expected, priority, claims, notes, source)
 // Writes requirements.md, draft.csv, phases.json and boards.json beside this script.
 // Usage: node library/myedit-biz/product-beautifier/web/drafts/20261125-121321/build-draft.ts
@@ -88,6 +89,24 @@ for (const n of kc.new_rows) {
   const at = out.indexOf(row(n.after));
   out.splice(at + 1, 0, [n.id, n.section, n.precondition, n.action, n.expected, n.priority, n.refs.join(', '), n.notes, 'new', 'REQ-002: Knowledge Center rule with no row']);
 }
+// REQ-006 – REQ-009: user rulings and TR tickets after the W1 round (conversion/rulings.json), on the rows they name
+const rulings = conv('rulings.json');
+for (const e of rulings.rows) {
+  const r = row(e.id);
+  for (const [from, to] of e.replace ?? []) { if (!r[4].includes(from)) throw new Error(`${e.id}: no "${from}" in its Expected Result`); r[4] = r[4].split(from).join(to); }
+  if (e.expected) r[4] = e.expected;
+  if (e.drop_note) r[7] = r[7].split('\n').filter((l: string) => !l.startsWith(e.drop_note)).join('\n');
+  r[7] = `${e.note}\n${r[7]}`;
+  addRefs(r, e.refs);
+  r[9] += `; ${e.req}: ${e.reason}`;
+}
+const ruled = (rid: string, text: string) => {
+  const e = rulings.requirements.find((x: { rid: string }) => x.rid === rid);
+  if (!e) return text;
+  if (!text.includes(e.replace[0])) throw new Error(`${rid}: no "${e.replace[0]}"`);
+  return `${text.split(e.replace[0]).join(e.replace[1])} ${e.note}`;
+};
+const kcAnswered = new Map<number, string>(rulings.answered.map((a: { kc_question: number; answer: string }) => [a.kc_question, a.answer]));
 const kcRows = new Map<string, string[]>(); // R- id → rows citing it
 for (const r of out) for (const ref of r[6].split(', ')) if (/^R-2[34]\d$/.test(ref)) kcRows.set(ref, [...(kcRows.get(ref) ?? []), r[0]]);
 for (const r of out) lines.push(r.map(s => csvCell(String(s ?? ''))).join(','));
@@ -114,12 +133,12 @@ for (const s of sections) {
     const tail = c.kind === 'limitation-to-testable' || c.kind === 'not-testable'
       ? ` — NOT TESTABLE: ${c.reason_en || c.kind}`
       : c.kind === 'human-testable' ? ' (manual judgment)' : c.kind === 'safari-color-arrow-regression' ? ' (Safari)' : '';
-    req.push(`- ${c.rid} ${tag(c)} ${c.text_en}${tail}`);
+    req.push(`- ${c.rid} ${tag(c)} ${ruled(c.rid, c.text_en)}${tail}`);
   }
   req.push('');
 }
 req.push(`## ${kc.section}`);
-for (const k of kc.requirements) req.push(`- ${k.rid} ${k.tag} ${k.text}${k.not_testable ? ` — NOT TESTABLE: ${k.not_testable}` : ''}`);
+for (const k of kc.requirements) req.push(`- ${k.rid} ${k.tag} ${ruled(k.rid, k.text)}${k.not_testable ? ` — NOT TESTABLE: ${k.not_testable}` : ''}`);
 req.push('');
 const open = openq.filter(q => q.status === 'open');
 const done = openq.filter(q => q.status !== 'open');
@@ -131,12 +150,15 @@ const refsOf = (ids: string[]) => {
 req.push('## Open questions');
 open.forEach((q, i) => req.push(`- Q-${i + 1} ${q.question_en}${q.assumption_en ? ` Assumption: ${q.assumption_en}` : ''}${refsOf(q.affects) ? ` (${refsOf(q.affects)})` : ''} [source ${q.id}]`));
 // REQ-002 questions: refs name the requirement by its contract id or a row id
-kc.questions.forEach((q: { question_en: string; assumption_en: string; refs: string[] }, i: number) => {
-  const refs = q.refs.map(x => rid.get(x) ?? x).join(', ');
-  req.push(`- Q-${open.length + i + 1} ${q.question_en} Assumption: ${q.assumption_en} (${refs}) [REQ-002]`);
+// a question a ruling answered (rulings.json) moves to Answered; the open ones keep counting on
+type KcQ = { question_en: string; assumption_en: string; refs: string[] };
+const kcRefs = (q: KcQ) => q.refs.map(x => rid.get(x) ?? x).join(', ');
+kc.questions.filter((_: KcQ, i: number) => !kcAnswered.has(i)).forEach((q: KcQ, i: number) => {
+  req.push(`- Q-${open.length + i + 1} ${q.question_en} Assumption: ${q.assumption_en} (${kcRefs(q)}) [REQ-002]`);
 });
 req.push('', '## Answered questions');
 done.forEach(q => req.push(`- ${q.id}: ${q.question_en} ${q.assumption_en}${refsOf(q.affects) ? ` (${refsOf(q.affects)})` : ''}`));
+kc.questions.forEach((q: KcQ, i: number) => { if (kcAnswered.has(i)) req.push(`- ${q.question_en} ${kcAnswered.get(i)} (${kcRefs(q)}) [REQ-002]`); });
 // Pass 9 grid: clauses the screen may not show (check.ts flags "upload" and similar words)
 const HIDDEN: [string, string, string][] = [
   ['BIZ-PB-1102-DOWNLOAD-B001', 'the uploaded file\'s base name is not kept and no sequence number is added', 'the saved file name of the download, compared with the uploaded fixture\'s name'],
@@ -148,7 +170,8 @@ const HIDDEN: [string, string, string][] = [
 req.push('', '### Hidden clauses', '', '| Requirement | Hidden clause | Observed through | Rows |', '|---|---|---|---|');
 for (const [id, clause, how] of HIDDEN) req.push(`| ${rid.get(id)} | ${clause} | ${how} | ${(tcByContract.get(id) ?? []).join(', ')} |`);
 req.push('', '### Request ledger coverage', '', '| Ledger entry | Requirements |', '|---|---|',
-  `| REQ-001 | ${contracts.filter(c => !/not-testable|limitation/.test(c.kind)).map(c => c.rid).join(', ')} |`, '');
+  `| REQ-001 | ${contracts.filter(c => !/not-testable|limitation/.test(c.kind)).map(c => c.rid).join(', ')} |`,
+  ...rulings.ledger.map((l: { req: string; covers: string }) => `| ${l.req} | ${l.covers} |`), '');
 writeFileSync(join(here, 'requirements.md'), req.join('\n'));
 
 // phases.json: the source's execution order and dispatch groups

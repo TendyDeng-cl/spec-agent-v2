@@ -2,9 +2,10 @@
 TC-001,Entry,"1. Signed in to MyEdit Business with the test account
 2. Desktop browser, English UI, window wider than 1200 px","1. Open the Launcher
 2. In the left 「Create」 area, select 「Product」","Step 2: The 「Product」 category shows the 「Product Beautifier」 card
-Step 2: The card subtitle is 「Turn a Phone Snapshot into a Catalogue Photo」
-Step 2: The card shows a 「NEW」 badge",P1,"R-001, R-002, R-003","The source does not define when the NEW badge expires.
-Source: TC-BIZPB-002-ENTRY-SETTINGS J1",new,REQ-001: converted from the source case
+Step 2: The card subtitle is 「Turn snapshots into studio-ready product shots.」
+Step 2: The card shows a 「NEW」 badge",P1,"R-001, R-002, R-003","REQ-006: subtitle as settled by MYB261030P0085 (closed, MX spec); the Knowledge Center still has the old tagline, PM asked to update it (REQ-007, KC #936cf9686753).
+The source does not define when the NEW badge expires.
+Source: TC-BIZPB-002-ENTRY-SETTINGS J1",new,REQ-001: converted from the source case; REQ-006: card subtitle per MYB261030P0085
 TC-002,Entry,"1. Signed in to MyEdit Business with the test account
 2. Desktop browser, English UI, window wider than 1200 px
 3. The Launcher 「Product」 category is open",Click the 「Product Beautifier」 card,"An import window titled 「Product Beautifier」 opens on the Launcher, with an image upload area and sample images
@@ -29,7 +30,9 @@ The supported formats JPG, PNG, GIF, WebP and BMP are shown
 「Try with an example」 is shown with three example thumbnails
 The import area text reads 「Drag and drop a photo file here to upload」",P2,"R-004, R-005, R-006, R-007","Use the SEO page itself, not the Launcher import window; if the SEO page is missing (404) the row is blocked. Do not choose a file or generate
 Source: TC-BIZPB-008-SEO-ENTRY J1",new,REQ-001: converted from the source case
-TC-198,Entry,"Desktop browser, English UI, window wider than 1200 px",Open the Product Beautifier SEO entry page,The page marks Product Beautifier as 「NEW」,P3,R-233,Knowledge Center: all three entries are marked NEW; the board does not show where the badge sits on the SEO page (REQ-002).,new,REQ-002: Knowledge Center rule with no row
+TC-198,Entry,"Desktop browser, English UI, window wider than 1200 px",Open the Product Beautifier SEO entry page,"The SEO page may show no 「NEW」 mark: none is required there, so its absence is not a failure
+The top menu's 「Product」 › 「Product Beautifier」 entry shows 「NEW」",P3,"R-233, R-234","REQ-008: no NEW mark is needed on the SEO page; the top-menu badge is enough (user ruling; ISS-PBW-7 dropped).
+",new,REQ-002: Knowledge Center rule with no row; REQ-008: NEW mark on the top menu only
 TC-006,Entry,"1. Signed in to a MyEdit Business test account
 2. Desktop browser, English UI, window wider than 1200 px","1. Open the Launcher
 2. In the 「Product」 category, click the 「Product Beautifier」 card","An import window titled 「Product Beautifier」 opens over the Launcher
@@ -79,31 +82,31 @@ TC-017,Import and upload errors,The 「Unsupported File Format」 dialog from th
 3. On the Launcher, click the 「Product Beautifier」 card
 4. Choose below-min-299.png with the upload control","Step 4: the image is not imported
 Step 4: a 「Photo Resolution Not Supported」 dialog appears
-Step 4: its content reads 「Minimum image size: 300 x 300 pixels. Try choosing a different photo.」
-Step 4: its button is 「Got it」",P2,R-069,"Q (REQ-002): the code since 2026-11-20 shows 「… Try choosing another photo.」; the spec wording is kept until PM decides.
+Step 4: its content reads 「Minimum image size: 300 x 300 pixels. Try choosing another photo.」
+Step 4: its button is 「Got it」",P2,R-069,"REQ-006: wording settled by MYB261030P0041 (fix 1.11.0-11201913); the Knowledge Center still says 「a different photo」, PM asked to update it (REQ-007, KC #b4d2bf2e8e61).
 Both sides below 300 px.
 Fixtures: below-min-299.png
-Source: TC-BIZPB-003-IMPORT-ERRORS J-LOW-SQUARE-OPEN+J-LOW-SQUARE-IMPORT",new,REQ-001: converted from the source case; REQ-002: Knowledge Center rule added
+Source: TC-BIZPB-003-IMPORT-ERRORS J-LOW-SQUARE-OPEN+J-LOW-SQUARE-IMPORT",new,REQ-001: converted from the source case; REQ-002: Knowledge Center rule added; REQ-006: minimum-size wording per MYB261030P0041
 TC-018,Import and upload errors,The 「Photo Resolution Not Supported」 dialog from the previous row is open,"1. Click 「Got it」
 2. Close the import window with its visible close control
 3. On the Launcher, click the 「Product Beautifier」 card
 4. Choose below-min-width-299.png with the upload control","Step 4: the image is not imported
 Step 4: a 「Photo Resolution Not Supported」 dialog appears
-Step 4: its content reads 「Minimum image size: 300 x 300 pixels. Try choosing a different photo.」
-Step 4: its button is 「Got it」",P2,R-069,"Q (REQ-002): the code since 2026-11-20 shows 「… Try choosing another photo.」; the spec wording is kept until PM decides.
+Step 4: its content reads 「Minimum image size: 300 x 300 pixels. Try choosing another photo.」
+Step 4: its button is 「Got it」",P2,R-069,"REQ-006: wording settled by MYB261030P0041 (fix 1.11.0-11201913); the Knowledge Center still says 「a different photo」, PM asked to update it (REQ-007, KC #b4d2bf2e8e61).
 Only the width is below 300 px.
 Fixtures: below-min-width-299.png
-Source: TC-BIZPB-003-IMPORT-ERRORS J-LOW-WIDTH-OPEN+J-LOW-WIDTH-IMPORT",new,REQ-001: converted from the source case; REQ-002: Knowledge Center rule added
+Source: TC-BIZPB-003-IMPORT-ERRORS J-LOW-WIDTH-OPEN+J-LOW-WIDTH-IMPORT",new,REQ-001: converted from the source case; REQ-002: Knowledge Center rule added; REQ-006: minimum-size wording per MYB261030P0041
 TC-019,Import and upload errors,The 「Photo Resolution Not Supported」 dialog from the previous row is open,"1. Click 「Got it」
 2. Close the import window with its visible close control
 3. On the Launcher, click the 「Product Beautifier」 card
 4. Choose below-min-height-299.png with the upload control","Step 4: the image is not imported
 Step 4: a 「Photo Resolution Not Supported」 dialog appears
-Step 4: its content reads 「Minimum image size: 300 x 300 pixels. Try choosing a different photo.」
-Step 4: its button is 「Got it」",P2,R-069,"Q (REQ-002): the code since 2026-11-20 shows 「… Try choosing another photo.」; the spec wording is kept until PM decides.
+Step 4: its content reads 「Minimum image size: 300 x 300 pixels. Try choosing another photo.」
+Step 4: its button is 「Got it」",P2,R-069,"REQ-006: wording settled by MYB261030P0041 (fix 1.11.0-11201913); the Knowledge Center still says 「a different photo」, PM asked to update it (REQ-007, KC #b4d2bf2e8e61).
 Only the height is below 300 px.
 Fixtures: below-min-height-299.png
-Source: TC-BIZPB-003-IMPORT-ERRORS J-LOW-HEIGHT-OPEN+J-LOW-HEIGHT-IMPORT",new,REQ-001: converted from the source case; REQ-002: Knowledge Center rule added
+Source: TC-BIZPB-003-IMPORT-ERRORS J-LOW-HEIGHT-OPEN+J-LOW-HEIGHT-IMPORT",new,REQ-001: converted from the source case; REQ-002: Knowledge Center rule added; REQ-006: minimum-size wording per MYB261030P0041
 TC-020,Import and upload errors,The 「Photo Resolution Not Supported」 dialog from the previous row is open,"1. Click 「Got it」
 2. Close the import window with its visible close control
 3. On the Launcher, click the 「Product Beautifier」 card
@@ -666,11 +669,12 @@ Step 2: 「Replace image」 is disabled
 Step 2: No 「Undo」 control is shown
 Step 2: No 「Redo」 control is shown
 Step 2: 「Open in Editor」 is disabled
-Step 2: The canvas shows 「Generating your images...」 with a percentage (57% in the design is only an example)
+Step 2: The canvas shows 「Generating your image...」 with a percentage (57% in the design is only an example)
 Step 2: A loading thumbnail shows in the new result's place in 「Recent Gen」
-Step 2: Pan mode is on (always on in 「Recent Gen」)",P1,"R-034, R-036, R-037, R-038, R-039, R-040, R-041, R-042, R-043, R-072","1 generation, 3 credits (submission 1 of 3); if the generating state passes too fast to see, record it inconclusive and do not generate again
+Step 2: Pan mode is on (always on in 「Recent Gen」)",P1,"R-034, R-036, R-037, R-038, R-039, R-040, R-041, R-042, R-043, R-072","REQ-009: singular text expected, one image is generated at a time (user ruling; ISS-PBW-3 dropped).
+1 generation, 3 credits (submission 1 of 3); if the generating state passes too fast to see, record it inconclusive and do not generate again
 Fixtures: mug-dust-label.png
-Source: TC-BIZPB-004-GENERATE-CREDITS-ASSETS J3",new,REQ-001: converted from the source case
+Source: TC-BIZPB-004-GENERATE-CREDITS-ASSETS J3",new,REQ-001: converted from the source case; REQ-009: progress text is singular
 TC-094,Generation and credits,"1. Generation 1 (1K) finished with result R1 (previous row)
 2. Balance B0 noted before generating","1. Open the avatar menu and note the balance (B1)
 2. Close the menu","Step 1: B0 - B1 = 3 credits (one image, 1K)",P1,R-073,"Credit amounts (1K 3, 2K 6, 4K 6) come from the user's credit table (2026-10-30); the Knowledge Center only says they differ by resolution (REQ-002).
@@ -687,10 +691,11 @@ TC-096,Generation and credits,"1. 「1:1」, 「2K」, custom background #E1D5C6
 3. R1 is in 「Recent Gen」","1. Click 「Generate」 once
 2. Look at the screen before generation finishes","Step 1: Generation starts with the changed settings and the entered 「Additional instructions」
 Step 2: The 「Recent Gen」 tab is selected automatically
-Step 2: The canvas shows 「Generating your images...」 with a percentage
-Step 2: A loading thumbnail shows in the new result's place in 「Recent Gen」",P1,"R-035, R-050, R-051, R-036, R-042, R-043","1 generation, 6 credits (submission 2 of 3); no retry
+Step 2: The canvas shows 「Generating your image...」 with a percentage
+Step 2: A loading thumbnail shows in the new result's place in 「Recent Gen」",P1,"R-035, R-050, R-051, R-036, R-042, R-043","REQ-009: singular text expected, one image is generated at a time (user ruling; ISS-PBW-3 dropped).
+1 generation, 6 credits (submission 2 of 3); no retry
 Fixtures: steam.txt
-Source: TC-BIZPB-004-GENERATE-CREDITS-ASSETS J8",new,REQ-001: converted from the source case
+Source: TC-BIZPB-004-GENERATE-CREDITS-ASSETS J8",new,REQ-001: converted from the source case; REQ-009: progress text is singular
 TC-097,Generation and credits,"1. Generation 2 (2K) finished with R2 (previous row)
 2. Balance B1 noted after generation 1","1. Open the avatar menu and note the balance (B2)
 2. Close the menu","Step 1: B1 - B2 = 6 credits (one image, 2K)",P1,R-073,"Credit amounts (1K 3, 2K 6, 4K 6) come from the user's credit table (2026-10-30); the Knowledge Center only says they differ by resolution (REQ-002).
@@ -706,13 +711,14 @@ TC-098,Generation and credits,"1. The Edit tab is open after generation 2 (previ
 7. Open the avatar menu and note the balance (B3)","Step 3: The credit icon beside 「Generate」 shows 6 credits for 4K
 Step 4: Generation starts with the changed settings and empty 「Additional instructions」
 Step 5: The 「Recent Gen」 tab is selected automatically
-Step 5: The canvas shows 「Generating your images...」 with a percentage
+Step 5: The canvas shows 「Generating your image...」 with a percentage
 Step 5: A loading thumbnail shows in the new result's place in 「Recent Gen」
 Step 6: 「Recent Gen」 shows the R3 thumbnail with a save-to-cloud icon at its bottom-right corner
 Step 6: The canvas shows the selected R3
-Step 7: B2 - B3 = 6 credits (one image, 4K) and B0 - B3 = 15 credits for the three generations",P1,"R-028, R-050, R-073, R-034, R-036, R-042, R-043, R-044, R-045, R-046, R-047","Credit amounts (1K 3, 2K 6, 4K 6) come from the user's credit table (2026-10-30); the Knowledge Center only says they differ by resolution (REQ-002).
+Step 7: B2 - B3 = 6 credits (one image, 4K) and B0 - B3 = 15 credits for the three generations",P1,"R-028, R-050, R-073, R-034, R-036, R-042, R-043, R-044, R-045, R-046, R-047","REQ-009: singular text expected, one image is generated at a time (user ruling; ISS-PBW-3 dropped).
+Credit amounts (1K 3, 2K 6, 4K 6) come from the user's credit table (2026-10-30); the Knowledge Center only says they differ by resolution (REQ-002).
 1 generation, 6 credits (submission 3 of 3); no retry. Selected size for 1:1 / 4K per RD fixed table: 2880 × 2880 px. If a generation failed, record it; the refund rule is not defined
-Source: TC-BIZPB-004-GENERATE-CREDITS-ASSETS J12+J13+J14",new,REQ-001: converted from the source case
+Source: TC-BIZPB-004-GENERATE-CREDITS-ASSETS J12+J13+J14",new,REQ-001: converted from the source case; REQ-009: progress text is singular
 TC-099,Generation and credits,two-product-frames.gif is imported (previous row),"1. Wait at least one full 2.4-second two-frame cycle
 2. Set 「Select an aspect ratio」 to 「1:1」
 3. Set 「Select resolution」 to 「1K」
