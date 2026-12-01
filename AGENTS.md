@@ -383,6 +383,9 @@ lines; put the full rule in the skill or reference file that applies it and poin
   (`analysis.md` pass 10b); Figma-only board text is compared exactly (`figma-text.ts`) (`SKILL.md` step 0).
 - **Both platforms by default (user, 2026-11-04).** A feature gets an iOS and an Android table unless the user names
   one platform (`SKILL.md` step 0).
+- **Product aliases (user, 2026-12-01).** A product answers to every id its `product.json` lists in `aliases`: `myb` is
+  `myedit-biz`. Any script takes `myb/<feature>` and pages redirect `/myb/…`; folders and written ids stay canonical
+  (`lib/library.ts` PRODUCT_ALIASES).
 - **Websites are platform `web` (user, 2026-11-24).** MyEdit (`myedit/…`) and MyEdit Biz (`myedit-biz/…`) tables are
   `web/`, run in a real Chrome by `scripts/device-web.ts` (playwright-core over the DevTools port, one shared Chrome
   and profile per port, sign-in by the user); environments come from `product.json` › `web.base_urls`

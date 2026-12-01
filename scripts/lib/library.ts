@@ -49,10 +49,31 @@ export function assertIds(feature: string, platform: string) {
   if (!PLATFORMS.includes(platform)) throw new Error(`Platform must be one of ${PLATFORMS.join(', ')} (got "${platform}").`);
 }
 
-export const productOf = (feature: string) => feature.split('/')[0];
+// Product aliases (user, 2026-12-01): a product.json may list other ids its product answers to ("aliases": ["myb"] in
+// library/myedit-biz). The folder and every id written to disk use the canonical id; an alias is accepted wherever a
+// feature id is typed: on any script's command line (rewritten here, before the script reads process.argv) and in
+// page addresses (scripts/pages.ts redirects /myb/… to /myedit-biz/…).
+export const PRODUCT_ALIASES: Record<string, string> = (() => {
+  const out: Record<string, string> = {};
+  if (!existsSync(LIBRARY)) return out;
+  for (const p of readdirSync(LIBRARY)) {
+    const f = join(LIBRARY, p, 'product.json');
+    if (!existsSync(f)) continue;
+    try { for (const a of JSON.parse(readFileSync(f, 'utf8')).aliases ?? []) if (a !== p) out[a] = p; } catch { /* a broken product.json is check.ts's to report */ }
+  }
+  return out;
+})();
+/** The canonical form of a feature id or product id: myb/product-beautifier → myedit-biz/product-beautifier. */
+export const canonicalId = (id: string) => { if (typeof id !== 'string') return id; const [p, ...rest] = id.split('/'); const c = PRODUCT_ALIASES[p]; return c && !existsSync(join(LIBRARY, p)) ? [c, ...rest].join('/') : id; };
+for (let i = 2; i < process.argv.length; i++) {
+  const a = process.argv[i], m = a.match(/^([a-z0-9-]+)(\/[a-z0-9-]+)?$/);
+  if (m && PRODUCT_ALIASES[m[1]] && (m[2] || process.argv.length === 3)) process.argv[i] = canonicalId(a);
+}
+
+export const productOf = (feature: string) => canonicalId(feature).split('/')[0];
 export const productDir = (feature: string) => join(LIBRARY, productOf(feature));
-export const featureDir = (feature: string) => join(LIBRARY, feature);
-export const tableDir = (feature: string, platform: string) => join(LIBRARY, feature, platform);
+export const featureDir = (feature: string) => join(LIBRARY, canonicalId(feature));
+export const tableDir = (feature: string, platform: string) => join(LIBRARY, canonicalId(feature), platform);
 export const draftsDir = (feature: string, platform: string) => join(tableDir(feature, platform), 'drafts');
 
 export function sha256File(path: string): string {

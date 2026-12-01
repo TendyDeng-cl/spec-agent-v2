@@ -35,7 +35,7 @@ import { createGzip, gzipSync } from 'node:zlib';
 import { filedBugs, hasDraft, listBoards, newestPlan, openDrafts } from './lib/boards.ts';
 import { trPending } from './lib/tr-info.ts';
 import { housekeeping } from './lib/housekeeping.ts';
-import { LIBRARY, PLATFORMS, arg, assertIds, platformName, readManifest, siblingPlatforms, tableDir } from './lib/library.ts';
+import { LIBRARY, PLATFORMS, arg, assertIds, canonicalId, platformName, readManifest, siblingPlatforms, tableDir } from './lib/library.ts';
 import { isLocal } from './lib/local.ts';
 import { setRegression } from './lib/regression.ts';
 import { refreshAt, refreshSuites, setAtSource } from './lib/at-results.ts';
@@ -482,6 +482,8 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   if (old) { res.writeHead(302, { location: cli ? `${base(cli)}/${names[old[1]] ?? old[1]}${old[2] ?? '/'}` : '/' }); res.end(); return; }
   const m = url.match(BOARD);
   if (!m) { notFound(req, res, `Nothing at ${url}.`); return; }
+  // a product alias (/myb/… for /myedit-biz/…, lib/library.ts PRODUCT_ALIASES) goes to the canonical address
+  if (canonicalId(m[1]) !== m[1]) { res.writeHead(302, { location: url.replace(`/${m[1]}/`, `/${canonicalId(m[1])}/`) }); res.end(); return; }
   const ref: Ref = { feature: m[1], platform: m[2], draft: m[3] };
   if (!existsSync(tableDir(ref.feature, ref.platform))) { notFound(req, res, `No table for ${ref.feature} / ${ref.platform}.`); return; }
   if (ref.draft && !hasDraft(ref.feature, ref.platform, ref.draft)) { notFound(req, res, `No draft ${ref.draft} for ${ref.feature} / ${ref.platform}.`); return; }

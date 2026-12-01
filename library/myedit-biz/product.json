@@ -1,5 +1,8 @@
 {
   "name": "MyEdit Biz",
+  "aliases": [
+    "myb"
+  ],
   "web": {
     "ecl_product": "MyEdit Biz",
     "base_urls": {
