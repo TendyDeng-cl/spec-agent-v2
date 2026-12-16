@@ -1,7 +1,7 @@
 // The pages server's own upkeep: what it clears from disk, and which drafts the navigation page offers.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import AdmZip from 'adm-zip';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -48,7 +48,12 @@ test('run storage: an unzipped copy goes only when the zips hold all of it, and 
   const run = mkdtempSync(join(tmpdir(), 'pages-run-')), pull = join(run, 'logs', 'p1'), un = join(pull, 'unzipped');
   mkdirSync(un, { recursive: true });
   writeFileSync(join(un, 'a.txt'), 'hello log');
-  execFileSync('zip', ['-q', '-j', join(pull, 'Logs.zip'), join(un, 'a.txt')]);
+  const zip = new AdmZip();
+  zip.addLocalFile(join(un, 'a.txt'));
+  mkdirSync(join(un, 'nested'));
+  writeFileSync(join(un, 'nested', 'trace.txt'), 'nested log');
+  zip.addLocalFile(join(un, 'nested', 'trace.txt'), 'nested');
+  zip.writeZip(join(pull, 'Logs.zip'));
   assert.deepEqual(logPulls(run).map(p => p.safe), [true]);
   writeFileSync(join(un, 'b.txt'), 'only here');
   assert.deepEqual(logPulls(run).map(p => p.safe), [false], 'a file the zips lack keeps the folder');
@@ -58,17 +63,20 @@ test('run storage: an unzipped copy goes only when the zips hold all of it, and 
   removeUnzipped(logPulls(run)[0]);
   assert.ok(!existsSync(un));
   assert.equal(unpack(run), 1);
+  assert.equal(readFileSync(join(un, 'nested', 'trace.txt'), 'utf8'), 'nested log');
   assert.equal(readFileSync(join(un, 'a.txt'), 'utf8'), 'hello log');
   rmSync(run, { recursive: true });
 });
 
-test('run storage: identical files become clones with their bytes and times', () => {
+test('run storage: APFS cloning preserves independent files and timestamps, with a safe fallback elsewhere', () => {
   const dir = mkdtempSync(join(tmpdir(), 'pages-dup-')), body = 'x'.repeat(70_000), a = join(dir, 'a.png'), b = join(dir, 'b.png'), c = join(dir, 'c.png');
   writeFileSync(a, body); writeFileSync(b, body); writeFileSync(c, 'y'.repeat(70_000));
   const t = new Date(1_700_000_000_000); utimesSync(b, t, t);
   const groups = duplicates(dir);
   assert.deepEqual(groups.map(g => g.files), [[a, b]]);
-  assert.equal(cloneGroup(groups[0]), 70_000);
+  assert.equal(cloneGroup(groups[0]), process.platform === 'darwin' ? 70_000 : 0);
+  assert.equal(statSync(b).mtimeMs, t.getTime());
+  writeFileSync(a, 'edited');
   assert.equal(readFileSync(b, 'utf8'), body);
   rmSync(dir, { recursive: true });
 });
