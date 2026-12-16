@@ -1,5 +1,5 @@
 // Design check (figma skill, references/conformance.md): one command for every step after the Figma read.
-// Usage: node scripts/design.ts <product>/<feature> <ios|android> <command> …
+// Usage: node scripts/design.ts <product>/<feature> <ios|android|pc|mac> <command> …
 //   plan [--skip <board or screen ids> --skip-reason "<why>"]
 //                     build design/plan.json (lib/design-plan.ts): each Design screen with the row that reaches it.
 //                     Every other command builds it again first when the table, the traces or the Figma read changed.
@@ -9,8 +9,8 @@
 //   screens [TC-… | --left <run dir>]
 //                     the screens a row reaches, to capture while it runs (id, name, fit); without a row, every
 //                     routed screen in journey order with its row or Design path (what a design pass walks); --left:
-//                     only those the run has not captured (a design pass after a casebook run walks just these).
-//                     In a casebook run the device scripts capture a row's screens on their own (`case ID` arms
+//                     only those the run has not captured (a design pass after a spec agent v2 run walks just these).
+//                     In a spec agent v2 run the device scripts capture a row's screens on their own (`case ID` arms
 //                     lib/design-watch.ts); this list is for the ones they could not match.
 //   check <run dir> [--screen <id,…>] [--recheck <earlier run>] [--build <version (build)>] [--standard | --full]
 //                     measure every new capture (below) and draw its sheet. The full check is the default (user,
@@ -22,7 +22,7 @@
 //   settle <run dir>  merge the two review passes into design/findings.json
 //   decide [file]     apply a Design-tab decisions block (sent by its Save, or pasted from a file or stdin) to the runs' findings
 //   ebugs <run dir>   write design/ebug-findings.md: the settled bugs ticked for filing (all bugs with --all), each with
-//                     its row's steps, Figma vs app, the Figma link and the sheet, for spec-casebook references/ebugs.md
+//                     its row's steps, Figma vs app, the Figma link and the sheet, for spec-agent-v2 references/ebugs.md
 //   status [run dir]  where the design check stands and the next step (default: the newest run with captures)
 // Run dirs may be given as a folder name under <table>/runs/.
 //
@@ -90,17 +90,20 @@ import { appElements, figmaScreen, keyboardInSource, type Box } from './lib/desi
 import type { ViewFill, ViewText, Views } from './lib/android-views.ts';
 import { capturedScreens, darkFill, darkShot } from './lib/design-watch.ts';
 import { planFresh, buildPlan, gapLine, kept, planPath, summary } from './lib/design-plan.ts';
-import { ROOT, arg, assertIds, featureDir, readTable, tableDir, writeJson, writeJsonRows } from './lib/library.ts';
+import { designSource } from './lib/design-home.ts';
+import { ROOT, arg, assertIds, featureDir, twinPlatform, readTable, tableDir, writeJson, writeJsonRows } from './lib/library.ts';
 
 const [feature, platform, cmd, target] = process.argv.slice(2);
 assertIds(feature, platform);
+// a feature whose Design file a design home checks for it (user, 2026-12-08, lib/design-home.ts) has no check of its own
+{ const src = designSource(feature, platform); if (src.home) { console.error(`${feature}'s design check is kept in the design home ${src.feature} (its feature.json › design_for): run design.ts ${src.feature} ${platform} ${process.argv.slice(4).join(' ')}`.trim()); process.exit(2); } }
 const table = tableDir(feature, platform), runsDir = join(table, 'runs');
 const shown = (p: string) => p.startsWith(ROOT) ? p.slice(ROOT.length + 1) : p;
 const read = (p: string): any => JSON.parse(readFileSync(p, 'utf8'));
 const runOf = (r: string) => existsSync(r) ? r : join(runsDir, r);
 const OTHER = /^n\/a:\s*other feature\b/i;
 const KINDS = ['state', 'appearance', 'copy', 'missing', 'truncated', 'lines', 'size', 'weight', 'radius', 'padding', 'align', 'border', 'spacing', 'colour', 'control', 'unspecced', 'extra', 'sample', 'position'];
-const USAGE = 'Usage: node scripts/design.ts <product>/<feature> <ios|android> plan | screens <TC-…> | check <run dir> | settle <run dir> | decide [file] | scope [file] | ebugs <run dir> | status [run dir]';
+const USAGE = 'Usage: node scripts/design.ts <product>/<feature> <ios|android|pc|mac> plan | screens <TC-…> | check <run dir> | settle <run dir> | decide [file] | scope [file] | ebugs <run dir> | status [run dir]';
 // the newest run folder holding design captures
 const newestRun = () => existsSync(runsDir) ? readdirSync(runsDir).filter(d => existsSync(join(runsDir, d, 'design', 'captures.jsonl'))).sort().at(-1) : undefined;
 const needsRun = ['check', 'settle', 'ebugs'].includes(cmd);
@@ -135,7 +138,7 @@ if (cmd === 'plan') {
   for (const e of plan.screens.filter((e: any) => e.status === 'no-route').slice(0, 15)) console.log(`  no route: ${e.id} ${e.name} (${e.board_name}) — ${e.why}`);
 } else if (cmd === 'screens' && (!target || target === '--left')) {
   // every routed screen in journey order: what a design pass walks (rows first, then the Design-arrow paths); with
-  // --left <run>, only those that run has not captured (a casebook run's automatic captures already cover the rest)
+  // --left <run>, only those that run has not captured (a spec agent v2 run's automatic captures already cover the rest)
   const plan = planFresh(feature, platform), left = target === '--left' ? process.argv[6] : '';
   if (target === '--left' && !left) { console.error('screens --left <run dir>'); process.exit(2); }
   const done = left ? capturedScreens(runOf(left)) : new Set<string>();
@@ -1010,8 +1013,8 @@ function status() {
     return;
   }
   const listed = plan.source_gaps?.listed ?? [];
-  if (listed.length) console.log(`  note: ${listed.length} board(s) on the Design page are neither read nor in the casebook (${listed.slice(0, 6).map((b: any) => b.name).join(', ')}${listed.length > 6 ? ', …' : ''}): read them if the spec covers them, else exclude them on the Plan view`);
-  else if (plan.source_gaps && !plan.source_gaps.page_listed) console.log('  note: the Design page was never listed (figma-source.ts … calls list design), so boards neither read nor in the casebook are not known');
+  if (listed.length) console.log(`  note: ${listed.length} board(s) on the Design page are neither read nor in the spec agent v2 (${listed.slice(0, 6).map((b: any) => b.name).join(', ')}${listed.length > 6 ? ', …' : ''}): read them if the spec covers them, else exclude them on the Plan view`);
+  else if (plan.source_gaps && !plan.source_gaps.page_listed) console.log('  note: the Design page was never listed (figma-source.ts … calls list design), so boards neither read nor in the spec agent v2 are not known');
   // frames on read boards that are neither screens nor inside one (REQ-030): each is looked at once, then routed as a
   // screen (figma-source.ts findScreens) or skipped with a reason
   const ns = plan.not_screens ?? [];
@@ -1045,7 +1048,7 @@ function status() {
     : measured.size && !reviewed ? 'the two review passes over the sheets (conformance.md step 4), then settle'
     : reviewed && at('findings') < Math.max(at('builder'), at('reviewer')) ? `design.ts … settle ${run}`
     : open ? 'the user answers the questions on the Design tab and presses Save decisions (design.ts … decide)'
-    : bugs.some(v => v.ebug) && !existsSync(join(designDir, 'ebug-findings.md')) ? `design.ts … ebugs ${run}, then the eBug drafts (spec-casebook references/ebugs.md)`
+    : bugs.some(v => v.ebug) && !existsSync(join(designDir, 'ebug-findings.md')) ? `design.ts … ebugs ${run}, then the eBug drafts (spec-agent-v2 references/ebugs.md)`
     : left.length ? `capture the remaining screens during the next rounds (\`case ID\` watches them), or a design pass over \`design.ts … screens --left ${run}\`` : 'done';
   console.log(`  next: ${next}`);
 }
@@ -1070,7 +1073,7 @@ function settle() {
       // bug, so it settles as N/A with the split kept
       const fine = (v?: string) => v === 'ok' || v === 'n/a', neither = !!x && !!y && fine(x.verdict) && fine(y.verdict) && x.verdict !== y.verdict;
       const same = x && y && x.verdict === y.verdict;
-      const where = { kind: x?.kind ?? y?.kind, figma: x?.figma ?? y?.figma, app: x?.app ?? y?.app };
+      const where = { kind: x?.kind ?? y?.kind, figma: x?.figma ?? y?.figma, app: x?.app ?? y?.app, ...(x?.problem ?? y?.problem ? { problem: x?.problem ?? y?.problem } : {}) };
       // each pass's note in English (`note`) and Traditional Chinese (`note_zh`): the Design tab shows the page's language
       const notes = { note: x?.note ?? '', note_zh: x?.note_zh, reviewer: y?.note ?? '', reviewer_zh: y?.note_zh };
       (screens[s.id] ??= {})[id] = same ? { ...where, verdict: x.verdict, severity: x.severity ?? y.severity, ...notes }
@@ -1079,20 +1082,21 @@ function settle() {
       same || neither ? agree++ : ask++;
     }
   }
+  linkProblems(cmp, screens);
   writeJsonRows(join(designDir, 'findings.json'), { settled_at: new Date().toISOString(), builder: hash(b), reviewer: hash(r), screens });
   console.log(`${shown(join(designDir, 'findings.json'))}: ${agree} agreed, ${ask} questions for the user${kept ? `, ${kept} user decisions kept` : ''}`);
 }
 
-// The Plan view's scope block: `DESIGN SCOPE <feature> <ios|android|both>`, then `exclude <screen or board
-// id>: <reason>`, `include <id>` and `reviewed`. The Design screens are the same on both platforms, so `both` applies
-// it to every platform of the feature that has a design plan.
+// The Plan view's scope block: `DESIGN SCOPE <feature> <ios|android|pc|mac|both>`, then `exclude <screen or
+// board id>: <reason>`, `include <id>` and `reviewed`. The Design screens are the same on both platforms of a pair, so
+// `both` applies it to this table's platform and its twin (iOS ↔ Android, PC ↔ Mac) where each has a design plan.
 function scope() {
   const lines = readFileSync(target && existsSync(target) ? target : 0, 'utf8').split('\n').map(l => l.trim()).filter(Boolean);
   const head = lines.findIndex(l => l.startsWith('DESIGN SCOPE'));
   if (head < 0) { console.error('No "DESIGN SCOPE" block in the input.'); process.exit(1); }
   const [, , f, p] = lines[head].split(/\s+/);
   if (f !== feature) { console.error(`The block is for ${f}, not ${feature}.`); process.exit(1); }
-  const plats = p === 'both' ? ['ios', 'android'].filter(x => existsSync(planPath(feature, x))) : [p];
+  const plats = p === 'both' ? [platform, twinPlatform(platform)].filter(x => existsSync(planPath(feature, x))) : [p];
   const day = new Date().toISOString().slice(0, 10);
   for (const pl of plats) {
     const old = planFresh(feature, pl, true), skip = new Set<string>(old.skip ?? []), reasons: Record<string, string> = { ...(old.skip_reasons ?? {}) };
@@ -1141,15 +1145,22 @@ function decide() {
   console.log(`${n} decision(s) written to ${[...files.keys()].map(shown).join(', ')}`);
 }
 
-// The settled bugs to file, one block each, in the shape spec-casebook's eBug drafting reads.
+// The settled bugs to file, one block each, in the shape spec-agent-v2's eBug drafting reads.
 function ebugs() {
   const plan = planFresh(feature, platform, true);
   const cmp = read(join(designDir, 'compare.json')), found = read(join(designDir, 'findings.json')).screens;
   const all = process.argv.includes('--all'), key = plan.file?.fileKey ?? plan.file?.key ?? '';
-  const out: string[] = [`# Design check bugs — ${basename(runDir)}`, '', `Build ${cmp.build || '(not recorded)'} · ${feature} · ${platform}. Drafted through spec-casebook references/ebugs.md: [UI], owner RD (PM when the spec's own text must change), never [UX].`, ''];
+  const out: string[] = [`# Design check bugs — ${basename(runDir)}`, '', `Build ${cmp.build || '(not recorded)'} · ${feature} · ${platform}. Drafted through spec-agent-v2 references/ebugs.md: [UI], owner RD (PM when the spec's own text must change), never [UX].`, ''];
   let n = 0;
+  // one problem on several screens is one entry (user, 2026-11-30): the first screen's, then every other screen with it
+  const done = new Set<string>(), members = (k: string) => cmp.screens.flatMap((x: any) => Object.entries<any>(found[x.id] ?? {})
+    .filter(([i, w]) => w.problem_key === k && w.verdict === 'bug' && live(x, i)).map(([i]) => ({ s: x, id: i })));
   for (const s of cmp.screens) for (const [id, v] of Object.entries<any>(found[s.id] ?? {})) {
-    if (v.verdict !== 'bug' || (!all && !v.ebug) || !live(s, id)) continue;
+    if (v.verdict !== 'bug' || !live(s, id)) continue;
+    const group: { s: any; id: string }[] = v.problem_key ? members(v.problem_key) : [{ s, id }];
+    if (v.problem_key && done.has(v.problem_key)) continue;
+    if (!all && !group.some(g => found[g.s.id][g.id].ebug)) continue;
+    if (v.problem_key) done.add(v.problem_key);
     const c = s.candidates.find((x: Cand) => x.id === id) ?? { kind: v.kind ?? id.split(':')[0], figma: v.figma, app: v.app };
     const route = plan.screens.find((x: any) => x.id === s.id)?.route, row = route?.case && existsSync(join(table, 'cases.csv')) ? readTable(join(table, 'cases.csv')).find(r => r.ID === route.case) : undefined;
     const what = (o: any) => o?.text ? `「${o.text}」` : o?.color ? o.color : o?.name ?? '';
@@ -1159,10 +1170,35 @@ function ebugs() {
       route?.how === 'figma' && !s.case ? `- Reached by the Design's arrows: ${route.action}` : `- Reached by: ${s.case || route?.case || '?'}${row ? ` — Precondition: ${row.Precondition || '–'}; Action: ${row.Action}` : ''}`,
       `- Figma: ${what(c.figma)}`, `- App: ${what(c.app)}${c.delta ? ` (${Object.entries(c.delta).map(([a, b]) => `${a} ${b}`).join(', ')})` : ''}`,
       `- Verdict: ${v.note ?? ''}${v.reviewer && v.reviewer !== v.note ? ` / ${v.reviewer}` : ''}${v.decided ? ` (${v.decided}${v.why ? `: ${v.why}` : ''})` : ''}`,
-      `- Image: ${s.png.replace(/\.png$/, '-sheet.png')} (Figma left, app right)`, `- Finding id: ${s.id} ${id}`, '');
+      `- Image: ${s.png.replace(/\.png$/, '-sheet.png')} (Figma left, app right)`, `- Finding id: ${s.id} ${id}`,
+      ...(group.length > 1 ? [`- Same problem on ${group.length} screens (one eBug; list every screen in the Repro steps or Note): ${group.map(g => `${g.s.name} ${g.s.id} (${g.id}, image ${g.s.png.replace(/\.png$/, '-sheet.png')})`).join('; ')}`] : []), '');
   }
   writeFileSync(join(designDir, 'ebug-findings.md'), out.join('\n'));
   console.log(`${shown(join(designDir, 'ebug-findings.md'))}: ${n} bug(s)${all ? '' : ' ticked for eBugs'}`);
+}
+
+// One problem on several screens is one eBug (user, 2026-11-30): settle gives the bugs and questions that repeat on
+// two or more screens the same `problem` key, and the Design tab applies a decision to every item with that key. Same
+// problem = a pass named it so (`problem` on its verdict), else the same kind on the same Figma text with the same app
+// value (words, colour, rounded measures), else, for a visual item, the same first sentence of its note.
+function linkProblems(cmp: any, screens: Record<string, Record<string, any>>) {
+  const norm = (x: unknown) => String(x ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const round = (d: any) => d ? Object.entries(d).map(([k, v]) => `${k}=${typeof v === 'number' ? Math.round(v) : norm(v)}`).sort().join(',') : '';
+  const first = (s: string) => norm(s.split(/(?<=[.。:：;；])\s/)[0]).replace(/[^\p{L}\p{N} ]/gu, '');
+  const keyOf = (scr: any, id: string, v: any) => {
+    if (v.problem) return `named:${norm(v.problem)}`;
+    const c = scr?.candidates?.find((x: Cand) => x.id === id) ?? v, f = c.figma ?? {}, a = c.app ?? {};
+    if (!id.startsWith('visual:') && f.text) return `${c.kind}|${norm(f.text)}|${norm(a.text ?? a.color ?? '')}|${round(c.delta)}`;
+    const s = first(v.note || v.reviewer || ''); return s.length >= 20 ? `visual|${s}` : null;
+  };
+  const groups = new Map<string, { scr: string; id: string }[]>();
+  for (const [sid, items] of Object.entries(screens)) for (const [id, v] of Object.entries(items)) {
+    delete v.problem_key;
+    if (!['bug', 'question'].includes(v.verdict)) continue;
+    const k = keyOf(cmp.screens.find((x: any) => x.id === sid), id, v); if (k) (groups.get(k) ?? groups.set(k, []).get(k)!).push({ scr: sid, id });
+  }
+  for (const [k, list] of groups) if (new Set(list.map(x => x.scr)).size >= 2)
+    for (const x of list) screens[x.scr][x.id].problem_key = createHash('sha256').update(k).digest('hex').slice(0, 8);
 }
 
 // a verdict still about something the check measures: its candidate, or a reviewer's visual item

@@ -1,14 +1,15 @@
-// The current status of eBugs the casebook filed, read from eCL on request (user, 2026-11-25: the Dashboard shows the
+// The current status of eBugs the spec agent v2 filed, read from eCL on request (user, 2026-11-25: the Dashboard shows the
 // bugs still open beside the ones filed, with a Refresh button). One IF3 REST query per bug code (TSR.EbugSearch,
 // BugCode term; the endpoint takes no list of codes) with the filing token (ECL_TOKEN, else ~/.ecl_token; never
-// logged). Only the status is kept, on this computer (~/.casebook/ebug-status.json, never committed): the token reads
+// logged). Only the status is kept, on this computer (~/.spec-agent-v2/ebug-status.json, never committed): the token reads
 // every ticket with no permission filter. Reading only: nothing is written to a ticket (AGENTS.md, No comments on
 // existing eBugs).
+import { STATE_HOME } from './legacy-names.ts';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-const CACHE = join(homedir(), '.casebook', 'ebug-status.json');
+const CACHE = join(STATE_HOME, 'ebug-status.json');
 const BASE = process.env.ECL_BASE ?? 'https://ecl.cyberlink.com';
 // Statuses that mean the bug is finished (ebug-tr-filer ecl_query.py CLOSED); everything else is still open
 const CLOSED = new Set(['close', 'closed', 'cancelled', 'canceled', 'nab', "won't fix", 'wont fix', 'notreproducible', 'creatorclose', 'external issue']);
@@ -17,7 +18,7 @@ export const isOpenStatus = (status: string) => !CLOSED.has(status.trim().toLowe
 type Entry = { status: string; at: number };
 let cache: Record<string, Entry> | null = null;
 const load = () => cache ??= (() => { try { return JSON.parse(readFileSync(CACHE, 'utf8')); } catch { return {}; } })();
-const save = () => { try { mkdirSync(join(homedir(), '.casebook'), { recursive: true }); writeFileSync(CACHE, JSON.stringify(cache, null, 1), { mode: 0o600 }); } catch {} };
+const save = () => { try { mkdirSync(STATE_HOME, { recursive: true }); writeFileSync(CACHE, JSON.stringify(cache, null, 1), { mode: 0o600 }); } catch {} };
 export function token(): string {
   const env = (process.env.ECL_TOKEN ?? '').trim();
   if (env) return env;
@@ -34,19 +35,34 @@ const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 // their last four digits (DRA262611P0072), so one page of 200 answers a whole group in about a second.
 const SPACING_MS = 300, BACKOFF_MS = 15_000, TRIES = 4, FRESH_MS = 60_000, PAGE = 200, PAGES = 10;
 const search = (condition: object, pageIndex: number, pageSize: number, t: string) => eclSearch([{ field: 'BugCode', ...condition }], pageIndex, pageSize, t);
-/** One page of TSR.EbugSearch (newest first) for any conditions; a 429 waits and tries again. Reading only. */
-export async function eclSearch(conditions: object[], pageIndex: number, pageSize: number, t = token()): Promise<any[]> {
+/** One page of an IF3 query model (TSR.EbugSearch, TSR.EbugComments…) for any conditions; a 429 waits and tries again. Reading only. */
+export async function eclQuery(model: string, conditions: object[], pageIndex: number, pageSize: number, t = token(), sortBy = 'CreateTime', isDesc = true): Promise<any[]> {
   if (!t) throw new Error('No eCL token on this computer (ECL_TOKEN or ~/.ecl_token).');
   for (let attempt = 0; ; attempt++) {
-    const r = await fetch(`${BASE}/IF3/tsr/api/public/Query/TSR.EbugSearch`, {
-      method: 'POST', signal: AbortSignal.timeout(30_000),
+    const r = await fetch(`${BASE}/IF3/tsr/api/public/Query/${model}`, {
+      method: 'POST', signal: AbortSignal.timeout(30_000), redirect: 'error',
       headers: { Authorization: `Bearer ${t}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ queryModel: 'TSR.EbugSearch', pageIndex, pageSize, conditions, sortBy: 'CreateTime', isDesc: true }),
+      body: JSON.stringify({ queryModel: model, pageIndex, pageSize, conditions, sortBy, isDesc }),
     });
     if (r.status === 429 && attempt < TRIES - 1) { await wait(BACKOFF_MS * (attempt + 1)); continue; }
     if (!r.ok) throw new Error(r.status === 429 ? 'eCL is rate limiting (HTTP 429); try again in a minute' : `eCL answered HTTP ${r.status}`);
     const body: any = await r.json();
     return body?.results ?? body?.data?.results ?? [];
+  }
+}
+/** One page of TSR.EbugSearch (newest first). */
+export const eclSearch = (conditions: object[], pageIndex: number, pageSize: number, t = token()): Promise<any[]> => eclQuery('TSR.EbugSearch', conditions, pageIndex, pageSize, t);
+/** The status history of an eBug made before IF3 (what its old page listed); [] when it has none. Reading only. */
+export async function eclOldStatusLog(code: string, t = token()): Promise<any[]> {
+  if (!t) throw new Error('No eCL token on this computer (ECL_TOKEN or ~/.ecl_token).');
+  for (let attempt = 0; ; attempt++) {
+    const r = await fetch(`${BASE}/api/TSR/ebug/GetOldStatusLog?BugCode=${encodeURIComponent(code)}`, { method: 'POST', signal: AbortSignal.timeout(30_000), redirect: 'error',
+      headers: { Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' }, body: '{}' });
+    if (r.status === 429 && attempt < TRIES - 1) { await wait(BACKOFF_MS * (attempt + 1)); continue; }
+    if (!r.ok) throw new Error(`eCL answered HTTP ${r.status}`);
+    const rows: any = await r.json();
+    if (!Array.isArray(rows)) throw new Error('unexpected status history');
+    return rows;
   }
 }
 const keepRow = (row: any, want: Set<string>) => { const code = String(row?.BugCode ?? '').toUpperCase(); if (want.delete(code)) { load()[code] = { status: String(row.Status ?? ''), at: Date.now() }; return 1; } return 0; };

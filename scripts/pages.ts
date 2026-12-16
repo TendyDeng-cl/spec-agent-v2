@@ -5,7 +5,7 @@
 // on Cases opens …/coverage/#case=TC-012; a case on Coverage opens …/cases/#TC-012). A draft's pages are under
 // /<product>/<feature>/<platform>/draft/<id>/<page>/.
 // Usage: node scripts/pages.ts [--lan [--passcode <code>]] [--port 4386] [--idle <minutes, default 10>]
-//        node scripts/pages.ts <product>/<feature> <ios|android> [--draft <id>] [--plan <RUN-PLAN.md>] [--plan-draft <id>] [--lan]
+//        node scripts/pages.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] [--plan <RUN-PLAN.md>] [--plan-draft <id>] [--lan]
 //   With a feature it prints that table's address (and old /cases/-style links go there); the server is the same one.
 //   --draft       the draft to review (and to show on the coverage page); without it, the approved table
 //   --plan        the run plan; default the newest runs/RUN-PLAN-*.md
@@ -27,22 +27,32 @@
 // accepted from this computer.
 import { spawn, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync, watch } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, watch } from 'node:fs';
 import { createServer, request } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import { createGzip, gzipSync } from 'node:zlib';
 import { filedBugs, hasDraft, listBoards, newestPlan, openDrafts } from './lib/boards.ts';
+import { addComment, allSummaries, askUpdate, deleteComment, markStep } from './lib/summary.ts';
 import { trPending } from './lib/tr-info.ts';
 import { housekeeping } from './lib/housekeeping.ts';
-import { LIBRARY, PLATFORMS, arg, assertIds, canonicalId, platformName, readManifest, siblingPlatforms, tableDir } from './lib/library.ts';
+import { LIBRARY, PLATFORMS, PLATFORM_RE, arg, platformName, twinPlatform, assertIds, canonicalId, atDir, readManifest, tableDir } from './lib/library.ts';
 import { isLocal } from './lib/local.ts';
-import { setRegression } from './lib/regression.ts';
-import { refreshAt, refreshSuites, setAtSource } from './lib/at-results.ts';
+import { readRegression, setRegression } from './lib/regression.ts';
+import { setSkipped } from './lib/skipped.ts';
+import { readRecords } from './lib/csv.ts';
+import { atBugFigures, atLink as atLinkOf, atReading, refreshAt, refreshSuites, setAtSource, type AtResult, type AtTests } from './lib/at-results.ts';
+import { className } from './lib/at-convert.ts';
 import { refreshBugs } from './lib/ebug-status.ts';
+import { crashView } from './lib/crash.ts';
+import { eclProduct, knownBugs, refreshKnownBugs, snapshotTargets, weekDue } from './lib/known-bugs.ts';
+import { token as eclToken } from './lib/ebug-status.ts';
+import { qualityStore, qualityView, refreshQuality, setTag } from './lib/quality.ts';
+import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
 import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
 import { withShared } from './lib/page-shared.ts';
-import { SEAT_PRESETS, readSettings, seatAt, setSeat, settingsFile } from './lib/settings.ts';
+import { rulesData } from './lib/rules.ts';
+import { SEAT } from './lib/settings.ts';
 
 const IDLE_MS = Number(arg('idle') ?? 10) * 60_000, MAX_LIVE = 12;
 const argv = process.argv.slice(2), lan = argv.includes('--lan');
@@ -113,7 +123,7 @@ const ensure = (c: Child) => { c.used = Date.now(); return c.port ? Promise.reso
 setInterval(() => { const now = Date.now(); for (const c of live()) if (now - c.used > IDLE_MS) { console.log(`idle: stopped ${c.key}`); stopChild(c); } }, Math.min(60_000, IDLE_MS / 2)).unref();
 const stop = () => { for (const c of live()) stopChild(c); };
 
-// what answers on a port: nothing (null), a casebook server (its /__hub reply) or something else ({})
+// what answers on a port: nothing (null), a spec agent v2 server (its /__hub reply) or something else ({})
 const hubAt = (port: number, query = '') => new Promise<any>(ok => {
   const r = request({ host: '127.0.0.1', port, path: `/__hub${query}`, timeout: 800 }, up => { let s = ''; up.on('data', x => s += x); up.on('end', () => { try { ok(JSON.parse(s)); } catch { ok({}); } }); });
   r.on('error', () => ok(null)); r.on('timeout', () => { r.destroy(); ok({}); }); r.end();
@@ -129,10 +139,10 @@ if (!arg('port')) {
   const ports = Array.from({ length: LAST_PORT - FIRST_PORT + 1 }, (_, i) => FIRST_PORT + i);
   const seen = await Promise.all(ports.map(async p => ({ p, hub: await hubAt(p) })));
   // a server already running here takes over: it is told the run plan, and this start ends
-  const found = seen.find(x => x.hub?.casebook && (x.hub.lan || !lan));
+  const found = seen.find(x => (x.hub?.spec_agent_v2 || x.hub?.casebook) && (x.hub.lan || !lan));
   if (found) {
     if (cli && (arg('plan') || arg('plan-draft'))) await hubAt(found.p, `?${new URLSearchParams({ feature: cli.feature, platform: cli.platform, plan: arg('plan') ?? '', planDraft: arg('plan-draft') ?? '' })}`);
-    console.log(`Casebook pages are already running: http://127.0.0.1:${found.p}${cli ? `${base(cli)}/cases/` : '/'}`);
+    console.log(`Spec Agent v2 pages are already running: http://127.0.0.1:${found.p}${cli ? `${base(cli)}/cases/` : '/'}`);
     if (found.hub.lan) { for (const l of lanLines(found.p)) console.log(l); if (found.hub.passcode) console.log(`  Passcode for other computers: ${found.hub.passcode}`); }
     if (arg('passcode') && arg('passcode') !== found.hub.passcode) console.log('  --passcode ignored: the running server keeps its own. Stop it and start again to change it.');
     process.exit(0);
@@ -145,6 +155,46 @@ if (arg('passcode') && !lan) console.log('--passcode only applies with --lan: th
 const passcode = lan ? arg('passcode') ?? makePasscode() : null, session = passcode ? sessionOf(passcode) : '', tries = attempts();
 const clean = () => { const { files, bytes } = housekeeping(); if (files) console.log(`Cleared ${files} old page files (${Math.round(bytes / 1e6)} MB).`); };
 clean(); setInterval(clean, 24 * 3_600_000).unref();
+// The Kanban roadmap is read again by itself (user, 2026-12-02): every product with product.json › roadmap, when its
+// last read here is 6 hours old (1 hour after a failed read), checked every 30 minutes; GM dates, items and features'
+// versions then follow the sheet without anyone running scripts/roadmap.ts. A change to the files reaches open pages
+// like any library change.
+let roadmapBusy = false;
+const roadmaps = async () => {
+  if (roadmapBusy) return; roadmapBusy = true;
+  try {
+    const seen = roadmapChecked(), products = (() => { try { return readdirSync(LIBRARY, { withFileTypes: true }).filter(d => d.isDirectory() && roadmapConfig(d.name)).map(d => d.name); } catch { return []; } })();
+    for (const p of products) {
+      const last = seen[p], wait = last?.error ? 3_600_000 : 6 * 3_600_000;
+      if (last && Date.now() - Date.parse(last.at) < wait) continue;
+      try {
+        const r = await updateRoadmap(p); markChecked(p);
+        const moved = r.features.filter(f => f.to).map(f => `${f.feature} ${f.platform} → ${f.to}`);
+        if (r.changed || r.features.length) console.log(`Roadmap ${p}: ${[r.changed ? 'releases updated' : '', ...r.added.map(x => `+ ${x}`), ...r.moved, ...moved].filter(Boolean).join('; ')}`);
+      } catch (e) { markChecked(p, String((e as Error).message)); console.log(`Roadmap ${p}: not read (${(e as Error).message})`); }
+    }
+  } finally { roadmapBusy = false; }
+};
+setTimeout(roadmaps, 5_000).unref(); setInterval(roadmaps, 30 * 60_000).unref();
+// The Dashboard's reload button beside the Kanban link (user, 2026-12-03): read one product's sheet now, from any
+// computer that reached the page (the sheet is read without a sign-in); a second click joins the read under way.
+const roadmapReading = new Map<string, Promise<unknown>>();
+async function reloadRoadmap(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
+  const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
+  let raw = ''; for await (const c of req) { raw += c; if (raw.length > 1024) break; }
+  try {
+    const product = String(JSON.parse(raw).product ?? '');
+    if (!/^[a-z0-9-]+$/.test(product) || !roadmapConfig(product)) { json(400, { error: `No Kanban roadmap for ${product}` }); return; }
+    let run = roadmapReading.get(product);
+    if (!run) {
+      run = updateRoadmap(product).then(r => { markChecked(product); return r; }, e => { markChecked(product, String((e as Error).message)); throw e; })
+        .finally(() => roadmapReading.delete(product));
+      roadmapReading.set(product, run);
+    }
+    try { await run; } catch (e) { json(502, { ...boardsData(isLocal(req.socket.remoteAddress)), error: (e as Error).message }); return; }
+    json(200, boardsData(isLocal(req.socket.remoteAddress)));
+  } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
+}
 
 // Live updates (user, 2026-10-29; in place, 2026-11-05). `stamp` changes whenever what a page shows may have changed
 // (a file under the feature), `codeStamp` when the scripts did (the pages restarted). They are pushed to the tab bar
@@ -197,14 +247,13 @@ if (existsSync(LIBRARY)) watch(LIBRARY, { recursive: true }, debounce(1500, LIBR
 process.on('exit', stop);
 for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.once(s, () => process.exit(0));
 
-// The tab bar goes in right after <body>; window.CASEBOOK tells each page where the others are, so they can link, and
+// The tab bar goes in right after <body>; window.SPEC_AGENT_V2 tells each page where the others are, so they can link, and
 // which language to show. The bar is the same on every page and holds the one language switch (user, 2026-10-28):
-// the choice is kept per browser (localStorage casebook-lang) and sent to the page as a `casebook-lang` event, so the
+// the choice is kept per browser (localStorage spec-agent-v2-lang) and sent to the page as a `spec-agent-v2-lang` event, so the
 // pages drop their own switches when served here (their static .html files keep them).
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const tx = (en: string, zh: string) => `<span data-en="${esc(en)}" data-zh="${esc(zh)}">${esc(en)}</span>`;
 const tabName = (d: Def, r: Ref) => d.id === 'review' ? tx(`${d.label}${reviewOf(r)}`, `${d.zh}${reviewOf(r).replace('draft', '草稿')}`) : tx(d.label, d.zh);
-
 // a tab is a link unless the page cannot open: no run plan yet, or it failed the last time it was started
 // (a "no run plan" error left from an earlier visit no longer counts once the plan is there)
 const problem = (d: Def, r: Ref) => (d.id === 'plan' && !d.argv(r) ? d.why : undefined) ?? (({ proc, error }) => proc || error === d.why ? undefined : error)(childOf(d, r));
@@ -213,55 +262,64 @@ const problem = (d: Def, r: Ref) => (d.id === 'plan' && !d.argv(r) ? d.why : und
 const tabHtml = (d: Def, r: Ref, current: string) => { const why = problem(d, r); return why
   ? `<span class="off" data-cb-tab="${d.id}" title="${esc(why)}">${tabName(d, r)}</span>`
   : `<a data-cb-tab="${d.id}" href="${base(r)}/${d.path}/"${d.id === current ? ' aria-current="page"' : ''}>${tabName(d, r)}</a>`; };
-// the same page on the table's other platform: its draft of the same id if it has one, else the approved table, else its newest draft
-const otherPlatform = (r: Ref, path: string) => { const p = siblingPlatforms(r.platform).find(x => x !== r.platform); if (!p) return '';
+// the same page on another platform's table: its draft of the same id if it has one, else the approved table, else its newest draft
+const otherPlatform = (r: Ref, path: string, p: string) => {
   const draft = r.draft && hasDraft(r.feature, p, r.draft) ? r.draft : readManifest(r.feature, p) ? undefined : openDrafts(r.feature, p).at(-1);
   return draft || readManifest(r.feature, p) ? `${base({ ...r, platform: p, draft })}/${path}/` : ''; };
-// iOS | Android beside the language switch, the table's platform lit like the language (user, 2026-11-06)
-const platformSwitch = (r: Ref, path: string) => { const other = otherPlatform(r, path);
-  return `<span class="cb-lang cb-pf" role="group" aria-label="Platform">${siblingPlatforms(r.platform).map(p => p === r.platform ? `<span aria-current="true">${platformName(p)}</span>` : other ? `<a href="${other}">${platformName(p)}</a>` : `<span class="no" title="${esc(`No ${platformName(p)} table`)}">${platformName(p)}</span>`).join('')}</span>`; };
+// iOS | Android (or PC | Mac) beside the language switch, the table's platform lit like the language (user, 2026-11-06):
+// the table's own pair always, the other pair only where this feature has a table on it (2026-12-02)
+const platformSwitch = (r: Ref, path: string) => {
+  const shown = PLATFORMS.filter(p => p === r.platform || p === twinPlatform(r.platform) || otherPlatform(r, path, p));
+  return `<span class="cb-lang cb-pf" role="group" aria-label="Platform">${shown.map(p => { const other = p === r.platform ? '' : otherPlatform(r, path, p);
+    return p === r.platform ? `<span aria-current="true">${platformName(p)}</span>` : other ? `<a href="${other}">${platformName(p)}</a>` : `<span class="no" title="${esc(`No ${platformName(p)} table`)}">${platformName(p)}</span>`; }).join('')}</span>`; };
 const barCss = `<style>
-.cb-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:6px 12px;background:#1d2733;color:#c9d3dd;font:500 13px/1.4 system-ui,-apple-system,"Segoe UI","PingFang TC",sans-serif;border-bottom:1px solid #2f3b4a;box-sizing:border-box}
+.cb-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:6px 12px;background:#1d2733;color:#c9d3dd;font:500 var(--fs-sm, 13px)/1.4 system-ui,-apple-system,"Segoe UI","PingFang TC",sans-serif;border-bottom:1px solid #2f3b4a;box-sizing:border-box}
 .cb-tabs b{font-weight:650;color:#fff}
 .cb-tabs .cb-home::before{content:"‹ "}
-.cb-tabs .cb-pf a,.cb-tabs .cb-pf span{font-size:12px;font-weight:600;line-height:1;padding:5px 10px;border-radius:0;color:#c9d3dd}
+.cb-tabs .cb-pf a,.cb-tabs .cb-pf span{font-size:var(--fs-xs, 12px);font-weight:600;line-height:1;padding:5px 10px;border-radius:0;color:#c9d3dd}
 .cb-tabs .cb-pf a:hover{background:#2c3a4a;color:#fff}
 .cb-tabs .cb-pf [aria-current]{background:#3d6fd9;color:#fff}
 .cb-tabs .cb-pf .no{opacity:.45;cursor:not-allowed}
 .cb-tabs .cb-sep{width:1px;height:18px;background:#3a4a5c;margin:0 6px}
-.cb-tabs a,.cb-tabs span.off{padding:4px 12px;border-radius:6px;color:#c9d3dd;text-decoration:none}
+.cb-tabs a,.cb-tabs span.off{padding:4px 12px;border-radius:var(--r-md, 6px);color:#c9d3dd;text-decoration:none}
 .cb-tabs a:hover{background:#2c3a4a;color:#fff}
 .cb-tabs a[aria-current="page"]{background:#3d6fd9;color:#fff}
 .cb-tabs span.off{opacity:.45;cursor:not-allowed}
 .cb-tabs a.cb-new{box-shadow:inset 0 0 0 2px #e0a526;color:#fff}
-.cb-tabs .cb-note{margin-left:auto;font-size:12px;opacity:.7}
-.cb-tabs .cb-lang{display:inline-flex;border:1px solid #3a4a5c;border-radius:6px;overflow:hidden;margin-left:8px}
-.cb-tabs .cb-lang button{font-family:inherit;font-size:12px;font-weight:600;line-height:1;border:0;background:transparent;color:#c9d3dd;padding:5px 10px;cursor:pointer}
+.cb-tabs .cb-note{margin-left:auto;font-size:var(--fs-xs, 12px);opacity:.7}
+.cb-tabs .cb-lang{display:inline-flex;border:1px solid #3a4a5c;border-radius:var(--r-md, 6px);overflow:hidden;margin-left:8px}
+.cb-tabs .cb-lang button{font-family:inherit;font-size:var(--fs-xs, 12px);font-weight:600;line-height:1;border:0;background:transparent;color:#c9d3dd;padding:5px 10px;cursor:pointer}
 .cb-tabs .cb-lang button[aria-pressed="true"]{background:#3d6fd9;color:#fff}
-.cb-tabs .cb-upd{font:inherit;font-size:12px;font-weight:600;border:0;border-radius:6px;background:#e0a526;color:#1d2733;padding:4px 10px;cursor:pointer;margin-left:8px}
+.cb-tabs .cb-upd{font:inherit;font-size:var(--fs-xs, 12px);font-weight:600;border:0;border-radius:var(--r-md, 6px);background:#e0a526;color:#1d2733;padding:4px 10px;cursor:pointer;margin-left:8px}
 .cb-tabs .cb-upd[hidden]{display:none}
 @media print{.cb-tabs{display:none}}
 </style>`;
 const shareNote = () => lan ? tx('Shared on the network', '已在區域網路分享') : tx('This computer only', '僅限本機');
+// 「All features」 opens the Dashboard on this table's product and platform (user, 2026-12-01: from PDR iOS it went back
+// to the default PDR Android).
+// A converted table's agentic pages link to its AT pages (user, 2026-12-01: 「Agentic results」 on the AT pages led here with
+// no way back). Not a sixth tab: a link out, shown only once the table has a conversion (at/<platform>/<feature>/conversion.json).
+const atLink = (r: Ref) => existsSync(join(atDir(r.feature, r.platform), 'conversion.json'))
+  ? `<span class="cb-sep"></span><a href="/${r.feature}/${r.platform}/at/" title="${esc('The AT pages of this table: checklist, coverage, AT results')}">${tx('AT checklist ↗', 'AT 清單 ↗')}</a>` : '';
 const tabBar = (r: Ref, current: string, version = '', gone = false) => {
   const links = Object.fromEntries(defs.filter(d => !problem(d, r)).map(d => [d.id, `${base(r)}/${d.path}/`]));
   const path = defs.find(d => d.id === current)!.path;
-  return `${barCss}<nav class="cb-tabs" aria-label="Casebook pages"><a class="cb-home" href="/">${tx('All features', '全部功能')}</a><b>${esc(r.feature)}</b><span class="cb-sep"></span>${defs.map(d => tabHtml(d, r, current)).join('')}<button type="button" class="cb-upd" hidden>${current === 'review' ? tx('Files changed · Reload (unsaved edits are lost)', '檔案已更新 · 重新載入（未儲存的修改會遺失）') : tx('Updated · Reload', '已更新 · 重新載入')}</button><span class="cb-note">${shareNote()}</span>${platformSwitch(r, path)}<span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
-<script>(()=>{let l='en';try{if(localStorage.getItem('casebook-lang')==='zh')l='zh'}catch(e){}
-window.CASEBOOK=Object.assign(${JSON.stringify({ pages: links, current })},{lang:l});
+  return `${barCss}<nav class="cb-tabs" aria-label="Spec Agent v2 pages"><a class="cb-home" href="/?prod=${encodeURIComponent(r.feature.split('/')[0])}&amp;plat=${encodeURIComponent(r.platform)}">${tx('All features', '全部功能')}</a><b>${esc(r.feature)}</b><span class="cb-sep"></span>${defs.map(d => tabHtml(d, r, current)).join('')}${atLink(r)}<button type="button" class="cb-upd" hidden>${current === 'review' ? tx('Files changed · Reload (unsaved edits are lost)', '檔案已更新 · 重新載入（未儲存的修改會遺失）') : tx('Updated · Reload', '已更新 · 重新載入')}</button><span class="cb-note">${shareNote()}</span>${platformSwitch(r, path)}<span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
+<script>(()=>{let l='en';try{if(localStorage.getItem('spec-agent-v2-lang')==='zh')l='zh'}catch(e){}
+window.SPEC_AGENT_V2=Object.assign(${JSON.stringify({ pages: links, current })},{lang:l});
 const n=document.currentScript.previousElementSibling,b=getComputedStyle(document.body),t=parseFloat(b.paddingTop)||0;
 // the pages pad their bodies differently: pull the bar over that padding so it spans the window the same way on each
 n.style.margin=\`\${-t}px -\${b.paddingRight} \${t?18:0}px -\${b.paddingLeft}\`;
 const show=v=>{n.querySelectorAll('[data-zh]').forEach(e=>e.textContent=e.dataset[v]);n.querySelectorAll('.cb-lang button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l===v)))};
 show(l);
 // live updates: on a newer /__stamp the page asks __check whether what it shows changed, and only then a page that set
-// CASEBOOK.onData (every page but Cases) gets the new data and redraws in place inside CASEBOOK.quiet(), where each
+// SPEC_AGENT_V2.onData (every page but Cases) gets the new data and redraws in place inside SPEC_AGENT_V2.quiet(), where each
 // innerHTML write becomes a patch of only the nodes that differ (filters, open items, scroll, focus and loaded images
 // stay; SVG is drawn as before); Cases (unsaved edits) shows the Reload button. New page code (a
 // scripts change) shows the button too, and reloads a hidden tab other than Cases.
 // this table's place on the navigation page: Recent, and the tab it opens on
-try{const k='casebook-seen',m=JSON.parse(localStorage.getItem(k)||'{}');m[${JSON.stringify(base(r))}]={path:${JSON.stringify(path)},at:Date.now()};localStorage.setItem(k,JSON.stringify(m))}catch(e){}
-const C=CASEBOOK,u=n.querySelector('.cb-upd'),cur=${JSON.stringify(current)},F=${JSON.stringify(r.feature)};let d0=${stampOf(r.feature)},c0=${codeStamp},v=${JSON.stringify(version)},gone=${gone},busy=0,again=0,later=0,stale=0;u.onclick=()=>location.reload();
+try{const k='spec-agent-v2-seen',m=JSON.parse(localStorage.getItem(k)||'{}');m[${JSON.stringify(base(r))}]={path:${JSON.stringify(path)},at:Date.now()};localStorage.setItem(k,JSON.stringify(m))}catch(e){}
+const C=SPEC_AGENT_V2,u=n.querySelector('.cb-upd'),cur=${JSON.stringify(current)},F=${JSON.stringify(r.feature)};let d0=${stampOf(r.feature)},c0=${codeStamp},v=${JSON.stringify(version)},gone=${gone},busy=0,again=0,later=0,stale=0;u.onclick=()=>location.reload();
 const H=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML'),XH='http://www.w3.org/1999/xhtml';
 const same=(o,m)=>o.nodeType===m.nodeType&&(o.nodeType!==1||o.tagName===m.tagName&&o.id===m.id);
 const sync=(a,b)=>{let i=0;for(const m of [...b.childNodes]){const o=a.childNodes[i];
@@ -297,17 +355,17 @@ addEventListener('visibilitychange',async()=>{if(document.hidden)return;if(stale
 // also reads /__stamp once, for what it missed meanwhile (user, 2026-11-09: pages had to be left and entered again).
 // A tab put to sleep while still waiting for the lock leaves the queue too (abort), so the lock never goes to a tab
 // that cannot open the connection; freeze and resume are fired at document.
-if(navigator.locks&&window.BroadcastChannel){const bc=new BroadcastChannel('casebook-stamps');bc.onmessage=e=>got(e.data);let es=null,free=null,wait=null;
-  const hold=()=>{if(free||wait)return;const ac=new AbortController();wait=ac;navigator.locks.request('casebook-events',{signal:ac.signal},()=>new Promise(r=>{wait=null;free=()=>{free=null;es&&es.close();es=null;r()};es=new EventSource('/__events');es.onmessage=e=>{const s=JSON.parse(e.data);bc.postMessage(s);got(s)}})).catch(()=>{if(wait===ac)wait=null})};
+if(navigator.locks&&window.BroadcastChannel){const bc=new BroadcastChannel('spec-agent-v2-stamps');bc.onmessage=e=>got(e.data);let es=null,free=null,wait=null;
+  const hold=()=>{if(free||wait)return;const ac=new AbortController();wait=ac;navigator.locks.request('spec-agent-v2-events',{signal:ac.signal},()=>new Promise(r=>{wait=null;free=()=>{free=null;es&&es.close();es=null;r()};es=new EventSource('/__events');es.onmessage=e=>{const s=JSON.parse(e.data);bc.postMessage(s);got(s)}})).catch(()=>{if(wait===ac)wait=null})};
   const drop=()=>{if(wait){wait.abort();wait=null}free&&free()};
   addEventListener('pagehide',drop);document.addEventListener('freeze',drop);addEventListener('pageshow',e=>{if(e.persisted)hold()});document.addEventListener('resume',hold);hold()}
 else setInterval(async()=>{let s;try{s=await(await fetch('/__stamp',{cache:'no-store'})).json()}catch(e){return}got(s)},3000);
-n.querySelectorAll('.cb-lang button').forEach(x=>x.onclick=()=>{const v=x.dataset.l;if(v===CASEBOOK.lang)return;CASEBOOK.lang=v;try{localStorage.setItem('casebook-lang',v)}catch(e){}show(v);dispatchEvent(new CustomEvent('casebook-lang',{detail:v}))});})();</script>`;
+n.querySelectorAll('.cb-lang button').forEach(x=>x.onclick=()=>{const v=x.dataset.l;if(v===SPEC_AGENT_V2.lang)return;SPEC_AGENT_V2.lang=v;try{localStorage.setItem('spec-agent-v2-lang',v)}catch(e){}show(v);dispatchEvent(new CustomEvent('spec-agent-v2-lang',{detail:v}))});})();</script>`;
 };
 // What a page shows, for __check: its data.json (pages that redraw in place) or its HTML (the others), less the build time
 const versionOf = (text: string) => createHash('sha1').update(text.replace(/"(built_at|generated)":"[^"]*"/g, '')).digest('hex').slice(0, 16);
 const fetchChild = (c: Child, path: string) => new Promise<{ status: number; body: string }>((ok, fail) => {
-  const r = request({ host: '127.0.0.1', port: c.port, path, headers: { 'x-casebook-stamp': String(stampOf(c.ref.feature)) } }, up => {
+  const r = request({ host: '127.0.0.1', port: c.port, path, headers: { 'x-spec-agent-v2-stamp': String(stampOf(c.ref.feature)) } }, up => {
     const c: Buffer[] = []; up.on('data', x => c.push(x)); up.on('end', () => ok({ status: up.statusCode ?? 0, body: Buffer.concat(c).toString('utf8') }));
   });
   r.on('error', fail); r.end();
@@ -322,12 +380,12 @@ const check = (c: Child, data: boolean, fresh: boolean) => {
   checks.set(key, { stamp, job }); job.catch(() => checks.delete(key));
   return job;
 };
-const notAvailable = (c: Child, r: Ref) => `<!doctype html><meta charset="utf-8"><title>${esc(c.def.label)}</title><body style="margin:0;font:15px system-ui;background:#f4f5f7">${tabBar(r, c.def.id, '', true)}<p style="padding:24px;max-width:80ch">${esc(c.error ?? 'Not available.')}</p></body>`;
+const notAvailable = (c: Child, r: Ref) => `<!doctype html><meta charset="utf-8"><title>${esc(c.def.label)}</title><body style="margin:0;font:var(--fs-md, 15px) system-ui;background:#f4f5f7">${tabBar(r, c.def.id, '', true)}<p style="padding:24px;max-width:80ch">${esc(c.error ?? 'Not available.')}</p></body>`;
 // The navigation page. Its data is a few small files per table, read when it is asked for.
 // `local`: this computer may mark a table as in regression (AT) from the page (POST /regression)
 const refreshing = new Map<string, Promise<Awaited<ReturnType<typeof refreshBugs>>>>();
 const atRefreshing = new Map<string, Promise<Awaited<ReturnType<typeof refreshAt>>>>();
-const boardsData = (local = false) => { const products = listBoards(); return { products, local, refreshing: [...refreshing.keys()], atRefreshing: [...atRefreshing.keys()], trPending: trPending(), live: live().length, idleMinutes: IDLE_MS / 60_000 }; };
+const boardsData = (local = false) => { const products = listBoards(); return { products, summaries: allSummaries(products), local, refreshing: [...refreshing.keys()], atRefreshing: [...atRefreshing.keys()], trPending: trPending(), live: live().length, idleMinutes: IDLE_MS / 60_000 }; };
 const loginPage = (next: string, error = '') => withShared(readFileSync(script('login-page.tpl'), 'utf8')).replace('__NEXT__', () => esc(next)).replace('__HIDE__', error ? '' : ' hidden').replace('__ERROR__', () => esc(error));
 const boardsPage = (local: boolean) => withShared(readFileSync(script('boards-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
   .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(boardsData(local)).replace(/</g, '\\u003c'));
@@ -342,6 +400,35 @@ async function saveRegression(req: import('node:http').IncomingMessage, res: imp
     const state = 'state' in body ? (body.state === 'at' || body.state === 'na' ? body.state : null) : body.on ? 'at' : null;
     setRegression(String(body.feature), String(body.platform), state, { note: String(body.note ?? '').slice(0, 200) });
     json(200, boardsData(true));
+  } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
+}
+// 「Skip」 on a roadmap item with no table (user, 2026-12-08): the feature gets no cases, it is tested and filed by
+// hand, and the To do summaries leave it out (lib/skipped.ts). From this computer only, like the AT mark.
+async function saveSkipped(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
+  const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
+  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can mark a roadmap item as skipped.' }); return; }
+  let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
+  try {
+    const body = JSON.parse(raw);
+    setSkipped(String(body.product ?? ''), String(body.platform ?? ''), String(body.title ?? ''), !!body.on, { note: String(body.note ?? '') });
+    json(200, boardsData(true));
+  } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
+}
+
+// The 「To do」 tab (user, 2026-12-07): anyone who reached the page may comment under the summary, delete a
+// comment of their own browser (this computer: any) and ask for a new summary; the summary itself is written by an
+// agent with scripts/summary.ts (lib/summary.ts).
+async function summaryPost(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, what: 'comment' | 'ask' | 'step') {
+  const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
+  let raw = ''; for await (const c of req) { raw += c; if (raw.length > 12_000) break; }
+  try {
+    const body = JSON.parse(raw), product = String(body.product ?? ''), platform = String(body.platform ?? ''), local = isLocal(req.socket.remoteAddress);
+    let extra = {};
+    if (what === 'ask') askUpdate(product, platform, body.by);
+    else if (what === 'step') markStep(product, platform, body.key, body.mark, body.by);
+    else if (body.delete) { const { k, ...gone } = deleteComment(product, platform, String(body.delete), body.token, local); extra = { deleted: gone }; }
+    else extra = { added: addComment(product, platform, body).id };
+    json(200, { ...boardsData(local), ...extra });
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
@@ -399,22 +486,73 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
-// The Settings page (user, 2026-11-17): this computer's settings (lib/settings.ts), linked only from the navigation
-// page's top bar so the table pages stay uncrowded. Other computers see it read-only; saving is local, like Save.
-const settingsData = (local: boolean) => ({ ...readSettings(), now: seatAt() ?? null, presets: SEAT_PRESETS, local, file: settingsFile() });
-const settingsPage = (local: boolean) => withShared(readFileSync(script('settings-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
-  .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(settingsData(local)).replace(/</g, '\\u003c'));
-async function saveSeat(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
-  const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
-  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can change its settings.' }); return; }
+// The Dashboard's 「Crashes & known bugs」 tab (user, 2026-12-10), right of Regression (AT): the crash rates an agent
+// read from iDelphiva and saved (lib/crash.ts) and the product's open eBugs read from eCL (lib/known-bugs.ts), for
+// one product and platform. Fetched when the tab is opened, not with every view of the Dashboard (a product's known
+// bugs are a few hundred rows).
+const liveData = (product: string, platform: string, week = '') => ({ product, platform, crash: crashView(product, platform), ecl_product: eclProduct(product, platform), known: knownBugs(product, platform, week) });
+// The Dashboard's 「Released versions」 tab (user, 2026-12-11; lib/quality.ts): the versions' bugs before and after
+// their GM, the KPI lights and the open-bug trend, from every bug of the product read from eCL; read again with the
+// Monday snapshot, and once when the tab is first opened with nothing read. Why an escaped bug was missed is set
+// from this computer only, like the AT mark, and kept in the product's library folder.
+const qualityData = (product: string, platform: string) => qualityView(product, platform);
+async function escapeTag(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
+  const json = (status: number, body: unknown) => sendText(req, res, status, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(body));
+  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can say why a bug was missed.' }); return; }
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
-  let body: any; try { body = JSON.parse(raw); } catch { json(400, { error: 'Bad request.' }); return; }
   try {
-    const { entry, marked } = setSeat(Number(body.seat), LIBRARY, String(body.note ?? '').slice(0, 200));
-    const root = join(import.meta.dirname, '..');
-    json(200, { entry, marked: marked.map(m => relative(root, m).split(sep).join('/')), data: settingsData(true) });
+    const b = JSON.parse(raw), product = String(b.product ?? ''), platform = String(b.platform ?? '');
+    setTag(product, platform, String(b.code ?? ''), { reason: String(b.reason ?? ''), table: String(b.table ?? ''), by: 'Dashboard' });
+    json(200, qualityData(product, platform));
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
+
+// The eBug report's weekly snapshot (user, 2026-12-11): every Monday from 08:00 Taipei, as the team's report runs, one
+// read of eCL per product and platform, one after the other; checked every 10 minutes, so a server started later in
+// the week takes the snapshot then. Reading only. Nothing on the page asks eCL: there is no refresh button.
+let snapshotting = false;
+async function weeklySnapshots() {
+  if (snapshotting || !eclToken()) return; snapshotting = true;
+  try { for (const { product, platform } of snapshotTargets()) if (weekDue(product, platform)) { await refreshQuality(product, platform).catch(() => {}); const r = await refreshKnownBugs(product, platform); console.log(`eBug snapshot ${product} ${platform}: ${r.error ? `not read (${r.error})` : `${r.bugs.length} bugs, ${r.week}`}`); } }
+  catch (e) { console.log(`eBug snapshot: ${(e as Error).message}`); } finally { snapshotting = false; }
+}
+setTimeout(weeklySnapshots, 20_000).unref(); setInterval(weeklySnapshots, 10 * 60_000).unref();
+
+// The AT pages of a table (user, 2026-12-01): its converted checklist, how far it covers the chosen cases, and its
+// automated results (scripts/at-page.tpl). A page set of its own at /<feature>/<platform>/at/, apart from the agentic
+// Cases / Progress / Results / Coverage / Design; read from the table's at/<platform>/<feature>/ folder on every view, no process of its own.
+function atData(ref: Ref, local: boolean) {
+  const dir = atDir(ref.feature, ref.platform), j = (f: string) => { try { return JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { return null; } };
+  const m = readManifest(ref.feature, ref.platform), reading = atReading(ref.feature, ref.platform);
+  const cases: Record<string, { section: string; priority: string; action: string }> = {};
+  try { for (const r of readRecords(readFileSync(join(tableDir(ref.feature, ref.platform), 'cases.csv'), 'utf8'))) if (r.ID) cases[r.ID] = { section: r.Section, priority: r.Priority, action: r.Action.split('\n')[0].slice(0, 160) }; } catch {}
+  return { feature: ref.feature, platform: ref.platform, title: m?.title ?? ref.feature.split('/')[1], table_version: m?.version ?? null, dir: `library/${ref.feature}/${ref.platform}/at`,
+    flow: j('flow.json'), selection: j('selection.json'), conversion: j('conversion.json'), cases, at: readRegression(ref.feature)[ref.platform] ?? null,
+    job: atLinkOf(ref.feature, ref.platform) ?? null, result: reading?.result ?? null, result_error: reading?.error ?? null,
+    tests: atTestsOf(j('flow.json'), reading?.tests, reading?.result), tests_error: reading?.tests_error ?? null, bugs: atBugFigures(reading?.bugs, reading?.result), local };
+}
+// The latest launch's tests on the checklist (user, 2026-12-04): Test_<section>::test_NNN is step NNN of the section
+// whose title gives that class name (lib/at-convert.ts className); a test of no section (code not made by the
+// at-conversion skill) keeps k = -1 and its own names. Read only for the launch the result counts.
+function atTestsOf(flow: { classes?: { title: string }[] } | null, t: AtTests | undefined, r: AtResult | null | undefined) {
+  if (!t || !r?.launch || t.launch !== r.launch.id) return null;
+  const cls = new Map((flow?.classes ?? []).map((c, k) => [className(c.title), k]));
+  return { launch: r.launch, items: t.items.map(x => { const k = cls.get(x.c) ?? -1, m = /^test_(\d+)$/.exec(x.n);
+    return { ...x, k, i: k >= 0 && m ? Number(m[1]) - 1 : -1 }; }), logs_capped: !!t.logs_capped };
+}
+const atPage = (ref: Ref, local: boolean) => withShared(readFileSync(script('at-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
+  .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(atData(ref, local)).replace(/</g, '\\u003c'));
+
+// The Settings page (user, 2026-11-17): this computer's settings (lib/settings.ts), linked only from the navigation
+// page's top bar so the table pages stay uncrowded. The seat is a fixed fact, not a setting (user, 2026-12-10: 6.25× only).
+const settingsData = (local: boolean) => ({ seat: SEAT, local });
+// Settings › Rules and knowledge (user, 2026-12-08): what the agent is told (the rules for every session, the team
+// preferences by kind of work, each product's own rules, which files each skill reads per platform) and what it knows
+// (the domain knowledge of every scope), read from the repo on every view (lib/rules.ts). It changes nothing.
+const rulesPage = () => withShared(readFileSync(script('rules-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
+  .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(rulesData()).replace(/</g, '\\u003c'));
+const settingsPage = (local: boolean) => withShared(readFileSync(script('settings-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
+  .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(settingsData(local)).replace(/</g, '\\u003c'));
 
 // HTML, JSON and other text go out gzipped to a browser that takes it (a page is ~100 KB; it matters over --lan);
 // images are compressed already and the event stream must not be buffered
@@ -427,8 +565,8 @@ function sendText(req: import('node:http').IncomingMessage, res: import('node:ht
 }
 const html200 = (res: import('node:http').ServerResponse, status: number) => res.writeHead(status, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
 const notFound = (req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, what: string) => sendText(req, res, 404, { 'content-type': 'text/html; charset=utf-8' },
-  `<!doctype html><meta charset="utf-8"><title>Not found</title><body style="font:15px system-ui;padding:24px"><p>${esc(what)}</p><p><a href="/">All features</a></p></body>`);
-const BOARD = /^\/([a-z0-9-]+\/[a-z0-9-]+)\/(ios|android|web)(?:\/draft\/([\w.-]+))?(?:\/([a-z]+)(\/.*)?|\/)?$/;
+  `<!doctype html><meta charset="utf-8"><title>Not found</title><body style="font:var(--fs-md, 15px) system-ui;padding:24px"><p>${esc(what)}</p><p><a href="/">All features</a></p></body>`);
+const BOARD = new RegExp(`^/([a-z0-9-]+/[a-z0-9-]+)/(${PLATFORM_RE})(?:/draft/([\\w.-]+))?(?:/([a-z]+)(/.*)?|/)?$`);
 // Other computers sign in with the passcode; everything but the sign-in itself waits behind it. Local requests skip it.
 async function signIn(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const who = String(req.socket.remoteAddress);
@@ -440,7 +578,7 @@ async function signIn(req: import('node:http').IncomingMessage, res: import('nod
   res.writeHead(303, { location: next, 'set-cookie': `${COOKIE}=${session}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${30 * 86_400}` }); res.end();
 }
 // One failed request must not take the pages down for everyone: a file read mid-write ends in an error page
-const failed = (res: import('node:http').ServerResponse, e: any) => { console.error(e); if (!res.headersSent) res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' }); res.end(`Casebook pages: ${e?.message ?? e}. Reload to try again.`); };
+const failed = (res: import('node:http').ServerResponse, e: any) => { console.error(e); if (!res.headersSent) res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' }); res.end(`Spec Agent v2 pages: ${e?.message ?? e}. Reload to try again.`); };
 const server = createServer((req, res) => { handle(req, res).catch(e => failed(res, e)); });
 async function handle(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const url = req.url ?? '/';
@@ -456,7 +594,19 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   if (url === '/' || url.startsWith('/?')) { sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, boardsPage(isLocal(req.socket.remoteAddress))); return; }
   if (url === '/boards.json') { sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(boardsData(isLocal(req.socket.remoteAddress)))); return; }
   if (url === '/regression' && req.method === 'POST') { await saveRegression(req, res); return; }
+  if (url === '/skipped' && req.method === 'POST') { await saveSkipped(req, res); return; }
   if (url === '/ebugs/refresh' && req.method === 'POST') { await refreshEbugs(req, res); return; }
+  if (url.startsWith('/quality.json')) { const u = new URL(url, 'http://x'), pr = u.searchParams.get('prod') ?? '', pl = u.searchParams.get('plat') ?? '';
+    if (!/^[a-z0-9-]+$/.test(pr) || !(PLATFORMS as readonly string[]).includes(pl)) { sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify({ error: 'No such product or platform.' })); return; }
+    if (!qualityStore(pr, pl) && eclProduct(pr, pl) && eclToken()) await refreshQuality(pr, pl).catch(() => {});   // nothing read yet: read once now
+    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(qualityData(pr, pl))); return; }
+  if (url === '/escapes/tag' && req.method === 'POST') { await escapeTag(req, res); return; }
+  if (url.startsWith('/live.json')) { const u = new URL(url, 'http://x'), pr = u.searchParams.get('prod') ?? '', pl = u.searchParams.get('plat') ?? '';
+    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(/^[a-z0-9-]+$/.test(pr) && (PLATFORMS as readonly string[]).includes(pl) ? (liveData(pr, pl, /^\d{4}W\d{2}$/.test(u.searchParams.get('week') ?? '') ? u.searchParams.get('week')! : '')) : { error: 'No such product or platform.' })); return; }
+  if (url === '/roadmap/refresh' && req.method === 'POST') { await reloadRoadmap(req, res); return; }
+  if (url === '/summary/comment' && req.method === 'POST') { await summaryPost(req, res, 'comment'); return; }
+  if (url === '/summary/ask' && req.method === 'POST') { await summaryPost(req, res, 'ask'); return; }
+  if (url === '/summary/step' && req.method === 'POST') { await summaryPost(req, res, 'step'); return; }
   if (url === '/at/source' && req.method === 'POST') { await saveAtSource(req, res); return; }
   if (url === '/at/refresh' && req.method === 'POST') { await refreshAtResults(req, res); return; }
   if (url === '/__stamp') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(stamps()); return; }
@@ -464,17 +614,17 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
     res.write(`retry: 3000\ndata: ${stamps()}\n\n`); listeners.add(res); req.on('close', () => listeners.delete(res)); return;
   }
-  // a second `pages.ts` asks whether this is a casebook server, and hands over the run plan it was given
+  // a second `pages.ts` asks whether this is a spec agent v2 server, and hands over the run plan it was given
   if (url.startsWith('/__hub')) {
     const q = new URL(url, 'http://x').searchParams, feature = q.get('feature'), platform = q.get('platform');
     if (feature && platform && isLocal(req.socket.remoteAddress)) {
       assertIds(feature, platform); plans.set(`${feature}|${platform}`, { md: q.get('plan') || undefined, draft: q.get('planDraft') || undefined });
       const c = children.get(`plan|${feature}|${platform}|`); if (c) stopChild(c);
     }
-    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ casebook: true, lan, live: live().map(c => c.key), ...(passcode && isLocal(req.socket.remoteAddress) ? { passcode } : {}) })); return;
+    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ spec_agent_v2: true, lan, live: live().map(c => c.key), ...(passcode && isLocal(req.socket.remoteAddress) ? { passcode } : {}) })); return;
   }
   if (url === '/settings' || url === '/settings/') { if (url === '/settings') { res.writeHead(301, { location: '/settings/' }); res.end(); return; } sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, settingsPage(isLocal(req.socket.remoteAddress))); return; }
-  if (url === '/settings/seat' && req.method === 'POST') { await saveSeat(req, res); return; }
+  if (url === '/settings/rules' || url === '/settings/rules/') { if (url === '/settings/rules') { res.writeHead(301, { location: '/settings/rules/' }); res.end(); return; } sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, rulesPage()); return; }
   if (url === '/favicon.ico') { res.writeHead(204); res.end(); return; }
   // old addresses, from before there was a table in the path (user, 2026-11-06); /review/ and /plan/ are older names
   const names: Record<string, string> = { review: 'cases', plan: 'progress' };
@@ -492,6 +642,11 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
     const draft = openDrafts(ref.feature, ref.platform).at(-1);
     if (!draft) { notFound(req, res, `No approved table or draft for ${ref.feature} / ${ref.platform}.`); return; }
     res.writeHead(302, { location: `${base({ ...ref, draft })}/${m[4] ?? 'cases'}${m[5] ?? '/'}` }); res.end(); return;
+  }
+  if (m[4] === 'at' && !ref.draft) {
+    // the AT results view keeps its filter and search in the query (?show=F&q=…)
+    if (!/^\/(|coverage\/|results\/)(\?[^#]*)?$/.test(m[5] ?? '')) { res.writeHead(302, { location: `${base(ref)}/at/` }); res.end(); return; }
+    sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, atPage(ref, isLocal(req.socket.remoteAddress))); return;
   }
   const path = names[m[4]] ?? m[4];
   if (m[4] !== path) { res.writeHead(301, { location: `${base(ref)}/${path}${m[5] ?? '/'}` }); res.end(); return; }
@@ -520,7 +675,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   // the restarted one instead of failing with 502 (Windows, user, 2026-11-09); a Save is never sent twice.
   const forward = (again: boolean): void => {
   const used = c.proc;
-  const fwd = request({ host: '127.0.0.1', port: c.port, path: m[5], method: req.method, headers: { ...req.headers, host: `127.0.0.1:${c.port}`, 'x-casebook-stamp': String(stampOf(ref.feature)) } }, up => {
+  const fwd = request({ host: '127.0.0.1', port: c.port, path: m[5], method: req.method, headers: { ...req.headers, host: `127.0.0.1:${c.port}`, 'x-spec-agent-v2-stamp': String(stampOf(ref.feature)) } }, up => {
     const html = /text\/html/.test(String(up.headers['content-type']));
     if (!html) {
       if (!gz(req) || !textType(up.headers['content-type']) || up.headers['content-encoding']) { res.writeHead(up.statusCode ?? 502, up.headers); up.pipe(res); return; }
@@ -561,7 +716,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
 const host = lan ? '0.0.0.0' : '127.0.0.1';
 server.on('error', (e: any) => { if (e.code === 'EADDRINUSE' && port < LAST_PORT) { port++; server.listen(port, host); } else throw e; });
 server.on('listening', () => {
-  console.log(`Casebook pages: http://127.0.0.1:${port}/  — Ctrl+C to stop`);
+  console.log(`Spec Agent v2 pages: http://127.0.0.1:${port}/  — Ctrl+C to stop`);
   if (cli) console.log(`  ${cli.feature} / ${cli.platform}: http://127.0.0.1:${port}${base(cli)}/cases/`);
   if (!lan) return;
   for (const l of lanLines(port)) console.log(l);

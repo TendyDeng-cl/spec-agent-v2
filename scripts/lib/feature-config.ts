@@ -80,10 +80,10 @@ export function figmaServer(feature: string, role: string): string {
   return own ?? (role === 'design' ? 'figma-design' : role === 'pm' || role === 'mx' ? 'figma-pm' : '(unknown: add the file to figma-frames.json files)');
 }
 export const productForRunDir = (runDir: string) => { const f = featureOfRunDir(runDir); return f ? loadProductConfig(f) : null; };
-// A required product value, else stop with what to set: the run folder's product.json or the CASEBOOK_<env> variable.
+// A required product value, else stop with what to set: the run folder's product.json or the SPEC_AGENT_V2_<env> variable.
 export function productValue(runDir: string, pick: (p: ProductConfig) => string | undefined, envName: string): string {
   const p = productForRunDir(runDir), v = p ? pick(p) : undefined;
   if (v) return v;
-  console.error(`No ${envName.toLowerCase().replace(/_/g, ' ')}: run inside library/<product>/<feature>/<platform>/runs/ with that value in library/<product>/product.json, or set CASEBOOK_${envName}.`);
+  console.error(`No ${envName.toLowerCase().replace(/_/g, ' ')}: run inside library/<product>/<feature>/<platform>/runs/ with that value in library/<product>/product.json, or set SPEC_AGENT_V2_${envName}.`);
   process.exit(2);
 }

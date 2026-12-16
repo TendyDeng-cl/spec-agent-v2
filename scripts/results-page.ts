@@ -79,6 +79,13 @@ function ebugIndex() {
           const [code, what = '', tcs = ''] = l.split('\t'); codes = [];
           if (!info.has(code)) info.set(code, { title: what.trim(), tags: '' });
           for (const tc of tcs.match(/TC-\d+/g) ?? []) for (const run of runs) add(run, tc, code, 'known');
+        } else if (!l.startsWith('#') && /—\s*[A-Z]{3}\d{6}[P-]\d{4}(\s*\/\s*[A-Z]{3}\d{6}[P-]\d{4})*\s*$/.test(l)) {
+          // the prose form: "<what the ticket covers> (TC-001, TC-082) — <code>[ / <code>]"
+          const at = l.lastIndexOf('—'), what = l.slice(0, at).trim(); codes = [];
+          for (const code of l.slice(at).match(/[A-Z]{3}\d{6}[P-]\d{4}/g) ?? []) {
+            if (!info.has(code)) info.set(code, { title: what.replace(/\s*\([^)]*TC-\d+[^)]*\)\s*$/, ''), tags: '' });
+            for (const tc of what.match(/TC-\d+/g) ?? []) for (const run of runs) add(run, tc, code, 'known');
+          }
         } else if (/^\s+(TC-\d+)/.test(l)) for (const c of codes) for (const run of runs) add(run, l.trim().match(/^TC-\d+/)![0], c, 'known');
         else if (!/^\s/.test(l)) codes = [];
       }
@@ -148,7 +155,8 @@ function latestOf(runs: any[], cases: Record<string, string>[]) {
   const list = [...best.values()].sort((a, b) => a.seg.localeCompare(b.seg, 'en', { numeric: true }) || a.id.localeCompare(b.id, 'en', { numeric: true }));
   const times = list.map(c => Date.parse(c.at)).filter(Boolean);
   return { id: LATEST, all: true, phase: '', build: '', report: false, first: times.length ? new Date(Math.min(...times)).toISOString() : '', last: times.length ? new Date(Math.max(...times)).toISOString() : '',
-    n: list.length, runs: new Set(list.map(c => c.from)).size, tally: Object.fromEntries([...new Set(list.map(c => c.result))].map(x => [x, list.filter(c => c.result === x).length])),
+    // the runs the newest results come from, by name and newest first (「from R5」, not 「any of 1 run」; user, 2026-12-03)
+    n: list.length, runs: new Set(list.map(c => c.from)).size, from: runs.filter(r => list.some(c => c.from === r.id)).map(r => r.phase || r.id.replace(/^\d{4}-\d{2}-\d{2}-/, '').toUpperCase()), tally: Object.fromEntries([...new Set(list.map(c => c.result))].map(x => [x, list.filter(c => c.result === x).length])),
     ids: list.map(c => c.id), cases: list };
 }
 
@@ -165,7 +173,7 @@ if (serve) {
   const link = (abs: string) => `files/${encodeURI(relative(ROOT, abs).split('\\').join('/'))}`;
   let built: { stamp: string; data: ReturnType<typeof buildData> } | null = null;
   const dataFor = (req: import('node:http').IncomingMessage) => {
-    const stamp = String(req.headers['x-casebook-stamp'] ?? '');
+    const stamp = String(req.headers['x-spec-agent-v2-stamp'] ?? '');
     if (stamp && built?.stamp === stamp) return built.data;
     const data = buildData(link);
     if (stamp) built = { stamp, data };

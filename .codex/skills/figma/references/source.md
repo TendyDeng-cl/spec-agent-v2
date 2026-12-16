@@ -1,8 +1,21 @@
 # Figma source data in a few calls
 
+Contents:
+
+- *Two routes*: which route reads, and what both write
+  - *Default route: REST + one use_figma call*: token, steps 0–6 (list, fetch, extras, publish, images, commit), re-reads
+  - *use_figma-only route (on request)*: what it is and why it is cheaper than per-frame reads
+- *Before the first call* (use_figma-only route): session, saving returns verbatim, always shrink
+- *Steps* (use_figma-only route): 0 init, 1 list, 2 plan, 3 chunks and screenshots, 4 merge (hidden layers), 5 crop,
+  6 commit; re-reading later; incomplete boards
+- *What `out/` holds*: the node format, `screens.json`, `arrows.json`, `library.json`; what is not read
+- *When a call fails*: timeouts, a dropping chunk, cut returns, very large boards, quota
+
+Why a rule exists (the board or read that showed it) is in `../HISTORY.md`.
+
 ## Two routes (user, 2026-11-11)
 
-| Route | When | Calls for the 11 AI Mini Drama boards | Command |
+| Route | When | Calls measured on one 11-board feature | Command |
 |---|---|---|---|
 | **REST + one use_figma call** | **Default** | 2 REST (nodes, images) + 1 `use_figma` (+ `get_screenshot` only for a board REST cannot render 1:1) | `scripts/figma-rest.ts` |
 | **use_figma only** | When the user asks for it, or when this computer has no REST token | 196 `use_figma` + 11 `get_screenshot` (the first read; re-reads only touch changed boards) | `scripts/figma-source.ts` (*Steps*, below) |
@@ -11,21 +24,21 @@ Both write the same `out/` (same node format, same board fingerprints in `hashes
 other reader does not care which route read last. `source.json` names it: `design.ts` unpacks `rest/boards/*.gz` after a
 pull for the REST route, and merges `responses/` for the use_figma route (a feature with no `source.json` is
 use_figma only). A use_figma read older than the last REST read is not merged unless `merge design --mcp`.
-Measured 2026-11-11 (`library/pdr/ai-mini-drama/comparisons/2026-11-11_figma-rest-prototype.md`, local): all 11 board
+Measured 2026-11-11 on that feature (`../HISTORY.md`): all 11 board
 fingerprints equal, `screens.json` and `arrows.json` identical, the design check's `compare.json` identical; REST is
 also truer on hidden layers inside instances (real ids, exact boxes, where the plugin makes ids up and estimates).
 
 ### Default route: REST + one use_figma call
 
 Needs qa-dm's personal access token (README Setup 5): `FIGMA_TOKEN`, else the keychain item
-`com.cyberlink.figma-retrieval`, else `~/.casebook/figma-token`. CyberLink DC (where the Design files live) gives qa-dm
+`com.cyberlink.figma-retrieval`, else `~/.spec-agent-v2/figma-token`. CyberLink DC (where the Design files live) gives qa-dm
 a Dev seat: 15 REST file reads a minute. A Design file in a View-seat team gets only up to 20 a month: tell the user.
 All commands are `node scripts/figma-rest.ts <product>/<feature> [<set>] …`; replies go to files under
 `…/figma-source/design/rest/`, never into the conversation.
 
-0. A feature the casebook has not read: `figma-source.ts <feature> init <Design link>` first (records `files.design`).
+0. A feature the spec agent v2 has not read: `figma-source.ts <feature> init <Design link>` first (records `files.design`).
 1. **List** (1 REST call; on a re-read `fetch` does it first by itself, `--no-list` skips it): `list [page or section id]` writes the page's sections and boards into
-   `scope.json`. Pick the boards as on the other route (every Design board the casebook inventories included).
+   `scope.json`. Pick the boards as on the other route (every Design board the spec agent v2 inventories included).
 2. **Fetch** (1 REST call): `fetch [board ids…]` (default: the boards `scope.json` lists as read) gets every board's
    nodes with `geometry=paths` into `rest/nodes.json` (local, about 90 MB for 11 boards).
 3. **Extras** (1 `use_figma` call): `calls` writes `rest/calls/extras.js` and prints its description. Load the
@@ -44,19 +57,19 @@ All commands are `node scripts/figma-rest.ts <product>/<feature> [<set>] …`; r
    (`--no-extras` publishes without it: names, caps, radius and videos then stay unknown).
 5. **Images** (1 REST call, only when a board's shared image is not current): `images` renders those boards at 1 px =
    1 pt into the shared `extracted/figma/` files and lists them in `calls/todo.json`. A REST render is the node alone,
-   without the arrows and notes drawn over it (REQ-078), so a board the casebook keeps a current image of, cut from
+   without the arrows and notes drawn over it, so a board the spec agent v2 keeps a current image of, cut from
    what holds it (`box` in `shots.json`), is cropped from that image, never rendered again, unless this read found the
-   board changed (then the image predates the redraw and the board is rendered: 2026-11-12, batch-editing); a board with marks drawn
-   over it and no current image is left to the casebook's change check (`figma-check.ts` prints the re-capture), and
-   no render ever takes the name of such an image (2026-11-12, video-enhance: two boards lost their notes and arrows); a board Figma renders smaller
-   (very large boards: `main flow`, 9909 pt, came back 8388 px) is listed for `get_screenshot` on `figma-design`
+   board changed (then the image predates the redraw and the board is rendered: 2026-11-12); a board with marks drawn
+   over it and no current image is left to the spec agent v2's change check (`figma-check.ts` prints the re-capture), and
+   no render ever takes the name of such an image (2026-11-12); a board Figma renders smaller
+   (very large boards: one of 9909 pt came back 8388 px) is listed for `get_screenshot` on `figma-design`
    (`nodeId`, `maxDimension`; download to `save_to`). Then `node scripts/figma-source.ts <feature> [<set>] crop design`
    shrinks, records and crops them as on the other route.
 6. **Commit** `source.json`, `hashes.json`, `scope.json`, `rest/boards/`, `rest/extras.json` and new board images with
    `shots.json` (`rest/nodes.json`, `rest/out/`, `rest/calls/` and `out/` stay local).
 
 A re-read is steps 2–5 again: `fetch` lists the page first, so a board drawn on it since the last read is fetched too
-and one gone from it is left out (2026-11-13, batch-editing: board 231:4616 was missed without it), then one fetch
+and one gone from it is left out (2026-11-13), then one fetch
 for every board (it also tells which boards changed: `publish` prints them), one extras call, images only for changed
 boards. `images` records the image of a board with no screen or arrow itself (crop records the others), so it is not
 rendered again on the next read. `scripts/figma-rest-parity.ts` compares a REST `out/` with a
@@ -68,23 +81,21 @@ The rest of this file is that route. Use it when the user asks for it, or when n
 
 Part of the figma skill (`../SKILL.md`): the **source** branch. It reads the Design boards' full data once; the
 **conformance** branch (`conformance.md`) and anyone needing pixel-level Figma data (measuring a screen, design
-tokens) read its `out/` files instead of calling Figma again. Not for the casebook's control/arrow inventory (that
-is spec-casebook's `scripts/figma/inventory.js`, which also reads PM and MX).
+tokens) read its `out/` files instead of calling Figma again. Not for the spec agent v2's control/arrow inventory (that
+is spec-agent-v2's `scripts/figma/inventory.js`, which also reads PM and MX).
 
 `scripts/figma/source.js` runs inside Figma through `use_figma` and walks every node of a board, including the inside
 of component instances, so one call returns what `get_metadata` + `get_design_context` + `get_variable_defs` return per
 frame and per instance. Calls are sized by output bytes, not node count. `scripts/figma-source.ts` writes each call's
 code, checks the returns, merges them and crops the board images.
 
-Why it is cheaper: on AI Mini Drama the per-tool route queued 4,595 instance reads and still had no styling, because
-`get_design_context` on 8 of the 10 boards was too large and fell back to plain layout. Measured on board 1005_Chat
-(3946:68005, 2026-10-30): 5 calls (1 plan, 3 chunks, 1 screenshot; about 10 s of Figma time) against the per-tool
-route's 41 (38 `get_metadata`, 1 each of `get_design_context`, `get_variable_defs`, `get_screenshot`), with every
-node's styling (423 nodes against 243), the same sizes on every shared node, every colour and all 39 variable and
-style names the per-tool reads returned. Board main flow (2778:127318, 8,205 nodes,
-2026-11-02): 34 calls (1 plan, 31 chunks, 1 fix, 1 screenshot), with 408 repeated instances sent once (4,531 nodes
-sent); the per-tool route spent 4 calls there without any styling (`get_design_context` fell back to layout) and still
-had 959 instance reads queued. A re-read costs only the plan calls when nothing changed.
+Why it is cheaper than per-frame and per-instance reads (`get_metadata`, `get_design_context`, `get_variable_defs`):
+on a 10-board feature the per-tool route queued 4,595 instance reads and still had no styling, because
+`get_design_context` on 8 of the boards was too large and fell back to plain layout. On a 423-node board this route
+took 5 calls (1 plan, 3 chunks, 1 screenshot; about 10 s of Figma time) against the per-tool route's 41, with every
+node's styling, the same sizes on every shared node, every colour and every variable and style name the per-tool
+reads returned; on an 8,205-node board 34 calls, with 408 repeated instances sent once (the measurements are in
+`../HISTORY.md`). A re-read costs only the plan calls when nothing changed.
 
 ## Before the first call
 
@@ -108,28 +119,27 @@ All commands are `node scripts/figma-source.ts <product>/<feature> [<set>] …`;
 `figma-frames.json`. Files go to `specs/<set>/extracted/figma-source/design/`, board images to the shared
 `specs/<set>/extracted/figma/` (`../SKILL.md` › *One feature folder*).
 
-0. **A feature the casebook has not read** (no `figma-frames.json` with `files.design`): `init <Design Figma link>`
+0. **A feature the spec agent v2 has not read** (no `figma-frames.json` with `files.design`): `init <Design Figma link>`
    (with `?node-id=` of the page or section) records it in the newest spec set, starting one with no files if needed.
 
 1. **List** (1 call, never skipped): `calls list design [page or section id]`; save it with the others (`save design`), so merge
    writes it into `scope.json` with the boards read and every id a plan did not find. The return lists the page's sections, their boards and
    each board's instance count. Pick the boards the spec covers (skip superseded ones unless asked), and always every
-   Design board the casebook inventories (`figma-inventory-*.json` on the Design file): `merge` names one no plan
+   Design board the spec agent v2 inventories (`figma-inventory-*.json` on the Design file): `merge` names one no plan
    covers (`NOT READ`, exit 11) and the design check stops on it (`conformance.md` › *Plan*).
 2. **Plan** (1 call per 4 boards): `calls plan design <board, section or page ids…> [--per 4] [--budget 36000]`. Run
    every plan call **in one message** (parallel). The plan reads no styling (a full read of a big board in one call
    drops the connection): it fingerprints each board, finds the repeated instances and sizes the chunks from an
-   estimate (130 bytes per node plus its id, name and text, calibrated on board 3946:68005).
+   estimate (130 bytes per node plus its id, name and text, calibrated on a measured board).
 3. **Chunks and screenshots**: `calls chunks design [--all] [--scale 1]` writes `calls/todo.json`: a chunk call for
    every board whose fingerprint differs from `hashes.json` (every board with `--all`) and one screenshot per such
    board (`get_screenshot` with the given `nodeId` and `maxDimension`, the board's longest side × scale, so 1 image px
    = 1 Figma pt at scale 1), saved over the board's shared image. No screenshot for a board whose shared image is
-   current: `shots.json` gives it this fingerprint, or the casebook keeps it (its `hash` is the board's hash in
+   current: `shots.json` gives it this fingerprint, or the spec agent v2 keeps it (its `hash` is the board's hash in
    `figma-hashes.json`) and the board's fingerprint did not change since this read last saw it (a changed board gets a
-   new image unless one was taken at its new fingerprint). **Fewer calls (2026-11-05, phd/scrollable-collage: a page of
-   loose frames and labels asked for 302 calls):** boards whose whole read fits in half a chunk (loose labels, small
+   new image unless one was taken at its new fingerprint). **Fewer calls (2026-11-05: a page of loose frames and labels asked for 302 calls):** boards whose whole read fits in half a chunk (loose labels, small
    frames) share `chunk-batch-<n>` calls (`--batch <bytes>`, default 36000); a board with no component instance inside
-   (the list call's count) gets no hidden call; a board inside a current 1:1 image the casebook cut from a larger
+   (the list call's count) gets no hidden call; a board inside a current 1:1 image the spec agent v2 cut from a larger
    render (a page region in `shots.json` with a `box`) takes no screenshot and is cropped from that image
    (`covered_shots`); boards with the same name (light and dark copies) get their own image file. Up to 4 calls at once. With more than 4 chunk calls, hand them to parallel subagents, 4
    calls each, with this brief: "For each entry: read the `call` file, call `use_figma` on <server> with fileKey
@@ -149,9 +159,9 @@ All commands are `node scripts/figma-source.ts <product>/<feature> [<set>] …`;
    per-node reads, which had 387 such layers the walk lacked). Each board therefore gets `hidden-<board>_0` (in
    `todo.json` with its chunks, or named by merge): a small call (about 6 KB of code) that pairs every shown instance
    with its main component and returns the layers the instance hides, sending repeated ones once. A return with
-   `next` names the following call; merge writes it. AI Mini Drama took 18 such calls for 8,654 layers.
+   `next` names the following call; merge writes it. One 11-board feature took 18 such calls for 8,654 layers.
 5. **Crop**: `crop design` (python3 with Pillow). A new screenshot is shrunk to 256 colours and recorded in
-   `shots.json` with its fingerprint (`source_hash`) first, so the casebook's pages use it too. An image whose long
+   `shots.json` with its fingerprint (`source_hash`) first, so the spec agent v2's pages use it too. An image whose long
    side is not the size asked for (or the board's at 1 px = 1 pt), within 1 px, is reported and not cropped: take it
    again. It cuts each board image into `out/crops/<board>/<screen>.png`, plus
    `arrow-<arrow>.png` per arrow (its path with 80 pt around, at least 360 pt a side), and writes each arrow's `crop`
@@ -208,8 +218,7 @@ and `library.json` values come from those nodes; `modes` is set only on frames t
 - One chunk that keeps dropping while the rest of the board is read: do not re-plan the whole board. Copy its call
   file once per piece, changing only `TARGETS` (from, to, first and last node id) to boundaries a smaller-`--budget`
   plan of the same fingerprint gave, and name each `chunk-<board>_<from>`; merge accepts pieces that tile a planned
-  chunk exactly. Keep the smaller plan's return out of `responses/` (the newest plan per board wins). On 2811:89056
-  (2026-11-02) one 513-node chunk dropped every time; its pieces took 62 s, 66 s and 16 s.
+  chunk exactly. Keep the smaller plan's return out of `responses/` (the newest plan per board wins). On one board (2026-11-02) a 513-node chunk dropped every time; its pieces took 62 s, 66 s and 16 s.
 - A return over the host's tool output limit: lower `--budget` (the default keeps returns near 40 KB) and plan again.
   The host may cut a long return without an error: Codex keeps only the head and tail of a string over about 50,000
   characters (「…N chars truncated…」 in the middle), Claude Code stops at 25,000 tokens (「[OUTPUT TRUNCATED …]」).

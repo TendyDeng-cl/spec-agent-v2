@@ -2,14 +2,14 @@
 
 ## KP-007 A failed generation refunds its credits
 - kind: rule · platform: both · use: analysis, run, ebug · tags: credits, refund · authority: team
-- source: run.md step 8 (user, 2026-10-19); AIGC Watermark Android run 2026-11-17-r1-full O-7; AIGC Watermark Android run 2026-11-23-r2-changed O-7 · verified: 16.9.0 build 2611193 (2026-11-23)
+- source: run.md step 8 (user, 2026-10-19); AIGC Watermark Android run 2026-11-17-r1-full O-7; AIGC Watermark Android run 2026-11-23-r2-changed O-7; AIGC Watermark Android run 2026-12-01-r5-full O-8, O-19, O-22; Reel Creator Opus Android run 2026-12-09-r2-full O-10, O-11 (moderation failures refunded +36); AIGC Watermark iOS run 2026-12-09-r2-full O-3, O-25, O-26 (AI Art +6, Image / Text to Video +25, AI Anime Video +40 after ~3 h, inbox I-070, I-102, I-137) · verified: 17.0.0 build 2612041 (2026-12-10); iOS 16.8.6 build 190051 (2026-12-10)
 
 A failed item costs nothing net; a partial failure costs only the items that succeeded. A missing or wrong refund is
-a defect with its own eBug, even when the failure itself is already filed.
+a defect with its own eBug, even when the failure itself is already filed. A refund can arrive hours late (KP-174): read the ledger again before filing a missing one.
 
 ## KP-008 Reading the credits ledger
 - kind: howto · platform: both · use: run · tags: credits, refund, ledger
-- source: run.md step 8 (user, 2026-10-19); Video Enhance Android run 2026-11-10-r1-full O-16, O-17, O-25 · verified: 16.9.0 build 2611231 (2026-11-24)
+- source: run.md step 8 (user, 2026-10-19); Video Enhance Android run 2026-11-10-r1-full O-16, O-17, O-25; Reel Creator AI Transition Android run 2026-12-04-r1-full O-10b (Image To Video -25 from another device); AIGC Watermark iOS run 2026-12-09-r2-full (ledger reads after each segment); Reel Creator AI Transition Android run 2026-12-11-r2-full O-7, TC-084, TC-094 (ledger matched by time; the Free pill stayed 262 through a charge and refund) · verified: 17.0.0 build 2612101 (2026-12-11); iOS 16.8.6 build 190051 (2026-12-10)
 
 Mine › Credits › Details lists charge rows by tool (Text to Image / Text to Speech / AI Video Generator / Video
 Enhancer) with the platform (「PowerDirector (Android)」) and a refund row 「Generation failed, credits returned +N」.
@@ -19,7 +19,7 @@ screen is reopened, and the Pro tab can trail one charge behind the ledger (Andr
 
 ## KP-041 Daily free credits
 - kind: fact · platform: both · use: analysis, run · tags: credits, claim
-- source: exploration KB mine-page.md (2026-09-07 PDRM TestFlight, and 2026-09-29, 16.9.0 build 189315, Free); Android: Video Enhance run 2026-11-10-r1-full O-27 (offer seen, not claimed); Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-5 (inbox I-031) · verified: android 16.9.0 build 2611251 (2026-11-26)
+- source: exploration KB mine-page.md (2026-09-07 PDRM TestFlight, and 2026-09-29, 16.9.0 build 189315, Free); Android: Video Enhance run 2026-11-10-r1-full O-27 (offer seen, not claimed); Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-5 (inbox I-031); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-052); Reel Creator Opus Android run 2026-12-09-r2-full R2-a TC-008 (inbox I-109); Reel Creator Opus Android run 2026-12-10-r3-full O-1, TC-008 (inbox I-152); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-059 · verified: 17.0.0 build 2612101 (2026-12-11)
 
 My Credits carries 「Complimentary daily credits / Claim once every 24 hours / Claim」; a claim gives 5 credits
 (toast 「5 Credits Received · valid for 7 days」). Yet 「Expiring within 7 days」 stays 「0 credit」 after it
@@ -27,11 +27,16 @@ My Credits carries 「Complimentary daily credits / Claim once every 24 hours / 
 offer (16.9.0 build 2611091). On Android (Pro, Stage, Christmas credit page, 16.9.0 build 2611251) merely opening the
 credit page granted 3 credits with no tap: toast 「3 Credits Received」 「Daily free credits are valid for 7 days. Check
 back again tomorrow for more!」, 「Expiring within 7 days: 3 credits」. Each new phone day may add 3 more, so re-read the
-balance before a low-balance row.
+balance before a low-balance row. On a Pro account (2611301) My Credits › 「Claim」 did nothing visible.
+On a Free account (2612041) opening Mine › Credits or a tool's credit pill first shows 「Use credits to enjoy AI features
+/ 3 free credits are available daily…」 with 「Claim daily credits」 (+3, toast 「3 Credits Received」); My Credits then read
+0 (stale) while the pill read 3. After a `pm clear` the dialog offers 「Claim daily credits」 again although the
+account's claim for the day was already taken; the tap gives nothing, with no toast (log `getDailyBonusSuccess: 1,
+totalRemain: 0`), and My Credits reads 「Claimed」: the offer follows local app data, not the account (2612041).
 
 ## KP-067 Credits can read 「--」 or 0 right after a launch
 - kind: quirk · platform: android · use: run · tags: credits, billing, logs, launch
-- source: Video Enhance Android run 2026-11-10-r1-full O-1; AIGC Watermark Android run 2026-11-17-r1-full O-1, O-20 (seen without a purchase: corrected); AIGC Watermark Android run 2026-11-26-e1-entries O-4 (inbox I-012); Recent Task Model Info Android run 2026-11-30-mui O-7 · verified: 16.9.0 build 2611251 (2026-11-30)
+- source: Video Enhance Android run 2026-11-10-r1-full O-1; AIGC Watermark Android run 2026-11-17-r1-full O-1, O-20 (seen without a purchase: corrected); AIGC Watermark Android run 2026-11-26-e1-entries O-4 (inbox I-012); Recent Task Model Info Android run 2026-11-30-mui O-7; Reel Creator Opus Android run 2026-12-04-r1-full O-2, TC-055 / TC-057; Reel Creator AI Transition Android run 2026-12-04-r1-full O-8 (corrected: only CreativeReel fails); Reel Creator Opus Android run 2026-12-09-r2-full O-2, TC-007, TC-055, TC-064; Reel Creator Opus Android run 2026-12-10-r3-full O-4, TC-007, TC-055; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-007, TC-052 (pill 「--」 after an offline launch until a relaunch; corrected: CreativeReel generates on 2612101) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 At some launches (right after a Google Play purchase, but also after a plain relaunch or a `locale reset`),
 CreditSystemManager logs `getCreditRemain error, creditSystemUUID is null`, `refreshMemberToken error` and
@@ -40,10 +45,15 @@ CreditSystemManager logs `getCreditRemain error, creditSystemUUID is null`, `ref
 Video Kling 4.0 「Generate ◆ 25」 instead of ◆70 once; My Artwork's pill 「--」 after each MUI language launch, and the
 Image to Video Model row late, KP-146). A plain relaunch fixes it;
 relaunch before reading prices or the pill.
+An offline launch also leaves the pill at 「--」 after Wi-Fi returns (25 s, and leaving and reopening a tool) until a
+relaunch (2612041). `checkFeatureCredit … getCreditSystemFeatureListByFeature … JsonSyntaxException` is logged at every Reel Creator
+preview open and Generate (2612041, 2612101) and stops nothing by itself: every template family generates after it on
+2612101 (on 2612041 CreativeReel's 「An error has occurred」, DRA262612P0080, was a build defect, KP-189). Do not
+relaunch for that line.
 
 ## KP-070 Credit Details drops the current month after local midnight
 - kind: quirk · platform: android · use: run, ebug · tags: credits, ledger, date
-- source: Video Enhance Android run 2026-11-18-r2-full O-25, O-31; Video Enhance Android run 2026-11-24-r3-full O-17; Video Enhance Android run 2026-11-26-r4-full O-25 · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: Video Enhance Android run 2026-11-18-r2-full O-25, O-31; Video Enhance Android run 2026-11-24-r3-full O-17; Video Enhance Android run 2026-11-26-r4-full O-25; Video Enhance Android run 2026-12-01-r5-full O-17 · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Between local midnight (UTC+8) and the server's UTC date change, Mine › Credits › Details opened on the previous
 month's group with no current-month group, also after a relaunch, while logcat `getCreditHistory` listed the new
@@ -52,7 +62,7 @@ before filing.
 
 ## KP-071 Buying credits is followed by an offer and a backup dialog
 - kind: fact · platform: android · use: analysis, run · tags: credits, buy-more, dialog
-- source: Video Enhance Android run 2026-11-18-r2-full O-12; Video Enhance Android run 2026-11-24-r3-full O-5; Video Enhance Android run 2026-11-26-r4-full O-12 · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: Video Enhance Android run 2026-11-18-r2-full O-12; Video Enhance Android run 2026-11-24-r3-full O-5; Video Enhance Android run 2026-11-26-r4-full O-12; AIGC Watermark Android run 2026-12-01-r5-full O-20 (inbox I-048); Reel Creator Opus Android run 2026-12-04-r1-full R1-c (TC-055); Reel Creator Opus Android run 2026-12-09-r2-full R2-c – R2-f (nine 50-credit packs: a 200-credit offer, no backup dialog); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-060, TC-091 (inbox I-194) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 After a 500-credit test purchase the app offers another pack, which varies between purchases (「Want to get 50
 Credits, too?」 「NT$170.00」 on 2611091 and 2611251, 「Want to get 1000 Credits, too?」 「NT$2,010.00」 on 2611231), with
@@ -60,7 +70,10 @@ Credits, too?」 「NT$170.00」 on 2611091 and 2611251, 「Want to get 1000 Cre
 「Not now」 then opens 「Check Backup Protection」 over My Credits (「Back up now」, 「Later」, 「Don't show again」
 unticked). The pack page opens on a pre-selected server-set promotion: 「Annual Auto Pass Discount」 1000 +1000 NT$2490
 (「Continue with the best deal」) on 2611231, a 「BLACK FRIDAY SALE」 header with a countdown and 「Special Offer」 1000 +1000
-NT$2740 (「Get 2000 Credits for NT$2740」) on 2611251: tap the wanted pack tile first. None of this is in a feature spec; close both dialogs before the next step.
+NT$2740 (「Get 2000 Credits for NT$2740」) on 2611251: tap the wanted pack tile first. None of this is in a feature spec; close both dialogs before the next step. On 2611301 a 200 pack was followed by 「想同時取得「500 Credits」嗎？」 (暫時不要), then the same backup dialog.
+On 2612041 a 50 pack (pdrm_50_credit_paiduser) was followed by a 200-credit offer and, after declining it, no
+backup dialog: expect either. On 2612101 a 50 pack was followed by a 100-credit offer and a 200 pack by a 50-credit offer,
+each declined with 「暫時不要」, and no backup dialog came.
 
 ## KP-091 Credit prices seen on Android (Free, Stage)
 - kind: fact · platform: android · use: analysis, run · tags: credits, price
@@ -93,7 +106,7 @@ Reel's model shows.
 
 ## KP-135 Video generation prices on 2611251
 - kind: fact · platform: android · use: analysis, run · tags: credits, price, image-to-video, text-to-video, video-edit-by-chat
-- source: Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-024, I-027); AIGC Watermark Android run 2026-11-26-e1-entries O-3 (inbox I-009) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-024, I-027); AIGC Watermark Android run 2026-11-26-e1-entries O-3 (inbox I-009); AIGC Watermark Android run 2026-12-01-r5-full O-14 (Text to Video, inbox I-044) · verified: 16.9.0 build 2611251 (2026-11-26); Text to Video 2611301 (2026-12-02)
 
 Image to Video 5 s: Kling 4.0 70, Kling O3 25, Pixverse V6 20, Wan 3.0 50, Gemini Omni Flash 1.1 25, Happy Horse 1.1
 40, Seedance 2.5 150, Seedance 2.0 40, Veo 3.1 32, Vidu Q2 15, Wan 2.7 40; templates 15 or 25. Text to Video 9:16 5 s
@@ -108,3 +121,41 @@ On the real date 2026-11-26 Stage showed no Christmas or New Year theme, and Gen
 Black Friday dialog (purple card, 「Black Friday」 「SALE」, 「More Credits Needed!」, 「Grab Discount Now!」, ⓧ closes it
 with no charge). So a real-date run on Stage is not a "regular" baseline while another campaign is live. The dialog is
 not in the accessibility tree: read its texts from the screenshot. Version-bound; check the date's campaign first.
+
+## KP-168 Prices on 2611301 (Pro, Stage)
+- kind: fact · platform: android · use: analysis, run · tags: credits, price
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-14, O-18, O-21, O-22, O-26 (inbox I-044, I-047, I-048, I-049, I-051) · verified: 16.9.0 build 2611301 (2026-12-02)
+
+As KP-091 / KP-135: Text to Video Kling O3 5 s 1080p 30, Veo 3.1 4 s Fast 28, Seedance 2.0 5 s Fast 720p 40, Wan 2.7
+5 s 40 / 10 s 80 / 15 s 120 / 720p 25; Cinematic Reel 70 / 72 / 48; AI Anime Video 40; Text to Image 3; TTS 2. New
+readings: Image to Video Vidu Q2 5 s 15 / 8 s 24 / Pro 25, Seedance 2.5 150; Video Edit by Chat PixVerse V6 3 a second;
+Text to Image 2K 6; AI Art per style (6, Figure 2), as on the Launcher. AI Cartoon, AI Sketch, AI Voice Changer: free.
+
+## KP-173 The balance can change with no action of the run
+- kind: quirk · platform: android · use: run, ebug · tags: credits, giveaway, logs
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-28, O-29, O-33 (inbox I-052); Reel Creator Opus Android run 2026-12-04-r1-full R1-a, R1-c (156 → 87 → 39 with no charge by the run); Reel Creator AI Transition Android run 2026-12-04-r1-full O-10b (300 → 275, 「Image To Video -25」, inbox I-066) · verified: 17.0.0 build 2612041 (2026-12-07)
+
+A 40-credit `category=give_away, eventId=giveaway_monthly` bucket appeared (07:42) and vanished 11 min later with 35
+unspent; another +30 came with no matching action. The account is shared and Stage sweeps run (KP-174): match charges
+by time and `actionId`, never by balance difference (KP-008).
+
+## KP-174 Refunds can come from a server sweep hours later
+- kind: fact · platform: android · use: run, ebug · tags: credits, refund, ledger, logs
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-8, O-19, O-22 and its logs (ledger read at the wrap-up 2026-12-02) · verified: 16.9.0 build 2611301 (2026-12-02)
+
+A Character Motion Swap upload failure's 39 came back as `returned +39` ~3 h after the charge, and an abandoned AI Anime
+Video task's 40 as `returned +40` ~3 h later, while tool failures are usually returned within 15 s. A refund lands in
+the bonus bucket it came from: 35 of that 40 then expired with the test subscription's bonus (`category=refund,
+categoryWording=Expired`). Wait for the sweep before filing a missing refund (KP-007); AI Storytelling: KP-175.
+
+## KP-189 Reel Creator's three template families bill as three features
+- kind: fact · platform: android · use: analysis, run, ebug · tags: reel-creator, credits, price, ledger, models, stage
+- source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-8, O-9, O-10, TC-052, TC-088, TC-091 (inbox I-063); Reel Creator Opus KF-005; Reel Creator Opus Android run 2026-12-09-r2-full R2-c – R2-f (inbox I-129, I-135); Reel Creator Opus Android run 2026-12-10-r3-full R3-c – R3-e; Reel Creator AI Transition Android run 2026-12-11-r2-full O-5, TC-052, TC-054, TC-080, TC-084 – TC-094 (inbox I-191, I-193; corrected: CreativeReel generates on 2612101) · verified: 17.0.0 build 2612101 (2026-12-11)
+
+「Photos & Videos」 templates are credit feature CreativeReel (◆70), Cinematic ones AICinematicShorts (Kling O3 Pro 1080p,
+6 a second) and Transitions ones AITransition (Seedance 2.5 720p, 9 a second; ledger 「AI Transition -90」 for Travel
+Recap). None needs Pro. Prices are server values: record. On Stage 2612041 only CreativeReel failed at Generate (「An
+error has occurred」, DRA262612P0080); on 2612101 it generates (Memory Quest ◆70: 1080 × 1920 60.0 s with audio), though
+`checkFeatureCredit … JsonSyntaxException` is still logged at each Generate. Photo templates (2612041): One-Take Shot
+(Cinematic, 0:08) ◆48, Selfie Shake (Transitions, 0:04) ◆36, Snap & Sway (0:06) ◆54; Micro Cinema 1080 × 1920 8.04 s,
+Snap & Sway 720 × 1280 6.04 s, both with audio; the ledger names them 「Cinematic Reel Creator」 and 「AI Transition」.

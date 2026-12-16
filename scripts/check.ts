@@ -1,5 +1,5 @@
 // Validate a draft (or the approved table) before review.
-// Usage: node scripts/check.ts <product>/<feature> <ios|android> [--draft <id>]
+// Usage: node scripts/check.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>]
 // Besides the table itself it checks the analysis coverage (skill: "Coverage passes", "Standing inputs"):
 // - every Design flow arrow in specs/<set>/extracted/arrows.json has a requirement in requirements.md;
 // - a requirement is covered by a row's Spec Ref, or by "Walked by: TC-…" naming an active row;
@@ -16,11 +16,13 @@ import { CHANGES, COLUMNS, ROOT, arg, assertIds, draftsDir, featureDir, readMani
 import { parseCsv } from './lib/csv.ts';
 import { parseQuestions, readAnswers, readSettled } from './lib/questions.ts';
 import { linkBlocks } from './lib/links.ts';
-import { skillDiffs } from './lib/skills.ts';
+import { lintRegressions, skillDiffs, platformRegressions } from './lib/skills.ts';
 import { traceFreshness } from './lib/coverage.ts';
 import { KB_ID, applicable, knowledgeHash, loadKnowledge } from './lib/knowledge.ts';
+import { linkProblems } from './lib/roadmap-links.ts';
 
 const [feature, platform] = process.argv.slice(2);
+if (!feature || !platform) { console.error('Usage: node scripts/check.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>]'); process.exit(2); }
 assertIds(feature, platform);
 const draft = arg('draft');
 const dir = draft ? join(draftsDir(feature, platform), draft) : tableDir(feature, platform);
@@ -153,17 +155,7 @@ if (reqText && reqIds) {
     // PDF-only analysis (Reading the spec, "No Figma access"): the Figma reads are owed, not skipped
     const p: { since?: string; reason?: string; owed?: string[] } = JSON.parse(readFileSync(pendingPath, 'utf8'));
     warnings.push(`PDF-only analysis since ${p.since ?? '?'} (${p.reason ?? 'no Figma access'}): Figma reads owed: ${(p.owed ?? []).join(', ') || 'steps 8 and 10'} (figma-pending.json)`);
-    // One source for both platforms (SKILL.md step 0, 2026-11-11): the other table read this feature's Figma
-    // the web table has no twin: the website's Design is not the phone's (user, 2026-11-24)
-    const other = platform === 'ios' ? 'android' : platform === 'android' ? 'ios' : '';
-    const otherSet = other ? readManifest(feature, other)?.spec_folder : undefined;
-    const otherSpec = otherSet ? join(featureDir(feature), otherSet, 'spec-set.json') : '';
-    if (otherSet && otherSet !== specFolder && existsSync(otherSpec)) {
-      const o = JSON.parse(readFileSync(otherSpec, 'utf8'));
-      const folder = otherSet.replace(/^specs\//, '');
-      if ((o.figma_only || Object.values(o.figma ?? {}).some(Boolean)) && !reqText?.includes(folder))
-        warnings.push(`The ${other} table reads this feature's Figma (${otherSet}) while this one is PDF-only: read that set too and name it in requirements.md (Reading the spec, "No Figma access" › "Another table read Figma")`);
-    }
+    // The other platform's Figma is not read for this one: each platform is its own feature (SKILL.md step 0, 2026-12-08)
   } else if (figmaPath && existsSync(figmaPath)) {
     const frames: { label: string; read?: string }[] = JSON.parse(readFileSync(figmaPath, 'utf8')).frames ?? [];
     const unread = frames.filter(f => !f.read?.trim()).map(f => f.label);
@@ -360,6 +352,20 @@ if (draft && reqText) {
 
 const skillDrift = skillDiffs();
 if (skillDrift.length) warnings.push(`.codex/skills differs from .claude/skills (${skillDrift.length} file(s), e.g. ${skillDrift[0]}): run node scripts/sync-skills.ts`);
+// Product-neutral skills (user, 2026-12-01): a skill file gained product, feature or ticket mentions
+const skillSpecific = lintRegressions();
+// Platform-neutral shared references (user, 2026-12-08): a shared skill file gained one platform's tooling
+const skillPlatform = platformRegressions();
+if (skillPlatform.length) warnings.push(`${skillPlatform.length} shared skill file(s) hold more of one platform's tooling than their baseline (e.g. ${skillPlatform[0].file}): move it to the skill's -ios.md / -android.md file (node scripts/skill-lint.ts)`);
+if (skillSpecific.length) warnings.push(`${skillSpecific.length} skill file(s) name a product, feature or ticket beyond their baseline (e.g. ${skillSpecific[0].file}): move it to library/<product>/profile/ (node scripts/skill-lint.ts)`);
+
+// The table's link to the Kanban roadmap (user, 2026-12-09): a table the Dashboard cannot place, or places under the
+// wrong version, is reported on every check (lib/roadmap-links.ts; fix in the feature's release.json, then
+// node scripts/roadmap.ts <product> links). A draft of a table not saved yet has nothing to link.
+try {
+  for (const p of linkProblems(feature.split('/')[0], { feature, platform }))
+    warnings.push(`Roadmap link (${p.kind}): ${p.text}${p.suggest ? ` → release.json "${platform}": { "version": "${p.suggest.version}", "items": ${JSON.stringify(p.suggest.items)} }` : ''}`);
+} catch (e) { warnings.push(`Roadmap link not checked: ${(e as Error).message}`); }
 
 console.log(JSON.stringify({ table: csv, rows: rows.length, errors, warnings }, null, 2));
 process.exit(errors.length ? 1 : 0);

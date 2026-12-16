@@ -1,3 +1,6 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
 <title>__TITLE__</title>
 <!-- tab icon (run plan: phase bars), different on each page so the browser tabs are easy to tell apart -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23d9822b'/><path d='M7 9h11M11 16h14M7 23h8' stroke='%23fff' stroke-width='3.6' stroke-linecap='round'/></svg>">
@@ -8,25 +11,25 @@
 <style>
 /*__SHARED_CSS__*/
 /* Layout: a run sheet — summary strip, then phases as stacked ledgers whose segments are rows you can open to see their cases. */
-.actual { color: var(--muted); font-size: 0.85rem; margin-top: 4px; max-width: 46ch }
+.actual { color: var(--muted); font-size: var(--fs-sm); margin-top: 4px; max-width: 46ch }
 body { padding-block: 28px 56px }
 .wrap { display: grid; gap: 28px }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em }
-h1 { font-size: 1.9rem; font-weight: 750 }
-h2 { font-size: 1.25rem; font-weight: 650 }
-.eyebrow { font: 600 0.72rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted) }
-.meta { color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem }
+h1 { font-size: var(--fs-2xl); font-weight: 750 }
+h2 { font-size: var(--fs-lg); font-weight: 650 }
+.eyebrow { font: 600 var(--fs-xs)/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted) }
+.meta { color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-md) }
 .meta b { color: var(--ink); font-weight: 600 }
-.bar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--chip-bg) }
+.bar { display: flex; height: 12px; border-radius: var(--r-sm); overflow: hidden; background: var(--chip-bg) }
 .bar span { display: block; height: 100% }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 0.82rem var(--mono); color: var(--muted) }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font: var(--fs-sm) var(--mono); color: var(--muted) }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: var(--r-sm); margin-right: 6px; vertical-align: -1px }
 .num { font-variant-numeric: tabular-nums }
-.phase { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden }
+.phase { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden }
 .phase-head { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 16px; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--line) }
-.phase-id { font: 750 1.4rem var(--display); color: var(--accent) }
-.phase-note { grid-column: 2 / 4; color: var(--muted); font-size: 0.9rem; min-width: 0 }
-.state { font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 3px; background: var(--chip-bg); white-space: nowrap }
+.phase-id { font: 750 var(--fs-xl) var(--display); color: var(--accent) }
+.phase-note { grid-column: 2 / 4; color: var(--muted); font-size: var(--fs-md); min-width: 0 }
+.state { font: 600 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px; border-radius: var(--r-sm); background: var(--chip-bg); white-space: nowrap }
 .state.done { color: var(--pass) } .state.active { color: var(--accent) } .state.pending { color: var(--muted) }
 .state.hold { color: var(--hold) } .state.skip { color: var(--skip); text-decoration: line-through }
 .seg { border-top: 1px solid var(--line) }
@@ -35,33 +38,33 @@ h2 { font-size: 1.25rem; font-weight: 650 }
 .seg summary::-webkit-details-marker { display: none }
 .seg summary:hover { background: var(--chip-bg) }
 .seg summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
-.seg-id { font: 600 0.9rem var(--mono) }
+.seg-id { font: 600 var(--fs-md) var(--mono) }
 .seg-name { min-width: 0 }
-.seg-count { font: 0.82rem var(--mono); color: var(--muted); text-align: right }
+.seg-count { font: var(--fs-sm) var(--mono); color: var(--muted); text-align: right }
 .seg[open] summary { background: var(--chip-bg) }
 .cases { overflow-x: auto; padding: 4px 18px 14px }
-table { border-collapse: collapse; width: 100%; font-size: 0.88rem }
-th { text-align: left; font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line) }
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-md) }
+th { text-align: left; font: 600 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line) }
 td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top }
 td.id { font-family: var(--mono); white-space: nowrap }
 /* links to the same case on the other pages (scripts/pages.ts), and the case a link opened (#case=TC-012) */
-td.id .xl { display: flex; gap: 8px; font: 600 0.68rem var(--mono); margin-top: 2px }
+td.id .xl { display: flex; gap: 8px; font: 600 var(--fs-xs) var(--mono); margin-top: 2px }
 td.id .xl a { color: var(--accent); text-decoration: none } td.id .xl a:hover { text-decoration: underline }
 tr.focus td { background: var(--chip-bg) } tr.focus td.id { box-shadow: inset 3px 0 0 var(--accent) }
-.r { font: 600 0.72rem var(--mono); padding: 2px 6px; border-radius: 3px; white-space: nowrap; color: var(--panel) }
+.r { font: 600 var(--fs-xs) var(--mono); padding: 2px 6px; border-radius: var(--r-sm); white-space: nowrap; color: var(--panel) }
 .r.Pass { background: var(--pass) } .r.Fail { background: var(--fail) } .r.Blocked { background: var(--blocked) }
 .r.Inconclusive { background: var(--inc) } .r.Notrun { background: var(--notrun) }
-.flow { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 14px }
+.flow { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 18px; display: grid; gap: 14px }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; counter-reset: s }
-.step { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; font-size: 0.9rem; min-width: 0 }
-.step b { display: block; font: 650 0.95rem var(--display); margin-bottom: 2px }
-.step .who { font: 0.72rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em }
+.step { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; font-size: var(--fs-md); min-width: 0 }
+.step b { display: block; font: 650 var(--fs-md) var(--display); margin-bottom: 2px }
+.step .who { font: var(--fs-xs) var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px }
-.box { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; min-width: 0 }
-.box ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.9rem }
-.cp { font-size: 0.86rem; display: grid; gap: 10px; margin-top: 8px }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px 18px; min-width: 0 }
+.box ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: var(--fs-md) }
+.cp { font-size: var(--fs-sm); display: grid; gap: 10px; margin-top: 8px }
 .cp div { border-left: 3px solid var(--line); padding-left: 10px }
-.cp .t { font: 0.75rem var(--mono); color: var(--muted) }
+.cp .t { font: var(--fs-xs) var(--mono); color: var(--muted) }
 .usage .tbl { overflow-x: auto; margin-top: 10px }
 .usage td, .usage th { white-space: nowrap }
 .usage td.n, .usage th.n { text-align: right; font-variant-numeric: tabular-nums }
@@ -70,24 +73,24 @@ tr.focus td { background: var(--chip-bg) } tr.focus td.id { box-shadow: inset 3p
 .usage th.grp { text-align: center; border-bottom: 1px solid var(--line) }
 .usage td.est { color: var(--accent); font-weight: 600 }
 .usage td.acct, .usage th.acct { color: var(--muted) }
-.usage td.acct { font-size: 0.82rem }
+.usage td.acct { font-size: var(--fs-sm) }
 .usage th { white-space: normal; vertical-align: bottom }
 .usage td, .usage th { padding-inline: 6px }
-.usage .eq { display: block; font: 400 0.7rem var(--mono); color: var(--muted) }
-.usage tr.sub td { font-size: 0.8rem; color: var(--muted); padding-block: 3px }
+.usage .eq { display: block; font: 400 var(--fs-xs) var(--mono); color: var(--muted) }
+.usage tr.sub td { font-size: var(--fs-sm); color: var(--muted); padding-block: 3px }
 .usage tr.sub td:first-child { padding-left: 22px }
 .usage tr.sub td.est { color: var(--accent); font-weight: 400 }
 .usage tr.round td { border-top: 2px solid var(--line) }
 .usage.nosegs tr.sub { display: none }
-.usage .tools { font-size: 0.85rem }
+.usage .tools { font-size: var(--fs-sm) }
 #usage-box.nosegs.single .tbl { display: none }
 .ufoot .how { margin: 0; flex: 1 1 260px; min-width: 0 }
 details.whyd > summary { cursor: pointer; list-style-position: inside }
 details.whyd > summary h3 { display: inline-flex }
-.usage .tools button { font: 600 0.75rem var(--mono); color: var(--accent); background: var(--chip-bg); border: 1px solid var(--line); border-radius: 3px; padding: 3px 8px; cursor: pointer }
-.usage .notes { color: var(--muted); font-size: 0.85rem; margin: 10px 0 0; display: grid; gap: 4px }
-.stats { display: block; font: 0.74rem var(--mono); color: var(--muted); margin-top: 3px }
-code { font: 0.85em var(--mono); background: var(--chip-bg); padding: 1px 4px; border-radius: 3px }
+.usage .tools button { font: 600 var(--fs-xs) var(--mono); color: var(--accent); background: var(--chip-bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 3px 8px; cursor: pointer }
+.usage .notes { color: var(--muted); font-size: var(--fs-sm); margin: 10px 0 0; display: grid; gap: 4px }
+.stats { display: block; font: var(--fs-xs) var(--mono); color: var(--muted); margin-top: 3px }
+code { font: 0.85em var(--mono); background: var(--chip-bg); padding: 1px 4px; border-radius: var(--r-sm) }
 @media (max-width: 720px) {
   .two { grid-template-columns: 1fr }
   .seg summary { grid-template-columns: 3.6rem minmax(0, 1fr) auto; }
@@ -98,31 +101,31 @@ code { font: 0.85em var(--mono); background: var(--chip-bg); padding: 1px 4px; b
 }
 .why-lead { margin: 6px 0 0; max-width: 80ch }
 .why-cats { display: grid; gap: 18px; margin-top: 14px }
-.why-cat h3 { font-size: 1rem; font-weight: 650; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap }
-.why-cat h3 .n { font: 600 0.8rem var(--mono); color: var(--blocked) }
-.why-cat .clears { color: var(--muted); font-size: 0.86rem; margin: 2px 0 0 }
-.why-cat ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.9rem }
+.why-cat h3 { font-size: var(--fs-md); font-weight: 650; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap }
+.why-cat h3 .n { font: 600 var(--fs-sm) var(--mono); color: var(--blocked) }
+.why-cat .clears { color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 0 }
+.why-cat ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: var(--fs-md) }
 .why-cat li { border-left: 3px solid var(--blocked); padding-left: 10px; min-width: 0 }
 .why-cat li b { font-weight: 600 }
-.why-cat .detail { color: var(--muted); font-size: 0.85rem }
-.why-cat .ids { font: 0.8rem/1.6 var(--mono); overflow-wrap: anywhere }
+.why-cat .detail { color: var(--muted); font-size: var(--fs-sm) }
+.why-cat .ids { font: var(--fs-sm)/1.6 var(--mono); overflow-wrap: anywhere }
 .why-cat .ids a { color: inherit }
-.why-cat .case { display: block; font-size: 0.85rem }
-.why-cat .tag { font: 600 0.68rem var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--hold); background: var(--chip-bg); padding: 1px 6px; border-radius: 3px }
-.why-row { display: block; font-size: 0.82rem; color: var(--blocked); font-weight: 600; margin-top: 4px }
-.run-name { font-size: 15px; color: var(--muted) }
-.how { margin-top: 4px } .how summary { cursor: pointer; font-size: 13.5px; color: var(--muted) } .how .notes { margin-top: 8px }
+.why-cat .case { display: block; font-size: var(--fs-sm) }
+.why-cat .tag { font: 600 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--hold); background: var(--chip-bg); padding: 1px 6px; border-radius: var(--r-sm) }
+.why-row { display: block; font-size: var(--fs-sm); color: var(--blocked); font-weight: 600; margin-top: 4px }
+.run-name { font-size: var(--fs-md); color: var(--muted) }
+.how { margin-top: 4px } .how summary { cursor: pointer; font-size: var(--fs-sm); color: var(--muted) } .how .notes { margin-top: 8px }
 .history { display: grid; gap: 14px; margin-top: 18px; padding-top: 18px; border-top: 2px solid var(--line) }
 .hist-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap }
-details.hist > summary { cursor: pointer; font-size: 13.5px; color: var(--muted); padding: 10px 18px }
+details.hist > summary { cursor: pointer; font-size: var(--fs-sm); color: var(--muted); padding: 10px 18px }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
-.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--panel) }
-.lang button { font: 600 0.85rem var(--body); border: 0; background: transparent; color: var(--ink); padding: 5px 14px; cursor: pointer }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-pill); overflow: hidden; background: var(--panel) }
+.lang button { font: 600 var(--fs-sm) var(--body); border: 0; background: transparent; color: var(--ink); padding: 5px 14px; cursor: pointer }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
 .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
-.runpick { font: 600 0.82rem var(--mono); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; margin-right: 6px; max-width: 100%; vertical-align: 1px }
+.runpick { font: 600 var(--fs-sm) var(--mono); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 3px 6px; margin-right: 6px; max-width: 100%; vertical-align: 1px }
 .runpick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
-.run-links { font-size: 0.85rem }
+.run-links { font-size: var(--fs-sm) }
 .run-links a { color: var(--accent); white-space: nowrap }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
 </style>
@@ -187,7 +190,7 @@ const LIVE = __LIVE__;
 // Language: English or 中文 for everything the page writes itself; run data (actions, notes, results text, log) stays
 // as written in the files. The choice is remembered per browser (served by pages.ts: the tab bar's switch).
 let LANG = 'en';
-if (window.CASEBOOK) LANG = window.CASEBOOK.lang; else try { if (localStorage.getItem('plan-lang') === 'zh') LANG = 'zh'; } catch (e) {}
+if (window.SPEC_AGENT_V2) LANG = window.SPEC_AGENT_V2.lang; else try { if (localStorage.getItem('plan-lang') === 'zh') LANG = 'zh'; } catch (e) {}
 const tx = (en, zh) => LANG === 'zh' ? zh : en;
 const RES = ['Pass', 'Fail', 'Blocked', 'Inconclusive', 'Not run'];
 const RES_ZH = { 'Pass': '通過', 'Fail': '失敗', 'Blocked': '受阻', 'Inconclusive': '無法判定', 'Not run': '未執行' };
@@ -196,8 +199,8 @@ const STATE_ZH = { 'Skipped this round': '本輪略過', 'Deferred': '延後', '
 const stateName = s => tx(s, STATE_ZH[s] ?? s);
 const COLOR = { 'Pass': 'var(--pass)', 'Fail': 'var(--fail)', 'Blocked': 'var(--blocked)', 'Inconclusive': 'var(--inc)', 'Not run': 'var(--notrun)' };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-// the other pages, when scripts/pages.ts serves this one (window.CASEBOOK); none for the static plan.html
-const PAGES = window.CASEBOOK?.pages ?? {};
+// the other pages, when scripts/pages.ts serves this one (window.SPEC_AGENT_V2); none for the static plan.html
+const PAGES = window.SPEC_AGENT_V2?.pages ?? {};
 const xlinks = id => (PAGES.review || PAGES.coverage || PAGES.results) ? `<div class="xl">${PAGES.review ? `<a href="${esc(PAGES.review)}#${encodeURIComponent(id)}">${tx('cases', '案例')} →</a>` : ''}${PAGES.results ? `<a href="${esc(PAGES.results)}#case=${encodeURIComponent(id)}">${tx('results', '結果')} →</a>` : ''}${PAGES.coverage ? `<a href="${esc(PAGES.coverage)}#case=${encodeURIComponent(id)}">${tx('coverage', '覆蓋率')} →</a>` : ''}</div>` : '';
 let focusCase = '';
 // The run shown at the top: ?run=<phase id> (the run switcher, or Results' 「progress of this run」 link), else the
@@ -214,13 +217,14 @@ const tokAll = u => u.input + u.cacheWrite + u.cacheRead + u.output;
 const num = n => n.toLocaleString('en-US');
 const tokTitle = u => tx(`${u.messages} msgs · input ${num(u.input)} · cache write ${num(u.cacheWrite)} · cache read ${num(u.cacheRead)} · output ${num(u.output)}`,
   `${u.messages} 則訊息 · 輸入 ${num(u.input)} · 快取寫入 ${num(u.cacheWrite)} · 快取讀取 ${num(u.cacheRead)} · 輸出 ${num(u.output)}`);
-const pct = (v, approx, none = tx('no readings', '無讀數')) => v == null ? `<span class="none">${none}</span>` : `${approx ? '≈' : ''}${Math.round(v)}%`;
-// Seat label "<seat>, <note>": the part after ", " is shown small.
-const seatLabel = s => !s ? '' : (s.seats.length ? s.seats.map(m => m === 1 ? 'Pro 1×' : `${m}× Pro`).join(' + ') : tx('seat unknown', '席位不明')) + (s.readings ? '' : `, ${tx('no readings', '無讀數')}`);
+const pct = (v, approx, none = tx('no readings', '無讀數')) => v == null ? `<span class="none">${none}</span>` : `${approx ? '≈' : ''}${cbPct(v)}`;
+// "no readings" as a small note in a row's first cell (the Seat column carried it until 2026-12-10).
+const noRead = s => s && !s.readings ? `<span class="eq">${tx('no readings', '無讀數')}</span>` : '';
 const fmtP = v => v < 9.95 ? `${v.toFixed(1)}%` : `${Math.round(v)}%`;
-// "= N% of an N× seat" for rows that ran on one non-Pro seat (6.25× in round 2, 1.25× from round 3).
-const seatEq = (v, s) => { const m = s && s.seats && s.seats.length === 1 && s.seats[0] !== 1 ? s.seats[0] : null; return m && v != null ? `<span class="eq">${tx(`= ${fmtP(v / m)} of ${m}× seat`, `= ${m}× 席位的 ${fmtP(v / m)}`)}</span>` : ''; };
-const statLine = s => s ? `<span class="stats num">${s.wall > s.test + 60000 ? `${tx('wall', '總時長')} ${hm(s.wall)} · ` : ''}${tx('test', '測試')} ${hm(s.test)}${s.idle ? ` · ${tx('idle', '閒置')} ${hm(s.idle)}` : ''} · <span title="${esc(tokTitle(s.tokens))}">${tok(tokAll(s.tokens))} tokens</span>${s.est5 != null ? ` · ${tx('est. 5-hour', '估計 5 小時')} ${fmtP(s.est5)}${s.estW != null ? ` · ${tx('weekly', '每週')} ~${fmtP(s.estW)}` : ''} ${tx('of 1× Pro', '（1× Pro）')}` : ''}${s.fiveHour != null ? ` · ${tx('account total (shared)', '帳號合計（共用）')} ${pct(s.fiveHour, s.approx)} / ${pct(s.weekly, s.approx)}` : ''}</span>` : '';
+// Every usage figure is a share of a 6.25× seat and nothing else (page-shared.js.tpl CB_SEAT; user 2026-12-10): the
+// stored values (plan-% × the reading's proMultiplier) are divided by CB_SEAT wherever one is shown, notes included.
+const seat5 = v => fmtP(v / CB_SEAT);
+const statLine = s => s ? `<span class="stats num">${s.wall > s.test + 60000 ? `${tx('wall', '總時長')} ${hm(s.wall)} · ` : ''}${tx('test', '測試')} ${hm(s.test)}${s.idle ? ` · ${tx('idle', '閒置')} ${hm(s.idle)}` : ''} · <span title="${esc(tokTitle(s.tokens))}">${tok(tokAll(s.tokens))} tokens</span>${s.est5 != null ? ` · ${tx('est. 5-hour', '估計 5 小時')} ${fmtP(s.est5 / CB_SEAT)}${s.estW != null ? ` · ${tx('weekly', '每週')} ~${fmtP(s.estW / CB_SEAT)}` : ''}` : ''}${s.fiveHour != null ? ` · ${tx('account total (shared)', '帳號合計（共用）')} ${pct(s.fiveHour / CB_SEAT, s.approx)} / ${pct(s.weekly == null ? s.weekly : s.weekly / CB_SEAT, s.approx)}` : ''}${s.est5 != null || s.fiveHour != null ? ` ${tx(`of a ${CB_SEAT}× seat`, `（${CB_SEAT}× 席位）`)}` : ''}</span>` : '';
 const segBtnText = btn => { const shown = !btn.closest('.usage').classList.contains('nosegs'); btn.textContent = shown ? tx('Hide segments', '隱藏區段') : tx('Show segments', '顯示區段'); };
 function toggleSegs(btn) { const u = btn.closest('.usage'); u.classList.toggle('nosegs'); btn.setAttribute('aria-pressed', String(!u.classList.contains('nosegs'))); segBtnText(btn); }
 const utc = s => esc(cbWhen(s));
@@ -230,32 +234,32 @@ function renderUsage(tableId, subset, totalLabel, emptyText) {
   if (!ps.length) { document.getElementById(tableId).innerHTML = `<tbody><tr><td class="none">${esc(emptyText)}</td></tr></tbody>`; }
   const z = { wall: 0, test: 0, idle: 0, gaps: 0, tokens: { input: 0, cacheWrite: 0, cacheRead: 0, output: 0, messages: 0 } };
   for (const p of ps) { for (const k of ['wall', 'test', 'idle', 'gaps']) z[k] += p.stats[k]; for (const k in z.tokens) z.tokens[k] += p.stats.tokens[k]; }
-  const estCells = (s, eq = true) => `<td class="n est">${s.est5 == null ? `<span class="none">${s.noTokens ? `<span title="${esc(tx('No messages in this run folder\'s tokens.jsonl yet: the computer that ran it has to build this page and commit the file', '此執行資料夾的 tokens.jsonl 尚無訊息：需由執行它的電腦建置此頁並 commit 該檔'))}">${tx('no token data yet', '尚無 token 資料')}</span>` : tx('no calibration', '未校準')}</span>` : fmtP(s.est5) + (eq ? seatEq(s.est5, s) : '')}</td><td class="n est">${s.estW == null ? '<span class="none">—</span>' : '~' + fmtP(s.estW) + (eq ? seatEq(s.estW, s) : '')}</td>`;
-  const acctCells = (h5, wk, approx) => `<td class="n acct">${pct(h5, approx, '—')}</td><td class="n acct">${pct(wk, approx, '—')}</td>`;
+  const estCells = s => `<td class="n est">${s.est5 == null ? `<span class="none">${s.noTokens ? `<span title="${esc(tx('No messages in this run folder\'s tokens.jsonl yet: the computer that ran it has to build this page and commit the file', '此執行資料夾的 tokens.jsonl 尚無訊息：需由執行它的電腦建置此頁並 commit 該檔'))}">${tx('no token data yet', '尚無 token 資料')}</span>` : tx('no calibration', '未校準')}</span>` : fmtP(s.est5 / CB_SEAT)}</td><td class="n est">${s.estW == null ? '<span class="none">—</span>' : '~' + fmtP(s.estW / CB_SEAT)}</td>`;
+  const acctCells = (h5, wk, approx) => `<td class="n acct">${pct(h5 == null ? h5 : h5 / CB_SEAT, approx, '—')}</td><td class="n acct">${pct(wk == null ? wk : wk / CB_SEAT, approx, '—')}</td>`;
   const gaps = n => tx(`${n} gap${n > 1 ? 's' : ''}`, `${n} 段閒置`);
-  const row = (label, seat, s, cls = '') => `<tr class="${cls}"><td>${label}</td><td>${esc(seat.split(', ')[0])}${seat.includes(', ') ? `<span class="eq">${esc(seat.split(', ').slice(1).join(', '))}</span>` : ''}</td><td class="n">${hm(s.wall)}</td><td class="n">${hm(s.test)}</td><td class="n">${hm(s.idle)}${s.gaps ? `<span class="eq">${gaps(s.gaps)}</span>` : ''}</td><td class="n" title="${esc(tokTitle(s.tokens))}">${tok(tokAll(s.tokens))}${s.wt != null ? `<span class="eq">${tx('wtd', '加權')} ${tok(s.wt)}</span>` : ''}</td>`;
-  const sub = (label, s) => s ? row(label, '', s, 'sub') + estCells(s, false) + acctCells(s.fiveHour, s.weekly, s.approx) + '</tr>' : '';
+  const row = (label, note, s, cls = '') => `<tr class="${cls}"><td>${label}${note}</td><td class="n">${hm(s.wall)}</td><td class="n">${hm(s.test)}</td><td class="n">${hm(s.idle)}${s.gaps ? `<span class="eq">${gaps(s.gaps)}</span>` : ''}</td><td class="n" title="${esc(tokTitle(s.tokens))}">${tok(tokAll(s.tokens))}${s.wt != null ? `<span class="eq">${tx('wtd', '加權')} ${tok(s.wt)}</span>` : ''}</td>`;
+  const sub = (label, s) => s ? row(label, '', s, 'sub') + estCells(s) + acctCells(s.fiveHour, s.weekly, s.approx) + '</tr>' : '';
   const span = s => `<span class="eq">${esc(cbSpan(s.from, s.to, LANG))}</span>`;
   const ids = new Set(ps.map(p => p.id));
   const rounds = (U.rounds || []).map(r => ({ ...r, phases: r.phases.filter(id => ids.has(id)) })).filter(r => r.phases.length);
   const allRounds = U.rounds || [];
   const sum = k => ps.some(p => p.stats[k] != null) ? ps.reduce((a, p) => a + (p.stats[k] ?? 0), 0) : null;
   const body = rounds.map(r => r.phases.map(id => { const p = ps.find(x => x.id === id);
-      return row(`<b>${esc(p.id)}</b> ${span(p.stats)}`, seatLabel(p.stats), p.stats) + estCells(p.stats) + acctCells(p.stats.fiveHour, p.stats.weekly, p.stats.approx) + '</tr>'
+      return row(`<b>${esc(p.id)}</b> ${span(p.stats)}`, noRead(p.stats), p.stats) + estCells(p.stats) + acctCells(p.stats.fiveHour, p.stats.weekly, p.stats.approx) + '</tr>'
         + p.segments.map(s => sub(`<span title="${esc(tx(s.name, s.name_zh || s.name))}">${esc(s.id)}</span>`, s.stats)).join('') + sub(tx('wrap-up', '收尾'), p.wrapUp); }).join('')
-    + (r.phases.length > 1 ? row(`${tx(`Round ${r.n} total`, `第 ${r.n} 輪合計`)} <span class="eq">${esc(r.phases.join(' + '))}</span>`, seatLabel(r), r, 'tot round') + estCells(r) + acctCells(r.readings ? r.fiveHour : null, r.readings ? r.weekly : null, r.approx) + '</tr>' : '')).join('');
-  const outside = U.outside5 || U.outsideW ? `<tr><td>${tx('Outside any run', '執行以外')}</td><td></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n est">—</td><td class="n est">—</td>${acctCells(U.outside5, U.outsideW, U.approx)}</tr>` : '';
+    + (r.phases.length > 1 ? row(`${tx(`Round ${r.n} total`, `第 ${r.n} 輪合計`)} <span class="eq">${esc(r.phases.join(' + '))}</span>`, noRead(r), r, 'tot round') + estCells(r) + acctCells(r.readings ? r.fiveHour : null, r.readings ? r.weekly : null, r.approx) + '</tr>' : '')).join('');
+  const outside = U.outside5 || U.outsideW ? `<tr><td>${tx('Outside any run', '執行以外')}</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n est">—</td><td class="n est">—</td>${acctCells(U.outside5, U.outsideW, U.approx)}</tr>` : '';
   const acctTitle = tx("Snapshot increments during the run's active time, including other users of the account", '執行期間帳號用量快照的增加量，包含帳號的其他使用者');
-  if (ps.length) document.getElementById(tableId).innerHTML = `<thead><tr><th>${tx('Phase', '階段')}</th><th>${tx('Seat', '席位')}</th><th class="n">${tx('Wall', '總時長')}</th><th class="n">${tx('Test', '測試')}</th><th class="n" title="${tx('Gaps over 15 minutes', '超過 15 分鐘的間隔')}">${tx('Idle', '閒置')}</th><th class="n">${tx('Tokens', 'Token')}</th><th class="n" title="${tx('Weighted tokens × the calibrated rate, % of 1× Pro', '加權 token × 校準後的比率（1× Pro 的 %）')}">${tx('Est. 5-hour', '估計 5 小時')}</th><th class="n" title="${tx('5-hour estimate × the weekly ÷ 5-hour ratio, % of 1× Pro', '5 小時估計 × 每週 ÷ 5 小時比（1× Pro 的 %）')}">${tx('Est. weekly', '估計每週')}</th><th class="n acct" title="${acctTitle}">${tx('Acct 5-hour', '帳號 5 小時')}</th><th class="n acct" title="${acctTitle}">${tx('Acct weekly', '帳號每週')}</th></tr></thead><tbody>` +
+  if (ps.length) document.getElementById(tableId).innerHTML = `<thead><tr><th>${tx('Phase', '階段')}</th><th class="n">${tx('Wall', '總時長')}</th><th class="n">${tx('Test', '測試')}</th><th class="n" title="${tx('Gaps over 15 minutes', '超過 15 分鐘的間隔')}">${tx('Idle', '閒置')}</th><th class="n">${tx('Tokens', 'Token')}</th><th class="n" title="${tx('Weighted tokens × the calibrated rate, % of a 6.25× seat', '加權 token × 校準後的比率，6.25× 席位的 %')}">${tx('Est. 5-hour (6.25×)', '估計 5 小時（6.25×）')}</th><th class="n" title="${tx('5-hour estimate × the weekly ÷ 5-hour ratio, % of a 6.25× seat', '5 小時估計 × 每週 ÷ 5 小時比，6.25× 席位的 %')}">${tx('Est. weekly (6.25×)', '估計每週（6.25×）')}</th><th class="n acct" title="${acctTitle}">${tx('Acct 5-hour (6.25×)', '帳號 5 小時（6.25×）')}</th><th class="n acct" title="${acctTitle}">${tx('Acct weekly (6.25×)', '帳號每週（6.25×）')}</th></tr></thead><tbody>` +
     body + outside +
-    (ps.length > 1 ? row(esc(totalLabel), '', { ...z, wt: sum('wt') }, 'tot round') + estCells(ps.every(p => p.stats.noTokens) ? { est5: null, estW: null, noTokens: true, seats: [] } : { est5: sum('est5'), estW: sum('estW'), seats: [] }) + acctCells(sum('fiveHour'), sum('weekly'), ps.some(p => p.stats.approx)) + '</tr>' : '') + '</tbody>';
+    (ps.length > 1 ? row(esc(totalLabel), '', { ...z, wt: sum('wt') }, 'tot round') + estCells(ps.every(p => p.stats.noTokens) ? { est5: null, estW: null, noTokens: true } : { est5: sum('est5'), estW: sum('estW') }) + acctCells(sum('fiveHour'), sum('weekly'), ps.some(p => p.stats.approx)) + '</tr>' : '') + '</tbody>';
   if (tableId !== 'usage') return;
-  const box = document.getElementById('usage-box'), one = [...new Set(ps.flatMap(p => p.stats.seats ?? []))];
+  const box = document.getElementById('usage-box');
   box.classList.toggle('single', ps.length <= 1);
-  document.getElementById('usage-when').textContent = ps.length ? `${ps.map(p => p.id).join(' + ')} · ${cbSpan(ps[0].stats.from, ps.at(-1).stats.to, LANG)}${one.length ? ` · ${one.map(m => `${m}× Pro`).join(' + ')}` : ''}` : '';
+  document.getElementById('usage-when').textContent = ps.length ? `${ps.map(p => p.id).join(' + ')} · ${cbSpan(ps[0].stats.from, ps.at(-1).stats.to, LANG)}` : '';
   const anyAcct = k => ps.some(p => p.stats[k] != null) ? sum(k) : null;
   document.getElementById('usage-strip').innerHTML = ps.length ? cbUsageTiles({ ...z, tokens: tokAll(z.tokens), tokensTitle: tokTitle(z.tokens), wt: sum('wt'), est5: sum('est5'), estW: sum('estW'), noTokens: ps.every(p => p.stats.noTokens),
-    seat: one.length === 1 ? one[0] : null, acct5: anyAcct('fiveHour'), acctW: anyAcct('weekly'), approx: ps.some(p => p.stats.approx), out5: U.outside5, outW: U.outsideW, outLabel: tx('outside any run', '執行以外') }, LANG) : `<span class="unone">${esc(emptyText)}</span>`;
+    acct5: anyAcct('fiveHour'), acctW: anyAcct('weekly'), approx: ps.some(p => p.stats.approx), out5: U.outside5, outW: U.outsideW, outLabel: tx('outside any run', '執行以外') }, LANG) : `<span class="unone">${esc(emptyText)}</span>`;
   const L = U.latest, w = U.weights;
   const opm = t => t.messages ? t.output / t.messages : 0;
   const basisRound = C ? allRounds.find(r => r.phases.includes(C.basis)) : null;
@@ -264,29 +268,29 @@ function renderUsage(tableId, subset, totalLabel, emptyText) {
     const per = r.phases.map(id => { const p = DATA.phases.find(x => x.id === id); return `${esc(id)} ${Math.round(opm(p.stats.tokens))}`; }).join(', ');
     const extra = C.rate != null ? Math.max(0, opm(basisRound.tokens) - opm(r.tokens)) * r.tokens.messages * w.output * C.rate : 0;
     const o = Math.round(opm(r.tokens)), ob = Math.round(opm(basisRound.tokens)), b = esc(C.basis), m = num(r.tokens.messages);
-    return tx(`<span><b>Output may be under-recorded.</b> Round ${r.n} transcripts record ${o} output tokens per message (${per}; ${m} messages) against ${ob} in ${b}. If round ${r.n}'s output was really nearer ${b}'s, its estimate is too low: at ${ob} per message it would be about ${Math.round(extra)} points higher (5-hour, 1× Pro).</span>`,
-      `<span><b>輸出可能記錄偏低。</b>第 ${r.n} 輪的對話紀錄每則訊息 ${o} 個輸出 token（${per}；${m} 則訊息），${b} 則是 ${ob}。若第 ${r.n} 輪的輸出其實接近 ${b}，它的估計就偏低：以每則 ${ob} 計算約再高 ${Math.round(extra)} 個百分點（5 小時，1× Pro）。</span>`);
+    return tx(`<span><b>Output may be under-recorded.</b> Round ${r.n} transcripts record ${o} output tokens per message (${per}; ${m} messages) against ${ob} in ${b}. If round ${r.n}'s output was really nearer ${b}'s, its estimate is too low: at ${ob} per message it would be about ${(extra / CB_SEAT).toFixed(1)} points higher (5-hour, of a ${CB_SEAT}× seat).</span>`,
+      `<span><b>輸出可能記錄偏低。</b>第 ${r.n} 輪的對話紀錄每則訊息 ${o} 個輸出 token（${per}；${m} 則訊息），${b} 則是 ${ob}。若第 ${r.n} 輪的輸出其實接近 ${b}，它的估計就偏低：以每則 ${ob} 計算約再高 ${(extra / CB_SEAT).toFixed(1)} 個百分點（5 小時，${CB_SEAT}× 席位）。</span>`);
   }).join('') : '';
   const WB = C && C.weekBasis;
-  const rateStr = C && C.rate != null ? (C.rate * 1e6).toFixed(2) : '?';
+  const rateStr = C && C.rate != null ? (C.rate * 1e6 / CB_SEAT).toFixed(2) : '?';   // % of a 6.25× seat's 5-hour window per million weighted tokens
   const ratio = C && C.weekRatio != null ? C.weekRatio.toFixed(3) : '?';
-  const notes = !C ? [tx(`<span><b>No calibration.</b> Add <code>runs/usage-calibration.json</code> (<code>{ "basis": "P1", "fiveHourPct": 300, "seat": 1, "source": "…", "weekPerFiveHour": null }</code>) to show the token-rate estimate.</span>`,
-      `<span><b>尚未校準。</b>加入 <code>runs/usage-calibration.json</code>（<code>{ "basis": "P1", "fiveHourPct": 300, "seat": 1, "source": "…", "weekPerFiveHour": null }</code>）即可顯示依 token 率的估計。</span>`)] : [
-    tx(`<span><b>Est. from token rate (the main figure).</b> Calibration (<code>runs/usage-calibration.json</code>): ${esc(C.source || '?')} = ${C.fiveHourPct * (C.seat || 1)}% of a 1× Pro 5-hour window for ${esc(C.basis)}'s ${tok(C.basisWt)} weighted tokens, so the rate is ${rateStr}% per million weighted tokens. Each row = its weighted tokens × that rate (weights: input ${w.input}, cache write ${w.cacheWrite}, cache read ${w.cacheRead}, output ${w.output}); "= N% of an N× seat" divides by the seat size of the account the row ran on.</span>`,
-      `<span><b>依 token 率估計（主要數字）。</b>校準（<code>runs/usage-calibration.json</code>）：${esc(C.source || '?')} = ${esc(C.basis)} 的 ${tok(C.basisWt)} 加權 token 用掉 1× Pro 5 小時額度的 ${C.fiveHourPct * (C.seat || 1)}%，所以比率是每百萬加權 token ${rateStr}%。每一列 = 它的加權 token × 這個比率（權重：輸入 ${w.input}、快取寫入 ${w.cacheWrite}、快取讀取 ${w.cacheRead}、輸出 ${w.output}）；「= N× 席位的 N%」是再除以該列所用帳號的席位大小。</span>`),
-    tx(`<span><b>Weekly is rough.</b> ${esc(C.basis)} has no weekly reading, so weekly = the 5-hour estimate × ${ratio}${C.weekPerFiveHour != null ? ' (weekPerFiveHour in the calibration file)' : WB ? `, the weekly ÷ 5-hour ratio in the ${WB.seat}× seat's paired readings (weekly +${Math.round(WB.weekly)}% against 5-hour +${Math.round(WB.fiveHour)}% of 1× Pro, ${esc(cbSpan(WB.from, WB.to, LANG))}). Those readings include other users of the account and assume the seat's weekly limit scales like its 5-hour limit` : ' (no paired readings to take a ratio from)'}.</span>`,
-      `<span><b>每週只是粗估。</b>${esc(C.basis)} 沒有每週讀數，所以每週 = 5 小時估計 × ${ratio}${C.weekPerFiveHour != null ? '（校準檔的 weekPerFiveHour）' : WB ? `，取自 ${WB.seat}× 席位成對讀數的每週 ÷ 5 小時比（每週 +${Math.round(WB.weekly)}%，5 小時 +${Math.round(WB.fiveHour)}%，以 1× Pro 計，${esc(cbSpan(WB.from, WB.to, LANG))}）。這些讀數包含帳號其他使用者的用量，並假設席位的每週上限與 5 小時上限同比例` : '（沒有成對讀數可算比例）'}。</span>`),
-    tx(`<span><b>Assumes the same model and limits throughout:</b> the rate from ${esc(C.basis)} holds for every round only if the same model ran (transcripts: ${allRounds.map(r => `round ${r.n} ${esc(models(r.models))}`).join('; ')}) and each seat's limits scale with its size (a 6.25× or 1.25× Team seat = that many times Pro).</span>`,
-      `<span><b>假設全程使用相同模型與上限：</b>${esc(C.basis)} 的比率只有在每一輪都用同一個模型時才適用（對話紀錄：${allRounds.map(r => `第 ${r.n} 輪 ${esc(models(r.models))}`).join('；')}），並假設每個席位的上限隨席位大小等比放大（6.25× 或 1.25× Team 席位 = 那麼多倍的 Pro）。</span>`),
+  const notes = !C ? [tx(`<span><b>No calibration.</b> Add <code>library/usage-calibration.json</code> (<code>{ "basis": "P1", "fiveHourPct": 48, "seat": 6.25, "source": "…", "weekPerFiveHour": null }</code>) to show the token-rate estimate.</span>`,
+      `<span><b>尚未校準。</b>加入 <code>library/usage-calibration.json</code>（<code>{ "basis": "P1", "fiveHourPct": 48, "seat": 6.25, "source": "…", "weekPerFiveHour": null }</code>）即可顯示依 token 率的估計。</span>`)] : [
+    tx(`<span><b>Est. from token rate (the main figure).</b> Calibration (<code>library/usage-calibration.json</code>): ${esc(C.basis)}'s ${tok(C.basisWt)} weighted tokens = ${seat5(C.fiveHourPct * (C.seat || 1))} of a ${CB_SEAT}× seat's 5-hour window, so the rate is ${rateStr}% per million weighted tokens. Each row = its weighted tokens × that rate (weights: input ${w.input}, cache write ${w.cacheWrite}, cache read ${w.cacheRead}, output ${w.output}). Every figure is a share of a ${CB_SEAT}× Team seat.</span>`,
+      `<span><b>依 token 率估計（主要數字）。</b>校準（<code>library/usage-calibration.json</code>）：${esc(C.basis)} 的 ${tok(C.basisWt)} 加權 token = ${CB_SEAT}× 席位 5 小時額度的 ${seat5(C.fiveHourPct * (C.seat || 1))}，所以比率是每百萬加權 token ${rateStr}%。每一列 = 它的加權 token × 這個比率（權重：輸入 ${w.input}、快取寫入 ${w.cacheWrite}、快取讀取 ${w.cacheRead}、輸出 ${w.output}）。每個數字都是 ${CB_SEAT}× Team 席位的比例。</span>`),
+    tx(`<span><b>Weekly is rough.</b> ${esc(C.basis)} has no weekly reading, so weekly = the 5-hour estimate × ${ratio}${C.weekPerFiveHour != null ? ' (weekPerFiveHour in the calibration file)' : WB ? `, the weekly ÷ 5-hour ratio in the account's paired readings (weekly +${seat5(WB.weekly)} against 5-hour +${seat5(WB.fiveHour)} of a ${CB_SEAT}× seat, ${esc(cbSpan(WB.from, WB.to, LANG))}). Those readings include other users of the account and assume the seat's weekly limit scales like its 5-hour limit` : ' (no paired readings to take a ratio from)'}.</span>`,
+      `<span><b>每週只是粗估。</b>${esc(C.basis)} 沒有每週讀數，所以每週 = 5 小時估計 × ${ratio}${C.weekPerFiveHour != null ? '（校準檔的 weekPerFiveHour）' : WB ? `，取自帳號成對讀數的每週 ÷ 5 小時比（每週 +${seat5(WB.weekly)}，5 小時 +${seat5(WB.fiveHour)}，以 ${CB_SEAT}× 席位計，${esc(cbSpan(WB.from, WB.to, LANG))}）。這些讀數包含帳號其他使用者的用量，並假設席位的每週上限與 5 小時上限同比例` : '（沒有成對讀數可算比例）'}。</span>`),
+    tx(`<span><b>Assumes the same model and limits throughout:</b> the rate from ${esc(C.basis)} holds for every round only if the same model ran (transcripts: ${allRounds.map(r => `round ${r.n} ${esc(models(r.models))}`).join('; ')}) and the account's limits stayed those of a ${CB_SEAT}× seat (an older reading taken on another account size is converted to it in proportion to the size).</span>`,
+      `<span><b>假設全程使用相同模型與上限：</b>${esc(C.basis)} 的比率只有在每一輪都用同一個模型時才適用（對話紀錄：${allRounds.map(r => `第 ${r.n} 輪 ${esc(models(r.models))}`).join('；')}），並假設帳號的上限一直是 ${CB_SEAT}× 席位的上限（在其他大小的帳號上取得的舊讀數，依大小等比換算成它）。</span>`),
   ];
   document.getElementById('usage-notes').innerHTML = [
     ...notes, outNotes,
     tx(`<span><b>Account total (shared) is muted on purpose.</b> It is the account's snapshot increments while the run was active (a 100% stop = one full window). The round-2 account was used heavily by someone else on another machine during P23 and P4 (user, 2026-10-21); their use is invisible to these transcripts, so this figure is far above this run's own use. The earlier token-ratio share (this run's tokens ÷ all tokens on this Mac) was dropped for the same reason: its denominator could not see the other user.</span>`,
       `<span><b>帳號合計（共用）刻意淡化顯示。</b>它是執行期間帳號用量快照的增加量（用到 100% 而停止 = 一整個額度）。第 2 輪的帳號在 P23 與 P4 期間被其他人在別台電腦大量使用（使用者，2026-10-21）；這些用量不在這裡的對話紀錄中，所以這個數字遠高於本次執行自己的用量。先前的 token 比例分攤（本次執行的 token ÷ 這台 Mac 的所有 token）也因同樣原因取消：分母看不到其他使用者。</span>`),
-    tx(`<span><b>Seat size per account.</b> Each usage snapshot stores its account's seat size (<code>proMultiplier</code>, <code>usage-log.ts --seat N</code>): Pro-% = plan-% × that value, so 625% = one full 5-hour window of a 6.25× Pro Team seat. A seat change marks an account switch and starts a new round; no window spans it.${U.seatAssumed ? " Rows without a value inherit the previous row's (1 before any)." : ''} Plan % comes from ${U.snapshots} usage reading${U.snapshots === 1 ? '' : 's'}${U.markers ? ` and ${U.markers} account marker${U.markers === 1 ? '' : 's'}` : ''} (<code>runs/usage.jsonl</code>).</span>`,
-      `<span><b>每個帳號的席位大小。</b>每筆用量快照都記錄該帳號的席位大小（<code>proMultiplier</code>，<code>usage-log.ts --seat N</code>）：Pro-% = 方案 % × 席位大小，所以 625% = 6.25× Pro Team 席位的一整個 5 小時額度。席位改變代表換了帳號，並開始新的一輪；額度不會跨過它。${U.seatAssumed ? '沒有記錄席位的列沿用前一列（最前面為 1）。' : ''}方案 % 來自 ${U.snapshots} 筆用量讀數${U.markers ? `與 ${U.markers} 個帳號標記` : ''}（<code>runs/usage.jsonl</code>）。</span>`),
-    L ? tx(`<span>Latest reading ${esc(cbWhenZ(L.at, LANG))} (${L.seat}× Pro seat): 5-hour ${L.fiveHourPct ?? '?'}%${L.fiveHourResetsAt ? ` (resets ${utc(L.fiveHourResetsAt)})` : ''} · weekly ${L.weeklyPct ?? '?'}%${L.weeklyResetsAt ? ` (resets ${utc(L.weeklyResetsAt)})` : ''} of the plan.</span>`,
-      `<span>最新讀數 ${esc(cbWhenZ(L.at, LANG))}（${L.seat}× Pro 席位）：5 小時 ${L.fiveHourPct ?? '?'}%${L.fiveHourResetsAt ? `（${utc(L.fiveHourResetsAt)} 重設）` : ''} · 每週 ${L.weeklyPct ?? '?'}%${L.weeklyResetsAt ? `（${utc(L.weeklyResetsAt)} 重設）` : ''}（方案用量）。</span>`) : '',
+    tx(`<span><b>All figures are shares of a ${CB_SEAT}× seat.</b> 100% = one full 5-hour window (or week) of a ${CB_SEAT}× Team seat, the seat the team works on. Each usage snapshot stores the size of the account it was read on (<code>proMultiplier</code>, ${CB_SEAT} for every new reading); an older reading taken on another account size is converted to the ${CB_SEAT}× seat. A change of account size marks an account switch and starts a new round; no window spans it.${U.seatAssumed ? " Rows without a stored size inherit the previous row's." : ''} Plan % comes from ${U.snapshots} usage reading${U.snapshots === 1 ? '' : 's'}${U.markers ? ` and ${U.markers} account marker${U.markers === 1 ? '' : 's'}` : ''} (<code>runs/usage.jsonl</code>).</span>`,
+      `<span><b>所有數字都是 ${CB_SEAT}× 席位的比例。</b>100% = ${CB_SEAT}× Team 席位（團隊使用的席位）的一整個 5 小時額度（或一週）。每筆用量快照都記錄讀取時的帳號大小（<code>proMultiplier</code>，新讀數一律為 ${CB_SEAT}）；在其他大小的帳號上取得的舊讀數會換算成 ${CB_SEAT}× 席位。帳號大小改變代表換了帳號，並開始新的一輪；額度不會跨過它。${U.seatAssumed ? '沒有記錄大小的列沿用前一列。' : ''}方案 % 來自 ${U.snapshots} 筆用量讀數${U.markers ? `與 ${U.markers} 個帳號標記` : ''}（<code>runs/usage.jsonl</code>）。</span>`),
+    L ? tx(`<span>Latest reading ${esc(cbWhenZ(L.at, LANG))} (${L.seat === CB_SEAT ? `${CB_SEAT}× seat` : 'an older reading on another account size, that account\'s own %'}): 5-hour ${L.fiveHourPct ?? '?'}%${L.fiveHourResetsAt ? ` (resets ${utc(L.fiveHourResetsAt)})` : ''} · weekly ${L.weeklyPct ?? '?'}%${L.weeklyResetsAt ? ` (resets ${utc(L.weeklyResetsAt)})` : ''} of the plan.</span>`,
+      `<span>最新讀數 ${esc(cbWhenZ(L.at, LANG))}（${L.seat === CB_SEAT ? `${CB_SEAT}× 席位` : '在其他大小帳號上取得的舊讀數，為該帳號自己的 %'}）：5 小時 ${L.fiveHourPct ?? '?'}%${L.fiveHourResetsAt ? `（${utc(L.fiveHourResetsAt)} 重設）` : ''} · 每週 ${L.weeklyPct ?? '?'}%${L.weeklyResetsAt ? `（${utc(L.weeklyResetsAt)} 重設）` : ''}（方案用量）。</span>`) : '',
     tx(`<span>Time as <code>run-log.ts time</code> (activity points per run folder; test = gaps up to 15 min). Claude tokens = input + cache write + cache read + output of the ${U.ledgerMessages ?? 0} messages in the run folders' <code>tokens.jsonl</code>, which every computer that builds this page tops up from its own transcripts (sessions and subagents that name the run folder, inside its active spans) and which is committed with the run, so every computer shows the same figures once it has pulled; "wtd" = weighted. A phase row includes its wrap-up.</span>`,
       `<span>時間同 <code>run-log.ts time</code>（各執行資料夾的活動時間點；測試 = 15 分鐘以內的間隔）。Claude token = 輸入 + 快取寫入 + 快取讀取 + 輸出，取自各執行資料夾 <code>tokens.jsonl</code> 的 ${U.ledgerMessages ?? 0} 則訊息；每台建置此頁的電腦都會從自己的對話紀錄補進去（提到該執行資料夾的工作階段與子代理，在它的活動期間內），並隨執行一起 commit，所以 pull 之後每台電腦顯示的數字相同；「加權」= 加權後。階段列包含它的收尾。</span>`)
   ].join('');
@@ -388,7 +392,7 @@ openSegs = new Set([...document.querySelectorAll('details.seg[open], details.his
 const cur = picked(), hist = DATA.phases.filter(p => !cur.includes(p));
 const dflt = isDefault();
 document.getElementById('usage-h').textContent = tx('Time and plan usage · this run', `時間與方案用量 · ${dflt ? '本次執行' : '這次執行'}`);
-document.getElementById('eyebrow').textContent = tx(`Casebook progress · ${dflt ? 'current run' : 'earlier run'}`, `測試表進度 · ${dflt ? '本次執行' : '先前的執行'}`);
+document.getElementById('eyebrow').textContent = tx(`Spec Agent v2 progress · ${dflt ? 'current run' : 'earlier run'}`, `測試表進度 · ${dflt ? '本次執行' : '先前的執行'}`);
 // one button per run, newest first (as on Results); the current run's phases share a button
 const choices = [...DATA.phases.filter(p => !p.current && (p.runDir || p.stats)), ...(DATA.phases.some(p => p.current) ? [null] : [])].reverse();
 // one compact picker at the start of the run name line (no extra height): "R2 · 11-18", the current run marked
@@ -437,7 +441,7 @@ function applyStatic() {
 function setLang(l) { LANG = l; try { localStorage.setItem('plan-lang', l); } catch (e) {} applyStatic(); render(); }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
 // served by scripts/pages.ts: the tab bar holds the one language switch for every page
-if (window.CASEBOOK) { document.querySelector('.lang')?.remove(); addEventListener('casebook-lang', e => { LANG = e.detail; applyStatic(); render(); }); }
+if (window.SPEC_AGENT_V2) { document.querySelector('.lang')?.remove(); addEventListener('spec-agent-v2-lang', e => { LANG = e.detail; applyStatic(); render(); }); }
 // #case=TC-012 (a link from the review or coverage page): open the segment that runs it, in the current run when it
 // is there, else the latest earlier run, and scroll to its row
 function showCase() {
@@ -471,7 +475,7 @@ showCase();
 // Served by `plan-page.ts --serve`: pick up each recorded case without a reload. Under scripts/pages.ts the tab bar
 // redraws only when the data changed and patches only what differs; the 10 s check stays for the usage figures, which
 // come from transcripts outside the library.
-if (LIVE && window.CASEBOOK?.check) { CASEBOOK.onData = d => { DATA = d; render(); }; setInterval(() => CASEBOOK.check(true), 10000); }
+if (LIVE && window.SPEC_AGENT_V2?.check) { SPEC_AGENT_V2.onData = d => { DATA = d; render(); }; setInterval(() => SPEC_AGENT_V2.check(true), 10000); }
 else if (LIVE) setInterval(async () => {
   try { const r = await fetch('data.json', { cache: 'no-store' }); if (r.ok) { DATA = await r.json(); render(); } } catch {}
 }, 10000);

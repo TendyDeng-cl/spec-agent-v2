@@ -94,10 +94,11 @@ A sandbox or TestFlight purchase asks for the Apple Account password: the user t
 
 ## KP-072 What a Pro purchase or sign-in changes on Android
 - kind: fact · platform: android · use: analysis, run · tags: subscription, tier, credits, sign-in
-- source: Video Enhance Android run 2026-11-18-r2-full O-3, O-23, O-33; Video Enhance Android run 2026-11-26-r4-full O-9, O-19, O-25, O-27 · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: Video Enhance Android run 2026-11-18-r2-full O-3, O-23, O-33; Video Enhance Android run 2026-11-26-r4-full O-9, O-19, O-25, O-27; Christmas & New Year Sales Android run 2026-11-26 R4-b O-6 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-34 (inbox I-053) · verified: 16.9.0 build 2611301 (2026-12-02)
 
-A Pro purchase adds 「Monthly Credit Bonus (for Pro Subscribers) +100」 (iOS: +50, KP-043), turns the Launcher's last
-tab into 「Pro」 with a VIP icon instead of 「Mine」, and the next Launcher shows a 「Use credits to enjoy AI features /
+A Pro purchase adds 「Monthly Credit Bonus (for Pro Subscribers) +100」 at once (iOS: +50, KP-043; a direct purchase
+gets no 35-credit trial bonus, KP-068), so a fresh Pro purchase cannot leave a low balance. It also turns the Launcher's
+last tab into 「Pro」 with a VIP icon instead of 「Mine」, and the next Launcher shows a 「Use credits to enjoy AI features /
 Congrats! 100 monthly credits have been added with your Pro subscription」 dialog (system Back closes it). The tier
 follows the Play account, so after `pm clear` the app reads Pro before sign-in. Google-button sign-in opens
 「Welcome! Enter your email to get started」 with a marketing box ticked by default and adds 「Loyalty Credit Bonus
@@ -106,12 +107,12 @@ visible effect.
 
 ## KP-074 The Pro paywall opens by itself on a Free account
 - kind: quirk · platform: android · use: run · tags: paywall, tier, export
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-2, O-21, O-23; AIGC Watermark Android run 2026-11-23-r3-full O-7, O-8; corrected by AIGC Watermark Android run 2026-11-26-r4-changed O-4; Video Enhance Android run 2026-11-26-r4-full O-25 · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-2, O-21, O-23; AIGC Watermark Android run 2026-11-23-r3-full O-7, O-8; corrected by AIGC Watermark Android run 2026-11-26-r4-changed O-4; Video Enhance Android run 2026-11-26-r4-full O-25; AIGC Watermark Android run 2026-12-01-r5-full O-33 (inbox I-053); Reel Creator AI Transition Android run 2026-12-11-r2-full O-7 (paywall at the R2-d relaunch on Free) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 On a Free account the 「PowerDirector Pro」 paywall can open at a launch, and opens at 「Produce」 (2611201: right away,
 before 「Saved to Gallery」). Some exports show a 「Your video is awesome!」 rating dialog (「Not now」 / 「Rate now」) instead.
 Close the paywall with `[AID]IAP_Back`, the dialog with 「Not now」; the file is saved regardless. On 2611193 an export 「AIGC
-Watermark」 dialog comes before it, at the editor's 「Export」 (KF-005).
+Watermark」 dialog comes before it, at the editor's 「Export」 (KF-005). On 2611301 (AI Sketch project, 1080p) production resumed by itself after Pro was bought from that paywall.
 
 ## KP-155 「Unofficial Version」 blocks purchases on an adb-installed build
 - kind: quirk · platform: android · use: run, ebug · tags: billing, purchase, install, integrity
@@ -134,3 +135,20 @@ bought. So whether it blocks depends on the build: try the CTA once before marki
 After a fresh install or `pm clear`, the first 「Restore Purchase」 › OK opens Google's 「Get a list of Google accounts
 on the device」 permission; after Allow the app shows no result (log: GoogleAuthUtil `NEED_PERMISSION`). Only a second
 tap gives the result (「Your current Google Play Store account has no purchases.」). Tap it twice before judging.
+
+## KP-241 The Pro paywall's footer and badges in other languages
+- kind: risk · platform: android · use: run, ebug · tags: mui, paywall, iap, footer, line-break
+- source: Reel Creator Opus Android run 2026-12-10-mui O-1 (TC-102, TC-105, TC-108, TC-112, TC-124; ISS-RCO-18 – 36; inbox I-184) · verified: 17.0.0 build 2612041 (2026-12-10)
+
+The 「PowerDirector Pro」 paywall's footer gives each link a third of the width and wraps by character, so a long link
+breaks mid-word (JPN 「プライバシー ポリシー」, DEU 「Nutzungsbedingung / en」, RUS, THA, NOR; short CHT / CHS / HEB / SVE / DAN
+links fit). Its badge and tile strings are translated word for word: '59% OFF' becomes a switch's Off (NLD UIT, ESM
+DESACTIVADO, ARA إيقاف, VIT TẮT, TRK KAPALI, NOR AV). Walk it on Free below a tool's price (KF-005).
+
+## KP-243 Paywall eBugs name the feature 「IAP page」
+- kind: rule · platform: android · use: ebug · tags: ebug, paywall, iap, short-description · authority: team
+- source: user 2026-12-11 (chat, REQ-023 of pdr/reel-creator-opus; inbox I-185); given on Android bugs, iOS not stated
+
+An eBug about the 「PowerDirector Pro」 subscription paywall (the IAP page) names the feature 「IAP page」 in its Short
+Description, never the feature whose flow opened it (DRA262612P0167 – P0185 were retitled from 「Reel Creator: Pro page
+…」 to 「… IAP page: …」). This holds for every feature that reaches the paywall.

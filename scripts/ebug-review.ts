@@ -1,7 +1,7 @@
 // Build an eBug batch's review page from its draft file — the one generator for every batch (user, 2026-11-19).
 // Usage: node scripts/ebug-review.ts <batch dir> [--drafts <file.md>] [--no-check]
 //
-//   <batch dir>  library/<product>/<feature>/<ios|android>/ebugs/<batch>/
+//   <batch dir>  library/<product>/<feature>/<ios|android|pc|mac>/ebugs/<batch>/
 //
 // Steps, all automatic (ebug-tr-filer › references/review-page.md):
 //  1. drafts_to_bodies.py turns the batch's `*_eBug_drafts_*.md` into upload/bodies.json and stages the files (with the
@@ -14,7 +14,7 @@
 //  4. Written next to the drafts as `<same name with _eBug_review_>.html`.
 //
 // A `## Translation doubts` table in the drafts (MUI, no translation sheet) becomes a panel where each doubt is Filed
-// or judged Fine as is; the choices go into Copy decisions (spec-casebook references/mui.md §4).
+// or judged Fine as is; the choices go into Copy decisions (spec-agent-v2 references/mui.md §4).
 //
 // Optional `review.json` in the batch folder holds what the drafts do not say (all keys optional):
 //   { "run": false (no run tally / Blocked rows), "tr": "TR261118-0074", "build": "2611181", "trNote": "…", "lede": "extra sentence(s)",
@@ -28,6 +28,7 @@ import { basename, join, relative, resolve } from 'node:path';
 import { readRecords } from './lib/csv.ts';
 import { ROOT } from './lib/library.ts';
 import { toJpeg } from './lib/image.ts';
+import { hoverMenuJs, sharedCss } from './lib/page-shared.ts';
 
 const args = process.argv.slice(2);
 const opt = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
@@ -77,8 +78,8 @@ const h1 = (md.match(/^# (.+)$/m) || [, `${feature} eBug drafts`])[1]!;
 const line = (label: string) => (md.match(new RegExp(`^\\*\\*${label}[^*]*:\\*\\*(.*)$`, 'm')) || [, ''])[1]!.trim();
 const recheck = line('Recheck'), source = line('Source');
 const version = pv?.[2] || (h1.match(/(\d+\.\d+\.\d+)/) || [, ''])[1]!;
-const buildRe = /(\d+\.\d+\.\d+)\.(\d{6,7})/;
-const build: string = extra.build || (recheck.match(buildRe) || [])[2] || (h1.match(/build (\d{6,7})/) || [])[1] || (source.match(/build (\d{6,7})/) || [])[1] || '';
+const buildRe = /(\d+\.\d+\.\d+)\.(\d{6,8})/;
+const build: string = extra.build || (recheck.match(buildRe) || [])[2] || (h1.match(/build (\d{6,8})/) || [])[1] || (source.match(/build (\d{6,8})/) || [])[1] || '';
 const tr: string = extra.tr || (recheck.match(/TR\d{6}-\d{3,4}/) || source.match(/TR\d{6}-\d{3,4}/) || [''])[0];
 const titlePart = h1.split(' — ')[0].trim();
 const round = (basename(DRAFTS).match(/_eBug_drafts_[^_]*?-([A-Za-z0-9]+)_/) || [, batch])[1]!;
@@ -87,6 +88,10 @@ const device = (first?.desc.match(/^Device: (.+)$/m) || [, ''])[1]!;
 // entry headers carry Report step (cases) and the class; the body JSON has the rest
 const cases: Record<string, string[]> = {};
 for (const m of md.matchAll(/^## \d+\. (ISS-[\w-]+) — [\s\S]*?\*\*Report step:\*\* ([^·\n]+)/gm)) cases[m[1]] = m[2].split(',').map(s => s.trim()).filter(Boolean);
+// optional Chinese reading copy under an entry (user, 2026-12-03): **中文（…）：** then a > block, never filed
+const zhReading: Record<string, string> = {};
+for (const m of md.replace(/\r\n/g, '\n').matchAll(/^## \d+\. (ISS-[\w-]+) — [^\n]*\n(?:(?!^## )[\s\S])*?^\*\*中文[^*\n]*\*\*\s*\n((?:\s*\n|>.*\n)+)/gm))
+  zhReading[m[1]] = m[2].split('\n').map(l => l.replace(/^>\s?/, '').replace(/\*\*/g, '').replace(/\s+$/, '')).join('\n').replace(/\n{3,}/g, '\n\n').trim();
 
 // tables under the non-entry sections → the "Held, already filed, cited and not raised" list
 const section = (title: RegExp) => { const m = md.match(new RegExp(`^## (${title.source})[^\\n]*\\n([\\s\\S]*?)(?=^## |$(?![\\s\\S]))`, 'm')); return m ? m[2] : ''; };
@@ -148,6 +153,7 @@ const entries = Object.values(bodies).map(b => {
   return { n: +b.entry, iss: b.iss, title: b.title, type: ux ? 'UX' : b.type, sev: +b.sev, belong: b.belong, out: +b.out, times: +b.times,
     short: b.short, desc: b.desc, note: b.qa_note, why: extra.why?.[b.iss] || `${pm ? 'PM decision' : 'Defect'}: ${b.title}`,
     imgs, cases: cases[b.iss] || [], dup: null, related, logs, action: 'file', kind: pm ? 'pm' : 'defect',
+    zhReading: zhReading[b.iss] || '',
     zh: zh?.entries?.[b.iss] ? { ...zh.entries[b.iss], related: extra.related?.[b.iss] ? '' : (zh.related || '') } : null };
 });
 rmSync(tmp, { recursive: true, force: true });
@@ -171,16 +177,16 @@ const fact = (k: string, v: string, id = '', need = false) => `<div><dt>${esc(k)
 const facts = [fact('Version', version), fact('Build No', build), device ? fact('Device', device) : '',
   fact('Account', 'needed', 'f-acct', true), fact('TRCode', `${tr}? confirm`, 'f-tr', true)].join('');
 const data = {
-  meta: { key: `${product}-${feature}-${platform}-${batch}`, cases: nCases, round, trNote },
+  meta: { key: `${product}-${feature}-${platform}-${batch}`, cases: nCases, round, trNote, tr },
   entries: entries.map(({ kind, ...e }) => e), blocked, counts, rechecks: [], fixes, doubts,
-  defaults: DEF.found ? { ...DEF, from: `the ${feature} ${platform} batch ${DEF.from} (filed ${DEF.filed_on})`, tr, tr_prev: DEF.tr, version, build } : { found: false },
+  defaults: DEF.found ? { ...DEF, from: `the ${DEF.fallback ? String(DEF.feature).replace(/^[^/]+\//, '') : feature} ${platform} batch ${DEF.from} (filed ${DEF.filed_on})`, tr, tr_prev: DEF.tr, version, build } : { found: false },
   filed,
   zh: zh ? { lede: zh.lede || '', trNote: zh.trNote || '', cal: zh.cal || '', gaps: zh.gaps || '', fixes: zh.fixes || {}, blocked: zh.blocked || {},
     h1: `${titlePart} — 第 ${round} 輪，版本 ${version}.${build}：${entries.length} 張卡片（產品缺陷 ${defects.length}、待 PM 決定 ${pms.length}）` } : null,
 };
 const fill: Record<string, string> = {
   TITLE: esc(`${titlePart.replace(/\s*\(.*?\)\s*/g, ' ').trim()} ${round} eBugs`),
-  EYEBROW: esc(`pdr-spec-casebook · ${product}/${feature} · ${platform} · eBug filing review`),
+  EYEBROW: esc(`pdr-spec-agent-v2 · ${product}/${feature} · ${platform} · eBug filing review`),
   H1: esc(`${titlePart} — round ${round}, build ${version}.${build}: ${pl(entries.length, 'card')} (${pl(defects.length, 'defect')}, ${pl(pms.length, 'PM decision')})`),
   LEDE: esc(lede), FACTS: facts, TR: esc(tr), TR_NOTE: esc('The TR every card is filed on; the line below says where it comes from.'),
   ACCT_NOTE: esc(DEF.found ? 'Becomes Creator on every ticket.' : 'No earlier filed batch: enter the ECL login that becomes Creator on every ticket.'),
@@ -190,6 +196,10 @@ const fill: Record<string, string> = {
 let html = readFileSync(join(ROOT, 'scripts/ebug-review-page.tpl'), 'utf8').replace(/^<!--[^\n]*-->\n/, '');
 for (const [k, v] of Object.entries(fill)) html = html.split(`{{${k}}}`).join(v);
 html = html.replace('/*DATA*/', JSON.stringify(data).replace(/</g, '\\u003c'));
+// the shared foundations and components, as on the spec agent v2 pages (user, 2026-12-03; page-checks.md › Foundations)
+html = html.replace('/*__SHARED_CSS__*/', () => sharedCss());
+// every dropdown opens on hover, as on the spec agent v2 pages (user, 2026-12-02)
+html = html.replace(/<\/script>(?![\s\S]*<\/script>)/, () => `</script>\n<script>${hoverMenuJs()}</script>`);
 const out = join(DIR, basename(DRAFTS).replace('_eBug_drafts_', '_eBug_review_').replace(/\.md$/, '.html'));
 writeFileSync(out, html);
 console.log(`wrote ${relative(ROOT, out)} (${Math.round(html.length / 1024)} KB): ${entries.length} cards, ${held.length} held, ${fixes.length} listed below, build ${version}.${build}, ${tr || 'no TR found'}`);

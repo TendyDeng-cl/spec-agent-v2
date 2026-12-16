@@ -8,15 +8,16 @@
 // Time and usage per phase and segment: wall / test / idle (gaps over 15 min) from each run folder's activity points
 // (same as `run-log.ts time`); Claude tokens from each run folder's tokens.jsonl, which every build tops up from this
 // machine's transcripts (sessions naming the run folder, inside its active spans; lib/run-ledger.ts);
-// plan usage in % of a 1× Pro user's limits. Primary figure: "est. from token rate" = the row's weighted tokens (API
+// plan usage, shown only as % of a 6.25× Team seat (user, 2026-12-10: no other size on any page; the template divides
+// the stored unit, plan-% × proMultiplier, by CB_SEAT in page-shared.js.tpl). Primary figure: "est. from token rate" = the row's weighted tokens (API
 // price ratios: input 1, cache write 1.25, cache read 0.1, output 5) × a rate calibrated in
-// runs/usage-calibration.json ({ basis: phase id, fiveHourPct, seat, source, weekPerFiveHour, basisWeightedTokens? }):
+// library/usage-calibration.json, one file for every feature and platform ({ basis: phase id, fiveHourPct, seat, source, weekPerFiveHour, basisWeightedTokens? }):
 // basisWeightedTokens carries the basis phase's weighted tokens when it ran on another platform (Android borrows iOS P1). rate = fiveHourPct ×
 // seat ÷ the basis phase's weighted tokens. Weekly (rough) = that × weekPerFiveHour, or, when null, × the weekly ÷
 // 5-hour ratio of the latest seat's readings. Secondary: "account total (shared)" from runs/usage.jsonl snapshots
 // (usage-log.ts): the account's increments during the active time. Each snapshot carries its account's seat size
-// (proMultiplier, 1 Team seat = 6.25× Pro; a row without one inherits the previous row's, else 1); Pro-% = plan-% ×
-// that value, and a seat change marks an account switch (no window spans it). Other users of a shared account are
+// (proMultiplier: 6.25 on every new reading, another value on older rows; a row without one inherits the previous
+// row's); stored unit = plan-% × that value, and a change of it marks an account switch (no window spans it). Other users of a shared account are
 // invisible to these transcripts, so the account figure is only an upper bound.
 // The page leads with the current run and puts earlier runs (their phases and time / usage table) after it. Current =
 // phases.json's "current" list when set, else the newest phase marked "round": true and every phase after it, else
@@ -31,7 +32,7 @@ import { join } from 'node:path';
 import { readRecords } from './lib/csv.ts';
 import { zhCaseText } from './lib/zh.ts';
 import { localRunMessages, syncTokens } from './lib/run-ledger.ts';
-import { H5, WEEK, W, activity, estimator, series, upper, wsum, type Series, increments, readCalibration, readSnaps, weeklyRatio, weight, type Span } from './lib/usage-estimate.ts';
+import { H5, WEEK, W, activity, inAny, estimator, series, upper, wsum, type Series, increments, readCalibration, readSnaps, weeklyRatio, weight, type Span } from './lib/usage-estimate.ts';
 import { addMsg, projectTranscripts, zero, type Msg, type U } from './token-usage.ts';
 import { withShared } from './lib/page-shared.ts';
 
@@ -46,9 +47,21 @@ const ROOT = join(import.meta.dirname, '..');
 const base = join(ROOT, 'library', feature, platform);
 const runsDir = join(base, 'runs');
 
-// fiveHour / weekly: account increments during the active time (Pro-%); models: message count per model ID.
+// fiveHour / weekly: account increments during the active time (stored unit: plan-% × proMultiplier); models: message count per model ID.
 type Stat = { first: number; last: number; test: number; idle: number; gaps: number; tokens: U; models: Record<string, number>; fiveHour: number; weekly: number; covered: boolean; approx: boolean };
 const newStat = (): Stat => ({ first: Infinity, last: -Infinity, test: 0, idle: 0, gaps: 0, tokens: zero(), models: {}, fiveHour: 0, weekly: 0, covered: false, approx: false });
+
+// Each build rereads every table and results.csv, and checks thousands of token messages against thousands of
+// activity spans. Both made a warm build take about 1.3 s, so the page was slow to open and each 10 s poll was too
+// (2026-12-02). Two fixes:
+// - Parsed CSVs are kept until the file's size or mtime changes. The rows are only read, never changed.
+const csvMemo = new Map<string, { key: string; rows: Record<string, string>[] }>();
+const records = (file: string) => {
+  const s = statSync(file), key = `${s.size}:${s.mtimeMs}`, c = csvMemo.get(file);
+  if (c?.key === key) return c.rows;
+  const rows = readRecords(readFileSync(file, 'utf8')); csvMemo.set(file, { key, rows }); return rows;
+};
+// - Whether a time falls in any span is a binary search (lib/usage-estimate.ts inAny), not a scan of every span.
 
 
 function buildData() {
@@ -70,9 +83,9 @@ function buildData() {
   // Case text: the approved table, then the plan's draft for rows it does not have yet (a run plan built before
   // approval), then the other drafts (rows an older run tested that the table has since dropped).
   const csvs = [...others.map(d => join(draftsDir, d, 'draft.csv')), join(draftsDir, draft, 'draft.csv'), join(base, 'cases.csv')].filter(f => existsSync(f));
-  const cases = Object.fromEntries(csvs.flatMap(f => readRecords(readFileSync(f, 'utf8')).map(r => [r.ID, r] as const)));
+  const cases = Object.fromEntries(csvs.flatMap(f => records(f).map(r => [r.ID, r] as const)));
   // 中文 mode's case text (lib/zh.ts): the table's Chinese copy, then the drafts' for rows only a draft has
-  const zh = Object.assign({}, ...csvs.map(f => zhCaseText(f, readRecords(readFileSync(f, 'utf8')))));
+  const zh = Object.assign({}, ...csvs.map(f => zhCaseText(f, records(f))));
   const manifest = existsSync(join(base, 'manifest.json')) ? JSON.parse(readFileSync(join(base, 'manifest.json'), 'utf8')) : {};
   
   // Latest result per case across run folders, and which run folder a phase uses.
@@ -95,7 +108,7 @@ function buildData() {
     for (const m of state.matchAll(/^### (\S+)( · next (\S+) \(([^)]*)\)| · all recorded)?\n[^\n]*\n\n([\s\S]*?)(?=\n### |\s*$)/gm))
       checkpoints.push({ time: m[1].replace('T', ' ').slice(0, 16) + ' UTC', next: m[3] ? `${m[3]} (${m[4]})` : 'all recorded', text: m[5].trim().replace(/\s+/g, ' ').slice(0, 420) + (m[5].length > 420 ? '…' : ''), run: d });
     if (!ph) continue;   // older runs (before phases) don't count toward this plan
-    const rows = readRecords(readFileSync(rc, 'utf8'));
+    const rows = records(rc);
     const act = activity(join(runsDir, d), rows, ph);
     spans.push(...act.spans); idles.push(...act.idle.map(g => ({ ...g, phase: ph })));
     if (act.first !== undefined) Object.assign(stat[ph] ??= newStat(), { first: act.first, last: act.last });
@@ -112,11 +125,11 @@ function buildData() {
   // Tokens per run folder: its tokens.jsonl (committed, so every computer counts the same messages) plus what this
   // machine's transcripts add to it: messages of sessions that name the run folder, inside its active spans. A message
   // inside two runs' spans counts for the run that started later.
-  const files = projectTranscripts(ROOT), local = localRunMessages(files, new Set(Object.values(runOf)));
+  const files = projectTranscripts(ROOT), local = localRunMessages(files, new Set(Object.values(runOf)), feature);
   const claim = new Map<string, { m: Msg; ph: string }>();
   for (const [ph, d] of Object.entries(runOf).sort((a, b) => (stat[a[0]]?.first ?? 0) - (stat[b[0]]?.first ?? 0))) {
-    const mine = spans.filter(sp => sp.phase === ph);
-    const inSpan = (m: Msg & { whole?: boolean }) => !!m.whole || mine.some(sp => m.t > sp.a && m.t <= sp.b);
+    const has = inAny(spans.filter(sp => sp.phase === ph));
+    const inSpan = (m: Msg & { whole?: boolean }) => !!m.whole || has(m.t);
     for (const m of syncTokens(join(runsDir, d, 'tokens.jsonl'), (local.get(d) ?? []).filter(inSpan))) claim.set(m.id, { m, ph });
   }
   const byPhase: Record<string, Msg[]> = {};
@@ -135,14 +148,15 @@ function buildData() {
   // the message, else the phase's first span. Their tokens count; the active time does not change (2026-11-11).
   for (const [ph, ser1] of Object.entries(ser)) {
     const mine = spans.filter(sp => sp.phase === ph).sort((a, b) => a.a - b.a); if (!mine.length) continue;
+    const has = inAny(mine);
     for (const m of ser1.msgs) {
-      if (mine.some(sp => m.t > sp.a && m.t <= sp.b)) continue;
+      if (has(m.t)) continue;
       const sp = [...mine].reverse().find(x => x.b < m.t) ?? mine[0];
       for (const s of [st(ph), st(`${ph}/${sp.seg}`)]) { addMsg(s.tokens, m); if (!m.model.startsWith('<')) s.models[m.model] = (s.models[m.model] ?? 0) + 1; }
     }
   }
   for (const g of idles) for (const s of [st(g.phase), st(`${g.phase}/${g.seg}`)]) { s.idle += g.b - g.a; s.gaps++; }
-  // Plan usage, in Pro-% (plan-% × the snapshot's seat size). Account figure: each increment the run overlaps, split
+  // Plan usage, in the stored unit (plan-% × the snapshot's proMultiplier; the page shows it ÷ 6.25). Account figure: each increment the run overlaps, split
   // between its phases (and segments) by their weighted tokens inside it (active time if none).
   const { snaps, seatAssumed, readings } = readSnaps(runsDir);
   const total = { fiveHour: 0, weekly: 0, outside5: 0, outsideW: 0, approx: false };
@@ -150,17 +164,18 @@ function buildData() {
   for (const key of ['fiveHour', 'weekly'] as const) for (const inc of incs[key]) {
     const pro = inc.pct * inc.mult;
     total.approx ||= inc.approx;
-    const ov = spans.map(sp => Math.max(0, Math.min(sp.b, inc.to) - Math.max(sp.a, inc.from)));
-    if (!ov.some(Boolean)) { total[key === 'fiveHour' ? 'outside5' : 'outsideW'] += pro; continue; }
-    const tw = spans.map((sp, i) => ov[i] ? wsum(ser[sp.phase] ?? empty, Math.max(sp.a, inc.from), Math.min(sp.b, inc.to)) : 0);
+    // only the spans this increment overlaps (each increment used to map over every span three times, 2026-12-02)
+    const hit = spans.filter(sp => sp.b > inc.from && sp.a < inc.to);
+    if (!hit.length) { total[key === 'fiveHour' ? 'outside5' : 'outsideW'] += pro; continue; }
+    const ov = hit.map(sp => Math.min(sp.b, inc.to) - Math.max(sp.a, inc.from));
+    const tw = hit.map(sp => wsum(ser[sp.phase] ?? empty, Math.max(sp.a, inc.from), Math.min(sp.b, inc.to)));
     const runW = tw.reduce((x, y) => x + y, 0), by = runW ? tw : ov, sum = by.reduce((x, y) => x + y, 0);
     total[key] += pro;
-    spans.forEach((sp, i) => {
-      if (!ov[i]) return;
+    hit.forEach((sp, i) => {
       for (const s of [st(sp.phase), st(`${sp.phase}/${sp.seg}`)]) { s[key] += pro * by[i] / sum; s.covered = true; s.approx ||= inc.approx; }
     });
   }
-  // Token-rate estimate. rate = the calibrated 5-hour Pro-% ÷ the basis phase's weighted tokens; the weekly ratio as
+  // Token-rate estimate. rate = the calibrated 5-hour figure (stored unit) ÷ the basis phase's weighted tokens; the weekly ratio as
   // lib/usage-estimate.ts weeklyRatio() explains.
   const cal = readCalibration(runsDir);
   const basisW = cal ? (stat[cal.basis] ? weight(stat[cal.basis].tokens) : cal.basisWeightedTokens ?? 0) : 0;
@@ -223,7 +238,7 @@ function buildData() {
   };
   const short = (s: string, n = 120) => s.length > n ? s.slice(0, n - 1) + '…' : s;
   const data = {
-    feature: manifest.title ?? feature, version: manifest.version ?? '?', totalCases: readRecords(readFileSync(join(base, 'cases.csv'), 'utf8')).length,
+    feature: manifest.title ?? feature, version: manifest.version ?? '?', totalCases: records(join(base, 'cases.csv')).length,
     build: build || '?', unavailable: phasesFile.unavailable ?? {}, generated: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
     phases: phases.map((p: any) => ({
       id: p.id, name: p.name, name_zh: p.name_zh ?? '', note_zh: p.note_zh ?? '', current: currentIds.has(p.id), build: phaseBuild[p.id] ?? '', fromDraft: p.fromDraft ?? '',
@@ -259,12 +274,16 @@ const page = (data: unknown, live: boolean) => {
 };
 
 if (serve) {
+  // The page and its data.json are asked for together, and the first visit comes right after the build at start:
+  // a build at most 3 s old is used again rather than rebuilt (2026-12-02).
+  let fresh: { at: number; data: ReturnType<typeof buildData>['data'] } | undefined;
+  const current = () => fresh && Date.now() - fresh.at < 3000 ? fresh.data : (fresh = { at: Date.now(), data: buildData().data }).data;
   const server = createServer((req, res) => {
     try {
       const url = req.url ?? '/';
       // Build the body before writeHead: a throw must still be able to send the 500 below.
-      if (url === '/' || url.startsWith('/?')) { const body = page(buildData().data, true); res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(body); return; }
-      if (url.startsWith('/data.json')) { const body = JSON.stringify(buildData().data); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(body); return; }
+      if (url === '/' || url.startsWith('/?')) { const body = page(current(), true); res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(body); return; }
+      if (url.startsWith('/data.json')) { const body = JSON.stringify(current()); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(body); return; }
       res.writeHead(404); res.end('Not found');
     } catch (e: any) { console.error(`${req.url}: ${e?.stack ?? e}`); if (res.headersSent) { res.destroy(); return; } res.writeHead(500, { 'content-type': 'text/plain' }); res.end(String(e?.message ?? e)); }
   });
@@ -273,7 +292,7 @@ if (serve) {
   server.on('listening', () => {
     console.log(`Run plan (live): http://127.0.0.1:${port}/  — Ctrl+C to stop`);
     // build once now, so the transcript scan (seconds when nothing is cached yet) is done before the first visit
-    setTimeout(() => { try { buildData(); } catch {} }, 0);
+    setTimeout(() => { try { current(); } catch {} }, 0);
     if (!lan) return;
     for (const ifs of Object.values(networkInterfaces())) for (const i of ifs ?? []) if (i.family === 'IPv4' && !i.internal) console.log(`  LAN: http://${i.address}:${port}/`);
     console.log('  Warning: --lan has no auth; anyone on this network can read the page.');

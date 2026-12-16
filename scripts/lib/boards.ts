@@ -1,14 +1,18 @@
 // What the pages server knows about the library without opening a table: the navigation page's list (a few small
 // files per table, each read once per change), which run plan a table's Progress tab shows, and which drafts are still open.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { readRecords } from './csv.ts';
-import { LIBRARY, PLATFORMS, draftsDir, listFeatures, readManifest, tableDir } from './library.ts';
+import { readSkipped } from './skipped.ts';
+import { LIBRARY, PLATFORMS, atDir, draftsDir, listFeatures, readManifest, tableDir } from './library.ts';
 import { parseQuestions, readAnswers, readSettled } from './questions.ts';
 import { bugStatus, isOpenStatus } from './ebug-status.ts';
 import { readRegression } from './regression.ts';
-import { atReading, readAtSources, readSuites, suiteOf } from './at-results.ts';
+import { atBugFigures, atLink, atReading, readSuites, suiteOf } from './at-results.ts';
 import { tableTr, trInfo } from './tr-info.ts';
+import { roadmapChecked, roadmapConfig } from './roadmap.ts';
+import { designSource } from './design-home.ts';
+import { designEbugs } from './design-ebugs.ts';
 
 const NAMES: Record<string, string> = { pdr: 'PowerDirector', phd: 'PhotoDirector' };
 const names = (dir: string) => { try { return readdirSync(dir).sort(); } catch { return []; } };   // a missing folder, or a file where one was expected
@@ -51,21 +55,45 @@ function tallyOf(csv: string, mui = false) {
   const latest = new Map<string, { at: number; result: string }>();
   for (const r of readRecords(readFileSync(csv, 'utf8'))) { const at = Date.parse(r['Recorded At']) || 0; if (r.ID && (r.Section === 'MUI') === mui && (latest.get(r.ID)?.at ?? -1) <= at) latest.set(r.ID, { at, result: r.Result ?? '' }); }
   const n = (re: RegExp) => [...latest.values()].filter(x => re.test(x.result)).length;
-  return { total: latest.size, pass: n(/^pass/i), fail: n(/^fail/i), blocked: n(/^block/i) };
+  // recorded: the newest Recorded At among the counted rows (0 when the column is empty), the run's own time
+  return { total: latest.size, pass: n(/^pass/i), fail: n(/^fail/i), blocked: n(/^block/i), recorded: Math.max(0, ...[...latest.values()].map(x => x.at)) };
 }
 
-/** The table's latest run: the one whose results.csv changed last, each case counted at its newest result. */
+/** The table's latest run: the one whose newest result was recorded last, each case counted at its newest result.
+ *  Times come from what the run wrote (results.csv › Recorded At, activity.log stamps), never a file's own time: a git
+ *  pull or checkout sets every file's time to the pull, which made a finished run look Running, or an older run the
+ *  latest, on the computer that pulled it (user, 2026-12-08). A results.csv with no Recorded At falls back to its file time. */
 export function lastRun(feature: string, platform: string) {
   const dir = join(tableDir(feature, platform), 'runs');
   // the newest run that holds anything but MUI rows (an MUI run is not the table's latest result)
-  let csv = '', tally: ReturnType<typeof tallyOf> | null = null;
-  for (const c of names(dir).map(n => join(dir, n, 'results.csv')).filter(existsSync).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)) {
+  let best: { csv: string; at: number; tally: ReturnType<typeof tallyOf> } | null = null;
+  for (const c of names(dir).map(n => join(dir, n, 'results.csv')).filter(existsSync)) {
     const t = byFile(c, () => tallyOf(c));
-    if (t?.total) { csv = c; tally = t; break; }
+    if (!t?.total) continue;
+    const at = t.recorded || statSync(c).mtimeMs;
+    if (!best || at > best.at) best = { csv: c, at, tally: t };
   }
-  if (!csv) return null;
-  const at = statSync(csv).mtime;
-  return { id: csv.split('/').at(-2)!, at: at.toISOString(), live: Date.now() - at.getTime() < 20 * 60_000, ...tally };
+  if (!best) return null;
+  const { recorded, ...tally } = best.tally;
+  // Running: a result recorded, or a device command stamped in activity.log, in the last 20 minutes. A long case can
+  // go 20 minutes without a new result while the phone is busy (2026-12-04: of two runs going at once, one showed
+  // Running and the other not).
+  const last = Math.max(best.at, lastActivity(join(dirname(best.csv), 'activity.log')));
+  return { id: best.csv.split('/').at(-2)!, at: new Date(best.at).toISOString(), live: Date.now() - last < 20 * 60_000, ...tally };
+}
+
+/** The newest time stamped in a run's activity.log (its last 8 KB), 0 when none. */
+function lastActivity(file: string): number {
+  if (!existsSync(file)) return 0;
+  const size = statSync(file).size, fd = openSync(file, 'r');
+  try {
+    const buf = Buffer.alloc(Math.min(size, 8192)); readSync(fd, buf, 0, buf.length, size - buf.length);
+    // only a line that starts with an ISO time is a stamp: a note's continuation line (「40 files · Video 00:20」)
+    // parses as a date too (the year 2040, 2026-12-08), which kept a finished run Running for years; a time later
+    // than now is a clock error, never activity
+    const now = Date.now() + 60_000;
+    return Math.max(0, ...buf.toString('utf8').split('\n').map(l => /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(l) ? Date.parse(l.split(' ')[0]) || 0 : 0).filter(t => t <= now));
+  } finally { closeSync(fd); }
 }
 
 /** What waits on a person: questions nobody answered, answers and new-case notes the agent has not applied. */
@@ -110,6 +138,14 @@ export function planned(feature: string, platform: string): { version: string; i
 }
 /** The GM date of each app version of a product, per platform (`library/<product>/releases.json`, from the Kanban
  *  roadmap; user, 2026-11-26). */
+/** Where the product's releases come from and when they were read (the sheet's tab, the date releases.json last
+ *  changed, this computer's last read and its error), for the Dashboard's roadmap note. */
+export function roadmapInfo(product: string): { tab: string; url: string; read: string; checked: string; error: string } | null {
+  const cfg = roadmapConfig(product); if (!cfg) return null;
+  const file = join(LIBRARY, product, 'releases.json'), rj = byFile(file, () => JSON.parse(readFileSync(file, 'utf8')), 'releases-file:') as any;
+  const c = roadmapChecked()[product];
+  return { tab: cfg.tab, url: `https://docs.google.com/spreadsheets/d/${cfg.sheet_id}/edit?gid=${cfg.gid}#gid=${cfg.gid}`, read: rj?.read ?? '', checked: c?.at ?? '', error: c?.error ?? '' };
+}
 export function releases(product: string): { platform: string; version: string; gm: string }[] {
   const file = join(LIBRARY, product, 'releases.json');
   return (byFile(file, () => JSON.parse(readFileSync(file, 'utf8')).releases, 'releases:') as any[] | undefined) ?? [];
@@ -169,11 +205,22 @@ export function filedBugs(feature: string, platform: string): Filed[] {
   }
   return [...all.values()];
 }
+/** The eBugs a design home filed from this feature's screens (lib/design-home.ts): a Design file two features share is
+ *  checked once, and each feature counts the eBugs of its own screens and of the shared ones. */
+function homeDesignBugs(feature: string, platform: string): Filed[] {
+  const src = designSource(feature, platform);
+  if (!src.home) return [];
+  const own = new Set(filedBugs(feature, platform).map(b => b.code)), codes = new Set<string>();
+  const screens = byFile(join(src.table, 'design', 'plan.json'), () => new Map<string, string>((json(join(src.table, 'design', 'plan.json'))?.screens ?? []).map((x: any) => [String(x.id), String(x.name ?? '')])), 'names:') ?? new Map<string, string>();
+  for (const [k, list] of designEbugs(src.table)) if (src.keep(screens.get(k.split(' ')[0]) ?? '')) for (const b of list) if (b.kind === 'filed') codes.add(b.code);
+  // every eBug the design check filed is a Design bug here, as the Design tab lists it (user, 2026-12-08), whatever its type
+  return filedBugs(src.feature, platform).filter(b => codes.has(b.code) && !own.has(b.code)).map(b => b.kind === 'mui' ? b : { ...b, kind: 'ui' as const });
+}
 /** Per kind: how many were filed and how many are still open; `checked` = the oldest eCL reading among them (0 = some
  *  were never refreshed and count by their status at filing). */
 export function bugCounts(feature: string, platform: string) {
   const out = { fn: { filed: 0, open: 0 }, ui: { filed: 0, open: 0 }, mui: { filed: 0, open: 0 }, checked: Infinity as number };
-  for (const b of filedBugs(feature, platform)) {
+  for (const b of [...filedBugs(feature, platform), ...homeDesignBugs(feature, platform)]) {
     const now = bugStatus(b.code);
     out[b.kind].filed++; if (isOpenStatus(now?.status ?? b.filedStatus)) out[b.kind].open++;
     out.checked = Math.min(out.checked, now?.at ?? 0);
@@ -220,16 +267,17 @@ export function muiStatus(feature: string, platform: string) {
 /** The design check: screens measured (the newest measure of each over every run) and how many differ (a settled bug),
  *  hold a question or are not reviewed yet; `due` when a plan exists and nothing is captured. */
 export function designStatus(feature: string, platform: string) {
-  const table = tableDir(feature, platform), dir = join(table, 'runs'), seen = new Map<string, { at: string; state: string }>();
+  // a design home's check (lib/design-home.ts) counts here kept to this feature's screens
+  const src = designSource(feature, platform), table = src.table, dir = join(table, 'runs'), seen = new Map<string, { at: string; state: string }>();
   for (const n of names(dir)) {
     const cf = join(dir, n, 'design', 'compare.json'), ff = join(dir, n, 'design', 'findings.json');
-    const screens = byFile(cf, () => (json(cf)?.screens ?? []).map((x: any) => ({ id: String(x.id), at: String(x.captured_at ?? '') }))) as { id: string; at: string }[] | null;
+    const screens = byFile(cf, () => (json(cf)?.screens ?? []).map((x: any) => ({ id: String(x.id), name: String(x.name ?? ''), at: String(x.captured_at ?? '') }))) as { id: string; name: string; at: string }[] | null;
     if (!screens) continue;
     const found = byFile(ff, () => Object.fromEntries(Object.entries<any>(json(ff)?.screens ?? {}).map(([id, items]) => {
       const v = Object.values<any>(items ?? {}).map(i => i?.verdict);
       return [id, v.includes('bug') ? 'differs' : v.includes('question') ? 'question' : 'matches'];
     }))) as Record<string, string> | null;
-    for (const x of screens) if ((seen.get(x.id)?.at ?? '') <= x.at) seen.set(x.id, { at: x.at, state: found ? found[x.id] ?? 'matches' : 'unreviewed' });
+    for (const x of screens) if (src.keep(x.name) && (seen.get(x.id)?.at ?? '') <= x.at) seen.set(x.id, { at: x.at, state: found ? found[x.id] ?? 'matches' : 'unreviewed' });
   }
   if (!seen.size) return existsSync(join(table, 'design', 'plan.json')) ? { due: true } : null;
   const n = (k: string) => [...seen.values()].filter(x => x.state === k).length;
@@ -259,16 +307,16 @@ export function latestTally(feature: string, platform: string): { pass: number; 
 /** A table's AT side (user, 2026-11-27): its Jenkins job (at.json), the latest build read from it and its [AT] eBugs
  *  (lib/at-results.ts, this computer's last refresh). */
 function atOf(feature: string, platform: string) {
-  const src = readAtSources(feature)[platform], r = atReading(feature, platform);
-  const bugs = r?.bugs ? { filed: r.bugs.length, open: r.bugs.filter(b => isOpenStatus(b.status)).length, list: r.bugs.map(b => ({ ...b, open: isOpenStatus(b.status) })) } : null;
+  const src = atLink(feature, platform), r = atReading(feature, platform);
+  const bugs = atBugFigures(r?.bugs, src ? r?.result : null);
   return { at_job: src ? { url: src.jenkins ?? '', kind: src.source ?? null, suite: src.folder ? src.suite ?? 'core' : null, folder: src.folder ?? null } : null, at_result: src ? r?.result ?? null : null, at_error: src ? r?.error ?? null : null, at_read: r?.at ?? 0, at_bugs: bugs, at_bugs_error: r?.bugs_error ?? null };
 }
 
 export function listBoards() {
-  const products = new Map<string, { id: string; name: string; releases: unknown[]; at_suites: unknown[]; features: unknown[] }>();
+  const products = new Map<string, { id: string; name: string; releases: unknown[]; skipped: unknown; roadmap: unknown; at_suites: unknown[]; features: unknown[] }>();
   for (const id of listFeatures()) {
     const product = id.split('/')[0];
-    if (!products.has(product)) products.set(product, { id: product, name: json(join(LIBRARY, product, 'product.json'))?.name ?? NAMES[product] ?? product, releases: releases(product), at_suites: PLATFORMS.flatMap(pl => readSuites(product, pl).map(x => suiteOf(product, pl, x))), features: [] });
+    if (!products.has(product)) products.set(product, { id: product, name: json(join(LIBRARY, product, 'product.json'))?.name ?? NAMES[product] ?? product, releases: releases(product), skipped: readSkipped(product), roadmap: roadmapInfo(product), at_suites: PLATFORMS.flatMap(pl => readSuites(product, pl).map(x => suiteOf(product, pl, x))), features: [] });
     let title = '';
     // a table being saved right now (a half-written file) sits out this view; the rest of the list still shows
     const platforms = PLATFORMS.filter(p => existsSync(tableDir(id, p))).flatMap(platform => { try {
@@ -276,11 +324,14 @@ export function listBoards() {
       title ||= m?.title ?? json(join(draftsDir(id, platform), drafts.at(-1) ?? '', 'spec.json'))?.title ?? '';
       const n = m ? caseCounts(id, platform) : null, plannedFor = planned(id, platform), ran = testedVersion(id, platform);
       return [{ platform, version: m?.version ?? null, cases: n?.cases ?? m?.cases ?? null, mui_cases: n?.mui ?? 0, ran_cases: m ? ranCases(id, platform) : 0, approved_at: m?.approved_at ?? null, drafts, plan: !!(plan.md && plan.draft), runs: runCount(id, platform), last: lastRun(id, platform), latest: m ? latestTally(id, platform) : null, waiting: waiting(id, platform, m ? undefined : drafts.at(-1)), app: plannedFor?.version || ran, ran, items: plannedFor?.items ?? [], tested: lastTested(id, platform), at: readRegression(id)[platform] ?? null, ...atOf(id, platform),
+        // a table the at-conversion skill has converted (at/<platform>/<feature>/conversion.json, scripts/at.ts): listed under Regression (AT)
+        // as waiting to be confirmed until its AT mark is set (user, 2026-12-01)
+        conversion: json(join(atDir(id, platform), 'conversion.json')) ?? null,
         bugs: bugCounts(id, platform), mui: m ? muiStatus(id, platform) : null, design: designStatus(id, platform) }];
     } catch { return []; } }).filter(p => p.version || p.drafts.length);
     if (platforms.length) products.get(product)!.features.push({ id, title: title || id.split('/')[1], platforms });
   }
-  // The product's suite row holds only the cases the casebook did not create (user, 2026-11-27): the folders of the
+  // The product's suite row holds only the cases the spec agent v2 did not create (user, 2026-11-27): the folders of the
   // tables converted to AT and linked to it (at.json "folder") are their own rows, so they leave the suite's figures.
   for (const pr of products.values()) for (const su of pr.at_suites as any[]) {
     const r = su.result; if (!r?.folders) continue;
@@ -289,7 +340,9 @@ export function listBoards() {
     if (!linked.length) continue;
     const less = (k: 'total' | 'pass' | 'fail' | 'skip') => r[k] - linked.reduce((n: number, x: any) => n + x[k], 0);
     const total = less('total'), pass = less('pass'), fail = less('fail'), skip = less('skip');
-    su.result = { ...r, total, pass, fail, skip, blocked: Math.max(0, total - pass - fail - skip), excluded: linked.map((x: any) => ({ folder: x.folder, title: x.title, total: x.total })), launch_total: r.total };
+    su.result = { ...r, total, pass, fail, skip, blocked: Math.max(0, total - pass - fail - skip), excluded: linked.map((x: any) => ({ folder: x.folder, title: x.title, total: x.total })), launch_total: r.total,
+      // the whole launch as ReportPortal shows it (user, 2026-12-07: its 「Total」 is the figure people check against)
+      launch_all: { total: r.total, pass: r.pass, fail: r.fail, skip: r.skip, blocked: r.blocked ?? 0 } };
   }
   return [...products.values()].filter(p => p.features.length);
 }
