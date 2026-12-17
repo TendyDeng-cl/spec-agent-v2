@@ -1,0 +1,9 @@
+Product Beautifier panel in Photo Editor, project 20261126-2, 5 results (R5,R4 / R3,R2 / R1), 2:3 1K, business-demo 2026-11-26 +08
+Recent Gen list: scrollHeight 517; R3 = 3rd item (content y 183-334)
+TC-190 (viewport 1920x520, list clientHeight 305, view y 139-444):
+  before Edit: scrollTop 60, R3 at 262-413 (fully visible), selected class css-mfbfhf
+  after Edit -> Recent Gen: scrollTop 0, R3 at 322-473 (bottom 29 px hidden), still selected, canvas = R3
+TC-191 (viewport 1920x390, list clientHeight 175, view y 139-314):
+  before Edit: scrollTop 342, R3 at -20..131 (out of view, above)
+  after Edit -> Recent Gen: scrollTop 0, R3 at 322-473 (out of view, below), still selected, canvas = R3
+  smallest scroll that shows R3 fully: scrollTop 159

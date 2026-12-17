@@ -13,6 +13,10 @@
 // names the case → its ISS → filed_bugcodes.json) and `known` (dedupe.txt: the existing ticket a Fail row repeats);
 // any other eBug code in the row's Actual or Disposition is `mentioned`. Links use the eCL address the ebug-tr-filer
 // skill prescribes (HandleMainEbug.asp?BugCode=).
+// UI coverage (user, 2026-11-30; from the web runner's evidence report): with a control-trace.json, each run shows how
+// many of the table's control groups (n/a left out: the fixed denominator) its cases are traced to press, and each case
+// how many groups it presses. Design coverage from the trace only, never rebuilt here; when a row the trace cites was
+// edited after the trace was reviewed (row_hashes, lib/coverage.ts traceFreshness), the section says stale and names it.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
@@ -22,6 +26,7 @@ import { thumbnail } from './lib/thumbs.ts';
 import { ROOT, arg, assertIds, readManifest, readTable, tableDir } from './lib/library.ts';
 import { zhCaseText } from './lib/zh.ts';
 import { withShared } from './lib/page-shared.ts';
+import { caseSetCoverage, traceFreshness } from './lib/coverage.ts';
 
 const [feature, platform] = process.argv.slice(2);
 assertIds(feature, platform);
@@ -74,6 +79,13 @@ function ebugIndex() {
           const [code, what = '', tcs = ''] = l.split('\t'); codes = [];
           if (!info.has(code)) info.set(code, { title: what.trim(), tags: '' });
           for (const tc of tcs.match(/TC-\d+/g) ?? []) for (const run of runs) add(run, tc, code, 'known');
+        } else if (!l.startsWith('#') && /—\s*[A-Z]{3}\d{6}[P-]\d{4}(\s*\/\s*[A-Z]{3}\d{6}[P-]\d{4})*\s*$/.test(l)) {
+          // the prose form: "<what the ticket covers> (TC-001, TC-082) — <code>[ / <code>]"
+          const at = l.lastIndexOf('—'), what = l.slice(0, at).trim(); codes = [];
+          for (const code of l.slice(at).match(/[A-Z]{3}\d{6}[P-]\d{4}/g) ?? []) {
+            if (!info.has(code)) info.set(code, { title: what.replace(/\s*\([^)]*TC-\d+[^)]*\)\s*$/, ''), tags: '' });
+            for (const tc of what.match(/TC-\d+/g) ?? []) for (const run of runs) add(run, tc, code, 'known');
+          }
         } else if (/^\s+(TC-\d+)/.test(l)) for (const c of codes) for (const run of runs) add(run, l.trim().match(/^TC-\d+/)![0], c, 'known');
         else if (!/^\s/.test(l)) codes = [];
       }
@@ -121,7 +133,11 @@ function buildData(link: (abs: string) => string) {
       ids: list.map(c => c.id), cases: list.map(({ t, ...c }) => c) });
   }
   runs.sort((a, b) => (b.first || b.id).localeCompare(a.first || a.id));
-  return { feature, title, platform, built_at: new Date().toISOString(), runs, latest: latestOf(runs, cases) };
+  const tp = join(table, 'control-trace.json'), trace = existsSync(tp) ? JSON.parse(readFileSync(tp, 'utf8')) : null;
+  const latest = latestOf(runs, cases);
+  if (trace) for (const r of [...runs, latest].filter(Boolean)) { const { perCase, ...ui } = caseSetCoverage(trace.entries, r.ids); r.ui = ui; for (const c of r.cases) c.ui = perCase[c.id] ?? 0; }
+  const ui = trace ? (({ fresh, changed, missing, hashed }) => ({ fresh, changed, missing, hashed }))(traceFreshness(trace, cases)) : null;
+  return { feature, title, platform, ui, built_at: new Date().toISOString(), runs, latest };
 }
 
 // 「Latest results」 (user, 2026-11-27): each case of the approved table (MUI left out) at its newest result from any run,
@@ -139,7 +155,8 @@ function latestOf(runs: any[], cases: Record<string, string>[]) {
   const list = [...best.values()].sort((a, b) => a.seg.localeCompare(b.seg, 'en', { numeric: true }) || a.id.localeCompare(b.id, 'en', { numeric: true }));
   const times = list.map(c => Date.parse(c.at)).filter(Boolean);
   return { id: LATEST, all: true, phase: '', build: '', report: false, first: times.length ? new Date(Math.min(...times)).toISOString() : '', last: times.length ? new Date(Math.max(...times)).toISOString() : '',
-    n: list.length, runs: new Set(list.map(c => c.from)).size, tally: Object.fromEntries([...new Set(list.map(c => c.result))].map(x => [x, list.filter(c => c.result === x).length])),
+    // the runs the newest results come from, by name and newest first (「from R5」, not 「any of 1 run」; user, 2026-12-03)
+    n: list.length, runs: new Set(list.map(c => c.from)).size, from: runs.filter(r => list.some(c => c.from === r.id)).map(r => r.phase || r.id.replace(/^\d{4}-\d{2}-\d{2}-/, '').toUpperCase()), tally: Object.fromEntries([...new Set(list.map(c => c.result))].map(x => [x, list.filter(c => c.result === x).length])),
     ids: list.map(c => c.id), cases: list };
 }
 
@@ -156,7 +173,7 @@ if (serve) {
   const link = (abs: string) => `files/${encodeURI(relative(ROOT, abs).split('\\').join('/'))}`;
   let built: { stamp: string; data: ReturnType<typeof buildData> } | null = null;
   const dataFor = (req: import('node:http').IncomingMessage) => {
-    const stamp = String(req.headers['x-casebook-stamp'] ?? '');
+    const stamp = String(req.headers['x-spec-agent-v2-stamp'] ?? '');
     if (stamp && built?.stamp === stamp) return built.data;
     const data = buildData(link);
     if (stamp) built = { stamp, data };

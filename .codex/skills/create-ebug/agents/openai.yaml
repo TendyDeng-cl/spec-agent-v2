@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create eBug · Editable"
+  short_description: "Review eBugs in editable HTML and file approved content"
+  default_prompt: "Use $create-ebug to prepare one editable HTML evidence report, replay the reviewed export exactly, audit duplicates, and record verified BugCodes."

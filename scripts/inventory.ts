@@ -21,6 +21,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { arg, assertIds, featureDir, writeJson, writeJsonRows } from './lib/library.ts';
+import { loadProductConfig } from './lib/feature-config.ts';
 import { normLabel } from './lib/coverage.ts';
 
 const [feature, folder] = process.argv.slice(2);
@@ -34,9 +35,11 @@ if (!groups.length) { console.error(`No ${ex}/figma-inventory-<group>.json: extr
 
 const hash = (s: string) => { let h = 0x811c9dc5; for (const c of s) { h ^= c.codePointAt(0)!; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0').slice(0, 6); };
 const ANDROID = /pixel|android|galaxy/i;
-// Web frames (MyEdit and other websites, user 2026-11-24): a desktop-width frame or one named web/desktop/browser.
-const WEB = /(web|desktop|browser|pc)/i;
-const platformOf = (name: string, w: number) => WEB.test(name) || w >= 1024 ? 'web' : ANDROID.test(name) || [360, 384, 411, 412].includes(w) ? 'android' : 'ios';
+// Website frames and PC/Mac windows can have the same width. Use the product's web config to disambiguate.
+const webProduct = !!loadProductConfig(feature)?.web;
+const platformOf = (name: string, w: number) =>
+  /\b(web|browser)\b/i.test(name) || (webProduct && (w >= 1024 || /\b(desktop|pc)\b/i.test(name))) ? 'web'
+    : w >= 900 && !webProduct ? 'desktop' : ANDROID.test(name) || [360, 384, 411, 412].includes(w) ? 'android' : 'ios';
 const kindOf = (name: string, label: string) =>
   /^imput$|^input|text ?field|search|ai input/i.test(name) ? 'input'
   : /toggle|switch|checkbox|radio/i.test(name) ? 'toggle'
@@ -162,7 +165,11 @@ for (const a of arrows) {
 // single screens to iOS with "ios_only_screens": [{ "screen": "<id>", "why": "…" }] (Apple-only sheets, Face ID …).
 const shareIos = ov.android_uses_ios_frames !== false;
 const iosOnly = new Set((ov.ios_only_screens ?? []).map((d: any) => d.screen));
-const platformsOf = (s: string) => { const p = scrById.get(s)?.platform ?? 'ios'; return p === 'any' || (p === 'ios' && shareIos && !iosOnly.has(s)) ? ['ios', 'android'] : [p]; };
+// a panel ('any') belongs to the pairs the file draws phones or windows for: mobile, desktop or both
+const pairs = (() => { const ps = new Set([...scrById.values()].map((x: any) => x.platform)); const d = ps.has('desktop'), m = ps.has('ios') || ps.has('android');
+  const web = ps.has('web') || (webProduct && !m && !d);
+  return [...(m || (!d && !web) ? ['ios', 'android'] : []), ...(d ? ['pc', 'mac'] : []), ...(web ? ['web'] : [])]; })();
+const platformsOf = (s: string) => { const p = scrById.get(s)?.platform ?? 'ios'; return p === 'desktop' ? ['pc', 'mac'] : p === 'any' ? pairs : p === 'ios' && shareIos && !iosOnly.has(s) ? ['ios', 'android'] : [p]; };
 for (const c of controls) c.platforms = [...new Set(c.screens.flatMap(platformsOf))].sort();
 
 // Groups: what the totals count (user, 2026-10-28). One group per
@@ -305,5 +312,7 @@ console.log(JSON.stringify({
   ios_required: new Set(controls.filter(c => c.platforms.includes('ios')).map(c => c.group)).size,
   android_required: new Set(controls.filter(c => c.platforms.includes('android')).map(c => c.group)).size,
   web_required: new Set(controls.filter(c => c.platforms.includes('web')).map(c => c.group)).size,
+  pc_required: new Set(controls.filter(c => c.platforms.includes('pc')).map(c => c.group)).size,
+  mac_required: new Set(controls.filter(c => c.platforms.includes('mac')).map(c => c.group)).size,
   arrows: count(arrows, a => a.duplicate_of ? 'duplicate' : a.kind), pdf: Object.fromEntries(Object.entries(files).map(([k, f]) => [k, f.pdf ?? null])),
 }, null, 1));

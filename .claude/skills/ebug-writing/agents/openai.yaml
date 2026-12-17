@@ -1,0 +1,4 @@
+interface:
+  display_name: "eBug Writing"
+  short_description: "Write MyEdit Biz eBug text to the house format"
+  default_prompt: "Use $ebug-writing to compose the Short Description, Repro Steps, Result, Expect Result and Note of a MyEdit Biz eBug, following the format derived from the 1,831-bug corpus."

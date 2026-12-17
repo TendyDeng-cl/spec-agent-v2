@@ -1,0 +1,22 @@
+{"t":"2026-11-26T14:20:14+08:00","event":"run-start","session":"main","five_hour_pct":28,"five_hour_resets":"2026-11-26T07:00Z","weekly_pct":77,"weekly_resets":"2026-11-26T20:00Z","context_tokens":121621}
+{"t":"2026-11-26T14:24:27+08:00","event":"signed-in+init"}
+{"t":"2026-11-26T14:24:36+08:00","event":"signed-in+init"}
+{"t":"2026-11-26T14:25:00+08:00","event":"segment-start","segment":"W1-a..c","five_hour_pct":28,"weekly_pct":77}
+{"t":"2026-11-26T14:38:58+08:00","event":"segment-end","segment":"W1-a..c","subagent_tokens":244310,"tool_uses":101,"duration_ms":827461,"tally":"47P/5F/2B","credits":"94949->94949","five_hour_pct":34,"weekly_pct":78,"main_context_tokens":146278}
+{"t":"2026-11-26T14:38:58+08:00","event":"segment-start","segment":"W1-d..f","five_hour_pct":34,"weekly_pct":78}
+{"t":"2026-11-26T14:49:30+08:00","event":"segment-end","segment":"W1-d (partial)","subagent_tokens":235133,"tool_uses":92,"duration_ms":618207,"tally":"17P/0F/0B, 8 not run","credits":"94949->94934","generations":3,"five_hour_pct":38,"weekly_pct":78,"main_context_tokens":150997,"blocker":"app pages blank, session half signed out"}
+{"t":"2026-11-26T14:49:30+08:00","event":"paused","reason":"waiting for user to re-sign in"}
+{"t":"2026-11-26T15:33:10+08:00","event":"blocked","reason":"after user re-sign-in, /en/home root still renders empty in fresh tab; landing / shows avatar T; 5 old tool tabs refuse to close (leave-page guard)"}
+{"t":"2026-11-26T15:35:01+08:00","event":"resumed","note":"5-hour window reset 15:00; previous window last read 38% at 14:50 (run share 28->38+); new window","five_hour_pct":7,"weekly_pct":80,"main_context_tokens":168448}
+{"t":"2026-11-26T15:35:01+08:00","event":"segment-start","segment":"W1-d(rest)..f","five_hour_pct":7,"weekly_pct":80}
+{"t":"2026-11-26T15:54:25+08:00","event":"segment-end","segment":"W1-d(rest)..f","subagent_tokens":246646,"tool_uses":156,"duration_ms":1152906,"tally":"W1-d +8P; W1-e 4P/3B; W1-f 17P/2B","credits":"94934->94921","generations":5,"five_hour_pct":11,"weekly_pct":81,"main_context_tokens":175049}
+{"t":"2026-11-26T15:54:25+08:00","event":"segment-start","segment":"W1-g..j","five_hour_pct":11,"weekly_pct":81}
+{"t":"2026-11-26T16:38:33+08:00","event":"segment-end","segment":"W1-g..j+wrap","subagent_tokens":356829,"tool_uses":226,"duration_ms":2626097,"tally":"W1 total 152P/11F/12B","credits":"94921->94849","generations":19,"five_hour_pct":18,"weekly_pct":82,"main_context_tokens":183913}
+{"t":"2026-11-26T16:38:33+08:00","event":"segment-start","segment":"W3-a+wrap","five_hour_pct":18,"weekly_pct":82}
+{"t":"2026-11-26T16:40:37+08:00","event":"segment-end","segment":"W3-a (aborted, 0 rows)","subagent_tokens":132764,"tool_uses":29,"duration_ms":98726,"blocker":"tab group removed when last tab closed; Photo Editor tab left outside group"}
+{"t":"2026-11-26T16:40:37+08:00","event":"segment-start","segment":"W3-a retry+wrap"}
+{"t":"2026-11-26T16:52:35+08:00","event":"segment-end","segment":"W3-a retry+wrap","subagent_tokens":209630,"tool_uses":95,"duration_ms":700067,"tally":"7P/2F/3B","credits":"94849->94831","generations":6,"five_hour_pct":21,"weekly_pct":82,"main_context_tokens":194719}
+{"t":"2026-11-26T16:52:35+08:00","event":"segment-start","segment":"W4+W5+W2","five_hour_pct":21,"weekly_pct":82}
+{"t":"2026-11-26T17:02:24+08:00","event":"segment-end","segment":"W4+W5+W2","subagent_tokens":176023,"tool_uses":67,"duration_ms":567471,"tally":"W4 0P/0F/2B; W5 2P/1I; W2 2P/6B","credits":"94831->94819","generations":3,"five_hour_pct":24,"weekly_pct":83,"main_context_tokens":201922}
+{"t":"2026-11-26T17:02:24+08:00","event":"run-end","five_hour_pct":24,"weekly_pct":83}
+{"t":"2026-11-26T17:52:46+08:00","event":"late-notification","segment":"W1-g..j+wrap","subagent_tokens_final":357241,"delta":412}

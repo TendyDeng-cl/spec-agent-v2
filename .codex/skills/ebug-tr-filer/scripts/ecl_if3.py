@@ -63,7 +63,7 @@ BELONG_WEB_TO_API.update({"RDSK": "Setup Kit", "PCArt": "PC-Art", "PCDoc": "PC-D
 # ECL ProductCode (the BugCode prefix) -> the product token the Short Description
 # format uses. These are NOT the same string and are easy to conflate.
 CODE_TO_SHORT_PRODUCT = {
-    "DRI": "PDR-I", "DRA": "PDR-A", "VDE": "PDR", "PDP": "PHD",
+    "DRI": "PDR-I", "DRA": "PDR-A", "VDE": "PDR", "PDP": "PHD", "MYB": "MyEdit Biz",
 }
 
 
@@ -371,7 +371,8 @@ def cmd_create(a):
     else:
         print(f"  Template 「{t['TemplateName']}」 ({t['TemplateID']}) = the TR's template")
     tr_build = str(tr.get("TRBuild") or "")
-    if f"{a.version}.{a.build}" not in tr_build:
+    # some products write the build with a "v" (「20.19.5.v202612022136」, 2026-12-03)
+    if not re.search(rf"(?<![\d.]){re.escape(a.version)}\.v?{re.escape(a.build)}(?!\d)", tr_build):
         raise ECLError(f"{a.tr} is for 「{tr_build}」, not {a.version}.{a.build}. Nothing was sent.")
 
     # The format check is a GATE, not a separate step someone can forget. Filing is
@@ -387,11 +388,13 @@ def cmd_create(a):
                                "check_ebug_format.py")
         cmd = [sys.executable, checker, a.bodies, "--product", short_product,
                "--version", a.version,
-               "--upload-dir", os.path.dirname(os.path.abspath(a.bodies))]
-        if os.environ.get("ALLOW_AGENT_UX") == "1":   # casebook: UX rule restored 2026-11-13 (overlay rule 5)
+               "--upload-dir", os.path.dirname(os.path.abspath(a.bodies))] + a.format_arg
+        if os.environ.get("ALLOW_AGENT_UX") == "1":   # spec agent v2: UX rule restored 2026-11-13 (overlay rule 5)
             cmd.append("--allow-agent-ux")
         if a.mui:   # MUI language tags ([DEU] [NLD]…) are valid only against the feature's mui.json
             cmd += ["--mui", a.mui]
+        if a.videos_requested:   # the user asked for recordings on these tickets (reviewer rule 3)
+            cmd += ["--videos-requested"]
         print(f"Format check: {short_product} {a.version}", flush=True)
         if subprocess.call(cmd) != 0:
             raise ECLError(
@@ -874,11 +877,11 @@ def cmd_comment(a):
     the usual comment mail goes out. "Send Event fail." means the comment WAS
     saved and only the mail failed: never resend, read it back instead.
 
-    Casebook overlay rule 6 / AGENTS.md: no comments on existing eBugs until the
+    Spec Agent v2 overlay rule 6 / AGENTS.md: no comments on existing eBugs until the
     user lifts it. Refused unless ALLOW_ECL_COMMENT=1, which only that allows.
     """
     if os.environ.get("ALLOW_ECL_COMMENT") != "1":
-        raise ECLError("Refused: no comments on existing eBugs (casebook overlay rule 6, "
+        raise ECLError("Refused: no comments on existing eBugs (spec agent v2 overlay rule 6, "
                        "AGENTS.md › No comments on existing eBugs). Only the user lifting "
                        "that rule allows ALLOW_ECL_COMMENT=1.")
     code = a.bugcode.upper()
@@ -936,8 +939,13 @@ def main():
                    help="allow a Creator with no prior eBugs (first-time filer)")
     s.add_argument("--mui", help="the feature's mui.json, passed to the format check so MUI "
                    "language tags ([DEU] [NLD]…) are accepted")
+    s.add_argument("--videos-requested", action="store_true",
+                   help="the user asked for video attachments; passed to the format check")
     s.add_argument("--skip-format-check", action="store_true",
                    help="bypass check_ebug_format.py (every batch that did shipped malformed)")
+    s.add_argument("--format-arg", action="append", default=[],
+                   help="extra argument for the format check, repeatable — e.g. --format-arg=--videos-requested "
+                        "when the user asked for video, --format-arg=--no-link-ok=<key> for a reviewer-approved exception")
     s.add_argument("--other-template", default="",
                    help="file on a template other than the TR's own; only when the user named "
                         "that pool for the batch — the value is their reason, printed and kept")

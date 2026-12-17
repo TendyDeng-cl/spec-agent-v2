@@ -1,0 +1,622 @@
+[
+  {
+    "case": "TC-BIZPB-007-GENERATION-MATRIX",
+    "title_en": "Eight aspect-ratio generations and downloads on one tool page, then Recent Gen selection and scroll checks",
+    "rows": [
+      {
+        "section": "Entry",
+        "precondition": "1. Signed in to a test MyEdit Business account\n2. Desktop browser, English UI, window wider than 1200 px\n3. The Launcher is open",
+        "action": "In the Launcher's Product category, click the 「Product Beautifier」 card",
+        "expected": "An import window titled 「Product Beautifier」 opens with an image upload area and example images\nThe tool's Edit page is not entered before an image is chosen",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1103-IMPORT-B001"
+        ],
+        "fixtures": [],
+        "notes": "",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R01-IMPORT"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. The 「Product Beautifier」 import window is open (previous row)\n2. The account has at least 39 credits for this case",
+        "action": "1. Upload mug-dust-label.png (1200 × 1200) from the import window\n2. Set 「Select an aspect ratio」 to 「Original」\n3. Set 「Select resolution」 to 「1K」\n4. Set 「Background options」 to 「Original」\n5. Clear 「Additional instructions」 so the field is empty",
+        "expected": "Step 3: Each 「Select resolution」 option shows its pixel size for the current aspect ratio: with 「Original」 and the 1:1 source, 1K 1024 × 1024 px, 2K 2048 × 2048 px, 4K 2880 × 2880 px (Original is calculated from the imported image's ratio by the same resolution rule)\nStep 5: A credit icon beside 「Generate」 shows the credits per generated image for the selected resolution: 3 credits for 1K (2K 6, 4K 6), not the fixed 2 credits shown in Figma",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S005-B002",
+          "BIZ-PB-1030-S007-B012"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Expected sizes follow the RD fixed table (Roger Jung answer, 2026-11-03); record the menu values separately from the expected ones",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R01-SET"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. R01 settings applied: 「Original」, 「1K」, 「Background options」 「Original」, empty 「Additional instructions」 (previous row)\n2. The balance covers 3 credits",
+        "action": "1. Click 「Generate」 once\n2. Wait up to 300 seconds for the result",
+        "expected": "Step 1: Generation starts although 「Additional instructions」 is empty\nStep 2: When generation finishes, the canvas shows the selected generated result",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S014-B001",
+          "BIZ-PB-1030-S018-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "1 generation, 3 credits; no retry (300 s is a collection limit, not a product requirement)",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R01-GEN"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "The R01 result (Original, 1K, no instructions) is selected in 「Recent Gen」",
+        "action": "1. Note the local date, time and time zone\n2. Click 「Download」 once\n3. Open the downloaded file and read its format and pixel size",
+        "expected": "Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number\nStep 3: The file is a real JPG (JPEG) image\nStep 3: Width and height each differ from the expected 1024 × 1024 by less than 16 px, and width × height is at most 1,048,576 (Original, 1K), whatever size the 「Select resolution」 menu showed",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1103-OUTPUT-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "1 download; a browser duplicate-name suffix is not part of the product's file name",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R01-DOWNLOAD"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. R01 generated and downloaded on this tool page (previous rows)\n2. No generation is in progress",
+        "action": "1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading\n2. Set 「Select an aspect ratio」 to 「1:1」\n3. Set 「Select resolution」 to 「2K」\n4. Set 「Background options」 to 「Original」\n5. Enter the text of steam.txt in 「Additional instructions」",
+        "expected": "Step 3: Each 「Select resolution」 option shows its pixel size for 「1:1」: 1K 1024 × 1024 px, 2K 2048 × 2048 px, 4K 2880 × 2880 px\nStep 5: A credit icon beside 「Generate」 shows 6 credits per generated image for 2K",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S005-B002",
+          "BIZ-PB-1030-S007-B012"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "Edit must still show the original mug-dust-label.png, not an earlier result; expected sizes follow the RD fixed table",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R02-EDIT+R02-SET"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. R02 settings applied: 「1:1」, 「2K」, 「Background options」 「Original」, the text of steam.txt in 「Additional instructions」 (previous row)\n2. The balance covers 6 credits",
+        "action": "1. Click 「Generate」 once\n2. Wait up to 300 seconds for the result",
+        "expected": "Step 1: Generation starts with 「Additional instructions」 filled in\nStep 2: When generation finishes, the canvas shows the selected generated result",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S015-B001",
+          "BIZ-PB-1030-S018-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "1 generation, 6 credits; no retry",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R02-GEN"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "The R02 result (1:1, 2K, steam.txt instructions) is selected in 「Recent Gen」",
+        "action": "1. Note the local date, time and time zone\n2. Click 「Download」 once\n3. Open the downloaded file and read its format and pixel size",
+        "expected": "Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number\nStep 3: The file is a real JPG (JPEG) image\nStep 3: The image is exactly 2048 × 2048 px (RD fixed table for 1:1, 2K), whatever size the 「Select resolution」 menu showed",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1103-OUTPUT-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "1 download; a browser duplicate-name suffix is not part of the product's file name",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R02-DOWNLOAD"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. R02 generated and downloaded on this tool page (previous rows)\n2. No generation is in progress",
+        "action": "1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading\n2. Set 「Select an aspect ratio」 to 「2:3」\n3. Set 「Select resolution」 to 「4K」\n4. Set 「Background options」 to 「Original」\n5. Clear 「Additional instructions」 so the field is empty",
+        "expected": "Step 3: Each 「Select resolution」 option shows its pixel size for 「2:3」: 1K 832 × 1248 px, 2K 1664 × 2496 px, 4K 2336 × 3504 px\nStep 5: A credit icon beside 「Generate」 shows 6 credits per generated image for 4K",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S005-B002",
+          "BIZ-PB-1030-S007-B012"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Edit must still show the original mug-dust-label.png, not an earlier result; expected sizes follow the RD fixed table",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R03-EDIT+R03-SET"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. R03 settings applied: 「2:3」, 「4K」, 「Background options」 「Original」, empty 「Additional instructions」 (previous row)\n2. The balance covers 6 credits",
+        "action": "1. Click 「Generate」 once\n2. Wait up to 300 seconds for the result",
+        "expected": "Step 1: Generation starts although 「Additional instructions」 is empty\nStep 2: When generation finishes, the canvas shows the selected generated result",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S014-B001",
+          "BIZ-PB-1030-S018-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "1 generation, 6 credits; no retry",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R03-GEN"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "The R03 result (2:3, 4K, no instructions) is selected in 「Recent Gen」",
+        "action": "1. Note the local date, time and time zone\n2. Click 「Download」 once\n3. Open the downloaded file and read its format and pixel size",
+        "expected": "Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number\nStep 3: The file is a real JPG (JPEG) image\nStep 3: The image is exactly 2336 × 3504 px (RD fixed table for 2:3, 4K), whatever size the 「Select resolution」 menu showed",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1103-OUTPUT-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "1 download; a browser duplicate-name suffix is not part of the product's file name",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R03-DOWNLOAD"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. R03 generated and downloaded on this tool page (previous rows)\n2. No generation is in progress",
+        "action": "1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading\n2. Set 「Select an aspect ratio」 to 「3:2」\n3. Set 「Select resolution」 to 「1K」\n4. Set 「Background options」 to 「Original」\n5. Enter the text of steam.txt in 「Additional instructions」",
+        "expected": "Step 3: Each 「Select resolution」 option shows its pixel size for 「3:2」: 1K 1248 × 832 px, 2K 2496 × 1664 px, 4K 3504 × 2336 px\nStep 5: A credit icon beside 「Generate」 shows 3 credits per generated image for 1K",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S005-B002",
+          "BIZ-PB-1030-S007-B012"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "Edit must still show the original mug-dust-label.png, not an earlier result; expected sizes follow the RD fixed table",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R04-EDIT+R04-SET"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. R04 settings applied: 「3:2」, 「1K」, 「Background options」 「Original」, the text of steam.txt in 「Additional instructions」 (previous row)\n2. The balance covers 3 credits",
+        "action": "1. Click 「Generate」 once\n2. Wait up to 300 seconds for the result",
+        "expected": "Step 1: Generation starts with 「Additional instructions」 filled in\nStep 2: When generation finishes, the canvas shows the selected generated result",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S015-B001",
+          "BIZ-PB-1030-S018-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "1 generation, 3 credits; no retry",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R04-GEN"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "The R04 result (3:2, 1K, steam.txt instructions) is selected in 「Recent Gen」",
+        "action": "1. Note the local date, time and time zone\n2. Click 「Download」 once\n3. Open the downloaded file and read its format and pixel size",
+        "expected": "Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number\nStep 3: The file is a real JPG (JPEG) image\nStep 3: The image is exactly 1248 × 832 px (RD fixed table for 3:2, 1K), whatever size the 「Select resolution」 menu showed",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1103-OUTPUT-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "1 download; a browser duplicate-name suffix is not part of the product's file name",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R04-DOWNLOAD"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. R04 generated and downloaded on this tool page (previous rows)\n2. No generation is in progress",
+        "action": "1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading\n2. Set 「Select an aspect ratio」 to 「3:4」\n3. Set 「Select resolution」 to 「2K」\n4. Set 「Background options」 to 「Original」\n5. Clear 「Additional instructions」 so the field is empty",
+        "expected": "Step 3: Each 「Select resolution」 option shows its pixel size for 「3:4」: 1K 864 × 1152 px, 2K 1728 × 2304 px, 4K 2448 × 3264 px\nStep 5: A credit icon beside 「Generate」 shows 6 credits per generated image for 2K",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S005-B002",
+          "BIZ-PB-1030-S007-B012"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Edit must still show the original mug-dust-label.png, not an earlier result; expected sizes follow the RD fixed table",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R05-EDIT+R05-SET"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. R05 settings applied: 「3:4」, 「2K」, 「Background options」 「Original」, empty 「Additional instructions」 (previous row)\n2. The balance covers 6 credits",
+        "action": "1. Click 「Generate」 once\n2. Wait up to 300 seconds for the result",
+        "expected": "Step 1: Generation starts although 「Additional instructions」 is empty\nStep 2: When generation finishes, the canvas shows the selected generated result",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S014-B001",
+          "BIZ-PB-1030-S018-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "1 generation, 6 credits; no retry",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R05-GEN"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "The R05 result (3:4, 2K, no instructions) is selected in 「Recent Gen」",
+        "action": "1. Note the local date, time and time zone\n2. Click 「Download」 once\n3. Open the downloaded file and read its format and pixel size",
+        "expected": "Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number\nStep 3: The file is a real JPG (JPEG) image\nStep 3: The image is exactly 1728 × 2304 px (RD fixed table for 3:4, 2K), whatever size the 「Select resolution」 menu showed",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1103-OUTPUT-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "1 download; a browser duplicate-name suffix is not part of the product's file name",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R05-DOWNLOAD"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. R05 generated and downloaded on this tool page (previous rows)\n2. No generation is in progress",
+        "action": "1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading\n2. Set 「Select an aspect ratio」 to 「4:3」\n3. Set 「Select resolution」 to 「4K」\n4. Set 「Background options」 to 「Original」\n5. Enter the text of steam.txt in 「Additional instructions」",
+        "expected": "Step 3: Each 「Select resolution」 option shows its pixel size for 「4:3」: 1K 1152 × 864 px, 2K 2304 × 1728 px, 4K 3264 × 2448 px\nStep 5: A credit icon beside 「Generate」 shows 6 credits per generated image for 4K",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S005-B002",
+          "BIZ-PB-1030-S007-B012"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "Edit must still show the original mug-dust-label.png, not an earlier result; expected sizes follow the RD fixed table",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R06-EDIT+R06-SET"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. R06 settings applied: 「4:3」, 「4K」, 「Background options」 「Original」, the text of steam.txt in 「Additional instructions」 (previous row)\n2. The balance covers 6 credits",
+        "action": "1. Click 「Generate」 once\n2. Wait up to 300 seconds for the result",
+        "expected": "Step 1: Generation starts with 「Additional instructions」 filled in\nStep 2: When generation finishes, the canvas shows the selected generated result",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S015-B001",
+          "BIZ-PB-1030-S018-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "1 generation, 6 credits; no retry",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R06-GEN"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "The R06 result (4:3, 4K, steam.txt instructions) is selected in 「Recent Gen」",
+        "action": "1. Note the local date, time and time zone\n2. Click 「Download」 once\n3. Open the downloaded file and read its format and pixel size",
+        "expected": "Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number\nStep 3: The file is a real JPG (JPEG) image\nStep 3: The image is exactly 3264 × 2448 px (RD fixed table for 4:3, 4K), whatever size the 「Select resolution」 menu showed",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1103-OUTPUT-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "1 download; a browser duplicate-name suffix is not part of the product's file name",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R06-DOWNLOAD"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. R06 generated and downloaded on this tool page (previous rows)\n2. No generation is in progress",
+        "action": "1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading\n2. Set 「Select an aspect ratio」 to 「9:16」\n3. Set 「Select resolution」 to 「1K」\n4. Set 「Background options」 to 「Original」\n5. Clear 「Additional instructions」 so the field is empty",
+        "expected": "Step 3: Each 「Select resolution」 option shows its pixel size for 「9:16」: 1K 720 × 1280 px, 2K 1440 × 2560 px, 4K 2160 × 3840 px\nStep 5: A credit icon beside 「Generate」 shows 3 credits per generated image for 1K",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S005-B002",
+          "BIZ-PB-1030-S007-B012"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Edit must still show the original mug-dust-label.png, not an earlier result; expected sizes follow the RD fixed table",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R07-EDIT+R07-SET"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. R07 settings applied: 「9:16」, 「1K」, 「Background options」 「Original」, empty 「Additional instructions」 (previous row)\n2. The balance covers 3 credits",
+        "action": "1. Click 「Generate」 once\n2. Wait up to 300 seconds for the result",
+        "expected": "Step 1: Generation starts although 「Additional instructions」 is empty\nStep 2: When generation finishes, the canvas shows the selected generated result",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S014-B001",
+          "BIZ-PB-1030-S018-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "1 generation, 3 credits; no retry",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R07-GEN"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "The R07 result (9:16, 1K, no instructions) is selected in 「Recent Gen」",
+        "action": "1. Note the local date, time and time zone\n2. Click 「Download」 once\n3. Open the downloaded file and read its format and pixel size",
+        "expected": "Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number\nStep 3: The file is a real JPG (JPEG) image\nStep 3: The image is exactly 720 × 1280 px (RD fixed table for 9:16, 1K), whatever size the 「Select resolution」 menu showed",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1103-OUTPUT-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "1 download; a browser duplicate-name suffix is not part of the product's file name",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R07-DOWNLOAD"
+      },
+      {
+        "section": "Settings",
+        "precondition": "1. R07 generated and downloaded on this tool page (previous rows)\n2. No generation is in progress",
+        "action": "1. Click 「Edit」 on the same tool page, without re-uploading, replacing or reloading\n2. Set 「Select an aspect ratio」 to 「16:9」\n3. Set 「Select resolution」 to 「2K」\n4. Set 「Background options」 to 「Original」\n5. Enter the text of steam.txt in 「Additional instructions」",
+        "expected": "Step 3: Each 「Select resolution」 option shows its pixel size for 「16:9」: 1K 1280 × 720 px, 2K 2560 × 1440 px, 4K 3840 × 2160 px\nStep 5: A credit icon beside 「Generate」 shows 6 credits per generated image for 2K",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S005-B002",
+          "BIZ-PB-1030-S007-B012"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "Edit must still show the original mug-dust-label.png, not an earlier result; expected sizes follow the RD fixed table",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R08-EDIT+R08-SET"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. R08 settings applied: 「16:9」, 「2K」, 「Background options」 「Original」, the text of steam.txt in 「Additional instructions」 (previous row)\n2. The balance covers 6 credits",
+        "action": "1. Click 「Generate」 once\n2. Wait up to 300 seconds for the result",
+        "expected": "Step 1: Generation starts with 「Additional instructions」 filled in\nStep 2: When generation finishes, the canvas shows the selected generated result",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1030-S015-B001",
+          "BIZ-PB-1030-S018-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "1 generation, 6 credits; no retry",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R08-GEN"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "The R08 result (16:9, 2K, steam.txt instructions) is selected in 「Recent Gen」",
+        "action": "1. Note the local date, time and time zone\n2. Click 「Download」 once\n3. Open the downloaded file and read its format and pixel size",
+        "expected": "Step 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the uploaded file's name and no sequence number\nStep 3: The file is a real JPG (JPEG) image\nStep 3: The image is exactly 2560 × 1440 px (RD fixed table for 16:9, 2K), whatever size the 「Select resolution」 menu showed",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1103-OUTPUT-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "1 download; a browser duplicate-name suffix is not part of the product's file name",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX R08-DOWNLOAD"
+      },
+      {
+        "section": "Result viewer and toolbar",
+        "precondition": "1. R01–R08 generated and downloaded on the same tool page (previous rows)\n2. At least one result of this case is identifiable in 「Recent Gen」",
+        "action": "1. In 「Recent Gen」, select one result of this case (B)\n2. Switch to 「Edit」 without changing settings\n3. Switch back to 「Recent Gen」 without scrolling or selecting anything",
+        "expected": "Step 3: Result B is still selected\nStep 3: The canvas still shows result B",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1108-RECENT-SELECTION-B001",
+          "BIZ-PB-1108-RECENT-CANVAS-B001"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "steam.txt"
+        ],
+        "notes": "No generation; this row needs no list overflow",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX SC-PRECHECK+SC-BASE+SC-BASE-EDIT+SC-BASE-RETURN"
+      },
+      {
+        "section": "Result viewer and toolbar",
+        "precondition": "1. This case's results overflow the 「Recent Gen」 list at the current window size\n2. A result S that is not at either end of the list can be scrolled out of view",
+        "action": "1. In 「Recent Gen」, select result S\n2. Scroll only the 「Recent Gen」 list until S is completely out of view\n3. Switch to 「Edit」 without changing settings\n4. Click 「Recent Gen」 without scrolling",
+        "expected": "Step 4: The list scrolls automatically just enough for S to be fully visible, not further to centre or top it\nStep 4: S is still selected\nStep 4: The canvas still shows S",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1108-RECENT-SELECTION-B001",
+          "BIZ-PB-1108-RECENT-CANVAS-B001",
+          "BIZ-PB-1108-RECENT-REVEAL-B001"
+        ],
+        "fixtures": [],
+        "notes": "No generation; do not resize the window to force overflow; alignment caused by the list's end is not a failure",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX SC-J1+SC-J2+SC-J3+SC-J4"
+      },
+      {
+        "section": "Result viewer and toolbar",
+        "precondition": "1. A result S of this case can be fully visible in 「Recent Gen」\n2. The list can rest at a non-top scroll position",
+        "action": "1. Select S, keeping it fully visible with the list scrolled away from the top\n2. Switch to 「Edit」\n3. Switch back to 「Recent Gen」 without scrolling",
+        "expected": "Step 3: The list keeps the scroll position it had before leaving, and the view does not jump",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1108-RECENT-VISIBLE-B001"
+        ],
+        "fixtures": [],
+        "notes": "No generation; independent of the previous row",
+        "source": "TC-BIZPB-007-GENERATION-MATRIX SC-J5+SC-J6+SC-J6-RETURN"
+      }
+    ]
+  },
+  {
+    "case": "TC-BIZPB-013-CONTINUE-IMAGE",
+    "title_en": "Continue a Product Beautifier result in Ghost Mannequin",
+    "rows": [
+      {
+        "section": "Continue in other tools",
+        "precondition": "1. Signed in to a test account with at least 3 credits and no other account activity\n2. Desktop browser, English UI, window wider than 1200 px\n3. The complete list of image-continue targets and their uses for this environment (formal spec or PM confirmation) is at hand",
+        "action": "1. In the Launcher's Product category, click the 「Product Beautifier」 card\n2. Upload mug-dust-label.png from the import window\n3. Set 「Select an aspect ratio」 to 「1:1」\n4. Set 「Select resolution」 to 「1K」\n5. Set 「Background options」 to 「Original」\n6. Leave 「Additional instructions」 empty\n7. Click 「Generate」 once\n8. Wait up to 300 seconds and keep the result (R1) selected\n9. Open the top menu at the top of the page and find 「Ghost Mannequin」 in its tool categories, without clicking it\n10. Go through every image-continue candidate in the top menu and compare it with the target list",
+        "expected": "Step 10: The image-continue targets do not include tools that accept only a reference image and do not support image import",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1103-SUP-CONTINUE-B004"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "1 generation, 3 credits; blocked without a complete target-use list (a tool with both uses is not excluded)",
+        "source": "TC-BIZPB-013-CONTINUE-IMAGE J1+J2+J3+J4+J5+J6-HANDOFF-MENU"
+      },
+      {
+        "section": "Continue in other tools",
+        "precondition": "1. Product Beautifier result R1 is selected (previous row)\n2. The top menu shows 「Ghost Mannequin」",
+        "action": "1. In the top menu, click 「Ghost Mannequin」\n2. If a dialog offers to keep the current image, click its continue control (not 「Start New」)",
+        "expected": "Step 2: 「Ghost Mannequin」 opens with the selected Product Beautifier result R1 as its input image",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1103-SUP-CONTINUE-B001"
+        ],
+        "fixtures": [
+          "mug-dust-label.png"
+        ],
+        "notes": "Use the page's top menu only (not Launcher, result-card shortcuts or re-upload); the dialog may not appear; do not generate in Ghost Mannequin",
+        "source": "TC-BIZPB-013-CONTINUE-IMAGE J7-HANDOFF-CONFIRM+J7-HANDOFF"
+      }
+    ]
+  },
+  {
+    "case": "TC-BIZPB-026-EXAMPLE-E2E",
+    "title_en": "Import an example image, preview it, generate and download from the tool page",
+    "rows": [
+      {
+        "section": "Entry",
+        "precondition": "1. Signed in to a test account with at least 3 credits\n2. Desktop browser, English UI, window wider than 1200 px",
+        "action": "1. In the Launcher, click the 「Product Beautifier」 card\n2. Under 「Try with an example」, click a clearly recognisable example image",
+        "expected": "Step 2: The Product Beautifier Edit page opens and its preview shows the chosen example image",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1108-EXAMPLE-PREVIEW-B001"
+        ],
+        "fixtures": [],
+        "notes": "",
+        "source": "TC-BIZPB-026-EXAMPLE-E2E J1+J2"
+      },
+      {
+        "section": "Generation and credits",
+        "precondition": "1. The example image is imported (previous row)\n2. 「Select an aspect ratio」 1:1, 「Select resolution」 1K, 「Background options」 Original, 「Additional instructions」 empty\n3. 「Generate」 shows 3 credits",
+        "action": "1. Click 「Generate」 once\n2. Wait up to 300 seconds for the result",
+        "expected": "Step 2: Generation completes successfully for the example image",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1108-EXAMPLE-GENERATE-B001"
+        ],
+        "fixtures": [],
+        "notes": "1 generation, 3 credits; stop if the price is not 3 credits",
+        "source": "TC-BIZPB-026-EXAMPLE-E2E J3"
+      },
+      {
+        "section": "Replace, download and open",
+        "precondition": "The example result (R1) is selected in 「Recent Gen」",
+        "action": "1. Note the local date, time and time zone\n2. Click 「Download」 once\n3. Open the downloaded file and read its format and pixel size",
+        "expected": "Step 2: The selected result downloads from the tool page\nStep 2: The file name is 「myedit_business_product_beautifier_<MMDDhhmmss>.jpg」, where MMDDhhmmss is the month, day, hour, minute and second of the download (10 digits, no year), with no part of the original file name and no sequence number\nStep 3: The file is a real JPG (JPEG) image showing R1\nStep 3: The image is 1024 × 1024 px (1:1, 1K, RD fixed table)",
+        "priority": "P1",
+        "claims": [
+          "BIZ-PB-1108-EXAMPLE-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B001",
+          "BIZ-PB-1102-DOWNLOAD-B002",
+          "BIZ-PB-1103-OUTPUT-B001"
+        ],
+        "fixtures": [],
+        "notes": "1 download; a browser duplicate-name suffix is not part of the product's file name",
+        "source": "TC-BIZPB-026-EXAMPLE-E2E J4"
+      }
+    ]
+  },
+  {
+    "case": "TC-BIZPB-023-REPLACE-SOURCE",
+    "title_en": "A valid Replace Image loads the new source on the canvas",
+    "rows": [
+      {
+        "section": "Replace, download and open",
+        "precondition": "1. Signed in to a test account\n2. Desktop browser, English UI, window wider than 1200 px",
+        "action": "1. In the Launcher's Product category, click the 「Product Beautifier」 card\n2. Upload mug-dust-label.png and wait for it to load\n3. In 「Edit」, click 「Replace Image」\n4. If a replace confirmation appears, continue with its visible control\n5. Choose cosmetic-original.png and wait for the import to finish",
+        "expected": "Step 5: The 「Edit」 canvas shows the new cosmetics image instead of the orange mug image",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1103-VIEW-REPLACE-B001"
+        ],
+        "fixtures": [
+          "mug-dust-label.png",
+          "cosmetic-original.png"
+        ],
+        "notes": "No generation; whether settings reset and the confirmation's wording are not checked here",
+        "source": "TC-BIZPB-023-REPLACE-SOURCE J1+J2+J3+J4+J5+J6"
+      }
+    ]
+  },
+  {
+    "case": "TC-BIZPB-001-EMPTY-ASSETS",
+    "title_en": "Check the empty Product Beautifier assets folder, then open a new tab with Start New Design",
+    "rows": [
+      {
+        "section": "My Generated Assets",
+        "precondition": "1. Signed in to a test account with no Product Beautifier assets\n2. Run before any generation in the suite\n3. Desktop browser, English UI, window wider than 1200 px",
+        "action": "1. On the Launcher's left side, click 「My Generated Assets」\n2. Click the 「Image」 tab",
+        "expected": "Step 2: The 「Image」 category has a 「Product Beautifier」 folder",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S022-B001"
+        ],
+        "fixtures": [],
+        "notes": "If the folder is missing, block the case; do not generate or delete assets to create the state",
+        "source": "TC-BIZPB-001-EMPTY-ASSETS J1"
+      },
+      {
+        "section": "My Generated Assets",
+        "precondition": "The 「Image」 tab of 「My Generated Assets」 is open (previous row)",
+        "action": "Open the 「Product Beautifier」 folder",
+        "expected": "The folder shows 「You don't have any assets here」\nThe folder shows 「Click below to create your first design.」",
+        "priority": "P3",
+        "claims": [
+          "BIZ-PB-1030-S025-B001",
+          "BIZ-PB-1030-S025-B002"
+        ],
+        "fixtures": [],
+        "notes": "",
+        "source": "TC-BIZPB-001-EMPTY-ASSETS J2"
+      },
+      {
+        "section": "My Generated Assets",
+        "precondition": "The empty 「Product Beautifier」 folder is open (previous row)",
+        "action": "Click 「Start New Design」 once",
+        "expected": "The Product Beautifier tool page opens in one new tab, showing its 「Choose a File」 entry\nThe empty folder page stays open in the original tab",
+        "priority": "P2",
+        "claims": [
+          "BIZ-PB-1030-S025-B003"
+        ],
+        "fixtures": [],
+        "notes": "",
+        "source": "TC-BIZPB-001-EMPTY-ASSETS J3"
+      }
+    ]
+  }
+]

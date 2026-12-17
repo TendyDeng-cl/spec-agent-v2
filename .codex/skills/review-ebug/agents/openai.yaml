@@ -1,0 +1,4 @@
+interface:
+  display_name: "eBug 完整性 Review"
+  short_description: "Review member eBugs by TR or Bug Code for completeness"
+  default_prompt: "使用 $review-ebug 檢查指定 TR 中 BugNeedReview 的 eBug，或指定 Bug Code 的完整性。"

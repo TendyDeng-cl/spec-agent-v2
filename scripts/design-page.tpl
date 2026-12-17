@@ -14,14 +14,14 @@
    differences boxed and listed). Same palette as Results. */
 body { padding-block: 28px 56px }
 .wrap { display: grid; gap: 18px }
-h1 { font: 750 1.9rem var(--display); margin: 0; letter-spacing: -0.01em }
-.eyebrow { font: 600 0.72rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted) }
+h1 { font: 750 var(--fs-2xl) var(--display); margin: 0; letter-spacing: -0.01em }
+.eyebrow { font: 600 var(--fs-xs)/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted) }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
-.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--panel) }
-.lang button { font: 600 0.85rem var(--body); border: 0; background: transparent; color: var(--ink); padding: 5px 14px; cursor: pointer }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-pill); overflow: hidden; background: var(--panel) }
+.lang button { font: 600 var(--fs-sm) var(--body); border: 0; background: transparent; color: var(--ink); padding: 5px 14px; cursor: pointer }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
-.meta { color: var(--muted); font-size: 0.92rem }
-.bar { display: flex; height: 10px; border-radius: 3px; overflow: hidden; background: var(--chip-bg) }
+.meta { color: var(--muted); font-size: var(--fs-md) }
+.bar { display: flex; height: 10px; border-radius: var(--r-sm); overflow: hidden; background: var(--chip-bg) }
 .bar span { display: block; height: 100% }
 .tools { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--line) }
 /* Plan view: chips on one row, the rest on the next, every chip always there and Save a fixed width, so nothing moves
@@ -30,35 +30,35 @@ h1 { font: 750 1.9rem var(--display); margin: 0; letter-spacing: -0.01em }
 .tools.two .trow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
 .chip:disabled { opacity: 0.6; cursor: default }
 #pcopy, #copy { min-width: 17rem; justify-content: center }
-.chip { font: 600 0.82rem var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center }
-.chip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block }
+.chip { font: 600 var(--fs-sm) var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r-pill); padding: 5px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center }
+.chip i { width: 9px; height: 9px; border-radius: var(--r-sm); display: inline-block }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink) }
-.chip .n { font: 0.78rem var(--mono); opacity: 0.8 }
-select, input[type="search"] { font: 0.88rem var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-width: 0 }
+.chip .n { font: var(--fs-xs) var(--mono); opacity: 0.8 }
+select, input[type="search"] { font: var(--fs-md) var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px 8px; min-width: 0 }
 input[type="search"] { flex: 1 1 180px }
-.count { font: 0.82rem var(--mono); color: var(--muted); margin-left: auto }
+.count { font: var(--fs-sm) var(--mono); color: var(--muted); margin-left: auto }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px }
-.card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--none); border-radius: 6px; padding: 8px; cursor: pointer; display: grid; gap: 6px; text-align: left; font: inherit; color: inherit }
+.card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--none); border-radius: var(--r-md); padding: 8px; cursor: pointer; display: grid; gap: 6px; text-align: left; font: inherit; color: inherit }
 .card:hover, .card:focus-visible { box-shadow: 0 0 0 2px var(--accent); outline: none }
-.card .nm { font-weight: 600; font-size: 0.88rem; line-height: 1.25; overflow-wrap: anywhere }
-.card .sub { font: 0.72rem var(--mono); color: var(--muted) }
-.thumb { aspect-ratio: 375 / 812; overflow: hidden; border-radius: 4px; background: var(--chip-bg); position: relative }
+.card .nm { font-weight: 600; font-size: var(--fs-md); line-height: 1.25; overflow-wrap: anywhere }
+.card .sub { font: var(--fs-xs) var(--mono); color: var(--muted) }
+.thumb { aspect-ratio: 375 / 812; overflow: hidden; border-radius: var(--r-sm); background: var(--chip-bg); position: relative }
 .thumb img { display: block; width: 100%; height: auto }
 .thumb .cut { position: absolute; max-width: none }
-.st { font: 600 0.72rem var(--body); display: inline-flex; gap: 5px; align-items: center }
+.st { font: 600 var(--fs-xs) var(--body); display: inline-flex; gap: 5px; align-items: center }
 .st i { width: 8px; height: 8px; border-radius: 50%; display: inline-block }
 .empty { color: var(--muted); padding: 24px 0 }
-.grid .gh { grid-column: 1 / -1; font: 700 1rem var(--display); margin: 10px 0 -4px; border-bottom: 1px solid var(--line); padding-bottom: 4px }
+.grid .gh { grid-column: 1 / -1; font: 700 var(--fs-md) var(--display); margin: 10px 0 -4px; border-bottom: 1px solid var(--line); padding-bottom: 4px }
 .grid .gh:first-child { margin-top: 0 }
 /* the comparison */
-dialog { border: 0; border-radius: 10px; padding: 0; width: min(1180px, 100vw - 24px); max-height: calc(100vh - 24px); background: var(--panel); color: var(--ink) }
+dialog { border: 0; border-radius: var(--r-lg); padding: 0; width: min(1180px, 100vw - 24px); max-height: calc(100vh - 24px); background: var(--panel); color: var(--ink) }
 /* the comparison fits the window: images sized to the height left under the header, only the right panel scrolls
    (user, 2026-11-04: the images ran under the bottom of the browser and scrolled away with the list) */
 #dlg[open] { height: calc(100dvh - 24px); display: flex; flex-direction: column; overflow: hidden }
 dialog::backdrop { background: rgba(10, 16, 18, 0.6) }
 .dh { position: sticky; top: 0; background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; z-index: 2 }
-.dh h2 { font: 700 1.2rem var(--display); margin: 0 }
-.dh .x { margin-left: auto; font: 600 1rem var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 2px 10px; cursor: pointer }
+.dh h2 { font: 700 var(--fs-lg) var(--display); margin: 0 }
+.dh .x { margin-left: auto; font: 600 var(--fs-md) var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r-md); padding: 2px 10px; cursor: pointer }
 .db { padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); grid-template-rows: minmax(0, 1fr); gap: 16px; flex: 1; min-height: 0 }
 .pair { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); gap: 10px; align-items: start; min-height: 0; container-type: size }
 .pair .parts { grid-column: 1 / -1 }
@@ -66,18 +66,18 @@ dialog::backdrop { background: rgba(10, 16, 18, 0.6) }
 .rp { overflow-y: auto; min-height: 0; padding-right: 4px }
 @media (max-width: 760px) { #dlg[open] { overflow-y: auto } .db { grid-template-columns: 1fr; grid-template-rows: none; flex: none } .pair { container-type: normal } .pair .frame { width: 100% } .rp { overflow: visible } }
 .side { display: grid; gap: 4px }
-.side b { font: 600 0.72rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em }
-.frame { position: relative; overflow: hidden; border-radius: 6px; background: var(--chip-bg) }
+.side b { font: 600 var(--fs-xs) var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em }
+.frame { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--chip-bg) }
 .frame img { display: block; width: 100% }
 .frame .cut { position: absolute; max-width: none; width: auto }
 .frame svg { position: absolute; inset: 0; width: 100%; height: 100% }
-.frame .no { aspect-ratio: 375 / 812; display: grid; place-items: center; color: var(--muted); font-size: 0.85rem; padding: 12px; text-align: center }
+.frame .no { aspect-ratio: 375 / 812; display: grid; place-items: center; color: var(--muted); font-size: var(--fs-sm); padding: 12px; text-align: center }
 .frame svg { pointer-events: none }
 .box { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; pointer-events: all; cursor: pointer }
-.route { font-size: 0.88rem; display: grid; gap: 4px; margin-bottom: 10px }
+.route { font-size: var(--fs-md); display: grid; gap: 4px; margin-bottom: 10px }
 .route a { color: var(--accent) }
 .items { display: grid; gap: 8px; align-content: start; padding: 6px }
-.it { border: 1px solid var(--line); border-left: 4px solid var(--none); border-radius: 6px; padding: 8px 10px; font-size: 0.86rem; display: grid; gap: 3px }
+.it { border: 1px solid var(--line); border-left: 4px solid var(--none); border-radius: var(--r-md); padding: 8px 10px; font-size: var(--fs-sm); display: grid; gap: 3px }
 /* hover: a thin dashed outline; selected (a box or its item clicked): the Coverage page's mark, a white ring between
    two black ones just outside, the item's border in its verdict colour (user, 2026-11-05). On the images the marks are
    the Coverage page's own: a dashed white ring for hover, a white ring on a black one for the selection (user, 2026-11-06) */
@@ -86,124 +86,148 @@ dialog::backdrop { background: rgba(10, 16, 18, 0.6) }
 .it.flash { animation: pick 1.2s ease-out }
 @keyframes pick { from { background: color-mix(in srgb, var(--accent) 30%, transparent) } to { background: transparent } }
 .ring { fill: none; pointer-events: none }
-.it .plain { font-size: 0.95rem; line-height: 1.45 }
+.it .plain { font-size: var(--fs-md); line-height: 1.45 }
+/* The [UI] eBug list (user, 2026-12-02; layout 2026-12-08 after GOV.UK's task list and tag, Material's list items and
+   NN/g's scanning rules, page-checks.md › Lists): one row per eBug, its problem first as the headline, one muted
+   supporting line (eBug code · where it came from), its status as a tag in its own block at the right; rows split by
+   hairlines, groups under short headings with their counts. */
+.runui { margin: 8px 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); padding: 8px 16px; font-size: var(--fs-md) }
+.runui > summary { cursor: pointer; font-weight: 600; min-height: 24px; display: list-item }
+.runui h3 { margin: 16px 0 0; font-size: var(--fs-sm); font-weight: 600 } .runui h3 + .more { margin: 2px 0 0 }
+.runui ul { list-style: none; margin: 8px 0 0; padding: 0 }
+.runui li { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line) }
+.runui li > .bt { flex: 1; min-width: 0 }
+.runui .bh { font-weight: 600; line-height: 1.4; overflow-wrap: anywhere }
+.runui .bs { margin-top: 2px; color: var(--muted); font-size: var(--fs-sm); white-space: normal }
+.runui .bs > * { white-space: normal; min-width: 0 } .runui .bs .wh { display: inline }
+.runui .code { font-family: var(--mono); font-weight: 600 }
+.runui .tag { flex: none; margin-top: 1px; padding: 2px 8px; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 600; white-space: nowrap }
+.runui .tag.op { color: var(--differs); background: color-mix(in srgb, var(--differs) 14%, transparent) }
+.runui .tag.cl { color: var(--muted); padding-inline: 0 }
+@media (max-width: 600px) { .runui li { flex-direction: column; gap: 4px } .runui .tag { order: -1 } }
+/* the eBug an item became (user, 2026-12-02) */
+.it .ebl { display: flex; flex-wrap: wrap; gap: 2px 12px } .it .ebl a { font-family: var(--mono); font-weight: 600 }
 .it .note b { font-weight: 600 }
-.it details.how > summary { cursor: pointer; color: var(--muted); font-size: 0.8rem }
+.it details.how > summary { cursor: pointer; color: var(--muted); font-size: var(--fs-sm) }
 .it details.how[open] { display: grid; gap: 3px }
 .it .h { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap }
-.it .num { font: 700 0.8rem var(--mono); color: #fff; border-radius: 4px; padding: 0 6px }
-.it .k { font: 600 0.78rem var(--mono) }
-.it .v { margin-left: auto; font: 600 0.75rem var(--body) }
+.it .num { font: 700 var(--fs-sm) var(--mono); color: #fff; border-radius: var(--r-sm); padding: 0 6px }
+.it .k { font: 600 var(--fs-xs) var(--mono) }
+.it .v { margin-left: auto; font: 600 var(--fs-xs) var(--body) }
 .grp { display: grid; gap: 8px }
-.grp > summary { font: 600 0.78rem var(--body); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; padding: 2px 0 }
+.grp > summary { font: 600 var(--fs-xs) var(--body); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; padding: 2px 0 }
 .it q { quotes: "「" "」"; overflow-wrap: anywhere }
 .it .note { color: var(--muted) }
-.card .cnt { font-size: 0.78rem; font-weight: 600 } .card .cnt b { font-weight: 600 }
+.it .same { font-size: var(--fs-sm); color: var(--muted); margin: 4px 0 }
+.it .same a { color: inherit; text-decoration: underline }
+.card .cnt { font-size: var(--fs-xs); font-weight: 600 } .card .cnt b { font-weight: 600 }
 .ncb { grid-column: 1 / -1; justify-self: center; margin-top: 6px }
 .df { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 16px; border-top: 1px solid var(--line); background: var(--panel) }
 #dsave { margin-left: auto }
-.sn { margin-top: 10px } .sn > summary { cursor: pointer; color: var(--muted); font-size: 0.82rem } .sn p { margin: 6px 0 0 }
+.sn { margin-top: 10px } .sn > summary { cursor: pointer; color: var(--muted); font-size: var(--fs-sm) } .sn p { margin: 6px 0 0 }
 .route { margin-top: 10px }
 .crs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 2px }
-.cr { margin: 0; min-width: 0 } .cr figcaption { font: 600 0.68rem var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted) }
-.cw { position: relative; overflow: hidden; border-radius: 4px; background: var(--chip-bg) }
+.cr { margin: 0; min-width: 0 } .cr figcaption { font: 600 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted) }
+.cw { position: relative; overflow: hidden; border-radius: var(--r-sm); background: var(--chip-bg) }
 .cz { position: absolute; overflow: hidden } .cz img { display: block; width: 100% } .cz img.cut { position: absolute; width: auto }
-.cw > i { position: absolute; border: 2px solid; border-radius: 2px; pointer-events: none }
-.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); vertical-align: -1px }
-.ct { border-collapse: collapse; margin: 4px 0; font-size: 12px }
+.cw > i { position: absolute; border: 2px solid; border-radius: var(--r-sm); pointer-events: none }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: var(--r-sm); border: 1px solid var(--line); vertical-align: -1px }
+.ct { border-collapse: collapse; margin: 4px 0; font-size: var(--fs-xs) }
 .ct th { text-align: left; font-weight: 500; color: var(--muted, inherit); padding: 2px 12px 2px 0 }
 .ct td { padding: 2px 12px 2px 0; vertical-align: top; white-space: nowrap }
-.ct td code { display: block; font-size: 11px; color: var(--muted); white-space: normal }
-.more { font-size: 0.82rem; color: var(--muted) }
+.ct td code { display: block; font-size: var(--fs-xs); color: var(--muted); white-space: normal }
+.more { font-size: var(--fs-sm); color: var(--muted) }
 .dec { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; margin-top: 2px }
-.dec button { font: 600 0.74rem var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 5px; padding: 2px 8px; cursor: pointer }
+.dec button { font: 600 var(--fs-xs) var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r-md); padding: 2px 8px; cursor: pointer }
 .dec button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink) }
-.dec label { font-size: 0.78rem; display: inline-flex; gap: 4px; align-items: center; margin-left: 4px }
-.warn { border: 1px solid var(--question); border-radius: 6px; padding: 6px 10px; font-size: 0.85rem; margin-bottom: 8px }
-.rc { font-size: 0.84rem; display: grid; gap: 2px; margin-bottom: 10px }
+.dec label { font-size: var(--fs-xs); display: inline-flex; gap: 4px; align-items: center; margin-left: 4px }
+.warn { border: 1px solid var(--question); border-radius: var(--r-md); padding: 6px 10px; font-size: var(--fs-sm); margin-bottom: 8px }
+.rc { font-size: var(--fs-sm); display: grid; gap: 2px; margin-bottom: 10px }
 .rc b.fixed { color: var(--matches) } .rc b.still { color: var(--differs) } .rc b.check { color: var(--question) }
 .frame a { display: block }
-.parts { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.78rem }
+.parts { display: flex; gap: 6px; flex-wrap: wrap; font-size: var(--fs-xs) }
 .noboxes .frame svg { display: none }
-.srcapp { font: 600 0.7rem var(--mono); color: var(--matches); border: 1px solid currentColor; border-radius: 4px; padding: 0 4px }
-.dec input.why { flex: 1 1 100%; font: 0.8rem var(--body); border: 1px solid var(--line); border-radius: 5px; padding: 3px 7px; background: var(--panel); color: var(--ink) }
+.srcapp { font: 600 var(--fs-xs) var(--mono); color: var(--matches); border: 1px solid currentColor; border-radius: var(--r-sm); padding: 0 4px }
+.dec input.why { flex: 1 1 100%; font: var(--fs-sm) var(--body); border: 1px solid var(--line); border-radius: var(--r-md); padding: 3px 7px; background: var(--panel); color: var(--ink) }
 .dec input.why.need { border-color: var(--differs) }
 .it { cursor: pointer }
 .outa { fill: color-mix(in srgb, var(--muted) 14%, transparent); stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke }
 .frame .zm { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in }
 .lb { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(10, 16, 18, 0.85); cursor: zoom-out }
 .lb .frame { height: calc(100dvh - 32px); width: auto; max-width: calc(100vw - 32px) }
-.crs { cursor: zoom-in; border-radius: 4px }
+.crs { cursor: zoom-in; border-radius: var(--r-sm) }
 .crs:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 .lb .crs { cursor: zoom-out; margin: 0; gap: 16px; width: min(calc(100vw - 32px), calc((100dvh - 72px) * var(--r) * 2 + 16px)) }
 .lb .crs.one { grid-template-columns: minmax(0, 1fr); width: min(calc(100vw - 32px), calc((100dvh - 72px) * var(--r))) }
-.lb .cr figcaption { color: #e3ecec; font-size: 0.8rem; margin-bottom: 4px }
+.lb .cr figcaption { color: #e3ecec; font-size: var(--fs-sm); margin-bottom: 4px }
 .lb .frame.plain { height: auto; max-height: calc(100dvh - 32px); overflow: auto }
 /* Plan view: the scope, then one line per screen grouped by board, each with Include / Exclude and a reason */
-.views { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel) }
-.views button { font: 650 0.9rem var(--display); border: 0; background: transparent; color: var(--ink); padding: 6px 16px; cursor: pointer }
+.views { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--panel) }
+.views button { font: 650 var(--fs-md) var(--display); border: 0; background: transparent; color: var(--ink); padding: 6px 16px; cursor: pointer }
 .views button[aria-pressed="true"] { background: var(--accent); color: #fff }
-.scope { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 12px }
-.scope h2, .pb h3 { font: 700 1.05rem var(--display); margin: 0 }
+.scope { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; display: grid; gap: 12px }
+.scope h2, .pb h3 { font: 700 var(--fs-lg) var(--display); margin: 0 }
 .sh { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap }
-.badge { font: 600 0.78rem var(--body); border-radius: 999px; padding: 2px 10px; border: 1px solid currentColor }
+.badge { font: 600 var(--fs-xs) var(--body); border-radius: var(--r-pill); padding: 2px 10px; border: 1px solid currentColor }
 .badge.ok { color: var(--matches) } .badge.todo { color: var(--question) }
-.gapnote { font-size: 0.82rem; color: var(--question); white-space: nowrap }
-.sgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 20px; font-size: 0.88rem }
-.sgrid b { display: block; font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px }
+.gapnote { font-size: var(--fs-sm); color: var(--question); white-space: nowrap }
+.sgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 20px; font-size: var(--fs-md) }
+.sgrid b { display: block; font: 600 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px }
 .sgrid ul { margin: 0; padding-left: 18px } .sgrid li { margin: 1px 0 }
 .sgrid a { color: var(--accent) }
-.nums { display: flex; flex-wrap: wrap; gap: 6px 14px } .nums span b { display: inline; font: 700 0.95rem var(--mono); color: var(--ink); text-transform: none; letter-spacing: 0 }
+.nums { display: flex; flex-wrap: wrap; gap: 6px 14px } .nums span b { display: inline; font: 700 var(--fs-md) var(--mono); color: var(--ink); text-transform: none; letter-spacing: 0 }
 .pb { display: grid; gap: 6px }
 .pbh { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding-top: 6px }
 .pr { display: grid; grid-template-columns: 88px minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(220px, 1fr); gap: 10px; align-items: center;
-  background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--matches); border-radius: 6px; padding: 6px 10px; font-size: 0.86rem }
+  background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--matches); border-radius: var(--r-md); padding: 6px 10px; font-size: var(--fs-sm) }
 details.blist > summary { cursor: pointer; color: var(--muted); margin-top: 4px } details.blist details.blist { margin-left: 12px }
 .pr.x { border-left-color: var(--none); opacity: 0.82 } .pr.flag { border-left-color: var(--question) } .pr.chg { box-shadow: 0 0 0 2px var(--unreviewed) }
 .pr.todo { border-left-color: var(--differs); background: color-mix(in srgb, var(--differs) 7%, var(--panel)) }
-.pr .ask { grid-column: 2 / -1; font-size: 0.82rem; color: var(--ink) } .pr .ask b { color: var(--differs) }
+.pr .ask { grid-column: 2 / -1; font-size: var(--fs-sm); color: var(--ink) } .pr .ask b { color: var(--differs) }
 .pr.todo .dc button { border-color: var(--differs) }
 #pcopy.go { background: var(--accent); color: #fff; border-color: var(--accent) }
 @media (max-width: 760px) { .pr { grid-template-columns: 72px minmax(0, 1fr) } .pr .rt, .pr .dc { grid-column: 1 / -1 } }
-.pr .tn { width: 100%; aspect-ratio: 375 / 812; overflow: hidden; border-radius: 3px; background: var(--chip-bg); position: relative; cursor: pointer; border: 0; padding: 0 }
+.pr .tn { width: 100%; aspect-ratio: 375 / 812; overflow: hidden; border-radius: var(--r-sm); background: var(--chip-bg); position: relative; cursor: pointer; border: 0; padding: 0 }
 .pr .tn img { display: block; width: 100% } .pr .tn .cut { position: absolute; max-width: none }
 .pr .nm { font-weight: 600; overflow-wrap: anywhere; background: none; border: 0; padding: 0; color: var(--ink); text-align: left; cursor: pointer; font-size: inherit }
-.pr .id { font: 0.72rem var(--mono); color: var(--muted) }
+.pr .id { font: var(--fs-xs) var(--mono); color: var(--muted) }
 .pr .rt { color: var(--muted); overflow-wrap: anywhere } .pr .rt b { color: var(--ink) }
-.fl { display: inline-block; font: 600 0.72rem var(--body); color: var(--question); border: 1px solid var(--question); border-radius: 4px; padding: 0 5px; margin: 2px 4px 0 0 }
+.fl { display: inline-block; font: 600 var(--fs-xs) var(--body); color: var(--question); border: 1px solid var(--question); border-radius: var(--r-sm); padding: 0 5px; margin: 2px 4px 0 0 }
 .dc { display: flex; gap: 4px; flex-wrap: wrap; align-items: center }
-.dc button { font: 600 0.76rem var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 5px; padding: 2px 9px; cursor: pointer }
+.dc button { font: 600 var(--fs-xs) var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r-md); padding: 2px 9px; cursor: pointer }
 .dc button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink) }
-.dc input { flex: 1 1 140px; font: 0.8rem var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; min-width: 0 }
+.dc input { flex: 1 1 140px; font: var(--fs-sm) var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 3px 6px; min-width: 0 }
 .dc input:invalid { border-color: var(--differs) }
-.byb { font-size: 0.78rem; color: var(--muted) }
-.hint { font-size: 0.84rem; color: var(--muted); margin: 0 }
+.byb { font-size: var(--fs-xs); color: var(--muted) }
+.hint { font-size: var(--fs-sm); color: var(--muted); margin: 0 }
 /* Time and plan usage: the same table as the Progress page, one row per run with design work */
-.usage { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0 }
-.usage h2 { font: 700 1.05rem var(--display); margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap }
-.usage .live { font: 600 0.72rem var(--body); color: var(--matches); display: inline-flex; gap: 5px; align-items: center }
+.usage { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; display: grid; gap: 8px; min-width: 0 }
+.usage h2 { font: 700 var(--fs-lg) var(--display); margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap }
+.usage .live { font: 600 var(--fs-xs) var(--body); color: var(--matches); display: inline-flex; gap: 5px; align-items: center }
 .usage .live i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite }
 @keyframes pulse { 50% { opacity: 0.25 } }
 @media (prefers-reduced-motion: reduce) { .usage .live i { animation: none } }
 .usage .tbl { overflow-x: auto }
-.usage table { border-collapse: collapse; width: 100%; font-size: 0.88rem }
-.usage th { text-align: left; font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 6px; border-bottom: 1px solid var(--line); white-space: normal; vertical-align: bottom }
+.usage table { border-collapse: collapse; width: 100%; font-size: var(--fs-md) }
+.usage th { text-align: left; font: 600 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 6px; border-bottom: 1px solid var(--line); white-space: normal; vertical-align: bottom }
 .usage td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap }
 .usage td.n, .usage th.n { text-align: right; font-variant-numeric: tabular-nums }
-.usage td:first-child { white-space: normal; min-width: 190px; max-width: 280px }
+.usage td:first-child { white-space: normal; min-width: 190px; max-width: 330px }
 .usage th.grp { text-align: center }
 .usage td.est { color: var(--accent); font-weight: 600 }
 .usage td.acct, .usage th.acct { color: var(--muted) }
-.usage td.acct { font-size: 0.82rem }
+.usage td.acct { font-size: var(--fs-sm) }
 .usage tr.tot td { font-weight: 600; border-bottom: 0 }
 .usage tr.round td { border-top: 2px solid var(--line) }
-.usage tr.sub td { font-size: 0.8rem; color: var(--muted); padding-block: 3px }
+.usage tr.sub td { font-size: var(--fs-sm); color: var(--muted); padding-block: 3px }
 .usage tr.sub td:first-child { padding-left: 22px }
 .usage tr.sub td.est { color: var(--accent); font-weight: 400 }
-.usage .eq { display: block; font: 400 0.7rem var(--mono); color: var(--muted) }
+.usage .eq { display: block; font: 400 var(--fs-xs) var(--mono); color: var(--muted) }
 .usage .none { color: var(--muted); font-style: italic; font-weight: 400 }
-.usage details.how summary { cursor: pointer; font-size: 0.85rem; color: var(--muted) }
-.usage .notes { color: var(--muted); font-size: 0.85rem; margin: 8px 0 0; display: grid; gap: 4px }
+.usage .rode { margin: 0; color: var(--muted); font-size: var(--fs-sm) }
+.usage .rode b { color: var(--ink); font-weight: 600 }
+.usage details.how summary { cursor: pointer; font-size: var(--fs-sm); color: var(--muted) }
+.usage .notes { color: var(--muted); font-size: var(--fs-sm); margin: 8px 0 0; display: grid; gap: 4px }
 </style>
 </head>
 <body>
@@ -213,6 +237,7 @@ details.blist > summary { cursor: pointer; color: var(--muted); margin-top: 4px 
   <div class="meta" id="meta"></div>
   <div class="bar" id="bar"></div>
   <section class="ubox usage" id="usage" aria-labelledby="usage-h" hidden></section>
+  <details class="runui" id="runui" data-k="runui" hidden></details>
   <div id="planv" hidden>
     <section class="scope" id="scope"></section>
     <div class="tools two">
@@ -252,17 +277,17 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // Language: English or 中文 for what the page writes itself; Figma and app text stay as they are.
 let L = 'en';
-if (window.CASEBOOK) L = window.CASEBOOK.lang; else try { if (localStorage.getItem('casebook-lang') === 'zh') L = 'zh'; } catch (e) {}
+if (window.SPEC_AGENT_V2) L = window.SPEC_AGENT_V2.lang; else try { if (localStorage.getItem('spec-agent-v2-lang') === 'zh') L = 'zh'; } catch (e) {}
 const T = {
-  en: { eyebrow: 'Casebook design check', title: f => `${f} · Design`, all: 'All', captured: 'Captured',
+  en: { eyebrow: 'Spec Agent v2 design check', title: f => `${f} · Design`, all: 'All', captured: 'Captured',
     rsorts: { status: 'Order: by state', board: 'Order: by board', flow: 'Order: app flow', look: 'Order: most to look at', recent: 'Order: latest capture', figma: 'Order: as in Figma' },allBoards: 'All boards', sorts: { flow: 'Order: app flow', count: 'Order: most screens', look: 'Order: most to look at', figma: 'Order: as in Figma' }, search: 'Search screen, board or case',
     shown: (n, m) => `${n} of ${m}`, none: 'No screen matches these filters.', noPlan: 'No design plan yet: run node scripts/design.ts <feature> <platform> plan (figma skill, references/conformance.md).',
-    meta: (n, c, s) => `${n} Design screens · ${c} captured · spec set ${s}`, figma: 'Figma', app: 'App', noApp: 'No capture on this computer', noFig: 'No Figma image on this computer',
+    meta: (n, c, s) => `${n} Design screens · ${c} captured · spec set ${s}`, home: h => `Design check shared with other features, kept in ${h}: this feature's screens and the shared ones`, figma: 'Figma', app: 'App', appSame: 'App · same area', same: n => `Same problem on ${n} screens: one eBug, and a decision here applies to all. Also on`, noApp: 'No capture on this computer', noFig: 'No Figma image on this computer',
     reached: 'Reached by', fit: { high: 'direct', mid: 'likely', low: 'approximate' }, also: 'also', pre: 'Precondition', action: 'Action', via: 'via',
     run: 'Run', open: 'Open in Figma', cases: 'Cases', cov: 'Coverage', res: 'Results', info: n => `${n} info items (sample text, app text not in Figma)`,
     showInfo: 'Show', hideInfo: 'Hide', nothing: 'No differences measured.', notCaptured: 'Not captured yet: reach it as shown and capture it (device.ts … design <id>).', close: 'Close',
     fitNote: (t, b) => `Fit offset: top ${t} pt, bottom ${b} pt`, allKinds: 'All differences', copy: n => `Copy decisions (${n})`, copied: 'Copied',
-    bug: 'Bug', ok: 'OK', na: 'N/A', ebug: 'eBug', you: 'your call', recheck: r => `Recheck of ${r}`, build: 'Build', fullCheck: 'Full check (words and positions too)', stdCheck: 'Standard check (no words, no positions)', boxes: 'Boxes',
+    bug: 'Bug', ok: 'OK', na: 'N/A', ebug: 'eBug', filedAs: 'Filed as', runUi: (n, o) => `[UI] eBugs · ${n} (${o} open)`, uiDesign: n => `From this design check · ${n}`, uiDesignT: 'Filed from the differences on the screens below; a code opens the eBug on eCL, and each screen shows its own eBugs.', onScreens: (n, b) => `${b}, ${n} states`, onScreensN: n => `On ${n} screens`, uiRuns: n => `From spec agent v2 runs · ${n}`, runUiT: 'Filed from failed cases, not from this design check; each opens on eCL, its cases on Results.', openW: 'open', knownAs: 'Already filed as', knownT: 'Left off this batch: an existing ticket already covers it', ebugsN: n => `${n} eBug${n > 1 ? 's' : ''}`, you: 'your call', recheck: r => `Recheck of ${r}`, build: 'Build', fullCheck: 'Full check (words and positions too)', stdCheck: 'Standard check (no words, no positions)', boxes: 'Boxes',
     doubt: (m, n) => `Only ${m} of ${n} Figma texts were found: this capture may be another state.`, part: n => `part ${n}`, zoom: 'Click to see it full size', dwhy: 'Why it is not a problem (required)', dwhyOpt: 'Note (optional)',
     needDecWhy: n => `${n} bug(s) moved to OK or N/A need a reason first.`, colSet: 'Set to', colDrawn: 'On screen', colDrawnT: 'The colour as drawn on the image, sampled from the pixels', colDiff: (a, b) => `Difference ΔE ${a} as set${b != null ? `, ${b} on screen` : ''}`, srcApp: 'app data', srcAppT: "Read from the app's own view data (exact), not from the screenshot",
     revNote: 'Review:', howMeasured: 'How it was measured', secondRev: 'Second review:',
@@ -273,7 +298,7 @@ const T = {
     noOcr: 'The screenshot was not read (OCR runs on macOS): lines, text size and hidden texts come from the view boxes.',
     fontNote: (w, n) => `This platform draws Figma's font ${Math.round(Math.abs(1 - w) * 100)} % ${w < 1 ? 'narrower' : 'wider'} on average (${n} texts read on both sides): text size is judged against that.`, outNote: n => `${n} area(s) of other features left out of the check (dashed on the Figma side).`, outT: 'Another feature: not checked',
     now: { fixed: 'fixed', still: 'still there', check: 'look again' }, designPath: 'Design path', byArrows: 'Reached by the Design arrows',
-    gap: 'No casebook row reaches this screen: a gap for the analysis.', pfit: { path: 'arrow path', variant: 'state beside a reached screen', entry: 'first screen of a flow' },
+    gap: 'No spec agent v2 row reaches this screen: a gap for the analysis.', pfit: { path: 'arrow path', variant: 'state beside a reached screen', entry: 'first screen of a flow' },
     views: { plan: 'Capture plan', results: 'Findings' }, scope: 'Scope', reviewed: (d, n) => `Reviewed ${d}${n ? ` · ${n} new since` : ''}`, notReviewed: 'Not reviewed yet',
     sFigma: 'Figma read', sScreens: 'Screens', sMeasured: 'Measured on every capture', sLooked: 'Looked at by the two review passes', sNot: 'Not covered',
     boardsRead: (n, d) => `${n} boards read${d ? `, ${d}` : ''}`, specSet: s => `spec set ${s}`,
@@ -294,7 +319,7 @@ const T = {
     psave: (n, left, rev) => left ? `Save${n ? ` (${n})` : ''} · ${left} still to decide` : n ? `Save and finish the review (${n})` : rev ? 'Saved' : 'Mark the scope reviewed',
     save: n => `Save decisions (${n})`, saving: 'Saving…', saveFail: 'Could not save:',
     flagT: { area: 'The row only reaches the area (a shared control); the runner brings about the state the frame shows.', variant: 'Drawn beside a reached screen: brought about there.',
-      drawing: 'Narrower than a phone: a card or detail drawn on its own. Its texts are still compared where the card appears.', gap: 'No casebook row reaches it: the analysis adds one.' },
+      drawing: 'Narrower than a phone: a card or detail drawn on its own. Its texts are still compared where the card appears.', gap: 'No spec agent v2 row reaches it: the analysis adds one.' },
     include: 'Include', exclude: 'Exclude', why: 'Reason (required)', byBoard: r => `Excluded with its board: ${r}`, excludeBoard: 'Exclude board', includeBoard: 'Include board',
     boardHidden: n => `${n} screen${n === 1 ? '' : 's'} of this board hidden by the filter`,
     pcopy: n => `Copy for the chat${n ? ` (${n})` : ''}`, needWhy: n => `${n} exclusion(s) need a reason first.`,
@@ -304,12 +329,12 @@ const T = {
   zh: { eyebrow: '測試表設計比對', title: f => `${f} · 設計比對`, all: '全部', captured: '已擷取',
     rsorts: { status: '排序：依狀態', board: '排序：依畫板', flow: '排序：App 流程', look: '排序：待確認最多', recent: '排序：最新擷取', figma: '排序：依 Figma' },allBoards: '全部畫板', sorts: { flow: '排序：App 流程', count: '排序：畫面最多', look: '排序：待確認最多', figma: '排序：依 Figma' }, search: '搜尋畫面、畫板或案例',
     shown: (n, m) => `${n} / ${m}`, none: '沒有符合篩選條件的畫面。', noPlan: '還沒有設計比對計畫：執行 node scripts/design.ts <feature> <platform> plan（figma 技能，references/conformance.md）。',
-    meta: (n, c, s) => `${n} 個 Design 畫面 · 已擷取 ${c} · 規格 ${s}`, figma: 'Figma', app: 'App', noApp: '這台電腦沒有擷取圖', noFig: '這台電腦沒有 Figma 圖',
+    meta: (n, c, s) => `${n} 個 Design 畫面 · 已擷取 ${c} · 規格 ${s}`, home: h => `與其他功能共用的設計比對，存放在 ${h}：只列本功能的畫面與共用畫面`, figma: 'Figma', app: 'App', appSame: 'App · 同一區域', same: n => `同一問題出現在 ${n} 個畫面：只開一張 eBug，這裡的決定會套用到全部。另見`, noApp: '這台電腦沒有擷取圖', noFig: '這台電腦沒有 Figma 圖',
     reached: '到達方式', fit: { high: '直接', mid: '可能', low: '不精確' }, also: '另有', pre: '前置條件', action: '操作', via: '經由',
     run: '執行', open: '在 Figma 開啟', cases: '案例', cov: '覆蓋率', res: '結果', info: n => `${n} 個資訊項目（範例文字、Figma 沒有的 App 文字）`,
     showInfo: '顯示', hideInfo: '隱藏', nothing: '沒有量到差異。', notCaptured: '尚未擷取：依右側方式到達後擷取（device.ts … design <id>）。', close: '關閉',
     fitNote: (t, b) => `對齊位移：上 ${t} pt，下 ${b} pt`, allKinds: '全部差異', copy: n => `複製決定（${n}）`, copied: '已複製',
-    bug: '問題', ok: '一致', na: '無法判定', ebug: '開 eBug', you: '你的決定', recheck: r => `複驗 ${r}`, build: '版本', fullCheck: '完整檢查（含文案與位置）', stdCheck: '標準檢查（不含文案與位置）', boxes: '框線',
+    bug: '問題', ok: '一致', na: '無法判定', ebug: '開 eBug', filedAs: '已開 eBug', runUi: (n, o) => `[UI] eBug · ${n}（${o} 個未結）`, uiDesign: n => `由此設計檢查開立 · ${n}`, uiDesignT: '由下方畫面的差異開立；點編號在 eCL 開啟 eBug，每個畫面會列出它自己的 eBug。', onScreens: (n, b) => `${b}，${n} 個狀態`, onScreensN: n => `${n} 個畫面`, uiRuns: n => `由 spec agent v2 執行開立 · ${n}`, runUiT: '由失敗案例開立，而非此設計檢查；eBug 連到 eCL，案例連到結果頁。', openW: '未結', knownAs: '已有 eBug', knownT: '此批未再開：既有的 eBug 已涵蓋', ebugsN: n => `${n} 個 eBug`, you: '你的決定', recheck: r => `複驗 ${r}`, build: '版本', fullCheck: '完整檢查（含文案與位置）', stdCheck: '標準檢查（不含文案與位置）', boxes: '框線',
     doubt: (m, n) => `只找到 ${m} / ${n} 個 Figma 文字：這張擷取圖可能是別的狀態。`, part: n => `第 ${n} 段`, zoom: '點一下看原尺寸', dwhy: '為什麼不是問題（必填）', dwhyOpt: '備註（選填）',
     needDecWhy: n => `有 ${n} 個改成「一致」或「無法判定」的問題需要先填原因。`, colSet: '設定值', colDrawn: '畫面上', colDrawnT: '圖上實際畫出的顏色，取自像素', colDiff: (a, b) => `差異 ΔE：設定值 ${a}${b != null ? `，畫面上 ${b}` : ''}`, srcApp: 'App 資料', srcAppT: '數值取自 App 本身的版面資料（精確值），不是從截圖量的',
     revNote: '審查說明：', howMeasured: '量測細節', secondRev: '第二位審查：',
@@ -359,7 +384,7 @@ const VN = { en: { bug: 'Bug', question: 'Question', ok: 'OK', 'n/a': 'N/A', unr
 const VC = v => `var(--${({ bug: 'differs', question: 'question', unreviewed: 'unreviewed', ok: 'matches', info: 'info', 'n/a': 'muted' })[v] ?? 'none'})`;
 const KN = { en: { state: 'State', appearance: 'Dark / light', size: 'Text size', weight: 'Font weight', radius: 'Corner radius', padding: 'Padding', align: 'Centring', border: 'Border', spacing: 'Spacing', truncated: 'Truncated', control: 'Control', unspecced: 'Extra control', copy: 'Copy', missing: 'Missing', lines: 'Lines', position: 'Position', colour: 'Colour', extra: 'Extra text', sample: 'Sample text', visual: 'Visual' },
   zh: { state: '狀態', appearance: '深色／淺色', size: '文字大小', weight: '字重', radius: '圓角', padding: '內距', align: '置中', border: '邊框', spacing: '按鍵間距', truncated: '截斷', control: '控制項', unspecced: '多出按鍵', copy: '文案', missing: '缺少', lines: '行數', position: '位置', colour: '顏色', extra: '多出文字', sample: '範例文字', visual: '視覺' } };
-const PAGES = window.CASEBOOK?.pages ?? {};
+const PAGES = window.SPEC_AGENT_V2?.pages ?? {};
 // Save goes to this computer only; a viewer on another computer gets Copy instead (decided once, at load)
 const canSave = D.live && D.save !== false;
 let st = '', board = '', kind = '', q = '', open = null, showInfo = true, noBoxes = false;
@@ -412,6 +437,20 @@ function fig(f, lazy = true, r = 0) {
 // the user's scope choices: screen or board id → { x: excluded, why }, kept in this browser until copied to the chat
 const VKEY = `design-view:${D.feature}:${D.platform}`, SKEY = `design-scope:${D.feature}`;
 let view = 'plan'; try { view = localStorage.getItem(VKEY) || (D.screens?.some(s => s.run) ? 'results' : 'plan'); } catch (e) {}
+// opened from the Dashboard's Design bugs figure (?bugs=1, user 2026-12-08): the findings, with the eBug list unfolded
+const BUGS = new URLSearchParams(location.search).has('bugs');
+// Open sections kept (user, 2026-12-08: a redraw or a reload closed what was opened): every <details> with a data-k
+// keeps its open or closed state for this tab (sessionStorage, per table), saved on each toggle and put back whenever
+// one is drawn again (the live update, opening a screen, F5). A visit from the Dashboard's Design bugs figure (?bugs=1)
+// opens the eBug list once, then the parameter leaves the address so a reload keeps what the reader chose since.
+const OKEY = `design-open:${D.feature}:${D.platform}`;
+let OPENS = {}; try { OPENS = JSON.parse(sessionStorage.getItem(OKEY) || '{}'); } catch (e) {}
+const saveOpens = () => { try { sessionStorage.setItem(OKEY, JSON.stringify(OPENS)); } catch (e) {} };
+if (BUGS) { OPENS.runui = true; saveOpens(); const u = new URL(location.href); u.searchParams.delete('bugs'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+document.addEventListener('toggle', e => { const k = e.target?.dataset?.k; if (k && e.target.tagName === 'DETAILS' && OPENS[k] !== e.target.open) { OPENS[k] = e.target.open; saveOpens(); } }, true);
+const keepOpen = root => { for (const d of root.matches?.('details[data-k]') ? [root] : root.querySelectorAll?.('details[data-k]') ?? []) if (d.dataset.k in OPENS && d.open !== OPENS[d.dataset.k]) d.open = OPENS[d.dataset.k]; };
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) keepOpen(n); }).observe(document.body, { childList: true, subtree: true });
+if (BUGS && D.screens?.some(s => s.run)) view = 'results';
 let SC = {}; try { SC = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) {}
 const saveSc = () => { try { localStorage.setItem(SKEY, JSON.stringify(SC)); } catch (e) {} };
 let pst = '', pboard = '', pq = '', psort = 'flow';
@@ -471,8 +510,8 @@ function boardList() {
     return `<li${k ? ` title="${esc(t(k))}"` : ''}>${link(bs[0], bs[0].name)}${bs.slice(1).map((b, i) => ` <span class="more">·</span> ${link(b, String(i + 2))}`).join('')} ${k ? `<span class="gapnote">⚠ ${esc(t(k + 'S'))}</span>` : `<span class="more">· ${esc(t('nScreens')(n))}</span>`}</li>`; };
   const gs = [...groups.values()], bad = gs.filter(bs => gapOf(bs[0])), ok = gs.filter(bs => !gapOf(bs[0]));
   const withS = ok.filter(bs => bs.some(per)), noS = ok.filter(bs => !bs.some(per));
-  return `${bad.length ? `<ul>${bad.map(li).join('')}</ul>` : ''}<details class="blist"><summary>${esc(t('showBoards')(withS.length, noS.length))}</summary>
-    <ul>${withS.map(li).join('')}</ul>${noS.length ? `<details class="blist"><summary>${esc(t('noScreenBoards')(noS.reduce((a, bs) => a + bs.length, 0)))}</summary><ul>${noS.map(bs => `<li>${bs.map((b, i) => link(b, i ? String(i + 1) : b.name)).join(' <span class="more">·</span> ')}</li>`).join('')}</ul></details>` : ''}</details>`;
+  return `${bad.length ? `<ul>${bad.map(li).join('')}</ul>` : ''}<details class="blist" data-k="blist"><summary>${esc(t('showBoards')(withS.length, noS.length))}</summary>
+    <ul>${withS.map(li).join('')}</ul>${noS.length ? `<details class="blist" data-k="blist-none"><summary>${esc(t('noScreenBoards')(noS.reduce((a, bs) => a + bs.length, 0)))}</summary><ul>${noS.map(bs => `<li>${bs.map((b, i) => link(b, i ? String(i + 1) : b.name)).join(' <span class="more">·</span> ')}</li>`).join('')}</ul></details>` : ''}</details>`;
 }
 function planView() {
   const S = D.screens, inc = S.filter(s => !exOf(s) && s.status !== 'no-route'), ex = S.filter(s => exOf(s));
@@ -541,7 +580,7 @@ function planList() {
       d.closest('.pr')?.classList.toggle('chg', changedIds().includes(k)); }); });
 }
 // Time and plan usage of the design check (design-page.ts usageData): the Progress page's table, one row per run with
-// design work, and under a casebook run the run its captures rode on (the same figure as Progress). Served live, the
+// design work, and under a spec agent v2 run the run its captures rode on (the same figure as Progress). Served live, the
 // page fetches usage.json every 10 s and redraws only this table, so open comparisons and unsaved decisions stay put.
 const tx = (en, zh) => L === 'zh' ? zh : en;
 const hm = ms => `${Math.floor(ms / 3600000)}h ${String(Math.round(ms / 60000) % 60).padStart(2, '0')}m`;
@@ -551,59 +590,66 @@ const num = n => n.toLocaleString('en-US');
 const tokTitle = u => tx(`${u.messages} msgs · input ${num(u.input)} · cache write ${num(u.cacheWrite)} · cache read ${num(u.cacheRead)} · output ${num(u.output)}`,
   `${u.messages} 則訊息 · 輸入 ${num(u.input)} · 快取寫入 ${num(u.cacheWrite)} · 快取讀取 ${num(u.cacheRead)} · 輸出 ${num(u.output)}`);
 const fmtP = v => v < 9.95 ? `${v.toFixed(1)}%` : `${Math.round(v)}%`;
-const pct = (v, approx, none) => v == null ? `<span class="none">${none}</span>` : `${approx ? '≈' : ''}${Math.round(v)}%`;
+const pct = (v, approx, none) => v == null ? `<span class="none">${none}</span>` : `${approx ? '≈' : ''}${cbPct(v)}`;
 const utc = s => esc(cbWhen(s));
-const seatLabel = s => !s ? '' : (s.seats?.length ? s.seats.map(m => m === 1 ? 'Pro 1×' : `${m}× Pro`).join(' + ') : tx('seat unknown', '席位不明')) + (s.readings ? '' : `, ${tx('no readings', '無讀數')}`);
-const seatEq = (v, s) => { const m = s?.seats?.length === 1 && s.seats[0] !== 1 ? s.seats[0] : null; return m && v != null ? `<span class="eq">${tx(`= ${fmtP(v / m)} of ${m}× seat`, `= ${m}× 席位的 ${fmtP(v / m)}`)}</span>` : ''; };
+// "no readings" as a small note in a row's first cell (the Seat column carried it until 2026-12-10).
+const noRead = s => s && !s.readings ? `<span class="eq">${tx('no readings', '無讀數')}</span>` : '';
+// Every usage figure is a share of a 6.25× seat and nothing else (page-shared.js.tpl CB_SEAT; user 2026-12-10): the
+// stored values (plan-% × the reading's proMultiplier) are divided by CB_SEAT wherever one is shown, notes included.
+const seat5 = v => fmtP(v / CB_SEAT);
 function renderUsage() {
   const U = D.usage, el = $('usage');
   if (!U) { el.hidden = true; return; }
   el.hidden = false;
   const runs = U.runs, ps = runs.filter(r => r.design), live = runs.some(r => r.live || (r.run && r.runLive)), C = U.calibration;
-  const estCells = (s, eq = true) => `<td class="n est">${s.est5 == null ? `<span class="none">${s.noTokens ? tx('no token data yet', '尚無 token 資料') : tx('no calibration', '未校準')}</span>` : fmtP(s.est5) + (eq ? seatEq(s.est5, s) : '')}</td><td class="n est">${s.estW == null ? '<span class="none">—</span>' : '~' + fmtP(s.estW) + (eq ? seatEq(s.estW, s) : '')}</td>`;
-  const acctCells = (h5, wk, approx) => `<td class="n acct">${pct(h5, approx, '—')}</td><td class="n acct">${pct(wk, approx, '—')}</td>`;
+  const estCells = s => `<td class="n est">${s.est5 == null ? `<span class="none">${s.noTokens ? tx('no token data yet', '尚無 token 資料') : tx('no calibration', '未校準')}</span>` : fmtP(s.est5 / CB_SEAT)}</td><td class="n est">${s.estW == null ? '<span class="none">—</span>' : '~' + fmtP(s.estW / CB_SEAT)}</td>`;
+  const acctCells = (h5, wk, approx) => `<td class="n acct">${pct(h5 == null ? h5 : h5 / CB_SEAT, approx, '—')}</td><td class="n acct">${pct(wk == null ? wk : wk / CB_SEAT, approx, '—')}</td>`;
   const gaps = n => tx(`${n} gap${n > 1 ? 's' : ''}`, `${n} 段閒置`);
-  const row = (label, seat, s, cls = '') => `<tr class="${cls}"><td>${label}</td><td>${esc(seat.split(', ')[0])}${seat.includes(', ') ? `<span class="eq">${esc(seat.split(', ').slice(1).join(', '))}</span>` : ''}</td><td class="n">${hm(s.wall)}</td><td class="n">${hm(s.test)}</td><td class="n">${hm(s.idle)}${s.gaps ? `<span class="eq">${gaps(s.gaps)}</span>` : ''}</td><td class="n" title="${esc(tokTitle(s.tokens))}">${tok(tokAll(s.tokens))}${s.wt != null ? `<span class="eq">${tx('wtd', '加權')} ${tok(s.wt)}</span>` : ''}</td>`;
-  const full = (label, s, cls = '', eq = true) => row(label, cls === 'sub' ? '' : seatLabel(s), s, cls) + estCells(s, eq) + acctCells(s.fiveHour, s.weekly, s.approx) + '</tr>';
-  const kind = r => r.kind === 'pass' ? tx('design pass', '設計比對專跑') : tx(`casebook run${r.phase ? ` ${r.phase}` : ''}`, `測試表執行${r.phase ? ` ${r.phase}` : ''}`);
-  const caps = r => r.auto || r.hand ? tx(` · captures: ${r.auto} automatic, ${r.hand} by hand`, ` · 擷取：自動 ${r.auto}、手動 ${r.hand}`) : '';
+  const row = (label, note, s, cls = '') => `<tr class="${cls}"><td>${label}${note}</td><td class="n">${hm(s.wall)}</td><td class="n">${hm(s.test)}</td><td class="n">${hm(s.idle)}${s.gaps ? `<span class="eq">${gaps(s.gaps)}</span>` : ''}</td><td class="n" title="${esc(tokTitle(s.tokens))}">${tok(tokAll(s.tokens))}${s.wt != null ? `<span class="eq">${tx('wtd', '加權')} ${tok(s.wt)}</span>` : ''}</td>`;
+  const full = (label, s, cls = '') => row(label, cls === 'sub' ? '' : noRead(s), s, cls) + estCells(s) + acctCells(s.fiveHour, s.weekly, s.approx) + '</tr>';
+  const kind = r => r.kind === 'pass' ? tx('design pass', '設計比對專跑') : tx(`spec agent v2 run${r.phase ? ` ${r.phase}` : ''}`, `測試表執行${r.phase ? ` ${r.phase}` : ''}`);
+  const caps = r => r.auto || r.hand ? tx(` · ${r.auto} auto + ${r.hand} hand captures`, ` · 擷取：自動 ${r.auto}、手動 ${r.hand}`) : '';
   const dot = on => on ? ' <span class="live"><i></i></span>' : '';
-  const body = runs.map(r => (r.design ? full(`<b>${esc(r.id)}</b>${dot(r.live)}<span class="eq">${esc(kind(r) + caps(r))}</span><span class="eq">${esc(cbSpan(r.design.from, r.design.to, L))}</span>`, r.design)
-      : `<tr><td><b>${esc(r.id)}</b><span class="eq">${esc(kind(r) + caps(r))}</span></td><td colspan="9" class="none">${tx('no design work timed yet', '尚未記錄設計比對的作業時間')}</td></tr>`)
-    + (r.run ? full(`${tx('Run the captures rode on (same as Progress, not added)', '擷取圖附帶的這次執行（與「進度」頁相同，不相加）')}${dot(r.runLive)}<span class="eq">${esc(cbSpan(r.run.from, r.run.to, L))} · ${esc(seatLabel(r.run))}</span>`, r.run, 'sub', false) : '')).join('');
+  // A spec agent v2 run with no design work of its own only carried automatic captures: one line under the table names
+  // them and points to Progress for their time and usage. Two rows per such run (「no design work timed yet」 and the
+  // Progress figure, not added) made the box 1.5 screens tall after four rounds (user, 2026-12-02: too big).
+  const rodeOnly = runs.filter(r => !r.design), shown = runs.filter(r => r.design);
+  const rode = rodeOnly.length ? `<p class="rode">${dot(rodeOnly.some(r => r.runLive))}${tx('Captures also rode on', '擷取圖也附帶於')} ${rodeOnly.map(r => `<b>${esc(r.phase || r.id)}</b> (${r.auto + r.hand})`).join(', ')}${tx(': spec agent v2 runs, no call of their own. Their time and usage are on ', '：測試表執行，不另外花費呼叫。其時間與用量見')}<a href="../progress/">${tx('Progress', '「進度」頁')}</a>${tx(', not added here.', '，不計入此處。')}</p>` : '';
+  const body = shown.map(r => (r.design ? full(`<b>${esc(r.id)}</b>${dot(r.live)}<span class="eq">${esc(kind(r) + caps(r))}</span><span class="eq">${esc(cbSpan(r.design.from, r.design.to, L))}</span>`, r.design)
+      : `<tr><td><b>${esc(r.id)}</b><span class="eq">${esc(kind(r) + caps(r))}</span></td><td colspan="8" class="none">${tx('no design work timed yet', '尚未記錄設計比對的作業時間')}</td></tr>`)
+    + (r.run ? full(`${tx('Run the captures rode on (same as Progress, not added)', '擷取圖附帶的這次執行（與「進度」頁相同，不相加）')}${dot(r.runLive)}<span class="eq">${esc(cbSpan(r.run.from, r.run.to, L))}${r.run.readings ? '' : ` · ${tx('no readings', '無讀數')}`}</span>`, r.run, 'sub') : '')).join('');
   const sum = k => ps.some(p => p.design[k] != null) ? ps.reduce((a, p) => a + (p.design[k] ?? 0), 0) : null;
   const z = { wall: 0, test: 0, idle: 0, gaps: 0, tokens: { input: 0, cacheWrite: 0, cacheRead: 0, output: 0, messages: 0 } };
   for (const p of ps) { for (const k of ['wall', 'test', 'idle', 'gaps']) z[k] += p.design[k]; for (const k in z.tokens) z.tokens[k] += p.design.tokens[k]; }
-  const outside = U.outside5 || U.outsideW ? `<tr><td>${tx('Outside the design check', '設計比對以外')}</td><td></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n est">—</td><td class="n est">—</td>${acctCells(U.outside5, U.outsideW, U.approx)}</tr>` : '';
+  const outside = U.outside5 || U.outsideW ? `<tr><td>${tx('Outside the design check', '設計比對以外')}</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n est">—</td><td class="n est">—</td>${acctCells(U.outside5, U.outsideW, U.approx)}</tr>` : '';
   const total = ps.length > 1 ? row(tx('Design check total', '設計比對合計'), '', { ...z, wt: sum('wt') }, 'tot round') + estCells(ps.every(p => p.design.noTokens) ? { est5: null, estW: null, noTokens: true } : { est5: sum('est5'), estW: sum('estW') }) + acctCells(sum('fiveHour'), sum('weekly'), ps.some(p => p.design.approx)) + '</tr>' : '';
   const acctTitle = tx("Snapshot increments during the design check's active time, including other users of the account", '設計比對期間帳號用量快照的增加量，包含帳號的其他使用者');
-  const head = `<thead><tr><th>${tx('Run', '執行')}</th><th>${tx('Seat', '席位')}</th><th class="n">${tx('Wall', '總時長')}</th><th class="n">${tx('Test', '測試')}</th><th class="n" title="${tx('Gaps over 15 minutes', '超過 15 分鐘的間隔')}">${tx('Idle', '閒置')}</th><th class="n">${tx('Tokens', 'Token')}</th><th class="n" title="${tx('Weighted tokens × the calibrated rate, % of 1× Pro', '加權 token × 校準後的比率（1× Pro 的 %）')}">${tx('Est. 5-hour', '估計 5 小時')}</th><th class="n" title="${tx('5-hour estimate × the weekly ÷ 5-hour ratio, % of 1× Pro', '5 小時估計 × 每週 ÷ 5 小時比（1× Pro 的 %）')}">${tx('Est. weekly', '估計每週')}</th><th class="n acct" title="${acctTitle}">${tx('Acct 5-hour', '帳號 5 小時')}</th><th class="n acct" title="${acctTitle}">${tx('Acct weekly', '帳號每週')}</th></tr></thead>`;
-  const rateStr = C && C.rate != null ? (C.rate * 1e6).toFixed(2) : '?', w = U.weights;
+  const head = `<thead><tr><th>${tx('Run', '執行')}</th><th class="n">${tx('Wall', '總時長')}</th><th class="n">${tx('Test', '測試')}</th><th class="n" title="${tx('Gaps over 15 minutes', '超過 15 分鐘的間隔')}">${tx('Idle', '閒置')}</th><th class="n">${tx('Tokens', 'Token')}</th><th class="n" title="${tx('Weighted tokens × the calibrated rate, % of a 6.25× seat', '加權 token × 校準後的比率，6.25× 席位的 %')}">${tx('Est. 5-hour (6.25×)', '估計 5 小時（6.25×）')}</th><th class="n" title="${tx('5-hour estimate × the weekly ÷ 5-hour ratio, % of a 6.25× seat', '5 小時估計 × 每週 ÷ 5 小時比，6.25× 席位的 %')}">${tx('Est. weekly (6.25×)', '估計每週（6.25×）')}</th><th class="n acct" title="${acctTitle}">${tx('Acct 5-hour (6.25×)', '帳號 5 小時（6.25×）')}</th><th class="n acct" title="${acctTitle}">${tx('Acct weekly (6.25×)', '帳號每週（6.25×）')}</th></tr></thead>`;
+  const rateStr = C && C.rate != null ? (C.rate * 1e6 / CB_SEAT).toFixed(2) : '?', w = U.weights;   // % of a 6.25× seat's 5-hour window per million weighted tokens
   const notes = [
-    tx(`<span><b>Same figures as Progress.</b> A design row is the Claude messages of the sessions that name the run folder, inside the design check's active time: <code>design/activity.log</code> (every design.ts command on the run) and its result files; a design pass on its own also counts its captures and taps. Tokens come from the run folder's <code>tokens.jsonl</code> like Progress. Automatic captures in a casebook run cost no call of their own; that run's own row under it is the Progress figure and is not added to the total.</span>`,
+    tx(`<span><b>Same figures as Progress.</b> A design row is the Claude messages of the sessions that name the run folder, inside the design check's active time: <code>design/activity.log</code> (every design.ts command on the run) and its result files; a design pass on its own also counts its captures and taps. Tokens come from the run folder's <code>tokens.jsonl</code> like Progress. Automatic captures in a spec agent v2 run cost no call of their own; that run's own row under it is the Progress figure and is not added to the total.</span>`,
       `<span><b>與「進度」頁相同的算法。</b>設計比對列 = 提到該執行資料夾的工作階段中、落在設計比對作業時間內的 Claude 訊息：<code>design/activity.log</code>（每個在該執行上的 design.ts 指令）與結果檔；設計比對專跑另含擷取與點擊。token 與「進度」頁一樣取自該資料夾的 <code>tokens.jsonl</code>。測試表執行中的自動擷取不另外花費呼叫；其下方的執行列即「進度」頁的數字，不計入合計。</span>`),
-    C ? tx(`<span><b>Est. from token rate.</b> ${esc(C.source || C.basis)} = ${C.fiveHourPct * (C.seat || 1)}% of a 1× Pro 5-hour window for ${esc(C.basis)}'s ${tok(C.basisWt)} weighted tokens: ${rateStr}% per million weighted tokens (weights: input ${w.input}, cache write ${w.cacheWrite}, cache read ${w.cacheRead}, output ${w.output}); weekly × ${C.weekRatio != null ? C.weekRatio.toFixed(3) : '?'}. "= N% of an N× seat" divides by the seat size the row ran on.</span>`,
-      `<span><b>依 token 率估計。</b>${esc(C.source || C.basis)} = ${esc(C.basis)} 的 ${tok(C.basisWt)} 加權 token 用掉 1× Pro 5 小時額度的 ${C.fiveHourPct * (C.seat || 1)}%：每百萬加權 token ${rateStr}%（權重：輸入 ${w.input}、快取寫入 ${w.cacheWrite}、快取讀取 ${w.cacheRead}、輸出 ${w.output}）；每週 × ${C.weekRatio != null ? C.weekRatio.toFixed(3) : '?'}。「= N× 席位的 N%」是再除以該列所用帳號的席位大小。</span>`)
-      : tx('<span><b>No calibration</b> (<code>runs/usage-calibration.json</code>): tokens only.</span>', '<span><b>尚未校準</b>（<code>runs/usage-calibration.json</code>）：只顯示 token。</span>'),
+    C ? tx(`<span><b>Est. from token rate.</b> ${esc(C.basis)}'s ${tok(C.basisWt)} weighted tokens = ${seat5(C.fiveHourPct * (C.seat || 1))} of a ${CB_SEAT}× seat's 5-hour window: ${rateStr}% per million weighted tokens (weights: input ${w.input}, cache write ${w.cacheWrite}, cache read ${w.cacheRead}, output ${w.output}); weekly × ${C.weekRatio != null ? C.weekRatio.toFixed(3) : '?'}. Every figure is a share of a ${CB_SEAT}× Team seat; an older reading taken on another account size is converted to it.</span>`,
+      `<span><b>依 token 率估計。</b>${esc(C.basis)} 的 ${tok(C.basisWt)} 加權 token = ${CB_SEAT}× 席位 5 小時額度的 ${seat5(C.fiveHourPct * (C.seat || 1))}：每百萬加權 token ${rateStr}%（權重：輸入 ${w.input}、快取寫入 ${w.cacheWrite}、快取讀取 ${w.cacheRead}、輸出 ${w.output}）；每週 × ${C.weekRatio != null ? C.weekRatio.toFixed(3) : '?'}。每個數字都是 ${CB_SEAT}× Team 席位的比例；在其他大小的帳號上取得的舊讀數會換算成它。</span>`)
+      : tx('<span><b>No calibration</b> (<code>library/usage-calibration.json</code>): tokens only.</span>', '<span><b>尚未校準</b>（<code>library/usage-calibration.json</code>）：只顯示 token。</span>'),
     tx(`<span><b>Account total (shared) is muted on purpose:</b> the account's snapshot increments (<code>runs/usage.jsonl</code>, ${U.snapshots} readings) during the active time, split between rows by weighted tokens; other users of the account are in it too.</span>`,
       `<span><b>帳號合計（共用）刻意淡化顯示：</b>作業期間帳號用量快照（<code>runs/usage.jsonl</code>，${U.snapshots} 筆讀數）的增加量，依加權 token 分給各列；帳號其他使用者的用量也在其中。</span>`),
   ];
   // the figures at a glance; the table only when there is more than one row to compare
-  const seatsOf = [...new Set(ps.flatMap(p => p.design.seats ?? []))], any = k => ps.some(p => p.design[k] != null) ? sum(k) : null;
+  const any = k => ps.some(p => p.design[k] != null) ? sum(k) : null;
   const strip = ps.length ? cbUsageTiles({ ...z, tokens: z.tokens.input + z.tokens.cacheWrite + z.tokens.cacheRead + z.tokens.output, wt: sum('wt'), est5: sum('est5'), estW: sum('estW'), noTokens: ps.every(p => p.design.noTokens),
-    seat: seatsOf.length === 1 ? seatsOf[0] : null, acct5: any('fiveHour'), acctW: any('weekly'), approx: ps.some(p => p.design.approx), out5: U.outside5, outW: U.outsideW, outLabel: tx('outside the design check', '設計比對以外') }, L)
+    acct5: any('fiveHour'), acctW: any('weekly'), approx: ps.some(p => p.design.approx), out5: U.outside5, outW: U.outsideW, outLabel: tx('outside the design check', '設計比對以外') }, L)
     : `<span class="unone">${tx('No design work recorded yet: the figures start with the first capture or design.ts command on a run folder.', '尚未記錄設計比對的工作：數字從執行資料夾的第一張擷取圖或第一個 design.ts 指令開始。')}</span>`;
-  const when = ps.length ? `${ps.map(p => p.id).join(' + ')} · ${cbSpan(ps[0].design.from, ps.at(-1).design.to, L)}${seatsOf.length ? ` · ${seatsOf.map(m => `${m}× Pro`).join(' + ')}` : ''}${ps.some(p => p.auto || p.hand) ? ` · ${ps.map(p => caps(p).replace(/^ · /, '')).join(' · ')}` : ''}` : '';
+  const when = ps.length ? `${ps.map(p => p.id).join(' + ')} · ${cbSpan(ps[0].design.from, ps.at(-1).design.to, L)}` : '';   // each run's captures are in its row
   el.innerHTML = `<div class="uh"><h2 id="usage-h">${tx('Time and plan usage · design check', '時間與方案用量 · 設計比對')}</h2>${live ? `<span class="ulive"><i></i>${tx('live', '即時')}</span>` : ''}<span class="uw">${esc(when)}</span></div>${strip}`
-    + (runs.length > 1 || runs.some(r => r.run) ? `<div class="tbl"><table>${head}<tbody>${body + outside + total}</tbody></table></div>` : '')
-    + `<details class="how"${usageHow ? ' open' : ''}><summary>${tx('How these figures are computed', '這些數字怎麼算')}</summary><div class="notes">${notes.join('')}</div></details>`;
-  el.querySelector('details.how').ontoggle = e => { usageHow = e.target.open; };
+    + (shown.length > 1 || shown.some(r => r.run) ? `<div class="tbl"><table>${head}<tbody>${body + outside + total}</tbody></table></div>` : '') + rode
+    + `<details class="how" data-k="usage-how"><summary>${tx('How these figures are computed', '這些數字怎麼算')}</summary><div class="notes">${notes.join('')}</div></details>`;
 }
-let usageHow = false;
-if (D.live) setInterval(async () => { if (document.hidden) return; try { const r = await fetch('usage.json', { cache: 'no-store' }); if (r.ok) { D.usage = await r.json(); (window.CASEBOOK?.quiet ?? (f => f()))(renderUsage); } } catch (e) {} }, 10000);
+if (D.live) setInterval(async () => { if (document.hidden) return; try { const r = await fetch('usage.json', { cache: 'no-store' }); if (r.ok) { D.usage = await r.json(); (window.SPEC_AGENT_V2?.quiet ?? (f => f()))(renderUsage); } } catch (e) {} }, 10000);
 function render() {
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === L)));
   $('eyebrow').textContent = t('eyebrow'); $('h1').textContent = t('title')(D.title); $('q').placeholder = t('search');
+  runUi(D.missing || view === 'results');
   if (D.missing) { $('meta').textContent = t('noPlan'); $('resv').hidden = true; return; }
   renderUsage();
   $('views').innerHTML = ['plan', 'results'].map(v => `<button type="button" data-v="${v}" aria-pressed="${view === v}">${esc(t('views')[v])}</button>`).join('');
@@ -612,7 +658,7 @@ function render() {
   if (view === 'plan') planView();
   const n = s => D.screens.filter(x => x.status === s).length;
   const items = D.screens.flatMap(s => s.items.map(i => effV(s, i)));
-  $('meta').textContent = `${t('meta')(D.screens.length, D.screens.filter(s => s.run).length, D.spec_set)} · ${t('tally')(items.filter(v => v === 'bug').length, items.filter(v => v === 'question' || v === 'unreviewed').length)}`;
+  $('meta').textContent = `${D.home ? t('home')(D.home) + ' · ' : ''}${t('meta')(D.screens.length, D.screens.filter(s => s.run).length, D.spec_set)} · ${t('tally')(items.filter(v => v === 'bug').length, items.filter(v => v === 'question' || v === 'unreviewed').length)}`;
   $('bar').innerHTML = ST.map(s => n(s) ? `<span style="width:${100 * n(s) / D.screens.length}%;background:${COL(s)}" title="${esc(STN[L][s])} ${n(s)}"></span>` : '').join('');
   // every status chip always shown (greyed out at 0), like the Plan view, so the bar does not shift
   // Captured: every screen run on the phone, whatever its result, beside Not captured (user, 2026-11-05)
@@ -665,10 +711,10 @@ function grid() {
   const head = (s, i) => rsort === 'board' && (i === 0 || list[i - 1].board_id !== s.board_id)
     ? `<h3 class="gh">${esc(s.board)} <span class="more">${list.filter(x => x.board_id === s.board_id).length}</span></h3>` : '';
   $('grid').innerHTML = list.length ? list.map((s, i) => {
-    const bugs = s.items.filter(i => effV(s, i) === 'bug').length, qs = s.items.filter(i => ['question', 'unreviewed'].includes(effV(s, i))).length;
+    const bugs = s.items.filter(i => effV(s, i) === 'bug').length, qs = s.items.filter(i => ['question', 'unreviewed'].includes(effV(s, i))).length, eb = nEbugs(s);
     return `${head(s, i)}<button type="button" class="card" data-id="${esc(s.id)}" style="border-top-color:${COL(s.status)}">
       <div class="thumb">${fig(s.figma)}</div>
-      <span class="st"><i style="background:${COL(s.status)}"></i>${esc(STN[L][s.status])}</span>${bugs || qs ? `<span class="cnt">${[bugs && `<b style="color:var(--differs)">${esc(t('bugsN')(bugs))}</b>`, qs && `<b style="color:var(--question)">${esc(t('qsN')(qs))}</b>`].filter(Boolean).join(' · ')}</span>` : ''}
+      <span class="st"><i style="background:${COL(s.status)}"></i>${esc(STN[L][s.status])}</span>${bugs || qs || eb ? `<span class="cnt">${[bugs && `<b style="color:var(--differs)">${esc(t('bugsN')(bugs))}</b>`, qs && `<b style="color:var(--question)">${esc(t('qsN')(qs))}</b>`, eb && `<span>${esc(t('ebugsN')(eb))}</span>`].filter(Boolean).join(' · ')}</span>` : ''}
       <span class="nm">${esc(labelOf(s))}</span><span class="sub">${labelOf(s) !== s.name ? `${esc(s.name)} · ` : ''}${esc(s.board)}${s.route ? ` · ${esc(s.route.case || t('designPath'))}` : ''}</span></button>`;
   }).join('') + (nc ? `<button type="button" class="chip ncb" id="nc">${esc(showNC ? t('hideNC') : t('showNC')(nc))}</button>` : '') : `<p class="empty">${esc(t('none'))}</p>`;
   $('grid').querySelectorAll('.card').forEach(c => c.onclick = () => { location.hash = `screen=${encodeURIComponent(c.dataset.id)}`; });
@@ -678,6 +724,49 @@ function grid() {
 // is OK or N/A (required when it overturns a bug)
 const effV = (s, it) => DEC[dkey(s, it)]?.v ?? it.verdict;
 const effW = (s, it) => DEC[dkey(s, it)]?.why ?? it.why ?? '';
+// the items settle linked to this one (`problem_key`: the same problem on other screens), this one first
+const linked = (s, it) => it.problem_key ? [[s, it], ...D.screens.flatMap(x => x.items.filter(i => i.problem_key === it.problem_key && !(x === s && i === it)).map(i => [x, i]))] : [[s, it]];
+// a line under a linked item: the other screens with the same problem, each a link that opens it
+const sameRow = (s, it) => { const o = linked(s, it).slice(1); if (!o.length) return '';
+  const scr = [...new Map(o.filter(([x]) => x.id !== s.id).map(([x]) => [x.id, x])).values()]; if (!scr.length) return '';
+  return `<div class="same">${esc(t('same')(scr.length + 1))} ${scr.map(x => `<a href="#screen=${encodeURIComponent(x.id)}">${esc(`${x.name} ${x.id}`)}</a>`).join(', ')}</div>`; };
+// Every [UI] eBug of the table (user, 2026-12-02; both kinds since 2026-12-08): the ones filed from this design check,
+// each with the screens it came from (opening them here), and the ones filed from spec agent v2 runs' failed cases (opening
+// Results on that case). One list above the screens, folded, unfolded when the Dashboard's Design bugs figure opened
+// the page (?bugs=1).
+// a status as a tag: eCL's word in sentence case (「BugNeedReview」 → 「Bug need review」); an open one tinted, a closed
+// one plain, so what still needs work stands out (GOV.UK tag)
+const statusTag = b => { const w = (b.status || (b.open ? t('openW') : '')).replace(/([a-z])([A-Z])/g, '$1 $2'); const txt = w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : '';
+  return txt ? `<span class="tag ${b.open ? 'op' : 'cl'}">${esc(txt)}</span>` : ''; };
+// where a design eBug came from, as plain text (user, 2026-12-08: no links or thumbnails, each screen shows its own
+// eBugs): the board's screens it is on, the part of their names they share said once (「Add Media · Photos & Videos,
+// 5 states」)
+const FIGMA_SEP = ' \u00b7 ';   // the delimiter inside the Design's own frame names, not a separator this page draws
+const stateOf = x => { const n = x.name.split(/\s*\/\s*/); return n.length > 2 ? n.slice(2, -1).join(' / ') || n.at(-2) : x.name; };
+function screensLine(all) {
+  const list = all.filter((x, i) => all.findIndex(y => stateOf(y) === stateOf(x)) === i), names = list.map(x => stateOf(x).split(FIGMA_SEP));
+  let k = 0; while (list.length > 1 && names.every(n => n.length > k + 1 && n[k] === names[0][k])) k++;
+  return list.length === 1 ? esc(stateOf(list[0])) : k ? esc(t('onScreens')(list.length, names[0].slice(0, k).join(FIGMA_SEP))) : esc(t('onScreensN')(list.length));
+}
+function runUi(show) {
+  const runs = D.run_ui ?? [], des = D.design_ui ?? [], all = [...des, ...runs], el = $('runui'); el.hidden = !show || !all.length; if (el.hidden) return;
+  const open = all.filter(b => b.open).length, keep = el.dataset.drawn ? el.open : !!OPENS.runui;
+  // the words every title starts with (「Reel Creator: 」) are the page's own subject: left off each headline
+  // (the subject most titles start with, when at least two thirds of them do)
+  const pres = all.map(b => b.title.match(/^[^:]{1,40}: /)?.[0] ?? ''), n = new Map(); for (const x of pres) if (x) n.set(x, (n.get(x) ?? 0) + 1);
+  const [pre = '', np = 0] = [...n].sort((a, b) => b[1] - a[1])[0] ?? [], cut = np * 3 >= all.length * 2 ? pre : '';
+  const head = b => esc(cut && b.title.startsWith(cut) ? b.title.slice(cut.length) : b.title) || esc(b.code);
+  const code = b => `<a class="code" href="${ECL(b.code)}" target="_blank" rel="noopener noreferrer">${esc(b.code)}</a>`;
+  const row = (b, where, below = '') => `<li><div class="bt"><div class="bh">${head(b)}</div><div class="bs cb-meta"><span>${code(b)}</span>${where ? `<span><span class="wh">${where}</span></span>` : ''}</div>${below}</div>${statusTag(b)}</li>`;
+  const desHtml = des.length ? `<h3>${esc(t('uiDesign')(des.length))}</h3><p class="more">${esc(t('uiDesignT'))}</p><ul>${des.map(b => row(b, screensLine(b.screens))).join('')}</ul>` : '';
+  const runHtml = runs.length ? `<h3>${esc(t('uiRuns')(runs.length))}</h3><p class="more">${esc(t('runUiT'))}</p><ul>${runs.map(b => row(b, b.cases.map(c => PAGES.results ? `<a href="${PAGES.results}#case=${esc(c)}">${esc(c)}</a>` : esc(c)).join(', '))).join('')}</ul>` : '';
+  el.innerHTML = `<summary>${esc(t('runUi')(all.length, open))}</summary>${desHtml}${runHtml}`;
+  el.open = keep; el.dataset.drawn = '1';
+}
+// the eBug an item became, or the existing ticket that already covers it (user, 2026-12-02), linked to eCL
+const ECL = code => `https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=${encodeURIComponent(code)}`;
+const ebugLine = it => (it.ebugs ?? []).length ? `<div class="ebl">${it.ebugs.map(b => `<span${b.kind === 'known' ? ` title="${esc(t('knownT'))}"` : ''}><b>${esc(t(b.kind === 'known' ? 'knownAs' : 'filedAs'))}</b> <a href="${ECL(b.code)}" target="_blank" rel="noopener noreferrer">${esc(b.code)}</a>${b.title ? ` <span class="more">${esc(b.title)}</span>` : ''}</span>`).join('')}</div>` : '';
+const nEbugs = s => new Set(s.items.flatMap(i => (i.ebugs ?? []).filter(b => b.kind === 'filed').map(b => b.code))).size;
 function decRow(s, it) {
   const k = dkey(s, it), v = effV(s, it), need = it.verdict === 'bug' && (v === 'ok' || v === 'n/a');
   const btns = [['bug', t('bug')], ['ok', t('ok')], ['n/a', t('na')]].map(([x, l]) => `<button type="button" data-v="${x}" aria-pressed="${v === x}">${esc(l)}</button>`).join('');
@@ -770,7 +859,8 @@ function plain(it, H) {
       if (d.x) p.push(zh ? `偏${d.x > 0 ? '右' : '左'} ${pt(Math.abs(d.x))}` : `${pt(Math.abs(d.x))} further ${d.x > 0 ? 'right' : 'left'}`);
       if (y) p.push(zh ? `偏${y > 0 ? '下' : '上'} ${pt(Math.abs(y))}` : `${pt(Math.abs(y))} ${y > 0 ? 'lower' : 'higher'}`);
       return zh ? `${what} 在 App 上比 Design ${p.join('、')}。` : `${what} sits ${p.join(' and ')} in the app than in the Design.`; }
-    default: return lang(it, 'note') || '';
+    // a pass that never saw the item (one the other pass raised itself) left no note: show the other's
+    default: return lang(it, 'note') || lang(it, 'reviewer') || '';
   }
 }
 // one difference: number, kind, verdict, Figma vs app
@@ -806,10 +896,20 @@ function detail(id) {
   const crop = (box, W, H, w, h, img, label, colour) => { if (!box) return '';
     const fit = (p, s, n, m) => Math.max(0, Math.min(p + s / 2 - n / 2, m - n)), x = fit(box[0], box[2], w, W), y = fit(box[1], box[3], h, H);
     return `<figure class="cr"><figcaption>${esc(label)}</figcaption><div class="cw" style="aspect-ratio:${w}/${h}"><div class="cz" style="width:${W / w * 100}%;aspect-ratio:${W}/${H};left:${-x / w * 100}%;top:${-y / h * 100}%">${img}</div><i style="left:${(box[0] - x) / w * 100}%;top:${(box[1] - y) / h * 100}%;width:${box[2] / w * 100}%;height:${box[3] / h * 100}%;border-color:${colour}"></i></div></figure>`; };
-  const cropPair = it => { const c = VC(it.verdict), fb = s.figma ? it.figma?.box : null, ab = s.app ? it.app?.box : null, pad = 14;
+  // an item with a Figma box only (a visual item): the same area on the app, placed like the check places an area, by
+  // the offset of the nearest text found on both sides (a close-up's own coordinates are not the phone's), else by the
+  // screen's fit when that half has anchors; labelled as approximate (user, 2026-11-30)
+  const sameArea = b => { if (!b) return null; const mid = o => [o[0] + o[2] / 2, o[1] + o[3] / 2], [cx, cy] = mid(b);
+    const pair = s.items.filter(i => i.figma?.box && i.app?.box && i.kind !== 'visual').sort((p, q) => { const d = o => { const [x, y] = mid(o.figma.box); return Math.hypot(x - cx, (y - cy) * 2); }; return d(p) - d(q); })[0];
+    let x, y;
+    if (pair) { x = b[0] + pair.app.box[0] - pair.figma.box[0]; y = b[1] + pair.app.box[1] - pair.figma.box[1]; }
+    else { const top = cy < s.h / 2, half = top ? s.fit?.top : s.fit?.bottom; if (!half?.anchors) return null;
+      x = b[0] + (s.fit.x?.dx ?? 0); y = top ? b[1] + half.dy : ah - (s.h - b[1] - b[3]) - half.dy - b[3]; }
+    return [Math.max(0, Math.min(x, aw - b[2])), Math.max(0, Math.min(y, ah - b[3])), Math.min(b[2], aw), Math.min(b[3], ah)]; };
+  const cropPair = it => { const c = VC(it.verdict), fb = s.figma ? it.figma?.box : null, ab = s.app ? it.app?.box ?? sameArea(fb) : null, pad = 14, est = !!ab && !it.app?.box;
     const w = Math.min(Math.max(fb?.[2] ?? 0, ab?.[2] ?? 0) + 2 * pad, s.w, aw), h = Math.min(Math.max(fb?.[3] ?? 0, ab?.[3] ?? 0) + 2 * pad, s.h, ah);
     if ((!fb && !ab) || w * h > s.w * s.h * 0.4) return '';
-    return `<div class="crs${fb && ab ? '' : ' one'}" role="button" tabindex="0" title="${esc(t('zoom'))}" style="--r:${w / h}">${crop(fb, s.w, s.h, w, h, fig(s.figma, false), t('figma'), c)}${crop(ab, aw, ah, w, h, `<img src="${esc(s.app)}" alt="" decoding="async">`, t('app'), c)}</div>`; };
+    return `<div class="crs${fb && ab ? '' : ' one'}" role="button" tabindex="0" title="${esc(t('zoom'))}" style="--r:${w / h}">${crop(fb, s.w, s.h, w, h, fig(s.figma, false), t('figma'), c)}${crop(ab, aw, ah, w, h, `<img src="${esc(s.app)}" alt="" decoding="async">`, est ? t('appSame') : t('app'), c)}</div>`; };
   const measured = `    ${s.out.length ? `<p class="more">${esc(t('outNote')(s.out.length))}</p>` : ''}
     ${s.hidden.length ? `<p class="more" title="${esc(s.hidden.map(h => h.text.replace(/\s+/g, ' ').slice(0, 60)).join('\n'))}">${esc(t('hiddenNote')(s.hidden.length))}</p>` : ''}
     ${s.run && s.ocr && !s.ocr.app ? `<p class="more">${esc(t('noOcr'))}</p>` : ''}
@@ -827,16 +927,18 @@ function detail(id) {
     ${s.arrival && !s.arrival.ok ? `<div class="warn">${esc(t('doubt')(s.arrival.matched, s.arrival.of))}</div>` : ''}
     ${s.recheck ? `<div class="rc"><b>${esc(t('recheck')(s.recheck.run))}</b>${s.recheck.items.map(i => `<div><b class="${i.now}">${esc(t('now')[i.now])}</b> ${esc(KN[L][i.id.split(':')[0]] ?? i.id)} <span class="more">${esc(lang(i, 'note'))}</span></div>`).join('')}</div>` : ''}
     ${s.gap ? `<div class="warn">${esc(t('gap'))}</div>` : ''}
-    <div class="items">${s.run && !main.length ? `<p class="more">${esc(t('nothing'))}</p>` : ''}${groupsOf(shown).map(([v, list]) => `<details class="grp" data-v="${esc(v)}"${folded.has(v) ? '' : ' open'}><summary style="color:${VC(v)}">${esc(VN[L][v] ?? v)} · ${list.length}</summary>${list.map(([it, n]) => `<div class="it" data-n="${n}" style="border-left-color:${VC(it.verdict)};--vc:${VC(it.verdict)}">
+    <div class="items">${s.run && !main.length ? `<p class="more">${esc(t('nothing'))}</p>` : ''}${groupsOf(shown).map(([v, list]) => `<details class="grp" data-k="grp:${esc(v)}" data-v="${esc(v)}"${folded.has(v) ? '' : ' open'}><summary style="color:${VC(v)}">${esc(VN[L][v] ?? v)} · ${list.length}</summary>${list.map(([it, n]) => `<div class="it" data-n="${n}" style="border-left-color:${VC(it.verdict)};--vc:${VC(it.verdict)}">
       <div class="h"><span class="num" style="background:${VC(it.verdict)}">${n + 1}</span><span class="k">${esc(KN[L][it.kind] ?? it.kind)}</span>
       ${it.severity && it.verdict === 'bug' ? `<span class="more">${esc(SEV[L][it.severity] ?? it.severity)}</span>` : ''}<span class="v" style="color:${VC(it.verdict)}">${esc(VN[L][it.verdict] ?? it.verdict)}</span></div>
       ${plain(it, s.h) ? `<div class="plain">${esc(plain(it, s.h))}</div>` : ''}
+      ${ebugLine(it)}
       ${['bug', 'question', 'unreviewed'].includes(effV(s, it)) ? cropPair(it) : ''}
       ${it.kind === 'colour' && (it.figma?.drawn || it.app?.drawn) ? colourTable(it) : ''}
       ${it.kind === 'visual' || !lang(it, 'note') || lang(it, 'note') === plain(it, s.h) ? '' : `<div class="note"><b>${esc(t('revNote'))}</b> ${esc(noTool(lang(it, 'note')))}</div>`}
       ${it.decided ? `<div class="note">${esc(decidedL(it.decided))}</div>` : ''}
+      ${sameRow(s, it)}
       ${s.run ? decRow(s, it) : ''}
-      <details class="how"><summary>${esc(t('howMeasured'))}</summary>
+      <details class="how" data-k="how:${esc(s.id)}:${esc(it.id)}"><summary>${esc(t('howMeasured'))}</summary>
       ${it.src === 'app' ? `<div class="more">${esc(t('srcAppT'))}</div>` : ''}
       ${it.kind === 'colour' && (it.figma?.drawn || it.app?.drawn) ? (it.delta?.dE != null ? `<div class="more">${esc(t('colDiff')(it.delta.dE, it.delta.dE_drawn))}</div>` : '')
       : `${it.figma ? `<div>${esc(t('figma'))} ${txt(it.figma)}</div>` : ''}${it.app && (it.app.text || it.app.color) ? `<div>${esc(t('app'))} ${txt(it.app)}</div>` : ''}
@@ -849,7 +951,7 @@ function detail(id) {
       ${r.precondition ? `<div class="more"><b>${esc(t('pre'))}</b> ${esc(r.precondition)}</div>` : ''}<div class="more"><b>${esc(t('action'))}</b> ${esc(r.action)}</div>
       ${s.alternatives.length ? `<div class="more">${esc(t('also'))}: ${s.alternatives.map(esc).join(', ')}</div>` : ''}
       </div>` : s.why ? `<p class="more">${esc(s.why)}</p>` : ''}
-    ${measured ? `<details class="how sn"><summary>${esc(t('screenNotes'))}</summary>${measured}</details>` : ''}
+    ${measured ? `<details class="how sn" data-k="sn:${esc(s.id)}"><summary>${esc(t('screenNotes'))}</summary>${measured}</details>` : ''}
   </div></div>
   <div class="df"><button type="button" class="chip" id="pv"${navIds.length > 1 ? '' : ' disabled'}>← ${esc(t('prev'))}</button><span class="more">${navIds.includes(id) ? esc(t('posn')(navIds.indexOf(id) + 1, navIds.length)) : ''}</span><button type="button" class="chip" id="nx"${navIds.length > 1 ? '' : ' disabled'}>${esc(t('next'))} →</button>${s.run ? '<button type="button" class="chip" id="dsave"></button>' : ''}</div>`;
   $('pv').onclick = () => go(-1); $('nx').onclick = () => go(1);
@@ -864,16 +966,19 @@ function detail(id) {
   // findings.json holds is dropped, and an empty decision with it
   $('dlg').querySelectorAll('.dec').forEach(d => {
     const k = d.dataset.k, it = s.items.find(i => dkey(s, i) === k);
-    const tidy = () => { const x = DEC[k]; for (const f of ['v', 'ebug', 'why']) if (x[f] === undefined) delete x[f];
-      if (x.ebug !== undefined && (x.v ?? it.verdict) !== 'bug') delete x.ebug;
-      if (x.v === undefined && x.ebug === undefined && x.why === undefined) delete DEC[k]; saveDec(); };
-    const base = () => ({ b: it.verdict, ...(it.why ? { w0: it.why } : {}), ...(DEC[k] ?? {}) });
-    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); const x = b.dataset.v, cur = base();
-      DEC[k] = { ...cur, v: cur.v === x || x === it.verdict ? undefined : x }; tidy(); detail(id);
+    // one problem on several screens is one eBug (user, 2026-11-30): a decision on it is made for every item linked to it
+    const all = linked(s, it);
+    const tidy = (kk, i) => { const x = DEC[kk]; for (const f of ['v', 'ebug', 'why']) if (x[f] === undefined) delete x[f];
+      if (x.ebug !== undefined && (x.v ?? i.verdict) !== 'bug') delete x.ebug;
+      if (x.v === undefined && x.ebug === undefined && x.why === undefined) delete DEC[kk]; };
+    const base = (kk, i) => ({ b: i.verdict, ...(i.why ? { w0: i.why } : {}), ...(DEC[kk] ?? {}) });
+    const each = f => { for (const [x, i] of all) { const kk = dkey(x, i); DEC[kk] = f(base(kk, i), i); tidy(kk, i); } saveDec(); };
+    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); const x = b.dataset.v, back = base(k, it).v === x || x === it.verdict;
+      each((cur, i) => ({ ...cur, v: back || x === i.verdict ? undefined : x })); detail(id);
       $('dlg').querySelector(`.dec[data-k="${CSS.escape(k)}"] input.why`)?.focus(); });
-    d.querySelector('[data-e]')?.addEventListener('change', e => { DEC[k] = { ...base(), ebug: e.target.checked === !!it.ebug ? undefined : e.target.checked }; tidy(); });
+    d.querySelector('[data-e]')?.addEventListener('change', e => each((cur, i) => ({ ...cur, ebug: e.target.checked === !!i.ebug ? undefined : e.target.checked })));
     // the reason is kept as it is typed, without drawing the panel again
-    d.querySelector('[data-w]')?.addEventListener('input', e => { DEC[k] = { ...base(), why: e.target.value === (it.why ?? '') ? undefined : e.target.value }; tidy();
+    d.querySelector('[data-w]')?.addEventListener('input', e => { each((cur, i) => ({ ...cur, why: e.target.value === (i.why ?? '') ? undefined : e.target.value }));
       e.target.classList.toggle('need', it.verdict === 'bug' && ['ok', 'n/a'].includes(effV(s, it)) && !e.target.value.trim()); });
   });
   // hovering a difference highlights its boxes on both images, and hovering a box its difference; clicking a box scrolls to it
@@ -950,17 +1055,17 @@ $('dlg').addEventListener('cancel', e => { const lb = $('dlg').querySelector('.l
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('x')?.click(); });
 $('dlg').addEventListener('close', () => { open = null; if (location.hash.startsWith('#screen=')) history.replaceState(null, '', location.pathname + location.search); });
 const fromHash = () => { const m = location.hash.match(/^#screen=(.+)$/); if (m) detail(decodeURIComponent(m[1])); };
-const setLang = l => { L = l; try { localStorage.setItem('casebook-lang', l); } catch (e) {} render(); };
+const setLang = l => { L = l; try { localStorage.setItem('spec-agent-v2-lang', l); } catch (e) {} render(); };
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
-if (window.CASEBOOK) { document.querySelector('.lang')?.remove(); addEventListener('casebook-lang', e => { L = e.detail; render(); }); }
+if (window.SPEC_AGENT_V2) { document.querySelector('.lang')?.remove(); addEventListener('spec-agent-v2-lang', e => { L = e.detail; render(); }); }
 addEventListener('hashchange', fromHash);
 // served by scripts/pages.ts: changed data is drawn in place; the open comparison is drawn again only when its screen
 // changed and nothing in it is being typed in (decisions are kept in DEC either way)
-if (window.CASEBOOK) CASEBOOK.onData = d => {
+if (window.SPEC_AGENT_V2) SPEC_AGENT_V2.onData = d => {
   const was = open && JSON.stringify(D.screens?.find(s => s.id === open));
   D = d; render();
   if (open && $('dlg').open && JSON.stringify(D.screens?.find(s => s.id === open)) !== was && !$('dlg').contains(document.activeElement))
-    setTimeout(() => open && detail(open));   // after CASEBOOK.quiet: detail() adds listeners, so it is drawn whole
+    setTimeout(() => open && detail(open));   // after SPEC_AGENT_V2.quiet: detail() adds listeners, so it is drawn whole
 };
 render(); fromHash();
 </script>

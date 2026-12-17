@@ -10,7 +10,7 @@ per-class rules (My Artwork, audio, timeline) and the paid Menu are PM-only (pas
 Design draws them. Saved files are checked on the computer: frames by ffmpeg, the label size in pixels, Content
 Credentials with c2patool (fixtures.md).
 
-Draft 20261125-160000 [Req: REQ-011, REQ-012]: the MUI section (spec-casebook references/mui.md). Every PowerDirector feature is
+Draft 20261125-160000 [Req: REQ-011, REQ-012]: the MUI section (spec-agent-v2 references/mui.md). Every PowerDirector feature is
 tested in the 26 languages of `library/pdr/product.json` › `mui` besides English; there is no translation sheet, so
 each translation is judged by the run and doubtful ones go to the eBug review. Android reads every translation from the build's APK (one row, no phone); the phone walks one row per language for truncation only.
 The MUI rows are their own phase (phases.json `MUI`), never part of a full run. New: R-057, R-058; 27 rows, TC-130 – TC-156.
@@ -27,6 +27,11 @@ and the Android runs (### Entry points); each non-primary entry gets its own Sec
 landing, the values read from its input, every control once, the main action once (where the result lands, watermark and
 Content Credentials) and every exit once. New: R-059 – R-065, Q-22; 216 new rows (TC-159 – TC-374); the timeline tools' first rows
 (TC-064, TC-067, TC-070, TC-073, TC-076) now name their primary entry.
+
+Draft 20261127-114427 [Req: REQ-020]: the toolbar sheet is read for this table's platform only (user, 2026-11-27: 「(iOS)就不用看, 有些行為是iOS或Android特有」).
+「AI Remove (4/E IOS)」 on the Video and PIP Video toolbars is iOS only, so its two Android Sections are removed (TC-214 – TC-225; they ran
+2 Fail, 10 Blocked on 2611251 and DRA262611P0341 reported it missing). Q-22 and ### Entry points no longer list it. No other place in the
+table is limited to iOS (`entry-points.ts pdr "<tool>" --platform android`).
 
 ## Settings entry
 - R-001 [DS:d-aigc-settings] Menu › Settings has the row 「Remove AIGC Watermark」: the remove-AI icon, the text, an ⓘ right after the text and a switch at the right (no chevron).
@@ -109,7 +114,7 @@ Content Credentials) and every exit once. New: R-059 – R-065, Q-22; 216 new ro
 
 ## MUI
 - R-057 [Req: REQ-011] Every user-facing string of the feature (the Settings row 「Remove AIGC Watermark」, the 「AIGC Watermark」 info sheet, the export dialog and the music dialog) shows in each language of the product list (CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR), in that language's own words with the English meaning, with no English (but 「AIGC」), key or placeholder left; 「Menu > Settings」 in the dialogs names the Menu and Settings as those screens do. No translation sheet: the run judges each string; doubtful ones are listed for the eBug review, not failed. Android reads them from the build (`mui-strings.ts`).
-- R-058 [Req: REQ-011] In each of those languages no string of the feature is truncated, clipped or overlapping, and the Settings row's ⓘ and switch and the dialogs' checkbox and buttons keep their size and place; the right-to-left languages (ARA, FAR, HEB) run from the right.
+- R-058 [Req: REQ-011, REQ-021] In each of those languages no string of the feature is truncated, clipped or overlapping, and the Settings row's ⓘ and switch and the dialogs' checkbox and buttons keep their size and place; in the right-to-left languages (ARA, FAR, HEB) the text inside each label runs from the right but the layout is not mirrored (REQ-021, KP-151: RTL is not supported): the Settings row's ⓘ and switch and the dialogs' checkbox and buttons stay where they are in English.
 
 ## Open questions
 - Q-1 What is the switch's value on a fresh install, and is it kept across restarts? Both mockups draw 「Remove AIGC Watermark」 On; the dialogs say results 「will include an AIGC watermark」. Assumption: Off on a fresh install (results carry the watermark), kept after a restart. R-009, R-010. Rows: TC-008 (fresh install), TC-007 (restart).
@@ -129,7 +134,7 @@ Content Credentials) and every exit once. New: R-059 – R-065, Q-22; 216 new ro
 - Q-17 The Jira is iOS (PDRIOS-722). Is Android in the same release with the same rules? The Android table assumes so.
 - Q-19 A My Artwork video opened with 「Full Editor」 and exported: the PM says only that the timeline shows no watermark. Assumption: the export follows the switch like other AI content. TC-083 (switch Off) and TC-158 (switch On) export a result that was never saved with the switch Off, so the export's own label can be told from one burned into the clip. R-042.
 - Q-20 AI Music Generator still shows 「AIGC Watermark」 「Your generated music will include an AIGC watermark…」 with the switch Off (PM pm-music), but REQ-009 drops the audio watermark, and a song only gets the visible label once it is exported in a project (R-035). Does the music dialog stay, and what does its text promise? Assumption: the dialog stays as the PM draws it (R-027 – R-031 unchanged); DRA262611P0229 (no dialog) is open. R-027, R-028, R-029, R-030, R-031.
-- Q-22 Places the build may lack: the toolbar sheet's release notes (Video Edit by Chat 「8/M」 / 「7/E」, Cinematic Reel Creator 「7/E」, 「AI Remove (4/E IOS)」), 「AI Remove」 taken to be Video Object Removal (not named in the sheet), AI Style Transfer (AI Cartoon, AI Sketch) under Portrait while Android R3 found none in the editor, and entries known only on one platform (the Launcher big shortcut, KP-010; AI Art's 「Turn the image into a video」, KP-090; Add Music › AI Music Generator, KP-097; the completion banner, KP-055). Assumption: each is present as listed. Rows: the first row of each such Section records presence (TC-160, TC-166, TC-172, TC-178, TC-184, TC-190, TC-196, TC-202, TC-208, TC-214, TC-220, TC-226, TC-232, TC-238, TC-244, TC-250, TC-256, TC-262, TC-268, TC-274, TC-280, TC-286, TC-292, TC-298, TC-304, TC-310, TC-316, TC-322, TC-328, TC-334, TC-340, TC-348, TC-356, TC-372). R-062.
+- Q-22 Places the build may lack: the toolbar sheet's release notes (Video Edit by Chat 「8/M」 / 「7/E」, Cinematic Reel Creator 「7/E」), AI Style Transfer (AI Cartoon, AI Sketch) under Portrait while Android R3 found none in the editor, and entries known only on one platform (the Launcher big shortcut, KP-010; AI Art's 「Turn the image into a video」, KP-122; Add Music › AI Music Generator, KP-097; the completion banner, KP-055). Assumption: each is present as listed. Rows: the first row of each such Section records presence (TC-160, TC-166, TC-172, TC-178, TC-184, TC-190, TC-196, TC-202, TC-208, TC-226, TC-232, TC-238, TC-244, TC-250, TC-256, TC-262, TC-268, TC-274, TC-280, TC-286, TC-292, TC-298, TC-304, TC-310, TC-316, TC-322, TC-328, TC-334, TC-340, TC-348, TC-356, TC-372). R-062.
 
 ## Added 2026-11-17 — coverage passes and standing inputs
 
@@ -146,7 +151,7 @@ Content Credentials) and every exit once. New: R-059 – R-065, Q-22; 216 new ro
 | Info sheet open | TC-004 | TC-005 |
 | Music dialog open | TC-055 | TC-056 |
 | Export dialog open | TC-085 | TC-086 |
-| Tool page or panel opened from a non-primary entry (pass 12) | TC-164, TC-170, TC-176, TC-182, TC-188, TC-194, TC-200, TC-206, TC-212, TC-218, TC-224, TC-230, TC-236, TC-242, TC-248, TC-254, TC-260, TC-266, TC-272, TC-278, TC-284, TC-290, TC-296, TC-302, TC-308, TC-314, TC-320, TC-326, TC-332, TC-338, TC-346, TC-354, TC-362, TC-374 | TC-165, TC-171, TC-177, TC-183, TC-189, TC-195, TC-201, TC-207, TC-213, TC-219, TC-225, TC-231, TC-237, TC-243, TC-249, TC-255, TC-261, TC-267, TC-273, TC-279, TC-285, TC-291, TC-297, TC-303, TC-309, TC-315, TC-321, TC-327, TC-333, TC-339, TC-347, TC-355, TC-363, TC-367, TC-371 |
+| Tool page or panel opened from a non-primary entry (pass 12) | TC-164, TC-170, TC-176, TC-182, TC-188, TC-194, TC-200, TC-206, TC-212, TC-230, TC-236, TC-242, TC-248, TC-254, TC-260, TC-266, TC-272, TC-278, TC-284, TC-290, TC-296, TC-302, TC-308, TC-314, TC-320, TC-326, TC-332, TC-338, TC-346, TC-354, TC-362, TC-374 | TC-165, TC-171, TC-177, TC-183, TC-189, TC-195, TC-201, TC-207, TC-213, TC-231, TC-237, TC-243, TC-249, TC-255, TC-261, TC-267, TC-273, TC-279, TC-285, TC-291, TC-297, TC-303, TC-309, TC-315, TC-321, TC-327, TC-333, TC-339, TC-347, TC-355, TC-363, TC-367, TC-371 |
 | Music dialog open from a non-primary entry | TC-344, TC-352, TC-360 | TC-345, TC-353, TC-361 |
 
 ### Error classes
@@ -314,15 +319,15 @@ the result lands, watermark and Content Credentials on it) and every exit and sy
 - Video Edit by Chat · Editor › PIP Video toolbar › Effects › Video Edit by Chat · toolbar sheet (KP-107), PIP Video › Effects 「Video Edit by Chat (7/E)」 · both · Section 「Entry › Editor › PIP Video toolbar › Effects › Video Edit by Chat」, rows TC-178 – TC-183
 - Image to Video · Launcher › AI Magic tab › Image to Video; AI Magic › My Artwork › Image to Video (PM flow arrows 86-968, 86-970) · both · **primary**, rows TC-020 – TC-022, TC-044, TC-045, TC-083, TC-158, TC-090 – TC-098 (existing)
 - Image to Video · Editor › Global toolbar › AI Magic › Image to Video · toolbar sheet (KP-107), Global › AI Magic · both · Section 「Entry › Editor › Global toolbar › AI Magic › Image to Video」, rows TC-184 – TC-189
-- Image to Video · AI Art result › Turn the image into a video · KP-090 (the AI Art result page offers 「Turn the image into a video」, Android) · both (known on one platform: presence recorded, Q-22) · Section 「Entry › AI Art result › Turn the image into a video」, rows TC-190 – TC-195
+- Image to Video · AI Art result › Turn the image into a video · KP-122 (the AI Art result page offers 「Turn the image into a video」, Android) · both (known on one platform: presence recorded, Q-22) · Section 「Entry › AI Art result › Turn the image into a video」, rows TC-190 – TC-195
 - Cinematic Reel Creator · Launcher › AI Magic tab › Cinematic Reel Creator; My Artwork · both · **primary**, rows TC-023 – TC-025, TC-111, TC-112 (existing)
 - Cinematic Reel Creator · Editor › Global toolbar › AI Magic › Cinematic Reel Creator · toolbar sheet (KP-107), Global › AI Magic 「Cinematic Reel Creator (7/E)」 · both · Section 「Entry › Editor › Global toolbar › AI Magic › Cinematic Reel Creator」, rows TC-196 – TC-201
 - Cinematic Reel Creator · Editor › Photo toolbar › Effects › Cinematic Reel Creator · toolbar sheet (KP-107), Photo › Effects 「Cinematic Reel Creator (7/E)」 · both · Section 「Entry › Editor › Photo toolbar › Effects › Cinematic Reel Creator」, rows TC-202 – TC-207
 - Cinematic Reel Creator · Editor › PIP Photo toolbar › Effects › Cinematic Reel Creator · toolbar sheet (KP-107), PIP Photo › Effects 「Cinematic Reel Creator (7/E)」 · both · Section 「Entry › Editor › PIP Photo toolbar › Effects › Cinematic Reel Creator」, rows TC-208 – TC-213
 - Character Motion Swap · Launcher › AI Magic tab › Character Motion Swap; My Artwork (not in the toolbar sheet: no other entry known) · both · **primary**, rows TC-026 – TC-028, TC-107, TC-108 (existing)
-- Video Object Removal · Launcher › AI Magic tab › Video Object Removal; My Artwork (Android: not offered, KP-082) · both · **primary**, rows TC-029 – TC-031, TC-109 (existing)
-- Video Object Removal · Editor › Video toolbar › AI Remove · toolbar sheet (KP-107), Video toolbar first layer 「AI Remove (4/E IOS)」; KP-050 (iOS clip toolbar 「Object Removal」) · both · Section 「Entry › Editor › Video toolbar › AI Remove」, rows TC-214 – TC-219
-- Video Object Removal · Editor › PIP Video toolbar › AI Remove · toolbar sheet (KP-107), PIP Video toolbar first layer 「AI Remove (4/E IOS)」 · both · Section 「Entry › Editor › PIP Video toolbar › AI Remove」, rows TC-220 – TC-225
+- Video Object Removal · Launcher › AI Magic tab › Video Object Removal; My Artwork (Android: not offered, KP-117) · both · **primary**, rows TC-029 – TC-031, TC-109 (existing)
+- Video Object Removal · Editor › Video toolbar › AI Remove · toolbar sheet (KP-107) 「AI Remove (4/E IOS)」 · iOS only: no Android Section (rows TC-214 – TC-219 removed, REQ-020)
+- Video Object Removal · Editor › PIP Video toolbar › AI Remove · toolbar sheet (KP-107) 「AI Remove (4/E IOS)」 · iOS only: no Android Section (rows TC-220 – TC-225 removed, REQ-020)
 - AI Storytelling · Launcher › AI Magic tab › AI Storytelling; its own history 「Generated Story」 on Android (KP-085) (not in the toolbar sheet: no other entry known) · both · **primary**, rows TC-032 – TC-034, TC-110 (existing)
 - Text to Video · Launcher › AI Magic tab › Text to Video; My Artwork · both · **primary**, rows TC-012, TC-013, TC-035 – TC-037, TC-099 – TC-106 (existing)
 - Text to Video · Editor › Global toolbar › AI Magic › Text to Video · toolbar sheet (KP-107), Global › AI Magic (「Text to Video 2/B 加入」) · both · Section 「Entry › Editor › Global toolbar › AI Magic › Text to Video」, rows TC-226 – TC-231
@@ -371,6 +376,10 @@ the result lands, watermark and Content Credentials on it) and every exit and sy
 |---|---|
 | KP-007 A failed generation refunds its credits | n/a (this feature adds no failure path; generation failures belong to each AI feature's table) |
 | KP-066 Android text against the Android font | n/a (design check only, figma skill) |
+| KP-139 GAI performance: upload time limit | n/a (this feature adds no AI task: it only marks the results of existing AI tools; each tool's upload and processing time belongs to that AI feature's table) |
+| KP-140 GAI performance: processing time limit | n/a (this feature adds no AI task: it only marks the results of existing AI tools; each tool's upload and processing time belongs to that AI feature's table) |
+| KP-143 Non-generative AI performance: upload time limit | n/a (this feature adds no AI task: it only marks the results of existing AI tools; each tool's upload and processing time belongs to that AI feature's table) |
+| KP-144 Non-generative AI performance: processing time limit | n/a (this feature adds no AI task: it only marks the results of existing AI tools; each tool's upload and processing time belongs to that AI feature's table) |
 
 ### Request ledger coverage
 | Ledger entry | Requirements |

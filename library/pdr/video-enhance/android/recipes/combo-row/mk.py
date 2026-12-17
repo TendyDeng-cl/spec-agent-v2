@@ -32,7 +32,7 @@ ledtxt=None; balx=bal
 if not ledrow or not bal.isdigit():
     import glob as _g
     _R=os.environ.get('RUN','library/pdr/video-enhance/android/runs/2026-11-18-r2-full')
-    if not _R.startswith('/'): _R='/Users/ethanhsu/Desktop/pdr-spec-casebook/'+_R
+    if not _R.startswith('/'): _R='/Users/ethanhsu/Desktop/pdr-spec-agent-v2/'+_R
     _lf=sorted(_g.glob(f'{_R}/logs/.live/logcat-*.txt'))[-1]
     _ls=[l for l in open(_lf,errors='replace') if l[:19]>=TD+' '+tap]
     _h=[l for l in _ls if 'getCreditHistory' in l]
@@ -46,14 +46,14 @@ if not ledrow or not bal.isdigit():
                 if m.group(2)=='VideoEnhanceV2' and _dt.datetime.fromisoformat(m.group(5))>=_t0-_dt.timedelta(seconds=5) and (it is None or m.group(5)<it.group(5)): it=m; _hl=_l
         if it:
             lt=(_dt.datetime.fromisoformat(it.group(5))).astimezone().strftime('%Y/%m/%d %H:%M')
-            ledtxt=f"Credit Details after local midnight opened on 2026-10 with no 2026-11 group (KP-070), so the charge is read from logcat getCreditHistory {_hl[11:19]}: newest row {it.group(2)} {it.group(1)} ({it.group(3)}, {it.group(4)}) at {lt}, the one charge of this task"
+            ledtxt=f"Credit Details after local midnight opened on {(_now.replace(day=1)-_dt.timedelta(days=1)).strftime("%Y-%m")} with no {_now.strftime("%Y-%m")} group (KP-070), so the charge is read from logcat getCreditHistory {_hl[11:19]}: newest row {it.group(2)} {it.group(1)} ({it.group(3)}, {it.group(4)}) at {lt}, the one charge of this task"
 print(f"ve-real-000320-720p30, panel 「{src}」, 00:03, pill {credit}. Chips: 「{'」「'.join(sel)}」 selected, {'none disabled' if not dis else 'DISABLED: '+','.join(dis)}, 「{charge}」. Right handle to the left handle: Selected Length 「{lens[0] if lens else '?'}」 (as TC-046), CTA 「Enhance {costs[0] if costs else '?'}」; back to the end: 「{lens[1] if len(lens)>1 else '?'}」, 「Enhance {costs[1] if len(costs)>1 else '?'}」. Enhance {tap} → 「{up.strip()[:40]}」 ring at once, no confirmation ({upload}); Recent task {rt}, done {done} (~{total} s from the tap). View: Result plays to {play}; Original / Result toggle. Result over Original: RESULTLOOK ({ID}-compare.png; PSNR vs source Y {float(psnr):.1f} dB). Save Result: toast 「Saved to Gallery」, not 「Saved to your device」 (P0096). Saved 「{file}」 → exports/{ID}.mp4: {d.get('codec_name')} {d.get('width')} × {d.get('height')}, {d.get('r_frame_rate')} fps, {d.get('nb_frames')} frames, {float(d.get('duration','0')):.3f} s video. Balance {credit} → {balx}"+(f" ({tab} tab)" if tab=='Pro' else '')+". "+(f"Credit Details newest: 「Video Enhancer {ledrow.group(1)} / PowerDirector (Android) / {ledrow.group(2)}」, one row (「Video Enhancer」, not 「AI Video Enhance」, R-203)." if ledrow else (ledtxt+'; the screen names it 「Video Enhancer」 (R2/R3), not 「AI Video Enhance」 (R-203).' if ledtxt else "Credit Details: no row read."))+"".replace('TC-XXX',ID))
 # --- timing (every row that states 4.8 – 8 s) and, for Professional (R2-g2), detail vs the Standard twin. mode = sys.argv[7]
 mode=sys.argv[7] if len(sys.argv)>7 else 'standard'
 import csv,glob
-C='/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/cases.csv'
+C='/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/cases.csv'
 R=os.environ.get('RUN','library/pdr/video-enhance/android/runs/2026-11-18-r2-full')
-if not R.startswith('/'): R='/Users/ethanhsu/Desktop/pdr-spec-casebook/'+R
+if not R.startswith('/'): R='/Users/ethanhsu/Desktop/pdr-spec-agent-v2/'+R
 cs={r['\ufeffID'] if '\ufeffID' in r else r['ID']:r for r in csv.DictReader(open(C))}
 timed='4.8' in cs[ID]['Expected Result']
 lf=sorted(glob.glob(f'{R}/logs/.live/logcat-*.txt'))[-1]

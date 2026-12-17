@@ -1,0 +1,57 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Recorded At
+TC-166,W2,W2-a,,Account and credit gates,"1. In the Launcher's 「Product」 category, click 「Product Beautifier」
+2. In the import window, choose mug-dust-label.png
+3. Select 「1:1」
+4. Select 「1K」
+5. Keep the 「Original」 background and leave the instructions empty
+6. In the account menu, check that the plan is Biz Pro and the balance is below 3 credits
+7. Close the account menu
+8. Check that 「Generate」 shows 3 credits
+9. Click 「Generate」 once","Step 9: A buy-credits dialog opens
+Step 9: The generation is blocked: no progress and no new result appear",Blocked,test-data,"Needs a prepared test account with 0-2 credits (TC-167: non-Pro, no trial); the only account (tendy_deng, Pro Plan) shows 94969 credits at 12:37 +08. Not run; credits not changed.",,2026-11-26T04:37:10.238Z
+TC-167,W2,W2-a,,Account and credit gates,"1. In the Launcher's 「Product」 category, click the 「Product Beautifier」 card
+2. Upload mug-dust-label.png from the import window
+3. Set 「Select an aspect ratio」 to 「1:1」
+4. Set 「Select resolution」 to 「1K」
+5. Set 「Background options」 to 「Original」
+6. Leave 「Additional instructions」 empty
+7. Open the account menu and check the plan and the balance (less than 3 credits)
+8. Close the menu
+9. Click 「Generate」 once","Step 9: An upgrade plan dialog opens
+Step 9: This generation is blocked: no progress or new result appears (watch up to 30 seconds)",Blocked,test-data,"Needs a prepared test account with 0-2 credits (TC-167: non-Pro, no trial); the only account (tendy_deng, Pro Plan) shows 94969 credits at 12:37 +08. Not run; credits not changed.",,2026-11-26T04:37:10.549Z
+TC-155,W2,W2-a,,"Replace, download and open","1. In the Launcher's 「Product」 category, click 「Product Beautifier」
+2. In the upload area, choose mug-dust-label.png
+3. Wait for the image to load (orange mug labelled PB MUG 42, coffee pot, sugar jar)
+4. Note the open tabs, the image and the 「Edit」 settings
+5. Hover over 「Open in Editor」",Step 5: The tooltip reads 「Open in Editor」,Blocked,test-data,"Needs a prepared test account with 0-2 credits (TC-167: non-Pro, no trial); the only account (tendy_deng, Pro Plan) shows 94969 credits at 12:37 +08. Not run; credits not changed.",,2026-11-26T04:37:10.889Z
+TC-156,W2,W2-a,,"Replace, download and open","1. Click 「Open in Editor」 once
+2. While the handoff is still in progress, click 「Open in Editor」 once more","Step 1: No paid-style or watermark limit dialog for generated results appears (only sign-in is required)
+Step 2: Only one new tab opens
+Step 2: The second click does not create a duplicate tab",Blocked,test-data,"Needs a prepared test account with 0-2 credits (TC-167: non-Pro, no trial); the only account (tendy_deng, Pro Plan) shows 94969 credits at 12:37 +08. Not run; credits not changed.",,2026-11-26T04:37:11.254Z
+TC-157,W2,W2-a,,"Replace, download and open",Switch to the new Photo Editor tab,"Photo Editor opens a new project with the original imported image (orange mug labelled PB MUG 42, coffee pot, sugar jar), not a generated image
+The image in Photo Editor has no watermark",Blocked,test-data,"Needs a prepared test account with 0-2 credits (TC-167: non-Pro, no trial); the only account (tendy_deng, Pro Plan) shows 94969 credits at 12:37 +08. Not run; credits not changed.",,2026-11-26T04:37:11.537Z
+TC-158,W2,W2-a,,"Replace, download and open",Return to the original Product Beautifier tab,"The tool page is unchanged: the same original image, the same 「Edit」 settings and still no generated result",Blocked,test-data,"Needs a prepared test account with 0-2 credits (TC-167: non-Pro, no trial); the only account (tendy_deng, Pro Plan) shows 94969 credits at 12:37 +08. Not run; credits not changed.",,2026-11-26T04:37:11.851Z
+TC-168,W2,W2-b,,Account and credit gates,"1. On the Launcher, in the 「Product」 category, click the 「Product Beautifier」 card
+2. Choose mug-dust-label.png in the import window
+3. Select 「1:1」
+4. Select 「1K」
+5. Select the 「Original」 background
+6. Leave the instructions empty
+7. Note the tool page URL
+8. Open the account menu at the top right
+9. Click 「Sign out」
+10. If a sign-out or leave confirmation appears, confirm it
+11. If you were taken away from the tool, open the noted tool URL
+12. If the image is gone and the tool lets you choose a file, import mug-dust-label.png again
+13. Make sure 「Sign In」 shows, the image is loaded and the settings are 1:1, 1K, Original background, empty instructions
+14. Click 「Generate」 once","Step 14: a sign-in dialog opens
+Step 14: this generation is blocked: no progress and no new result appears (watch up to 30 seconds)",Pass,,"Steps 1-7: Launcher Product > 「Product Beautifier」, mug-dust-label.png, 「1:1」, 「1K (1024 × 1024 px)」, background 「Original」, instructions empty, Generate 3; URL /en/solutions/product-beautifier/edit; credits 94969 before sign-out. Steps 8-10: account menu > 「Sign out」 (the first coordinate clicks on the menu item left the session signed in; a click on the menu item's list entry signed out at 12:39 +08 — one effective sign-out); no confirmation; stayed on the tool URL. Steps 11-13: header now shows a person icon (no avatar T, no Get Credits; no 「Sign In」 text, as on 2026-11-25), image and 1:1 / 1K / Original / empty instructions kept. Step 14: 「Generate」 opens 「Sign in With a CyberLink Account」; watched 30 s: no progress text, no Recent Gen result. Nothing typed; dialog closed.",screenshots/TC-168-6.png,2026-11-26T04:40:24.925Z
+TC-169,W2,W2-b,,Account and credit gates,"1. In the Launcher's 「Product」 category, click the 「Product Beautifier」 card
+2. Upload mug-dust-label.png from the import window
+3. Note the tool page's URL
+4. Open the account menu at the top right
+5. Click 「Sign out」 once (confirm if asked)
+6. If the page left the tool, open the noted tool URL again and upload mug-dust-label.png
+7. Check that 「Sign In」 shows and the image is loaded
+8. Click 「Open in Editor」 once","Step 8: A sign-in dialog appears
+Step 8: No new Photo Editor tab opens",Pass,,"Reused TC-168's signed-out state (one sign-out for both, one-way-state rule). Signed-out Launcher /en/create#product redirects to / ; the noted tool URL /en/solutions/product-beautifier/edit redirects to the SEO page /solutions/product-beautifier (header 「Sign In」); mug-dust-label.png uploaded there reached the tool /en/solutions/product-beautifier/edit with the image loaded; header shows a person icon (signed out). Step 8: 「Open in Editor」 once: 「Sign in With a CyberLink Account」 dialog appears; tab count stays 2 (the tool and the earlier W3 Photo Editor tab), no new Photo Editor tab. Dialog closed, nothing typed.",screenshots/TC-169-4.png,2026-11-26T04:41:28.919Z

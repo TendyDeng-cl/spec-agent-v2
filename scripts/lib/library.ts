@@ -13,10 +13,20 @@ export const COLUMNS = ['ID', 'Section', 'Precondition', 'Action', 'Expected Res
 /** Extra columns a draft may carry while it is under review. They are never stored in the approved table. */
 export const DRAFT_COLUMNS = [...COLUMNS, 'Change', 'Change Reason'];
 export const CHANGES = ['new', 'modified', 'removed', 'unchanged'];
-// web: a website (MyEdit and other CyberLink web apps) run in Chrome by scripts/device-web.ts (user, 2026-11-24).
-export const PLATFORMS = ['ios', 'android', 'web'];
-/** Display name of a platform id: ios → iOS, android → Android, web → Web. */
-export const platformName = (p: string) => p === 'ios' ? 'iOS' : p === 'android' ? 'Android' : p === 'web' ? 'Web' : p;
+// Mobile and desktop platforms have a twin. Website tables stand alone.
+export const PLATFORMS = ['ios', 'android', 'pc', 'mac', 'web'];
+export const MOBILE = ['ios', 'android'], DESKTOP = ['pc', 'mac'];
+const NAMES: Record<string, string> = { ios: 'iOS', android: 'Android', pc: 'PC', mac: 'Mac', web: 'Web' };
+/** The platform as people write it: iOS, Android, PC, Mac, Web. */
+export const platformName = (p: string) => NAMES[p] ?? p;
+/** The other platform of the same pair: ios ↔ android, pc ↔ mac. */
+export const twinPlatform = (p: string) => ({ ios: 'android', android: 'ios', pc: 'mac', mac: 'pc' } as Record<string, string>)[p] ?? p;
+/** Regex alternation of the platform folder names (ios|android|pc|mac|web), to put in a group. */
+export const PLATFORM_RE = PLATFORMS.join('|');
+// Folders under library/ and library/<product>/ that are not a product or a feature: domain knowledge and the product profile.
+export const RESERVED = ['knowledge', 'profile'];
+export const platformLabel = platformName;
+export const siblingPlatforms = (p: string) => p === 'web' ? ['web'] : DESKTOP.includes(p) ? DESKTOP : MOBILE;
 
 export type SpecFile = { name: string; sha256: string; bytes: number };
 export type HistoryEntry = { version: number; approved_at: string; spec_set_sha256: string; draft: string; cases: number; csv: string; requirements: string };
@@ -33,8 +43,8 @@ const ID = /^[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*$/;
 /** Every feature in the library as <product>/<feature>. */
 export function listFeatures(): string[] {
   if (!existsSync(LIBRARY)) return [];
-  // knowledge/ (CyberLink-wide under library/, per product under library/<product>/) is not a product or feature
-  const dirs = (d: string) => readdirSync(d).filter(f => !f.startsWith('.') && f !== 'knowledge' && statSync(join(d, f)).isDirectory());
+  // knowledge/ (CyberLink-wide under library/, per product under library/<product>/) and profile/ are not a product or feature
+  const dirs = (d: string) => readdirSync(d).filter(f => !f.startsWith('.') && !RESERVED.includes(f) && statSync(join(d, f)).isDirectory());
   return dirs(LIBRARY).flatMap(product => dirs(join(LIBRARY, product)).map(f => `${product}/${f}`)).sort();
 }
 
@@ -46,11 +56,35 @@ export function assertIds(feature: string, platform: string) {
   if (!PLATFORMS.includes(platform)) throw new Error(`Platform must be one of ${PLATFORMS.join(', ')} (got "${platform}").`);
 }
 
-export const productOf = (feature: string) => feature.split('/')[0];
+// Product aliases (user, 2026-12-01): a product.json may list other ids its product answers to ("aliases": ["myb"] in
+// library/myedit-biz). The folder and every id written to disk use the canonical id; an alias is accepted wherever a
+// feature id is typed: on any script's command line (rewritten here, before the script reads process.argv) and in
+// page addresses (scripts/pages.ts redirects /myb/… to /myedit-biz/…).
+export const PRODUCT_ALIASES: Record<string, string> = (() => {
+  const out: Record<string, string> = {};
+  if (!existsSync(LIBRARY)) return out;
+  for (const p of readdirSync(LIBRARY)) {
+    const f = join(LIBRARY, p, 'product.json');
+    if (!existsSync(f)) continue;
+    try { for (const a of JSON.parse(readFileSync(f, 'utf8')).aliases ?? []) if (a !== p) out[a] = p; } catch { /* a broken product.json is check.ts's to report */ }
+  }
+  return out;
+})();
+/** The canonical form of a feature id or product id: myb/product-beautifier → myedit-biz/product-beautifier. */
+export const canonicalId = (id: string) => { if (typeof id !== 'string') return id; const [p, ...rest] = id.split('/'); const c = PRODUCT_ALIASES[p]; return c && !existsSync(join(LIBRARY, p)) ? [c, ...rest].join('/') : id; };
+for (let i = 2; i < process.argv.length; i++) {
+  const a = process.argv[i], m = a.match(/^([a-z0-9-]+)(\/[a-z0-9-]+)?$/);
+  if (m && PRODUCT_ALIASES[m[1]] && (m[2] || process.argv.length === 3)) process.argv[i] = canonicalId(a);
+}
+
+export const productOf = (feature: string) => canonicalId(feature).split('/')[0];
 export const productDir = (feature: string) => join(LIBRARY, productOf(feature));
-export const featureDir = (feature: string) => join(LIBRARY, feature);
-export const tableDir = (feature: string, platform: string) => join(LIBRARY, feature, platform);
+export const featureDir = (feature: string) => join(LIBRARY, canonicalId(feature));
+export const tableDir = (feature: string, platform: string) => join(LIBRARY, canonicalId(feature), platform);
 export const draftsDir = (feature: string, platform: string) => join(tableDir(feature, platform), 'drafts');
+/** A table's AT conversion (at-conversion skill, scripts/at.ts): at/<platform>/<feature>/ at the repo root, apart from
+ *  the library (user, 2026-12-04). The product is not in the path; at.ts refuses a folder another product's feature holds. */
+export const atDir = (feature: string, platform: string) => join(ROOT, 'at', platform, feature.split('/').slice(1).join('/'));
 
 export function sha256File(path: string): string {
   return createHash('sha256').update(readFileSync(path)).digest('hex');

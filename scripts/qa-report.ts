@@ -21,7 +21,9 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, rmSyn
 import { createHash } from 'node:crypto';
 import { dirname, join, basename, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { PYTHON } from './lib/python.ts';
+import { productByEcl } from './lib/profile.ts';
 
 // Only OK and Fail go on a QR; a bug not fully verified is Hold: left off the report and left alone (user, 2026-11-03).
 type Result = 'OK' | 'Fail' | 'Hold';
@@ -31,6 +33,7 @@ type Row = {
   observed?: string;           // Fail: what the build does (one or two sentences)
   expected?: string;           // Fail: what the eBug expects
   observedZh?: string; expectedZh?: string; // phd-a Fail: the 摘要 line under Result / Expected Result
+  device?: string;             // the phone this bug was verified on, when the QR covers several (else env.device)
   note?: string;               // OK: optional qualifier (e.g. the scenario can no longer be triggered); Hold: why
   reason?: string;             // full override of the generated Reason (avoid; it skips the format)
   images: string[]; logs?: string[];   // phd-a: may be empty (text only)
@@ -57,7 +60,8 @@ const FOLDER: Record<Result, string> = { OK: 'OK', Fail: 'Fail', Hold: '' };
 
 const load = (p: string): Draft => JSON.parse(readFileSync(p, 'utf8'));
 const full = (d: Draft) => `${d.version}.${d.build}`;
-const on = (d: Draft) => `with build (v${full(d)}) on ${d.env.device}`;
+// a row's own device (several phones in one QR, user 2026-12-02) else the report's
+const on = (d: Draft, r?: Row) => `with build (v${full(d)}) on ${r?.device ?? d.env.device}`;
 const filed = (d: Draft) => d.rows.filter(r => r.result !== 'Hold');
 const count = (d: Draft, r: Result) => d.rows.filter(x => x.result === r).length;
 const perBug = (d: Draft) => d.attachToBugs !== false;
@@ -68,7 +72,10 @@ export function testResult(d: Draft): string {
   if (d.testResult) return d.testResult;
   const parts = [`OK=${count(d, 'OK')}`, `Fail=${count(d, 'Fail')}`];
   if (d.style === 'phd-a') return `PHD-A - Bug verification [${parts.join(', ')}]`;
-  return `${d.product.includes('iOS') ? 'PDR-i' : 'PDR-A'} - Bug verification [${parts.join(', ')}]`;
+  // the product's prefix (library/<product>/product.json › <platform>.qr_prefix, else short_prefix)
+  const set = productByEcl(d.product)?.settings;
+  const prefix = set?.qr_prefix ?? set?.short_prefix ?? (d.product.includes('iOS') ? 'PDR-i' : 'PDR-A');
+  return `${prefix} - Bug verification [${parts.join(', ')}]`;
 }
 
 export function shortDescription(d: Draft): string {
@@ -93,14 +100,14 @@ ${r.expected}
 
 Risk test: n/a`;
   // Text only (user, 2026-11-13): the Reason names no files.
-  if (d.textOnly) return r.result === 'OK' ? [`Verified OK ${on(d)}`, ...(r.note ? [`Note: ${r.note}`] : [])].join('\n')
-    : `Verify Fail ${on(d)}\n\nResult:\n${r.observed}\n\nExpected Result:\n${r.expected}`;
+  if (d.textOnly) return r.result === 'OK' ? [`Verified OK ${on(d, r)}`, ...(r.note ? [`Note: ${r.note}`] : [])].join('\n')
+    : `Verify Fail ${on(d, r)}\n\nResult:\n${r.observed}\n\nExpected Result:\n${r.expected}`;
   const named = `Evidence: ${rowFiles(r).map(f => `{${basename(f)}}`).join(' ')}`;
   const ev = perBug(d) ? named
     : `Evidence: ${d.evidence?.url ?? '{{ZIP_URL}}'}\nFolder: ${FOLDER[r.result]}/${r.bug}/ (unzip and open index.html)`;
-  if (r.result === 'OK') return [`Verified OK ${on(d)}`, ...(r.note ? [`Note: ${r.note}`] : []),
+  if (r.result === 'OK') return [`Verified OK ${on(d, r)}`, ...(r.note ? [`Note: ${r.note}`] : []),
     ...(perBug(d) ? [named] : [])].join('\n');
-  return `Verify Fail ${on(d)}\n\nResult:\n${r.observed}\n\nExpected Result:\n${r.expected}\n\n${ev}`;
+  return `Verify Fail ${on(d, r)}\n\nResult:\n${r.observed}\n\nExpected Result:\n${r.expected}\n\n${ev}`;
 }
 
 export function details(d: Draft): string {
@@ -208,8 +215,8 @@ function pack(d: Draft, draftPath: string) {
 <pre>${esc(reason(d, r))}</pre>${manifest.filter(m => m.bug === r.bug).map(m => /\.(png|jpe?g)$/i.test(m.file)
     ? `<figure><img src="${m.file}" alt="${esc(basename(m.file))}" loading="lazy"><figcaption>${esc(basename(m.file))}</figcaption></figure>`
     : `<p><a href="${m.file}">${esc(basename(m.file))}</a></p>`).join('')}</section>`).join('\n');
-  writeFileSync(join(stage, 'index.html'), `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${d.tr} evidence</title><style>body{font:15px system-ui;margin:16px;max-width:1100px}nav a{margin-right:10px}section{border-top:1px solid #ccc;padding:8px 0}
+  writeFileSync(join(stage, 'index.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${d.tr} evidence</title><style>body{font:var(--fs-md, 15px) system-ui;margin:16px;max-width:1100px}nav a{margin-right:10px}section{border-top:1px solid #ccc;padding:8px 0}
 img{max-height:520px;max-width:100%;border:1px solid #ddd}figure{display:inline-block;margin:6px}pre{white-space:pre-wrap;background:#f4f4f4;padding:8px}
 .OK{color:#17803d}.Fail{color:#c62828}</style>
 <h1>${d.tr} · ${full(d)} · ${esc(d.env.device)}</h1><nav>${filed(d).map(r => `<a href="#${r.bug}">${r.bug}</a>`).join('')}</nav>\n${cards}`);
@@ -249,13 +256,30 @@ function upload(d: Draft, draftPath: string, send: boolean) {
   if (failed) process.exit(1);
 }
 
+// The review page carries its images inline (user, 2026-11-30): it is opened as a static snapshot in the browser pane
+// and sent as a lone file card, where relative paths load nothing. 900 px JPEG copies (sips on macOS, as
+// ebug-review.ts does), else the file as it is; the full files stay in the run folder and go to the eBugs unchanged.
+function inline(p: string): string {
+  if (!existsSync(p)) return '';
+  const out = join(tmpdir(), `qr-thumb-${process.pid}.jpg`);
+  let buf: Buffer, mime = /\.png$/i.test(p) ? 'image/png' : 'image/jpeg';
+  try {
+    execFileSync('sips', ['-Z', '900', '-s', 'format', 'jpeg', '-s', 'formatOptions', '70', p, '--out', out], { stdio: 'ignore' });
+    buf = readFileSync(out); mime = 'image/jpeg'; rmSync(out, { force: true });
+  } catch { buf = readFileSync(p); }
+  return `data:${mime};base64,${buf.toString('base64')}`;
+}
+
 function render(d: Draft, draftPath: string) {
   const base = dirname(draftPath);
   const data = {
     tr: d.tr, build: full(d), tester: d.tester, template: d.template, shortDescription: shortDescription(d),
     testResult: testResult(d), details: details(d), evidence: d.evidence ?? null, perBug: perBug(d), errors: check(d, base),
-    rows: d.rows.map(r => ({ ...r, reason: r.result === 'Hold' ? '' : reason(d, r) })),
+    rows: d.rows.map(r => ({ ...r, reason: r.result === 'Hold' ? '' : reason(d, r),
+      inline: r.images.map(f => inline(join(base, f))) })),
   };
+  const missing = data.rows.flatMap(r => r.images.filter((_, i) => !r.inline[i]));
+  if (missing.length) console.error(`✗ images not found (shown as broken on the page): ${missing.join(', ')}`);
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   const html = readFileSync(join(import.meta.dirname, 'qa-report-page.tpl'), 'utf8')
     .replace('/*__DATA__*/null', json).replaceAll('__TITLE__', esc(`${d.tr} QA Report`));

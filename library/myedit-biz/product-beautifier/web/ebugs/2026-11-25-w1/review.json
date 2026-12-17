@@ -1,0 +1,12 @@
+{
+  "trNote": "Checked against TR261021-0083 (MyEdit Biz v1.11, 327 filed + 247 attached): ISS-PBW-1 and ISS-PBW-2 are answered by existing tickets (Cited). The drafts assume MyEdit Biz 1.11.0; confirm the build before filing. The ECL pool outside this TR was not searched (no ECL token).",
+  "lede": "Web run in a PC browser (Claude in Chrome) on business-demo.myedit.online; the Device line names the PC and Chrome version.",
+  "why": {
+    "ISS-PBW-4": "A 'check your network' warning on a working network; spec defines Unsupported Aspect Ratio.",
+    "ISS-PBW-5": "TC-133 (visible, jumps to top) and TC-132 rerun (hidden, stays hidden) share one cause.",
+    "ISS-PBW-6": "Names are right; the file is PNG, the naming sheet says JPG."
+  },
+  "related": {
+    "ISS-PBW-6": "Closed MYB261030P0086 fixed the same rule for the tool page's Download only."
+  }
+}

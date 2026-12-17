@@ -1,0 +1,57 @@
+{
+  "_note": "User rulings and TR tickets after the W1 round (REQ-006 – REQ-009, 2026-11-25), applied by build-draft.ts after the Knowledge Center step. Each row edit replaces text in the Expected Result (or sets it), drops a note line by its start, and adds a note and its REQ to the Change Reason.",
+  "rows": [
+    { "id": "TC-001", "req": "REQ-006",
+      "replace": [["「Turn a Phone Snapshot into a Catalogue Photo」", "「Turn snapshots into studio-ready product shots.」"]],
+      "note": "REQ-006: subtitle as settled by MYB261030P0085 (closed, MX spec); the Knowledge Center still has the old tagline, PM asked to update it (REQ-007, KC #936cf9686753).",
+      "reason": "card subtitle per MYB261030P0085" },
+    { "id": "TC-017", "req": "REQ-006",
+      "replace": [["Try choosing a different photo.」", "Try choosing another photo.」"]], "drop_note": "Q (REQ-002)",
+      "note": "REQ-006: wording settled by MYB261030P0041 (fix 1.11.0-11201913); the Knowledge Center still says 「a different photo」, PM asked to update it (REQ-007, KC #b4d2bf2e8e61).",
+      "reason": "minimum-size wording per MYB261030P0041" },
+    { "id": "TC-018", "req": "REQ-006",
+      "replace": [["Try choosing a different photo.」", "Try choosing another photo.」"]], "drop_note": "Q (REQ-002)",
+      "note": "REQ-006: wording settled by MYB261030P0041 (fix 1.11.0-11201913); the Knowledge Center still says 「a different photo」, PM asked to update it (REQ-007, KC #b4d2bf2e8e61).",
+      "reason": "minimum-size wording per MYB261030P0041" },
+    { "id": "TC-019", "req": "REQ-006",
+      "replace": [["Try choosing a different photo.」", "Try choosing another photo.」"]], "drop_note": "Q (REQ-002)",
+      "note": "REQ-006: wording settled by MYB261030P0041 (fix 1.11.0-11201913); the Knowledge Center still says 「a different photo」, PM asked to update it (REQ-007, KC #b4d2bf2e8e61).",
+      "reason": "minimum-size wording per MYB261030P0041" },
+    { "id": "TC-093", "req": "REQ-009",
+      "replace": [["「Generating your images...」", "「Generating your image...」"]],
+      "note": "REQ-009: singular text expected, one image is generated at a time (user ruling; ISS-PBW-3 dropped).",
+      "reason": "progress text is singular" },
+    { "id": "TC-096", "req": "REQ-009",
+      "replace": [["「Generating your images...」", "「Generating your image...」"]],
+      "note": "REQ-009: singular text expected, one image is generated at a time (user ruling; ISS-PBW-3 dropped).",
+      "reason": "progress text is singular" },
+    { "id": "TC-098", "req": "REQ-009",
+      "replace": [["「Generating your images...」", "「Generating your image...」"]],
+      "note": "REQ-009: singular text expected, one image is generated at a time (user ruling; ISS-PBW-3 dropped).",
+      "reason": "progress text is singular" },
+    { "id": "TC-198", "req": "REQ-008",
+      "expected": "The SEO page may show no 「NEW」 mark: none is required there, so its absence is not a failure\nThe top menu's 「Product」 › 「Product Beautifier」 entry shows 「NEW」",
+      "drop_note": "Knowledge Center: all three entries", "refs": ["R-234"],
+      "note": "REQ-008: no NEW mark is needed on the SEO page; the top-menu badge is enough (user ruling; ISS-PBW-7 dropped).",
+      "reason": "NEW mark on the top menu only" }
+  ],
+  "requirements": [
+    { "rid": "R-002", "replace": ["「Turn a Phone Snapshot into a Catalogue Photo」", "「Turn snapshots into studio-ready product shots.」"],
+      "note": "(REQ-006: as settled by MYB261030P0085, MX spec; the source said 「Turn a Phone Snapshot into a Catalogue Photo」)" },
+    { "rid": "R-042", "replace": ["「Generating your images...」", "「Generating your image...」"],
+      "note": "(REQ-009: singular, one image at a time; the source said 「Generating your images...」)" },
+    { "rid": "R-069", "replace": ["Try choosing a different photo.」", "Try choosing another photo.」"],
+      "note": "(REQ-006: as settled by MYB261030P0041; the source said 「… a different photo.」)" },
+    { "rid": "R-233", "replace": ["The Product Beautifier SEO page entry is marked 「NEW」 (all three entries carry NEW).", "The Product Beautifier SEO page needs no 「NEW」 mark; the top-menu entry's badge (R-234) is enough."],
+      "note": "(REQ-008: user ruling; the Knowledge Center said all three entries carry NEW)" }
+  ],
+  "answered": [
+    { "kc_question": 0, "answer": "Resolved (REQ-006): MYB261030P0041 settles the wording 「… Try choosing another photo.」 (fix 1.11.0-11201913); PM asked to update the Knowledge Center (REQ-007, KC #b4d2bf2e8e61)." }
+  ],
+  "ledger": [
+    { "req": "REQ-006", "covers": "R-002, R-069 (TC-001, TC-017, TC-018, TC-019; the minimum-size wording question, Q-29 before 2026-12-01, answered)" },
+    { "req": "REQ-007", "covers": "R-002, R-069: Knowledge Center questions #936cf9686753 and #b4d2bf2e8e61 asked; rows already follow the tickets" },
+    { "req": "REQ-008", "covers": "R-233, R-234 (TC-198)" },
+    { "req": "REQ-009", "covers": "R-042 (TC-093, TC-096, TC-098)" }
+  ]
+}

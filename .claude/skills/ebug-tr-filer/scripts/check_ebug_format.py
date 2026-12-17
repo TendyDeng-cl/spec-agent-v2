@@ -34,7 +34,7 @@ it rests on another product's behaviour or on nothing, and PM decides. So a [UX]
 the same app ('Basis: In-product — <feature> (<document>)') is Functional or [UI], never [UX]; and
 an [AIAgent] (spec-driven) entry never carries [UX]. --allow-agent-ux lifts only that last rule.
 
-MUI entries (user, 2026-11-24; spec-casebook references/mui.md): pass --mui <library/<product>/<feature>/mui.json>.
+MUI entries (user, 2026-11-24; spec-agent-v2 references/mui.md): pass --mui <library/<product>/<feature>/mui.json>.
 An entry with a 'MUI: <translation|truncation> — <tags|all>' Note line is tagged [AIAgent][MUI] when the translation
 is missing in every implemented language, else [AIAgent][<LANG>][<LANG>]… with the tags mui.json gives (read from
 the translation sheet or asked of the user, never invented); a truncation bug names exactly one language.
@@ -58,7 +58,7 @@ MAX_NOTE_LINES = 7     # Device / MUI / Spec Link (≤2) / Basis / Related / <Cl
 SUMMARY_RE = re.compile(r"^摘要\s*[:：]\s*")
 SECTIONS = ["Repro Steps:", "Result:", "Expect Result:", "Note:"]
 URL_LINE = re.compile(r"^\s*https?://\S+\s*$")
-NOTE_LINE = re.compile(r"\s*(https?://\S+\s*$|Device:|MUI:|Spec Link:|Basis:|Related:|Design:|Jira:|<Claude Reviewed>|<GPT Reviewed>)")
+NOTE_LINE = re.compile(r"\s*(https?://\S+\s*$|Device:|MUI:|Spec Link:|Basis:|Related:|Comparison:|Design:|Jira:|<Claude Reviewed>|<GPT Reviewed>)")
 BASIS_RE = re.compile(r"^\s*Basis:\s*(In-product|External|None)\b\s*[—–-]?\s*(.*)$", re.I | re.M)
 IMAGE_EXT = re.compile(r"\.(jpe?g|png|gif|heic|webp)$", re.I)
 LOG_EXT = re.compile(r"_log\.(txt|log|zip)$", re.I)
@@ -70,7 +70,7 @@ QUOTED = re.compile(r"「[^」]*」|“[^”]*”|\"[^\"]*\"|『[^』]*』")
 PLACEHOLDERS = re.compile(r"\b(TBD|TODO|XXX|FIXME|\?\?\?|<[a-z ]+>)\b", re.I)
 # tags, then a feature name, then a colon
 SHORT_RE = re.compile(
-    r"^(?P<product>[A-Z][A-Za-z\-]*)\s+(?P<version>\d+(?:\.\d+)+)\s+-\s+"
+    r"^(?P<product>[A-Z][A-Za-z\-]*(?: [A-Z][A-Za-z\-]*)*)\s+(?P<version>\d+(?:\.\d+)+)\s+-\s+"  # two-word products: "MyEdit Biz"
     r"(?P<tags>(?:\[[A-Za-z0-9_\-]+\])+)\s+"
     r"(?P<feature>[^:]{2,60}?):\s+(?P<symptom>\S.*)$"
 )
@@ -111,7 +111,7 @@ def check_short(key, short, product, version, rep, features):
     m = SHORT_RE.match(short)
     if not m:
         # work out which part is missing, so the message is actionable
-        if not re.match(r"^[A-Z][A-Za-z\-]*\s+\d+(\.\d+)+\s+-\s+", short):
+        if not re.match(r"^[A-Z][A-Za-z\-]*(?: [A-Z][A-Za-z\-]*)*\s+\d+(\.\d+)+\s+-\s+", short):
             rep.err(key, "Short Description is missing the '<PRODUCT> <VERSION> - ' prefix",
                     f"prepend '{product} {version} - '")
         if not re.search(r"\[[A-Za-z0-9_\-]+\]", short):
@@ -262,6 +262,28 @@ def check_mui(key, tags, note, rep):
         rep.warn(key, f"language tags not in mui.json order {MUI_LANGS}")
 
 
+ASK_ONLY_RE = re.compile(r"\b(PM|Design|RD)\s+(to|should|must|needs? to)\s+(decide|choose|rule|confirm)\b"
+                         r"|\bdecide\s+whether\b", re.I)
+PROPOSAL_RE = re.compile(r"^\s*Proposal\s*:", re.I)
+
+
+def check_proposal(key, expect, tags, belong, rep):
+    """PM decisions propose a solution (user, 2026-11-27): the Expect Result of an entry that asks for a decision
+    states the behaviour QA proposes ('Proposal: …'), never only 'PM to decide whether …'."""
+    body = expect.split("[AI Recommendation]", 1)[0]
+    prose = [l.strip() for l in body.split("\n")
+             if l.strip() and not SUMMARY_RE.match(l.strip()) and not re.fullmatch(r"(\{[^}]+\}\s*)+", l.strip())
+             and not l.strip().startswith("Spec string")]
+    has_proposal = any(PROPOSAL_RE.match(l) for l in prose)
+    asks = [l for l in prose if ASK_ONLY_RE.search(l) and not PROPOSAL_RE.match(l)]
+    fix = ("state the solution QA proposes as the expected behaviour, e.g. 'Proposal: Back from My Artwork returns "
+           "to the Menu it was opened from (PM to confirm).' / 摘要：建議：…（請 PM 確認）; reasoning in the QA note")
+    if asks and not has_proposal:
+        rep.err(key, "Expect Result only asks for a decision — propose a solution (user, 2026-11-27)", fix)
+    elif (tags or [])[:1] == ["AIAgent"] and "UX" in (tags or [])[1:] and belong == "PM" and not has_proposal:
+        rep.err(key, "[AIAgent][UX] PM decision has no 'Proposal:' Expect Result (user, 2026-11-27)", fix)
+
+
 def check_desc(key, desc, version, rep, files, upload_dir, tags=None, belong=None,
                allow_agent_ux=False, videos_requested=False, no_link_ok=False):
     if not desc or not desc.strip():
@@ -350,7 +372,22 @@ def check_desc(key, desc, version, rep, files, upload_dir, tags=None, belong=Non
             elif not re.search(r"[\u4e00-\u9fff]", zh):
                 rep.err(key, f"{label}'s 摘要 contains no Chinese; it must be 正體中文（台灣用語）")
 
+    check_proposal(key, expect, tags, belong, rep)
+
     note_lines = [l for l in note.split("\n") if l.strip()]
+    # a reviewer-requested comparison (user, 2026-11-25): 'Comparison: …' then one '- <item>: …' row per
+    # line; the rows are data, not Note lines, and do not count against the cap
+    kept, in_cmp = [], False
+    for l in note_lines:
+        if l.strip().startswith("Comparison:"):
+            in_cmp = True
+            kept.append(l)
+        elif in_cmp and l.strip().startswith("- "):
+            continue
+        else:
+            in_cmp = False
+            kept.append(l)
+    note_lines = kept
     # a Spec Link's URL sits on its own line (user, 2026-11-11); it does not count against the cap
     if len([l for l in note_lines if not URL_LINE.match(l)]) > MAX_NOTE_LINES:
         rep.err(key, f"Note has {len(note_lines)} lines (cap {MAX_NOTE_LINES}) — "
@@ -549,7 +586,7 @@ def main():
     ap.add_argument("--allow-agent-ux", action="store_true",
                     help="permit [AIAgent][UX] (revert switch for the 2026-10-21 RD rule)")
     ap.add_argument("--mui", default=None,
-                    help="the feature's mui.json: language tags MUI entries may carry (spec-casebook references/mui.md)")
+                    help="the feature's mui.json: language tags MUI entries may carry (spec-agent-v2 references/mui.md)")
     ap.add_argument("--no-link-ok", default="", type=lambda v: {k for k in v.split(",") if k},
                     help="comma-separated keys the reviewer approved without a Spec Link (record it in decisions.md)")
     a = ap.parse_args()

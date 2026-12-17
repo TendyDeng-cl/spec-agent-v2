@@ -1,0 +1,13 @@
+{
+  "trNote": "Checked against TR261021-0083 (MyEdit Biz v1.11, 327 filed + 247 attached): ISS-PBW3-3 is the closed MYB261112P0012 come back (new card, RD). The drafts assume MyEdit Biz 1.11.0; confirm the build before filing. The ECL pool outside this TR was not searched (no ECL token).",
+  "lede": "Web run in a PC browser (Claude in Chrome) on business-demo.myedit.online, phase W3: Product Beautifier inside Photo Editor. Separate from the W1 batch.",
+  "why": {
+    "ISS-PBW3-1": "KC: Done keeps position, angle and the longer side; the app keeps only the angle.",
+    "ISS-PBW3-2": "TC-190 (visible, jumps to top) and TC-191 (hidden, stays hidden); twin of W1 ISS-PBW-5.",
+    "ISS-PBW3-3": "Closed MYB261112P0012 settled 「Generating your image...」 (verified 11/21); the plural is back."
+  },
+  "related": {
+    "ISS-PBW3-2": "W1 batch ISS-PBW-5: the same reset on the standalone tool page.",
+    "ISS-PBW3-3": "The standalone page shows the singular, confirmed as expected by the user (one image per generation, REQ-009)."
+  }
+}

@@ -1,0 +1,16 @@
+ISS-PBW-4 recheck, 2026-11-25, business-demo.myedit.online, Chrome console as read by Claude in Chrome (times UTC+8)
+Credits before 95177 (11:05 UTC), after both attempts 95177 (11:10 UTC): 0 charged.
+
+Attempt 1: 3253x734.jpg, Original, 1K (2144 x 480 px), Generate clicked 2026-11-25T11:07:00Z
+[7:07:10 PM] [PHOTO API] pollingTaskStatusApi (4063f514-16a0-41b8-a699-eab39d2053fc): 149.9 ms
+[7:07:10 PM] TASK_POLLING_ERROR
+[7:07:10 PM] apiConfig: effectName ImageToImageProcess, params {"resolution":"1k","aspect_ratio":"original","background":"Original"}, consumption {"feature_id":"ProductBeautifier","action_id":"genimage_1_img_openai_gptimage2.5sunburst_1k","total_credit":3}, alias 261125_1907
+[7:07:10 PM] Photo Apply effect total polling time (4063f514-...): 5153.7 ms
+Page: "Warning" / "Could not link to server. Check your network connection and then try again." / "OK" (read 11:07:18Z, navigator.onLine true)
+Positive control 11:07:30Z: fetch('/en/home') -> 200 from the same page; the source upload to storage.googleapis.com and the task creation succeeded (the task was polled); later 1K generations of mug-dust-label.png in this session succeeded (ISS-PBW-5 setup).
+
+Attempt 2: 734x3253.jpg, Original, 1K (480 x 2144 px), Generate clicked 2026-11-25T11:09:21Z
+[7:09:33 PM] TASK_POLLING_ERROR
+[7:09:33 PM] apiConfig: configId 051582c6-0832-4310-b882-8eaec9d34b51, params {"resolution":"1k","aspect_ratio":"original","background":"Original"}, total_credit 3, alias 261125_1909
+[7:09:33 PM] Photo Apply effect total polling time (051582c6-...): 5172.4 ms
+Page: "Warning" / "Could not link to server. Check your network connection and then try again." / "OK" (read 11:09:51Z)

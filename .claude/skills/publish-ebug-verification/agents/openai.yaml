@@ -1,0 +1,4 @@
+interface:
+  display_name: "Publish eBug Verification"
+  short_description: "Convert Test Case evidence and publish eBug results"
+  default_prompt: "Use $publish-ebug-verification to convert completed Test Case evidence when needed, publish the selected eBug verification result, and synchronize its remote state."

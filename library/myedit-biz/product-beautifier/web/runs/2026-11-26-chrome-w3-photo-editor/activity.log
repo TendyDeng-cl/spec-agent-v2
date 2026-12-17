@@ -1,0 +1,35 @@
+2026-11-26T08:42:43.290Z run-log set TC-185 Pass
+2026-11-26T08:43:25.345Z run-log set TC-186 Pass
+2026-11-26T08:45:35.525Z run-log set TC-187 Fail
+2026-11-26T08:45:35.652Z run-log set TC-188 Pass
+2026-11-26T08:48:32.418Z run-log set TC-189 Pass
+2026-11-26T08:48:32.547Z run-log set TC-190 Blocked
+2026-11-26T08:48:32.667Z run-log set TC-191 Blocked
+2026-11-26T08:48:32.787Z run-log set TC-192 Blocked
+2026-11-26T08:48:53.515Z run-log set TC-193 Fail
+2026-11-26T08:50:50.424Z run-log set TC-183 Pass
+2026-11-26T08:51:52.481Z run-log set TC-200 Pass
+2026-11-26T08:51:52.601Z run-log set TC-201 Pass
+2026-11-26T08:41:44.110Z file screenshots\TC-185-1.jpg
+2026-11-26T08:42:36.079Z file screenshots\TC-185-2.jpg
+2026-11-26T08:43:04.952Z file screenshots\TC-186-1.jpg
+2026-11-26T08:43:18.290Z file screenshots\TC-186-2.jpg
+2026-11-26T08:43:44.415Z file screenshots\TC-187-1.jpg
+2026-11-26T08:44:03.583Z file screenshots\TC-187-2.jpg
+2026-11-26T08:44:03.583Z file screenshots\TC-187-3.jpg
+2026-11-26T08:44:32.935Z file screenshots\TC-188-1.png
+2026-11-26T08:44:32.935Z file screenshots\TC-188-2.jpg
+2026-11-26T08:45:02.073Z file screenshots\TC-188-3.jpg
+2026-11-26T08:45:23.057Z file screenshots\TC-188-4.jpg
+2026-11-26T08:47:50.040Z file screenshots\TC-189-1.jpg
+2026-11-26T08:48:00.300Z file screenshots\TC-189-2.jpg
+2026-11-26T08:48:14.486Z file screenshots\TC-189-3.jpg
+2026-11-26T08:48:14.486Z file screenshots\TC-190-1.jpg
+2026-11-26T08:48:19.140Z file screenshots\TC-192-1.jpg
+2026-11-26T08:48:40.357Z file screenshots\TC-193-1.jpg
+2026-11-26T08:50:08.420Z file screenshots\TC-183-1.jpg
+2026-11-26T08:50:14.921Z file screenshots\TC-183-2.jpg
+2026-11-26T08:50:37.940Z file screenshots\TC-183-3.jpg
+2026-11-26T08:51:22.289Z file screenshots\TC-200-1.jpg
+2026-11-26T08:51:44.606Z file screenshots\TC-201-1.jpg
+2026-11-26T08:51:44.606Z file screenshots\TC-201-2.jpg

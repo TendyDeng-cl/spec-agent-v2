@@ -1,7 +1,7 @@
 // Coverage page (REQ-038): the Figma boards with every tappable control and flow arrow marked by whether a run pressed
 // or walked it, with the counts on top and the tap screenshots as proof.
-// Usage: node scripts/coverage-page.ts <product>/<feature> <ios|android> [--draft <id>] [--runs <run dir name,…>] [--render] [--scale 0.45] [--out <file.html>] [--link]
-//        node scripts/coverage-page.ts <product>/<feature> <ios|android> [--draft <id>] [--runs …] --serve [port] [--lan]
+// Usage: node scripts/coverage-page.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] [--runs <run dir name,…>] [--render] [--scale 0.45] [--out <file.html>] [--link]
+//        node scripts/coverage-page.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] [--runs …] --serve [port] [--lan]
 // Reads specs/<set>/extracted/inventory.json (scripts/inventory.ts), <table>/control-trace.json (scripts/controls.ts),
 // cases.csv and requirements.md of the approved table, and every run folder under <table>/runs with a results.csv
 // (or only --runs): the latest result per case, and taps.jsonl (device.ts tap log).
@@ -46,7 +46,7 @@ const [feature, platform] = process.argv.slice(2);
 assertIds(feature, platform);
 if (process.argv.includes('--serve')) await serveMode();
 // Serve mode: build the static page in a child process (this script without --serve) when the copy is over 30 s old,
-// or at once when scripts/pages.ts says files changed (a new x-casebook-stamp header).
+// or at once when scripts/pages.ts says files changed (a new x-spec-agent-v2-stamp header).
 async function serveMode(): Promise<never> {
   const argv = process.argv.slice(2), si = argv.indexOf('--serve');
   const portArg = /^\d+$/.test(argv[si + 1] ?? '') ? Number(argv[si + 1]) : 4391, lan = argv.includes('--lan');
@@ -65,11 +65,11 @@ async function serveMode(): Promise<never> {
   try { build(); } catch (e: any) { console.error(String(e?.message ?? e).trim()); process.exit(1); }
   const server = createServer((req, res) => {
     try {
-      if (req.url === '/' || req.url?.startsWith('/?')) { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(build(String(req.headers['x-casebook-stamp'] ?? builtFor))); return; }
+      if (req.url === '/' || req.url?.startsWith('/?')) { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(build(String(req.headers['x-spec-agent-v2-stamp'] ?? builtFor))); return; }
       // the page's data alone, for the in-place update (scripts/pages.ts __check): its `let D = …;` line (the
       // template's first), which JSON.stringify keeps on one line
       if (req.url?.startsWith('/data.json')) {
-        const page = build(String(req.headers['x-casebook-stamp'] ?? builtFor)), at = page.indexOf('\nlet D = ') + 9;
+        const page = build(String(req.headers['x-spec-agent-v2-stamp'] ?? builtFor)), at = page.indexOf('\nlet D = ') + 9;
         if (at < 9) throw new Error('No data line in the built page.');
         res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(page.slice(at, page.indexOf('\n', at)).replace(/;\s*$/, '')); return;
       }

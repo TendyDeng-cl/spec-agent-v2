@@ -1,0 +1,94 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Recorded At
+TC-185,W3,W3-a,,Photo Editor,"1. Open 「My Generated Assets」 › 「Image」 › 「Product Beautifier」 and note the existing items with their dates
+2. From the Launcher, open 「Product Beautifier」
+3. Import the source image (mug-dust-label.png)
+4. Close any Notice or tutorial with its close control (leave 「Don’t show again」 as it is)
+5. Before generating, click 「Open in Editor」
+6. In the new Photo Editor tab, select the image layer
+7. Open 「AI Tools」","Step 7: The AI Tools side panel shows an entry named 「Product Beautifier」
+Step 7: The panel lists 「Flat Lay」, 「Ghost Mannequin」 and 「Product Beautifier」",Pass,,"Baseline: My Generated Assets > Image > Product Beautifier newest 261126_1627 (then 261126_1627, 1626, 1626, 1625, 1625, 1624...). PB opened from Home Start Now, mug-dust-label.png imported, no Notice/tutorial. Open in Editor (icon tooltip 'Open in Editor') opened Photo Editor in a new tab (project b0666c77-1107-4075-a376-9cbfe7077766, inside the tab group), image layer selected. AI Tools panel lists AI Replace, AI Removal, AI Extender, Ghost Mannequin, Flat Lay, Product Beautifier. Credits 94849.",screenshots/TC-185-1.jpg screenshots/TC-185-2.jpg,2026-11-26T08:42:43.289Z
+TC-186,W3,W3-a,,Photo Editor,"1. Close the 「AI Tools」 panel so the whole image layer and the canvas edges are visible
+2. Move the image layer off-centre with the layer controls
+3. Rotate the image layer to a clearly non-zero angle (no crop, mask or filter)
+4. Note the layer's centre position, rotation angle, long and short sides, the zoom level and the window size
+5. Reopen 「AI Tools」
+6. Click 「Product Beautifier」","Step 6: The Product Beautifier panel opens
+Step 6: The panel has the tabs 「Edit」 and 「Recent Gen」
+Step 6: The 「Edit」 fields appear in this order: 「Select an aspect ratio」, 「Select resolution」, 「Background options」, 「Additional instructions (optional)」
+Step 6: The aspect ratio defaults to 「Original」
+Step 6: The resolution defaults to 「2K」
+Step 6: 「Background options」 defaults to 「Original」
+Step 6: The empty 「Additional instructions (optional)」 box shows 「E.g. Show the product from the front, and add a soft shadow underneath.」
+Step 6: The panel toolbar shows no Undo control (not even a disabled one)
+Step 6: The panel toolbar shows no Redo control (not even a disabled one)
+Step 6: 「Compare」 is disabled on the 「Edit」 tab",Pass,,"Layer moved off-centre and rotated by drag: noted on screen at window 1568x698 (viewport), zoom slider at minimum/Fit: bounding corners (490,499) and (1227,216) -> centre ~(858,357) vs canvas centre (889,377), rotation ~21 deg (edge rises to the right), square layer side ~790 screen px (source 1200x1200, 1:1). PB panel: title 'Product Beautifier', tabs 'Edit' / 'Recent Gen'; fields in order 'Select an aspect ratio' (Original), 'Select resolution' ('2K (2048 x 2048 px)'), 'Background options' (Original selected), 'Additional instructions (optional)' with placeholder 'E.g. Show the product from the front, and add a soft shadow underneath.' 0/800; toolbar shows only 'Done' (disabled) and 'Discard', no Undo/Redo; Compare icon top-right greyed (disabled); Generate 6.",screenshots/TC-186-1.jpg screenshots/TC-186-2.jpg,2026-11-26T08:43:25.341Z
+TC-187,W3,W3-a,,Photo Editor,"1. Select 「2:3」
+2. Select 「1K」
+3. Enter 「Keep the original subject and improve the presentation.」 in 「Additional instructions (optional)」
+4. In 「Background options」, select the preset colour #FFFFFF
+5. Check that 「Generate」 shows 3 credits and the balance covers 18 credits
+6. Click 「Generate」 once","Step 6: 「Generating your image...」 is shown
+Step 6: The panel switches to 「Recent Gen」 automatically
+Step 6: The 「Generating your image...」 progress box has no cancel button
+Step 6: The panel toolbar shows no Undo control
+Step 6: The panel toolbar shows no Redo control
+Step 6: The generating thumbnail in 「Recent Gen」 shows only a spinner, with no cloud icon
+Step 6: 「Done」 cannot be clicked while generating
+Step 6: 「Discard」 cannot be clicked while generating
+Step 6: 「Compare」 cannot be used while generating",Fail,defect,"Settings: '2:3', '1K (832 x 1248 px)', instructions 'Keep the original subject and improve the presentation.' (54/800), white preset swatch; Generate shows 3, balance 94849. After Generate: progress text reads 'Generating your images... 5%' / '20%' (plural; expected 'Generating your image...') - same as MYB261124P0005, cited, not refiled. Rest as expected: panel switched to 'Recent Gen' automatically; progress overlay has no cancel button; no Undo/Redo in panel toolbar; generating thumbnail shows spinner only, no cloud icon; 'Done' and 'Discard' greyed, clicking Done did nothing; clicking Compare during generation did nothing. R1 = 1 generation, 3 credits.",screenshots/TC-187-1.jpg screenshots/TC-187-2.jpg screenshots/TC-187-3.jpg,2026-11-26T08:45:35.523Z
+TC-188,W3,W3-a,,Photo Editor,Wait for R1 to finish,"The panel toolbar still shows no Undo control
+The panel toolbar still shows no Redo control
+In 「Recent Gen」, R1's thumbnail shows the cloud-save icon at its bottom-right corner
+With R1 selected, holding 「Compare」 shows the original image
+「Done」 can be clicked",Pass,,"R1 finished (~25 s): white 2:3 background, orange PB MUG 42 mug. Panel toolbar still only 'Done' (now enabled) and 'Discard', no Undo/Redo. R1 thumbnail in 'Recent Gen' shows the cloud-save icon at its bottom-right corner. Compare (tooltip 'Compare before and after results'): while pressed the canvas showed the original kitchen-counter photo; after release it returned to R1 (press held via the page's mouse-down handler, released with a real press/release). 'Done' clickable (enabled).",screenshots/TC-188-1.png screenshots/TC-188-2.jpg screenshots/TC-188-3.jpg screenshots/TC-188-4.jpg,2026-11-26T08:45:35.651Z
+TC-189,W3,W3-a,,Photo Editor,"1. Click 「Edit」 without changing any setting
+2. Click 「Generate」
+3. Wait for the result to finish
+4. Repeat steps 1 to 3 until results R2, R3, R4 and R5 exist
+5. Select R3
+6. Reduce the window height until the five results need scrolling (width stays above 1200 px)
+7. Scroll the list so R3 is fully visible but not centred
+8. Note R3's place in the list and its neighbours
+9. Click 「Edit」","Step 9: The aspect ratio is still 「2:3」
+Step 9: The resolution is still 「1K」
+Step 9: 「Additional instructions (optional)」 still holds 「Keep the original subject and improve the presentation.」
+Step 9: 「Background options」 is still #FFFFFF",Pass,,"Edit > Generate repeated 4 times without changing settings: R2-R5 finished (~25 s each, 12 credits). Recent Gen grid shows 5 results newest first (R5 top-left, R4 top-right, R3 middle-left, R2 middle-right, R1 bottom-left), each with the cloud icon bottom-right. R3 selected. Step 6-8 not possible: resize_window to 1400x560 reported success but the window stayed 1920x1032 (maximized, viewport 1920x855), so the five results fit without scrolling. Step 9 (Edit): aspect ratio '2:3', resolution '1K (832 x 1248 px)', instructions 'Keep the original subject and improve the presentation.' (55/800), white swatch still selected. Off-row: on 'Edit' the canvas shows the original photo, not R3.",screenshots/TC-189-1.jpg screenshots/TC-189-2.jpg screenshots/TC-189-3.jpg,2026-11-26T08:48:32.416Z
+TC-190,W3,W3-a,,Photo Editor,Click 「Recent Gen」,"R3 is still selected
+The canvas still shows R3
+The list keeps the scroll position it had before leaving, with R3 fully visible and no jump",Blocked,test-data,"Recent Gen after Edit: R3 still selected (middle-left, outlined) and canvas shows R3 again, but the list could not be made scrollable: the Chrome window is maximized and resize_window (1400x560) did not change it (viewport 1920x855); with 5 results the grid fits without scrolling, so the scroll-position check cannot be run (same limit as W1 TC-124). Ego draft ISS-PBW3E-1 (scroll reset) stands as the open finding.",screenshots/TC-190-1.jpg,2026-11-26T08:48:32.544Z
+TC-191,W3,W3-a,,Photo Editor,"1. Scroll only the list until R3 is completely out of view (do not click another result)
+2. Click 「Edit」 without changing any setting
+3. Click 「Recent Gen」","Step 3: R3 is still selected
+Step 3: The canvas still shows R3
+Step 3: The list scrolls just enough for R3 to be fully visible, not centred and not to the top",Blocked,test-data,"Needs the result list scrolled until R3 is out of view; the list cannot scroll at this window size (window maximized 1920x1032, resize_window not applied, 5 results fit). See ego draft ISS-PBW3E-1 for the scroll-reset finding.",,2026-11-26T08:48:32.664Z
+TC-192,W3,W3-a,,Photo Editor,"1. Deselect the result with a visible control (for example, click the selected thumbnail again)
+2. Scroll the list away from the top
+3. Click 「Edit」 without changing any setting
+4. Click 「Recent Gen」","Step 4: No result is selected
+Step 4: The list keeps the scroll position it had before leaving and does not return to the top
+Step 4: 「Done」 cannot be clicked",Blocked,question,"No visible way to deselect a result: clicking the selected R3 thumbnail again keeps it selected (outline stays, canvas still R3); no clear/deselect control in Recent Gen. Same as the earlier attempt (open question); list also cannot scroll at this window size.",screenshots/TC-192-1.jpg,2026-11-26T08:48:32.786Z
+TC-193,W3,W3-a,,Photo Editor,"1. Select R5
+2. Restore the window size noted earlier
+3. Click 「Done」
+4. Select the replaced image layer
+5. Set the zoom level noted earlier","Step 3: The Photo Editor main canvas returns with R5 applied
+Step 5: The result replaces the original image at the original image's position
+Step 5: The result keeps the original image's rotation angle
+Step 5: The result keeps the length of the original image's longer side",Fail,defect,"R5 selected, window unchanged (1920x855 viewport, maximized), Done clicked: main canvas returns with R5 (white-background 2:3 mug) as the selected image layer; zoom unchanged (slider at minimum, Fit). The result keeps a rotation similar to the original (~same tilt) but is not at the original position: its bounding-corner midpoint is ~(889,377) = canvas centre, while the rotated original's was ~(858,357) (moved off-centre in TC-186), i.e. the result is re-centred. Long side: original square ~559 screen px (790 diagonal), result 2:3 long side ~587 px from its corners (705 diagonal) - not equal, measured from the screenshot only. Same as MYB261124P0004, cited, not refiled. Not moved/rotated/resized to match.",screenshots/TC-186-1.jpg screenshots/TC-193-1.jpg,2026-11-26T08:48:53.512Z
+TC-183,W3,W3-a,,My Generated Assets,"1. Select the image layer
+2. Open 「AI Tools」 › 「Product Beautifier」
+3. Set 「2:3」, 「1K」, the same instructions and the 「Original」 background
+4. Click 「Generate」
+5. Wait for result D1 to finish
+6. With D1 selected, click 「Discard」
+7. In another tab, open the Launcher
+8. Open 「My Generated Assets」 › 「Image」 › 「Product Beautifier」","Step 6: The panel closes and the Photo Editor main canvas is shown
+Step 6: No confirmation dialog appears before the panel closes
+Step 8: R5, generated in the panel and applied with 「Done」, is saved in the Product Beautifier folder as a new item
+Step 8: D1 is still in the Product Beautifier folder after 「Discard」",Pass,,"Image layer (R5) selected, AI Tools > Product Beautifier reopened (settings back to defaults Original/2K), set '2:3', '1K (832 x 1248 px)', same instructions, 'Original' background; Generate (3 credits) -> D1 finished (~45 s). Recent Gen in the reopened panel showed only D1. With D1 selected, 'Discard' closed the panel at once with no confirmation dialog; main canvas shows R5 layer unchanged. Spare tab: My Generated Assets > Image > Product Beautifier now newest-first 261126_1649 (D1), 261126_1647 (R5), 1646, 1646, 1645, 1644 (R4..R1), then 261126_1627 (baseline) - matched by time and the white 2:3 mug images; D1 kept after Discard. Credits 94849 -> 94831 (6 generations x 3).",screenshots/TC-183-1.jpg screenshots/TC-183-2.jpg screenshots/TC-183-3.jpg,2026-11-26T08:50:50.423Z
+TC-200,W3,W3-a,,Photo Editor,Open 「AI Tools」,"The panel lists only 「AI Replace」 and 「AI Removal」
+「Product Beautifier」 is not listed",Pass,,"Same project: Background panel > Aesthetic > a beach photo applied as the background, Background layer selected in the Layer panel; AI Tools panel lists only 'AI Replace' and 'AI Removal'; 'Product Beautifier' not listed (toolbar shows Replace, AI Tools, Enhance, Text Lift, Color, Crop/Rotate, Adjust, Opacity, Flip).",screenshots/TC-200-1.jpg,2026-11-26T08:51:52.479Z
+TC-201,W3,W3-a,,Photo Editor,"1. Apply 「Cutout」 to the photo layer
+2. Open 「AI Tools」
+3. Click 「Product Beautifier」","Step 2: Every tool in the 「AI Tools」 panel is greyed out, 「Product Beautifier」 included
+Step 3: The Product Beautifier panel does not open",Pass,,"Photo layer (R5) selected, 'Cutout' applied (background removed, 0 credits shown); AI Tools panel: all six tools greyed out (AI Replace, AI Removal, AI Extender, Ghost Mannequin, Flat Lay, Product Beautifier); clicking Product Beautifier shows tooltip 'This feature is unavailable after cutout.' and the panel does not open.",screenshots/TC-201-1.jpg screenshots/TC-201-2.jpg,2026-11-26T08:51:52.600Z

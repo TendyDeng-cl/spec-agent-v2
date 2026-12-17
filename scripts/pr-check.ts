@@ -2,9 +2,11 @@
 // Usage: node scripts/pr-check.ts [--base origin/main] [--no-fetch]
 // Compares HEAD with the base branch and exits 1 on a blocker: merge conflicts, files .gitignore keeps local, large
 // files, likely secrets, an approved table both sides changed, request IDs main already uses, folders outside the
-// library layout, .codex/skills edited without .claude/skills, or cases.csv changed without a review-page Save.
+// library layout, .codex/skills edited without .claude/skills, cases.csv changed without a review-page Save, or a page
+// that breaks the shared component rules (scripts/page-lint.ts).
 import { execFileSync } from 'node:child_process';
-import { arg, ROOT } from './lib/library.ts';
+import { join } from 'node:path';
+import { PLATFORMS, PLATFORM_RE, arg, ROOT } from './lib/library.ts';
 
 const base = arg('base', process.argv) ?? 'origin/main';
 const git = (...a: string[]) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 << 20 });
@@ -33,16 +35,28 @@ if (behind) {
 }
 
 // 2. Files .gitignore keeps local (force-added) and large files
-const ignored = changed.length ? lines(tryGit('check-ignore', '--no-index', ...changed.slice(0, 5000))) : [];
+// Use stdin for large merges, which can exceed the Windows command-line limit.
+let ignored: string[] = [];
+if (changed.length) {
+  try {
+    ignored = lines(execFileSync('git', ['check-ignore', '--no-index', '--stdin'], {
+      cwd: ROOT, input: changed.join('\n') + '\n', encoding: 'utf8', maxBuffer: 256 << 20,
+    }));
+  } catch (e: any) { if (e.status !== 1) throw e; } // exit 1 means no matches
+}
 if (ignored.length) blockers.push(`Files .gitignore keeps local (images, spec originals, logs, review pages…) were committed:\n    ${ignored.join('\n    ')}`);
 const LARGE = 5 << 20;
+const sizes = new Map(lines(git('ls-tree', '-rl', 'HEAD')).map(row => {
+  const [meta, path] = row.split('\t');
+  return [path, Number(meta.trim().split(/\s+/).at(-1))];
+}));
 for (const f of changed) {
-  const size = Number(tryGit('cat-file', '-s', `HEAD:${f}`).trim() || 0);
+  const size = sizes.get(f) ?? 0;
   if (size > LARGE) blockers.push(`${f} is ${(size / 1048576).toFixed(1)} MB (over 5 MB); keep it local or summarise it.`);
 }
 
 // 3. Likely secrets in added lines
-const SECRET = /(gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|figd_[A-Za-z0-9_-]{20,}|(?:password|passwd|api[_-]?key|access[_-]?token|secret)["']?\s*[:=]\s*["'][^"'\s]{8,})/i;
+const SECRET = /(gh[pousr]_[A-Za-z0-9]{30,}|\bsk-[A-Za-z0-9_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|figd_[A-Za-z0-9_-]{20,}|(?:password|passwd|api[_-]?key|access[_-]?token|secret)["']?\s*[:=]\s*["'][^"'\s]{8,})/i;
 let file = '';
 for (const l of lines(git('diff', '-U0', mergeBase, 'HEAD'))) {
   if (l.startsWith('+++ ')) file = l.slice(6);
@@ -50,7 +64,7 @@ for (const l of lines(git('diff', '-U0', mergeBase, 'HEAD'))) {
 }
 
 // 4. Approved tables: both sides changed one, or cases.csv changed without a Save
-const tables = new Set(touched.filter(f => /^library\/[^/]+\/[^/]+\/(ios|android|web)\/(cases\.csv|manifest\.json)$/.test(f)).map(f => f.replace(/\/[^/]+$/, '')));
+const tables = new Set(touched.filter(f => new RegExp(`^library/[^/]+/[^/]+/(${PLATFORM_RE})/(cases\\.csv|manifest\\.json)$`).test(f)).map(f => f.replace(/\/[^/]+$/, '')));
 for (const t of tables) {
   if (mainChanged.has(`${t}/manifest.json`) || mainChanged.has(`${t}/cases.csv`)) {
     const v = (ref: string) => { try { return JSON.parse(git('show', `${ref}:${t}/manifest.json`)).version; } catch { return '?'; } };
@@ -68,15 +82,19 @@ for (const f of touched.filter(f => f.endsWith('/requests.md'))) {
     blockers.push(`${f}: ${id} is already used on ${base} for another request; renumber yours after the last ID there.`);
 }
 
-// 6. Library layout: library/<product>/<feature>/… or a knowledge/ folder
+// 6. Library layout: library/<product>/<feature>/…, a knowledge/ folder or the product's profile/
 const products = new Set(lines(git('ls-tree', '-d', '--name-only', `${base}:library`)));
+const checkedFolders = new Set<string>();
 for (const f of changed.filter(f => f.startsWith('library/'))) {
   const [, product, second, third] = f.split('/');
   if (!third) continue;                                   // library/<product>/product.json and the like
-  if (second === 'knowledge' || product === 'knowledge') continue;
+  if (second === 'knowledge' || product === 'knowledge' || second === 'profile') continue;
+  const folder = `${product}/${second}`;
+  if (checkedFolders.has(folder)) continue;
+  checkedFolders.add(folder);
   const featureFiles = lines(tryGit('ls-tree', '--name-only', `HEAD:library/${product}/${second}`));
-  if (!featureFiles.some(n => ['ios', 'android', 'web', 'specs'].includes(n)))
-    blockers.push(`library/${product}/${second}/ is not a feature (no ios/, android/, web/ or specs/) nor knowledge/; product facts go in library/${product}/knowledge/ (domain-knowledge skill).`);
+  if (!featureFiles.some(n => [...PLATFORMS, 'specs'].includes(n)))
+    blockers.push(`library/${product}/${second}/ is not a feature (no platform folder or specs/) nor knowledge/ or profile/; product facts go in library/${product}/knowledge/ (domain-knowledge skill), the product's own rules in library/${product}/profile/.`);
   if (!products.has(product)) warnings.push(`New product folder library/${product}/; check it is the product's agreed slug.`);
 }
 
@@ -85,6 +103,9 @@ const codexOnly = touched.filter(f => f.startsWith('.codex/skills/') && !touched
 if (codexOnly.length) blockers.push(`.codex/skills changed without .claude/skills (edit .claude/skills, then node scripts/sync-skills.ts):\n    ${codexOnly.join('\n    ')}`);
 
 const uniq = (a: string[]) => [...new Set(a)];
+// every page held to the shared components (user, 2026-12-03; scripts/page-lint.ts)
+try { execFileSync(process.execPath, [join(ROOT, 'scripts', 'page-lint.ts')], { cwd: ROOT, encoding: 'utf8' }); }
+catch (e: any) { blockers.push(`Pages break the shared component rules (node scripts/page-lint.ts):\n    ${String(e.stderr ?? '').trim().split('\n').join('\n    ')}`); }
 for (const b of uniq(blockers)) console.log(`✗ ${b}`);
 for (const w of uniq(warnings)) console.log(`! ${w}`);
 console.log(blockers.length ? `\n${uniq(blockers).length} blocker(s): fix them before pushing.` : `\nReady to push (${changed.length} file(s) against ${base}).`);

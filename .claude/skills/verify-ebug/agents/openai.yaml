@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify eBug"
+  short_description: "Verify TR/Creator or local bugs with reviewed Evidence"
+  default_prompt: "Use $verify-ebug to find bugs by TR and Creator or local records, verify with reviewed Evidence, and prepare QR publication drafts."
