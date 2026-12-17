@@ -1,0 +1,1201 @@
+[
+  {
+    "ID": "TC-201",
+    "id": "TC-ME-MINIDRAMA-01-ENTRY-AND-AVAILABILITY",
+    "priority": 1,
+    "url": "https://demo.myedit.online/en/home",
+    "setup": "Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-001, TC-003 (Section 「Entry and availability」), in this order.\nEnvironment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise; read the build from version.json at the start.\nAccount: Use the shared default MyEdit Demo account and the registered casebook Chrome profile. Verify visible account, current plan, capacity and relevant credit balance on Demo.\nCredits: planned limits are not authorization. Record the matching account in the Demo ledger, and collect before/after records for any actual debit, zero-debit check or refund.\n  TC-003: at most 1 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\nAny row without a listed positive limit must not confirm a paid action. If an expected blocking dialog is absent, stop before a paid submission.\nOrder: Preserve suite order. Verify each named project and source state independently; the list does not provision reusable projects or grant authorization for setup. \nSequential only: the rows edit account-scoped projects, uploads or credits.",
+    "mobile": null,
+    "journey": [
+      {
+        "id": "J1",
+        "goal": "Casebook TC-001 (P1, Entry and availability): R-001 AI Mini Drama is reached from the Video Tools menu and opens the AI Mini Drama room on its Landing page. (also R-005) — checkpoint after action 2",
+        "actions": [
+          "Open the authenticated English MyEdit Demo Launcher at 1440 x 900.",
+          "Hover Video Tools in the Launcher top menu, then click AI Mini Drama. Retain the clicked entry, source URL and resulting tab identity.",
+          "On that destination preserve the Landing prompt box, Select a Template and full tab title. If it is a 404, preserve the URL, title and page, mark both dependent Claims blocked, and continue to the separate Agent route."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC001-E2",
+          "ME-MINIDRAMA-TC001-E3"
+        ]
+      },
+      {
+        "id": "J5",
+        "goal": "Casebook TC-003 (P2, Entry and availability): R-004 When the user mentions Mini Drama in the MyEdit Agent, the Agent replies 「To access more controls for generating drama videos, continue in AI Mini Drama.」 with a CTA 「Open AI Mini Drama」 that opens the room in its empty state. — checkpoint after action 2",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 1 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: MyEdit Agent page",
+          "Set up: The Demo Agent Send may charge an AI Agent Request.",
+          "Set up: Verify the current disclosed quote and existing authorization for one request before sending.",
+          "Set up: Use the same-account Demo ledger and record the request separately from Mini Drama generation.",
+          "Step 1: Type 「I want to make a mini drama about two friends」",
+          "Step 2: Send the request once. Wait for the settled reply or an explicit failure. Capture the full reply and the Open AI Mini Drama CTA in the same result; preserve a still-pending request without resubmitting.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC003-E1"
+        ]
+      },
+      {
+        "id": "J6",
+        "goal": "Casebook TC-003 (P2, Entry and availability): R-004 When the user mentions Mini Drama in the MyEdit Agent, the Agent replies 「To access more controls for generating drama videos, continue in AI Mini Drama.」 with a CTA 「Open AI Mini Drama」 that opens the room in its empty state. — checkpoint after action 3",
+        "actions": [
+          "Step 3: Click 「Open AI Mini Drama」 in that reply. Capture the new tab separately, then preserve its empty story input and visible default generation settings before making any changes.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC003-E2"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC001-E2",
+        "text": "[TC-001] The prompt box and 「Select a Template」 show"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC001-E3",
+        "text": "[TC-001] The browser tab title names AI Mini Drama"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC003-E1",
+        "text": "[TC-003] Step 2: the Agent replies 「To access more controls for generating drama videos, continue in AI Mini Drama.」 with the CTA 「Open AI Mini Drama」"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC003-E2",
+        "text": "[TC-003] Step 3: the AI Mini Drama room opens in its empty state (empty prompt, default settings)"
+      }
+    ]
+  },
+  {
+    "ID": "TC-222",
+    "id": "TC-ME-MINIDRAMA-22-GENERATE-VIDEO",
+    "priority": 1,
+    "url": "https://demo.myedit.online/en/video-editor/ai-drama-generator/edit",
+    "setup": "Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-110, TC-111, TC-112, TC-113 (Section 「Generate Video」), in this order.\nEnvironment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise; read the build from version.json at the start.\nAccount: Use the shared default MyEdit Demo account and the registered casebook Chrome profile. Verify visible account, current plan, capacity and relevant credit balance on Demo.\nCredits: planned limits are not authorization. Record the matching account in the Demo ledger, and collect before/after records for any actual debit, zero-debit check or refund.\n  TC-110: at most 2 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-111: at most 1 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-112: at most 1 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-113: at most 2 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\nAny row without a listed positive limit must not confirm a paid action. If an expected blocking dialog is absent, stop before a paid submission.\nExecution-time fixture setup: TC-110, TC-111, TC-113. Before setup, check the account, authorization and prerequisites enforced before preparation. The optional fixture projects are produced by the specified Journey setup during the authorized case only. If preparation fails or a conditional state does not reproduce, record that result without an extra paid retry.\nOrder: Preserve suite order. Verify each named project and source state independently; the list does not provision reusable projects or grant authorization for setup. \nSequential only: the rows edit account-scoped projects, uploads or credits.",
+    "mobile": null,
+    "journey": [
+      {
+        "id": "J1",
+        "goal": "Casebook TC-110: record the baseline that the row's \"unchanged\" checks compare against, before its first action.",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 2 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Start a playable recording before global regeneration. While it is running, capture the same Storyboard and the Generate Video disabled state before waiting for completion.",
+          "Set up: Create one free three-location two-character Outline and choose matching presets if no equivalent project exists.",
+          "Set up: Generate one authorized Storyboard, then begin one authorized global Storyboard regeneration on it.",
+          "Set up: Verify Video disabled in flight.",
+          "Set up: Keep both successful versions for TC-111.",
+          "Before the row's first action, preserve a screenshot (with the visible page text) of every surface the checks ME-MINIDRAMA-TC110-E3 name, as the baseline."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC110-E3"
+        ]
+      },
+      {
+        "id": "J2",
+        "goal": "Casebook TC-110 (P1, Generate Video): R-140 Generate Video is disabled while any scene generates. (also R-141) — checkpoint after action 1",
+        "actions": [
+          "Step 1: Hover Generate Video while a scene is visibly regenerating, and capture both the scene state and button",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC110-E1"
+        ]
+      },
+      {
+        "id": "J3",
+        "goal": "Casebook TC-110 (P1, Generate Video): R-140 Generate Video is disabled while any scene generates. (also R-141) — checkpoint after action 2",
+        "actions": [
+          "Step 2: Wait until it completes successfully, then click Generate Video and capture the dialog",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC110-E2"
+        ]
+      },
+      {
+        "id": "J4",
+        "goal": "Casebook TC-110 (P1, Generate Video): R-140 Generate Video is disabled while any scene generates. (also R-141) — checkpoint after action 3",
+        "actions": [
+          "Step 3: Click Cancel and compare the same Storyboard and ledger with their baselines",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC110-E3"
+        ]
+      },
+      {
+        "id": "J5",
+        "goal": "Casebook TC-110: confirm the same screen a second time for ME-MINIDRAMA-TC110-E2.",
+        "actions": [
+          "Without any further action, keep the screen the row ended on and preserve a second screenshot (with the visible page text) of it."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC110-E2"
+        ]
+      },
+      {
+        "id": "J6",
+        "goal": "Casebook TC-111 (P1, Generate Video): R-143 Generate Video moves the step indicator to Video Production with 「Creating your drama video ...」, a simulated progress bar and percentage, built from the selected version and the Storyboard Video Settings. (also R-199, R-186, R-154) — checkpoint after action 1",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 1 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Use the exact TC-110 project after global regeneration.",
+          "Set up: Confirm at least two fully successful versions, select Version 1 and set Seedance 2.0, 480p, 16:9 on the dedicated run project.",
+          "Set up: Preserve the quote and scene order before the one authorized video submission.",
+          "Set up: If standalone, reserve an equivalent versioned fixture first.",
+          "Before confirming, start recording the progress surface and retain selected Version 1 identity, displayed duration, export settings and ledger baseline.",
+          "Step 1: Click Generate Video, verify the prior quote and confirm if authorized",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC111-E1"
+        ]
+      },
+      {
+        "id": "J7",
+        "goal": "Casebook TC-111 (P1, Generate Video): R-143 Generate Video moves the step indicator to Video Production with 「Creating your drama video ...」, a simulated progress bar and percentage, built from the selected version and the Storyboard Video Settings. (also R-199, R-186, R-154) — checkpoint after action 2",
+        "actions": [
+          "Step 2: Capture the first visible progress and timestamped changes in the same project until the succeeded or explicitly failed state. Record unchanged progress as pending and reconcile that submission before retrying.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC111-E2",
+          "ME-MINIDRAMA-TC111-E3"
+        ]
+      },
+      {
+        "id": "J8",
+        "goal": "Casebook TC-111 (P1, Generate Video): R-143 Generate Video moves the step indicator to Video Production with 「Creating your drama video ...」, a simulated progress bar and percentage, built from the selected version and the Storyboard Video Settings. (also R-199, R-186, R-154) — checkpoint after action 3",
+        "actions": [
+          "Step 3: Compare completed clips with version 1. Capture the selected 480p and 16:9 in the project settings before export. Wait for and archive the unique new MP4. Save the media probe for that exact download, including the video stream pixel width and height, aspect ratio and duration. Compare the pixel dimensions against 854 × 480.",
+          "Casebook note: Full video generation costs many credits: run once per round",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC111-E4",
+          "ME-MINIDRAMA-TC111-E5",
+          "ME-MINIDRAMA-TC111-E6"
+        ]
+      },
+      {
+        "id": "J9",
+        "goal": "Casebook TC-112 (P2, Generate Video): R-142 When extra visuals are needed the same dialog adds 「To keep your characters and scenes consistent, a few extra visuals will also be generated.」 and the extra credits to the button; no separate dialog. — checkpoint after action 2",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 1 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)",
+          "Set up: A project on Storyboard with every scene card generated (version 1 only)",
+          "Set up: A scene whose text names a new place",
+          "Set up: During an authorized execution, prepare one new dedicated Demo project on the same account with an independent successful version 1 Storyboard.",
+          "Set up: For TC-112 use a successful Version 1 with one established setting, such as a book repair shop. Record the Scenes inventory and open and cancel the unmodified Generate Video confirmation to preserve the control quote.",
+          "Set up: In the final Storyboard scene, edit both Summary and Script to place the action at a clearly different unstocked setting, such as a flooded underground observatory, and give the same character a new silver diving suit. Confirm the edit and choose Continue Anyway if the refine dialog appears. Preserve the saved scene text and the same project's Scenes inventory showing the new setting has no image. A generic partial-generation warning alone does not identify a missing asset.",
+          "Set up: Record the project identity and the exact story, selected assets and base quote.",
+          "Set up: Preparing the prerequisite may incur Storyboard charges",
+          "Set up: Verify the disclosed price and setup authorization before submitting any preparation.",
+          "Set up: Determine the required missing visual independently of the confirmation text and price. If the prerequisite is established, assess missing copy and unchanged price separately as actual results. If the prerequisite is unresolved, preserve the evidence and record the missing precondition. Do not start a second project automatically.",
+          "Step 1: Record the prepared Storyboard's project identity, selected version, settings and the visible base Generate Video quote",
+          "Step 2: Click the initial Generate Video button once, preserve Ready to generate your video? and read its visible extra-visuals text and total price without pressing its confirmation button",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC112-E1",
+          "ME-MINIDRAMA-TC112-E2"
+        ]
+      },
+      {
+        "id": "J10",
+        "goal": "Casebook TC-112 (P2, Generate Video): R-142 When extra visuals are needed the same dialog adds 「To keep your characters and scenes consistent, a few extra visuals will also be generated.」 and the extra credits to the button; no separate dialog. — checkpoint after action 3",
+        "actions": [
+          "Before clicking Cancel, preserve the confirmation, project/Storyboard version and current ledger; after cancellation preserve the same version and independently verify no video job appeared.",
+          "Step 3: Click Cancel, verify the same Storyboard is still open, and record absence of video submission",
+          "Casebook note: User requests self-preparation at execution time (REQ-018). The one paid submission limit applies to Storyboard preparation only. Additional visuals remain a system decision. No video generation may be submitted for this row.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC112-E3"
+        ]
+      },
+      {
+        "id": "J11",
+        "goal": "Casebook TC-112: confirm the same screen a second time for ME-MINIDRAMA-TC112-E3.",
+        "actions": [
+          "Without any further action, keep the screen the row ended on and preserve a second screenshot (with the visible page text) of it."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC112-E3"
+        ]
+      },
+      {
+        "id": "J12",
+        "goal": "Casebook TC-113 (P2, Generate Video): R-144 Leaving while the video is created asks 「Do you want to leave the room?」 / 「Your video is still being generated. You can come back to this project from My Projects.」 / Cancel · Leave. (also R-175) — checkpoint after action 1",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 2 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Use a different project from TC-111.",
+          "Set up: Create one free three-location Outline, select presets, then prepare one authorized Storyboard and one authorized normal video.",
+          "Set up: Start the Logo/Leave/Reopen flow once Video Production is visibly in progress.",
+          "Set up: Do not send another video request if the observation window is missed.",
+          "Step 1: Click the Logo",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC113-E1"
+        ]
+      },
+      {
+        "id": "J13",
+        "goal": "Casebook TC-113 (P2, Generate Video): R-144 Leaving while the video is created asks 「Do you want to leave the room?」 / 「Your video is still being generated. You can come back to this project from My Projects.」 / Cancel · Leave. (also R-175) — checkpoint after action 3",
+        "actions": [
+          "Step 2: Click Leave",
+          "Step 3: Reopen the project from My Projects",
+          "Casebook note: Q-2: generation may need the page open (KC Q4)",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC113-E2"
+        ]
+      },
+      {
+        "id": "J14",
+        "goal": "Casebook TC-113: confirm the same screen a second time for ME-MINIDRAMA-TC113-E1.",
+        "actions": [
+          "Without any further action, keep the screen the row ended on and preserve a second screenshot (with the visible page text) of it."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC113-E1"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC110-E1",
+        "text": "[TC-110] Step 1: disabled"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC110-E2",
+        "text": "[TC-110] Step 2: 「Ready to generate your video?」 / 「Your video will be generated using the current scenes and settings. Please review everything before continuing.」 / Cancel · Generate Video with credits"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC110-E3",
+        "text": "[TC-110] Step 3: Storyboard stays unchanged, nothing charged"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC111-E1",
+        "text": "[TC-111] Step 1: the step indicator moves to Video Production"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC111-E2",
+        "text": "[TC-111] Step 2: 「Creating your drama video ...」 shows a progress bar and percentage"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC111-E3",
+        "text": "[TC-111] Step 2: the percentage starts at 0 and never goes back"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC111-E4",
+        "text": "[TC-111] The credits charged equal the price shown"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC111-E5",
+        "text": "[TC-111] Step 3: the clips follow version 1's scenes"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC111-E6",
+        "text": "[TC-111] Step 3: the MP4 is 480p (854 × 480 for 16:9)"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC112-E1",
+        "text": "[TC-112] Step 2: additional visuals are disclosed inside Ready to generate your video?, with no separate Additional Generation Needed dialog"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC112-E2",
+        "text": "[TC-112] Step 2: the confirmation quote includes the extra visuals"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC112-E3",
+        "text": "[TC-112] Step 3: Cancel returns to the same Storyboard without submitting video generation"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC113-E1",
+        "text": "[TC-113] Step 1: 「Do you want to leave the room?」 / 「Your video is still being generated. You can come back to this project from My Projects.」 / Cancel · Leave"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC113-E2",
+        "text": "[TC-113] Step 3: the project opens on Video Production"
+      }
+    ]
+  },
+  {
+    "ID": "TC-223",
+    "id": "TC-ME-MINIDRAMA-23-VIDEO-PRODUCTION",
+    "priority": 1,
+    "url": "https://demo.myedit.online/en/video-editor/ai-drama-generator/edit",
+    "setup": "Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-115, TC-116, TC-118, TC-119 (Section 「Video Production」), in this order.\nEnvironment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise; read the build from version.json at the start.\nAccount: Use the shared default MyEdit Demo account and the registered casebook Chrome profile. Verify visible account, current plan, capacity and relevant credit balance on Demo.\nCredits: planned limits are not authorization. Record the matching account in the Demo ledger, and collect before/after records for any actual debit, zero-debit check or refund.\n  TC-115: at most 2 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-116: at most 0 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-118: at most 0 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-119: at most 2 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\nAny row without a listed positive limit must not confirm a paid action. If an expected blocking dialog is absent, stop before a paid submission.\nExecution-time fixture setup: TC-115, TC-116, TC-118, TC-119. Before setup, check the account, authorization and prerequisites enforced before preparation. The optional fixture projects are produced by the specified Journey setup during the authorized case only. If preparation fails or a conditional state does not reproduce, record that result without an extra paid retry.\nOrder: Preserve suite order. Verify each named project and source state independently; the list does not provision reusable projects or grant authorization for setup. \nSequential only: the rows edit account-scoped projects, uploads or credits.",
+    "mobile": null,
+    "journey": [
+      {
+        "id": "J1",
+        "goal": "Casebook TC-115 (P1, Video Production): R-146 The player has a progress bar, fullscreen and mute / unmute only; mute affects page playback only, never the export. (also R-148, R-147) — checkpoint after action 1",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 2 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Prefer TC-111 output only if it has at least three identifiable, audible and caption-capable clips.",
+          "Set up: Otherwise prepare one free 60-second four-scene bakery/market/station/rooftop Outline with distinct dialogue for two consistent characters",
+          "Set up: Assign matching presets and make one authorized Storyboard and one video.",
+          "Set up: Check player, audio, subtitles and clip identities.",
+          "Set up: Keep as parent for TC-116/118/119.",
+          "Step 1: Play the video and preserve the elapsed and total duration",
+          "Capture the same assembled player at two distinct playing positions; preserve moving picture, advancing progress, elapsed time and total duration.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC115-E1"
+        ]
+      },
+      {
+        "id": "J2",
+        "goal": "Casebook TC-115 (P1, Video Production): R-146 The player has a progress bar, fullscreen and mute / unmute only; mute affects page playback only, never the export. (also R-148, R-147) — checkpoint after action 2",
+        "actions": [
+          "Step 2: Mute playback and verify the volume control",
+          "Capture the complete player toolbar and the speaker state before and after a single mute action. Verify playback is muted and check whether a separate volume control is present.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC115-E2"
+        ]
+      },
+      {
+        "id": "J3",
+        "goal": "Casebook TC-115 (P1, Video Production): R-146 The player has a progress bar, fullscreen and mute / unmute only; mute affects page playback only, never the export. (also R-148, R-147) — checkpoint after action 3",
+        "actions": [
+          "Step 3: In desktop Chrome use the player fullscreen control. Capture the player in fullscreen before exiting, then verify the same player returns to its embedded state. Capture the actual display transition, including when browser chrome is outside the player capture.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC115-E3"
+        ]
+      },
+      {
+        "id": "J4",
+        "goal": "Casebook TC-115 (P1, Video Production): R-146 The player has a progress bar, fullscreen and mute / unmute only; mute affects page playback only, never the export. (also R-148, R-147) — checkpoint after action 4",
+        "actions": [
+          "Step 4: After exiting fullscreen, click clip 3 and preserve its selection and the playhead position",
+          "Before the click, retain clip 3 start time and the original playhead. After the click, preserve clip 3 selection and its new playhead position in the same frame. Match all visible timeline clips to the numbered Storyboard cards in order.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC115-E4",
+          "ME-MINIDRAMA-TC115-E5"
+        ]
+      },
+      {
+        "id": "J5",
+        "goal": "Casebook TC-116 (P1, Video Production): R-149 Subtitles are on by default, can be switched off, and the setting applies to the export. (also R-151, R-146, R-198) — checkpoint after action 1",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Prepare only the declared no-charge prerequisites and confirm no paid generation. Verify the same Demo account ledger for any required zero-debit checks.",
+          "Set up: Reuse the complete audible, captioned TC-115 parent.",
+          "Set up: Capture separate download inventories and archive each file before the next export.",
+          "Set up: This row has no paid generation.",
+          "Capture the subtitle control immediately on first arrival, before toggling it or inheriting a prior test setting.",
+          "Step 1: Check that Subtitles is on and capture the baseline preview duration and audio",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC116-E1"
+        ]
+      },
+      {
+        "id": "J6",
+        "goal": "Casebook TC-116 (P1, Video Production): R-149 Subtitles are on by default, can be switched off, and the setting applies to the export. (also R-151, R-146, R-198) — checkpoint after action 2",
+        "actions": [
+          "Step 2: Export with subtitles on; wait for the new MP4 and preserve its original browser download filename before renaming or archiving. Inspect a known dialogue frame from the MP4 itself for visible burned-in subtitles and retain the frame and the filename evidence before continuing.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC116-E2"
+        ]
+      },
+      {
+        "id": "J7",
+        "goal": "Casebook TC-116 (P1, Video Production): R-149 Subtitles are on by default, can be switched off, and the setting applies to the export. (also R-151, R-146, R-198) — checkpoint after action 3",
+        "actions": [
+          "Step 3: Mute preview playback, switch Subtitles off, then export again; wait for the second MP4 and archive and inspect subtitles, audio and duration",
+          "Retain the two uniquely attributed downloads. Compare the same dialogue timestamp in both MP4s for burned-in subtitles, verify audible audio in the second MP4, and preserve container, duration and audio probe output. Compare each duration with the preview at its displayed precision.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC116-E3",
+          "ME-MINIDRAMA-TC116-E4"
+        ]
+      },
+      {
+        "id": "J8",
+        "goal": "Casebook TC-118 (P1, Video Production): R-152 Previous on Video Production returns to Storyboard keeping the videos, timeline and settings; Storyboard then shows Generate Video In New Project and Next, Next returning to the videos. — checkpoint after action 1",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Prepare only the declared no-charge prerequisites and confirm no paid generation. Verify the same Demo account ledger for any required zero-debit checks.",
+          "Set up: Reuse the same verified TC-115/116 project.",
+          "Set up: Check it is unoccupied and record selected versions, timeline and settings before Previous.",
+          "Set up: Use Next to verify restoration.",
+          "Step 1: Click Previous",
+          "After Previous, wait for the same project to display the settled Storyboard. Preserve project identity and the resulting Step 3 indicator.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC118-E1"
+        ]
+      },
+      {
+        "id": "J9",
+        "goal": "Casebook TC-118 (P1, Video Production): R-152 Previous on Video Production returns to Storyboard keeping the videos, timeline and settings; Storyboard then shows Generate Video In New Project and Next, Next returning to the videos. — checkpoint after action 2",
+        "actions": [
+          "Step 2: Look at Storyboard's buttons",
+          "Capture Generate Video In New Project, its quote, and Next together on the settled Storyboard. Inspect this state without starting a child project.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC118-E2"
+        ]
+      },
+      {
+        "id": "J10",
+        "goal": "Casebook TC-118 (P1, Video Production): R-152 Previous on Video Production returns to Storyboard keeping the videos, timeline and settings; Storyboard then shows Generate Video In New Project and Next, Next returning to the videos. — checkpoint after action 3",
+        "actions": [
+          "Step 3: Click Next",
+          "After Next, wait for the same project to settle in Video Production. Compare clip order, selected version, visible settings and assembled preview state with the pre-Previous baseline.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC118-E3"
+        ]
+      },
+      {
+        "id": "J11",
+        "goal": "Casebook TC-119: record the baseline that the row's \"unchanged\" checks compare against, before its first action.",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 2 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Use the verified TC-115/118 parent, its versions and initial suffix inventory.",
+          "Set up: Only the two planned Generate Video In New Project submissions are counted.",
+          "Set up: Do not create another parent in this row.",
+          "Set up: Historically broken full preview projects need independent successful verification before use.",
+          "Before the row's first action, preserve a screenshot (with the visible page text) of every surface the checks ME-MINIDRAMA-TC119-E2 name, as the baseline.",
+          "Before creating any child, bind the original parent tab and project ID. Preserve its selected versions, settings, clip order, full preview at two playhead positions with nonzero duration, and Export Video availability. If full preview is broken, record the error and one playable individual clip separately and stop this branch before a paid action."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC119-E2"
+        ]
+      },
+      {
+        "id": "J12",
+        "goal": "TC-119: verify that the first child starts generation in a new tab.",
+        "actions": [
+          "On the bound parent tab, click Previous to reach Storyboard. Record the visible quote and suffix inventory, choose Generate Video In New Project, inspect its confirmation, and confirm only under the existing authorization.",
+          "Capture the parent identity before opening the child tab. On the new tab capture the earliest visible generation progress and step indicator together, then the terminal result. If the overlay hides the step indicator, record that observation at the same checkpoint.",
+          "Stay on the newly opened child tab. Immediately preserve its project ID, new tab, Video Production step and visible generation progress before waiting or leaving. If progress cannot be captured, record it as unobserved without another submission."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC119-E1"
+        ]
+      },
+      {
+        "id": "J13",
+        "goal": "Casebook TC-119 (P2, Video Production): R-153 Generate Video In New Project opens a new browser tab with a new project on Video Production showing progress, named {project_name}(N) with N counting up and no nested brackets (20261130 → 20261130(1) → 20261130(2)). (also R-186) — checkpoint after action 2",
+        "actions": [
+          "Step 2: Wait for the first child to finish and preserve its own ID and its player, Export Video and Regenerate All Videos controls",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC119-E3",
+          "ME-MINIDRAMA-TC119-E4"
+        ]
+      },
+      {
+        "id": "J14",
+        "goal": "TC-119: compare the original parent after the first child generation.",
+        "actions": [
+          "After preserving the completed child in J13, return to the bound original parent tab and verify the same project ID recorded in J11. If the parent is still on Storyboard, click Next to restore Video Production before comparing the assembled preview.",
+          "Compare the same selected versions, settings, clip order, assembled preview at two playhead positions and Export Video availability against J11. Preserve the original parent URL and the comparison before opening any confirmation."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC119-E2"
+        ]
+      },
+      {
+        "id": "J15",
+        "goal": "Casebook TC-119 (P2, Video Production): R-153 Generate Video In New Project opens a new browser tab with a new project on Video Production showing progress, named {project_name}(N) with N counting up and no nested brackets (20261130 → 20261130(1) → 20261130(2)). (also R-186) — checkpoint after action 3",
+        "actions": [
+          "On the original parent, click Previous and verify that Storyboard opens. Open the Regenerate Storyboard confirmation and dismiss it without submitting.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC119-E5"
+        ]
+      },
+      {
+        "id": "J16",
+        "goal": "Casebook TC-119 (P2, Video Production): R-153 Generate Video In New Project opens a new browser tab with a new project on Video Production showing progress, named {project_name}(N) with N counting up and no nested brackets (20261130 → 20261130(1) → 20261130(2)). (also R-186) — checkpoint after action 5",
+        "actions": [
+          "Step 4: On the first completed child, use Previous and the authorized Generate Video In New Project flow a second time, recording its distinct price and result",
+          "Step 5: Check My Projects for both children under the parent base name and tie each to its creation action",
+          "Casebook note: Costs a full video generation",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC119-E6"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC115-E1",
+        "text": "[TC-115] Step 1: it plays with a progress bar, the elapsed and total time beside it (e.g. 00:05 / 01:00)"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC115-E2",
+        "text": "[TC-115] Step 2: the only volume control is mute / unmute"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC115-E3",
+        "text": "[TC-115] Step 3: fullscreen works"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC115-E4",
+        "text": "[TC-115] Step 4: clip 3 is selected and playback jumps to its start"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC115-E5",
+        "text": "[TC-115] One clip per scene in story order, each with its length"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC116-E1",
+        "text": "[TC-116] Step 1: on by default"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC116-E2",
+        "text": "[TC-116] Step 2: the MP4 shows subtitles and is named MyEdit_{project_name}.mp4"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC116-E3",
+        "text": "[TC-116] Step 3: the MP4 has no subtitles and still has audio"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC116-E4",
+        "text": "[TC-116] Both files are real MP4s whose length matches the preview"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC118-E1",
+        "text": "[TC-118] Step 1: Storyboard opens"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC118-E2",
+        "text": "[TC-118] Step 2: Generate Video In New Project and Next"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC118-E3",
+        "text": "[TC-118] Step 3: Video Production shows the same videos, timeline and settings"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC119-E1",
+        "text": "[TC-119] Step 1: a new tab opens on Video Production with progress"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC119-E2",
+        "text": "[TC-119] Step 1: the old project is unchanged"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC119-E3",
+        "text": "[TC-119] Step 2: the video plays"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC119-E4",
+        "text": "[TC-119] Step 2: Export Video and Regenerate All Videos are available"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC119-E5",
+        "text": "[TC-119] Step 3: Previous and Regenerate Storyboard work as before"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC119-E6",
+        "text": "[TC-119] Step 5: both child projects use the original parent base name with consecutive suffixes, without a nested suffix"
+      }
+    ]
+  },
+  {
+    "ID": "TC-224",
+    "id": "TC-ME-MINIDRAMA-24-EDIT-SCENE-AND-REGENERATE-ALL-VIDEOS-1",
+    "priority": 1,
+    "url": "https://demo.myedit.online/en/video-editor/ai-drama-generator/edit",
+    "setup": "Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-120, TC-121, TC-122, TC-123, TC-162 (Section 「Edit Scene and Regenerate All Videos」), in this order.\nEnvironment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise; read the build from version.json at the start.\nAccount: Use the shared default MyEdit Demo account and the registered casebook Chrome profile. Verify visible account, current plan, capacity and relevant credit balance on Demo.\nCredits: planned limits are not authorization. Record the matching account in the Demo ledger, and collect before/after records for any actual debit, zero-debit check or refund.\n  TC-120: at most 2 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-121: at most 3 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-122: at most 1 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-123: at most 1 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-162: at most 1 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\nAny row without a listed positive limit must not confirm a paid action. If an expected blocking dialog is absent, stop before a paid submission.\nExecution-time fixture setup: TC-120, TC-121, TC-122, TC-123, TC-162. Before setup, check the account, authorization and prerequisites enforced before preparation. The optional fixture projects are produced by the specified Journey setup during the authorized case only. If preparation fails or a conditional state does not reproduce, record that result without an extra paid retry.\nOrder: Preserve suite order. Verify each named project and source state independently; the list does not provision reusable projects or grant authorization for setup. \nSequential only: the rows edit account-scoped projects, uploads or credits.",
+    "mobile": null,
+    "journey": [
+      {
+        "id": "J1",
+        "goal": "Casebook TC-120 (P2, Edit Scene and Regenerate All Videos): R-155 The clip pencil opens Edit Scene: Video Preview plays this clip with its own length, Theme read-only, Summary, Script, Edit with AI like Storyboard, and Regenerate video always enabled. (also R-156) — checkpoint after action 1",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 2 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Use 20261201-2 if unoccupied and all four clips still play individually.",
+          "Set up: Otherwise prepare a free four-scene bakery-to-rooftop Outline with distinct dialogue, matching role presets, one authorized Storyboard and one video.",
+          "Set up: Verify four clips, per-clip audio and old lengths.",
+          "Set up: Retain for TC-121/122/123/162.",
+          "Set up: Whole-project Export is not a requirement.",
+          "Step 1: Hover the pencil on clip 2",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC120-E1"
+        ]
+      },
+      {
+        "id": "J4",
+        "goal": "Record original values, quote and regenerated clip 2 with synchronized text",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 3 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Use the exact TC-120 project and verify clip 2/3/4 text, version, video and length before each change.",
+          "Set up: The three Journey regenerations are the only paid actions, each with its own quote and ledger.",
+          "Set up: Keep the fixture after the Cancel and X checks.",
+          "On the same verified four-clip project, open clip 2 via its pencil and preserve the pre-regeneration modal, original Summary and Script, original opening frame and clip duration. Before regenerating, edit the Summary and Script to specify a distinctive visible action and distinct dialogue. Retain the original and edited fields, then compare the resulting preview and both fields after Confirm and reopening the same clip.",
+          "Step 1: Click Regenerate video",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC121-E1"
+        ]
+      },
+      {
+        "id": "J5",
+        "goal": "Confirm and compare the regenerated clip and timeline",
+        "actions": [
+          "Before Confirm, record the same project's old clip 2 and total duration, the regenerated clip's measured duration, and the time precision shown by the timeline. A duration-update check requires a same-clip old/new difference visible at that precision.",
+          "Step 2: After the regeneration reaches a terminal success, click Confirm and capture clip 2 and total duration together. If both clip durations are identical or the difference is hidden by display precision, record that limitation and preserve the observed lengths without repeating the paid action.",
+          "Preserve the visible result for the listed Claims before continuing.",
+          "Reopen clip 2 and compare its video and text with the confirmed regeneration. Close without making changes."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC121-E2"
+        ]
+      },
+      {
+        "id": "J6",
+        "goal": "Verify Cancel keeps the completed regeneration of clip 3",
+        "actions": [
+          "Open clip 3 and preserve the original video frame, Summary and Script.",
+          "Verify remaining authorization, disclosed quote and matching ledger within the same three-submission ceiling including setup.",
+          "Click Regenerate video once and wait for successful completion.",
+          "Record the regenerated clip, synchronized fields and matching debit before dismissal.",
+          "Make an unsaved text-only edit without regenerating again. Click Cancel.",
+          "Reopen the same clip and compare its frame and both fields with the regenerated baseline. Close the popup."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC121-E4"
+        ]
+      },
+      {
+        "id": "J7",
+        "goal": "Verify X keeps the completed regeneration of clip 4",
+        "actions": [
+          "Open clip 4 and preserve the original video frame, Summary and Script.",
+          "Verify remaining authorization, disclosed quote and matching ledger within the same three-submission ceiling including setup.",
+          "Click Regenerate video once and wait for successful completion.",
+          "Record the regenerated clip, synchronized fields and matching debit before dismissal.",
+          "Make an unsaved text-only edit without regenerating again. Click X.",
+          "Reopen the same clip and compare its frame and both fields with the regenerated baseline. Close the popup."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC121-E3",
+          "ME-MINIDRAMA-TC121-E5"
+        ]
+      },
+      {
+        "id": "J8",
+        "goal": "Reconcile all three regenerations",
+        "actions": [
+          "Compare the three successful submission records with the same account ledger and their individual quotes. Do not retry uncertain submissions."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC121-E3"
+        ]
+      },
+      {
+        "id": "J9",
+        "goal": "Casebook TC-122 (P2, Edit Scene and Regenerate All Videos): R-158 Closing the page after Regenerate video without Confirm applies the new clip and synced text on reopening, without reopening Edit Scene. — checkpoint after action 3",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 1 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Use the same disposable project if the earlier row is settled.",
+          "Set up: Capture clip 2's actual saved clip and text before its one authorized regeneration and close only after that operation finishes.",
+          "Step 1: Click Regenerate video and wait for the new clip to complete",
+          "Step 2: Preserve the new clip and synced text in Edit Scene; close the tab without Confirm",
+          "Step 3: Reopen the identical project from My Projects",
+          "Casebook note: KC only (#0d4a6c26ccd4)",
+          "Record that the original tab closed without Confirm. On reopening the same project from My Projects, preserve the initial Video Production state with Edit Scene closed before opening clip 2. Then compare its opening frame and complete Summary and Script to both the original and the regenerated pre-close values.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC122-E1",
+          "ME-MINIDRAMA-TC122-E2"
+        ]
+      },
+      {
+        "id": "J10",
+        "goal": "Casebook TC-123 (P2, Edit Scene and Regenerate All Videos): R-159 Edit with AI on Video Production changes text only (no new video, no subtitles), shows 「At least ⓒ N」 and never shows Additional Generation Needed.",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 1 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Reuse the same stable four-clip project after recovery.",
+          "Set up: Start from a fresh Edit Scene popup and record the clip's video identity and original data before the one authorized Edit with AI action.",
+          "Action: Send 「Make the dialogue funnier」 in Edit with AI",
+          "Preserve the clip media identity and duration and both text fields before Send. Observe from Send through the final result, including any intermediate dialog, then compare the same clip media and the changed and unchanged text fields.",
+          "Preserve a screenshot (with the visible page text) at each step the checks name (\"Step n:\") and at the end of the row."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC123-E2",
+          "ME-MINIDRAMA-TC123-E3",
+          "ME-MINIDRAMA-TC123-E4"
+        ]
+      },
+      {
+        "id": "J11",
+        "goal": "Casebook TC-162 (P2, Edit Scene and Regenerate All Videos): R-203 In Video Production Edit Scene, sending Edit with AI after typing in Summary or Script shows the same 「Your Edits May Change」 reminder as on Storyboard. — checkpoint after action 2",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 1 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Reuse the stable popup project after TC-123 and take a fresh Script baseline.",
+          "Set up: Use the first warning only for Cancel and confirm the second action once under its quoted authorization.",
+          "Step 1: Type 「 He smiles.」 at the end of the Script",
+          "Step 2: Send 「Make it funnier」 in Edit with AI",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC162-E1"
+        ]
+      },
+      {
+        "id": "J12",
+        "goal": "Casebook TC-162 (P2, Edit Scene and Regenerate All Videos): R-203 In Video Production Edit Scene, sending Edit with AI after typing in Summary or Script shows the same 「Your Edits May Change」 reminder as on Storyboard. — checkpoint after action 3",
+        "actions": [
+          "Step 3: Only when the expected warning is visible, click Cancel and verify the draft Script and absence of a job. If Send starts without the warning, wait for its terminal result, preserve the missing-warning evidence, and stop the Cancel and Continue branches.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC162-E2"
+        ]
+      },
+      {
+        "id": "J13",
+        "goal": "Casebook TC-162 (P2, Edit Scene and Regenerate All Videos): R-203 In Video Production Edit Scene, sending Edit with AI after typing in Summary or Script shows the same 「Your Edits May Change」 reminder as on Storyboard. — checkpoint after action 4",
+        "actions": [
+          "Step 4: Send again and click Continue",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC162-E3"
+        ]
+      },
+      {
+        "id": "J14",
+        "goal": "Casebook TC-162: confirm the same screen a second time for ME-MINIDRAMA-TC162-E1.",
+        "actions": [
+          "Without any further action, keep the screen the row ended on and preserve a second screenshot (with the visible page text) of it."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC162-E1"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC120-E1",
+        "text": "[TC-120] Step 1: a tooltip shows"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC121-E1",
+        "text": "[TC-121] Step 1: clip 2 regenerates and Summary / Script sync to it"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC121-E2",
+        "text": "[TC-121] The clip and total lengths reflect the resulting media at displayed precision even if the duration stays equal"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC121-E3",
+        "text": "[TC-121] Each attributable debit matches the corresponding regeneration quote"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC121-E4",
+        "text": "[TC-121] Cancel retains the completed clip 3 regeneration and synchronized Summary and Script and discards only the subsequent unsaved edit"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC121-E5",
+        "text": "[TC-121] X retains the completed clip 4 regeneration and synchronized Summary and Script and discards only the subsequent unsaved edit"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC122-E1",
+        "text": "[TC-122] The new clip and synced text are applied"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC122-E2",
+        "text": "[TC-122] Edit Scene does not reopen"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC123-E2",
+        "text": "[TC-123] Only the text changes"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC123-E3",
+        "text": "[TC-123] The video is not regenerated"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC123-E4",
+        "text": "[TC-123] No Additional Generation Needed dialog"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC162-E1",
+        "text": "[TC-162] Step 2: 「Your Edits May Change」 / 「You've typed changes in the [Script]. If Edit with AI rewrites it, your typed text may be replaced with the AI's version. Do you want to continue?」 / Cancel · Continue"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC162-E2",
+        "text": "[TC-162] Step 3: the typed Script stays and nothing runs"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC162-E3",
+        "text": "[TC-162] Step 4: Edit with AI runs"
+      }
+    ]
+  },
+  {
+    "ID": "TC-226",
+    "id": "TC-ME-MINIDRAMA-26-OPEN-IN-EDITOR",
+    "priority": 1,
+    "url": "https://demo.myedit.online/en/video-editor/ai-drama-generator/edit",
+    "setup": "Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-128, TC-129 (Section 「Open in Editor」), in this order.\nEnvironment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise; read the build from version.json at the start.\nAccount: Use the shared default MyEdit Demo account and the registered casebook Chrome profile. Verify visible account, current plan, capacity and relevant credit balance on Demo.\nCredits: planned limits are not authorization. Record the matching account in the Demo ledger, and collect before/after records for any actual debit, zero-debit check or refund.\nAny row without a listed positive limit must not confirm a paid action. If an expected blocking dialog is absent, stop before a paid submission.\nOrder: Preserve suite order. Verify each named project and source state independently; the list does not provision reusable projects or grant authorization for setup. \nSequential only: the rows edit account-scoped projects, uploads or credits.",
+    "mobile": null,
+    "journey": [
+      {
+        "id": "J1",
+        "goal": "Casebook TC-128 (P1, Open in Editor): R-166 Open in Editor opens a new tab and brings the result into Video Editor with each scene clip separate on the main track (not merged) and the subtitles as editable subtitles. — checkpoint after action 1",
+        "actions": [
+          "Set up: Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)",
+          "Set up: A project on Video Production with every clip generated",
+          "Set up: Use the same-account completed Drama with at least two distinguishable clips and generated subtitles.",
+          "Set up: Capture scene order before Open in Editor.",
+          "Set up: Use a disposable editor result for a reversible edit.",
+          "At 1440 x 900 preserve the same completed project footer before opening the editor. If the CTA is absent, preserve the full footer and treat dependent editor assertions as blocked.",
+          "Record the original Video Production tab and project identity before opening the editor.",
+          "Record every original subtitle by scene and timestamp across at least two scenes with distinct cues.",
+          "Step 1: Click Open in Editor and preserve the loaded Video Editor with the Drama result",
+          "Preserve the visible result for the listed Claims before continuing.",
+          "Record the new tab identity. Revisit the original tab to capture its project and step. Return to Video Editor."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC128-E1"
+        ]
+      },
+      {
+        "id": "J2",
+        "goal": "Casebook TC-128 (P1, Open in Editor): R-166 Open in Editor opens a new tab and brings the result into Video Editor with each scene clip separate on the main track (not merged) and the subtitles as editable subtitles. — checkpoint after action 2",
+        "actions": [
+          "Step 2: Compare and preserve the individual main-track clips against the Drama scene order",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC128-E2"
+        ]
+      },
+      {
+        "id": "J3",
+        "goal": "Casebook TC-128 (P1, Open in Editor): R-166 Open in Editor opens a new tab and brings the result into Video Editor with each scene clip separate on the main track (not merged) and the subtitles as editable subtitles. — checkpoint after action 3",
+        "actions": [
+          "Step 3: Compare every imported subtitle with the recorded scene and timestamp on the separate track.",
+          "For each cue select it and edit its text with a distinct marker.",
+          "Capture the changed cue before its restoration in Step 4."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC128-E3"
+        ]
+      },
+      {
+        "id": "J4",
+        "goal": "Casebook TC-128 (P1, Open in Editor): R-166 Open in Editor opens a new tab and brings the result into Video Editor with each scene clip separate on the main track (not merged) and the subtitles as editable subtitles. — verify final state",
+        "actions": [
+          "Step 4: Undo each disposable edit before moving to the next cue.",
+          "Check that each original text returns without changing adjacent subtitles."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC128-E1",
+          "ME-MINIDRAMA-TC128-E2",
+          "ME-MINIDRAMA-TC128-E3"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC128-E1",
+        "text": "[TC-128] Step 1: Video Editor opens in a new browser tab with the Drama result while the original tab stays on the same project in Video Production"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC128-E2",
+        "text": "[TC-128] Step 2: each scene is a separate main-track clip in the original order"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC128-E3",
+        "text": "[TC-128] Steps 3–4: all recorded cues are present on the separate subtitle track and every cue can be edited and restored independently"
+      }
+    ]
+  },
+  {
+    "ID": "TC-227",
+    "id": "TC-ME-MINIDRAMA-27-NAVIGATION-BETWEEN-STEPS",
+    "priority": 1,
+    "url": "https://demo.myedit.online/en/video-editor/ai-drama-generator/edit",
+    "setup": "Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-130, TC-131, TC-165, TC-132 (Section 「Navigation between steps」), in this order.\nEnvironment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise; read the build from version.json at the start.\nAccount: Use the shared default MyEdit Demo account and the registered casebook Chrome profile. Verify visible account, current plan, capacity and relevant credit balance on Demo.\nCredits: planned limits are not authorization. Record the matching account in the Demo ledger, and collect before/after records for any actual debit, zero-debit check or refund.\n  TC-130: at most 0 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-131: at most 1 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-165: at most 0 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\n  TC-132: at most 1 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\nAny row without a listed positive limit must not confirm a paid action. If an expected blocking dialog is absent, stop before a paid submission.\nExecution-time fixture setup: TC-130, TC-131, TC-165, TC-132. Before setup, check the account, authorization and prerequisites enforced before preparation. The optional fixture projects are produced by the specified Journey setup during the authorized case only. If preparation fails or a conditional state does not reproduce, record that result without an extra paid retry.\nOrder: Preserve suite order. Verify each named project and source state independently; the list does not provision reusable projects or grant authorization for setup. TC-165 follows TC-130 and TC-131 in the same browser profile.\nSequential only: the rows edit account-scoped projects, uploads or credits.",
+    "mobile": null,
+    "journey": [
+      {
+        "id": "J3",
+        "goal": "Previous after selecting a role or scene",
+        "actions": [
+          "Use a disposable pre-Storyboard Step 2 project with a preset selection. Record project ID, selected card and saved Title and Outline. Preserve the profile settings.",
+          "Click Previous and observe the transition and guidance near Continue.",
+          "Compare both fields. Click Continue without changes and verify the original selection before TC-131."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC130-E3"
+        ]
+      },
+      {
+        "id": "J5",
+        "goal": "Casebook TC-131: record the baseline that the row's \"unchanged\" checks compare against, before its first action.",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 1 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Use the same dedicated Step 2 state after TC-130.",
+          "Set up: Choose a preset for the named target and an existing owned scene.",
+          "Set up: If the owned scene is absent, authorize one Create Scene with the fixed prompt An empty bakery workspace at dawn, then choose the result.",
+          "Set up: Bind the target and baseline before testing.",
+          "Before the row's first action, preserve a screenshot (with the visible page text) of every surface the checks ME-MINIDRAMA-TC131-E1 name, as the baseline."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC131-E1"
+        ]
+      },
+      {
+        "id": "J6",
+        "goal": "Casebook TC-131 (P1, Navigation between steps): R-169 Continuing after an edited outline resets every character and scene card to empty (own characters and scenes stay in My Characters / My Scenes); an unchanged outline keeps them; a Title-only edit keeps them and only updates the Title. — checkpoint after action 1",
+        "actions": [
+          "Step 1: Use Previous to return directly to Story Outline, change only the Title, Continue",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC131-E1",
+          "ME-MINIDRAMA-TC131-E2"
+        ]
+      },
+      {
+        "id": "J7",
+        "goal": "Casebook TC-131 (P1, Navigation between steps): R-169 Continuing after an edited outline resets every character and scene card to empty (own characters and scenes stay in My Characters / My Scenes); an unchanged outline keeps them; a Title-only edit keeps them and only updates the Title. — checkpoint after action 2",
+        "actions": [
+          "Compare every character and scene before and after the Outline text change. Afterward wait for Scene Library My Scenes to load, then capture the previously selected owned scene by name and thumbnail.",
+          "Step 2: Go back again, edit the Outline text, Continue",
+          "Edit only the Outline body, then click Continue once. Wait for the results on the same project and capture every character slot and scene slot in both tabs, including any retained image or cleared assignment.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC131-E3",
+          "ME-MINIDRAMA-TC131-E4"
+        ]
+      },
+      {
+        "id": "J8",
+        "goal": "Previous without assignments",
+        "actions": [
+          "Use an independent pre-Storyboard fixture with no role or scene ever selected. Capture the empty cards and click Previous."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC165-E1"
+        ]
+      },
+      {
+        "id": "J9",
+        "goal": "Check the unassigned state",
+        "actions": [
+          "Inspect the area near Continue before editing or assigning anything."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC165-E2"
+        ]
+      },
+      {
+        "id": "J10",
+        "goal": "Casebook TC-132 (P1, Navigation between steps): R-171 Previous on Storyboard returns to Characters & Scenes and deletes nothing. (also R-170, R-202) — checkpoint after action 1",
+        "actions": [
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 1 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Reuse a verified Storyboard whose original Landing input was recorded",
+          "Set up: Otherwise preserve the original prompt and every setting on one free two-character project, continue, select presets and generate Storyboard once under authorization.",
+          "Set up: Use that exact project across all read-only earlier stages.",
+          "Before Previous preserve the Storyboard version and baseline character and scene assignments. After Previous compare the retained selections, scenes and version on the same project.",
+          "Step 1: Click Previous",
+          "After preserving the returned assignments, use Next on the same project when available. Compare the Storyboard cards, all version controls, and selected version with the baseline. Record any existing preview error separately from the retained assignments and versions. After collecting this comparison, return to Characters & Scenes on the same project for J13.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC132-E2"
+        ]
+      },
+      {
+        "id": "J13",
+        "goal": "Casebook TC-132 (P1, Navigation between steps): R-171 Previous on Storyboard returns to Characters & Scenes and deletes nothing. (also R-170, R-202) — checkpoint after action 4",
+        "actions": [
+          "From the Characters & Scenes state reached in J10, open the same project Story Outline without edits. Preserve the original Landing baseline for comparison.",
+          "Step 4: Click Previous on Story Outline",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC132-E5"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC130-E3",
+        "text": "[TC-130] Previous opens Story Outline directly with intact fields and 「Editing the outline may change the characters and scenes you’ve set.」 near Continue, retaining the selection on unchanged Continue"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC131-E1",
+        "text": "[TC-131] Step 1: the previously selected target role and owned scene remain selected"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC131-E2",
+        "text": "[TC-131] Step 1: only the Title changes"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC131-E3",
+        "text": "[TC-131] Step 2: every character and scene card is empty again"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC131-E4",
+        "text": "[TC-131] Step 2: the own scene is still in Scene Library › My Scenes"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC165-E1",
+        "text": "[TC-165] Previous opens Story Outline directly without a 「Back to Outline?」 dialog"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC165-E2",
+        "text": "[TC-165] No outline-editing hint appears near Continue when no assignment has been made"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC132-E2",
+        "text": "[TC-132] Step 1: nothing is deleted"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC132-E5",
+        "text": "[TC-132] Step 4: Landing opens with the originally entered prompt and settings"
+      }
+    ]
+  },
+  {
+    "ID": "TC-230",
+    "id": "TC-ME-MINIDRAMA-30-SAVING-AND-LEAVING-3",
+    "priority": 1,
+    "url": "https://demo.myedit.online/en/video-editor/ai-drama-generator/edit",
+    "setup": "Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-135 (Section 「Saving and leaving」), in this order.\nEnvironment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise; read the build from version.json at the start.\nAccount: Use the shared default MyEdit Demo account and the registered casebook Chrome profile. Verify visible account, current plan, capacity and relevant credit balance on Demo.\nCredits: planned limits are not authorization. Record the matching account in the Demo ledger, and collect before/after records for any actual debit, zero-debit check or refund.\n  TC-135: at most 3 paid submissions including any setup; current authorization and displayed prices must be verified before submission.\nAny row without a listed positive limit must not confirm a paid action. If an expected blocking dialog is absent, stop before a paid submission.\nExecution-time fixture setup: TC-135. Before setup, check the account, authorization and prerequisites enforced before preparation. The optional fixture projects are produced by the specified Journey setup during the authorized case only. If preparation fails or a conditional state does not reproduce, record that result without an extra paid retry.\nOrder: Preserve suite order. Verify each named project and source state independently; the list does not provision reusable projects or grant authorization for setup. \nSequential only: the rows edit account-scoped projects, uploads or credits.",
+    "mobile": null,
+    "journey": [
+      {
+        "id": "J1",
+        "goal": "Casebook TC-135 (P2, Saving and leaving): R-174 The project saves automatically through Steps 1–4 and can be found again in My Projects. (also R-197, R-175) — checkpoint after action 1",
+        "actions": [
+          "Start recording before the first project edit or generation; preserve the Saving and Saved transitions, associate both with the exact project ID, and compare the same ID on reopen.",
+          "Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal. Reuse matching prior submissions. Reconcile uncertain submissions before any retry. Never resubmit or spend without an applicable ceiling.",
+          "Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote. The combined ceiling is 3 paid submissions. If authorization is insufficient, record blocked before submitting. For any paid action, check the same Demo account's ledger before and after, including each applicable refund.",
+          "Set up: Use the default Demo web-account jackcy.",
+          "Set up: Prepare four project IDs on that account: free Outline-only",
+          "Set up: Separate free Step 2",
+          "Set up: A separate Step 3 with one authorized Storyboard",
+          "Set up: A separate Step 4 with one authorized Storyboard and one video.",
+          "Set up: At each stage capture producing action, first visible result, automatic Saving to Saved transition and saved content for that ID.",
+          "Set up: Stop each project at its designated stage.",
+          "Set up: Retain all four for reopening and TC-138.",
+          "Step 1: For the Storyboard project, capture saved scenes and selected version, leave, then reopen that project from My Projects and compare",
+          "For the Storyboard autosave claim, retain the selected version and ordered scene cards alongside per-project Saving and Saved observations; verify them again on reopen.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC135-E1",
+          "ME-MINIDRAMA-TC135-E5"
+        ]
+      },
+      {
+        "id": "J2",
+        "goal": "Casebook TC-135 (P2, Saving and leaving): R-174 The project saves automatically through Steps 1–4 and can be found again in My Projects. (also R-197, R-175) — checkpoint after action 2",
+        "actions": [
+          "Step 2: For the Outline project, capture saved Title and Outline, leave, then reopen the same project from My Projects and compare",
+          "Link the Outline-producing action, first visible Outline, Saving and Saved to the same project ID. Preserve the complete Title and Outline before leaving and after reopening.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC135-E6"
+        ]
+      },
+      {
+        "id": "J3",
+        "goal": "Casebook TC-135 (P2, Saving and leaving): R-174 The project saves automatically through Steps 1–4 and can be found again in My Projects. (also R-197, R-175) — checkpoint after action 3",
+        "actions": [
+          "Step 3: For the Characters & Scenes project, capture saved roster and scene cards, leave, then reopen the same project from My Projects and compare",
+          "Link the Characters & Scenes producing action, first settled roster, and timestamped Saving and Saved to this project ID. Reopen and compare the visible assignments in both tabs.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC135-E7"
+        ]
+      },
+      {
+        "id": "J4",
+        "goal": "Casebook TC-135 (P2, Saving and leaving): R-174 The project saves automatically through Steps 1–4 and can be found again in My Projects. (also R-197, R-175) — checkpoint after action 4",
+        "actions": [
+          "Step 4: Before leaving Video Production, preserve the selected version and each playable clip in timeline order. Reopen the same project ID through My Projects and compare the selected version, clip order, and each clip with its own baseline. If matching media files can be downloaded before and after, compare their content fingerprints as supporting evidence.",
+          "Preserve the exact project ID through the initial Video Production result, Saving, Saved and reopen. If a partial result occurs, record each playable clip and failed slot before and after reopen and identify it explicitly as a partial-result autosave observation.",
+          "Preserve the visible result for the listed Claims before continuing."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC135-E4",
+          "ME-MINIDRAMA-TC135-E8"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC135-E1",
+        "text": "[TC-135] Step 1: the Storyboard project reopens with the same scenes and version"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC135-E4",
+        "text": "[TC-135] Step 4: the Video Production project reopens with the same clips and selected versions"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC135-E5",
+        "text": "[TC-135] Step 1: Storyboard reached Saved automatically in the bound preparation record"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC135-E6",
+        "text": "[TC-135] Step 2: Outline reached Saved automatically in the bound preparation record"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC135-E7",
+        "text": "[TC-135] Step 3: Characters & Scenes reached Saved automatically in the bound preparation record"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC135-E8",
+        "text": "[TC-135] Step 4: Video Production reached Saved automatically in the bound preparation record"
+      }
+    ]
+  }
+]

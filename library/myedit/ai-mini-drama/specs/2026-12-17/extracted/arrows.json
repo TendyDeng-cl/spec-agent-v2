@@ -1,0 +1,187 @@
+{
+  "method": "Web flow transitions read from PM boards and note instances. Distinct confirmation and return paths are separate. No standalone connector heads in the captured Design or PM layers.",
+  "arrows": [
+    {
+      "arrow": "12405-53918-1",
+      "node": "12405-53918",
+      "edge": "Video Tools → Landing",
+      "expected": "Open the Mini Drama room",
+      "tc": "TC-201",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12405-53918"
+    },
+    {
+      "arrow": "12410-10414-2",
+      "node": "12410-10414",
+      "edge": "Template detail → Landing",
+      "expected": "Apply the selected template and settings",
+      "tc": "TC-202",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12410-10414"
+    },
+    {
+      "arrow": "12437-25692-3",
+      "node": "12437-25692",
+      "edge": "Send → Story Outline",
+      "expected": "Show the generated Title and Outline",
+      "tc": "TC-023",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12437-25692"
+    },
+    {
+      "arrow": "12487-131672-4",
+      "node": "12487-131672",
+      "edge": "Outline → Previous confirmation",
+      "expected": "Ask before returning immediately after generation",
+      "tc": "TC-206",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12487-131672"
+    },
+    {
+      "arrow": "12487-131672-5",
+      "node": "12487-131672",
+      "edge": "Confirmation → Cancel",
+      "expected": "Stay on Outline",
+      "tc": "TC-206",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12487-131672"
+    },
+    {
+      "arrow": "12487-131672-6",
+      "node": "12487-131672",
+      "edge": "Confirmation → Continue",
+      "expected": "Restore the Landing prompt and settings",
+      "tc": "TC-206",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12487-131672"
+    },
+    {
+      "arrow": "12437-106384-7",
+      "node": "12437-106384",
+      "edge": "Outline → Characters & Scenes",
+      "expected": "Load role and scene assignment",
+      "tc": "TC-207",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12437-106384"
+    },
+    {
+      "arrow": "12601-285930-8",
+      "node": "12601-285930",
+      "edge": "Characters & Scenes → Storyboard",
+      "expected": "Start generation with eligible assignments",
+      "tc": "TC-074",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12601-285930"
+    },
+    {
+      "arrow": "12640-18066-9",
+      "node": "12640-18066",
+      "edge": "Storyboard → Video confirmation",
+      "expected": "Show the current estimate",
+      "tc": "TC-222",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12640-18066"
+    },
+    {
+      "arrow": "12713-68417-10",
+      "node": "12713-68417",
+      "edge": "Video confirmation → Cancel",
+      "expected": "Stay on Storyboard without generation",
+      "tc": "TC-222",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12713-68417"
+    },
+    {
+      "arrow": "12640-18066-11",
+      "node": "12640-18066",
+      "edge": "Video confirmation → Video Production",
+      "expected": "Start the video job",
+      "tc": "TC-222",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12640-18066"
+    },
+    {
+      "arrow": "12664-18368-12",
+      "node": "12664-18368",
+      "edge": "Video Production → Storyboard",
+      "expected": "Keep generated videos and settings on Previous",
+      "tc": "TC-223",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12664-18368"
+    },
+    {
+      "arrow": "12665-37740-13",
+      "node": "12665-37740",
+      "edge": "Storyboard → Video Production via Next",
+      "expected": "Restore the same timeline and videos",
+      "tc": "TC-223",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12665-37740"
+    },
+    {
+      "arrow": "12827-30994-14",
+      "node": "12827-30994",
+      "edge": "Storyboard → child Video Production",
+      "expected": "Open a new project in a new tab",
+      "tc": "TC-223",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12827-30994"
+    },
+    {
+      "arrow": "12718-73103-15",
+      "node": "12718-73103",
+      "edge": "Storyboard → Characters & Scenes",
+      "expected": "Keep the storyboard and assignments",
+      "tc": "TC-227",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12718-73103"
+    },
+    {
+      "arrow": "12718-82471-16",
+      "node": "12718-82471",
+      "edge": "Characters & Scenes → locked Outline",
+      "expected": "Return to the retained Outline after Storyboard",
+      "tc": "TC-227",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12718-82471"
+    },
+    {
+      "arrow": "15793-13138-17",
+      "node": "15793-13138",
+      "edge": "Characters & Scenes → editable Outline",
+      "expected": "Before Storyboard return directly without confirmation",
+      "tc": "TC-227",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15793-13138"
+    },
+    {
+      "arrow": "14905-11525-18",
+      "node": "14905-11525",
+      "edge": "Unchanged Outline → Characters & Scenes",
+      "expected": "Keep previous selections",
+      "tc": "TC-227",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14905-11525"
+    },
+    {
+      "arrow": "14905-11525-19",
+      "node": "14905-11525",
+      "edge": "Changed Outline → Characters & Scenes",
+      "expected": "Reset assignments without deleting owned assets",
+      "tc": "TC-227",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14905-11525"
+    },
+    {
+      "arrow": "12437-78010-20",
+      "node": "12437-78010",
+      "edge": "Video Production → Video Editor",
+      "expected": "Open separate clips and editable subtitles in a new tab",
+      "tc": "TC-226",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12437-78010"
+    },
+    {
+      "arrow": "12484-6196-21",
+      "node": "12484-6196",
+      "edge": "My Projects → last generated stage",
+      "expected": "Restore saved state for each generated stage",
+      "tc": "TC-230",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12484-6196"
+    }
+  ],
+  "nonFlow": [
+    {
+      "node": "394:213458",
+      "reason": "8 × 14 Storyboard UI glyph"
+    },
+    {
+      "node": "12960:198043",
+      "reason": "Example subtitle in preview artwork"
+    },
+    {
+      "node": "12960:198061",
+      "reason": "Example dialogue in preview artwork"
+    }
+  ]
+}

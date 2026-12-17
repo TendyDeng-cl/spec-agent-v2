@@ -1,0 +1,203 @@
+﻿Requirement,Owners,Rule
+R-001,"main TC-201, retest TC-201",[PM:1-Entrance; KC User Flow 入口] AI Mini Drama is reached from the Video Tools menu and opens the AI Mini Drama room on its Landing page.
+R-002,main TC-201,[KB: KP-071; KC derived-launcher-navigation.md (observed)] The AI Video page (Video Tools) shows an 「AI Mini Drama」 card after AI Video Storytelling with a 「NEW」 tag; on a computer it opens the room in the same tab.
+R-003,main TC-242,[PM:96 Supported Devices; KC Input Format 支援裝置] AI Mini Drama supports PC only (「PC Only」). On a mobile device the editing room is not available.
+R-004,"main TC-201, retest TC-201","[PM:99-Agent Harness; KC User Flow 入口] When the user mentions Mini Drama in the MyEdit Agent, the Agent replies 「To access more controls for generating drama videos, continue in AI Mini Drama.」 with a CTA 「Open AI Mini Drama」 that opens the room in its empty state."
+R-005,"main TC-201, retest TC-201",[KB: KP-074] The browser tab title names AI Mini Drama.
+R-006,main TC-201,"[KC User Flow] The room shows a 4-step indicator: Story Outline → Characters & Scenes → Storyboard → Video Production, updated when the user enters the next step."
+R-210,main TC-201,[User decision 2026-12-01 (REQ-020)] Demo Pricing Compare All Plans lists the tool name AI Mini Drama. The Check only evaluates listing presence.
+R-007,main TC-202,"[PM:2-1_Start with Templates (10/29-2)] Under 「Select a Template」, hovering a thumbnail plays it muted in a loop with no controls, from the start on every hover, and stops when the pointer leaves."
+R-008,main TC-202,[PM:2-1] The whole template card is clickable and opens the Template Detail popup.
+R-009,main TC-202,"[PM:2-1] In the Template Detail popup the video autoplays unmuted, with play/pause, mute/unmute, seeking and fullscreen."
+R-010,main TC-202,"[PM:2-1] The Template Detail popup shows the Model, Duration, Language and full prompt it will apply, all read-only."
+R-011,main TC-202,"[PM:2-1] X, the dimmed background and ESC close the Template Detail popup and apply nothing."
+R-012,main TC-202,[PM:2-1] The Template Detail popup has no previous / next switching between templates.
+R-013,main TC-202,"[PM:2-1] Apply sets the prompt, Model and video output settings in one click, closes the popup and scrolls the page back to the top."
+R-014,main TC-202,"[PM:2-1] After applying a template the user can still edit the prompt, Model and Video Output Settings."
+R-015,main TC-202,"[PM:2-1_Error Handling #1] Apply while the prompt box has text shows 「Replace your current prompt?」 / 「Applying this template will replace your current prompt, Model and Video Output Settings.」 / Cancel · Replace; Replace applies, closes the popup and scrolls to the top."
+R-016,main TC-203,"[PM:2-1_Error Handling #1] In the Replace dialog, Cancel, X, the dimmed background and ESC keep the original prompt and settings and leave the Template Detail popup open."
+R-017,main TC-202,"[PM:2-1_Error Handling #1] With an empty prompt box, Apply applies the template directly with no Replace dialog."
+R-018,main TC-203,[PM:2-1_Error Handling #1] Switching between Inspiration templates consecutively (applying one template after another) does not show the Replace dialog.
+R-019,main TC-203,[PM:2-1] Generate (Send) is disabled while the prompt is empty and enabled once it has content.
+R-020,main TC-203,[PM:2-1] The trash icon clears the prompt.
+R-021,main TC-203,"[KC AI Mini Drama, 2026-12-08 revision] The Landing prompt holds at most 1000 characters, cannot accept further input at the limit, and has no character counter or trash button."
+R-022,main TC-203,"[PM:2-1 (11/26); KC #6bfcc87617d7] On desktop Enter submits the prompt like the Send button, with no confirmation; Shift+Enter adds a line; Enter does not submit while an IME is composing or when the prompt is empty."
+R-023,main TC-204,"[PM: MyEdit AI Mini Drama 2026-12-17 review] Model order is Seedance 2.5 Flash, Seedance 2.5, Seedance 2.0. Default is Seedance 2.5 Flash at 720p on untouched settings."
+R-024,main TC-204,"[PM:2-2 note box (10/18); KC Input Format] Duration offers 30s, 60s (default) and 90s only."
+R-025,main TC-204,"[PM:2-2 note box (10/18); KC Input Format] Aspect Ratio offers 16:9 (default), 9:16 and 1:1."
+R-026,main TC-204,[PM: MyEdit AI Mini Drama 2026-12-17 review] Flash offers 480p and 720p. Seedance 2.5 adds 1080p. Seedance 2.0 adds 1080p and 4K to the Flash choices. Unsupported selections fall back to a supported value.
+R-027,main TC-204,[KC Input Format (PM 10/24)] Switching to a model that does not support the current resolution changes the resolution to one the new model supports.
+R-028,main TC-204,"[PM:2-2 note box (10/18); KC Input Format] Language offers English, 日本語, 中文, Deutsch, Français, Español and 한국어, defaulting to the current UI language."
+R-029,main TC-202,[KC Input Format] Applying a template also sets its model.
+R-036,main TC-206,"[KC AI Mini Drama, 2026-12-08 revision] Title and Outline are required for Continue. The Outline holds at most 4000 characters, shows N/4000, and provides no expand control."
+R-037,main TC-206,[PM:3-1] The Title takes at most 150 characters.
+R-038,main TC-206,"[PM:3-1 (10/29-2)] The trash icon clears the Outline; Ctrl+Z restores it, and Ctrl+Z undo covers both Title and Outline."
+R-039,main TC-206,[KC User Flow (#af551d977676)] Story Outline does not show the video duration.
+R-040,main TC-206,"[PM:3-3_Back to Previous] Right after generation, Previous on Story Outline shows 「Back to previous step?」 / 「Your content is saved automatically. You can find this project in My Projects at any time.」 / Cancel · Continue; Continue returns to Landing with the earlier input kept."
+R-041,main TC-206,[PM:3-3 (10/29-2)] The My Projects link in the Back to previous step? dialog opens My Projects on the Drama tab.
+R-042,main TC-206,[PM:3-3] A project reopened from My Projects shows no Previous button on Story Outline.
+R-043,main TC-207,"[PM:3-2_Continue to Cast; PM:0-1] Continue to Characters & Scenes is free and saves the current Title and Outline (saved to the cloud on the button, not while typing)."
+R-044,main TC-207,"[PM:3-2] After the checks pass, the transition 「Creating your Characters and Scenes...」 shows and the step indicator moves to Step 2."
+R-045,main TC-207,[PM: MyEdit AI Mini Drama 2026-12-17 review] Continue has no total character cap. At video generation and regeneration check capacity per scene for the selected model (Error Handle 48).
+R-046,main TC-207,[PM: MyEdit AI Mini Drama 2026-12-17 review] A Landing prompt explicitly naming six characters retains those roles in the generated Outline. Continue is not blocked by the total count.
+R-047,main TC-208,"[PM:3-2_Error Handling #3] An outline needing more than 90 seconds is blocked with 「Adjust Your Outline」 / 「Your story is too long. The longest drama is 90 seconds, so try shortening your outline.」 / Got it."
+R-048,main TC-207,"[PM:3-2_Error Handling #4] An outline needing a different supported duration is blocked with 「Adjust Your Outline」 / 「Your story needs about [60] seconds, but you selected [30] seconds. You can change the duration to [60] seconds or try shortening your outline.」 / Change to [60] seconds · Revise Outline; the outline is unchanged."
+R-049,main TC-207,"[PM:3-2_Error Handling #4 補充 (11/05)] 「Change to [N] seconds」 closes the dialog, applies that duration without clearing the outline and stays on Story Outline; the user clicks Continue again to proceed."
+R-050,main TC-208,"[PM:3-2_Error Handling #4-1 (11/05)] With 30s selected and a story needing about 15 seconds, the user sees 「Adjust Your Outline」 / 「Your story is too short. The shortest drama is 30 seconds, so try adding more to your outline.」 / Got it, with no duration option."
+R-051,main TC-208,[PM:3-2_Error Handling #6 (11/05)] An outline with no character is blocked with 「No Characters Found」 / 「We couldn't find any characters in your outline. Please add at least one character and try again.」 / Got it.
+R-052,main TC-207,[PM:3-2_Error Handling #2 (11/10 removed); KC #d2e90c275b9c] There is no separate 「Too Many Scenes」 check: too many or too few scenes fall under the length check.
+R-053,main TC-208,[PM:2-3_Error Handling #4 (11/06); KC #45] A system failure with no dedicated copy (e.g. on Continue to Characters & Scenes or Change to N seconds) keeps the current screen with 「Something went wrong」 / 「Please try again.」 / Got it.
+R-054,main TC-208,[PM:3-2_Error Handling #5 (10/29-3)] Leaving while characters and scenes are being created asks 「Do you want to leave the room?」 / 「Your characters and scenes are still being created. You can come back to this project from My Projects.」 / Cancel · Leave; the project can be reopened from My Projects.
+R-055,main TC-209,"[PM:4-1_View Characters (11/05)] The Characters tab is titled 「Choose characters for your story」 and lists the outline's characters by name, every card empty (「Pick one from the Character Library or create your own」 + Choose Character); nothing is auto-matched."
+R-056,main TC-211,[PM:4-1 (11/05)] A card with a character shows Change Character; Choose Character and Change Character open the Character Library popup.
+R-057,main TC-209,"[KC AI Mini Drama, 2026-12-08 revision] An unassigned role card shows its new empty-state heading and subheading, plus Choose Character. Role cards show the matching read-only Outline description."
+R-058,main TC-209,"[KC AI Mini Drama, 2026-12-08 revision] Character Library opens on All Characters and shows the selected role’s read-only Outline description."
+R-059,main TC-211,"[PM:4-2 (11/05, 11/13)] With a character chosen, the popup opens on All Characters scrolled to it, and the left panel shows 「Current character」 above the visual."
+R-060,main TC-209,"[PM:4-2] All Characters lists the user's own characters first, then presets; Preset Characters lists presets only; My Characters lists own characters only."
+R-061,"main TC-209, main TC-210","[PM:4-2] My Characters shows a first-time user an empty state with a Create Character card, and a user with own characters their characters plus a Create Character button."
+R-062,main TC-211,"[PM:4-2; KC 4-2 (10/29-2)] Clicking a card selects it; Confirm applies it to the card, Cancel and X discard the change; clicking outside does not close the popup."
+R-063,"main TC-211, main TC-214","[PM:4-2, 5-2 note boxes] Switching to Preset Characters (Preset Scenes) scrolls to the chosen item when it is a preset, else opens at the first row; My Characters (My Scenes) scrolls to it when it is user-made, else the first row."
+R-064,"main TC-211, main TC-214","[PM:4-5, 5-5 note boxes (10/29-4)] Every filter dropdown has an 「All」 option at the top, selected by default, meaning no filtering on that field."
+R-065,main TC-211,[PM:4-5_Filter Character (10/16)] Filter (no AI search) is offered only on All Characters and Preset Characters and returns preset characters only; no match shows 「No matching results」.
+R-066,main TC-212,"[PM:4-4_Create Character; KC 4-4 (11/13)] 「Create Character」 opens 「Create your character」 with 「Describe the character to create*」 (placeholder 「Describe the character's appearance, hairstyle, outfit, or expression.」), a 0/1000 counter, 「Reference image (0/1)」 and Character details Gender *, Ethnicity *, Age *."
+R-067,main TC-212,[KC Input Format] The description is required and takes at most 1000 characters.
+R-068,main TC-212,"[KC AI Mini Drama, 2026-12-08 revision] Gender and Ethnicity follow the applicable CMS AIDrama_Character labels and ordering. Age offers only Young Adult, Adult and Older Adult. All three are required and none offers Not specified."
+R-071,main TC-212,"[PM:4-4_Error Handling #2] A file that is not JPG, PNG or WebP is not uploaded: 「Unsupported File Format」 / 「The file was not uploaded due to unsupported file format. Supported file formats: JPG, PNG, WebP.」 / Got it; the reference area stays as it was."
+R-072,main TC-212,[PM:4-4_Error Handling #3] A file over 50 MB is not uploaded: 「File Size Too Large」 / 「The file was not uploaded because it exceeds the file size limit. Maximum file size: 50 MB.」 / Got it.
+R-073,main TC-212,[PM:4-4_Error Handling #4] An image over 16384 × 16384 is not uploaded: 「Unsupported Photo Resolution」 / 「The file was not uploaded because it exceeds the resolution limit. Maximum resolution: 16384 x 16384 pixels.」 / Got it.
+R-079,main TC-214,"[PM:5-1_View Scenes; KC 5-1 (11/13)] The Scenes tab lists the outline's scenes, every card empty (「AI will create your scene」 / 「Or pick one from the Scene Library to control the look.」 + Choose Scene, not emphasised); a chosen card shows Change Scene."
+R-081,main TC-214,[PM:5-3; KC 5-1] Scenes cannot be added or renamed.
+R-082,main TC-214,"[PM:5-2] The Scene Library popup has All Scenes / Preset Scenes / My Scenes with the same order, empty-state and Confirm / Cancel / X rules as characters (Create Scene card for a first-time user)."
+R-083,main TC-214,"[PM:5-5; KC 4-5/5-5] Scene Filter is on All Scenes and Preset Scenes only, with Space, Time, Weather, Season, Era; no match shows 「No matching results」."
+R-084,main TC-214,"[PM:5-4_Create Scene] Create your own scene opens 「Create your scene」 with 「Describe the scene to create*」 (placeholder 「Describe the scene's setting, environment, lighting, or atmosphere.」), a 0/1000 counter, 「Reference images (0/5)」 and Scene details Space, Time of Day, Weather, Season, Era."
+R-097,main TC-217,"[KC AI Mini Drama, 2026-12-08 revision] Storyboard cards show their order, planned final-video time range, image, Theme and Summary. The Story Preview player shows its actual playback time. Scene-length planning remains open in Q10."
+R-098,main TC-217,[KC 6-1] The first scene card is selected after generation and one card always stays selected.
+R-099,main TC-217,"[KC AI Mini Drama, 2026-12-08 revision] Story Preview plays the animatic with voice-over and supports fullscreen and mute. The explanation is 「Check how your story flows with storyboard images and narration. Your characters' motion and voices come to life when you generate the video.」 Playback selects the next scene card at each scene boundary."
+R-100,main TC-217,"[KC 6-1 (#1f86074ed03d)] The animatic holds each storyboard still until the next one, with no character motion or camera move."
+R-101,main TC-217,[PM:6-1 note box] Clicking a scene card selects it and highlights it.
+R-102,main TC-217,[KC 6-1 (10/29-2)] Clicking another scene during playback jumps to its start and keeps playing.
+R-103,main TC-217,[PM:6-3; KC 6-1] Storyboard Video Settings let the user change Model and Resolution (no Subtitles setting).
+R-104,main TC-217,"[KC 6-1] Scene cards cannot be added, deleted or reordered."
+R-106,main TC-217,[PM:6-3 (11/05); KC 6-1] Switching version switches every scene together; during playback the playhead stays on the same scene at its start in the new version and keeps the play / pause state.
+R-108,main TC-218,"[KC AI Mini Drama, 2026-12-08 revision] The Storyboard pencil opens the scene Edit popup with read-only Theme. Summary and Script each have counters, trash and expand controls. Script has a 2000-character limit. Expanded edits are written back via Confirm, and closing changed expanded text prompts for discard."
+R-109,main TC-218,[PM:6-2] Confirm saves and returns to Storyboard; Cancel and X leave without saving; clicking outside does not close it; edits in the popup add no version.
+R-110,main TC-218,"[PM:6-2 (10/18, 11/05)] Manual Summary / Script edits change neither the storyboard image nor the voice-over."
+R-111,main TC-218,"[PM:6-2] Edit with AI has the placeholder 「Describe what you'd like to change in this scene (e.g. Summary, Script)」 and tags 「+ Sync the summary and script」, 「+ Make the scene more emotional」, 「+ Add more dialogue」 that fill the box and stay editable."
+R-112,main TC-218,[PM: MyEdit AI Mini Drama 2026-12-17 review] Edit with AI Send is disabled when empty and accepts a click or Enter with text. The lower-left secondary hint inside the Storyboard input reads 「At least N credits per request」 without a credit icon.
+R-113,main TC-218,"[KC AI Mini Drama, 2026-12-08 revision] While Edit with AI runs, Summary and Script both show processing, both fields are read-only, and both expand controls and Regenerate photo are disabled. The results write back to their respective fields. Ctrl+Z can undo the edit; the storyboard image is unchanged."
+R-114,main TC-218,[PM:6-2 (11/18); PM:6-5] Edit with AI never shows Additional Generation Needed: extra content it needs is generated and charged directly.
+R-122,main TC-218,[PM:6-2] Confirm without regenerating is allowed; Regenerate photo is still enabled the next time the popup opens.
+R-124,main TC-218,[PM:6-2_Error Handling #1] X or Cancel after an edit shows 「Discard your changes?」 / 「Your changes to this scene will be lost. This cannot be undone.」 / Cancel · Discard; no edit closes directly.
+R-125,main TC-218,"[PM:6-2_Error Handling #2] Confirm while Regenerate photo is still enabled shows 「Refine Before Continuing?」 / 「You've made changes that may affect other scene content. Let AI refine the related content for consistency before continuing, or continue with your changes as they are.」 / Continue Anyway · Refine with AI; Refine with AI (charged) syncs and stays, Continue Anyway saves; not shown when in sync."
+R-206,main TC-218,[PM:0-1 (Step 3)] Manual Summary / Script edits saved with Confirm (Continue Anyway) charge no credits.
+R-140,"main TC-222, retest TC-222",[PM:6-4 (11/18)] Generate Video is disabled while any scene generates.
+R-141,"main TC-222, retest TC-222",[PM:6-4_Error Handling #1] Generate Video shows 「Ready to generate your video?」 / 「Your video will be generated using the current scenes and settings. Please review everything before continuing.」 / Cancel · Generate Video with its credits; Cancel stays on Storyboard unchanged.
+R-142,"main TC-222, retest TC-222","[PM:6-4_Error Handling #1 (11/13)] When extra visuals are needed the same dialog adds 「To keep your characters and scenes consistent, a few extra visuals will also be generated.」 and the extra credits to the button; no separate dialog."
+R-143,"main TC-222, retest TC-222","[PM:6-4; KC Step 4] Generate Video moves the step indicator to Video Production with 「Creating your drama video ...」, a simulated progress bar and percentage, built from the selected version and the Storyboard Video Settings."
+R-144,"main TC-222, retest TC-222",[PM:6-4_Error Handling #2] Leaving while the video is created asks 「Do you want to leave the room?」 / 「Your video is still being generated. You can come back to this project from My Projects.」 / Cancel · Leave.
+R-146,"main TC-223, retest TC-223","[PM:7-1; KC 7-1] The player has a progress bar, fullscreen and mute / unmute only; mute affects page playback only, never the export."
+R-147,"main TC-223, retest TC-223",[PM:7-1 note box] The elapsed and total time are shown next to the progress bar.
+R-148,"main TC-223, retest TC-223","[KC 7-1] The timeline has one clip per scene in story order, each with its own length; clicking a clip selects it and jumps to its start."
+R-149,"main TC-223, retest TC-223","[KC 7-1 (#fb67b87b7eaa)] Subtitles are on by default, can be switched off, and the setting applies to the export."
+R-151,"main TC-223, retest TC-223",[PM:7-1; PM:97; KC Output Format] Export Video downloads MyEdit_{project_name}.mp4; it waits for every clip but a failed clip does not block it.
+R-152,"main TC-223, retest TC-223","[PM:8-1; KC 8-1] Previous on Video Production returns to Storyboard keeping the videos, timeline and settings; Storyboard then shows Generate Video In New Project and Next, Next returning to the videos."
+R-153,"main TC-223, retest TC-223","[PM:8-1; PM:97 (10/29); KC #27ecd52ecd7d] Generate Video In New Project opens a new browser tab with a new project on Video Production showing progress, named {project_name}(N) with N counting up and no nested brackets (20261130 → 20261130(1) → 20261130(2))."
+R-154,"main TC-222, retest TC-222","[KC #42; PM:0-1] Before the first clips, a 4-second introduction video per character is generated (charged) without telling the user."
+R-155,"main TC-224, retest TC-224","[PM:7-2_Edit Video (10/19)] The clip pencil opens Edit Scene: Video Preview plays this clip with its own length, Theme read-only, Summary, Script, Edit with AI like Storyboard, and Regenerate video always enabled."
+R-156,"main TC-224, retest TC-224","[PM:7-1 note box] Hovering a clip's pencil shows a tooltip; Edit Scene is not a video editor: a clip cannot be trimmed, reordered or replaced there."
+R-157,"main TC-224, retest TC-224","[KC AI Mini Drama, 2026-12-08 revision] Regenerate video applies the new clip and synchronized Summary and Script. Cancel and X preserve completed regeneration, discarding only subsequent manual edits that have not been regenerated. If clip duration changes, the clip and overall duration update."
+R-158,"main TC-224, retest TC-224","[KC #0d4a6c26ccd4] Closing the page after Regenerate video without Confirm applies the new clip and synced text on reopening, without reopening Edit Scene."
+R-159,"main TC-224, retest TC-224","[KC AI Mini Drama, 2026-12-08 revision] Edit with AI on Video Production only edits text, without regenerating video or subtitles. It shows 「At least N credits per request」 without a credit icon and does not show Additional Generation Needed."
+R-203,"main TC-224, retest TC-224","[PM:7-2 (10/19)] In Video Production Edit Scene, sending Edit with AI after typing in Summary or Script shows the same 「Your Edits May Change」 reminder as on Storyboard."
+R-166,"main TC-226, retest TC-226",[PM: MyEdit AI Mini Drama 2026-12-17 review] Open in Editor opens a new Video Editor tab with individual main-track clips and editable subtitles. The original tab remains at Video Production.
+R-167,main TC-226,[PM:94] Other rooms (e.g. Video Merger) offer no Continue Editing for the drama result.
+R-168,"main TC-227, retest TC-227","[KC AI Mini Drama, 2026-12-08 revision] Before a Storyboard exists, Previous opens Story Outline directly. If a user selected at least one character or scene, a hint near Continue says 「Editing the outline may change the characters and scenes you've set.」 Continuing without Outline edits retains assignments."
+R-169,"main TC-227, retest TC-227","[KC 8-3 (11/05, 11/13, #68be88a57915)] Continuing after an edited outline resets every character and scene card to empty (own characters and scenes stay in My Characters / My Scenes); an unchanged outline keeps them; a Title-only edit keeps them and only updates the Title."
+R-170,"main TC-227, retest TC-227","[PM:8-2 (10/16); KC 8-2] Once a storyboard exists, Characters & Scenes is view-only (Change Character / Change Scene disabled) and Story Outline is read-only with no counter or clear icon, showing 「Your story outline might reflect changes made in later steps, so it may differ from the original version.」."
+R-171,"main TC-227, retest TC-227",[KC 8-2] Previous on Storyboard returns to Characters & Scenes and deletes nothing.
+R-201,"main TC-227, retest TC-227","[KC AI Mini Drama, 2026-12-08 revision] Before a Storyboard exists, Previous opens Story Outline directly. If the user has never selected any character or scene, the outline-editing hint is absent."
+R-202,"main TC-227, retest TC-227","[PM:8-2 note box] On the read-only Story Outline (storyboard exists), Previous goes back to Landing with the originally entered input kept, as in 3-3."
+R-172,main TC-228,"[PM:2-3_Error Handling #5 (11/23)] Clicking the Logo or a top menu while the top bar shows saving asks 「Do you want to leave the room?」 / 「Your latest changes are still being saved. If you leave now, they'll finish saving the next time you open this project on this device. Until then, they won't appear on other devices.」 / Cancel · Leave."
+R-173,main TC-229,"[KC #44 (#8dd45d8a3073)] When saving fails (cloud 100 % full, or the server keeps failing) the top-bar cloud shows the red cloud with a warning triangle and the hover text 「Couldn't save」."
+R-174,"main TC-230, retest TC-230",[KC Output Format 專案進度] The project saves automatically through Steps 1–4 and can be found again in My Projects.
+R-175,"main TC-206, main TC-222, main TC-230, main TC-231, retest TC-222, retest TC-230",[PM:9 MyProjects] A reopened project opens on the step where content was last generated; going back to an earlier step does not change it.
+R-176,main TC-231,"[PM:9] Hovering a project card shows a more menu with Rename and Delete, no Duplicate."
+R-177,main TC-231,"[PM:9; KC 9] Steps 1–2 show the default thumbnail without duration; Step 3 the first scene's storyboard image with duration; Step 4 the first frame of the first part with duration; version 1 by default, the newest after a regeneration."
+R-180,main TC-231,"[PM:9-1] Opening the same project in tab B after tab A sends tab A back to My Projects with 「Project opened in another tab」 / 「This project is now open in another tab. To prevent editing conflicts, we've returned this tab to My Projects.」 / Got it."
+R-181,main TC-231,"[KC derived-my-projects.md (observed, 11/27)] Delete removes the drama project from the Drama tab."
+R-183,"main TC-232, main TC-236","[PM:10] The full dialog shows every time, regardless of Don't show again; Cancel keeps the screen and input."
+R-184,main TC-235,"[PM:10; KC #44] With little space left but enough for the action (≤ 300 MB Free, ≤ 900 MB Creator / Audio Pro), the action shows 「Your cloud storage is almost full.」 with Continue and Upgrade (Manage for Studio Pro) and a Don't show again box; Continue generates and charges as usual."
+R-189,main TC-238,[KC Pricing 點數不足 (PM 10/24)] Not enough credits follows MyEdit's usual credit-shortage handling.
+R-190,main TC-238,"[KC Pricing 首次試用 (11/05)] There is no free trial, Generate Storyboard included."
+R-191,main TC-237,[KB: KP-040] The credit balance updates after a charge or refund without a reload.
+R-192,main TC-239,"[KC AI Mini Drama, 2026-12-08 revision] After all Step 4 videos succeed, the result email offers an Access Your AI Mini Drama control tied to the generated result. The project versus list destination remains unspecified for that exact control."
+R-194,main TC-239,[PM:95 (10/24)] Regenerate All Videos and Generate Video In New Project also send the email when done.
+R-197,"main TC-207, main TC-230, retest TC-230","[KB: KP-031, KP-068] A project's Title, Outline, chosen characters and scenes and versions are still there after a reload."
+R-198,"main TC-223, retest TC-223","[KB: KP-012, KP-014, KP-016, KP-070] The exported MP4 is a real MP4 whose content, aspect ratio and length match the preview and the chosen duration, with audio."
+R-199,"main TC-222, retest TC-222","[KB: KP-007, KP-008] The Video Production percentage starts at 0, never goes back and ends with the result or a failure."
+R-200,main TC-240,"[KB: KP-061, KP-062] With the UI in another language, the room shows no raw string keys."
+R-501,"main TC-201, retest TC-201",[DS: flow arrow 12405-53918-1 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12405-53918] Video Tools → Landing. Open the Mini Drama room.
+R-502,main TC-202,[DS: flow arrow 12410-10414-2 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12410-10414] Template detail → Landing. Apply the selected template and settings.
+R-504,main TC-206,[DS: flow arrow 12487-131672-4 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12487-131672] Outline → Previous confirmation. Ask before returning immediately after generation.
+R-505,main TC-206,[DS: flow arrow 12487-131672-5 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12487-131672] Confirmation → Cancel. Stay on Outline.
+R-506,main TC-206,[DS: flow arrow 12487-131672-6 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12487-131672] Confirmation → Continue. Restore the Landing prompt and settings.
+R-507,main TC-207,[DS: flow arrow 12437-106384-7 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12437-106384] Outline → Characters & Scenes. Load role and scene assignment.
+R-509,"main TC-222, retest TC-222",[DS: flow arrow 12640-18066-9 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12640-18066] Storyboard → Video confirmation. Show the current estimate.
+R-510,"main TC-222, retest TC-222",[DS: flow arrow 12713-68417-10 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12713-68417] Video confirmation → Cancel. Stay on Storyboard without generation.
+R-511,"main TC-222, retest TC-222",[DS: flow arrow 12640-18066-11 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12640-18066] Video confirmation → Video Production. Start the video job.
+R-512,"main TC-223, retest TC-223",[DS: flow arrow 12664-18368-12 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12664-18368] Video Production → Storyboard. Keep generated videos and settings on Previous.
+R-513,"main TC-223, retest TC-223",[DS: flow arrow 12665-37740-13 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12665-37740] Storyboard → Video Production via Next. Restore the same timeline and videos.
+R-514,"main TC-223, retest TC-223",[DS: flow arrow 12827-30994-14 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12827-30994] Storyboard → child Video Production. Open a new project in a new tab.
+R-515,"main TC-227, retest TC-227",[DS: flow arrow 12718-73103-15 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12718-73103] Storyboard → Characters & Scenes. Keep the storyboard and assignments.
+R-516,main TC-227,[DS: flow arrow 12718-82471-16 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12718-82471] Characters & Scenes → locked Outline. Return to the retained Outline after Storyboard.
+R-517,"main TC-227, retest TC-227",[DS: flow arrow 15793-13138-17 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15793-13138] Characters & Scenes → editable Outline. Before Storyboard return directly without confirmation.
+R-518,"main TC-227, retest TC-227",[DS: flow arrow 14905-11525-18 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14905-11525] Unchanged Outline → Characters & Scenes. Keep previous selections.
+R-519,"main TC-227, retest TC-227",[DS: flow arrow 14905-11525-19 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14905-11525] Changed Outline → Characters & Scenes. Reset assignments without deleting owned assets.
+R-520,"main TC-226, retest TC-226",[DS: flow arrow 12437-78010-20 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12437-78010] Video Production → Video Editor. Open separate clips and editable subtitles in a new tab.
+R-521,"main TC-230, retest TC-230",[DS: flow arrow 12484-6196-21 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12484-6196] My Projects → last generated stage. Restore saved state for each generated stage.
+R-301,"main TC-201, retest TC-201",[Casebook: TC-ME-MINIDRAMA-01-ENTRY-AND-AVAILABILITY] Journey checks for Entry and availability.
+R-342,main TC-242,[Casebook: TC-ME-MINIDRAMA-01-ENTRY-AND-AVAILABILITY-MOBILE] Journey checks for Entry and availability.
+R-302,main TC-202,[Casebook: TC-ME-MINIDRAMA-02-LANDING-TEMPLATES-AND-PROMPT-1] Journey checks for Landing: templates and prompt.
+R-303,main TC-203,[Casebook: TC-ME-MINIDRAMA-03-LANDING-TEMPLATES-AND-PROMPT-2] Journey checks for Landing: templates and prompt.
+R-304,main TC-204,[Casebook: TC-ME-MINIDRAMA-04-LANDING-VIDEO-SETTINGS] Journey checks for Landing: video settings.
+R-306,main TC-206,[Casebook: TC-ME-MINIDRAMA-06-STORY-OUTLINE] Journey checks for Story Outline.
+R-307,main TC-207,[Casebook: TC-ME-MINIDRAMA-07-CONTINUE-TO-CHARACTERS-AND-SCENES-1] Journey checks for Continue to Characters & Scenes.
+R-308,main TC-208,[Casebook: TC-ME-MINIDRAMA-08-CONTINUE-TO-CHARACTERS-AND-SCENES-2] Journey checks for Continue to Characters & Scenes.
+R-309,main TC-209,[Casebook: TC-ME-MINIDRAMA-09-CHARACTERS-1] Journey checks for Characters.
+R-310,main TC-210,[Casebook: TC-ME-MINIDRAMA-10-CHARACTERS-2] Journey checks for Characters.
+R-311,main TC-211,[Casebook: TC-ME-MINIDRAMA-11-CHARACTERS-3] Journey checks for Characters.
+R-312,main TC-212,[Casebook: TC-ME-MINIDRAMA-12-CREATE-CHARACTER-1] Journey checks for Create Character.
+R-314,main TC-214,[Casebook: TC-ME-MINIDRAMA-14-SCENES-AND-CREATE-SCENE-1] Journey checks for Scenes and Create Scene.
+R-317,main TC-217,[Casebook: TC-ME-MINIDRAMA-17-STORYBOARD-OVERVIEW-AND-STORY-PREVIEW] Journey checks for Storyboard overview and Story Preview.
+R-318,main TC-218,[Casebook: TC-ME-MINIDRAMA-18-EDIT-SCENE-POPUP-STORYBOARD-1] Journey checks for Edit scene popup (Storyboard).
+R-322,"main TC-222, retest TC-222",[Casebook: TC-ME-MINIDRAMA-22-GENERATE-VIDEO] Journey checks for Generate Video.
+R-323,"main TC-223, retest TC-223",[Casebook: TC-ME-MINIDRAMA-23-VIDEO-PRODUCTION] Journey checks for Video Production.
+R-324,"main TC-224, retest TC-224",[Casebook: TC-ME-MINIDRAMA-24-EDIT-SCENE-AND-REGENERATE-ALL-VIDEOS-1] Journey checks for Edit Scene and Regenerate All Videos.
+R-326,"main TC-226, retest TC-226",[Casebook: TC-ME-MINIDRAMA-26-OPEN-IN-EDITOR] Journey checks for Open in Editor.
+R-327,"main TC-227, retest TC-227",[Casebook: TC-ME-MINIDRAMA-27-NAVIGATION-BETWEEN-STEPS] Journey checks for Navigation between steps.
+R-328,main TC-228,[Casebook: TC-ME-MINIDRAMA-28-SAVING-AND-LEAVING-1] Journey checks for Saving and leaving.
+R-329,main TC-229,[Casebook: TC-ME-MINIDRAMA-29-SAVING-AND-LEAVING-2] Journey checks for Saving and leaving.
+R-330,"main TC-230, retest TC-230",[Casebook: TC-ME-MINIDRAMA-30-SAVING-AND-LEAVING-3] Journey checks for Saving and leaving.
+R-341,main TC-241,[Casebook: TC-ME-MINIDRAMA-41-STORYBOARD-PARTIAL-FAILURE-REOPEN] Journey checks for Storyboard partial failure and reopen.
+R-331,main TC-231,[Casebook: TC-ME-MINIDRAMA-31-MY-PROJECTS] Journey checks for My Projects.
+R-332,main TC-232,[Casebook: TC-ME-MINIDRAMA-32-CLOUD-STORAGE-1] Journey checks for Cloud storage.
+R-333,main TC-233,[Casebook: TC-ME-MINIDRAMA-33-CLOUD-STORAGE-2] Journey checks for Cloud storage.
+R-335,main TC-235,[Casebook: TC-ME-MINIDRAMA-35-CLOUD-STORAGE-4] Journey checks for Cloud storage.
+R-336,main TC-236,[Casebook: TC-ME-MINIDRAMA-36-CLOUD-STORAGE-5] Journey checks for Cloud storage.
+R-337,main TC-237,[Casebook: TC-ME-MINIDRAMA-37-CREDITS-1] Journey checks for Credits.
+R-338,main TC-238,[Casebook: TC-ME-MINIDRAMA-38-CREDITS-2] Journey checks for Credits.
+R-339,main TC-239,[Casebook: TC-ME-MINIDRAMA-39-NOTIFICATION-EMAIL] Journey checks for Notification email.
+R-340,main TC-240,[Casebook: TC-ME-MINIDRAMA-40-PRODUCT-RULES] Journey checks for Product rules.
+R-401,"main TC-301, main TC-302, main TC-303, main TC-304, main TC-305",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=16045-11] Per-scene reference limits
+R-402,"main TC-306, main TC-307",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13422] Video Settings parity
+R-403,"main TC-308, main TC-309",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13149] Project naming
+R-404,"main TC-310, main TC-311, main TC-312",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15968-18448] Leaving and unsaved changes
+R-406,"main TC-313, main TC-314",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12484-6196] Loading projects
+R-407,"main TC-315, main TC-316, main TC-317",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12758-82995] Preview and thumbnail fit
+R-408,"main TC-318, main TC-319",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15974-13580] Subtitle position
+R-409,main TC-320,[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12948-135553] Launcher and Agent
+R-410,"main TC-321, main TC-322",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11355] Character and scene controls
+R-412,main TC-323,[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12640-18049] Storyboard controls
+R-413,"main TC-324, main TC-325, main TC-326",[Review https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=64-1808] Prompt height
+R-414,main TC-327,[Review https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=64-1805] Prompt width and motion
+R-415,"main TC-328, main TC-329",[Review https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=1078-274379] Video Production RWD

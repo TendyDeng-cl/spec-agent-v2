@@ -1,0 +1,1672 @@
+[
+  {
+    "ID": "TC-023",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ],
+      "4": [
+        4,
+        4
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC023-E1",
+        "text": "[TC-023] Step 2: 「Crafting your Story Outline ...」 shows"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC023-E2",
+        "text": "[TC-023] Step 3: Story Outline shows a Title and an Outline"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC023-E3",
+        "text": "[TC-023] Step 2: before Outline generation completes the temporary name is the creation date YYYYMMDD with the next -1, -2 suffix only on collision"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC023-E4",
+        "text": "[TC-023] Steps 3–4: the top bar and My Projects show the generated Title with the next available -1, -2 suffix only on collision"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC023-E5",
+        "text": "[TC-023] Step 2: the Outline progress messages are Reading your idea…, Shaping the plot and key moments…, Introducing your characters…, Setting the scenes…, Fitting the story to your video length… in order\nStep 2: they loop if generation lasts through the sequence and stop when generation finishes"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-024",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC024-E1",
+        "text": "[TC-024] Step 2: the three projects are named {Title}, {Title}-1 and {Title}-2 in creation order"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-025",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC025-E1",
+        "text": "[TC-025] The user stays on Landing"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC025-E2",
+        "text": "[TC-025] 「Request Not Supported」 / 「We detected that your prompt includes a request that isn't supported yet. Please revise or remove it from your prompt.」 / Got it shows"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC025-E3",
+        "text": "[TC-025] No project is created"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-026",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        3
+      ],
+      "3": [
+        4,
+        4
+      ],
+      "4": [
+        5,
+        5
+      ],
+      "5": [
+        6,
+        7
+      ],
+      "6": [
+        8,
+        8
+      ],
+      "7": [
+        9,
+        9
+      ],
+      "8": [
+        10,
+        11
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC026-E1",
+        "text": "[TC-026] Steps 2–3: Landing shows 「Request Not Supported」 for the unsupported ratio and resolution"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC026-E2",
+        "text": "[TC-026] Step 4: the dialog closes and the prompt is kept"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC026-E3",
+        "text": "[TC-026] Steps 10–11: no project is created"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC026-E4",
+        "text": "[TC-026] Steps 2–3: no project is created by the ratio and resolution attempt"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC026-E5",
+        "text": "[TC-026] Steps 6–7: Landing shows 「Request Not Supported」 for the next-episode request"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC026-E6",
+        "text": "[TC-026] Steps 6–7: no project is created by the next-episode attempt"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC026-E7",
+        "text": "[TC-026] Steps 10–11: Landing shows 「Request Not Supported」 for the unsupported model"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-027",
+    "mapping": {
+      "1": [
+        1,
+        2
+      ],
+      "2": [
+        3,
+        4
+      ],
+      "3": [
+        5,
+        5
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC027-E1",
+        "text": "[TC-027] Steps 3–4: the user stays on Landing"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC027-E2",
+        "text": "[TC-027] Steps 3–4: 「Unable to Create Your Story Outline」 / 「Something went wrong while creating your story outline. Please try again.」 / Got it shows"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC027-E3",
+        "text": "[TC-027] Step 5: the prompt is kept"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-028",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC028-E1",
+        "text": "[TC-028] Step 1: 「Do you want to leave the room?」 / 「Your story outline is still being created. If you leave now, your project may not be saved.」 / Cancel · Leave shows"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC028-E2",
+        "text": "[TC-028] Step 2: the loading screen stays"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC028-E3",
+        "text": "[TC-028] Step 3: the page goes to Home"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-177",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC177-E1",
+        "text": "[TC-177] The dropped JPG is shown as the sole reference image."
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-059",
+    "mapping": {
+      "1": [
+        1,
+        4
+      ],
+      "2": [
+        5,
+        5
+      ],
+      "3": [
+        6,
+        6
+      ],
+      "4": [
+        7,
+        8
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC059-E1",
+        "text": "[TC-059] Step 5: the window closes and the popup switches to My Characters"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC059-E2",
+        "text": "[TC-059] Step 6: the first card reads 「Generating character...」 and cannot be selected"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC059-E3",
+        "text": "[TC-059] Step 6: Create Character is disabled"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC059-E4",
+        "text": "[TC-059] Steps 7–8: the new character is selected for the original target card"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC059-E5",
+        "text": "[TC-059] Steps 7–8: the credits charged equal the price shown"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC059-E6",
+        "text": "[TC-059] Steps 7–8: the generated character is an orange cat rather than a human with cat ears"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC059-E7",
+        "text": "[TC-059] Step 5: the submitted ORANGE CAT prompt does not show a species-not-supported message"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-060",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ],
+      "4": [
+        4,
+        4
+      ],
+      "5": [
+        5,
+        6
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC060-E1",
+        "text": "[TC-060] Step 1: the popup stays on All Characters with the generating card first"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC060-E2",
+        "text": "[TC-060] Step 3: the generating card is still shown in My Characters"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC060-E3",
+        "text": "[TC-060] Step 4: the new character is not auto-selected"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC060-E4",
+        "text": "[TC-060] Steps 5–6: the generating card is still first"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-061",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC061-E1",
+        "text": "[TC-061] The user can go on (generation in progress does not block other actions)"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-062",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC062-E1",
+        "text": "[TC-062] 「Unable to Create This Character」 / 「We detected that this character may resemble a celebrity. Please update the reference image or description before generating.」 / Got it shows"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC062-E2",
+        "text": "[TC-062] The window stays open with every input"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC062-E3",
+        "text": "[TC-062] No credits are charged"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-063",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC063-E1",
+        "text": "[TC-063] 「Unable to Create This Character」 / 「We couldn't complete the generation because the submitted content may violate our Terms of Service. The credits have been refunded. Revise your input and try again.」 / Got it shows"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC063-E2",
+        "text": "[TC-063] The generating card is removed from My Characters"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC063-E3",
+        "text": "[TC-063] The credits are refunded"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC063-E4",
+        "text": "[TC-063] The create window does not reopen"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-178",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC178-E1",
+        "text": "[TC-178] Step 1: the four dropped images are added."
+      },
+      {
+        "id": "ME-MINIDRAMA-TC178-E2",
+        "text": "[TC-178] Step 2: no more than five images are retained."
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-160",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC160-E1",
+        "text": "[TC-160] Step 1: Generate is not available"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC160-E2",
+        "text": "[TC-160] Step 2: the field holds 1000 and the counter reads 1000/1000"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC160-E3",
+        "text": "[TC-160] Step 3: Generate is not available again"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-069",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        4
+      ],
+      "3": [
+        5,
+        6
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC069-E1",
+        "text": "[TC-069] Steps 5–6: the valid JPG is in the reference image selection"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC069-E2",
+        "text": "[TC-069] Steps 5–6: the three invalid files are absent from the reference image selection"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC069-E3",
+        "text": "[TC-069] Steps 2–4: the GIF produces 「Unsupported File Format」 with the list JPG, PNG, WebP and Got it"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC069-E4",
+        "text": "[TC-069] Steps 2–4: the over-limit PNG produces 「File Size Too Large」 and the 50 MB limit"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC069-E5",
+        "text": "[TC-069] Steps 2–4: the over-width PNG produces 「Unsupported Photo Resolution」 and the 16384 x 16384 limit"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-070",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC070-E1",
+        "text": "[TC-070] Step 1: the window closes and My Scenes shows 「Generating your scene...」 first, not selectable"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC070-E2",
+        "text": "[TC-070] Step 1: Create your own scene is disabled"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC070-E3",
+        "text": "[TC-070] Step 2: the new scene is selected"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-161",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ],
+      "4": [
+        4,
+        4
+      ],
+      "5": [
+        5,
+        5
+      ],
+      "6": [
+        6,
+        6
+      ],
+      "7": [
+        7,
+        7
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC161-E1",
+        "text": "[TC-161] Step 2: the generating card is still under My Scenes"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC161-E2",
+        "text": "[TC-161] Step 4: the generating card is still under My Scenes"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC161-E3",
+        "text": "[TC-161] Step 7: the second scene is in My Scenes but not selected"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-071",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC071-E1",
+        "text": "[TC-071] No celebrity dialog: generation starts (only moderation after generation may stop it)"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-072",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC072-E1",
+        "text": "[TC-072] 「Unable to Create This Scene」 / 「We couldn't complete the generation because the submitted content may violate our Terms of Service. The credits have been refunded. Revise your input and try again.」 / Got it"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC072-E2",
+        "text": "[TC-072] The card is removed, credits refunded"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC072-E3",
+        "text": "[TC-072] Create your own scene is enabled again"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-073",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC073-E1",
+        "text": "[TC-073] Steps 1–2: Generate Storyboard is disabled and the inline red hint 「Complete all character cards to continue」 is visible on each tab"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-074",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC074-E1",
+        "text": "[TC-074] Step 2: 「Creating your Storyboard ...」 shows and the step indicator moves to Storyboard"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC074-E2",
+        "text": "[TC-074] Step 2: no extra confirmation for the scene images (unless Additional Generation Needed applies)"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC074-E3",
+        "text": "[TC-074] Step 3: each scene card has an environment image and they are in My Scenes"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC074-E4",
+        "text": "[TC-074] Step 3: the credits charged equal the price shown"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC074-E5",
+        "text": "[TC-074] Step 3: no extra costume photos show in My Characters or on the character cards"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC074-E6",
+        "text": "[TC-074] Step 2: progress text uses the six Storyboard strings in the current spec, restarting from the first if the job lasts through the sequence"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-075",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC075-E1",
+        "text": "[TC-075] Step 1: 「Additional Generation Needed」 appears for the specified preverified fixture"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC075-E2",
+        "text": "[TC-075] Step 2: Cancel stays on Characters & Scenes and the Demo ledger shows no debit"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-076",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC076-E1",
+        "text": "[TC-076] Step 2: 「Do you want to leave the room?」 / 「Your storyboard is still being created. You can come back to this project from My Projects.」 / Cancel · Leave"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC076-E2",
+        "text": "[TC-076] Step 3: the loading screen stays"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-093",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC093-E1",
+        "text": "[TC-093] Step 1: 「Your Edits May Change」 / 「You've typed changes in the [Script]. If Edit with AI rewrites it, your typed text may be replaced with the AI's version. Do you want to continue?」 / Cancel · Continue"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC093-E2",
+        "text": "[TC-093] Step 2: the typed Script stays and nothing runs"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC093-E3",
+        "text": "[TC-093] Step 3: Edit with AI runs"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-094",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC094-E1",
+        "text": "[TC-094] Step 2: the request runs without a 「Can’t Add Characters」 prompt"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC094-E2",
+        "text": "[TC-094] Step 2: the scene text is rewritten"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC094-E3",
+        "text": "[TC-094] Step 3: the project character roster remains unchanged"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-095",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC095-E1",
+        "text": "[TC-095] 「Restore Not Supported」 / 「We detected that your request asks to restore a previous version, which isn't supported at this step. Please revise or remove it from your request.」 / Got it"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC095-E2",
+        "text": "[TC-095] Nothing changes and the instruction stays"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-096",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC096-E1",
+        "text": "[TC-096] Step 2: 「Invalid request」 and 「We couldn't apply that change. Try describing it differently.」 show inline"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC096-E2",
+        "text": "[TC-096] Step 2: Theme, Summary and Script are unchanged"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC096-E3",
+        "text": "[TC-096] Step 3: Send becomes enabled and the Demo ledger records the attributable refund"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-097",
+    "mapping": {
+      "1": [
+        1,
+        2
+      ],
+      "2": [
+        3,
+        6
+      ],
+      "3": [
+        7,
+        8
+      ],
+      "4": [
+        9,
+        10
+      ],
+      "5": [
+        11,
+        12
+      ],
+      "6": [
+        13,
+        15
+      ],
+      "7": [
+        16,
+        20
+      ],
+      "8": [
+        21,
+        23
+      ],
+      "9": [
+        24,
+        25
+      ],
+      "10": [
+        26,
+        27
+      ],
+      "11": [
+        28,
+        29
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC097-E1",
+        "text": "[TC-097] Steps 3–6: the preview shows 「Generating your image...」"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E2",
+        "text": "[TC-097] Steps 3–6: Confirm, Cancel, X, Regenerate photo and send are disabled"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E3",
+        "text": "[TC-097] Steps 3–6: Summary and Script cannot be typed in"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E4",
+        "text": "[TC-097] Steps 3–6: the Edit with AI box takes text"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E5",
+        "text": "[TC-097] Steps 7–8: no 「Refine Before Continuing?」 reminder: the popup closes and card 2 shows the new theme, summary and image"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E6",
+        "text": "[TC-097] Steps 9–10: every scene has a new voice-over"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E7",
+        "text": "[TC-097] Steps 9–10: other scenes' text and images are unchanged"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E8",
+        "text": "[TC-097] Steps 9–10: no new version"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E9",
+        "text": "[TC-097] The credits charged equal the price shown"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E10",
+        "text": "[TC-097] Steps 3–6: Summary and Script can each be expanded for reading while Regenerate photo runs\nSteps 3–6: neither expanded field is editable"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E11",
+        "text": "[TC-097] Steps 11–12: reopening after Confirm shows Regenerate photo disabled\nSteps 11–12: manually editing the text enables it"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E12",
+        "text": "[TC-097] Steps 13–15: Cancel preserves the applied image and synchronized text and discards the subsequent manual draft"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E13",
+        "text": "[TC-097] Steps 16–20: X preserves the applied image and synchronized text and discards the subsequent manual draft"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E14",
+        "text": "[TC-097] Steps 21–25: Cancel before Confirm preserves the newly regenerated image"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E15",
+        "text": "[TC-097] Steps 21–25: Cancel before Confirm preserves the synchronized Summary and Script"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E16",
+        "text": "[TC-097] Steps 26–29: X before Confirm preserves the newly regenerated image"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC097-E17",
+        "text": "[TC-097] Steps 26–29: X before Confirm preserves the synchronized Summary and Script"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-098",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC098-E1",
+        "text": "[TC-098] 「Generation Unsuccessful」 / 「We couldn't complete the generation because the submitted content may violate our Terms of Service. The credits have been refunded. Revise your input and try again.」 / Got it"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC098-E2",
+        "text": "[TC-098] The previous image stays"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC098-E3",
+        "text": "[TC-098] Confirm, Cancel and Regenerate photo are enabled again"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC098-E4",
+        "text": "[TC-098] The credits are refunded"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-099",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC099-E1",
+        "text": "[TC-099] Step 1: Regenerate photo is disabled"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC099-E2",
+        "text": "[TC-099] Step 2: Regenerate photo is still enabled (only its voice-over was regenerated)"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-100",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ],
+      "4": [
+        4,
+        4
+      ],
+      "5": [
+        5,
+        5
+      ],
+      "6": [
+        6,
+        6
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC100-E1",
+        "text": "[TC-100] Step 2: 「Regenerate Storyboard?」 opens (enabled without changes)"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC100-E2",
+        "text": "[TC-100] Step 3: message 「Selected parts (theme, summary, script, story preview image and voice-over) will be regenerated based on your latest changes. To keep voices consistent, the voice-over for all parts will also be regenerated, so every part gets a new version. Unselected parts keep their current content and image, only the voice-over changes. You can switch the whole storyboard back to a previous version later.」"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC100-E3",
+        "text": "[TC-100] Step 3: Select all ticked, 「N of N selected」, 「Regenerate N parts」"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC100-E4",
+        "text": "[TC-100] Step 5: the button is disabled"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC100-E5",
+        "text": "[TC-100] Step 5: nothing changes and nothing is charged"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC100-E6",
+        "text": "[TC-100] Step 4: 「Regenerate N parts」 and its credits change with each tick and stay above zero with one part ticked"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC100-E7",
+        "text": "[TC-100] Step 6: nothing changes and nothing is charged"
+      }
+    ],
+    "additional": [
+      "Step 1: the outer Regenerate Storyboard button shows no credit amount",
+      "Step 3: the selected regeneration cost appears on the confirmation CTA"
+    ]
+  },
+  {
+    "ID": "TC-101",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ],
+      "4": [
+        4,
+        4
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC101-E1",
+        "text": "[TC-101] Step 3: every card shows generating"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC101-E2",
+        "text": "[TC-101] Step 3: Regenerate Storyboard, Generate Video and playback are disabled"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC101-E3",
+        "text": "[TC-101] Step 3: Rename works"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC101-E4",
+        "text": "[TC-101] Step 4: scene 1 has new text and image"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC101-E5",
+        "text": "[TC-101] Step 4: other scenes keep text and images but have new voice-over"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC101-E6",
+        "text": "[TC-101] Step 4: the version selector shows Version 2, selected"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC101-E7",
+        "text": "[TC-101] The credits charged equal the price shown, also with no change made"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-102",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        3
+      ],
+      "3": [
+        4,
+        4
+      ],
+      "4": [
+        5,
+        5
+      ],
+      "5": [
+        6,
+        6
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC102-E1",
+        "text": "[TC-102] 「Regeneration Incomplete」 / 「One or more parts couldn't be regenerated. The credits for those parts have been refunded. Please revise the content and try again.」 / Got it"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC102-E2",
+        "text": "[TC-102] Step 4: successfully regenerated scenes show the new version"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC102-E3",
+        "text": "[TC-102] Step 4: scene 2 keeps the previous version and shows the failed state"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC102-E4",
+        "text": "[TC-102] Step 5: Regenerate photo is enabled in scene 2's Edit popup"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC102-E5",
+        "text": "[TC-102] Step 6: the Demo ledger records the refund attributable to failed scene 2"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC102-E6",
+        "text": "[TC-102] The Demo ledger records the refund attributable to failed scene 2"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-103",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        3
+      ],
+      "3": [
+        4,
+        4
+      ],
+      "4": [
+        5,
+        5
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC103-E1",
+        "text": "[TC-103] Steps 2–3: 「Do you want to leave the room?」 / 「Your storyboard is still being regenerated. You can come back to this project from My Projects.」 / Cancel · Leave"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC103-E2",
+        "text": "[TC-103] Step 4: the same regeneration completes on the server while the project room remains closed"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC103-E3",
+        "text": "[TC-103] Step 5: the regenerated version is present when the same project reopens"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-108",
+    "mapping": {
+      "1": [
+        1,
+        2
+      ],
+      "2": [
+        3,
+        4
+      ],
+      "3": [
+        5,
+        6
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC108-E1",
+        "text": "[TC-108] Steps 3–4: 「Additional Generation Needed」 / 「To keep your characters and scenes consistent across your story, some extra content needs to be generated. This will cost additional credits.」 / Cancel · Generate ⓒ N (no X, no continue-without option)"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC108-E2",
+        "text": "[TC-108] Steps 5–6: nothing runs, no credits, Summary / Script back to before the click"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-109",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC109-E1",
+        "text": "[TC-109] The regeneration runs"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC109-E2",
+        "text": "[TC-109] Credits charged = the button price + N"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-164",
+    "mapping": {
+      "1": [
+        1,
+        2
+      ],
+      "2": [
+        3,
+        3
+      ],
+      "3": [
+        4,
+        4
+      ],
+      "4": [
+        5,
+        5
+      ],
+      "5": [
+        6,
+        6
+      ],
+      "6": [
+        7,
+        7
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC164-E1",
+        "text": "[TC-164] Steps 1–2: Regenerate video shows 「Additional Generation Needed」 with Cancel and the quoted surcharge"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC164-E2",
+        "text": "[TC-164] Step 3: cancelling Regenerate video starts no job and charges nothing"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC164-E3",
+        "text": "[TC-164] Step 4: Regenerate All Videos shows 「Additional Generation Needed」 with Cancel and the quoted surcharge"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC164-E4",
+        "text": "[TC-164] Step 5: cancelling Regenerate All Videos starts no job and charges nothing"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC164-E5",
+        "text": "[TC-164] Step 6: Regenerate Storyboard shows 「Additional Generation Needed」 with Cancel and the quoted surcharge"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC164-E6",
+        "text": "[TC-164] Step 7: cancelling Regenerate Storyboard starts no job and charges nothing"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-124",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC124-E1",
+        "text": "[TC-124] Step 2: 「Regenerate All Videos?」 / 「Selected parts (theme, summary, script and video) will be regenerated based on your latest changes, including text you typed yourself, to keep the story consistent. Unselected parts will remain exactly as they are. Each regeneration creates a new version for the selected part, so you can always switch back to a previous version later.」 with Select all, checkboxes and 「Regenerate N Parts」"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC124-E2",
+        "text": "[TC-124] Step 3: nothing changes"
+      }
+    ],
+    "additional": [
+      "Step 1: the outer Regenerate All Videos button shows no credit amount",
+      "Step 2: the selected regeneration cost appears on the confirmation CTA"
+    ]
+  },
+  {
+    "ID": "TC-125",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ],
+      "4": [
+        4,
+        4
+      ],
+      "5": [
+        5,
+        5
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC125-E1",
+        "text": "[TC-125] Step 1: no second confirmation"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC125-E2",
+        "text": "[TC-125] Step 1: clips 1 and 2 show generating cards"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC125-E3",
+        "text": "[TC-125] Step 2: disabled with 「Some scenes are still generating. Switch them all to an earlier version to preview.」 / 「… to export.」"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC125-E4",
+        "text": "[TC-125] Step 3: player and Export are enabled again"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC125-E5",
+        "text": "[TC-125] Step 4: Edit is not available"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC125-E6",
+        "text": "[TC-125] Step 5: they stay on version 1 (my choice)"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC125-E7",
+        "text": "[TC-125] Step 5: version 2 is in each selector"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC125-E8",
+        "text": "[TC-125] Steps 2–4: Regenerate All Videos stays disabled, also after clips 1 and 2 are switched back"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-163",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC163-E1",
+        "text": "[TC-163] Step 1: no clip has a version selector"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC163-E2",
+        "text": "[TC-163] Step 3: clip 1 has a version selector with the new version selected"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC163-E3",
+        "text": "[TC-163] Step 3: the other clips still have no selector"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-126",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ],
+      "4": [
+        4,
+        4
+      ],
+      "5": [
+        5,
+        6
+      ],
+      "6": [
+        7,
+        9
+      ],
+      "7": [
+        10,
+        10
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC126-E1",
+        "text": "[TC-126] Step 2: the first failure shows 「Unable to regenerate Scene 2」 with the refund message and Got it"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC126-E2",
+        "text": "[TC-126] Step 3: all other selected clips finish successfully"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC126-E3",
+        "text": "[TC-126] Step 3: clip 2 has exactly one new selected failed version that retains the previous video\nStep 3: the old version remains separately selectable"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC126-E4",
+        "text": "[TC-126] Step 4: only successful clips are charged and the ledger records the clip 2 refund"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC126-E5",
+        "text": "[TC-126] Step 3: the failed clip has a Retry control after dismissing the first-failure dialog"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC126-E6",
+        "text": "[TC-126] Steps 5–9: successful Retry replaces the failed version’s video in its existing version slot without increasing the version count"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC126-E7",
+        "text": "[TC-126] Steps 5–10: the original successful version is still separately selectable and plays the same video as before Retry"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-127",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC127-E1",
+        "text": "[TC-127] 「Do you want to leave the room?」 / 「Your videos are still being regenerated. You can come back to this project from My Projects.」 / Cancel · Leave"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-179",
+    "mapping": {
+      "1": [
+        1,
+        3
+      ],
+      "2": [
+        4,
+        4
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC179-E1",
+        "text": "[TC-179] Steps 1–3: the already-open list on B retains its prior status until a list reload."
+      },
+      {
+        "id": "ME-MINIDRAMA-TC179-E2",
+        "text": "[TC-179] Step 4: the refreshed card reflects A’s completed state and no longer displays the unfinished labels."
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-145",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        3
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC145-E1",
+        "text": "[TC-145] Step 1: the full-storage dialog shows before 「Ready to generate your video?」"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC145-E2",
+        "text": "[TC-145] Steps 2–3: the other version is selected and Story Preview plays"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-166",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        4
+      ],
+      "3": [
+        5,
+        7
+      ],
+      "4": [
+        8,
+        10
+      ],
+      "5": [
+        11,
+        12
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC166-E1",
+        "text": "[TC-166] Steps 1–12: 「You've reached your cloud storage limit.」 with Cancel · Upgrade each time"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC166-E2",
+        "text": "[TC-166] Steps 1–12: nothing generates and nothing is charged"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC166-E3",
+        "text": "[TC-166] Steps 5–7: no new project or tab is created"
+      }
+    ],
+    "additional": []
+  },
+  {
+    "ID": "TC-146",
+    "mapping": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        2,
+        2
+      ],
+      "3": [
+        3,
+        3
+      ]
+    },
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC146-E1",
+        "text": "[TC-146] Step 1: the MP4 downloads without a storage dialog"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC146-E2",
+        "text": "[TC-146] Step 2: full capacity blocks saving a new Video Editor project from Open in Editor"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC146-E3",
+        "text": "[TC-146] Step 3: no new Video Editor project is present"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC146-E4",
+        "text": "[TC-146] Step 3: no credits are deducted for the blocked Open in Editor action"
+      }
+    ],
+    "additional": []
+  }
+]

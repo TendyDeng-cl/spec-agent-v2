@@ -1,0 +1,145 @@
+{
+  "needs": {
+    "TC-023": [
+      "manual-user"
+    ],
+    "TC-024": [
+      "manual-user"
+    ],
+    "TC-025": [
+      "manual-user"
+    ],
+    "TC-026": [
+      "manual-user"
+    ],
+    "TC-027": [
+      "manual-user"
+    ],
+    "TC-028": [
+      "manual-user"
+    ],
+    "TC-177": [
+      "manual-user"
+    ],
+    "TC-059": [
+      "manual-user"
+    ],
+    "TC-060": [
+      "manual-user"
+    ],
+    "TC-061": [
+      "manual-user"
+    ],
+    "TC-062": [
+      "manual-user"
+    ],
+    "TC-063": [
+      "manual-user"
+    ],
+    "TC-178": [
+      "manual-user"
+    ],
+    "TC-160": [
+      "manual-user"
+    ],
+    "TC-069": [
+      "manual-user"
+    ],
+    "TC-070": [
+      "manual-user"
+    ],
+    "TC-161": [
+      "manual-user"
+    ],
+    "TC-071": [
+      "manual-user"
+    ],
+    "TC-072": [
+      "manual-user"
+    ],
+    "TC-073": [
+      "manual-user"
+    ],
+    "TC-074": [
+      "manual-user"
+    ],
+    "TC-075": [
+      "manual-user"
+    ],
+    "TC-076": [
+      "manual-user"
+    ],
+    "TC-093": [
+      "manual-user"
+    ],
+    "TC-094": [
+      "manual-user"
+    ],
+    "TC-095": [
+      "manual-user"
+    ],
+    "TC-096": [
+      "manual-user"
+    ],
+    "TC-097": [
+      "manual-user"
+    ],
+    "TC-098": [
+      "manual-user"
+    ],
+    "TC-099": [
+      "manual-user"
+    ],
+    "TC-100": [
+      "manual-user"
+    ],
+    "TC-101": [
+      "manual-user"
+    ],
+    "TC-102": [
+      "manual-user"
+    ],
+    "TC-103": [
+      "manual-user"
+    ],
+    "TC-108": [
+      "manual-user"
+    ],
+    "TC-109": [
+      "manual-user"
+    ],
+    "TC-164": [
+      "manual-user"
+    ],
+    "TC-124": [
+      "manual-user"
+    ],
+    "TC-125": [
+      "manual-user"
+    ],
+    "TC-163": [
+      "manual-user"
+    ],
+    "TC-126": [
+      "manual-user"
+    ],
+    "TC-127": [
+      "manual-user"
+    ],
+    "TC-179": [
+      "manual-user"
+    ],
+    "TC-145": [
+      "manual-user"
+    ],
+    "TC-166": [
+      "manual-user"
+    ],
+    "TC-146": [
+      "manual-user"
+    ]
+  },
+  "unavailable": {
+    "manual-user": "Human execution only."
+  }
+}

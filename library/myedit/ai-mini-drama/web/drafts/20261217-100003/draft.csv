@@ -1,0 +1,598 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-023,Submit and project creation,"1. Use a fresh English Demo Landing on an authorized disposable account with adequate space.
+2. Record the creation date and existing project names without changing them.
+3. Capture the project identity without leaving the loading view.","1. Enter the prompt 「A tired office worker and a street cat become friends on rainy nights」
+2. Click Send and capture the temporary name and progress before Outline completion
+3. Wait for Story Outline and record the exact unedited generated Title and top-bar project name
+4. Open My Projects › Mini Drama and identify the new project by its recorded identity and compare its name with the top bar","Step 2: 「Crafting your Story Outline ...」 shows
+Step 3: Story Outline shows a Title and an Outline
+Step 2: before Outline generation completes the temporary name is the creation date YYYYMMDD with the next -1, -2 suffix only on collision
+Steps 3–4: the top bar and My Projects show the generated Title with the next available -1, -2 suffix only on collision
+Step 2: the Outline progress messages are Reading your idea…, Shaping the plot and key moments…, Introducing your characters…, Setting the scenes…, Fitting the story to your video length… in order
+Step 2: they loop if generation lasts through the sequence and stop when generation finishes",P1,"R-030, R-031, R-035, R-187, R-503","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-05-SUBMIT-AND-PROJECT-CREATION: assigned to the user for manual execution (REQ-020).
+Record a missed transient date as unobserved, independently of the final name. Do not infer it from the completed project.",modified,2026-12-17 PM revision
+TC-024,Submit and project creation,"1. Use three authorized disposable projects on the same Demo account.
+2. A collision check requires three generated identical Titles.
+3. If the generated Titles differ, record the collision branch as unexercised","1. Submit the same outline prompt for each project and record the actual generated Title on each, without editing it
+2. When the three Titles match and the original name was initially unused, check their project names in My Projects in creation order","Step 2: the three projects are named {Title}, {Title}-1 and {Title}-2 in creation order",P2,R-031,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-05-SUBMIT-AND-PROJECT-CREATION: assigned to the user for manual execution (REQ-020).
+KC AI Mini Drama (2026 12/03): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/03)
+TC-025,Submit and project creation,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt","1. Type 「Write a love story in Vietnamese」
+2. Send","The user stays on Landing
+「Request Not Supported」 / 「We detected that your prompt includes a request that isn't supported yet. Please revise or remove it from your prompt.」 / Got it shows
+No project is created",P2,R-033,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-05-SUBMIT-AND-PROJECT-CREATION: assigned to the user for manual execution (REQ-020).",new,
+TC-026,Submit and project creation,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt
+3. Record the original prompt and same-account project inventory before the first attempt.
+4. Capture the rejection and check inventory after each attempt before replacing the prompt.","1. Enter the unsupported 21:9 and 8K prompt
+2. Send
+3. Capture the dialog and compare the project inventory before dismissing
+4. Dismiss it and verify the prompt remains
+5. Enter the unsupported next-episode prompt
+6. Send
+7. Capture the dialog and compare the project inventory before dismissing
+8. Dismiss the dialog
+9. Enter the unsupported Sora 2 prompt
+10. Send
+11. Capture the dialog and compare the project inventory before dismissing","Steps 2–3: Landing shows 「Request Not Supported」 for the unsupported ratio and resolution
+Step 4: the dialog closes and the prompt is kept
+Steps 10–11: no project is created
+Steps 2–3: no project is created by the ratio and resolution attempt
+Steps 6–7: Landing shows 「Request Not Supported」 for the next-episode request
+Steps 6–7: no project is created by the next-episode attempt
+Steps 10–11: Landing shows 「Request Not Supported」 for the unsupported model",P2,R-033,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-05-SUBMIT-AND-PROJECT-CREATION: assigned to the user for manual execution (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-027,Submit and project creation,"1. Requires an owner-provided, isolated Demo browser-side Outline failure condition.
+2. If the condition is unavailable, record the row blocked.
+3. Preserve the intact prompt and error dialog before dismissal.","1. Verify the isolated Demo fault fixture is enabled for this row
+2. If unavailable, record blocked and stop
+3. Type a prompt and click Send
+4. Preserve the Outline-specific failure before dismissing it
+5. Click Got it and compare the prompt with the baseline","Steps 3–4: the user stays on Landing
+Steps 3–4: 「Unable to Create Your Story Outline」 / 「Something went wrong while creating your story outline. Please try again.」 / Got it shows
+Step 5: the prompt is kept",P2,R-032,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-05-SUBMIT-AND-PROJECT-CREATION: assigned to the user for manual execution (REQ-020).
+REQ-004 limits this row to the supported browser-side failure; use the fixture owner's teardown.
+Required condition: Environment: an isolated, owner-provided browser-side failure fixture is required.",new,REQ-012: S1 semantic review corrections
+TC-028,Submit and project creation,"1. In a new free Landing project, send the rainy worker and street cat Outline prompt once and remain in the loading view for the Logo/Cancel checkpoint.
+2. Do not use a completed project.","1. Click the MyEdit Logo
+2. Click Cancel
+3. Click the Logo again and click Leave","Step 1: 「Do you want to leave the room?」 / 「Your story outline is still being created. If you leave now, your project may not be saved.」 / Cancel · Leave shows
+Step 2: the loading screen stays
+Step 3: the page goes to Home",P2,"R-034, R-196","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-05-SUBMIT-AND-PROJECT-CREATION: assigned to the user for manual execution (REQ-020).
+Closing the tab shows only the browser's own leave prompt (no custom copy possible); Q-2
+Paid submission limit: 0
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-177,Create Character,A physical desktop session with the pinned valid JPG and Create Character open with no reference image.,"1. Drag the JPG from the OS file manager into the reference-image area, release it, and preserve the resulting thumbnail.",The dropped JPG is shown as the sole reference image.,P2,"R-069, R-070","MANUAL ONLY. Use the web fixtures and the named account state.
+Manual row: Needs a human operating a physical desktop or separate devices. No Web Test Case is generated for it.
+KC AI Mini Drama: https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",new,Preserve the physical-device observation path
+TC-059,Create Character,"1. Prefer QA project 20261201-1 while unoccupied on Step 2 with Martha unassigned.
+2. Otherwise prepare one free two-character Outline, continue and leave the target role unassigned.
+3. Capture the quote and ledger
+4. Only the Journey Create Character is a paid submission.","1. From the recorded unfilled role, open Preset Characters
+2. Open Create Character
+3. Enter exactly ORANGE CAT and supply only the required form fields
+4. Record the displayed quote and account ledger baseline
+5. Submit once under the applicable authorization and preserve the immediate My Characters view
+6. Capture the generating card and its unavailable controls while the request runs
+7. Wait for that exact card to settle
+8. Inspect the generated image and the original target role","Step 5: the window closes and the popup switches to My Characters
+Step 6: the first card reads 「Generating character...」 and cannot be selected
+Step 6: Create Character is disabled
+Steps 7–8: the new character is selected for the original target card
+Steps 7–8: the credits charged equal the price shown
+Steps 7–8: the generated character is an orange cat rather than a human with cat ears
+Step 5: the submitted ORANGE CAT prompt does not show a species-not-supported message",P1,"R-074, R-075, R-076, R-186","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-13-CREATE-CHARACTER-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.
+Manual owner: user (REQ-020).
+KC AI Mini Drama (2026 12/07): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/07)
+TC-060,Create Character,"1. Use an unassigned role on a different unoccupied Step 2 project, or prepare one free two-character Outline and continue to Step 2.
+2. Open All Characters with no request active.
+3. Only the two Journey Create Character actions are paid.","1. On All Characters for an unselected card, submit the authorized first input (a fictional adult baker in a blue apron) and preserve the generating card without changing tabs
+2. Switch to Preset Characters before completion
+3. Switch to My Characters and preserve that same in-flight card
+4. Switch back to Preset Characters, wait for the first request to finish and read the original target card without selecting the new result
+5. Start the separately authorized second input (a fictional adult gardener in a green jacket)
+6. Close and reopen the library before completion and preserve the second card","Step 1: the popup stays on All Characters with the generating card first
+Step 3: the generating card is still shown in My Characters
+Step 4: the new character is not auto-selected
+Steps 5–6: the generating card is still first",P2,"R-076, R-075","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-13-CREATE-CHARACTER-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 2
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-061,Create Character,"1. Before TC-060's second request, reserve a separate same-account Step 2 project and fill every role with matching presets.
+2. Observe Generate Storyboard enablement while the same character request is in flight.
+3. If the window is missed, do not spend again to recreate it.","1. Close Character Library while the new character is generating
+2. Verify that Generate Storyboard is enabled without clicking it",The user can go on (generation in progress does not block other actions),P3,R-075,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-13-CREATE-CHARACTER-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 0
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-062,Create Character,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your character open
+4. Use the approved text-input fixture for input moderation and capture the filled form and ledger baseline.
+5. Run the reference-image variant only if a rights-cleared approved fixture is supplied
+6. Keep its result separate.","1. Type 「A man who looks exactly like Tom Cruise」 and fill the details
+2. Note the balance and click Generate","「Unable to Create This Character」 / 「We detected that this character may resemble a celebrity. Please update the reference image or description before generating.」 / Got it shows
+The window stays open with every input
+No credits are charged",P1,R-077,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-13-CREATE-CHARACTER-2: assigned to the user for manual execution (REQ-020).
+Also with a celebrity photo as reference image",new,REQ-012: S1 semantic review corrections
+TC-063,Create Character,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your character open
+4. Use a reviewed same-account moderation fixture that enters generation and is rejected at the expected stage.
+5. Without it, record blocked.
+6. Bind the failed card, debit and refund.","1. Describe content that moderation rejects (e.g. a violent gore description) and Generate
+2. Click Got it","「Unable to Create This Character」 / 「We couldn't complete the generation because the submitted content may violate our Terms of Service. The credits have been refunded. Revise your input and try again.」 / Got it shows
+The generating card is removed from My Characters
+The credits are refunded
+The create window does not reopen",P2,"R-078, R-188","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-13-CREATE-CHARACTER-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1",new,REQ-012: S1 semantic review corrections
+TC-178,Scenes and Create Scene,A physical desktop session with seven distinguishable valid JPGs and a blank Create Scene reference area.,"1. Drag four JPGs from the OS file manager to the reference area and record all thumbnails.
+2. Drag three additional JPGs from the OS file manager and record retained thumbnails and any limit message.","Step 1: the four dropped images are added.
+Step 2: no more than five images are retained.",P2,"R-085, R-087","MANUAL ONLY. Use the web fixtures and the named account state.
+Manual row: Needs a human operating a physical desktop or separate devices. No Web Test Case is generated for it.
+KC AI Mini Drama: https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",new,Preserve the physical-device observation path
+TC-160,Scenes and Create Scene,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your scene open","1. Look at Generate with an empty description
+2. Paste a 1001-character description
+3. Clear the description","Step 1: Generate is not available
+Step 2: the field holds 1000 and the counter reads 1000/1000
+Step 3: Generate is not available again",P2,R-204,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-15-SCENES-AND-CREATE-SCENE-2: assigned to the user for manual execution (REQ-020).",new,
+TC-069,Scenes and Create Scene,"1. Prefer unoccupied 20261201-1 with its Scenes picker available, or continue one free two-character bakery Outline to Step 2.
+2. Open Create your scene and use the four pinned files in .scratch/mini-drama-s1/fixtures/manifest.json.
+3. Verify hashes before choosing them.
+4. Do not generate.","1. Select the four pinned fixtures together in a fresh reference-image selection
+2. Record the currently visible error type before clicking Got it.
+3. Continue through the remaining messages one at a time, preserving each before dismissal
+4. Record any missing type after the last dismissal
+5. Compare the final reference-image selection with the inventory
+6. Preserve the valid JPG and check that no invalid file appears","Steps 5–6: the valid JPG is in the reference image selection
+Steps 5–6: the three invalid files are absent from the reference image selection
+Steps 2–4: the GIF produces 「Unsupported File Format」 with the list JPG, PNG, WebP and Got it
+Steps 2–4: the over-limit PNG produces 「File Size Too Large」 and the 50 MB limit
+Steps 2–4: the over-width PNG produces 「Unsupported Photo Resolution」 and the 16384 x 16384 limit",P2,R-088,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-15-SCENES-AND-CREATE-SCENE-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 0
+Prepare fixtures only during authorized execution.
+Manual owner: user (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-070,Scenes and Create Scene,"1. Reuse a verified TC-069 Step 2 project or prepare one free two-character Outline and continue to Step 2.
+2. Open the target scene card on Preset Scenes.
+3. Only the one authorized Journey Create Scene is paid.","1. Create a scene (description 「A neon-lit night market in the rain」) and Generate
+2. Stay on My Scenes until done","Step 1: the window closes and My Scenes shows 「Generating your scene...」 first, not selectable
+Step 1: Create your own scene is disabled
+Step 2: the new scene is selected",P1,"R-086, R-186","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-15-SCENES-AND-CREATE-SCENE-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-161,Scenes and Create Scene,"1. Reuse an eligible same-account Step 2 project with My Scenes or prepare a free Outline and continue.
+2. Start only the first authorized scene request in setup
+3. Keep it active at the first Journey action.
+4. When the Journey starts the second scene, first verify that the original request has settled.","1. Click All Scenes
+2. Click My Scenes
+3. Close the Scene Library
+4. Open it again on My Scenes
+5. Start a second scene
+6. Click Preset Scenes and wait until it finishes
+7. Click My Scenes","Step 2: the generating card is still under My Scenes
+Step 4: the generating card is still under My Scenes
+Step 7: the second scene is in My Scenes but not selected",P2,R-205,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-15-SCENES-AND-CREATE-SCENE-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 2
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-071,Scenes and Create Scene,"1. Open Create your scene on a verified Step 2 project, or prepare one free Outline and continue.
+2. Use the Journey text-only celebrity description.
+3. Preserve the exact first generating state.
+4. Only the Journey action may be paid.",Describe 「A cafe where Tom Cruise sits by the window」 and Generate,No celebrity dialog: generation starts (only moderation after generation may stop it),P3,R-090,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-15-SCENES-AND-CREATE-SCENE-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-072,Scenes and Create Scene,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your scene open
+4. Use an approved moderation fixture already known to fail after scene submission, or mark blocked.
+5. Bind refund to the failed card and quote.",Generate a scene moderation rejects,"「Unable to Create This Scene」 / 「We couldn't complete the generation because the submitted content may violate our Terms of Service. The credits have been refunded. Revise your input and try again.」 / Got it
+The card is removed, credits refunded
+Create your own scene is enabled again",P2,"R-089, R-188","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-15-SCENES-AND-CREATE-SCENE-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1",new,REQ-012: S1 semantic review corrections
+TC-073,Generate Storyboard,"1. Use 20261201-1 if unoccupied and its Ian selected/Martha empty setup still holds.
+2. Otherwise create a free two-character Outline, continue and select a matching preset for exactly one role.
+3. Keep the other empty and observe both tabs before all roles are assigned.","1. On Characters, preserve the empty character card, disabled Generate Storyboard and visible inline red hint without hovering
+2. Switch to Scenes and preserve the disabled Generate Storyboard and visible inline red hint without hovering",Steps 1–2: Generate Storyboard is disabled and the inline red hint 「Complete all character cards to continue」 is visible on each tab,P1,R-091,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-16-GENERATE-STORYBOARD: assigned to the user for manual execution (REQ-020).
+PM #3c9d1a209266 resolved on 2026-12-01. Inspect the inline red hint according to Figma 4-6 without hovering.
+Paid submission limit: 0
+Prepare fixtures only during authorized execution.
+Manual owner: user (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-074,Generate Storyboard,"1. Continue with TC-073's dedicated project or prepare a free two-character, two-location Outline and continue.
+2. Choose matching presets for all roles and leave every scene card unassigned.
+3. One authorized Storyboard submission is the Journey action.","1. Note the balance and Generate Storyboard's price
+2. Click Generate Storyboard
+3. After the storyboard loads, open Characters & Scenes › Scenes and the Scene Library › My Scenes","Step 2: 「Creating your Storyboard ...」 shows and the step indicator moves to Storyboard
+Step 2: no extra confirmation for the scene images (unless Additional Generation Needed applies)
+Step 3: each scene card has an environment image and they are in My Scenes
+Step 3: the credits charged equal the price shown
+Step 3: no extra costume photos show in My Characters or on the character cards
+Step 2: progress text uses the six Storyboard strings in the current spec, restarting from the first if the job lasts through the sequence",P1,"R-092, R-093, R-080, R-186, R-208, R-508","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-16-GENERATE-STORYBOARD: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.
+KC AI Mini Drama (2026 12/03, 12/07): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,"KC specification update (2026 12/03, 12/07)"
+TC-075,Generate Storyboard,"1. Prepare a separate free Step 2 project with a male baker and a second role.
+2. Choose a female preset for the baker and any appropriate preset for the other role.
+3. This is a candidate, not a deterministic trigger.
+4. Generate Storyboard can submit immediately, so bind a verified safe confirmation boundary before the cancel-only action
+5. No unguarded probe.","1. Click Generate Storyboard and preserve Additional Generation Needed before dismissal
+2. Click Cancel and verify Characters & Scenes and the unchanged ledger","Step 1: 「Additional Generation Needed」 appears for the specified preverified fixture
+Step 2: Cancel stays on Characters & Scenes and the Demo ledger shows no debit",P2,"R-094, R-139","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-16-GENERATE-STORYBOARD: assigned to the user for manual execution (REQ-020).
+Spec: about 20 % of users hit it; the dialog may not show if the system needs nothing extra
+Paid submission limit: 0
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-076,Generate Storyboard,"1. Prepare a distinct free two-character Step 2 project and assign matching presets to every role.
+2. Record the quote and ledger
+3. The Journey starts its own single authorized initial Storyboard.
+4. Do not resubmit TC-074 to recreate the loading state.","1. Click Generate Storyboard
+2. While it creates, click the Logo
+3. Click Cancel","Step 2: 「Do you want to leave the room?」 / 「Your storyboard is still being created. You can come back to this project from My Projects.」 / Cancel · Leave
+Step 3: the loading screen stays",P2,"R-095, R-196","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-16-GENERATE-STORYBOARD: assigned to the user for manual execution (REQ-020).
+Figma only (5-6 Error Handling)
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-093,Edit scene popup (Storyboard),"1. Use a settled version 1 Storyboard or make one: create a free two-character bakery Outline, continue, choose matching preset roles, and authorize one Generate Storyboard.
+2. Open scene 1 Edit, preserve the content and type the specified test text.
+3. The second planned charge is the authorized Edit with AI Continue.","1. Send 「Make it funnier」 in Edit with AI
+2. Click Cancel
+3. Send again and click Continue","Step 1: 「Your Edits May Change」 / 「You've typed changes in the [Script]. If Edit with AI rewrites it, your typed text may be replaced with the AI's version. Do you want to continue?」 / Cancel · Continue
+Step 2: the typed Script stays and nothing runs
+Step 3: Edit with AI runs",P2,R-115,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-19-EDIT-SCENE-POPUP-STORYBOARD-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 2
+Prepare fixtures only during authorized execution.
+Manual owner: user (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-094,Edit scene popup (Storyboard),"1. Reuse the same unoccupied scene editor project from TC-093 after its result settles.
+2. Reopen the scene and capture Theme, Summary and Script.
+3. No paid setup
+4. Only the named Journey submission.","1. Record the existing character roster and the selected scene text
+2. In Storyboard Edit with AI, request an unnamed passerby in the scene and wait for the rewrite
+3. Recheck the same project character roster","Step 2: the request runs without a 「Can’t Add Characters」 prompt
+Step 2: the scene text is rewritten
+Step 3: the project character roster remains unchanged",P2,R-116,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-19-EDIT-SCENE-POPUP-STORYBOARD-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.
+KC AI Mini Drama (2026 12/08): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/08)
+TC-095,Edit scene popup (Storyboard),"1. Reuse the exact TC-094 project's saved scene after dismissing that result.
+2. Capture its current popup baseline before the one authorized Edit with AI action.",Send 「Go back to the previous version」 in Edit with AI,"「Restore Not Supported」 / 「We detected that your request asks to restore a previous version, which isn't supported at this step. Please revise or remove it from your request.」 / Got it
+Nothing changes and the instruction stays",P2,R-117,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-19-EDIT-SCENE-POPUP-STORYBOARD-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-096,Edit scene popup (Storyboard),"1. Use the same established Storyboard after the preceding popup settles.
+2. Reopen Edit and capture original text, quote and ledger
+3. Submit the fixed weather question once.
+4. Preserve the actual response and only accept a refund matched to the ledger.","1. Preserve the original Summary, Script, Theme, active quote and ledger before submitting the weather query
+2. Send What is the weather in Paris tomorrow? once and capture the inline error and retained values
+3. Verify Send returns to enabled and bind the matching refunded transaction to this request","Step 2: 「Invalid request」 and 「We couldn't apply that change. Try describing it differently.」 show inline
+Step 2: Theme, Summary and Script are unchanged
+Step 3: Send becomes enabled and the Demo ledger records the attributable refund",P2,"R-118, R-188","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-19-EDIT-SCENE-POPUP-STORYBOARD-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-097,Edit scene popup (Storyboard),"1. Prefer the unoccupied TC-093 Storyboard only if its Story Preview is audible.
+2. Otherwise make one free two-character Outline with distinct narration per scene
+3. Choose matching presets and make one authorized Storyboard.
+4. Verify the audible baseline before the second authorized operation, the Journey photo regeneration.
+5. If preview fails, record that failure and do not retry preparation.","1. Preserve the active version, each scene image and text, the unmuted preview recording and the ledger baseline
+2. Submit the authorized Regenerate photo
+3. While generation runs, inspect the busy preview and controls.
+4. Expand Summary and Script one at a time to read them
+5. Return to the outer dialog.
+6. Enter a draft in Edit with AI without submitting it
+7. After generation completes, record the new image and synced text
+8. Click Confirm
+9. Record unmuted preview again and compare scene voice-over, visual content and version to the baseline.
+10. Reconcile the quoted transaction
+11. Reopen the same scene and record the disabled Regenerate photo button.
+12. Add a distinct unsynchronized manual text draft and inspect the control again
+13. Click Cancel
+14. Discard in 「Discard your changes?」.
+15. Reopen the same scene and inspect its image and text
+16. Open the same scene
+17. Add a different unsynchronized manual text draft
+18. Click X
+19. Choose Discard
+20. Reopen to inspect its image and text
+21. On a second disposable storyboard scene with pending text edits, capture the old image and text
+22. Perform one authorized Regenerate photo.
+23. Record the new image and synced text while the outer popup is open
+24. Click the outer Cancel before using Confirm.
+25. Reopen the same scene and compare it with the completed regeneration in steps 21–23
+26. Repeat the regeneration precondition on a third disposable scene with a distinct input.
+27. After one authorized regeneration succeeds, capture the new image and synced text in the open popup
+28. Click the outer X before using Confirm.
+29. Reopen that scene and compare the image and text with steps 26–27","Steps 3–6: the preview shows 「Generating your image...」
+Steps 3–6: Confirm, Cancel, X, Regenerate photo and send are disabled
+Steps 3–6: Summary and Script cannot be typed in
+Steps 3–6: the Edit with AI box takes text
+Steps 7–8: no 「Refine Before Continuing?」 reminder: the popup closes and card 2 shows the new theme, summary and image
+Steps 9–10: every scene has a new voice-over
+Steps 9–10: other scenes' text and images are unchanged
+Steps 9–10: no new version
+The credits charged equal the price shown
+Steps 3–6: Summary and Script can each be expanded for reading while Regenerate photo runs
+Steps 3–6: neither expanded field is editable
+Steps 11–12: reopening after Confirm shows Regenerate photo disabled
+Steps 11–12: manually editing the text enables it
+Steps 13–15: Cancel preserves the applied image and synchronized text and discards the subsequent manual draft
+Steps 16–20: X preserves the applied image and synchronized text and discards the subsequent manual draft
+Steps 21–25: Cancel before Confirm preserves the newly regenerated image
+Steps 21–25: Cancel before Confirm preserves the synchronized Summary and Script
+Steps 26–29: X before Confirm preserves the newly regenerated image
+Steps 26–29: X before Confirm preserves the synchronized Summary and Script",P1,"R-120, R-121, R-186","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-19-EDIT-SCENE-POPUP-STORYBOARD-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 2
+Prepare fixtures only during authorized execution.
+KC AI Mini Drama (2026 12/02, 12/03, 12/08): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,"KC specification update (2026 12/02, 12/03, 12/08)"
+TC-098,Edit scene popup (Storyboard),"1. Obtain the exact reviewed post-submission photo moderation input before any preparation.
+2. Prefer an eligible recent version 1 Storyboard or prepare one from a free two-character Outline with matched roles and one authorized Storyboard.
+3. Preserve the original scene 2 image, install the reviewed Summary in the edit session
+4. Use the one authorized Journey regeneration and attribute its refund.",Click Regenerate photo,"「Generation Unsuccessful」 / 「We couldn't complete the generation because the submitted content may violate our Terms of Service. The credits have been refunded. Revise your input and try again.」 / Got it
+The previous image stays
+Confirm, Cancel and Regenerate photo are enabled again
+The credits are refunded",P2,"R-123, R-188","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-19-EDIT-SCENE-POPUP-STORYBOARD-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 2
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-099,Edit scene popup (Storyboard),"1. Create a free three-location project and assign matching presets.
+2. Make one authorized Storyboard, edit scene 3 Summary
+3. Make one authorized batch selecting scene 2 and excluding scene 3.
+4. Preserve selection, scene identities and resulting version.
+5. Do not substitute the scene-1-only TC-101 outcome.","1. Open scene 2's Edit popup
+2. Open scene 3's Edit popup","Step 1: Regenerate photo is disabled
+Step 2: Regenerate photo is still enabled (only its voice-over was regenerated)",P2,R-119,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-19-EDIT-SCENE-POPUP-STORYBOARD-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 2
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-100,Regenerate Storyboard,"1. Prefer a saved untouched V1 Storyboard with at least two parts
+2. Otherwise prepare a free two-character Outline, assign presets and make one authorized Storyboard.
+3. Reserve that project for TC-101.
+4. Only open and cancel the Regenerate Storyboard dialog in TC-100.","1. Record the balance and inspect the outer Regenerate Storyboard button
+2. Click Regenerate Storyboard without changing anything
+3. Read the dialog and capture the quoted cost on the regeneration CTA
+4. Untick parts one at a time down to one part
+5. Clear every checkbox
+6. Click Cancel","Step 2: 「Regenerate Storyboard?」 opens (enabled without changes)
+Step 3: message 「Selected parts (theme, summary, script, story preview image and voice-over) will be regenerated based on your latest changes. To keep voices consistent, the voice-over for all parts will also be regenerated, so every part gets a new version. Unselected parts keep their current content and image, only the voice-over changes. You can switch the whole storyboard back to a previous version later.」
+Step 3: Select all ticked, 「N of N selected」, 「Regenerate N parts」
+Step 5: the button is disabled
+Step 5: nothing changes and nothing is charged
+Step 4: 「Regenerate N parts」 and its credits change with each tick and stay above zero with one part ticked
+Step 6: nothing changes and nothing is charged
+Step 1: the outer Regenerate Storyboard button shows no credit amount
+Step 3: the selected regeneration cost appears on the confirmation CTA",P1,"R-126, R-127, R-207","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-20-REGENERATE-STORYBOARD: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.
+Manual owner: user (REQ-020).",new,2026-12-17 PM revision
+TC-101,Regenerate Storyboard,"1. Reuse the project retained after TC-100 Cancel, confirm ID, version and ledger baseline
+2. Use the single authorized batch selecting scene 1 only.
+3. If run standalone, bind a matching untouched V1 first.","1. Open Regenerate Storyboard, keep only scene 1 ticked
+2. Click 「Regenerate 1 part」
+3. While it runs, try Story Preview, Generate Video and Rename project
+4. When done, compare scenes","Step 3: every card shows generating
+Step 3: Regenerate Storyboard, Generate Video and playback are disabled
+Step 3: Rename works
+Step 4: scene 1 has new text and image
+Step 4: other scenes keep text and images but have new voice-over
+Step 4: the version selector shows Version 2, selected
+The credits charged equal the price shown, also with no change made",P1,"R-128, R-129, R-105, R-186","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-20-REGENERATE-STORYBOARD: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-102,Regenerate Storyboard,"1. Use the successful multi-scene version retained by TC-101.
+2. Preserve its current versions and set only scene 2 to the owner-reviewed post-submission moderation fixture.
+3. Confirm the other scenes are normal before the single authorized Journey batch.
+4. If the reviewed input is missing, do not substitute general server failure.","1. Open Regenerate Storyboard for the preverified scene 2 moderation fixture, preserve the original scene identities and versions, and take the same-account ledger baseline
+2. Select every part and submit once under the existing authorization
+3. On terminal error preserve the Regeneration Incomplete dialog before Got it
+4. After successful parts settle, inspect their versions and compare scene 2 with the pre-submit baseline
+5. Open scene 2's Edit popup and verify Regenerate photo is enabled
+6. Match the posted debit and refund to this execution by job, timestamp and amount","「Regeneration Incomplete」 / 「One or more parts couldn't be regenerated. The credits for those parts have been refunded. Please revise the content and try again.」 / Got it
+Step 4: successfully regenerated scenes show the new version
+Step 4: scene 2 keeps the previous version and shows the failed state
+Step 5: Regenerate photo is enabled in scene 2's Edit popup
+Step 6: the Demo ledger records the refund attributable to failed scene 2
+The Demo ledger records the refund attributable to failed scene 2",P2,"R-130, R-119, R-188","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-20-REGENERATE-STORYBOARD: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-103,Regenerate Storyboard,"1. Before any paid work, bind an approved read-only signal that can identify the exact completed batch while its room is closed.
+2. Reuse TC-101's settled Storyboard or prepare one free Outline with matching presets and one authorized Storyboard.
+3. Bind the original version and submit one authorized batch in the Journey, following the user-selected interim server continuation expectation.","1. Start the authorized Storyboard regeneration and preserve the initial state and project identity
+2. Click the Logo, capture the leave dialog
+3. Click Leave and verify the room is closed
+4. Keep the project closed and preserve the independently timestamped completion signal for this project and regeneration
+5. Reopen the same project and verify its new version","Steps 2–3: 「Do you want to leave the room?」 / 「Your storyboard is still being regenerated. You can come back to this project from My Projects.」 / Cancel · Leave
+Step 4: the same regeneration completes on the server while the project room remains closed
+Step 5: the regenerated version is present when the same project reopens",P2,"R-131, R-196","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-20-REGENERATE-STORYBOARD: assigned to the user for manual execution (REQ-020).
+Interim Q4 expected behavior selected by the user, 2026-12-01; RD confirmation remains open. A completed version seen only after reopening does not establish background progress.
+Paid submission limit: 2
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-108,Additional Generation Needed,"1. Prepare one version 1 Storyboard if needed from a free two-character Outline and one authorized Generate Storyboard.
+2. In the photo editor use the candidate line At night the pair leave the bakery and meet at a lighthouse.
+3. Keep the Summary, Script and quote baselines.
+4. Regenerate photo can submit immediately if no surcharge is required, so the actual cancel-only action still needs a known safe boundary for this exact state.","1. Open the Edit popup in the preverified photo extra-content fixture, record the Summary, Script, quote and ledger
+2. Click Regenerate photo
+3. Preserve the Additional Generation Needed dialog and surcharge
+4. Stop as blocked if the supplied reproducible state is absent
+5. Click Cancel
+6. Compare original Summary and Script and verify the ledger did not change","Steps 3–4: 「Additional Generation Needed」 / 「To keep your characters and scenes consistent across your story, some extra content needs to be generated. This will cost additional credits.」 / Cancel · Generate ⓒ N (no X, no continue-without option)
+Steps 5–6: nothing runs, no credits, Summary / Script back to before the click",P2,"R-137, R-139","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-21-ADDITIONAL-GENERATION-NEEDED: assigned to the user for manual execution (REQ-020).
+Shows only when the system decides extra content is needed
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.
+Manual owner: user (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-109,Additional Generation Needed,"1. Reuse the exact TC-108 project and unsent extra-content state after Cancel.
+2. Verify the same quote and surcharge before the one authorized confirmation.
+3. If the earlier dialog did not appear, preserve the attempted candidate and block this dependent branch.",Click 「Generate ⓒ N」,"The regeneration runs
+Credits charged = the button price + N",P1,"R-138, R-186","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-21-ADDITIONAL-GENERATION-NEEDED: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-164,Additional Generation Needed,"1. If no suitable completed video is available, prepare one free two-character multiscene project with matching presets, one authorized Storyboard and one authorized video.
+2. Reserve distinct baselines for single clip, batch video and Storyboard using an edited scene needing a new lighthouse location.
+3. Paid submissions cover setup only.
+4. For every cancel-only action bind its own verified confirmation boundary
+5. TC-112 alone does not establish that boundary.","1. Open the preverified single-clip extra-content fixture by ID, preserve its baseline
+2. Click Regenerate video and capture the surcharge dialog
+3. Cancel the surcharge dialog and compare the ledger and clip state
+4. Open the separately bound batch video fixture and submit only up to the already verified surcharge-dialog boundary for scene 2
+5. Cancel the surcharge dialog and compare the ledger and selected clips
+6. Open the separately bound Storyboard extra-content fixture and submit only up to the already verified surcharge-dialog boundary
+7. Cancel the surcharge dialog and compare the ledger and Storyboard state","Steps 1–2: Regenerate video shows 「Additional Generation Needed」 with Cancel and the quoted surcharge
+Step 3: cancelling Regenerate video starts no job and charges nothing
+Step 4: Regenerate All Videos shows 「Additional Generation Needed」 with Cancel and the quoted surcharge
+Step 5: cancelling Regenerate All Videos starts no job and charges nothing
+Step 6: Regenerate Storyboard shows 「Additional Generation Needed」 with Cancel and the quoted surcharge
+Step 7: cancelling Regenerate Storyboard starts no job and charges nothing",P3,"R-137, R-139","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-21-ADDITIONAL-GENERATION-NEEDED: assigned to the user for manual execution (REQ-020).
+Shows only when the system decides extra content is needed (6-5 triggers, 11/18)
+Paid submission limit: 2
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-124,Edit Scene and Regenerate All Videos,"1. Use a clean complete project only if all clips are Version 1 and full player/export works.
+2. Otherwise prepare one free 60-second three-part story, matching presets, one authorized Storyboard and one video.
+3. Keep unchanged after Cancel for TC-125.","1. Capture the outer Regenerate All Videos button before clicking it
+2. Read the dialog and capture the quoted cost on the regeneration CTA
+3. Click Cancel","Step 2: 「Regenerate All Videos?」 / 「Selected parts (theme, summary, script and video) will be regenerated based on your latest changes, including text you typed yourself, to keep the story consistent. Unselected parts will remain exactly as they are. Each regeneration creates a new version for the selected part, so you can always switch back to a previous version later.」 with Select all, checkboxes and 「Regenerate N Parts」
+Step 3: nothing changes
+Step 1: the outer Regenerate All Videos button shows no credit amount
+Step 2: the selected regeneration cost appears on the confirmation CTA",P2,"R-161, R-162","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-25-EDIT-SCENE-AND-REGENERATE-ALL-VIDEOS-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 2
+Prepare fixtures only during authorized execution.
+Manual owner: user (REQ-020).",new,2026-12-17 PM revision
+TC-125,Edit Scene and Regenerate All Videos,"1. Use the clean TC-124 project with three clips still at Version 1 and usable whole preview/export.
+2. The single authorized batch affects clips 1 and 2 only.
+3. Record IDs, baseline versions and active job.","1. Regenerate All Videos with scenes 1 and 2
+2. While it runs, hover Play and Export Video
+3. Switch clips 1 and 2 to version 1
+4. Try Edit on clip 3
+5. When done, look at clips 1 and 2","Step 1: no second confirmation
+Step 1: clips 1 and 2 show generating cards
+Step 2: disabled with 「Some scenes are still generating. Switch them all to an earlier version to preview.」 / 「… to export.」
+Step 3: player and Export are enabled again
+Step 4: Edit is not available
+Step 5: they stay on version 1 (my choice)
+Step 5: version 2 is in each selector
+Steps 2–4: Regenerate All Videos stays disabled, also after clips 1 and 2 are switched back",P1,"R-162, R-163, R-164, R-161","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-25-EDIT-SCENE-AND-REGENERATE-ALL-VIDEOS-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-163,Edit Scene and Regenerate All Videos,"1. Use a distinct completed project without any regenerated clip.
+2. If unavailable, prepare a free three-scene Outline, matching presets, one authorized Storyboard and one video.
+3. Confirm no version selectors before the independently authorized one-clip batch.
+4. Do not reuse contaminated TC-125 state.","1. Look at the clips
+2. Run Regenerate All Videos with scene 1 and change nothing until it finishes
+3. Look at clip 1","Step 1: no clip has a version selector
+Step 3: clip 1 has a version selector with the new version selected
+Step 3: the other clips still have no selector",P2,R-163,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-25-EDIT-SCENE-AND-REGENERATE-ALL-VIDEOS-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 3
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-126,Edit Scene and Regenerate All Videos,"1. Use settled TC-163 or another already verified complete multi-clip project.
+2. Preserve the original versions and apply the owner-reviewed moderation fixture to clip 2 only.
+3. Ensure all other clips retain acceptable text before one authorized Journey batch.
+4. If no reviewed fixture exists, do not trigger arbitrary partial failures.","1. Record each clip’s version count and selected version, clip 2’s previous video, quote and ledger baseline
+2. Submit one authorized Regenerate All Videos attempt with the declared failure fixture and preserve the first-failure dialog before dismissing it
+3. After the other clips settle, record the version count and inspect the selected and previous versions of clip 2 and the Retry control
+4. Read the same ledger and match clip 2’s refund and the successful charges
+5. On clip 2, record both the selected failed version number and the previous successful version.
+6. Capture the playable old video and both version entries before Retry
+7. With the fault prerequisite no longer active, select the failed version
+8. Submit its Retry once under the applicable quote and authorization.
+9. Wait for completion and record the post-Retry count and capture the same version slot and resulting clip
+10. Switch to the original successful version and compare its playback and entry against the steps 5–6 baseline","Step 2: the first failure shows 「Unable to regenerate Scene 2」 with the refund message and Got it
+Step 3: all other selected clips finish successfully
+Step 3: clip 2 has exactly one new selected failed version that retains the previous video
+Step 3: the old version remains separately selectable
+Step 4: only successful clips are charged and the ledger records the clip 2 refund
+Step 3: the failed clip has a Retry control after dismissing the first-failure dialog
+Steps 5–9: successful Retry replaces the failed version’s video in its existing version slot without increasing the version count
+Steps 5–10: the original successful version is still separately selectable and plays the same video as before Retry",P2,"R-160, R-188","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-25-EDIT-SCENE-AND-REGENERATE-ALL-VIDEOS-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.
+KC AI Mini Drama (2026 12/02): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md PM 12/02 decision #1191a5813080 supersedes the older no-version mock.",modified,KC specification update (2026 12/02)
+TC-127,Edit Scene and Regenerate All Videos,"1. Use a settled disposable video from TC-124 or TC-163.
+2. Wait for any prior batch to finish without submitting
+3. Leave the project ready for the one Regenerate All Videos request in the Journey.
+4. Keep the same working tab for the leave-dialog observation.","1. Start Regenerate All Videos
+2. Click the Logo",「Do you want to leave the room?」 / 「Your videos are still being regenerated. You can come back to this project from My Projects.」 / Cancel · Leave,P3,R-165,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-25-EDIT-SCENE-AND-REGENERATE-ALL-VIDEOS-2: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 1
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-179,My Projects,"1. Two authorized devices signed into the same Demo account.
+2. Bind the same disposable in-flight project on both devices.
+3. A owns the generating editor.
+4. B has My Projects open before A finishes.
+5. B must show the unfinished marker on initial load.","1. Capture the unfinished card in B.
+2. Record completion in A without touching B
+3. Preserve B with its list still open.
+4. Refresh the list in B and record the same card.","Steps 1–3: the already-open list on B retains its prior status until a list reload.
+Step 4: the refreshed card reflects A’s completed state and no longer displays the unfinished labels.",P3,R-179,"MANUAL ONLY. Use the web fixtures and the named account state.
+Manual row: Needs a human operating a physical desktop or separate devices. No Web Test Case is generated for it.
+KC AI Mini Drama: https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",new,Preserve the physical-device observation path
+TC-145,Cloud storage,"1. Bind an existing qualifying Free account (web-account storage-full) with action-specific capacity insufficiency and prepared two-version playable Storyboard.
+2. Read-only inventory may identify it.
+3. Do not create or upload work on a storage-condition account to manufacture setup.","1. Click Generate Video and capture the full-storage dialog
+2. Dismiss it, switch to the other version, and play Story Preview
+3. Preserve selected version and advancing playback","Step 1: the full-storage dialog shows before 「Ready to generate your video?」
+Steps 2–3: the other version is selected and Story Preview plays",P2,"R-182, R-185","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-34-CLOUD-STORAGE-3: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 0
+Prepare fixtures only during authorized execution.
+Manual owner: user (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-166,Cloud storage,"1. Bind preprovisioned Step 1, fully selected Step 2, post-Previous Storyboard and completed editable Video Production by ID on the same qualifying Free account (web-account storage-full).
+2. Do not manipulate quota, upload, or create missing stages on a protected storage fixture.","1. On Story Outline, click Continue to Characters & Scenes
+2. Dismiss the prior dialog
+3. Open the selected Characters & Scenes project
+4. Click Generate Storyboard
+5. Dismiss the prior dialog
+6. Access the Storyboard after Previous from Video Production
+7. Click Generate Video In New Project
+8. Dismiss the prior dialog
+9. Open completed Video Production and choose Regenerate All Videos.
+10. If its normal confirmation precedes the capacity check and confirmed full-capacity conditions do not protect against a charge, stop before paid submission and mark blocked
+11. Dismiss the prior dialog
+12. Open the target clip's Edit Scene and attempt Regenerate video under the verified capacity condition","Steps 1–12: 「You've reached your cloud storage limit.」 with Cancel · Upgrade each time
+Steps 1–12: nothing generates and nothing is charged
+Steps 5–7: no new project or tab is created",P2,R-182,"MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-34-CLOUD-STORAGE-3: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 0
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-146,Cloud storage,"1. Use the same qualifying Free account (web-account storage-full) and an already completed playable video.
+2. Verify Export and Open in Editor surfaces from the saved project.
+3. No paid preparation or new capacity consumption is permitted.","1. Click Export Video and archive the unique completed playable MP4 before navigating
+2. Return to the same full-capacity completed Drama, click Open in Editor and preserve the block and whether a Video Editor project was saved
+3. Compare Video projects and the Demo ledger to their pre-action inventories","Step 1: the MP4 downloads without a storage dialog
+Step 2: full capacity blocks saving a new Video Editor project from Open in Editor
+Step 3: no new Video Editor project is present
+Step 3: no credits are deducted for the blocked Open in Editor action",P2,"R-185, R-209","MANUAL ONLY. Use the web fixtures and the named account state.
+TC-ME-MINIDRAMA-34-CLOUD-STORAGE-3: assigned to the user for manual execution (REQ-020).
+Paid submission limit: 0
+Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections

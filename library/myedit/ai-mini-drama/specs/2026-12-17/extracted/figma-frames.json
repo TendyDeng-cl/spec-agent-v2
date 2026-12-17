@@ -1,0 +1,3412 @@
+{
+  "files": {
+    "pm": {
+      "fileKey": "4U5xg8C7RRS5ZvRfHYyUSI",
+      "page": "12399:124100",
+      "version": "2433918054062549792",
+      "lastModified": "2026-12-17T10:51:40Z"
+    },
+    "design": {
+      "fileKey": "JdDBWYNbd6qE4zGqzaEgel",
+      "page": "0:1",
+      "version": "2433850566714675129",
+      "lastModified": "2026-12-17T06:37:30Z"
+    }
+  },
+  "method": "Figma-only web set. No PDF. Read visible page text, named updates and nested notes through depth 7. Historical mock values yield to dated PM decisions.",
+  "frames": [
+    {
+      "role": "pm",
+      "node": "12487:131689",
+      "label": "Users can browse templates under “Select a Template.” On hover, each thumbnail automatically plays in a muted loop with no controls.\r (10/29-2更新) 每次 hover 都從頭播放，滑出就停",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-1 / pm / 2-1_Start with Templates / 12487:131689",
+      "board": "12410:10414",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12487-131689"
+    },
+    {
+      "role": "pm",
+      "node": "15635:2",
+      "label": "說明 (11/26 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-2 / pm / 2-1_Start with Templates / 15635:2",
+      "board": "12410:10414",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15635-2"
+    },
+    {
+      "role": "pm",
+      "node": "15635:18",
+      "label": "User can skip templates and type their own prompt. Generate stays disabled while empty. ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-3 / pm / 2-1_Start with Templates / 15635:18",
+      "board": "12410:10414",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15635-18"
+    },
+    {
+      "role": "pm",
+      "node": "15785:136672",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-4 / pm / 2-1_Start with Templates / 15785:136672",
+      "board": "12410:10414",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15785-136672"
+    },
+    {
+      "role": "pm",
+      "node": "15785:136688",
+      "label": "User can clear the prompt with the trash icon. ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-5 / pm / 2-1_Start with Templates / 15785:136688",
+      "board": "12410:10414",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15785-136688"
+    },
+    {
+      "role": "pm",
+      "node": "14109:172950",
+      "label": "(10/18 update)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-6 / pm / 2-2_Adjust Video Settings / 14109:172950",
+      "board": "12435:25366",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14109-172950"
+    },
+    {
+      "role": "pm",
+      "node": "I12587:8274;12488:259542",
+      "label": "(10/18 update)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-7 / pm / 2-2_Adjust Video Settings / I12587:8274;12488:259542",
+      "board": "12435:25366",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12587-8274"
+    },
+    {
+      "role": "pm",
+      "node": "15805:13423",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-8 / pm / 2-2_Adjust Video Settings / 15805:13423",
+      "board": "12435:25366",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13423"
+    },
+    {
+      "role": "pm",
+      "node": "15805:13430",
+      "label": "(12/03) Model list adds Seedance 2.5 Flash (\"Balanced quality and speed for multi-shot stories.\"), placed between Seedance 2.0 Fast and Seedance 2.0 so the list runs",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-9 / pm / 2-2_Adjust Video Settings / 15805:13430",
+      "board": "12435:25366",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13430"
+    },
+    {
+      "role": "pm",
+      "node": "12410:15463",
+      "label": "10/18 更新 model description (Video Settings sync AI Video Generator)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-10 / pm / 98 Supported Model List / 12410:15463",
+      "board": "12410:15462",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12410-15463"
+    },
+    {
+      "role": "pm",
+      "node": "15805:13422",
+      "label": "10/18 更新 model description (Video Settings sync AI Video Generator)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-11 / pm / 98 Supported Model List / 15805:13422",
+      "board": "12410:15462",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13422"
+    },
+    {
+      "role": "pm",
+      "node": "12437:77967",
+      "label": "MyEdit_{project_name}.mp4",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-12 / pm / 97 File Naming / 12437:77967",
+      "board": "12437:77966",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12437-77967"
+    },
+    {
+      "role": "pm",
+      "node": "15788:13149",
+      "label": "MyEdit_{project_name}.mp4",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-13 / pm / 97 File Naming / 15788:13149",
+      "board": "12437:77966",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13149"
+    },
+    {
+      "role": "pm",
+      "node": "14349:8",
+      "label": "(10/27更新) Storyboard=>Video Production 如果遇到全部影片都生成失敗的時候，也要寄 EDM，然後使用者會停留在 Storyboard 並看到錯誤訊息。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-14 / pm / 95 EDM / 14349:8",
+      "board": "12437:78006",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14349-8"
+    },
+    {
+      "role": "pm",
+      "node": "12437:78011",
+      "label": "Yes. User should be able to export the result to Video Editor for further editing with editable subtitles and separate scene clips on main track.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-15 / pm / 93 Open in Editor Video Editor / 12437:78011",
+      "board": "12437:78010",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12437-78011"
+    },
+    {
+      "role": "pm",
+      "node": "14633:11530",
+      "label": "(11/13更新) Voice-over（Voice design）與 STT（字幕）都要扣點，不再免費；整個 Drama 不使用 TTS",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-16 / pm / 92 MX / 14633:11530",
+      "board": "12437:78012",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14633-11530"
+    },
+    {
+      "role": "pm",
+      "node": "15704:355",
+      "label": "各步驟的縮圖 (12/01 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-17 / pm / 9 MyProjects / 15704:355",
+      "board": "12484:6196",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15704-355"
+    },
+    {
+      "role": "pm",
+      "node": "15704:356",
+      "label": "各步驟的縮圖（12/01 修改，請確認後套用到上方原文）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-18 / pm / 9 MyProjects / 15704:356",
+      "board": "12484:6196",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15704-356"
+    },
+    {
+      "role": "pm",
+      "node": "15788:13125",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-19 / pm / 2-3_Submit Request / 15788:13125",
+      "board": "12437:25692",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13125"
+    },
+    {
+      "role": "pm",
+      "node": "15788:13132",
+      "label": "2  On submit, the request is saved as a Project.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-20 / pm / 2-3_Submit Request / 15788:13132",
+      "board": "12437:25692",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13132"
+    },
+    {
+      "role": "pm",
+      "node": "15805:13437",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-21 / pm / 2-3_Submit Request / 15805:13437",
+      "board": "12437:25692",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13437"
+    },
+    {
+      "role": "pm",
+      "node": "15805:13444",
+      "label": "(12/03) Crafting your Story Outline: rotating messages",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-22 / pm / 2-3_Submit Request / 15805:13444",
+      "board": "12437:25692",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13444"
+    },
+    {
+      "role": "pm",
+      "node": "15848:13573",
+      "label": "說明 (12/07 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-23 / pm / 2-3_Submit Request / 15848:13573",
+      "board": "12437:25692",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15848-13573"
+    },
+    {
+      "role": "pm",
+      "node": "15848:13575",
+      "label": "(12/07) Crafting your Story Outline: rotating messages",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-24 / pm / 2-3_Submit Request / 15848:13575",
+      "board": "12437:25692",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15848-13575"
+    },
+    {
+      "role": "pm",
+      "node": "13497:11434",
+      "label": "PM Note:",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-25 / pm / 2-3_Submit Request / 13497:11434",
+      "board": "12437:25692",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=13497-11434"
+    },
+    {
+      "role": "pm",
+      "node": "12486:6221",
+      "label": "Users can click the trash icon to clear the Outline content. The clear action supports Ctrl + Z to undo and restore the previous content. (10/29-2更新) Ctrl + Z 的 undo",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-26 / pm / 3-1_Edit Title & Outline / 12486:6221",
+      "board": "12437:96933",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12486-6221"
+    },
+    {
+      "role": "pm",
+      "node": "15853:13573",
+      "label": "(12/07) counter 559/4000",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-27 / pm / 3-1_Edit Title & Outline / 15853:13573",
+      "board": "12437:96933",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15853-13573"
+    },
+    {
+      "role": "pm",
+      "node": "15853:13575",
+      "label": "(12/07) Outline limit",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-28 / pm / 3-1_Edit Title & Outline / 15853:13575",
+      "board": "12437:96933",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15853-13575"
+    },
+    {
+      "role": "pm",
+      "node": "15853:13576",
+      "label": "(12/07) Outline input limit: 4000 chars",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-29 / pm / 3-1_Edit Title & Outline / 15853:13576",
+      "board": "12437:96933",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15853-13576"
+    },
+    {
+      "role": "pm",
+      "node": "15788:13133",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-30 / pm / 3-1_Edit Title & Outline / 15788:13133",
+      "board": "12437:96933",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13133"
+    },
+    {
+      "role": "pm",
+      "node": "15788:13140",
+      "label": "Story Outline Step",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-31 / pm / 3-1_Edit Title & Outline / 15788:13140",
+      "board": "12437:96933",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13140"
+    },
+    {
+      "role": "pm",
+      "node": "15853:13577",
+      "label": "說明 (12/07 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-32 / pm / 3-1_Edit Title & Outline / 15853:13577",
+      "board": "12437:96933",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15853-13577"
+    },
+    {
+      "role": "pm",
+      "node": "15853:13579",
+      "label": "Story Outline Step",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-33 / pm / 3-1_Edit Title & Outline / 15853:13579",
+      "board": "12437:96933",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15853-13579"
+    },
+    {
+      "role": "pm",
+      "node": "15805:13445",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-34 / pm / 3-2_Continue to Cast / 15805:13445",
+      "board": "12437:106384",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13445"
+    },
+    {
+      "role": "pm",
+      "node": "15805:13452",
+      "label": "(12/03) Creating your Characters and Scenes: rotating messages",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-35 / pm / 3-2_Continue to Cast / 15805:13452",
+      "board": "12437:106384",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13452"
+    },
+    {
+      "role": "pm",
+      "node": "15848:13576",
+      "label": "說明 (12/07 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-36 / pm / 3-2_Continue to Cast / 15848:13576",
+      "board": "12437:106384",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15848-13576"
+    },
+    {
+      "role": "pm",
+      "node": "15848:13578",
+      "label": "(12/07) Creating your Characters and Scenes: rotating messages",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-37 / pm / 3-2_Continue to Cast / 15848:13578",
+      "board": "12437:106384",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15848-13578"
+    },
+    {
+      "role": "pm",
+      "node": "12487:131672",
+      "label": "Previous Button Behavior",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-38 / pm / 3-3_Back to Previous / 12487:131672",
+      "board": "12437:111088",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12487-131672"
+    },
+    {
+      "role": "pm",
+      "node": "I12607:28582;12488:259542",
+      "label": "(11/13) AI no longer auto-matches scenes. Every scene from the Outline is listed by name in an empty state, same as Characters.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-39 / pm / 5-1_View Scenes / I12607:28582;12488:259542",
+      "board": "12601:285921",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12607-28582"
+    },
+    {
+      "role": "pm",
+      "node": "I12607:28593;12488:259542",
+      "label": "(11/13) Every scene card shows this empty state by default.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-40 / pm / 5-1_View Scenes / I12607:28593;12488:259542",
+      "board": "12601:285921",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12607-28593"
+    },
+    {
+      "role": "pm",
+      "node": "I12607:28645;12488:259542",
+      "label": "User can click [Choose Scene] or [Change Scene] to select a scene from the library. (11/13)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-41 / pm / 5-2_Change Scenes' Visual / I12607:28645;12488:259542",
+      "board": "12601:285924",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12607-28645"
+    },
+    {
+      "role": "pm",
+      "node": "I12610:73659;12488:259542",
+      "label": "Describe the scene to create Users can enter a text prompt to describe the scene they want to create. (9/23更新) The selected scene details value will affect the TTI r",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-42 / pm / 5-4_Create Scene / I12610:73659;12488:259542",
+      "board": "12601:285931",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12610-73659"
+    },
+    {
+      "role": "pm",
+      "node": "15731:12416",
+      "label": "說明 (12/02 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-43 / pm / 5-4_Create Scene / 15731:12416",
+      "board": "12601:285931",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15731-12416"
+    },
+    {
+      "role": "pm",
+      "node": "15731:12418",
+      "label": "Describe the scene to create Users can enter a text prompt to describe the scene they want to create. (9/23更新) The selected scene details value will affect the TTI r",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-44 / pm / 5-4_Create Scene / 15731:12418",
+      "board": "12601:285931",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15731-12418"
+    },
+    {
+      "role": "pm",
+      "node": "15924:13576",
+      "label": "(12/08) 修訂 – 說明 (12/02 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-45 / pm / 5-4_Create Scene / 15924:13576",
+      "board": "12601:285931",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15924-13576"
+    },
+    {
+      "role": "pm",
+      "node": "15924:13578",
+      "label": "Describe the scene to create Users can enter a text prompt to describe the scene they want to create. (9/23更新) The selected scene details value will affect the TTI r",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-46 / pm / 5-4_Create Scene / 15924:13578",
+      "board": "12601:285931",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15924-13578"
+    },
+    {
+      "role": "pm",
+      "node": "I12617:79021;12488:259542",
+      "label": "User can filter only in All Scenes and Preset Scenes.\r",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-47 / pm / 5-5_Filter Scene / I12617:79021;12488:259542",
+      "board": "12601:285929",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12617-79021"
+    },
+    {
+      "role": "pm",
+      "node": "15924:13582",
+      "label": "(12/08) 修訂 – 說明",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-48 / pm / 5-5_Filter Scene / 15924:13582",
+      "board": "12601:285929",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15924-13582"
+    },
+    {
+      "role": "pm",
+      "node": "I15924:13582;12488:259542",
+      "label": "User can filter only in All Scenes and Preset Scenes.\r",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-49 / pm / 5-5_Filter Scene / I15924:13582;12488:259542",
+      "board": "12601:285929",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15924-13582"
+    },
+    {
+      "role": "pm",
+      "node": "14086:48152",
+      "label": "10/16 更新: P1 改為只做 Filter，不做 AI Search。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-50 / pm / 5-5_Filter Scene / 14086:48152",
+      "board": "12601:285929",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14086-48152"
+    },
+    {
+      "role": "pm",
+      "node": "I12617:88819;12488:259542",
+      "label": "(11/13) Scenes are not auto-matched, so scene cards stay empty unless the user chooses one.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-51 / pm / 5-6_Generate Storyboard / I12617:88819;12488:259542",
+      "board": "12601:285930",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12617-88819"
+    },
+    {
+      "role": "pm",
+      "node": "I12617:93632;12488:259542",
+      "label": "Show a generating page while generation.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-52 / pm / 5-6_Generate Storyboard / I12617:93632;12488:259542",
+      "board": "12601:285930",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12617-93632"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12403",
+      "label": "(11/18) 修訂稿 – 5-6 Generate Storyboard",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-53 / pm / 5-6_Generate Storyboard / 15456:12403",
+      "board": "12601:285930",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12403"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12404",
+      "label": "(11/18) 修訂稿｜11/18 AI Mini Drama weekly meeting",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-54 / pm / 5-6_Generate Storyboard / 15456:12404",
+      "board": "12601:285930",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12404"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12405",
+      "label": "原文保留不動；藍字＝11/18 新增或修改，灰色刪除線＝11/18 刪除。確認後再套用到原文。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-55 / pm / 5-6_Generate Storyboard / 15456:12405",
+      "board": "12601:285930",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12405"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12406",
+      "label": "Show a generating page while generation.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-56 / pm / 5-6_Generate Storyboard / 15456:12406",
+      "board": "12601:285930",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12406"
+    },
+    {
+      "role": "pm",
+      "node": "I12827:30994;12488:259542",
+      "label": "Generate Video In New Project opens a new browser tab and generates the video there.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-57 / pm / 8-1_ flow: 4->3->4 / I12827:30994;12488:259542",
+      "board": "12664:18350",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12827-30994"
+    },
+    {
+      "role": "pm",
+      "node": "15788:13141",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-58 / pm / 8-1_ flow: 4->3->4 / 15788:13141",
+      "board": "12664:18350",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13141"
+    },
+    {
+      "role": "pm",
+      "node": "15788:13148",
+      "label": "(10/29更新) 新專案的 N 遞增、不疊括號，例如 20261028 → 20261028(1) → 20261028(2)；從 Landing 建立的專案名稱為建立當天日期，見 97 File Naming",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-59 / pm / 8-1_ flow: 4->3->4 / 15788:13148",
+      "board": "12664:18350",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13148"
+    },
+    {
+      "role": "pm",
+      "node": "14086:48125",
+      "label": "(10/16更新)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-60 / pm / 8-2_flow: 3->2->1 / 14086:48125",
+      "board": "12718:68439",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14086-48125"
+    },
+    {
+      "role": "pm",
+      "node": "12905:12081",
+      "label": "User clicks Continue to Characters & Scenes while the outline describes more than 5 characters. A drama supports at most 5. (10/29更新) 計算所有角色，包含不說話的角色；場景環境不算。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-61 / pm / 3-2_Error Handling / 12905:12081",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12905-12081"
+    },
+    {
+      "role": "pm",
+      "node": "12905:12082",
+      "label": "Block. Do not create anything and do not move to the next step.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-62 / pm / 3-2_Error Handling / 12905:12082",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12905-12082"
+    },
+    {
+      "role": "pm",
+      "node": "15109:12337",
+      "label": "Row 2 - 11/10 proposed update",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-63 / pm / 3-2_Error Handling / 15109:12337",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15109-12337"
+    },
+    {
+      "role": "pm",
+      "node": "15109:12338",
+      "label": "2（11/10 提案）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-64 / pm / 3-2_Error Handling / 15109:12338",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15109-12338"
+    },
+    {
+      "role": "pm",
+      "node": "15109:12339",
+      "label": "(11/10刪除) More scenes than the duration allows",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-65 / pm / 3-2_Error Handling / 15109:12339",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15109-12339"
+    },
+    {
+      "role": "pm",
+      "node": "15109:12341",
+      "label": "(11/10) Removed. The engine adjusts the storyboard to the selected duration and only compares the result, so it cannot tell this case apart from a length mismatch. H",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-66 / pm / 3-2_Error Handling / 15109:12341",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15109-12341"
+    },
+    {
+      "role": "pm",
+      "node": "13247:11319",
+      "label": "(9/21更新) Outline does not fit any supported length",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-67 / pm / 3-2_Error Handling / 13247:11319",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=13247-11319"
+    },
+    {
+      "role": "pm",
+      "node": "13247:11325",
+      "label": "(9/21更新) Outline length does not match the selected duration",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-68 / pm / 3-2_Error Handling / 13247:11325",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=13247-11325"
+    },
+    {
+      "role": "pm",
+      "node": "15109:12343",
+      "label": "Row 4 - 11/10 proposed update",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-69 / pm / 3-2_Error Handling / 15109:12343",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15109-12343"
+    },
+    {
+      "role": "pm",
+      "node": "15109:12344",
+      "label": "4（11/10 提案）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-70 / pm / 3-2_Error Handling / 15109:12344",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15109-12344"
+    },
+    {
+      "role": "pm",
+      "node": "15109:12345",
+      "label": "(9/21更新) Outline length does not match the selected duration",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-71 / pm / 3-2_Error Handling / 15109:12345",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15109-12345"
+    },
+    {
+      "role": "pm",
+      "node": "15109:12346",
+      "label": "After analyzing the outline, the story needs a different duration from the one selected by the user. For example, the story needs about 60 seconds, but the user sele",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-72 / pm / 3-2_Error Handling / 15109:12346",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15109-12346"
+    },
+    {
+      "role": "pm",
+      "node": "14883:2",
+      "label": "Row 6 - 11/05 proposed update",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-73 / pm / 3-2_Error Handling / 14883:2",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14883-2"
+    },
+    {
+      "role": "pm",
+      "node": "14883:4",
+      "label": "(11/05更新) 補充：按 Change to [N] seconds 之後",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-74 / pm / 3-2_Error Handling / 14883:4",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14883-4"
+    },
+    {
+      "role": "pm",
+      "node": "14918:2",
+      "label": "Row - 11/05 outline too short",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-75 / pm / 3-2_Error Handling / 14918:2",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14918-2"
+    },
+    {
+      "role": "pm",
+      "node": "14918:4",
+      "label": "(11/05新增) Outline is shorter than the shortest duration",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-76 / pm / 3-2_Error Handling / 14918:4",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14918-4"
+    },
+    {
+      "role": "pm",
+      "node": "14621:11528",
+      "label": "(10/29-3更新) Leaving while the characters and scenes are being created",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-77 / pm / 3-2_Error Handling / 14621:11528",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14621-11528"
+    },
+    {
+      "role": "pm",
+      "node": "14962:12267",
+      "label": "(11/05新增) No characters in the outline",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-78 / pm / 3-2_Error Handling / 14962:12267",
+      "board": "12614:73847",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14962-12267"
+    },
+    {
+      "role": "pm",
+      "node": "12785:13467",
+      "label": "Regeneration failure",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-79 / pm / 6-3_Error Handling / 12785:13467",
+      "board": "12783:21268",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12785-13467"
+    },
+    {
+      "role": "pm",
+      "node": "12785:13469",
+      "label": "The parts that fully succeeded keep their new version, selected by default.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-80 / pm / 6-3_Error Handling / 12785:13469",
+      "board": "12783:21268",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12785-13469"
+    },
+    {
+      "role": "pm",
+      "node": "12785:13481",
+      "label": "(10/29-3更新) The user can come back to this project from My Projects.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-81 / pm / 6-3_Error Handling / 12785:13481",
+      "board": "12783:21268",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12785-13481"
+    },
+    {
+      "role": "pm",
+      "node": "14440:11508",
+      "label": "New scene detected (10/28更新)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-82 / pm / 6-3_Error Handling / 14440:11508",
+      "board": "12783:21268",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14440-11508"
+    },
+    {
+      "role": "pm",
+      "node": "14440:11510",
+      "label": "Show the Add a New Scene? dialog, with the same copy and behavior as 6-2 #7 (Add Scene or Continue Without Adding; no X and no option to cancel the whole action).",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-83 / pm / 6-3_Error Handling / 14440:11510",
+      "board": "12783:21268",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14440-11510"
+    },
+    {
+      "role": "pm",
+      "node": "14868:11652",
+      "label": "Voice-over generation failure",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-84 / pm / 6-3_Error Handling / 14868:11652",
+      "board": "12783:21268",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14868-11652"
+    },
+    {
+      "role": "pm",
+      "node": "14868:11653",
+      "label": "所有 scene 的 voice-over 一起重生時（Regenerate Storyboard，包含沒有勾選的 parts；Edit popup 內的 Regenerate photo；或 Edit with AI 依改動幅度更新 voice-over），(11/13) 重生時背後一起做的項目，自動重試一次後仍有失敗：voi",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-85 / pm / 6-3_Error Handling / 14868:11653",
+      "board": "12783:21268",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14868-11653"
+    },
+    {
+      "role": "pm",
+      "node": "14868:11654",
+      "label": "(11/13) 所有 scene 一起沿用上一版的 voice-over，沒有上一版則全部靜音。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-86 / pm / 6-3_Error Handling / 14868:11654",
+      "board": "12783:21268",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14868-11654"
+    },
+    {
+      "role": "pm",
+      "node": "14868:11655",
+      "label": "(11/13) Title: Some Parts Couldn't Be Generated",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-87 / pm / 6-3_Error Handling / 14868:11655",
+      "board": "12783:21268",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14868-11655"
+    },
+    {
+      "role": "pm",
+      "node": "15802:13435",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-88 / pm / 6-1_Storyboard Overview / 15802:13435",
+      "board": "12640:18049",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15802-13435"
+    },
+    {
+      "role": "pm",
+      "node": "15802:13442",
+      "label": "Story Preview description: Preview your story with storyboard images and audio before generating the final video. Images shown here may differ from your final video.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-89 / pm / 6-1_Storyboard Overview / 15802:13442",
+      "board": "12640:18049",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15802-13442"
+    },
+    {
+      "role": "pm",
+      "node": "I12654:18224;12488:259542",
+      "label": "After generation, the first scene card is selected by default. Users cannot deselect scene cards; one scene must always remain selected.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-90 / pm / 6-1_Storyboard Overview / I12654:18224;12488:259542",
+      "board": "12640:18049",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12654-18224"
+    },
+    {
+      "role": "pm",
+      "node": "14447:11506",
+      "label": "(10/28更新) 如果遇到分鏡圖生成失敗的情況，先回去找有沒有gen成功的，有的話就顯示上一版，如果真的都沒有，就顯示 Failed 狀態",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-91 / pm / 6-1_Storyboard Overview / 14447:11506",
+      "board": "12640:18049",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14447-11506"
+    },
+    {
+      "role": "pm",
+      "node": "I12970:199651;15798:13137",
+      "label": "Summary field (12/03 editable overlay)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-92 / pm / 6-1_Storyboard Overview / I12970:199651;15798:13137",
+      "board": "12640:18049",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12970-199651"
+    },
+    {
+      "role": "pm",
+      "node": "I12970:199651;15798:13159",
+      "label": "Script field (12/03 editable overlay)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-93 / pm / 6-1_Storyboard Overview / I12970:199651;15798:13159",
+      "board": "12640:18049",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12970-199651"
+    },
+    {
+      "role": "pm",
+      "node": "I12970:199685;12488:259542",
+      "label": "A scene whose storyboard image failed shows a Failed card instead of a thumbnail. Its theme and summary are still there, so only the image is missing.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-94 / pm / 6-1_Storyboard Overview / I12970:199685;12488:259542",
+      "board": "12640:18049",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12970-199685"
+    },
+    {
+      "role": "pm",
+      "node": "15974:13577",
+      "label": "(12/09) 修訂稿 – 字幕位置",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-95 / pm / 6-1_Storyboard Overview / 15974:13577",
+      "board": "12640:18049",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15974-13577"
+    },
+    {
+      "role": "pm",
+      "node": "15974:13578",
+      "label": "(12/09) 修訂稿｜字幕位置（#445454a7aa11）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-96 / pm / 6-1_Storyboard Overview / 15974:13578",
+      "board": "12640:18049",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15974-13578"
+    },
+    {
+      "role": "pm",
+      "node": "15974:13579",
+      "label": "新增規則；粉紅字＝12/09 新增。Story Preview（animatic）與 Video Production 影片都適用。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-97 / pm / 6-1_Storyboard Overview / 15974:13579",
+      "board": "12640:18049",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15974-13579"
+    },
+    {
+      "role": "pm",
+      "node": "15974:13580",
+      "label": "(12/09) 字幕位置依影片比例分開設定。量法：字幕最後一行的底部到畫面底部的距離 ÷ 畫面高度；字幕從這條線往上長，兩行時往上加。一律用百分比，不用 px。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-98 / pm / 6-1_Storyboard Overview / 15974:13580",
+      "board": "12640:18049",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15974-13580"
+    },
+    {
+      "role": "pm",
+      "node": "I12673:52204;12488:259542",
+      "label": "10/18 更新 ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-99 / pm / 6-2_Edit Story Parts / I12673:52204;12488:259542",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12673-52204"
+    },
+    {
+      "role": "pm",
+      "node": "I12673:52678;15798:13137",
+      "label": "Summary field (12/03 editable overlay)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-100 / pm / 6-2_Edit Story Parts / I12673:52678;15798:13137",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12673-52678"
+    },
+    {
+      "role": "pm",
+      "node": "I12673:52678;15798:13144",
+      "label": "expand (12/03)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-101 / pm / 6-2_Edit Story Parts / I12673:52678;15798:13144",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12673-52678"
+    },
+    {
+      "role": "pm",
+      "node": "I12673:52678;15798:13159",
+      "label": "Script field (12/03 editable overlay)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-102 / pm / 6-2_Edit Story Parts / I12673:52678;15798:13159",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12673-52678"
+    },
+    {
+      "role": "pm",
+      "node": "I12673:52678;15798:13166",
+      "label": "expand (12/03)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-103 / pm / 6-2_Edit Story Parts / I12673:52678;15798:13166",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12673-52678"
+    },
+    {
+      "role": "pm",
+      "node": "14877:11545",
+      "label": "10/18更新 ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-104 / pm / 6-2_Edit Story Parts / 14877:11545",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14877-11545"
+    },
+    {
+      "role": "pm",
+      "node": "15799:13414",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-105 / pm / 6-2_Edit Story Parts / 15799:13414",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13414"
+    },
+    {
+      "role": "pm",
+      "node": "15799:13421",
+      "label": "(12/03) Summary and Script each get an expand icon at the bottom-right of the field (after the trash icon). Clicking it opens a larger dialog for reading and editing",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-106 / pm / 6-2_Edit Story Parts / 15799:13421",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13421"
+    },
+    {
+      "role": "pm",
+      "node": "I12673:52686;15798:13137",
+      "label": "Summary field (12/03 editable overlay)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-107 / pm / 6-2_Edit Story Parts / I12673:52686;15798:13137",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12673-52686"
+    },
+    {
+      "role": "pm",
+      "node": "I12673:52686;15798:13144",
+      "label": "expand (12/03)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-108 / pm / 6-2_Edit Story Parts / I12673:52686;15798:13144",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12673-52686"
+    },
+    {
+      "role": "pm",
+      "node": "I12673:52686;15798:13159",
+      "label": "Script field (12/03 editable overlay)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-109 / pm / 6-2_Edit Story Parts / I12673:52686;15798:13159",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12673-52686"
+    },
+    {
+      "role": "pm",
+      "node": "I12673:52686;15798:13166",
+      "label": "expand (12/03)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-110 / pm / 6-2_Edit Story Parts / I12673:52686;15798:13166",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12673-52686"
+    },
+    {
+      "role": "pm",
+      "node": "14136:175782",
+      "label": "10/18 補充：",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-111 / pm / 6-2_Edit Story Parts / 14136:175782",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14136-175782"
+    },
+    {
+      "role": "pm",
+      "node": "14902:11529",
+      "label": "11/05 修改版（原說明未動）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-112 / pm / 6-2_Edit Story Parts / 14902:11529",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14902-11529"
+    },
+    {
+      "role": "pm",
+      "node": "14902:11532",
+      "label": "10/18更新 ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-113 / pm / 6-2_Edit Story Parts / 14902:11532",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14902-11532"
+    },
+    {
+      "role": "pm",
+      "node": "I12691:52830;12488:259542",
+      "label": "10/18更新 ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-114 / pm / 6-2_Edit Story Parts / I12691:52830;12488:259542",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12691-52830"
+    },
+    {
+      "role": "pm",
+      "node": "14902:11533",
+      "label": "11/05 修改版（原說明未動）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-115 / pm / 6-2_Edit Story Parts / 14902:11533",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14902-11533"
+    },
+    {
+      "role": "pm",
+      "node": "14902:11536",
+      "label": "10/18更新 ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-116 / pm / 6-2_Edit Story Parts / 14902:11536",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14902-11536"
+    },
+    {
+      "role": "pm",
+      "node": "14877:11535",
+      "label": "The updated content replaces the previous text in the fields AI changed.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-117 / pm / 6-2_Edit Story Parts / 14877:11535",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14877-11535"
+    },
+    {
+      "role": "pm",
+      "node": "I12691:52912;12488:259542",
+      "label": "10/18更新 ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-118 / pm / 6-2_Edit Story Parts / I12691:52912;12488:259542",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12691-52912"
+    },
+    {
+      "role": "pm",
+      "node": "I12691:57922;12488:259542",
+      "label": "10/18 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-119 / pm / 6-2_Edit Story Parts / I12691:57922;12488:259542",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12691-57922"
+    },
+    {
+      "role": "pm",
+      "node": "15296:12397",
+      "label": "(11/13) 提案 v2：部分內容失敗提示（global）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-120 / pm / 6-2_Edit Story Parts / 15296:12397",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15296-12397"
+    },
+    {
+      "role": "pm",
+      "node": "15296:12557",
+      "label": "Annotation (11/13)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-121 / pm / 6-2_Edit Story Parts / 15296:12557",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15296-12557"
+    },
+    {
+      "role": "pm",
+      "node": "15296:12558",
+      "label": "(11/13) Popup 內顯示提示文字，實際 UI 由 UI designer 決定",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-122 / pm / 6-2_Edit Story Parts / 15296:12558",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15296-12558"
+    },
+    {
+      "role": "pm",
+      "node": "15296:12555",
+      "label": "Annotation (11/13)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-123 / pm / 6-2_Edit Story Parts / 15296:12555",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15296-12555"
+    },
+    {
+      "role": "pm",
+      "node": "15296:12556",
+      "label": "(11/13) 失敗提示改放在 Story Preview 上方（global），Retry 一起重生失敗項目並收費。scene 卡片不再各自顯示。實際 UI 由 UI designer 決定",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-124 / pm / 6-2_Edit Story Parts / 15296:12556",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15296-12556"
+    },
+    {
+      "role": "pm",
+      "node": "I14136:175790;12488:259542",
+      "label": "10/18更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-125 / pm / 6-2_Edit Story Parts / I14136:175790;12488:259542",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14136-175790"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12407",
+      "label": "(11/18) 修訂稿 – 6-2 #3",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-126 / pm / 6-2_Edit Story Parts / 15456:12407",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12407"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12408",
+      "label": "(11/18) 修訂稿｜11/18 AI Mini Drama weekly meeting",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-127 / pm / 6-2_Edit Story Parts / 15456:12408",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12408"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12409",
+      "label": "原文保留不動；藍字＝11/18 新增或修改，灰色刪除線＝11/18 刪除。確認後再套用到原文。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-128 / pm / 6-2_Edit Story Parts / 15456:12409",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12409"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12410",
+      "label": "10/18更新 ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-129 / pm / 6-2_Edit Story Parts / 15456:12410",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12410"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12411",
+      "label": "(11/18) 修訂稿 – 6-2 #5",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-130 / pm / 6-2_Edit Story Parts / 15456:12411",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12411"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12412",
+      "label": "(11/18) 修訂稿｜11/18 AI Mini Drama weekly meeting",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-131 / pm / 6-2_Edit Story Parts / 15456:12412",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12412"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12413",
+      "label": "原文保留不動；藍字＝11/18 新增或修改，灰色刪除線＝11/18 刪除。確認後再套用到原文。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-132 / pm / 6-2_Edit Story Parts / 15456:12413",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12413"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12414",
+      "label": "User can click the send button or press Enter to submit.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-133 / pm / 6-2_Edit Story Parts / 15456:12414",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12414"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12415",
+      "label": "(11/18) 修訂稿 – 6-2 #6",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-134 / pm / 6-2_Edit Story Parts / 15456:12415",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12415"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12416",
+      "label": "(11/18) 修訂稿｜11/18 AI Mini Drama weekly meeting",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-135 / pm / 6-2_Edit Story Parts / 15456:12416",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12416"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12417",
+      "label": "原文保留不動；藍字＝11/18 新增或修改，灰色刪除線＝11/18 刪除。確認後再套用到原文。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-136 / pm / 6-2_Edit Story Parts / 15456:12417",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12417"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12418",
+      "label": "10/18更新 ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-137 / pm / 6-2_Edit Story Parts / 15456:12418",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12418"
+    },
+    {
+      "role": "pm",
+      "node": "15799:13287",
+      "label": "(12/03) Expand Script",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-138 / pm / 6-2_Edit Story Parts / 15799:13287",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13287"
+    },
+    {
+      "role": "pm",
+      "node": "I15799:13291;15798:13137",
+      "label": "Summary field (12/03 editable overlay)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-139 / pm / 6-2_Edit Story Parts / I15799:13291;15798:13137",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13291"
+    },
+    {
+      "role": "pm",
+      "node": "I15799:13291;15798:13144",
+      "label": "expand (12/03)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-140 / pm / 6-2_Edit Story Parts / I15799:13291;15798:13144",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13291"
+    },
+    {
+      "role": "pm",
+      "node": "I15799:13291;15798:13159",
+      "label": "Script field (12/03 editable overlay)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-141 / pm / 6-2_Edit Story Parts / I15799:13291;15798:13159",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13291"
+    },
+    {
+      "role": "pm",
+      "node": "I15799:13291;15798:13166",
+      "label": "expand (12/03)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-142 / pm / 6-2_Edit Story Parts / I15799:13291;15798:13166",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13291"
+    },
+    {
+      "role": "pm",
+      "node": "15799:13358",
+      "label": "Script field (12/03 editable overlay)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-143 / pm / 6-2_Edit Story Parts / 15799:13358",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13358"
+    },
+    {
+      "role": "pm",
+      "node": "15799:13412",
+      "label": "(12/03) note",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-144 / pm / 6-2_Edit Story Parts / 15799:13412",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13412"
+    },
+    {
+      "role": "pm",
+      "node": "15799:13413",
+      "label": "(12/03) Opened from the expand icon in Summary / Script.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-145 / pm / 6-2_Edit Story Parts / 15799:13413",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13413"
+    },
+    {
+      "role": "pm",
+      "node": "15799:13430",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-146 / pm / 6-2_Edit Story Parts / 15799:13430",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13430"
+    },
+    {
+      "role": "pm",
+      "node": "15799:13437",
+      "label": "(12/03) Expand Summary / Script (Storyboard and Video Production Edit popups)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-147 / pm / 6-2_Edit Story Parts / 15799:13437",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13437"
+    },
+    {
+      "role": "pm",
+      "node": "15854:13573",
+      "label": "(12/07) 修訂稿 – 6-2 #6",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-148 / pm / 6-2_Edit Story Parts / 15854:13573",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15854-13573"
+    },
+    {
+      "role": "pm",
+      "node": "15854:13574",
+      "label": "(12/07) 修訂稿｜#0eb6ccd3471b Edit with AI 執行中兩欄一起顯示更新中",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-149 / pm / 6-2_Edit Story Parts / 15854:13574",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15854-13574"
+    },
+    {
+      "role": "pm",
+      "node": "15854:13575",
+      "label": "原文保留不動；粉紅字＝12/07 修改（取代前兩行「只有被改的欄位顯示更新中」）。確認後再套用到原文。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-150 / pm / 6-2_Edit Story Parts / 15854:13575",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15854-13575"
+    },
+    {
+      "role": "pm",
+      "node": "15854:13576",
+      "label": "10/18更新 ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-151 / pm / 6-2_Edit Story Parts / 15854:13576",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15854-13576"
+    },
+    {
+      "role": "pm",
+      "node": "15854:13577",
+      "label": "說明 (12/07 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-152 / pm / 6-2_Edit Story Parts / 15854:13577",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15854-13577"
+    },
+    {
+      "role": "pm",
+      "node": "15854:13579",
+      "label": "(12/03) Expand Summary / Script (Storyboard and Video Production Edit popups)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-153 / pm / 6-2_Edit Story Parts / 15854:13579",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15854-13579"
+    },
+    {
+      "role": "pm",
+      "node": "15890:13573",
+      "label": "(12/08) 修訂稿 – 6-2 #5",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-154 / pm / 6-2_Edit Story Parts / 15890:13573",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15890-13573"
+    },
+    {
+      "role": "pm",
+      "node": "15890:13574",
+      "label": "(12/08) 修訂稿｜Edit with AI 點數文案",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-155 / pm / 6-2_Edit Story Parts / 15890:13574",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15890-13574"
+    },
+    {
+      "role": "pm",
+      "node": "15890:13575",
+      "label": "原文保留不動；粉紅字＝12/08 新增，灰色刪除線＝12/08 取代。確認後再套用到原文。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-156 / pm / 6-2_Edit Story Parts / 15890:13575",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15890-13575"
+    },
+    {
+      "role": "pm",
+      "node": "15890:13576",
+      "label": "User can click the send button or press Enter to submit.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-157 / pm / 6-2_Edit Story Parts / 15890:13576",
+      "board": "12640:18052",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15890-13576"
+    },
+    {
+      "role": "pm",
+      "node": "I12758:82919;12488:259542",
+      "label": "10/19 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-158 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / I12758:82919;12488:259542",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12758-82919"
+    },
+    {
+      "role": "pm",
+      "node": "I12758:82929;12488:259542",
+      "label": "Every card shows the generating state at the same time.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-159 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / I12758:82929;12488:259542",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12758-82929"
+    },
+    {
+      "role": "pm",
+      "node": "I12960:197837;12488:259542",
+      "label": "Subtitle style for ‘Animatic Video’ should sync Storytelling’s default subtitle style.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-160 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / I12960:197837;12488:259542",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12960-197837"
+    },
+    {
+      "role": "pm",
+      "node": "14852:11542",
+      "label": "11/05 更新 說明（待確認）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-161 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / 14852:11542",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14852-11542"
+    },
+    {
+      "role": "pm",
+      "node": "14852:11544",
+      "label": "11/05 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-162 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / 14852:11544",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14852-11544"
+    },
+    {
+      "role": "pm",
+      "node": "14852:11545",
+      "label": "Regenerate Storyboard 確認 dialog：",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-163 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / 14852:11545",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14852-11545"
+    },
+    {
+      "role": "pm",
+      "node": "14852:11546",
+      "label": "11/05 更新 說明（待確認）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-164 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / 14852:11546",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14852-11546"
+    },
+    {
+      "role": "pm",
+      "node": "14852:11548",
+      "label": "11/05 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-165 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / 14852:11548",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14852-11548"
+    },
+    {
+      "role": "pm",
+      "node": "14852:11550",
+      "label": "11/05 更新 說明（待確認）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-166 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / 14852:11550",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14852-11550"
+    },
+    {
+      "role": "pm",
+      "node": "14852:11552",
+      "label": "11/05 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-167 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / 14852:11552",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14852-11552"
+    },
+    {
+      "role": "pm",
+      "node": "15972:13577",
+      "label": "(12/08) 修訂稿 – Regenerate Storyboard 點數顯示",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-168 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / 15972:13577",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15972-13577"
+    },
+    {
+      "role": "pm",
+      "node": "15972:13578",
+      "label": "(12/08) 修訂稿｜Regenerate Storyboard 外層按鈕不顯示點數（#ca72fc96cdd0）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-169 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / 15972:13578",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15972-13578"
+    },
+    {
+      "role": "pm",
+      "node": "15972:13579",
+      "label": "原文保留不動；粉紅字＝12/08 新增。確認後再套用到原文。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-170 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / 15972:13579",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15972-13579"
+    },
+    {
+      "role": "pm",
+      "node": "15972:13580",
+      "label": "(12/08) 頁面上的 Regenerate Storyboard 按鈕不顯示點數，只在確認 dialog 的 Regenerate N parts 按鈕上顯示（依勾選的 parts 計算）。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-171 / pm / 6-3_Regenerate Storyboard (Photo&Text&Voiceover) + Version Controls / 15972:13580",
+      "board": "12640:18059",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15972-13580"
+    },
+    {
+      "role": "pm",
+      "node": "I12827:25933;12488:259542",
+      "label": "A progress bar and percentage show how far the generation has got.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-172 / pm / 6-4_Generate Video / I12827:25933;12488:259542",
+      "board": "12640:18066",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12827-25933"
+    },
+    {
+      "role": "pm",
+      "node": "15805:13461",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-173 / pm / 6-4_Generate Video / 15805:13461",
+      "board": "12640:18066",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13461"
+    },
+    {
+      "role": "pm",
+      "node": "15805:13468",
+      "label": "(12/03) Creating your drama video (also 8-1 Generate Video In New Project): rotating messages",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-174 / pm / 6-4_Generate Video / 15805:13468",
+      "board": "12640:18066",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13468"
+    },
+    {
+      "role": "pm",
+      "node": "15848:13582",
+      "label": "說明 (12/07 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-175 / pm / 6-4_Generate Video / 15848:13582",
+      "board": "12640:18066",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15848-13582"
+    },
+    {
+      "role": "pm",
+      "node": "15848:13584",
+      "label": "(12/07) Creating your drama video (also 8-1 Generate Video In New Project): rotating messages",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-176 / pm / 6-4_Generate Video / 15848:13584",
+      "board": "12640:18066",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15848-13584"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12419",
+      "label": "(11/18) 修訂稿 – 6-4 Generate Video",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-177 / pm / 6-4_Generate Video / 15456:12419",
+      "board": "12640:18066",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12419"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12420",
+      "label": "(11/18) 修訂稿｜11/18 AI Mini Drama weekly meeting",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-178 / pm / 6-4_Generate Video / 15456:12420",
+      "board": "12640:18066",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12420"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12421",
+      "label": "原文保留不動；藍字＝11/18 新增或修改，灰色刪除線＝11/18 刪除。確認後再套用到原文。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-179 / pm / 6-4_Generate Video / 15456:12421",
+      "board": "12640:18066",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12421"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12422",
+      "label": "User can click Generate Video to turn the storyboard into the final video.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-180 / pm / 6-4_Generate Video / 15456:12422",
+      "board": "12640:18066",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12422"
+    },
+    {
+      "role": "pm",
+      "node": "15793:13137",
+      "label": "(12/03) Removed label",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-181 / pm / 8-3_flow: 2->1->2 / 15793:13137",
+      "board": "12689:52827",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15793-13137"
+    },
+    {
+      "role": "pm",
+      "node": "15793:13138",
+      "label": "(12/03) Removed: no \"Back to Outline?\" dialog.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-182 / pm / 8-3_flow: 2->1->2 / 15793:13138",
+      "board": "12689:52827",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15793-13138"
+    },
+    {
+      "role": "pm",
+      "node": "15793:13140",
+      "label": "(12/03) designer note",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-183 / pm / 8-3_flow: 2->1->2 / 15793:13140",
+      "board": "12689:52827",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15793-13140"
+    },
+    {
+      "role": "pm",
+      "node": "15793:13141",
+      "label": "(12/03) Low-key hint, only when the user",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-184 / pm / 8-3_flow: 2->1->2 / 15793:13141",
+      "board": "12689:52827",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15793-13141"
+    },
+    {
+      "role": "pm",
+      "node": "14905:11525",
+      "label": "11/05 修改版（原說明未動）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-185 / pm / 8-3_flow: 2->1->2 / 14905:11525",
+      "board": "12689:52827",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14905-11525"
+    },
+    {
+      "role": "pm",
+      "node": "I14905:11525;12488:259542",
+      "label": "Continue to Characters & Scenes takes the user forward again.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-186 / pm / 8-3_flow: 2->1->2 / I14905:11525;12488:259542",
+      "board": "12689:52827",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14905-11525"
+    },
+    {
+      "role": "pm",
+      "node": "14912:11545",
+      "label": "11/05 修改版（原說明未動）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-187 / pm / 8-3_flow: 2->1->2 / 14912:11545",
+      "board": "12689:52827",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14912-11545"
+    },
+    {
+      "role": "pm",
+      "node": "I14912:11545;12488:259542",
+      "label": "As long as no storyboard has been generated yet, Previous shows a confirmation dialog first, because editing the outline can replace every character and scene alread",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-188 / pm / 8-3_flow: 2->1->2 / I14912:11545;12488:259542",
+      "board": "12689:52827",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14912-11545"
+    },
+    {
+      "role": "pm",
+      "node": "15793:13142",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-189 / pm / 8-3_flow: 2->1->2 / 15793:13142",
+      "board": "12689:52827",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15793-13142"
+    },
+    {
+      "role": "pm",
+      "node": "15793:13149",
+      "label": "As long as no storyboard has been generated yet, Previous shows a confirmation dialog first, because editing the outline can replace every character and scene alread",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-190 / pm / 8-3_flow: 2->1->2 / 15793:13149",
+      "board": "12689:52827",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15793-13149"
+    },
+    {
+      "role": "pm",
+      "node": "15793:13150",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-191 / pm / 8-3_flow: 2->1->2 / 15793:13150",
+      "board": "12689:52827",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15793-13150"
+    },
+    {
+      "role": "pm",
+      "node": "15793:13157",
+      "label": "(12/03) When the user comes back to Story Outline after choosing at least one character or scene, a low-key hint appears near Continue to Characters & Scenes:",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-192 / pm / 8-3_flow: 2->1->2 / 15793:13157",
+      "board": "12689:52827",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15793-13157"
+    },
+    {
+      "role": "pm",
+      "node": "12740:15768",
+      "label": "Out-of-scope request in Edit with AI",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-193 / pm / 6-2_Error_Handling / 12740:15768",
+      "board": "12691:52917",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12740-15768"
+    },
+    {
+      "role": "pm",
+      "node": "12740:15782",
+      "label": "Show a dialog as soon as generation fails. Do not leave Scene Image Preview in a loading state.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-194 / pm / 6-2_Error_Handling / 12740:15782",
+      "board": "12691:52917",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12740-15782"
+    },
+    {
+      "role": "pm",
+      "node": "14556:11605",
+      "label": "Edit with AI after manual edits  (10/29更新)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-195 / pm / 6-2_Error_Handling / 14556:11605",
+      "board": "12691:52917",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14556-11605"
+    },
+    {
+      "role": "pm",
+      "node": "14561:11611",
+      "label": "New scene detected (10/29更新)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-196 / pm / 6-2_Error_Handling / 14561:11611",
+      "board": "12691:52917",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14561-11611"
+    },
+    {
+      "role": "pm",
+      "node": "14561:11612",
+      "label": "(10/29-2更新) IRIS 偵測到內容含新 scene（環境圖）時：Edit with AI、Refine with AI、Regenerate photo／video、Regenerate Storyboard／All Videos、Generate Video。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-197 / pm / 6-2_Error_Handling / 14561:11612",
+      "board": "12691:52917",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14561-11612"
+    },
+    {
+      "role": "pm",
+      "node": "14545:4",
+      "label": "(10/29更新) Edit with AI 要求復原／回到上一版",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-198 / pm / 6-2_Error_Handling / 14545:4",
+      "board": "12691:52917",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14545-4"
+    },
+    {
+      "role": "pm",
+      "node": "12826:13270",
+      "label": "Confirm the spend before starting, since this is the most expensive action in the flow and cannot be undone.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-199 / pm / 6-4_Error Handling / 12826:13270",
+      "board": "12713:68417",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12826-13270"
+    },
+    {
+      "role": "pm",
+      "node": "12826:13288",
+      "label": "(10/29-3更新) Warn before leaving rather than cancelling.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-200 / pm / 6-4_Error Handling / 12826:13288",
+      "board": "12713:68417",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12826-13288"
+    },
+    {
+      "role": "pm",
+      "node": "14349:4",
+      "label": "(10/24更新) All videos failed",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-201 / pm / 6-4_Error Handling / 14349:4",
+      "board": "12713:68417",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14349-4"
+    },
+    {
+      "role": "pm",
+      "node": "14349:6",
+      "label": "Stay on Storyboard (do not move to Video Production) and show an error message.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-202 / pm / 6-4_Error Handling / 14349:6",
+      "board": "12713:68417",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14349-6"
+    },
+    {
+      "role": "pm",
+      "node": "14440:11514",
+      "label": "New scene detected (10/28更新)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-203 / pm / 6-4_Error Handling / 14440:11514",
+      "board": "12713:68417",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14440-11514"
+    },
+    {
+      "role": "pm",
+      "node": "14440:11516",
+      "label": "Show the Add a New Scene? dialog, with the same copy and behavior as 6-2 #7 (Add Scene or Continue Without Adding; no X and no option to cancel the whole action).",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-204 / pm / 6-4_Error Handling / 14440:11516",
+      "board": "12713:68417",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14440-11516"
+    },
+    {
+      "role": "pm",
+      "node": "16045:8",
+      "label": "(12/10) Too many characters in a scene for the selected model",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-205 / pm / 6-4_Error Handling / 16045:8",
+      "board": "12713:68417",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=16045-8"
+    },
+    {
+      "role": "pm",
+      "node": "16045:9",
+      "label": "(12/10) User clicks Generate Video (also Generate Video In New Project, and Regenerate video / Regenerate All Videos in Step 4), and one or more scenes have more cha",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-206 / pm / 6-4_Error Handling / 16045:9",
+      "board": "12713:68417",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=16045-9"
+    },
+    {
+      "role": "pm",
+      "node": "16045:10",
+      "label": "(12/11) The engine checks right after syncing the text, before generating any extra images (scene images, costume photos, prop sheet) or videos. If any scene is over",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-207 / pm / 6-4_Error Handling / 16045:10",
+      "board": "12713:68417",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=16045-10"
+    },
+    {
+      "role": "pm",
+      "node": "16045:11",
+      "label": "(12/11) Title: Too Many Characters in a Scene",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-208 / pm / 6-4_Error Handling / 16045:11",
+      "board": "12713:68417",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=16045-11"
+    },
+    {
+      "role": "pm",
+      "node": "15360:12395",
+      "label": "If a scene video fails, show a Failed placeholder instead of its thumbnail.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-209 / pm / 7-1_Preview / 15360:12395",
+      "board": "12758:82995",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15360-12395"
+    },
+    {
+      "role": "pm",
+      "node": "I12852:68972;12488:259542",
+      "label": "(9/23更新) Subtitle settings (UI TBD) => default on. User can turn on/off subtitle, and the settings will affect Export result.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-210 / pm / 7-1_Preview / I12852:68972;12488:259542",
+      "board": "12758:82995",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12852-68972"
+    },
+    {
+      "role": "pm",
+      "node": "15359:12390",
+      "label": "(11/16) 提案：Video 頁部分內容失敗提示（global）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-211 / pm / 7-1_Preview / 15359:12390",
+      "board": "12758:82995",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15359-12390"
+    },
+    {
+      "role": "pm",
+      "node": "I15359:12400;12488:259542",
+      "label": "(11/16) 有 clip 或字幕失敗時，播放器下方顯示 global「部分內容失敗」提示＋Retry（同 Storyboard，文案改為 your video）。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-212 / pm / 7-1_Preview / I15359:12400;12488:259542",
+      "board": "12758:82995",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15359-12400"
+    },
+    {
+      "role": "pm",
+      "node": "15359:12408",
+      "label": "Annotation (11/16)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-213 / pm / 7-1_Preview / 15359:12408",
+      "board": "12758:82995",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15359-12408"
+    },
+    {
+      "role": "pm",
+      "node": "15359:12409",
+      "label": "(11/16) Video 頁也有 global 失敗提示＋Retry：一起重做失敗的 clip（只補缺的定裝照／場景圖）；只有字幕失敗的 clip 只重做 STT。實際 UI 由 UI designer 決定",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-214 / pm / 7-1_Preview / 15359:12409",
+      "board": "12758:82995",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15359-12409"
+    },
+    {
+      "role": "pm",
+      "node": "14176:11614",
+      "label": "10/19 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-215 / pm / 7-2_Edit Video / 14176:11614",
+      "board": "12758:82996",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14176-11614"
+    },
+    {
+      "role": "pm",
+      "node": "14176:11615",
+      "label": "Edit with AI works the same way as 6-2.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-216 / pm / 7-2_Edit Video / 14176:11615",
+      "board": "12758:82996",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14176-11615"
+    },
+    {
+      "role": "pm",
+      "node": "15799:13422",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-217 / pm / 7-2_Edit Video / 15799:13422",
+      "board": "12758:82996",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13422"
+    },
+    {
+      "role": "pm",
+      "node": "15799:13429",
+      "label": "(12/03) Same as 6-2: Summary and Script have an expand icon at the bottom-right that opens a larger dialog, and the Script limit is 2000 characters (Summary stays at",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-218 / pm / 7-2_Edit Video / 15799:13429",
+      "board": "12758:82996",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15799-13429"
+    },
+    {
+      "role": "pm",
+      "node": "14188:11719",
+      "label": "10/19 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-219 / pm / 7-3_Regen All Videos & Version Control / 14188:11719",
+      "board": "12758:82997",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14188-11719"
+    },
+    {
+      "role": "pm",
+      "node": "14188:11724",
+      "label": "10/19 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-220 / pm / 7-3_Regen All Videos & Version Control / 14188:11724",
+      "board": "12758:82997",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14188-11724"
+    },
+    {
+      "role": "pm",
+      "node": "14188:11730",
+      "label": "10/19 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-221 / pm / 7-3_Regen All Videos & Version Control / 14188:11730",
+      "board": "12758:82997",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14188-11730"
+    },
+    {
+      "role": "pm",
+      "node": "14188:11736",
+      "label": "10/19 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-222 / pm / 7-3_Regen All Videos & Version Control / 14188:11736",
+      "board": "12758:82997",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14188-11736"
+    },
+    {
+      "role": "pm",
+      "node": "15972:13581",
+      "label": "(12/08) 修訂稿 – Regenerate All Videos 點數顯示",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-223 / pm / 7-3_Regen All Videos & Version Control / 15972:13581",
+      "board": "12758:82997",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15972-13581"
+    },
+    {
+      "role": "pm",
+      "node": "15972:13582",
+      "label": "(12/08) 修訂稿｜Regenerate All Videos 外層按鈕不顯示點數（#ca72fc96cdd0）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-224 / pm / 7-3_Regen All Videos & Version Control / 15972:13582",
+      "board": "12758:82997",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15972-13582"
+    },
+    {
+      "role": "pm",
+      "node": "15972:13583",
+      "label": "原文保留不動；粉紅字＝12/08 新增。確認後再套用到原文。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-225 / pm / 7-3_Regen All Videos & Version Control / 15972:13583",
+      "board": "12758:82997",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15972-13583"
+    },
+    {
+      "role": "pm",
+      "node": "15972:13584",
+      "label": "(12/08) 頁面上的 Regenerate All Videos 按鈕不顯示點數，只在確認 dialog 的 Regenerate N Parts 按鈕上顯示（依勾選的 parts 計算）。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-226 / pm / 7-3_Regen All Videos & Version Control / 15972:13584",
+      "board": "12758:82997",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15972-13584"
+    },
+    {
+      "role": "pm",
+      "node": "12892:12511",
+      "label": "Show the dialog as soon as the first failure is detected. ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-227 / pm / 7-3_Error Handling / 12892:12511",
+      "board": "12874:88247",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12892-12511"
+    },
+    {
+      "role": "pm",
+      "node": "14440:11520",
+      "label": "New scene detected (10/28更新)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-228 / pm / 7-3_Error Handling / 14440:11520",
+      "board": "12874:88247",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14440-11520"
+    },
+    {
+      "role": "pm",
+      "node": "14440:11523",
+      "label": "Same as 6-2 #7.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-229 / pm / 7-3_Error Handling / 14440:11523",
+      "board": "12874:88247",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14440-11523"
+    },
+    {
+      "role": "pm",
+      "node": "14621:11540",
+      "label": "(10/29-3更新) Leaving while regenerating all videos",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-230 / pm / 7-3_Error Handling / 14621:11540",
+      "board": "12874:88247",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14621-11540"
+    },
+    {
+      "role": "pm",
+      "node": "12910:11815",
+      "label": "Show a confirmation dialog before going back, because editing the outline can replace the characters and scenes originally matched to the story. Characters and scene",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-231 / pm / 8-3_Error Handling / 12910:11815",
+      "board": "12898:128111",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12910-11815"
+    },
+    {
+      "role": "pm",
+      "node": "12910:11816",
+      "label": "Title: Back to Outline?",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-232 / pm / 8-3_Error Handling / 12910:11816",
+      "board": "12898:128111",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12910-11816"
+    },
+    {
+      "role": "pm",
+      "node": "15793:13158",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-233 / pm / 8-3_Error Handling / 15793:13158",
+      "board": "12898:128111",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15793-13158"
+    },
+    {
+      "role": "pm",
+      "node": "15793:13165",
+      "label": "(12/03) Case 1 (Previous from Characters & Scenes → Back to Outline? dialog) is removed. Previous goes straight back to Story Outline without a dialog; instead, a lo",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-234 / pm / 8-3_Error Handling / 15793:13165",
+      "board": "12898:128111",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15793-13165"
+    },
+    {
+      "role": "pm",
+      "node": "13023:11497",
+      "label": "Alpha 11/E",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-235 / pm / 91_CMS Link / 13023:11497",
+      "board": "13023:11496",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=13023-11497"
+    },
+    {
+      "role": "pm",
+      "node": "14064:11918",
+      "label": "9-1 My Projects 衝突處理 (10/16新增)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-236 / pm / 9-1 My Projects 衝突處理 (10/16新增) / 14064:11918",
+      "board": "14064:11918",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14064-11918"
+    },
+    {
+      "role": "pm",
+      "node": "14330:11520",
+      "label": "(11/13) 要。voice-over 失敗時退回 voice-over 的點數；按 Retry voice-over 重生時再收一次。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-237 / pm / 6-3_FAQ（旁白失敗） / 14330:11520",
+      "board": "14330:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14330-11520"
+    },
+    {
+      "role": "pm",
+      "node": "14334:11891",
+      "label": "(10/24更新) Q5. 在 Step 3 預覽分鏡時，使用者會聽到什麼聲音？",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-238 / pm / 6-3_FAQ（旁白失敗） / 14334:11891",
+      "board": "14330:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14334-11891"
+    },
+    {
+      "role": "pm",
+      "node": "14633:11527",
+      "label": "(11/13更新) Q6. Voice-over 與 STT 要扣點嗎？",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-239 / pm / 6-3_FAQ（旁白失敗） / 14633:11527",
+      "board": "14330:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14633-11527"
+    },
+    {
+      "role": "pm",
+      "node": "14633:11528",
+      "label": "(11/13) 要。Generate Storyboard 生 animatic preview video 時用 Voice design 生 voice-over，並做 STT（字幕）；Video Production 生影片時也做 STT（聲音隨影片一起生，不另做 voice-over）。整個 Drama 都不使用 TTS",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-240 / pm / 6-3_FAQ（旁白失敗） / 14633:11528",
+      "board": "14330:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14633-11528"
+    },
+    {
+      "role": "pm",
+      "node": "14339:11516",
+      "label": "(10/24更新) User leaves while the outline is being created",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-241 / pm / 2-3_Error Handling / 14339:11516",
+      "board": "14339:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14339-11516"
+    },
+    {
+      "role": "pm",
+      "node": "14339:11518",
+      "label": "Show a warning popup. (10/29-3更新) The same message is shown whether or not the project has already been created.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-242 / pm / 2-3_Error Handling / 14339:11518",
+      "board": "14339:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14339-11518"
+    },
+    {
+      "role": "pm",
+      "node": "14339:11519",
+      "label": "Title: Do you want to leave the room?",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-243 / pm / 2-3_Error Handling / 14339:11519",
+      "board": "14339:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14339-11519"
+    },
+    {
+      "role": "pm",
+      "node": "14339:11522",
+      "label": "(10/24更新) Outline generation fails",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-244 / pm / 2-3_Error Handling / 14339:11522",
+      "board": "14339:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14339-11522"
+    },
+    {
+      "role": "pm",
+      "node": "14538:4",
+      "label": "(11/06更新) IRIS 判斷 prompt 含不支援的要求",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-245 / pm / 2-3_Error Handling / 14538:4",
+      "board": "14339:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14538-4"
+    },
+    {
+      "role": "pm",
+      "node": "15019:12357",
+      "label": "(11/06新增) 系統失敗（通用）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-246 / pm / 2-3_Error Handling / 15019:12357",
+      "board": "14339:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15019-12357"
+    },
+    {
+      "role": "pm",
+      "node": "15521:4",
+      "label": "(11/23新增) 儲存中離開專案",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-247 / pm / 2-3_Error Handling / 15521:4",
+      "board": "14339:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15521-4"
+    },
+    {
+      "role": "pm",
+      "node": "15968:18445",
+      "label": "(12/09) 修訂稿 – 離開提醒規則",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-248 / pm / 2-3_Error Handling / 15968:18445",
+      "board": "14339:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15968-18445"
+    },
+    {
+      "role": "pm",
+      "node": "15968:18446",
+      "label": "(12/09) 修訂稿｜離開提醒規則（#2a7a416a6248）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-249 / pm / 2-3_Error Handling / 15968:18446",
+      "board": "14339:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15968-18446"
+    },
+    {
+      "role": "pm",
+      "node": "15968:18447",
+      "label": "新增規則，原有各列不動；粉紅字＝12/09 新增。確認後再套用。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-250 / pm / 2-3_Error Handling / 15968:18447",
+      "board": "14339:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15968-18447"
+    },
+    {
+      "role": "pm",
+      "node": "15968:18448",
+      "label": "(12/09) 規則：有東西在生成，或有沒存的修改時，離開就提醒。點 Logo／頂欄離開時跳 MyEdit 確認框（Cancel / Leave）；重新整理或關分頁時跳瀏覽器原生提示（文字無法自訂）。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-251 / pm / 2-3_Error Handling / 15968:18448",
+      "board": "14339:11506",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15968-18448"
+    },
+    {
+      "role": "pm",
+      "node": "14623:11713",
+      "label": "(10/29-3更新) Leaving while the storyboard is being generated",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-252 / pm / 5-6_Error Handling / 14623:11713",
+      "board": "14623:11665",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14623-11713"
+    },
+    {
+      "role": "pm",
+      "node": "14948:74129",
+      "label": "(11/05) Characters page – empty",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-253 / pm / 4-Characters / 14948:74129",
+      "board": "14937:11338",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14948-74129"
+    },
+    {
+      "role": "pm",
+      "node": "14948:78797",
+      "label": "(11/05) Characters page – filled",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-254 / pm / 4-Characters / 14948:78797",
+      "board": "14937:11338",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14948-78797"
+    },
+    {
+      "role": "pm",
+      "node": "14937:11364",
+      "label": "11/05 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-255 / pm / 4-1_View Characters / 14937:11364",
+      "board": "14937:11355",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11364"
+    },
+    {
+      "role": "pm",
+      "node": "14937:11376",
+      "label": "11/05 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-256 / pm / 4-1_View Characters / 14937:11376",
+      "board": "14937:11355",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11376"
+    },
+    {
+      "role": "pm",
+      "node": "15791:13137",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-257 / pm / 4-1_View Characters / 15791:13137",
+      "board": "14937:11355",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15791-13137"
+    },
+    {
+      "role": "pm",
+      "node": "15791:13144",
+      "label": "(11/05) The system lists the characters from the Story Outline by name. Every character card starts in an empty state with a Choose Character button.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-258 / pm / 4-1_View Characters / 15791:13144",
+      "board": "14937:11355",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15791-13144"
+    },
+    {
+      "role": "pm",
+      "node": "14948:21891",
+      "label": "(11/05) Characters page – filled",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-259 / pm / 4-1_View Characters / 14948:21891",
+      "board": "14937:11355",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14948-21891"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:11381;15272:12339",
+      "label": "Create Character pill (11/13)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-260 / pm / 4-1_View Characters / I14937:11381;15272:12339",
+      "board": "14937:11355",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11381"
+    },
+    {
+      "role": "pm",
+      "node": "15791:13145",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-261 / pm / 4-1_View Characters / 15791:13145",
+      "board": "14937:11355",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15791-13145"
+    },
+    {
+      "role": "pm",
+      "node": "15791:13152",
+      "label": "Users cannot rename the character.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-262 / pm / 4-1_View Characters / 15791:13152",
+      "board": "14937:11355",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15791-13152"
+    },
+    {
+      "role": "pm",
+      "node": "14948:26545",
+      "label": "(11/05) Characters page – filled",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-263 / pm / 4-2_Change Characters Visual / 14948:26545",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14948-26545"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:11400;15272:12339",
+      "label": "Create Character pill (11/13)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-264 / pm / 4-2_Change Characters Visual / I14937:11400;15272:12339",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11400"
+    },
+    {
+      "role": "pm",
+      "node": "14937:11404",
+      "label": "11/05 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-265 / pm / 4-2_Change Characters Visual / 14937:11404",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11404"
+    },
+    {
+      "role": "pm",
+      "node": "14948:31199",
+      "label": "(11/05) Characters page – filled",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-266 / pm / 4-2_Change Characters Visual / 14948:31199",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14948-31199"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:11410;15272:12345",
+      "label": "Create Character pill (11/13)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-267 / pm / 4-2_Change Characters Visual / I14937:11410;15272:12345",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11410"
+    },
+    {
+      "role": "pm",
+      "node": "14948:35853",
+      "label": "(11/05) Characters page – filled",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-268 / pm / 4-2_Change Characters Visual / 14948:35853",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14948-35853"
+    },
+    {
+      "role": "pm",
+      "node": "14948:40507",
+      "label": "(11/05) Characters page – filled",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-269 / pm / 4-2_Change Characters Visual / 14948:40507",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14948-40507"
+    },
+    {
+      "role": "pm",
+      "node": "14948:45161",
+      "label": "(11/05) Characters page – filled",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-270 / pm / 4-2_Change Characters Visual / 14948:45161",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14948-45161"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:11448;15272:12339",
+      "label": "Create Character pill (11/13)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-271 / pm / 4-2_Change Characters Visual / I14937:11448;15272:12339",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11448"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:11450;12488:259542",
+      "label": "User clicks Confirm to update the character, or Cancel / X to discard the change; the pop-up closes after either action.\r ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-272 / pm / 4-2_Change Characters Visual / I14937:11450;12488:259542",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11450"
+    },
+    {
+      "role": "pm",
+      "node": "14955:238276",
+      "label": "(11/05) Characters page – empty",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-273 / pm / 4-2_Change Characters Visual / 14955:238276",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14955-238276"
+    },
+    {
+      "role": "pm",
+      "node": "I14955:242946;15272:12339",
+      "label": "Create Character pill (11/13)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-274 / pm / 4-2_Change Characters Visual / I14955:242946;15272:12339",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14955-242946"
+    },
+    {
+      "role": "pm",
+      "node": "I14955:242953;12488:259542",
+      "label": "(11/05) Clicking Choose Character on an empty card opens the Character Library with the Visual panel on the left in an empty state. (UI TBD)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-275 / pm / 4-2_Change Characters Visual / I14955:242953;12488:259542",
+      "board": "14937:11394",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14955-242953"
+    },
+    {
+      "role": "pm",
+      "node": "14948:49815",
+      "label": "(11/05) Characters page – filled",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-276 / pm / 4-4_Create Character / 14948:49815",
+      "board": "14937:11455",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14948-49815"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:11461;15272:12339",
+      "label": "Create Character pill (11/13)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-277 / pm / 4-4_Create Character / I14937:11461;15272:12339",
+      "board": "14937:11455",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11461"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:11463;12488:259542",
+      "label": "(11/13) Users can click [Create Character] to open the Create Character pop-up.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-278 / pm / 4-4_Create Character / I14937:11463;12488:259542",
+      "board": "14937:11455",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11463"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:16131;12488:259542",
+      "label": "Character Auto-selection After Generation",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-279 / pm / 4-4_Create Character / I14937:16131;12488:259542",
+      "board": "14937:11455",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-16131"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:20848;12488:259542",
+      "label": "Describe the character to create Users can enter a text prompt to describe the character they want to create. (9/23更新) The selected character details value will affe",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-280 / pm / 4-4_Create Character / I14937:20848;12488:259542",
+      "board": "14937:11455",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-20848"
+    },
+    {
+      "role": "pm",
+      "node": "15731:12410",
+      "label": "說明 (12/02 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-281 / pm / 4-4_Create Character / 15731:12410",
+      "board": "14937:11455",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15731-12410"
+    },
+    {
+      "role": "pm",
+      "node": "15731:12412",
+      "label": "Describe the character to create Users can enter a text prompt to describe the character they want to create. (9/23更新) The selected character details value will affe",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-282 / pm / 4-4_Create Character / 15731:12412",
+      "board": "14937:11455",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15731-12412"
+    },
+    {
+      "role": "pm",
+      "node": "15924:13573",
+      "label": "(12/08) 修訂 – 說明 (12/02 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-283 / pm / 4-4_Create Character / 15924:13573",
+      "board": "14937:11455",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15924-13573"
+    },
+    {
+      "role": "pm",
+      "node": "15924:13575",
+      "label": "Describe the character to create Users can enter a text prompt to describe the character they want to create. (9/23更新) The selected character details value will affe",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-284 / pm / 4-4_Create Character / 15924:13575",
+      "board": "14937:11455",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15924-13575"
+    },
+    {
+      "role": "pm",
+      "node": "14937:30235",
+      "label": " The button is disabled while a character is being generated to avoid complex error handling.\r ",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-285 / pm / 4-4_Create Character / 14937:30235",
+      "board": "14937:11455",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-30235"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:30237;12488:259542",
+      "label": "After the user clicks Generate:",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-286 / pm / 4-4_Create Character / I14937:30237;12488:259542",
+      "board": "14937:11455",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-30237"
+    },
+    {
+      "role": "pm",
+      "node": "14937:30241",
+      "label": "(11/05 改版) 4-4_Error Handling",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-287 / pm / (11/05 改版) 4-4_Error Handling / 14937:30241",
+      "board": "14937:30241",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-30241"
+    },
+    {
+      "role": "pm",
+      "node": "14937:30276",
+      "label": "(10/30-3更新 drop) Celebrity detected",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-288 / pm / (11/05 改版) 4-4_Error Handling / 14937:30276",
+      "board": "14937:30241",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-30276"
+    },
+    {
+      "role": "pm",
+      "node": "14937:30283",
+      "label": "The description or reference image is rejected by moderation (error 4002). (10/30-3更新) This includes content that resembles a celebrity.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-289 / pm / (11/05 改版) 4-4_Error Handling / 14937:30283",
+      "board": "14937:30241",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-30283"
+    },
+    {
+      "role": "pm",
+      "node": "14937:30284",
+      "label": "If character generation fails, show a dialog immediately. Do not leave the character card in a loading state.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-290 / pm / (11/05 改版) 4-4_Error Handling / 14937:30284",
+      "board": "14937:30241",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-30284"
+    },
+    {
+      "role": "pm",
+      "node": "15634:2",
+      "label": "Row (11/26) Celebrity detected",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-291 / pm / (11/05 改版) 4-4_Error Handling / 15634:2",
+      "board": "14937:30241",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15634-2"
+    },
+    {
+      "role": "pm",
+      "node": "15634:4",
+      "label": "(11/26更新) Celebrity detected",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-292 / pm / (11/05 改版) 4-4_Error Handling / 15634:4",
+      "board": "14937:30241",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15634-4"
+    },
+    {
+      "role": "pm",
+      "node": "15634:5",
+      "label": "User clicks Generate in Create Character, and the reference image or the character description contains or resembles a celebrity (e.g. the description says \"looks li",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-293 / pm / (11/05 改版) 4-4_Error Handling / 15634:5",
+      "board": "14937:30241",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15634-5"
+    },
+    {
+      "role": "pm",
+      "node": "15634:6",
+      "label": "(11/26) Check both the reference image and the description before generation starts.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-294 / pm / (11/05 改版) 4-4_Error Handling / 15634:6",
+      "board": "14937:30241",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15634-6"
+    },
+    {
+      "role": "pm",
+      "node": "14948:54469",
+      "label": "(11/05) Characters page – filled",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-295 / pm / 4-5_Filter Character / 14948:54469",
+      "board": "14937:30286",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14948-54469"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:30292;15272:12339",
+      "label": "Create Character pill (11/13)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-296 / pm / 4-5_Filter Character / I14937:30292;15272:12339",
+      "board": "14937:30286",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-30292"
+    },
+    {
+      "role": "pm",
+      "node": "14948:59123",
+      "label": "(11/05) Characters page – filled",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-297 / pm / 4-5_Filter Character / 14948:59123",
+      "board": "14937:30286",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14948-59123"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:30307;15272:12339",
+      "label": "Create Character pill (11/13)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-298 / pm / 4-5_Filter Character / I14937:30307;15272:12339",
+      "board": "14937:30286",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-30307"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:30312;12488:259542",
+      "label": "User can filter only in All Characters and Preset Characters.\r",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-299 / pm / 4-5_Filter Character / I14937:30312;12488:259542",
+      "board": "14937:30286",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-30312"
+    },
+    {
+      "role": "pm",
+      "node": "15924:13579",
+      "label": "(12/08) 修訂 – 說明",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-300 / pm / 4-5_Filter Character / 15924:13579",
+      "board": "14937:30286",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15924-13579"
+    },
+    {
+      "role": "pm",
+      "node": "I15924:13579;12488:259542",
+      "label": "User can filter only in All Characters and Preset Characters.\r",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-301 / pm / 4-5_Filter Character / I15924:13579;12488:259542",
+      "board": "14937:30286",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15924-13579"
+    },
+    {
+      "role": "pm",
+      "node": "14937:30313",
+      "label": "10/16 更新: P1 改為只做 Filter，不做 AI Search。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-302 / pm / 4-5_Filter Character / 14937:30313",
+      "board": "14937:30286",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-30313"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:34981;12488:259542",
+      "label": "11/05 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-303 / pm / 4-6_Generate Storyboard / I14937:34981;12488:259542",
+      "board": "14937:30314",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-34981"
+    },
+    {
+      "role": "pm",
+      "node": "I14937:39617;12488:259542",
+      "label": "Show a generating page while generation.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-304 / pm / 4-6_Generate Storyboard / I14937:39617;12488:259542",
+      "board": "14937:30314",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-39617"
+    },
+    {
+      "role": "pm",
+      "node": "15805:13453",
+      "label": "說明 (12/03 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-305 / pm / 4-6_Generate Storyboard / 15805:13453",
+      "board": "14937:30314",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13453"
+    },
+    {
+      "role": "pm",
+      "node": "15805:13460",
+      "label": "(12/03) Creating your Storyboard (also 5-6): rotating messages",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-306 / pm / 4-6_Generate Storyboard / 15805:13460",
+      "board": "14937:30314",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13460"
+    },
+    {
+      "role": "pm",
+      "node": "15848:13579",
+      "label": "說明 (12/07 修改)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-307 / pm / 4-6_Generate Storyboard / 15848:13579",
+      "board": "14937:30314",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15848-13579"
+    },
+    {
+      "role": "pm",
+      "node": "15848:13581",
+      "label": "(12/07) Creating your Storyboard (also 5-6): rotating messages",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-308 / pm / 4-6_Generate Storyboard / 15848:13581",
+      "board": "14937:30314",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15848-13581"
+    },
+    {
+      "role": "pm",
+      "node": "14948:63777",
+      "label": "(11/05) Characters page – filled",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-309 / pm / 4-6_Generate Storyboard / 14948:63777",
+      "board": "14937:30314",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14948-63777"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12399",
+      "label": "(11/18) 修訂稿 – 4-6 Generate Storyboard",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-310 / pm / 4-6_Generate Storyboard / 15456:12399",
+      "board": "14937:30314",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12399"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12400",
+      "label": "(11/18) 修訂稿｜11/18 AI Mini Drama weekly meeting",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-311 / pm / 4-6_Generate Storyboard / 15456:12400",
+      "board": "14937:30314",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12400"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12401",
+      "label": "原文保留不動；藍字＝11/18 新增或修改，灰色刪除線＝11/18 刪除。確認後再套用到原文。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-312 / pm / 4-6_Generate Storyboard / 15456:12401",
+      "board": "14937:30314",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12401"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12402",
+      "label": "Show a generating page while generation.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-313 / pm / 4-6_Generate Storyboard / 15456:12402",
+      "board": "14937:30314",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12402"
+    },
+    {
+      "role": "pm",
+      "node": "15288:12397",
+      "label": "(11/13 新增) 6-5_Additional Generation Needed",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-314 / pm / (11/13 新增) 6-5_Additional Generation Needed / 15288:12397",
+      "board": "15288:12397",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15288-12397"
+    },
+    {
+      "role": "pm",
+      "node": "15288:12407",
+      "label": "6-5_Additional Generation Needed（11/13 新增）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-315 / pm / (11/13 新增) 6-5_Additional Generation Needed / 15288:12407",
+      "board": "15288:12397",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15288-12407"
+    },
+    {
+      "role": "pm",
+      "node": "15288:12408",
+      "label": "說明 (11/13)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-316 / pm / (11/13 新增) 6-5_Additional Generation Needed / 15288:12408",
+      "board": "15288:12397",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15288-12408"
+    },
+    {
+      "role": "pm",
+      "node": "15288:12406",
+      "label": "觸發時機（Storyboard 與 Video Production 所有會生成內容的按鈕共用同一個 dialog，不另外定義）：",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-317 / pm / (11/13 新增) 6-5_Additional Generation Needed / 15288:12406",
+      "board": "15288:12397",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15288-12406"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12391",
+      "label": "(11/18) 修訂稿 – 6-5 說明",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-318 / pm / (11/13 新增) 6-5_Additional Generation Needed / 15456:12391",
+      "board": "15288:12397",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12391"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12392",
+      "label": "(11/18) 修訂稿｜11/18 AI Mini Drama weekly meeting",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-319 / pm / (11/13 新增) 6-5_Additional Generation Needed / 15456:12392",
+      "board": "15288:12397",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12392"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12393",
+      "label": "原文保留不動；藍字＝11/18 新增或修改，灰色刪除線＝11/18 刪除。確認後再套用到原文。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-320 / pm / (11/13 新增) 6-5_Additional Generation Needed / 15456:12393",
+      "board": "15288:12397",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12393"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12394",
+      "label": "觸發時機（(11/18) Characters & Scenes、Storyboard 與 Video Production 所有會生成內容的按鈕共用同一個 dialog，不另外定義）：",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-321 / pm / (11/13 新增) 6-5_Additional Generation Needed / 15456:12394",
+      "board": "15288:12397",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12394"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12503",
+      "label": "(11/13 新增) 0-1_收費與重生內容總覽",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-322 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12503",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12503"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12565",
+      "label": "角色定裝照 & 場景圖：直接一起做、一起扣點，不跳 dialog、不說明",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-323 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12565",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12565"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12567",
+      "label": "分鏡圖（各 scene）；Voice-over（全部一起）；Subtitles；定裝照; 場景圖",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-324 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12567",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12567"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12569",
+      "label": "(11/16) 分鏡圖失敗（含用到的定裝照或場景圖失敗，該 scene 不畫）：Failed 卡片＋退分鏡圖點數；已成功的定裝照／場景圖保留、不退",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-325 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12569",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12569"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12576",
+      "label": "文字（Theme／Summary／Script）；改到旁白相關劇情時：所有 scene 的 voice-over（Voice design）＋STT",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-326 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12576",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12576"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12578",
+      "label": "(11/16) —（不畫定裝照、場景圖，不跳 6-5）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-327 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12578",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12578"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12580",
+      "label": "(11/16) 文字；Voice-over；Subtitles",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-328 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12580",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12580"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12582",
+      "label": "文字失敗：inline error＋退點；(11/16) Voice-over／字幕失敗：部分內容失敗＋Retry",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-329 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12582",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12582"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12604",
+      "label": "定裝照／場景圖：先跳 6-5 dialog；(11/16) 已成功的沿用，只補缺的",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-330 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12604",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12604"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12608",
+      "label": "(11/16) 分鏡圖失敗（含用到的定裝照或場景圖失敗，該 scene 不畫）：Generation Unsuccessful dialog＋退分鏡圖點數；已成功的定裝照／場景圖保留、不退；再按 Regenerate photo 只補缺的、已有的沿用",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-331 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12608",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12608"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12617",
+      "label": "定裝照／場景圖：先跳 6-5 dialog；(11/16) 已成功的沿用，只補缺的",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-332 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12617",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12617"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12621",
+      "label": "(11/16) part 失敗（含用到的定裝照或場景圖失敗，該 scene 不畫）：Regeneration Incomplete dialog＋退點，失敗 scene 保留上一版",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-333 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12621",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12621"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12626",
+      "label": "(11/16) Retry（部分內容失敗提示；Step 3 與 Step 4 都有）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-334 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12626",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12626"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12628",
+      "label": "(11/16) 只重生失敗的項目，不跳確認、不跳 6-5（按 Retry 時失敗項目已確定，按鈕直接顯示含補生的完整點數）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-335 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12628",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12628"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12632",
+      "label": "(11/16) Step 3：失敗 scene 的分鏡圖；定裝照；場景圖；Voice-over；Subtitles",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-336 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12632",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12632"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12641",
+      "label": "各 scene 影片 clip（聲音隨影片生成，不另做 voice-over）；STT 字幕；(11/16) 角色自介影片（每個角色 4 秒，作為聲音參考，收費、不提示使用者）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-337 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12641",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12641"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12645",
+      "label": "影片 clip；Subtitles；定裝照；場景圖；(11/16) 角色自介影片",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-338 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12645",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12645"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12647",
+      "label": "(11/16) 全部 clip 失敗：停在 Storyboard、Unable to Generate Your Video＋退點",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-339 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12647",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12647"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12652",
+      "label": "(11/16) Edit Scene：Regenerate video",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-340 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12652",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12652"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12656",
+      "label": "定裝照／場景圖：先跳 6-5 dialog；(11/16) 已成功的沿用，只補缺的",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-341 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12656",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12656"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12660",
+      "label": "(11/16) clip 失敗（含用到的定裝照或場景圖失敗，該 clip 不拍）：Unable to regenerate Scene N＋退點；已成功的定裝照／場景圖保留；再按 Regenerate video 只補缺的",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-342 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12660",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12660"
+    },
+    {
+      "role": "pm",
+      "node": "15350:12394",
+      "label": "(11/16) Edit Scene：Edit with AI（Video 頁）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-343 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15350:12394",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15350-12394"
+    },
+    {
+      "role": "pm",
+      "node": "15350:12396",
+      "label": "(11/16) 只改文字（只收 IRIS），不拍影片、不做 STT",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-344 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15350:12396",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15350-12396"
+    },
+    {
+      "role": "pm",
+      "node": "15350:12398",
+      "label": "(11/16) —（不跳 6-5）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-345 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15350:12398",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15350-12398"
+    },
+    {
+      "role": "pm",
+      "node": "15350:12400",
+      "label": "(11/16) 文字",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-346 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15350:12400",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15350-12400"
+    },
+    {
+      "role": "pm",
+      "node": "15350:12402",
+      "label": "(11/16) 文字失敗：inline error＋退點",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-347 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15350:12402",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15350-12402"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12669",
+      "label": "定裝照／場景圖：先跳 6-5 dialog；(11/16) 已成功的沿用，只補缺的",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-348 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12669",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12669"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12673",
+      "label": "第一個失敗即跳 dialog，失敗的 clip 各自退點；(11/16) 用到的定裝照或場景圖失敗時該 clip 不拍、算失敗",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-349 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12673",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12673"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12674",
+      "label": "收費與重生內容總覽（11/13 新增）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-350 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12674",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12674"
+    },
+    {
+      "role": "pm",
+      "node": "15298:12675",
+      "label": "• 整個 Drama 不使用 TTS；voice-over 一律用 Voice design。STT 在 voice-over 重生或影片重生時一起重做。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-351 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15298:12675",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15298-12675"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12395",
+      "label": "(11/18) 修訂稿 – 0-1 收費與重生內容總覽",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-352 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15456:12395",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12395"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12396",
+      "label": "(11/18) 修訂稿｜11/18 AI Mini Drama weekly meeting",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-353 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15456:12396",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12396"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12397",
+      "label": "原文保留不動；藍字＝11/18 新增或修改，灰色刪除線＝11/18 刪除。確認後再套用到原文。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-354 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15456:12397",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12397"
+    },
+    {
+      "role": "pm",
+      "node": "15456:12398",
+      "label": "【Step 2→3 Generate Storyboard｜視情況加做（使用者看不到）】",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / pm-355 / pm / (11/13 新增) 0-1_收費與重生內容總覽 / 15456:12398",
+      "board": "15298:12503",
+      "url": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15456-12398"
+    },
+    {
+      "role": "design",
+      "node": "92:6517",
+      "label": "(10/24更新) User leaves while the outline is being created",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-356 / design / 2-3_Error Handling / 92:6517",
+      "board": "92:6507",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=92-6517"
+    },
+    {
+      "role": "design",
+      "node": "92:6519",
+      "label": "Show a warning popup. (10/29-3更新) The same message is shown whether or not the project has already been created.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-357 / design / 2-3_Error Handling / 92:6519",
+      "board": "92:6507",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=92-6519"
+    },
+    {
+      "role": "design",
+      "node": "92:6520",
+      "label": "Title: Do you want to leave the room?",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-358 / design / 2-3_Error Handling / 92:6520",
+      "board": "92:6507",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=92-6520"
+    },
+    {
+      "role": "design",
+      "node": "92:6523",
+      "label": "(10/24更新) Outline generation fails",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-359 / design / 2-3_Error Handling / 92:6523",
+      "board": "92:6507",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=92-6523"
+    },
+    {
+      "role": "design",
+      "node": "92:6529",
+      "label": "(10/29更新) prompt 指定不支援的設定",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-360 / design / 2-3_Error Handling / 92:6529",
+      "board": "92:6507",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=92-6529"
+    },
+    {
+      "role": "design",
+      "node": "92:6535",
+      "label": "(10/29更新) 不支援的劇本語言",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-361 / design / 2-3_Error Handling / 92:6535",
+      "board": "92:6507",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=92-6535"
+    },
+    {
+      "role": "design",
+      "node": "92:6541",
+      "label": "(10/29更新) 用文字要求下一集",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-362 / design / 2-3_Error Handling / 92:6541",
+      "board": "92:6507",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=92-6541"
+    },
+    {
+      "role": "design",
+      "node": "468:261958",
+      "label": "7-1_Preview_Fail （12/4) 提案：Video 頁部分內容失敗提示（global）",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-363 / design / Video Production / 468:261958",
+      "board": "301:100047",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=468-261958"
+    },
+    {
+      "role": "design",
+      "node": "488:345789",
+      "label": "10/19 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-364 / design / Video Production / 488:345789",
+      "board": "301:100047",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=488-345789"
+    },
+    {
+      "role": "design",
+      "node": "498:346392",
+      "label": "10/19 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-365 / design / Video Production / 498:346392",
+      "board": "301:100047",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=498-346392"
+    },
+    {
+      "role": "design",
+      "node": "498:346396",
+      "label": "10/19 更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-366 / design / Video Production / 498:346396",
+      "board": "301:100047",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=498-346396"
+    },
+    {
+      "role": "design",
+      "node": "I866:284907;12488:259542",
+      "label": "(11/16) 有 clip 或字幕失敗時，播放器下方顯示 global「部分內容失敗」提示＋Retry（同 Storyboard，文案改為 your video）。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-367 / design / Video Production / I866:284907;12488:259542",
+      "board": "301:100047",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=866-284907"
+    },
+    {
+      "role": "design",
+      "node": "410:241965",
+      "label": "6-2_Voice over failed (12/3update: Retry)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-368 / design / Storyboard / 410:241965",
+      "board": "438:319237",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=410-241965"
+    },
+    {
+      "role": "design",
+      "node": "I514:338786;12488:259542",
+      "label": "10/18更新",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-369 / design / Storyboard / I514:338786;12488:259542",
+      "board": "438:319237",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=514-338786"
+    },
+    {
+      "role": "design",
+      "node": "438:355422",
+      "label": "Out-of-scope request in Edit with AI",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-370 / design / 6-2_Error_Handling / 438:355422",
+      "board": "438:355399",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=438-355422"
+    },
+    {
+      "role": "design",
+      "node": "438:355436",
+      "label": "Show a dialog as soon as generation fails. Do not leave Scene Image Preview in a loading state.",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-371 / design / 6-2_Error_Handling / 438:355436",
+      "board": "438:355399",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=438-355436"
+    },
+    {
+      "role": "design",
+      "node": "438:355440",
+      "label": "Edit with AI after manual edits  (10/29更新)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-372 / design / 6-2_Error_Handling / 438:355440",
+      "board": "438:355399",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=438-355440"
+    },
+    {
+      "role": "design",
+      "node": "438:355446",
+      "label": "New scene detected (10/29更新)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-373 / design / 6-2_Error_Handling / 438:355446",
+      "board": "438:355399",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=438-355446"
+    },
+    {
+      "role": "design",
+      "node": "438:355447",
+      "label": "(10/29-2更新) IRIS 偵測到內容含新 scene（環境圖）時：Edit with AI、Refine with AI、Regenerate photo／video、Regenerate Storyboard／All Videos、Generate Video。",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-374 / design / 6-2_Error_Handling / 438:355447",
+      "board": "438:355399",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=438-355447"
+    },
+    {
+      "role": "design",
+      "node": "438:355452",
+      "label": "(10/29更新) Edit with AI 要求復原／回到上一版",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-375 / design / 6-2_Error_Handling / 438:355452",
+      "board": "438:355399",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=438-355452"
+    },
+    {
+      "role": "design",
+      "node": "445:360795",
+      "label": "New scene detected (10/28更新)",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-376 / design / 7-3_Error Handling / 445:360795",
+      "board": "445:360772",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=445-360795"
+    },
+    {
+      "role": "design",
+      "node": "445:360801",
+      "label": "(10/29-3更新) Leaving while regenerating all videos",
+      "in_pdf": false,
+      "read": "dated-board-notes.md / design-377 / design / 7-3_Error Handling / 445:360801",
+      "board": "445:360772",
+      "url": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=445-360801"
+    }
+  ]
+}

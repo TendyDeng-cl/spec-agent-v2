@@ -1,0 +1,28 @@
+{
+  "feature": "myedit/ai-mini-drama",
+  "folder": "2026-12-17",
+  "received_at": "2026-12-17",
+  "spec_set_sha256": "b4654138f6758e8ad185caa8c7361010a7e2fd2ade785c462f3c8ba95091b999",
+  "files": [
+    {
+      "name": "design-web.md",
+      "sha256": "8d89ba48963ffd0bc4f80068bd2764d5525242af098986ba1593bd5c2ecc37fc",
+      "bytes": 127427
+    },
+    {
+      "name": "pm-web.md",
+      "sha256": "c4581db9870a39cac14ef1c6693be63a63cbd9fd72cdbea931a50ae5f43beb21",
+      "bytes": 187266
+    }
+  ],
+  "source_priority": [
+    "pm",
+    "design"
+  ],
+  "figma": {
+    "pm": "https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12399-124100",
+    "design": "https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=0-1"
+  },
+  "figma_only": true,
+  "note": "2026-11-30 baseline plus dated web revisions. Inactive planning, engine requests and QA report boards excluded."
+}

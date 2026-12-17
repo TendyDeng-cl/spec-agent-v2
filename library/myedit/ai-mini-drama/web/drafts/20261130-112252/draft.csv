@@ -1,0 +1,1291 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Entry and availability,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. Any MyEdit page with the top menu
+3. Open the authenticated MyEdit Demo editing room.
+4. Record the actual URL and full browser tab title after the destination loads.
+5. Keep Demo Launcher card, Launcher menu, public Home card, public Home menu, and editing room's menu as separate observation records.
+6. Capture icon/name, NEW and independently compare the two thumbnail catalogs.","1. Hover the top menu 「Video Tools」
+2. Click 「AI Mini Drama」","The AI Mini Drama room opens on its Landing page
+The prompt box and 「Select a Template」 show
+The browser tab title names AI Mini Drama",P1,"R-001, R-005",,new,REQ-012: S1 semantic review corrections
+TC-002,Entry and availability,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. MyEdit Home
+3. Resolve the signed-in Launcher and public Demo Home separately.
+4. Use the correct route, name and NEW label, and compare each page's loaded card thumbnails across categories.
+5. For Demo Pricing, record tool presence in the loaded comparison.","1. Open the signed-in Demo AI Video tool list
+2. Locate the AI Mini Drama card and preserve its position and NEW label
+3. Click the card and preserve the destination in the same tab
+4. Return to Demo Home and open Pricing from the top navigation
+5. Wait for Compare All Plans to finish loading and look for the exact tool name AI Mini Drama. Preserve the comparison and its URL. If the whole comparison does not load, record blocked","Step 2: the card sits after AI Video Storytelling and carries 「NEW」
+Step 3: the AI Mini Drama room opens in the same tab
+Step 5: AI Mini Drama is listed in the loaded Demo Compare All Plans section",P2,"R-002, R-210","KC derived-launcher-navigation.md (written from code, observed) and KP-071; demo only for now: preview and production redirect to Video Editor (KC derived-ai-mini-drama-shell-and-outline.md)",new,REQ-012: S1 semantic review corrections
+TC-003,Entry and availability,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. MyEdit Agent page
+3. The Demo Agent Send may charge an AI Agent Request.
+4. Verify the current disclosed quote and existing authorization for one request before sending.
+5. Use the same-account Demo ledger and record the request separately from Mini Drama generation.","1. Type 「I want to make a mini drama about two friends」
+2. Send
+3. Click 「Open AI Mini Drama」 in the reply","Step 2: the Agent replies 「To access more controls for generating drama videos, continue in AI Mini Drama.」 with the CTA 「Open AI Mini Drama」
+Step 3: the AI Mini Drama room opens in its empty state (empty prompt, default settings)",P2,R-004,Runner paid submissions: 1,new,REQ-012: S1 semantic review corrections
+TC-004,Entry and availability,"1. Use the standalone Chrome mobile Device Mode case, iPhone 14 Pro Max portrait.
+2. Verify the same /edit route is available on the supported desktop control and verify the phone profile before reading the mobile result.
+3. A generic network or authentication error is an environment blocker.
+4. The bare path that also fails on desktop cannot prove the mobile restriction.","Navigate to the declared Demo editing-room route on the configured phone, wait for the destination to settle, and preserve the visible device block or redirect and the actual URL",The tool is not offered: the room does not open for editing (PC only),P3,R-003,REQ-017. Mobile access restriction only. Exact blocked copy is not specified.,new,REQ-012: S1 semantic review corrections
+TC-005,Entry and availability,"1. Prefer the saved Step 1 QA project Dawn Key (20261201-3) if still eligible and unoccupied.
+2. If unavailable, prepare one free 60s rainy worker and street cat Outline on a separate preparation date or eligible account, before TC-023 reserves a clean naming baseline.",Look at the step indicator,"It shows Story Outline → Characters & Scenes → Storyboard → Video Production
+Story Outline is the current step",P2,R-006,"Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-006,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt","1. Hover a template thumbnail for 3 s
+2. Move the pointer off
+3. Hover it again","Step 1: it plays muted in a loop with no controls
+Step 2: playback stops
+Step 3: it plays again from the start",P2,R-007,,new,
+TC-007,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt","1. Click a template card outside its thumbnail (its title area)
+2. Watch the popup video","Step 1: the Template Detail popup opens
+Step 2: the video autoplays with sound
+Step 2: play/pause, mute/unmute, seeking and fullscreen work",P1,"R-008, R-009",,new,
+TC-008,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt
+3. The Template Detail popup of a template open",Read the popup,"Model, Duration, Language and the full prompt show
+None of them can be edited
+There is no previous / next control to switch templates",P2,"R-010, R-012",,new,
+TC-009,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt
+3. The Template Detail popup open","1. Press ESC
+2. Open it again and click X
+3. Open it again and click the dimmed background","Steps 1–3: the popup closes each time
+Steps 1–3: the prompt stays empty and the settings stay at their defaults",P2,R-011,,new,
+TC-010,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt
+3. Scrolled down to a template card","1. Open its Template Detail popup
+2. Click Apply","Step 2: no Replace dialog shows (empty prompt)
+Step 2: the prompt, Model, Duration, Aspect Ratio, Resolution and Language take the template's values
+Step 2: the popup closes and the page is scrolled back to the top",P1,"R-013, R-017, R-029",,new,
+TC-011,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt
+3. A template applied","1. Add 「 at night」 to the prompt
+2. Change Model to Seedance 2.0 Fast
+3. Change Duration to 30s","Steps 1–3: each change is accepted
+Steps 1–3: Generate stays enabled",P2,R-014,,new,
+TC-012,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt
+3. The prompt reads 「My own story」","1. Open a template's detail popup
+2. Click Apply
+3. Click Replace","Step 2: 「Replace your current prompt?」 shows with 「Applying this template will replace your current prompt, Model and Video Output Settings.」 and Cancel / Replace
+Step 3: the template's prompt and settings replace mine
+Step 3: the popup closes and the page is at the top",P1,R-015,,new,
+TC-013,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt
+3. The prompt reads 「My own story」, Model Seedance 2.0 Fast","1. Open a template's detail popup and click Apply
+2. Click Cancel
+3. Click Apply again and press ESC
+4. Click Apply again and click X
+5. Click Apply again and click the dimmed background","Steps 2–5: the Replace dialog closes
+Steps 2–5: the Template Detail popup stays open
+Steps 2–5: the prompt still reads 「My own story」 and Model is still Seedance 2.0 Fast",P2,R-016,,new,
+TC-014,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt
+3. Template A applied (prompt filled by the template, not typed)","1. Open template B's detail popup
+2. Click Apply","No Replace dialog shows
+Template B's prompt and settings are applied",P2,R-018,Spec: 「switches between Inspiration templates consecutively」; read here as applying one template after another with no typing between,new,
+TC-015,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt","1. Inspect Generate on a fresh empty Landing prompt
+2. Type Hello and inspect Generate
+3. Select all prompt text and delete it using the keyboard; inspect Generate again","Step 1: Generate is disabled
+Step 2: Generate is enabled
+Step 3: Generate is disabled after the prompt is cleared with the keyboard",P1,"R-019, R-020","KC AI Mini Drama (2026 12/03, 12/07): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,"KC specification update (2026 12/03, 12/07)"
+TC-016,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt","1. Paste a 1001-character text into the prompt, then try to type one more character
+2. Inspect the filled prompt and its controls","Step 1: the prompt retains only 1000 characters and accepts no more input
+Step 2: the filled prompt shows neither a character counter nor a trash button",P2,R-021,"KC AI Mini Drama (2026 12/03, 12/07): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,"KC specification update (2026 12/03, 12/07)"
+TC-017,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt","1. Press Enter in the empty prompt
+2. Type 「Line one」, press Shift+Enter, type 「Line two」
+3. Press Enter","Step 1: nothing is sent
+Step 2: the prompt shows two lines
+Step 3: the prompt is sent with no confirmation and 「Crafting your Story Outline ...」 shows",P1,R-022,,new,
+TC-018,Landing: templates and prompt,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt
+3. Microsoft Pinyin (or Zhuyin) IME on","1. Type 「gushi」 and press Enter to pick the candidate 「故事」
+2. Press Enter again with the IME closed","Step 1: the candidate is committed and nothing is sent
+Step 2: the prompt is sent",P2,R-022,,new,
+TC-155,Landing: video settings,"1. Chrome at 1440 × 900 on MyEdit demo with the UI in English, signed in as jackcy
+2. A fresh AI Mini Drama Landing (opened from Video Tools › AI Mini Drama, no template applied, nothing changed)",Read Video Settings without changing anything,"Model: Seedance 2.0 Mini
+Duration: 60s
+Aspect Ratio: 16:9
+Resolution: 720p
+Language: English (the UI language)",P1,"R-023, R-024, R-025, R-026, R-028","All Landing defaults in one row (user, 2026-11-30, REQ-005); the option lists stay in TC-019 – TC-022",new,
+TC-019,Landing: video settings,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt",Open the Model menu,"The models appear in order: Seedance 2.0 Mini, Seedance 2.0 Fast, Seedance 2.5 Flash, Seedance 2.0, Seedance 2.5
+Seedance 2.0 Mini is selected by default
+The descriptions in order are 「Cost-efficient generation with consistent characters and natural motion.」, 「Faster video generation with natural motion and expressive characters.」, 「Balanced quality and speed for multi-shot stories.」, 「Detailed visuals and refined motion for cinematic scenes.」 and 「Stronger scene continuity and precise control for multi-shot stories.」
+Seedance 2.5 Flash has no NEW label",P2,R-023,KC AI Mini Drama (2026 12/03): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/03)
+TC-020,Landing: video settings,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt","1. Open Duration
+2. Open Aspect Ratio","Step 1: 30s, 60s, 90s only, 60s selected
+Step 2: 16:9, 9:16, 1:1, 16:9 selected",P2,"R-024, R-025",Figma 2-2 note box (10/18) and KC Input Format,new,
+TC-021,Landing: video settings,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt","1. Open Resolution with Seedance 2.0 Mini
+2. Select Seedance 2.0 and open Resolution
+3. Select 4K
+4. Switch to Seedance 2.5 Flash and open Resolution
+5. Switch to Seedance 2.0 Fast and open Resolution
+6. Switch to Seedance 2.5 and open Resolution","Step 1: the menu offers exactly 480p and 720p, with 720p selected
+Step 2: the menu offers exactly 480p, 720p, 1080p and 4K
+Step 4: the selected resolution changes from 4K to one supported by Seedance 2.5 Flash
+Step 4: Seedance 2.5 Flash offers exactly 480p and 720p
+Step 5: Seedance 2.0 Fast offers exactly 480p and 720p
+Step 6: Seedance 2.5 offers exactly 480p, 720p and 1080p",P1,"R-026, R-027","Defaults and options: Figma 2-2 note box (10/18); 4K and the auto-change: KC only (PM 10/24)
+KC AI Mini Drama (2026 12/03, 12/07): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,"KC specification update (2026 12/03, 12/07)"
+TC-022,Landing: video settings,"1. Chrome at 1440 × 900 on MyEdit demo with the UI in 日本語, signed in as jackcy
+2. The AI Mini Drama Landing",Open Language,"It lists English, 日本語, 中文, Deutsch, Français, Español, 한국어
+日本語 is selected by default",P2,R-028,Figma 2-2 note box (10/18: 「Default land 在 Locale UI 的語言」) and KC Input Format,new,
+TC-023,Submit and project creation,"1. Reserve an otherwise clean date on the default account, or an equivalent eligible isolated account.
+2. On My Projects verify that the date base and all suffixes are absent before the first Send.
+3. If occupied defer to a clean date.
+4. Do not delete or rename existing projects.","1. Enter the prompt 「A tired office worker and a street cat become friends on rainy nights」
+2. Click Send
+3. Wait for Story Outline and record the exact generated Title
+4. Open My Projects › Mini Drama and identify the new project by its creation","Step 2: 「Crafting your Story Outline ...」 shows
+Step 3: Story Outline shows a Title and an Outline
+Step 4: a project named today's date (e.g. 20261130) is listed
+Step 4: the new project name matches the generated Title, with the next -1 or -2 suffix only if an existing name conflicts
+Step 2: the Outline progress messages are Reading your idea…, Shaping the plot and key moments…, Introducing your characters…, Setting the scenes…, Fitting the story to your video length… in order; they loop if generation lasts through the sequence and stop when generation finishes",P1,"R-030, R-031, R-035, R-187","Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+Runner manual owner: user (REQ-020).
+KC AI Mini Drama (2026 12/03): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/03)
+TC-024,Submit and project creation,"1. Use three authorized disposable projects on the same Demo account. A collision check requires three generated identical Titles. If the generated Titles differ, record the collision branch as unexercised","1. Submit the same outline prompt for each project and record the actual generated Title on each, without editing it
+2. When the three Titles match and the original name was initially unused, check their project names in My Projects in creation order","Step 2: the three projects are named {Title}, {Title}-1 and {Title}-2 in creation order",P2,R-031,KC AI Mini Drama (2026 12/03): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/03)
+TC-025,Submit and project creation,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt","1. Type 「Write a love story in Vietnamese」
+2. Send","The user stays on Landing
+「Request Not Supported」 / 「We detected that your prompt includes a request that isn't supported yet. Please revise or remove it from your prompt.」 / Got it shows
+No project is created",P2,R-033,,new,
+TC-026,Submit and project creation,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The AI Mini Drama room (myedit.ai-mini-drama) on its Landing page, empty prompt
+3. Record the original prompt and same-account project inventory before the first attempt.
+4. Capture the rejection and check inventory after each attempt before replacing the prompt.","1. Enter the unsupported 21:9 and 8K prompt
+2. Send; capture the dialog and compare the project inventory before dismissing
+3. Dismiss it and verify the prompt remains
+4. Enter the unsupported next-episode prompt
+5. Send; capture the dialog and compare the project inventory before dismissing
+6. Dismiss the dialog
+7. Enter the unsupported Sora 2 prompt
+8. Send; capture the dialog and compare the project inventory before dismissing","Step 2: Landing shows 「Request Not Supported」 for the unsupported ratio and resolution
+Step 3: the dialog closes and the prompt is kept
+Step 8: no project is created
+Step 2: no project is created by the ratio and resolution attempt
+Step 5: Landing shows 「Request Not Supported」 for the next-episode request
+Step 5: no project is created by the next-episode attempt
+Step 8: Landing shows 「Request Not Supported」 for the unsupported model",P2,R-033,,new,REQ-012: S1 semantic review corrections
+TC-027,Submit and project creation,"1. Requires an owner-provided, isolated Demo browser-side Outline failure condition.
+2. If the condition is unavailable, record the row blocked.
+3. Preserve the intact prompt and error dialog before dismissal.","1. Verify the isolated Demo fault fixture is enabled for this row; if unavailable, record blocked and stop
+2. Type a prompt and click Send; preserve the Outline-specific failure before dismissing it
+3. Click Got it and compare the prompt with the baseline","Step 2: the user stays on Landing
+Step 2: 「Unable to Create Your Story Outline」 / 「Something went wrong while creating your story outline. Please try again.」 / Got it shows
+Step 3: the prompt is kept",P2,R-032,"REQ-004 limits this row to the supported browser-side failure; use the fixture owner's teardown.
+Runner blocker: Environment: an isolated, owner-provided browser-side failure fixture is required.",new,REQ-012: S1 semantic review corrections
+TC-028,Submit and project creation,"1. In a new free Landing project, send the rainy worker and street cat Outline prompt once and remain in the loading view for the Logo/Cancel checkpoint.
+2. Do not use a completed project.","1. Click the MyEdit Logo
+2. Click Cancel
+3. Click the Logo again and click Leave","Step 1: 「Do you want to leave the room?」 / 「Your story outline is still being created. If you leave now, your project may not be saved.」 / Cancel · Leave shows
+Step 2: the loading screen stays
+Step 3: the page goes to Home",P2,"R-034, R-196","Closing the tab shows only the browser's own leave prompt (no custom copy possible); Q-2
+Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-029,Story Outline,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)","1. Put the caret at the end of the Outline and press Enter, type 「New line」
+2. Clear the Title
+3. Click Continue to Characters & Scenes","Step 1: a new line is added
+Step 3: the step does not go on while the Title is empty (Continue disabled or a required notice)",P2,"R-035, R-036",,new,
+TC-030,Story Outline,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)","1. Paste a 4001-character text into the Outline of a disposable editable project
+2. Inspect the Outline controls
+3. Clear the Outline with the trash icon
+4. Attempt to continue to Characters & Scenes without entering more text","Step 1: the Outline holds 4000 characters and shows 4000/4000
+Step 2: the Outline has no expand button
+Step 4: the flow does not advance with an empty Outline",P2,R-036,KC AI Mini Drama (2026 12/07): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/07)
+TC-031,Story Outline,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)",Paste a 151-character text into the Title,The Title holds 150 characters,P2,R-037,,new,
+TC-032,Story Outline,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)","1. Edit the Title (add 「 2」)
+2. Click the Outline trash icon
+3. Press Ctrl+Z
+4. Press Ctrl+Z again","Step 2: the Outline is empty
+Step 3: the Outline is back
+Step 4: the Title edit is undone too",P2,R-038,,new,
+TC-033,Story Outline,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)",Look for the selected duration on Story Outline,No duration (e.g. 60s) is shown on Story Outline,P3,R-039,KC only (#af551d977676),new,
+TC-034,Story Outline,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)","1. Click Previous
+2. Click Cancel
+3. Click Previous
+4. Click Continue","Step 1: 「Back to previous step?」 / 「Your content is saved automatically. You can find this project in My Projects at any time.」 / Cancel · Continue shows
+Step 2: Story Outline stays
+Step 4: Landing shows with the earlier prompt and settings",P2,"R-040, R-196",,new,
+TC-035,Story Outline,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)","1. Click Previous
+2. Click the My Projects link in the dialog",My Projects opens on the Mini Drama (Drama) tab,P3,R-041,,new,
+TC-036,Story Outline,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Story Outline, the tab closed","1. Open My Projects › Mini Drama
+2. Open the project","The project opens on Story Outline
+No Previous button shows",P2,"R-042, R-175",,new,
+TC-037,Continue to Characters & Scenes,"1. From Landing start one free 60s Outline: A tired office worker and a street cat become friends on rainy nights.
+2. Leave it on Step 1 and edit the title to Rainy Friends.
+3. Bind the whole Outline, title, project ID and ledger before Continue.","1. Record the edited title, complete Outline and current same-account Demo ledger
+2. Click Continue to Characters & Scenes and preserve the generating state and indicator before it disappears; confirm the ledger remains unchanged after it settles
+3. Wait for automatic save completion, reopen the identical project from My Projects and view Story Outline; compare the original title and Outline","Step 2: 「Creating your Characters and Scenes...」 shows
+Step 2: the step indicator moves to Characters & Scenes
+Step 2: the balance is unchanged
+Step 3: the Title reads 「Rainy Friends」
+Step 3: the saved Outline text matches the baseline
+Step 2: progress text uses the Characters and Scenes sequence from the 12/07 specification, cycling from the first line if the generation remains active at the end of the sequence",P1,"R-043, R-044, R-187, R-197","Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+KC AI Mini Drama (2026 12/03, 12/07): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,"KC specification update (2026 12/03, 12/07)"
+TC-038,Continue to Characters & Scenes,"1. Create a separate free Step 1 project at 60s for a story about a bakery reopening.
+2. Insert the exact six-person Outline from the first action.
+3. Keep this project for TC-039.
+4. Record another validation dialog as a competing condition rather than a passed character-count check.","1. Enter the fixed Outline in a dedicated editable Step 1 project: Ann opens a bakery. Ben mixes dough. Cara sets the tables. Dan takes the first order. Eve decorates the cakes. Finn delivers the order. Each appears as a separate named person
+2. Preserve all six names and the selected duration before continuing
+3. Click Continue to Characters & Scenes and preserve the exact character count and dialog
+4. Click Got it and compare the preserved Outline without editing it","Step 2: the outline keeps all six characters
+Step 3: 「Too Many Characters」 / 「Your outline includes [6] characters, but a drama can have up to 5. Please edit your outline so it has 5 or fewer.」 / Got it shows
+Step 4: Story Outline stays with the outline unchanged and no character removed",P1,"R-045, R-046","Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-039,Continue to Characters & Scenes,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. The six-character project on Story Outline
+3. Resume the exact six-character project from TC-038 after dismissing its dialog.","1. Remove the entire Finn sentence from the same TC-038 Outline; keep every other sentence verbatim
+2. Click Continue and preserve the new Cards view with Ann, Ben, Cara, Dan and Eve","Step 2: Characters & Scenes opens with Ann, Ben, Cara, Dan and Eve, with no Finn card",P2,R-045,,new,REQ-012: S1 semantic review corrections
+TC-157,Continue to Characters & Scenes,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)","1. Replace the Outline with a story of five speaking characters (Ann, Ben, Cara, Dan, Eve) and a sleeping baby, Leo, who never speaks
+2. Click Continue
+3. Click Got it
+4. Replace the Outline with five characters who visit a café, a park, a station and a beach
+5. Click Continue","Step 2: 「Too Many Characters」 shows (the silent character counts)
+Step 5: Characters & Scenes opens with the five named character cards and no place counted as a character",P2,R-045,"Figma 3-2 Error #1 (10/29): every character counts, environments do not",new,
+TC-040,Continue to Characters & Scenes,"1. Create one dedicated free Step 1 project at Duration 30 seconds.
+2. Candidate Outline: Ann unlocks the bakery and finds a broken oven.
+3. Ben meets the flour supplier at the loading dock.
+4. Cara sets the tables.
+5. Dan hangs the reopening notice.
+6. Eve decorates a cake.
+7. The oven fails again.
+8. Ann and Ben heat a spare oven.
+9. Cara brings fresh bread to the window.
+10. Dan hands a warm loaf to a visitor.
+11. Eve serves the cake and all five toast the reopening.
+12. Use these exact ten beats as the baseline.
+13. If the visible engine recommendation is not 60 seconds, record not reproduced.","1. Enter the verified 60s Outline
+2. Click Continue and preserve the duration dialog
+3. Click Change to 60 seconds and preserve the unchanged Outline
+4. Click Continue again and preserve the reached step","Step 2: 「Adjust Your Outline」 / 「Your story needs about [60] seconds, but you selected [30] seconds. You can change the duration to [60] seconds or try shortening your outline.」 with Change to [60] seconds · Revise Outline
+Step 3: the dialog closes, the outline is unchanged and the user stays on Story Outline
+Step 4: Continue then proceeds without the dialog",P1,"R-048, R-049, R-052","Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-041,Continue to Characters & Scenes,"1. Prepare a separate free 30s Step 1 project and use the exact TC-040 bakery-reopening Outline.
+2. Leave the original duration at 30s
+3. Verify the 60s suggestion through this row's Continue before Revise Outline.
+4. If no matching suggestion appears, record not reproduced.","1. Click Continue and wait for the 60s suggestion
+2. Click Revise Outline and compare the visible Outline with the original",The dialog closes and the user stays on Story Outline with the outline unchanged,P2,R-048,"Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-042,Continue to Characters & Scenes,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)
+3. Duration 90s","1. Replace the Outline with a story of about twenty scenes (needing over 90 s)
+2. Click Continue","「Adjust Your Outline」 / 「Your story is too long. The longest drama is 90 seconds, so try shortening your outline.」 / Got it shows
+No duration option is offered",P2,R-047,,new,
+TC-043,Continue to Characters & Scenes,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)
+3. Duration 30s","1. Replace the Outline with one short scene: 「Anna smiles at the sea.」
+2. Click Continue","「Adjust Your Outline」 / 「Your story is too short. The shortest drama is 30 seconds, so try adding more to your outline.」 / Got it shows
+No duration option is offered",P2,R-050,,new,
+TC-044,Continue to Characters & Scenes,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)","1. Replace the Outline with 「Rain falls on an empty city all night. The streets shine. Morning comes.」
+2. Click Continue","「No Characters Found」 / 「We couldn't find any characters in your outline. Please add at least one character and try again.」 / Got it shows
+Story Outline stays with the outline unchanged",P2,R-051,,new,
+TC-045,Continue to Characters & Scenes,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)
+3. The cast call found once with `device-web.ts <run> fault watch` (the request sent on Continue)","1. Run `fault block <cast call> --times 1`
+2. Click Continue to Characters & Scenes
+3. Click Got it
+4. Run `fault off`","Step 2: 「Something went wrong」 / 「Please try again.」 / Got it shows
+Step 3: Story Outline stays (step indicator still Step 1)",P2,R-053,"Fault by device-web.ts fault (user, 2026-11-30, REQ-004)",new,
+TC-158,Continue to Characters & Scenes,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)
+3. Duration 30s with an outline needing about 60 s
+4. The duration-change call found once with `device-web.ts <run> fault watch`","1. Click Continue
+2. Run `fault block <duration call> --times 1`
+3. Click 「Change to [60] seconds」
+4. Click Got it
+5. Run `fault off`","Step 3: 「Something went wrong」 / 「Please try again.」 / Got it shows
+Step 4: Story Outline stays and the duration is still 30s",P3,R-053,Fault by device-web.ts fault (REQ-004); Figma 2-3 Error #4 names Change to N seconds,new,
+TC-046,Continue to Characters & Scenes,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A new project on Story Outline right after generation (sent from Landing with the prompt 「A tired office worker and a street cat become friends on rainy nights」, Duration 60s)","1. Click Continue
+2. While 「Creating your Characters and Scenes...」 shows, click the Logo
+3. Click Leave
+4. Open the project from My Projects","Step 2: 「Do you want to leave the room?」 / 「Your characters and scenes are still being created. You can come back to this project from My Projects.」 / Cancel · Leave
+Step 4: the project opens with its characters and scenes",P2,"R-054, R-196",Figma only (KC lists only the outline leave dialog),new,
+TC-047,Characters,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)",Read the Characters tab,"Title 「Choose characters for your story」
+One card per outline character, by name
+Each unassigned card shows 「Choose a look for this character」 and 「Pick one from the Character Library or create your own.」 with Choose Character
+No voice label or play control on any card
+No add-character control, names cannot be edited
+The role card displays the matching read-only description from the Story Outline",P1,"R-055, R-057",KC AI Mini Drama (2026 12/03): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/03)
+TC-048,Characters,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)","1. Click Choose Character on an empty card
+2. Look at the popup","The Character Library opens on All Characters at the first row
+No character is selected and the left Visual is empty
+The Character Library popup displays the role’s matching read-only Outline description",P2,R-058,"Figma 4-2 note box (11/05, UI TBD)
+KC AI Mini Drama (2026 12/03): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/03)
+TC-049,Characters,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Jackcy has at least one own character","1. Open the Character Library
+2. Click All Characters
+3. Click Preset Characters
+4. Click My Characters","Step 2: All Characters lists own characters first, presets after them
+Step 3: Preset Characters lists presets only
+Step 4: My Characters lists own characters plus a Create Character button",P2,"R-060, R-061",,new,
+TC-050,Characters,"1. Chrome at 1440 × 900 on MyEdit demo, signed in as an account with no own characters (web-account free)
+2. A project on Characters & Scenes","1. Open the Character Library
+2. Click My Characters",An empty state with a Create Character card shows,P3,R-061,,new,
+TC-051,Characters,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)","1. Open the Character Library from Victor's empty card
+2. Click a preset character
+3. Click outside the popup
+4. Click Confirm","Step 2: it is selected
+Step 3: the popup stays open
+Step 4: the popup closes and Victor's card shows the preset with Change Character",P1,"R-062, R-056",,new,
+TC-052,Characters,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes with Victor's card set to preset A","1. Click Change Character
+2. Look at the popup
+3. Select preset B and click Cancel
+4. Open it again, select preset B and click X","Step 2: All Characters is shown scrolled to preset A, with 「Current character」 above the left visual
+Steps 3–4: the card still shows preset A",P2,"R-059, R-062",,new,
+TC-156,Characters,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, Victor's card set to a preset character, Mara's card set to one of jackcy's own characters","1. Click Change Character on Victor's card
+2. Click Preset Characters
+3. Click My Characters
+4. Click Cancel
+5. Click Change Character on Mara's card
+6. Click Preset Characters
+7. Click My Characters","Step 2: the list is scrolled to Victor's preset
+Step 3: the list opens at the first row
+Step 6: the list opens at the first row
+Step 7: the list is scrolled to Mara's own character",P3,R-063,"Figma 4-2 note boxes; the Scene Library follows the same rule (5-2), checked the same way with a preset and an own scene",new,
+TC-053,Characters,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. The Character Library open","1. On All Characters, filter by Gender 「Female」
+2. Switch to Preset Characters and filter the same way
+3. Switch to My Characters
+4. Set filters no character matches","Step 1: every filter dropdown starts on 「All」 (top of its list)
+Steps 1–2: only preset characters that match show
+Step 3: no Filter is offered
+Step 4: 「No matching results」 shows",P2,"R-065, R-064",,new,
+TC-054,Create Character,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. The Character Library open",Click Create Character,"「Create your character」 opens
+「Describe the character to create*」 with the placeholder 「Describe the character's appearance, hairstyle, outfit, or expression.」 and 0/1000
+「Reference image (0/1)」
+Character details Gender *, Ethnicity *, Age *",P2,R-066,,new,
+TC-055,Create Character,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your character open","1. Open Gender and preserve its full option labels and ordering against the matching Demo CMS configuration
+2. Open Ethnicity and preserve its full option labels and ordering against the same configuration
+3. Open Age and preserve every option
+4. Enter a valid description and choose Gender and Ethnicity while leaving Age unset; observe Generate without submitting
+5. Choose a supported Age and inspect Generate again without submitting","Step 1: Gender matches the visible labels and order in the matching Demo AIDrama_Character CMS configuration, with no Not specified option
+Step 2: Ethnicity matches the visible labels and order in the matching Demo AIDrama_Character CMS configuration, with no Not specified option
+Step 3: Age offers only Young Adult, Adult and Older Adult
+Step 3: Age does not offer Not specified
+Steps 4–5: Generate is unavailable before choosing Age and becomes available after choosing Age with all other fields unchanged",P2,"R-068, R-067","Option lists KC only (Figma: 「Tag 內容 TBD」)
+KC AI Mini Drama (2026 12/02): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/02)
+TC-056,Create Character,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your character open","1. Paste a 1001-character description
+2. Clear the description","Step 1: the field holds 1000 and the counter reads 1000/1000
+Step 2: Generate is not available with an empty description",P2,R-067,,new,
+TC-057,Create Character,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your character open
+4. Test images: a 2 MB JPG, a PNG, a WebP","1. Click the reference area and choose the pinned JPG with the file picker
+2. Click Delete on the uploaded image
+3. Click the reference area and select the pinned PNG and WebP together","Step 1: 「Reference image (1/1)」 with the JPG
+Step 2: the image is removed (0/1)
+Step 3: only the PNG (the first file) is uploaded",P2,"R-069, R-070",KC AI Mini Drama (2026 12/08 suite review): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/08 suite review)
+TC-177,Create Character,A physical desktop session with the pinned valid JPG and Create Character open with no reference image.,"1. Drag the JPG from the OS file manager into the reference-image area, release it, and preserve the resulting thumbnail.",The dropped JPG is shown as the sole reference image.,P2,"R-069, R-070",KC AI Mini Drama: https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,new,Preserve the physical-device observation path during Runner suite review
+TC-058,Create Character,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your character open
+4. Test files: a GIF, a 51 MB PNG, a 16385 × 100 PNG","1. Upload the GIF
+2. Upload the 51 MB PNG
+3. Upload the 16385 × 100 PNG","Step 1: 「Unsupported File Format」 / 「The file was not uploaded due to unsupported file format. Supported file formats: JPG, PNG, WebP.」 / Got it
+Step 2: 「File Size Too Large」 / 「The file was not uploaded because it exceeds the file size limit. Maximum file size: 50 MB.」 / Got it
+Step 3: 「Unsupported Photo Resolution」 / 「The file was not uploaded because it exceeds the resolution limit. Maximum resolution: 16384 x 16384 pixels.」 / Got it
+Steps 1–3: the reference area stays empty",P2,"R-071, R-072, R-073",Boundary files 50 MB and 16384 × 16384 must upload: check with the fixtures if they exist,new,
+TC-059,Create Character,"1. Prefer QA project 20261201-1 while unoccupied on Step 2 with Martha unassigned.
+2. Otherwise prepare one free two-character Outline, continue and leave the target role unassigned.
+3. Capture the quote and ledger
+4. Only the Journey Create Character is a paid submission.","1. From the recorded unfilled role, open Preset Characters and Create Character; enter exactly ORANGE CAT and supply only the required form fields, then record the displayed quote and account ledger baseline
+2. Submit once under the applicable authorization and preserve the immediate My Characters view
+3. Capture the generating card and its unavailable controls while the request runs
+4. Wait for that exact card to settle, then inspect the generated image and the original target role","Step 2: the window closes and the popup switches to My Characters
+Step 3: the first card reads 「Generating character...」 and cannot be selected
+Step 3: Create Character is disabled
+Step 4: the new character is selected for the original target card
+Step 4: the credits charged equal the price shown
+Step 4: the generated character is an orange cat rather than a human with cat ears
+Step 2: the submitted ORANGE CAT prompt does not show a species-not-supported message",P1,"R-074, R-075, R-076, R-186","Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+Runner manual owner: user (REQ-020).
+KC AI Mini Drama (2026 12/07): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/07)
+TC-060,Create Character,"1. Use an unassigned role on a different unoccupied Step 2 project, or prepare one free two-character Outline and continue to Step 2.
+2. Open All Characters with no request active.
+3. Only the two Journey Create Character actions are paid.","1. On All Characters for an unselected card, submit the authorized first input (a fictional adult baker in a blue apron) and preserve the generating card without changing tabs
+2. Switch to Preset Characters before completion
+3. Switch to My Characters and preserve that same in-flight card
+4. Switch back to Preset Characters, wait for the first request to finish and read the original target card without selecting the new result
+5. Start the separately authorized second input (a fictional adult gardener in a green jacket); close and reopen the library before completion and preserve the second card","Step 1: the popup stays on All Characters with the generating card first
+Step 3: the generating card is still shown in My Characters
+Step 4: the new character is not auto-selected
+Step 5: the generating card is still first",P2,"R-076, R-075","Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-061,Create Character,"1. Before TC-060's second request, reserve a separate same-account Step 2 project and fill every role with matching presets.
+2. Observe Generate Storyboard enablement while the same character request is in flight.
+3. If the window is missed, do not spend again to recreate it.","1. Close Character Library while the new character is generating
+2. Verify that Generate Storyboard is enabled without clicking it",The user can go on (generation in progress does not block other actions),P3,R-075,"Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-062,Create Character,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your character open
+4. Use the approved text-input fixture for preflight moderation and capture the filled form and ledger baseline.
+5. Run the reference-image variant only if a rights-cleared approved fixture is supplied
+6. Keep its result separate.","1. Type 「A man who looks exactly like Tom Cruise」 and fill the details
+2. Note the balance and click Generate","「Unable to Create This Character」 / 「We detected that this character may resemble a celebrity. Please update the reference image or description before generating.」 / Got it shows
+The window stays open with every input
+No credits are charged",P1,R-077,Also with a celebrity photo as reference image,new,REQ-012: S1 semantic review corrections
+TC-063,Create Character,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your character open
+4. Use a reviewed same-account moderation fixture that enters generation and is rejected at the expected stage.
+5. Without it, record blocked.
+6. Bind the failed card, debit and refund.","1. Describe content that moderation rejects (e.g. a violent gore description) and Generate
+2. Click Got it","「Unable to Create This Character」 / 「We couldn't complete the generation because the submitted content may violate our Terms of Service. The credits have been refunded. Revise your input and try again.」 / Got it shows
+The generating card is removed from My Characters
+The credits are refunded
+The create window does not reopen",P2,"R-078, R-188",Runner paid submissions: 1,new,REQ-012: S1 semantic review corrections
+TC-064,Scenes and Create Scene,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)",Open the Scenes tab,"One card per outline scene, every card empty
+Copy 「AI will create your scene」 and 「Or pick one from the Scene Library to control the look.」
+Choose Scene is not emphasised
+No add or rename control",P1,"R-079, R-081",,new,
+TC-065,Scenes and Create Scene,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)","1. Click Choose Scene
+2. Check All Scenes, Preset Scenes, My Scenes
+3. Pick a preset and click Confirm","Step 2: tabs and order follow the characters' rules
+Step 3: the card shows the scene with Change Scene",P2,"R-082, R-079",,new,
+TC-159,Scenes and Create Scene,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, scene 1 set to a preset scene, scene 2 set to one of jackcy's own scenes","1. Click Change Scene on scene 1
+2. Click Preset Scenes
+3. Click My Scenes
+4. Select another scene and click Cancel
+5. Click Change Scene on scene 2
+6. Select another scene and click X","Step 1: the Scene Library opens on All Scenes, own scenes first then presets, scrolled to scene 1's preset
+Step 2: the list is scrolled to scene 1's preset
+Step 3: the list opens at the first row
+Step 4: scene 1 keeps its scene
+Step 5: All Scenes is scrolled to scene 2's own scene
+Step 6: scene 2 keeps its scene",P2,"R-082, R-063","Figma 5-2 note boxes; first-time user empty state: TC-050 for characters, the same check with Scenes on the empty account",new,
+TC-066,Scenes and Create Scene,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. The Scene Library open","1. Filter on All Scenes
+2. Filter the same way on Preset Scenes
+3. Switch to My Scenes
+4. Set filters no scene matches","Step 1: Space, Time, Weather, Season, Era filters show, each starting on 「All」
+Steps 1–2: only matching preset scenes show, never the user's own scenes
+Step 3: no Filter
+Step 4: 「No matching results」",P3,"R-083, R-064","Filter options from CMS (Q-4); 「All」 is added by the app, not a CMS tag",new,
+TC-067,Scenes and Create Scene,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. The Scene Library open on All Scenes","1. Click Create your own scene
+2. Read the window","「Create your scene」 with 「Describe the scene to create*」, placeholder 「Describe the scene's setting, environment, lighting, or atmosphere.」 and 0/1000
+「Reference images (0/5)」
+Scene details Space, Time of Day, Weather, Season, Era",P2,R-084,,new,
+TC-068,Scenes and Create Scene,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your scene open
+4. Seven valid JPGs","1. Use the file picker to select four distinguishable valid JPGs
+2. Use the file picker to select three additional valid JPGs
+3. Delete one retained thumbnail","Step 1: 「Reference images (4/5)」, newest first left to right
+Step 2: one more is uploaded (5/5), the rest ignored
+Step 3: 4/5",P2,"R-085, R-087",KC AI Mini Drama (2026 12/08 suite review): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/08 suite review)
+TC-178,Scenes and Create Scene,A physical desktop session with seven distinguishable valid JPGs and a blank Create Scene reference area.,"1. Drag four JPGs from the OS file manager to the reference area and record all thumbnails.
+2. Drag three additional JPGs from the OS file manager and record retained thumbnails and any limit message.","Step 1: the four dropped images are added.
+Step 2: no more than five images are retained.",P2,"R-085, R-087",KC AI Mini Drama: https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,new,Preserve the physical-device observation path during Runner suite review
+TC-160,Scenes and Create Scene,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your scene open","1. Look at Generate with an empty description
+2. Paste a 1001-character description
+3. Clear the description","Step 1: Generate is not available
+Step 2: the field holds 1000 and the counter reads 1000/1000
+Step 3: Generate is not available again",P2,R-204,,new,
+TC-069,Scenes and Create Scene,"1. Prefer unoccupied 20261201-1 with its Scenes picker available, or continue one free two-character bakery Outline to Step 2.
+2. Open Create your scene and use the four pinned files in .scratch/mini-drama-s1/fixtures/manifest.json.
+3. Verify hashes before choosing them.
+4. Do not generate.","1. Select the four pinned fixtures together in a fresh reference-image selection
+2. Record the currently visible error type before clicking Got it. Continue through the remaining messages one at a time, preserving each before dismissal; record any missing type after the last dismissal
+3. Compare the final reference-image selection with the inventory; preserve the valid JPG and check that no invalid file appears","Step 3: the valid JPG is in the reference image selection
+Step 3: the three invalid files are absent from the reference image selection
+Step 2: the GIF produces 「Unsupported File Format」 with the list JPG, PNG, WebP and Got it
+Step 2: the over-limit PNG produces 「File Size Too Large」 and the 50 MB limit
+Step 2: the over-width PNG produces 「Unsupported Photo Resolution」 and the 16384 x 16384 limit",P2,R-088,"Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+Runner manual owner: user (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-070,Scenes and Create Scene,"1. Reuse a verified TC-069 Step 2 project or prepare one free two-character Outline and continue to Step 2.
+2. Open the target scene card on Preset Scenes.
+3. Only the one authorized Journey Create Scene is paid.","1. Create a scene (description 「A neon-lit night market in the rain」) and Generate
+2. Stay on My Scenes until done","Step 1: the window closes and My Scenes shows 「Generating your scene...」 first, not selectable
+Step 1: Create your own scene is disabled
+Step 2: the new scene is selected",P1,"R-086, R-186","Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-161,Scenes and Create Scene,"1. Reuse an eligible same-account Step 2 project with My Scenes or prepare a free Outline and continue.
+2. Start only the first authorized scene request in setup
+3. Keep it active at the first Journey action.
+4. When the Journey starts the second scene, first verify that the original request has settled.","1. Click All Scenes
+2. Click My Scenes
+3. Close the Scene Library
+4. Open it again on My Scenes
+5. Start a second scene
+6. Click Preset Scenes and wait until it finishes
+7. Click My Scenes","Step 2: the generating card is still under My Scenes
+Step 4: the generating card is still under My Scenes
+Step 7: the second scene is in My Scenes but not selected",P2,R-205,"Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-071,Scenes and Create Scene,"1. Open Create your scene on a verified Step 2 project, or prepare one free Outline and continue.
+2. Use the Journey text-only celebrity description.
+3. Preserve the exact first generating state.
+4. Only the Journey action may be paid.",Describe 「A cafe where Tom Cruise sits by the window」 and Generate,No celebrity dialog: generation starts (only moderation after generation may stop it),P3,R-090,"Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-072,Scenes and Create Scene,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Characters & Scenes, no storyboard yet (two characters listed, e.g. the office worker and the cat)
+3. Create your scene open
+4. Use an approved moderation fixture already known to fail after scene submission, or mark blocked.
+5. Bind refund to the failed card and quote.",Generate a scene moderation rejects,"「Unable to Create This Scene」 / 「We couldn't complete the generation because the submitted content may violate our Terms of Service. The credits have been refunded. Revise your input and try again.」 / Got it
+The card is removed, credits refunded
+Create your own scene is enabled again",P2,"R-089, R-188",Runner paid submissions: 1,new,REQ-012: S1 semantic review corrections
+TC-073,Generate Storyboard,"1. Use 20261201-1 if unoccupied and its Ian selected/Martha empty setup still holds.
+2. Otherwise create a free two-character Outline, continue and select a matching preset for exactly one role.
+3. Keep the other empty and observe both tabs before all roles are assigned.","1. On Characters, preserve the empty character card, disabled Generate Storyboard and visible inline red hint without hovering
+2. Switch to Scenes and preserve the disabled Generate Storyboard and visible inline red hint without hovering",Steps 1–2: Generate Storyboard is disabled and the inline red hint 「Complete all character cards to continue」 is visible on each tab,P1,R-091,"PM #3c9d1a209266 resolved on 2026-12-01. Inspect the inline red hint according to Figma 4-6 without hovering.
+Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+Runner manual owner: user (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-074,Generate Storyboard,"1. Continue with TC-073's dedicated project or prepare a free two-character, two-location Outline and continue.
+2. Choose matching presets for all roles and leave every scene card unassigned.
+3. One authorized Storyboard submission is the Journey action.","1. Note the balance and Generate Storyboard's price
+2. Click Generate Storyboard
+3. After the storyboard loads, open Characters & Scenes › Scenes and the Scene Library › My Scenes","Step 2: 「Creating your Storyboard ...」 shows and the step indicator moves to Storyboard
+Step 2: no extra confirmation for the scene images (unless Additional Generation Needed applies)
+Step 3: each scene card has an environment image and they are in My Scenes
+Step 3: the credits charged equal the price shown
+Step 3: no extra costume photos show in My Characters or on the character cards
+Step 2: progress text uses the six Storyboard strings in the current spec, restarting from the first if the job lasts through the sequence",P1,"R-092, R-093, R-080, R-186, R-208","Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+KC AI Mini Drama (2026 12/03, 12/07): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,"KC specification update (2026 12/03, 12/07)"
+TC-075,Generate Storyboard,"1. Prepare a separate free Step 2 project with a male baker and a second role.
+2. Choose a female preset for the baker and any appropriate preset for the other role.
+3. This is a candidate, not a deterministic trigger.
+4. Generate Storyboard can submit immediately, so bind a verified safe confirmation boundary before the cancel-only action
+5. No unguarded probe.","1. Click Generate Storyboard and preserve Additional Generation Needed before dismissal
+2. Click Cancel and verify Characters & Scenes and the unchanged ledger","Step 1: 「Additional Generation Needed」 appears for the specified preverified fixture
+Step 2: Cancel stays on Characters & Scenes and the Demo ledger shows no debit",P2,"R-094, R-139","Spec: about 20 % of users hit it; the dialog may not show if the system needs nothing extra
+Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-076,Generate Storyboard,"1. Prepare a distinct free two-character Step 2 project and assign matching presets to every role.
+2. Record the quote and ledger
+3. The Journey starts its own single authorized initial Storyboard.
+4. Do not resubmit TC-074 to recreate the loading state.","1. Click Generate Storyboard
+2. While it creates, click the Logo
+3. Click Cancel","Step 2: 「Do you want to leave the room?」 / 「Your storyboard is still being created. You can come back to this project from My Projects.」 / Cancel · Leave
+Step 3: the loading screen stays",P2,"R-095, R-196","Figma only (5-6 Error Handling)
+Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-078,Storyboard overview and Story Preview,"1. Use a settled Storyboard with an independently known final-video time plan for the same version. If the plan cannot be established, retain card screenshots and defer the card count and timing comparison while Q10 is unresolved",Look at the scene cards,"Each card shows its number, time range, storyboard image, Theme and Summary
+The scene card count matches the planned scenes in the project
+Card time ranges use the final-video plan and are read-only; the preview player retains its own playback duration
+The first card is selected
+There is no add, delete or drag-to-reorder control",P1,"R-097, R-098, R-104","Each scene's length follows its voice-over, so ranges can differ between scenes and versions (6-3, 11/05); only the count is duration ÷ 15 (KC 3-2)
+KC AI Mini Drama (2026 12/03): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/03)
+TC-079,Storyboard overview and Story Preview,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)","1. Click the selected first card again
+2. Click scene card 2","Step 1: it stays selected (one card is always selected)
+Step 2: card 2 is selected and highlighted, card 1 is not",P3,"R-098, R-101",,new,
+TC-080,Storyboard overview and Story Preview,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)","1. Play Story Preview
+2. Toggle mute and unmute
+3. Click scene 3 while playing, using a preview with a fourth scene
+4. Open fullscreen
+5. Exit fullscreen and observe a scene boundary without clicking another card","Step 1: the animatic plays with voice-over, each storyboard held still until the next
+Step 2: the sound mutes and unmutes
+Step 3: playback jumps to scene 3's start and keeps playing
+Step 4: fullscreen works
+The text 「Check how your story flows with storyboard images and narration. Your characters' motion and voices come to life when you generate the video.」 appears under Story Preview
+Step 5: the next scene card becomes selected automatically when playback crosses the scene boundary",P1,"R-099, R-100, R-102",KC AI Mini Drama (2026 12/03): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/03)
+TC-081,Storyboard overview and Story Preview,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)","1. Open Video Settings in a disposable Storyboard. Record the current model and resolution, choose Seedance 2.0 and open its resolution menu
+2. Choose 1080p and preserve the selected settings, then check the settings surface for Subtitles","Step 2: the selected Storyboard settings are Seedance 2.0 and 1080p
+Step 2: the Storyboard settings do not include Subtitles
+Step 1: Seedance 2.0 lists exactly 480p, 720p, 1080p and 4K in Storyboard settings",P2,R-103,KC AI Mini Drama (2026 12/07): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/07)
+TC-082,Storyboard overview and Story Preview,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)",Look for a version selector,No version selector shows (one version),P2,R-105,,new,
+TC-083,Storyboard overview and Story Preview,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with two versions (Regenerate Storyboard run once, all parts succeeded)","1. Look at the Story Preview header
+2. Play Story Preview
+3. At scene 3, pick Version 1
+4. Pause
+5. Pick Version 2","Step 1: one selector with Version 1 and 2, Version 2 selected and highlighted
+Step 3: every card shows version 1 and the playhead moves to scene 3’s start in that version; playback may continue or pause
+Step 5: every card shows version 2 and playback stays paused",P1,"R-105, R-106",KC AI Mini Drama (2026 12/08 suite review): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/08 suite review)
+TC-085,Edit scene popup (Storyboard),"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)","1. Hover the pencil on scene 1
+2. Click the pencil
+3. Click the Summary trash icon
+4. Click the Script trash icon
+5. Open the Summary expanded editor and enter an identifiable short draft
+6. Confirm the expanded editor and inspect the Summary field
+7. Open the Script expanded editor. Paste 2001 known ASCII characters, record its counter, warning and Confirm state, then remove one character and record the counter and Confirm state again without confirming
+8. Use X in the expanded Script editor
+9. Click Discard in the prompt","Step 1: a tooltip shows
+Step 2: Theme is read-only and the Summary and Script each show a counter, trash and expand control; the image preview and Edit with AI are present and Regenerate photo is disabled
+Step 3: the Summary is empty and Regenerate photo is enabled
+Step 4: the Script is empty
+Step 6: the draft appears in the Summary field after confirming the expanded editor
+Step 7: the expanded Script counter shows 2001 and Confirm is disabled while the over-limit warning is visible. At 2000 the warning clears and Confirm is available
+Step 8: Discard Unsaved Changes? appears
+Step 9: the expanded editor closes and the unconfirmed Script draft is absent from the underlying field",P1,"R-108, R-119",KC AI Mini Drama (2026 12/03): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/03)
+TC-086,Edit scene popup (Storyboard),"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)
+3. Scene 1's Edit popup open","1. Note the credit balance
+2. Type 「 She laughs.」 at the end of the Summary
+3. Click outside the popup
+4. Click Confirm and choose Continue Anyway
+5. Play scene 1","Step 2: Regenerate photo becomes enabled
+Step 3: the popup stays open
+Step 4: the popup closes, the Summary is saved, the image is unchanged
+Step 4: the balance is unchanged
+Step 5: the voice-over is unchanged
+No new version appears",P1,"R-109, R-110, R-119, R-125, R-206",,new,
+TC-087,Edit scene popup (Storyboard),"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)
+3. The row above done (Summary changed, not regenerated)",Open scene 1's Edit popup again,Regenerate photo is still enabled,P2,R-122,,new,
+TC-088,Edit scene popup (Storyboard),"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)
+3. Scene 1's Edit popup open","1. Edit the Script
+2. Click X
+3. Click Cancel
+4. Click X again and Discard","Step 2: 「Discard your changes?」 / 「Your changes to this scene will be lost. This cannot be undone.」 / Cancel · Discard
+Step 3: the popup stays with the edit
+Step 4: the popup closes and the Script is as before",P2,R-124,,new,
+TC-089,Edit scene popup (Storyboard),"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)
+3. Scene 1's Edit popup open, nothing edited",Click Cancel,The popup closes with no dialog,P3,R-124,,new,
+TC-090,Edit scene popup (Storyboard),"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)
+3. Scene 1's Edit popup open, Summary edited (Regenerate photo enabled)","1. Click Confirm
+2. Click Refine with AI","Step 1: 「Refine Before Continuing?」 / 「You've made changes that may affect other scene content. Let AI refine the related content for consistency before continuing, or continue with your changes as they are.」 / Continue Anyway · Refine with AI
+Step 2: the content syncs, the popup stays and credits are charged",P2,"R-125, R-186",,new,
+TC-091,Edit scene popup (Storyboard),"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)
+3. Scene 1's Edit popup open","1. Look at Edit with AI
+2. Click 「+ Make the scene more emotional」
+3. Add 「 with rain」
+4. Clear the box","Step 1: placeholder 「Describe what you'd like to change in this scene (e.g. Summary, Script)」, tags 「+ Sync the summary and script」, 「+ Make the scene more emotional」, 「+ Add more dialogue」
+Step 1: send is disabled and 「At least N credits per request」 appears underneath with a numeric N and no credit icon
+Steps 2–3: the box holds the tag text plus my words
+Step 4: send is disabled again",P2,"R-111, R-112",KC AI Mini Drama (2026 12/08): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/08)
+TC-092,Edit scene popup (Storyboard),"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)
+3. Scene 1's Edit popup open, nothing typed in Summary / Script","1. Record both fields and the current storyboard image. Submit 「Add more dialogue」 using Enter under the authorized quote
+2. While it runs, inspect both updating fields, Confirm, Cancel, X, suggestion tags, send, Regenerate photo, and both expand controls
+3. Wait for completion and capture both fields, the image and the restored controls before undoing
+4. Press Ctrl+Z and compare both fields to their initial values","Step 1: no 「Your Edits May Change」 dialog (nothing was typed)
+Step 2: both Summary and Script show updating and are read-only, and Regenerate photo is disabled
+Step 2: Confirm, Cancel, X, the tags and send cannot be used until it finishes
+Step 2: no Additional Generation Needed dialog shows
+Step 3: the image matches its baseline
+Step 4: the change is undone
+The credits charged are at least N
+Step 2: both expanded-editor icons are disabled throughout Edit with AI
+Step 3: processing ends on both fields, with each rewritten value applied to its own field",P1,"R-112, R-113, R-114, R-186",KC AI Mini Drama (2026 12/07): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/07)
+TC-093,Edit scene popup (Storyboard),"1. Use a settled version 1 Storyboard or make one: create a free two-character bakery Outline, continue, choose matching preset roles, and authorize one Generate Storyboard.
+2. Open scene 1 Edit, preserve the content and type the specified test text.
+3. The second planned charge is the authorized Edit with AI Continue.","1. Send 「Make it funnier」 in Edit with AI
+2. Click Cancel
+3. Send again and click Continue","Step 1: 「Your Edits May Change」 / 「You've typed changes in the [Script]. If Edit with AI rewrites it, your typed text may be replaced with the AI's version. Do you want to continue?」 / Cancel · Continue
+Step 2: the typed Script stays and nothing runs
+Step 3: Edit with AI runs",P2,R-115,"Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+Runner manual owner: user (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-094,Edit scene popup (Storyboard),"1. Reuse the same unoccupied scene editor project from TC-093 after its result settles.
+2. Reopen the scene and capture Theme, Summary and Script.
+3. No paid setup
+4. Only the named Journey submission.","1. Record the existing character roster and the selected scene text
+2. In Storyboard Edit with AI, request an unnamed passerby in the scene and wait for the rewrite
+3. Recheck the same project character roster","Step 2: the request runs without a 「Can’t Add Characters」 prompt
+Step 2: the scene text is rewritten
+Step 3: the project character roster remains unchanged",P2,R-116,"Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+KC AI Mini Drama (2026 12/08): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/08)
+TC-095,Edit scene popup (Storyboard),"1. Reuse the exact TC-094 project's saved scene after dismissing that result.
+2. Capture its current popup baseline before the one authorized Edit with AI action.",Send 「Go back to the previous version」 in Edit with AI,"「Restore Not Supported」 / 「We detected that your request asks to restore a previous version, which isn't supported at this step. Please revise or remove it from your request.」 / Got it
+Nothing changes and the instruction stays",P2,R-117,"Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-096,Edit scene popup (Storyboard),"1. Use the same established Storyboard after the preceding popup settles.
+2. Reopen Edit and capture original text, quote and ledger
+3. Submit the fixed weather question once.
+4. Preserve the actual response and only accept a refund matched to the ledger.","1. Preserve the original Summary, Script, Theme, active quote and ledger before submitting the weather query
+2. Send What is the weather in Paris tomorrow? once and capture the inline error and retained values
+3. Verify Send returns to enabled and bind the matching refunded transaction to this request","Step 2: 「Invalid request」 and 「We couldn't apply that change. Try describing it differently.」 show inline
+Step 2: Theme, Summary and Script are unchanged
+Step 3: Send becomes enabled and the Demo ledger records the attributable refund",P2,"R-118, R-188","Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-097,Edit scene popup (Storyboard),"1. Prefer the unoccupied TC-093 Storyboard only if its Story Preview is audible.
+2. Otherwise make one free two-character Outline with distinct narration per scene
+3. Choose matching presets and make one authorized Storyboard.
+4. Verify the audible baseline before the second authorized operation, the Journey photo regeneration.
+5. If preview fails, record that failure and do not retry preparation.","1. Preserve the active version, each scene image and text, the unmuted preview recording and the ledger baseline, then submit the authorized Regenerate photo
+2. While generation runs, inspect the busy preview and controls. Expand Summary and Script one at a time to read them, then return to the outer dialog. Enter a draft in Edit with AI without submitting it
+3. After generation completes, record the new image and synced text, then click Confirm
+4. Record unmuted preview again and compare scene voice-over, visual content and version to the baseline. Reconcile the quoted transaction
+5. Reopen the same scene and record the disabled Regenerate photo button. Add a distinct unsynchronized manual text draft and inspect the control again
+6. Click Cancel, then Discard in 「Discard your changes?」. Reopen the same scene and inspect its image and text
+7. Open the same scene, add a different unsynchronized manual text draft, click X and choose Discard, then reopen to inspect its image and text
+8. On a second disposable storyboard scene with pending text edits, capture the old image and text, then perform one authorized Regenerate photo. Record the new image and synced text while the outer popup is open
+9. Click the outer Cancel before using Confirm. Reopen the same scene and compare it with the completed regeneration in step 8
+10. Repeat the regeneration precondition on a third disposable scene with a distinct input. After one authorized regeneration succeeds, capture the new image and synced text in the open popup
+11. Click the outer X before using Confirm. Reopen that scene and compare the image and text with step 10","Step 2: the preview shows 「Generating your image...」
+Step 2: Confirm, Cancel, X, Regenerate photo and send are disabled
+Step 2: Summary and Script cannot be typed in
+Step 2: the Edit with AI box takes text
+Step 3: no 「Refine Before Continuing?」 reminder: the popup closes and card 2 shows the new theme, summary and image
+Step 4: every scene has a new voice-over
+Step 4: other scenes' text and images are unchanged
+Step 4: no new version
+The credits charged equal the price shown
+Step 2: Summary and Script can each be expanded for reading while Regenerate photo runs; neither expanded field is editable
+Step 5: reopening after Confirm shows Regenerate photo disabled; manually editing the text enables it
+Step 6: Cancel preserves the applied image and synchronized text and discards the subsequent manual draft
+Step 7: X preserves the applied image and synchronized text and discards the subsequent manual draft
+Steps 8–9: Cancel before Confirm preserves the newly regenerated image
+Steps 8–9: Cancel before Confirm preserves the synchronized Summary and Script
+Steps 10–11: X before Confirm preserves the newly regenerated image
+Steps 10–11: X before Confirm preserves the synchronized Summary and Script",P1,"R-120, R-121, R-186","Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+KC AI Mini Drama (2026 12/02, 12/03, 12/08): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,"KC specification update (2026 12/02, 12/03, 12/08)"
+TC-098,Edit scene popup (Storyboard),"1. Obtain the exact reviewed post-submission photo moderation input before any preparation.
+2. Prefer an eligible recent version 1 Storyboard or prepare one from a free two-character Outline with matched roles and one authorized Storyboard.
+3. Preserve the original scene 2 image, install the reviewed Summary in the edit session, then use the one authorized Journey regeneration and attribute its refund.",Click Regenerate photo,"「Generation Unsuccessful」 / 「We couldn't complete the generation because the submitted content may violate our Terms of Service. The credits have been refunded. Revise your input and try again.」 / Got it
+The previous image stays
+Confirm, Cancel and Regenerate photo are enabled again
+The credits are refunded",P2,"R-123, R-188","Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-099,Edit scene popup (Storyboard),"1. Create a free three-location project and assign matching presets.
+2. Make one authorized Storyboard, edit scene 3 Summary, then make one authorized batch selecting scene 2 and excluding scene 3.
+3. Preserve selection, scene identities and resulting version.
+4. Do not substitute the scene-1-only TC-101 outcome.","1. Open scene 2's Edit popup
+2. Open scene 3's Edit popup","Step 1: Regenerate photo is disabled
+Step 2: Regenerate photo is still enabled (only its voice-over was regenerated)",P2,R-119,"Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-100,Regenerate Storyboard,"1. Prefer a saved untouched V1 Storyboard with at least two parts
+2. Otherwise prepare a free two-character Outline, assign presets and make one authorized Storyboard.
+3. Reserve that project for TC-101.
+4. Only open and cancel the Regenerate Storyboard dialog in TC-100.","1. Note the balance and Regenerate Storyboard's credits
+2. Click Regenerate Storyboard without changing anything
+3. Read the dialog
+4. Untick parts one at a time down to one part
+5. Clear every checkbox
+6. Click Cancel","Step 2: 「Regenerate Storyboard?」 opens (enabled without changes)
+Step 3: message 「Selected parts (theme, summary, script, story preview image and voice-over) will be regenerated based on your latest changes. To keep voices consistent, the voice-over for all parts will also be regenerated, so every part gets a new version. Unselected parts keep their current content and image, only the voice-over changes. You can switch the whole storyboard back to a previous version later.」
+Step 3: Select all ticked, 「N of N selected」, 「Regenerate N parts」
+Step 5: the button is disabled
+Step 5: nothing changes and nothing is charged
+Step 4: 「Regenerate N parts」 and its credits change with each tick and stay above zero with one part ticked
+Step 6: nothing changes and nothing is charged",P1,"R-126, R-127, R-207","Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+Runner manual owner: user (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-101,Regenerate Storyboard,"1. Reuse the project retained after TC-100 Cancel, confirm ID, version and ledger baseline, then use the single authorized batch selecting scene 1 only.
+2. If run standalone, bind a matching untouched V1 first.","1. Open Regenerate Storyboard, keep only scene 1 ticked
+2. Click 「Regenerate 1 part」
+3. While it runs, try Story Preview, Generate Video and Rename project
+4. When done, compare scenes","Step 3: every card shows generating
+Step 3: Regenerate Storyboard, Generate Video and playback are disabled
+Step 3: Rename works
+Step 4: scene 1 has new text and image
+Step 4: other scenes keep text and images but have new voice-over
+Step 4: the version selector shows Version 2, selected
+The credits charged equal the price shown, also with no change made",P1,"R-128, R-129, R-105, R-186","Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-102,Regenerate Storyboard,"1. Use the successful multi-scene version retained by TC-101.
+2. Preserve its current versions and set only scene 2 to the owner-reviewed post-submission moderation fixture.
+3. Confirm the other scenes are normal before the single authorized Journey batch.
+4. If the reviewed input is missing, do not substitute general server failure.","1. Open Regenerate Storyboard for the preverified scene 2 moderation fixture, preserve the original scene identities and versions, and take the same-account ledger baseline
+2. Select every part and submit once under the existing authorization; on terminal error preserve the Regeneration Incomplete dialog before Got it
+3. After successful parts settle, inspect their versions and compare scene 2 with the pre-submit baseline
+4. Open scene 2's Edit popup and verify Regenerate photo is enabled
+5. Match the posted debit and refund to this execution by job, timestamp and amount","「Regeneration Incomplete」 / 「One or more parts couldn't be regenerated. The credits for those parts have been refunded. Please revise the content and try again.」 / Got it
+Step 3: successfully regenerated scenes show the new version
+Step 3: scene 2 keeps the previous version and shows the failed state
+Step 4: Regenerate photo is enabled in scene 2's Edit popup
+Step 5: the Demo ledger records the refund attributable to failed scene 2
+The Demo ledger records the refund attributable to failed scene 2",P2,"R-130, R-119, R-188","Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-103,Regenerate Storyboard,"1. Before any paid work, bind an approved read-only signal that can identify the exact completed batch while its room is closed.
+2. Reuse TC-101's settled Storyboard or prepare one free Outline with matching presets and one authorized Storyboard.
+3. Bind the original version and submit one authorized batch in the Journey, following the user-selected interim server continuation expectation.","1. Start the authorized Storyboard regeneration and preserve the initial state and project identity
+2. Click the Logo, capture the leave dialog, then click Leave and verify the room is closed
+3. Keep the project closed and preserve the independently timestamped completion signal for this project and regeneration
+4. Reopen the same project and verify its new version","Step 2: 「Do you want to leave the room?」 / 「Your storyboard is still being regenerated. You can come back to this project from My Projects.」 / Cancel · Leave
+Step 3: the same regeneration completes on the server while the project room remains closed
+Step 4: the regenerated version is present when the same project reopens",P2,"R-131, R-196","Interim Q4 expected behavior selected by the user, 2026-12-01; RD confirmation remains open. A completed version seen only after reopening does not establish background progress.
+Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-108,Additional Generation Needed,"1. Prepare one version 1 Storyboard if needed from a free two-character Outline and one authorized Generate Storyboard.
+2. In the photo editor use the candidate line At night the pair leave the bakery and meet at a lighthouse.
+3. Keep the Summary, Script and quote baselines.
+4. Regenerate photo can submit immediately if no surcharge is required, so the actual cancel-only action still needs a known safe boundary for this exact state.","1. Open the Edit popup in the preverified photo extra-content fixture, record the Summary, Script, quote and ledger, then click Regenerate photo
+2. Preserve the Additional Generation Needed dialog and surcharge; stop as blocked if the supplied reproducible state is absent
+3. Click Cancel; compare original Summary and Script and verify the ledger did not change","Step 2: 「Additional Generation Needed」 / 「To keep your characters and scenes consistent across your story, some extra content needs to be generated. This will cost additional credits.」 / Cancel · Generate ⓒ N (no X, no continue-without option)
+Step 3: nothing runs, no credits, Summary / Script back to before the click",P2,"R-137, R-139","Shows only when the system decides extra content is needed
+Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+Runner manual owner: user (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-109,Additional Generation Needed,"1. Reuse the exact TC-108 project and unsent extra-content state after Cancel.
+2. Verify the same quote and surcharge before the one authorized confirmation.
+3. If the earlier dialog did not appear, preserve the attempted candidate and block this dependent branch.",Click 「Generate ⓒ N」,"The regeneration runs
+Credits charged = the button price + N",P1,"R-138, R-186","Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-164,Additional Generation Needed,"1. If no suitable completed video is available, prepare one free two-character multiscene project with matching presets, one authorized Storyboard and one authorized video.
+2. Reserve distinct baselines for single clip, batch video and Storyboard using an edited scene needing a new lighthouse location.
+3. Paid submissions cover setup only.
+4. For every cancel-only action bind its own verified confirmation boundary
+5. TC-112 alone does not establish that boundary.","1. Open the preverified single-clip extra-content fixture by ID, preserve its baseline, then click Regenerate video and capture the surcharge dialog
+2. Cancel the surcharge dialog and compare the ledger and clip state
+3. Open the separately bound batch video fixture and submit only up to the already verified surcharge-dialog boundary for scene 2
+4. Cancel the surcharge dialog and compare the ledger and selected clips
+5. Open the separately bound Storyboard extra-content fixture and submit only up to the already verified surcharge-dialog boundary
+6. Cancel the surcharge dialog and compare the ledger and Storyboard state","Step 1: Regenerate video shows 「Additional Generation Needed」 with Cancel and the quoted surcharge
+Step 2: cancelling Regenerate video starts no job and charges nothing
+Step 3: Regenerate All Videos shows 「Additional Generation Needed」 with Cancel and the quoted surcharge
+Step 4: cancelling Regenerate All Videos starts no job and charges nothing
+Step 5: Regenerate Storyboard shows 「Additional Generation Needed」 with Cancel and the quoted surcharge
+Step 6: cancelling Regenerate Storyboard starts no job and charges nothing",P3,"R-137, R-139","Shows only when the system decides extra content is needed (6-5 triggers, 11/18)
+Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-110,Generate Video,"1. Create one free three-location two-character Outline and choose matching presets if no equivalent project exists.
+2. Generate one authorized Storyboard, then begin one authorized global Storyboard regeneration on it.
+3. Verify Video disabled in flight.
+4. After success open and cancel the normal video confirmation.
+5. Keep both successful versions for TC-111.","1. Hover Generate Video while a scene is visibly regenerating, and capture both the scene state and button
+2. Wait until it completes successfully, then click Generate Video and capture the dialog
+3. Click Cancel and compare the same Storyboard and ledger with their baselines","Step 1: disabled
+Step 2: 「Ready to generate your video?」 / 「Your video will be generated using the current scenes and settings. Please review everything before continuing.」 / Cancel · Generate Video with credits
+Step 3: Storyboard stays unchanged, nothing charged",P1,"R-140, R-141","Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-111,Generate Video,"1. Use the exact TC-110 project after global regeneration.
+2. Confirm at least two fully successful versions, select Version 1 and set Seedance 2.0, 480p, 16:9 on the dedicated run project.
+3. Preserve the quote and scene order before the one authorized video submission.
+4. If standalone, reserve an equivalent versioned fixture first.","1. Click Generate Video, verify the prior quote and confirm if authorized
+2. Preserve progress from the first visible sample through completion in order, with times and percentages
+3. Compare completed clips with version 1, export, wait for the unique new MP4, archive it and verify its project, dimensions, aspect ratio and duration","Step 1: the step indicator moves to Video Production
+Step 2: 「Creating your drama video ...」 shows a progress bar and percentage
+Step 2: the percentage starts at 0 and never goes back
+The credits charged equal the price shown
+Step 3: the clips follow version 1's scenes
+Step 3: the MP4 is 480p (854 × 480 for 16:9)
+Step 2: the five current Video Production progress lines appear below the progress bar in order, then restart at the first line if generation is still active",P1,"R-143, R-199, R-186, R-154","Full video generation costs many credits: run once per round
+Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+KC AI Mini Drama (2026 12/03, 12/07): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,"KC specification update (2026 12/03, 12/07)"
+TC-112,Generate Video,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)
+3. A scene whose text names a new place
+4. During an authorized execution, prepare one new dedicated Demo project on the same account with an independent successful version 1 Storyboard.
+5. Use a story that changes a character's wardrobe between clearly distinct locations to seek an extra-visuals decision.
+6. Record the project identity and the exact story, selected assets and base quote.
+7. Preparing the prerequisite may incur Storyboard charges
+8. Verify the disclosed price and setup authorization before submitting any preparation.
+9. Open only the normal Generate Video confirmation, read the extra-visuals copy and total, then cancel.
+10. If the extra-visuals copy is absent, record the positive branch as not reproduced and preserve the prepared project rather than automatically starting a second one.","1. Record the prepared Storyboard's project identity, selected version, settings and the visible base Generate Video quote
+2. Click the initial Generate Video button once, preserve Ready to generate your video? and read its visible extra-visuals text and total price without pressing its confirmation button
+3. Click Cancel, verify the same Storyboard is still open, and record absence of video submission","Step 2: additional visuals are disclosed inside Ready to generate your video?, with no separate Additional Generation Needed dialog
+Step 2: the confirmation quote includes the extra visuals
+Step 3: Cancel returns to the same Storyboard without submitting video generation",P2,R-142,"User requests self-preparation at execution time (REQ-018). The one paid submission limit applies to Storyboard preparation only. Additional visuals remain a system decision. No video generation may be submitted for this row.
+Runner paid submissions: 1",new,REQ-012: S1 semantic review corrections
+TC-113,Generate Video,"1. Use a different project from TC-111.
+2. Create one free three-location Outline, select presets, then prepare one authorized Storyboard and one authorized normal video.
+3. Start the Logo/Leave/Reopen flow once Video Production is visibly in progress.
+4. Do not send another video request if the observation window is missed.","1. Click the Logo
+2. Click Leave
+3. Reopen the project from My Projects","Step 1: 「Do you want to leave the room?」 / 「Your video is still being generated. You can come back to this project from My Projects.」 / Cancel · Leave
+Step 3: the project opens on Video Production",P2,"R-144, R-175","Q-2: generation may need the page open (KC Q4)
+Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-115,Video Production,"1. Prefer TC-111 output only if it has at least three identifiable, audible and caption-capable clips.
+2. Otherwise prepare one free 60-second four-scene bakery/market/station/rooftop Outline with distinct dialogue for two consistent characters
+3. Assign matching presets and make one authorized Storyboard and one video.
+4. Check player, audio, subtitles and clip identities.
+5. Keep as parent for TC-116/118/119.","1. Play the video and preserve the elapsed and total duration
+2. Mute playback and verify the volume control
+3. Enter fullscreen and preserve it before exiting fullscreen
+4. After exiting fullscreen, click clip 3 and preserve its selection and the playhead position","Step 1: it plays with a progress bar, the elapsed and total time beside it (e.g. 00:05 / 01:00)
+Step 2: the only volume control is mute / unmute
+Step 3: fullscreen works
+Step 4: clip 3 is selected and playback jumps to its start
+One clip per scene in story order, each with its length",P1,"R-146, R-148, R-147","Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-116,Video Production,"1. Reuse the complete audible, captioned TC-115 parent.
+2. Capture separate download inventories and archive each file before the next export.
+3. This row has no paid generation.","1. Check that Subtitles is on and capture the baseline preview duration and audio
+2. Export with subtitles on; wait for the new MP4 and archive and inspect it before continuing
+3. Mute preview playback, switch Subtitles off, then export again; wait for the second MP4 and archive and inspect subtitles, audio and duration","Step 1: on by default
+Step 2: the MP4 shows subtitles and is named MyEdit_{project_name}.mp4
+Step 3: the MP4 has no subtitles and still has audio
+Both files are real MP4s whose length matches the preview",P1,"R-149, R-151, R-146, R-198","Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-118,Video Production,"1. Reuse the same verified TC-115/116 project.
+2. Check it is unoccupied and record selected versions, timeline and settings before Previous.
+3. Use Next to verify restoration.","1. Click Previous
+2. Look at Storyboard's buttons
+3. Click Next","Step 1: Storyboard opens
+Step 2: Generate Video In New Project and Next
+Step 3: Video Production shows the same videos, timeline and settings",P1,R-152,"Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-119,Video Production,"1. Use the verified TC-115/118 parent, its versions and initial suffix inventory.
+2. Only the two planned Generate Video In New Project submissions are counted.
+3. Do not create another parent in this row.
+4. Historically broken full preview projects need independent successful verification before use.","1. Record the parent ID, quoted price and scan existing suffixes. On the eligible parent, click Generate Video In New Project and confirm only under authorization
+2. Wait for the first child to finish and preserve its own ID and its player, Export Video and Regenerate All Videos controls
+3. Return to the actual parent tab, compare its existing result and options, then open and dismiss the Regenerate Storyboard confirmation without submission
+4. On the first completed child, use Previous and the authorized Generate Video In New Project flow a second time, recording its distinct price and result
+5. Check My Projects for both children under the parent base name and tie each to its creation action","Step 1: a new tab opens on Video Production with progress
+Step 1: the old project is unchanged
+Step 2: the video plays
+Step 2: Export Video and Regenerate All Videos are available
+Step 3: Previous and Regenerate Storyboard work as before
+Step 5: both child projects use the original parent base name with consecutive suffixes, without a nested suffix",P2,"R-153, R-186","Costs a full video generation
+Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-120,Edit Scene and Regenerate All Videos,"1. Use 20261201-2 if unoccupied and all four clips still play individually.
+2. Otherwise prepare a free four-scene bakery-to-rooftop Outline with distinct dialogue, matching role presets, one authorized Storyboard and one video.
+3. Verify four clips, per-clip audio and old lengths.
+4. Retain for TC-121/122/123/162.
+5. Whole-project Export is not a requirement.","1. Hover the pencil on clip 2
+2. Click the pencil
+3. Play the selected clip in the popup
+4. Expand Summary, record the prefilled text, enter a short draft and confirm the expanded editor
+5. Expand Script. Paste 2001 known ASCII characters, record its counter, warning and Confirm state, then remove one character and record the counter and Confirm state again without confirming
+6. Close the expanded Script with X and choose Discard","Step 1: a tooltip shows
+Step 2: Edit Scene shows Theme (read-only), Summary, Script, Edit with AI and Regenerate video (enabled with no change)
+Step 2: no trim, reorder or replace control for the clip
+Step 3: the preview plays clip 2 with its own length (e.g. 00:00 / 00:15)
+Step 4: the expanded Summary starts with the underlying value and writes the draft back upon Confirm
+Step 5: the expanded Script counter shows 2001 and Confirm is disabled while the over-limit warning is visible. At 2000 the warning clears and Confirm is available
+Step 6: discarding closes the expanded editor and keeps the underlying Script at its earlier value",P2,"R-155, R-156","Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+KC AI Mini Drama (2026 12/03): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/03)
+TC-121,Edit Scene and Regenerate All Videos,"1. Use the exact TC-120 project and verify clip 2/3/4 text, version, video and length before each change.
+2. The three Journey regenerations are the only paid actions, each with its own quote and ledger.
+3. Keep the fixture after the Cancel and X checks.","1. Discard any earlier manual draft and reopen clip 2 with its saved state. Click Regenerate video and inspect Confirm, Cancel and X while it is busy
+2. Wait for regeneration to finish. Keep the popup open and record its new clip, synchronized text and restored controls
+3. Click Confirm and compare the timeline clip and total duration to the regenerated clip
+4. Open Edit Scene on clip 3 and record its original video and text. Regenerate it and record the completed result before dismissing
+5. Click Cancel, reopen clip 3 and compare the clip and text to the recorded regenerated result
+6. Open Edit Scene on clip 4 and record its original video and text. Regenerate it and record the completed result before dismissing
+7. Click X, reopen clip 4 and compare the clip and text to the recorded regenerated result
+8. Compare quotes and matching ledger debits for all three regenerations","Step 2: clip 2 has a regenerated video and synchronized Summary and Script
+Step 3: the timeline clip length and total reflect the regenerated clip, including when the clip duration remains the same
+Step 8: the three matching ledger debits equal each regeneration’s quote
+Step 5: Cancel retains clip 3’s completed regenerated video and synchronized Summary and Script
+Step 7: X retains clip 4’s completed regenerated video and synchronized Summary and Script
+Step 1: Confirm, Cancel and X are disabled during regeneration
+Step 2: Confirm, Cancel and X are restored after regeneration
+Step 4: clip 3’s new video and synchronized text are visible in the open popup before Cancel
+Step 6: clip 4’s new video and synchronized text are visible in the open popup before X",P1,"R-157, R-186","Runner paid submissions: 3
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+KC AI Mini Drama (2026 12/07, 12/08): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,"KC specification update (2026 12/07, 12/08)"
+TC-122,Edit Scene and Regenerate All Videos,"1. Use the same disposable project if the earlier row is settled.
+2. Capture clip 2's actual saved clip and text before its one authorized regeneration and close only after that operation finishes.","1. Click Regenerate video and wait for the new clip to complete
+2. Preserve the new clip and synced text in Edit Scene; close the tab without Confirm
+3. Reopen the identical project from My Projects","The new clip and synced text are applied
+Edit Scene does not reopen",P2,R-158,"KC only (#0d4a6c26ccd4)
+Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-123,Edit Scene and Regenerate All Videos,"1. Reuse the same stable four-clip project after recovery.
+2. Start from a fresh Edit Scene popup and record the clip's video identity and original data before the one authorized Edit with AI action.",Send 「Make the dialogue funnier」 in Edit with AI,"「At least N credits per request」 appears below send with a numeric N and no credit icon
+Only the text changes
+The video is not regenerated
+No Additional Generation Needed dialog",P2,R-159,"Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+KC AI Mini Drama (2026 12/08): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/08)
+TC-162,Edit Scene and Regenerate All Videos,"1. Reuse the stable popup project after TC-123 and take a fresh Script baseline.
+2. Use the first warning only for Cancel and confirm the second action once under its quoted authorization.","1. Type 「 He smiles.」 at the end of the Script
+2. Send 「Make it funnier」 in Edit with AI
+3. Click Cancel
+4. Send again and click Continue","Step 2: 「Your Edits May Change」 / 「You've typed changes in the [Script]. If Edit with AI rewrites it, your typed text may be replaced with the AI's version. Do you want to continue?」 / Cancel · Continue
+Step 3: the typed Script stays and nothing runs
+Step 4: Edit with AI runs",P2,R-203,"Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-124,Edit Scene and Regenerate All Videos,"1. Use a clean complete project only if all clips are Version 1 and full player/export works.
+2. Otherwise prepare one free 60-second three-part story, matching presets, one authorized Storyboard and one video.
+3. Keep unchanged after Cancel for TC-125.","1. Click Regenerate All Videos
+2. Read the dialog
+3. Click Cancel","Step 2: 「Regenerate All Videos?」 / 「Selected parts (theme, summary, script and video) will be regenerated based on your latest changes, including text you typed yourself, to keep the story consistent. Unselected parts will remain exactly as they are. Each regeneration creates a new version for the selected part, so you can always switch back to a previous version later.」 with Select all, checkboxes and 「Regenerate N Parts」
+Step 3: nothing changes",P2,"R-161, R-162","Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+Runner manual owner: user (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-125,Edit Scene and Regenerate All Videos,"1. Use the clean TC-124 project with three clips still at Version 1 and usable whole preview/export.
+2. The single authorized batch affects clips 1 and 2 only.
+3. Record IDs, baseline versions and active job.","1. Regenerate All Videos with scenes 1 and 2
+2. While it runs, hover Play and Export Video
+3. Switch clips 1 and 2 to version 1
+4. Try Edit on clip 3
+5. When done, look at clips 1 and 2","Step 1: no second confirmation
+Step 1: clips 1 and 2 show generating cards
+Step 2: disabled with 「Some scenes are still generating. Switch them all to an earlier version to preview.」 / 「… to export.」
+Step 3: player and Export are enabled again
+Step 4: Edit is not available
+Step 5: they stay on version 1 (my choice)
+Step 5: version 2 is in each selector
+Steps 2–4: Regenerate All Videos stays disabled, also after clips 1 and 2 are switched back",P1,"R-162, R-163, R-164, R-161","Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-163,Edit Scene and Regenerate All Videos,"1. Use a distinct completed project without any regenerated clip.
+2. If unavailable, prepare a free three-scene Outline, matching presets, one authorized Storyboard and one video.
+3. Confirm no version selectors before the independently authorized one-clip batch.
+4. Do not reuse contaminated TC-125 state.","1. Look at the clips
+2. Run Regenerate All Videos with scene 1 and change nothing until it finishes
+3. Look at clip 1","Step 1: no clip has a version selector
+Step 3: clip 1 has a version selector with the new version selected
+Step 3: the other clips still have no selector",P2,R-163,"Runner paid submissions: 3
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-126,Edit Scene and Regenerate All Videos,"1. Use settled TC-163 or another already verified complete multi-clip project.
+2. Preserve the original versions and apply the owner-reviewed moderation fixture to clip 2 only.
+3. Ensure all other clips retain acceptable text before one authorized Journey batch.
+4. If no reviewed fixture exists, do not trigger arbitrary partial failures.","1. Record each clip’s selected version, clip 2’s previous video, quote and ledger baseline
+2. Submit one authorized Regenerate All Videos attempt with the declared failure fixture and preserve the first-failure dialog before dismissing it
+3. After the other clips settle, inspect the selected and previous versions of clip 2 and the Retry control
+4. Read the same ledger and match clip 2’s refund and the successful charges
+5. On clip 2, record both the selected failed version number and the previous successful version. Capture the playable old video and both version entries before Retry
+6. With the fault prerequisite no longer active, select the failed version and submit its Retry once under the applicable quote and authorization. Wait for completion and capture the same version slot and resulting clip
+7. Switch to the original successful version and compare its playback and entry against the step 5 baseline","Step 2: the first failure shows 「Unable to regenerate Scene 2」 with the refund message and Got it
+Step 3: all other selected clips finish successfully
+Step 3: clip 2 has a newly selected failed version that retains the previous video; the old version remains separately selectable
+Step 4: only successful clips are charged and the ledger records the clip 2 refund
+Step 3: the failed clip has a Retry control after dismissing the first-failure dialog
+Steps 5–6: successful Retry replaces the failed version’s video in its existing version slot
+Steps 5–7: the original successful version is still separately selectable and plays the same video as before Retry",P2,"R-160, R-188","Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+KC AI Mini Drama (2026 12/02): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/02)
+TC-127,Edit Scene and Regenerate All Videos,"1. Use a settled disposable video from TC-124 or TC-163.
+2. Wait for any prior batch to finish without submitting, then leave the project ready for the one Regenerate All Videos request in the Journey.
+3. Keep the same working tab for the leave-dialog observation.","1. Start Regenerate All Videos
+2. Click the Logo",「Do you want to leave the room?」 / 「Your videos are still being regenerated. You can come back to this project from My Projects.」 / Cancel · Leave,P3,R-165,"Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-128,Open in Editor,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Video Production with every clip generated
+3. Use the same-account completed Drama with at least two distinguishable clips and generated subtitles.
+4. Capture scene order before Open in Editor.
+5. Use a disposable editor result for a reversible edit.","1. Click Open in Editor and preserve the loaded Video Editor with the Drama result
+2. Compare and preserve the individual main-track clips against the Drama scene order
+3. Select a subtitle on the separate track, edit its text and preserve the editor and changed text before restoring it
+4. Undo the disposable subtitle edit and check the restored text","Step 1: Video Editor opens with the Drama result
+Step 2: each scene is a separate main-track clip in the original order
+Step 3: the separate subtitle track accepts a text edit",P1,R-166,,new,REQ-012: S1 semantic review corrections
+TC-129,Open in Editor,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A finished drama project
+3. Use the same completed Drama source and identify it before entering Video Merger.
+4. Wait for the entry surface to settle.","1. Verify that the source Drama is completed in Video Production
+2. Navigate through the visible tool menu to Video Merger and wait for that room to settle
+3. Inspect the visible initial tool workspace and any Continue Editing area it presents; preserve the URL, room identity and complete visible area where resumed work is offered. If the workspace cannot be established, record blocked",No Continue Editing for the drama result,P3,R-167,,new,REQ-012: S1 semantic review corrections
+TC-130,Navigation between steps,1. Use an editable Step 2 project with no Storyboard and at least one selected character or scene. Establish the Outline and selected card baseline without paid generation,"1. In Characters & Scenes, click Previous once and preserve the immediate destination
+2. Inspect the area around Continue to Characters & Scenes
+3. Continue without editing the Outline and compare the selected card against the baseline","Step 1: Previous opens Story Outline directly without a 「Back to Outline?」 dialog
+Step 2: 「Editing the outline may change the characters and scenes you’ve set.」 appears near Continue to Characters & Scenes
+Step 3: the prior selected card is retained when the Outline was unchanged",P2,R-168,"Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+KC AI Mini Drama (2026 12/03): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/03)
+TC-131,Navigation between steps,"1. Use the same dedicated Step 2 state after TC-130.
+2. Choose a preset for the named target and an existing owned scene.
+3. If the owned scene is absent, authorize one Create Scene with the fixed prompt An empty bakery workspace at dawn, then choose the result.
+4. Bind the target and baseline before testing.","1. Go Back to Outline, change only the Title, Continue
+2. Go back again, edit the Outline text, Continue","Step 1: the previously selected target role and owned scene remain selected
+Step 1: only the Title changes
+Step 2: every character and scene card is empty again
+Step 2: the own scene is still in Scene Library › My Scenes",P1,R-169,"Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-165,Navigation between steps,1. Use a separate editable Step 2 project with no Storyboard where the user has never selected any character or scene,"1. Click Previous once and preserve the immediate destination
+2. Inspect the area around Continue to Characters & Scenes","Step 1: Previous opens Story Outline directly without a 「Back to Outline?」 dialog
+Step 2: the outline-editing hint is absent near Continue to Characters & Scenes when no character or scene was selected",P3,R-201,"Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+KC AI Mini Drama (2026 12/03): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,KC specification update (2026 12/03)
+TC-132,Navigation between steps,"1. Reuse a verified Storyboard whose original Landing input was recorded
+2. Otherwise preserve the original prompt and every setting on one free two-character project, continue, select presets and generate Storyboard once under authorization.
+3. Use that exact project across all read-only earlier stages.","1. Click Previous
+2. Look at Characters & Scenes
+3. Open Story Outline
+4. Click Previous on Story Outline","Step 1: Characters & Scenes opens
+Step 1: nothing is deleted
+Step 2: Change Character and Change Scene are disabled
+Step 3: Title and Outline are read-only with no counter or clear icon, and 「Your story outline might reflect changes made in later steps, so it may differ from the original version.」 shows
+Step 4: Landing opens with the originally entered prompt and settings",P1,"R-171, R-170, R-202","Runner paid submissions: 1
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-133,Saving and leaving,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)
+3. DevTools network throttled to Slow 3G","1. Edit a scene and Confirm
+2. While the top bar shows saving, open a top-bar menu item
+3. Click Cancel
+4. Click the Logo
+5. Click Leave","Step 2: 「Do you want to leave the room?」 / 「Your latest changes are still being saved. If you leave now, they'll finish saving the next time you open this project on this device. Until then, they won't appear on other devices.」 / Cancel · Leave
+Step 3: the user stays in the project
+Step 4: the same dialog shows
+Step 5: Home opens",P2,"R-172, R-196",,new,
+TC-134,Saving and leaving,"1. Chrome at 1440 × 900 on MyEdit demo, signed in as a test account whose cloud is 100 % full
+2. A project on Story Outline",Edit the Title and click Continue,"The full-storage dialog shows
+The top-bar cloud shows the red cloud with a warning triangle
+Hovering it reads 「Couldn't save」",P3,"R-173, R-182",KC only (#8dd45d8a3073),new,
+TC-135,Saving and leaving,"1. Use the default Demo web-account jackcy.
+2. Prepare four project IDs on that account: free Outline-only
+3. Separate free Step 2
+4. A separate Step 3 with one authorized Storyboard
+5. A separate Step 4 with one authorized Storyboard and one video.
+6. At each stage capture producing action, first visible result, automatic Saving to Saved transition and saved content for that ID.
+7. Stop each project at its designated stage.
+8. Retain all four for reopening and TC-138.","1. For the Storyboard project, capture saved scenes and selected version, leave, then reopen that project from My Projects and compare
+2. For the Outline project, capture saved Title and Outline, leave, then reopen the same project from My Projects and compare
+3. For the Characters & Scenes project, capture saved roster and scene cards, leave, then reopen the same project from My Projects and compare
+4. For the Video Production project, capture saved clips and versions, leave, then reopen the same project from My Projects and compare","Step 1: the Storyboard project reopens with the same scenes and version
+Step 2: the Outline project reopens with the same title and outline
+Step 3: the Characters & Scenes project reopens with the same roster and scene cards
+Step 4: the Video Production project reopens with the same clips and selected versions
+Step 1: Storyboard reached Saved automatically in the bound preparation record
+Step 2: Outline reached Saved automatically in the bound preparation record
+Step 3: Characters & Scenes reached Saved automatically in the bound preparation record
+Step 4: Video Production reached Saved automatically in the bound preparation record",P2,"R-174, R-197, R-175","Runner paid submissions: 3
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-136,My Projects,"1. Prefer TC-135's complete Step 4 project.
+2. If unavailable, prepare a separate free two-character Outline, matching presets, one authorized Storyboard and one video.
+3. Verify completion, go Previous and bind both visible states to the same project.","1. Leave the room
+2. Open the project from My Projects",It opens on Video Production (the last generated step),P2,R-175,"Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-137,My Projects,"1. Create a separate disposable free Outline reserved for Rename/Delete only, with recorded ID and no downstream readers.
+2. Only delete this run-owned project when the future authorized test covers deletion.
+3. Never use the existing QA anchors or TC-135/138 fixtures.","1. Hover the designated disposable project card
+2. Open its More menu
+3. Rename it to Rain test and preserve the same card
+4. Select Delete, preserve each visible confirmation, then confirm only the designated project and verify the final state after reload","Step 2: Rename and Delete only, no Duplicate
+Step 3: the card shows 「Rain test」
+Step 4: the card disappears from the tab",P2,"R-176, R-181","Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-138,My Projects,"1. Use the four distinct stages and source image/frame baselines prepared and retained by TC-135.
+2. Inventory exact IDs and record only the named card for each comparison.
+3. No paid setup in this row.","1. Locate the named Outline and Characters & Scenes projects by the recorded identities and compare their default thumbnails and absent duration
+2. Locate the named Storyboard project and compare its thumbnail and displayed duration against the archived first storyboard image
+3. Locate the named Video Production project and compare its thumbnail and displayed duration against the archived first frame","Step 1: both early-stage project cards show the default thumbnail and no duration
+Step 2: the Storyboard project shows the scene 1 image and a duration
+Step 3: the Video Production project shows the first frame of part 1 and a duration",P2,R-177,"Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-139,My Projects,"1. Prefer an unconsumed saved successful V2 Storyboard from TC-110.
+2. Otherwise prepare a free two-character project, matching presets, one authorized Storyboard and one authorized batch regeneration.
+3. Save distinguishable scene 1 images in both versions and bind the card.",Look at its card,The thumbnail shows version 2's scene 1 image,P3,R-177,"Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-141,My Projects,"1. Use a separate settled Storyboard, or prepare a free Outline with matching presets and one authorized Storyboard.
+2. Start a single authorized batch, leave that tab open, and inspect the exact card from My Projects while the job is still active.
+3. Do not duplicate the editor or start another request to recreate the window.","1. In another tab of the same browser, find the in-flight project and a completed idle Step 1 project in My Projects without hovering
+2. Keep the generating editor open until it finishes and observe the existing My Projects tab without refreshing
+3. Refresh My Projects and inspect the same card again","Step 1: the in-flight card displays 「Generation unfinished」 and 「Open this project to continue generating.」 together on the thumbnail
+Step 1: the completed idle Step 1 card has no unfinished-generation text
+Step 2: after generation completes, the two labels disappear from the existing list tab in about one to two seconds
+Step 3: after refreshing, the completed card still has no unfinished-generation text",P3,R-179,"Runner paid submissions: 2
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+KC AI Mini Drama (2026 12/01, 12/02): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md",modified,"KC specification update (2026 12/01, 12/02)"
+TC-179,My Projects,Two authorized devices signed into the same Demo account. Bind the same disposable in-flight project on both devices. A owns the generating editor. B has My Projects open before A finishes. B must show the unfinished marker on initial load.,"1. Capture the unfinished card in B. Record completion in A without touching B; preserve B with its list still open.
+2. Refresh the list in B and record the same card.","Step 1: the already-open list on B retains its prior status until a list reload.
+Step 2: the refreshed card reflects A’s completed state and no longer displays the unfinished labels.",P3,R-179,KC AI Mini Drama: https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,new,Preserve the physical-device observation path during Runner suite review
+TC-142,My Projects,"1. Use unoccupied 20261201-1 or prepare a disposable free Outline and wait for Saved.
+2. Open it in a run-owned tab A and preserve project ID.
+3. Open that exact project in tab B only during the authorized test.",Open the same project in tab B,"Tab B opens the project
+Tab A goes to My Projects with 「Project opened in another tab」 / 「This project is now open in another tab. To prevent editing conflicts, we've returned this tab to My Projects.」 / Got it",P2,R-180,"Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-143,Cloud storage,"1. Chrome at 1440 × 900 on MyEdit demo, signed in as a Free test account whose cloud is full
+2. The AI Mini Drama Landing with a prompt
+3. Use web-account storage-full, the designated Free 5/5 GB primary or verified backup.
+4. Capture plan and capacity, the filled Landing prompt, same-account ledger, and project inventory.","1. Click Send and preserve the full-capacity dialog; compare the project list and ledger with the initial inventory
+2. Click Cancel and compare the Landing prompt with the baseline
+3. Click Send again; preserve the dialog and check again for any newly created project or ledger transaction","Step 1: 「You've reached your cloud storage limit.」 with Cancel · Upgrade
+Step 1: no project created, nothing charged, no Generate Anyway
+Step 2: Landing stays with the prompt
+Step 3: the dialog shows again",P2,"R-182, R-183",,new,REQ-012: S1 semantic review corrections
+TC-144,Cloud storage,"1. Use web-account premium, the designated Creator Pro full-storage primary or verified backup, with the same account's existing Characters & Scenes project.
+2. Prepare valid required Create Character inputs and verify this action's capacity precondition.
+3. Preserve the exact visible CTA separately from project and ledger observations.","1. Open Create Character, fill valid required fields, and click Generate; capture the capacity dialog and verify no creation or debit
+2. Dismiss the dialog, then choose and confirm a preset and check its card","Step 1: the Creator Pro full-storage dialog shows Cancel and Manage
+Step 1: nothing generated or charged
+Step 2: the preset is chosen normally",P2,"R-182, R-185","Expected CTA is Manage per PM #071192197b37 and Knowledge Center Error Handle #44, selected by the user for this case.",new,REQ-012: S1 semantic review corrections
+TC-145,Cloud storage,"1. Bind an existing qualifying Free account (web-account storage-full) with action-specific capacity insufficiency and prepared two-version playable Storyboard.
+2. Read-only inventory may identify it.
+3. Do not create or upload work on a storage-condition account to manufacture setup.","1. Click Generate Video and capture the full-storage dialog
+2. Dismiss it, switch to the other version, and play Story Preview; preserve selected version and advancing playback","Step 1: the full-storage dialog shows before 「Ready to generate your video?」
+Step 2: the other version is selected and Story Preview plays",P2,"R-182, R-185","Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.
+Runner manual owner: user (REQ-020).",new,REQ-012: S1 semantic review corrections
+TC-166,Cloud storage,"1. Bind preprovisioned Step 1, fully selected Step 2, post-Previous Storyboard and completed editable Video Production by ID on the same qualifying Free account (web-account storage-full).
+2. Do not manipulate quota, upload, or create missing stages on a protected storage fixture.","1. On Story Outline, click Continue to Characters & Scenes
+2. Dismiss the prior dialog; open the selected Characters & Scenes project and click Generate Storyboard
+3. Dismiss the prior dialog; access the Storyboard after Previous from Video Production and click Generate Video In New Project
+4. Dismiss the prior dialog; open completed Video Production and choose Regenerate All Videos. If its normal confirmation precedes the capacity check and confirmed full-capacity conditions do not protect against a charge, stop before paid submission and mark blocked
+5. Dismiss the prior dialog; open the target clip's Edit Scene and attempt Regenerate video under the verified capacity condition","Steps 1–5: 「You've reached your cloud storage limit.」 with Cancel · Upgrade each time
+Steps 1–5: nothing generates and nothing is charged
+Step 3: no new project or tab is created",P2,R-182,"Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-146,Cloud storage,"1. Use the same qualifying Free account (web-account storage-full) and an already completed playable video.
+2. Verify Export and Open in Editor surfaces from the saved project.
+3. No paid preparation or new capacity consumption is permitted.","1. Click Export Video and archive the unique completed playable MP4 before navigating
+2. Return to the same full-capacity completed Drama, click Open in Editor and preserve the block and whether a Video Editor project was saved
+3. Compare Video projects and the Demo ledger to their pre-action inventories","Step 1: the MP4 downloads without a storage dialog
+Step 2: full capacity blocks saving a new Video Editor project from Open in Editor
+Step 3: no new Video Editor project is present
+Step 3: no credits are deducted for the blocked Open in Editor action",P2,"R-185, R-209","Runner paid submissions: 0
+Runner fixture setup: perform during authorized Test Case execution only, never suite preflight.",new,REQ-012: S1 semantic review corrections
+TC-147,Cloud storage,"1. A Free test account with 200 MB cloud left (enough for the action)
+2. A project on Characters & Scenes","1. Create a character and Generate
+2. Tick Don't show again and click Continue
+3. Create another character","Step 1: 「Your cloud storage is almost full.」 with Continue and Upgrade
+Step 2: the character generates and is charged
+Step 3: no almost-full dialog",P3,R-184,Studio Pro threshold not stated: Q-7,new,
+TC-167,Cloud storage,"1. The Free test account of TC-147 with 「Don't show again」 ticked on the almost-full dialog
+2. Its cloud is now full",Create a character and click Generate,「You've reached your cloud storage limit.」 shows (Don't show again only hides the almost-full dialog),P3,R-183,,new,
+TC-148,Credits,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. A project on Storyboard with every scene card generated (version 1 only)",Run Regenerate photo and watch the header credits,The balance drops by the shown price without a reload,P2,"R-191, R-186",,new,
+TC-149,Credits,"1. Use web-account low-credits, the designated zero-credit account.
+2. Verify actual Demo balance is below the displayed Storyboard quote and that the same account already has a Step 2 project with every role selected.
+3. Never buy, spend, transfer, or fabricate balance for setup.
+4. Use the current visible ledger balance even when the account is rostered as zero-credit.
+5. A positive balance can qualify only when it is below this fixture's separately verified Storyboard quote.
+6. Record the exact visible insufficient-credit UI and match it to the documented MyEdit shared flow applicable to the verified account.
+7. If the shared flow cannot be established, do not grade the UI wording or variant.
+8. Grade the visible insufficient-credit reason and blocked generation.
+9. Exact wording, buttons and purchase option are outside this rule because the Mini Drama spec delegates the common UI.","1. Capture the visible quoted cost, insufficient balance, and existing project state
+2. Click Generate Storyboard and preserve the applicable MyEdit insufficient-credit prompt
+3. Compare the same project and Demo credit ledger with their baselines","Step 2: a visible MyEdit insufficient-credits message identifies why the action cannot proceed
+Step 3: the project remains on Characters & Scenes and no new Storyboard exists
+Step 3: the same-account Demo ledger records no debit for the rejected attempt",P2,"R-189, R-190",No free trial (KC 11/05),new,REQ-012: S1 semantic review corrections
+TC-150,Notification email,"1. Use a retained notification from a completed Demo video generation on the authorized test account, paired with its project and completion time. This case does not submit another generation.","1. Open the jackcy mailbox
+2. Click 「Access Your AI Mini Drama」","Step 1: 「Your AI Mini Drama result is ready!」 arrived
+Step 2: Access Your AI Mini Drama opens the intended Mini Drama destination on Demo, with its URL and any visible project linkage preserved",P2,R-192,KC AI Mini Drama (2026 12/08 suite review): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/08 suite review)
+TC-152,Notification email,"1. Chrome at 1440 × 900 on MyEdit demo (en), signed in as the default test account (jackcy, enough credits, cloud storage not almost full)
+2. Regenerate All Videos finished","1. In the authorized test mailbox, locate the retained result notification for a known successful Regenerate All Videos request. Compare the project, recipient and completion time to the recorded run.
+2. Independently find the retained result notification tied to a distinct successful Generate Video In New Project run. Compare the child project, recipient and completion time.","Step 1: a result notification can be attributed to the completed Regenerate All Videos operation
+Step 2: a distinct result notification can be attributed to the completed child-project generation",P3,R-194,KC AI Mini Drama (2026 12/08 suite review): https://rdccwebengine.clt.gocyberlink.com/doc/myedit/features/ai-mini-drama.md,modified,KC specification update (2026 12/08 suite review)
+TC-154,Product rules,"Chrome on MyEdit demo with the UI in Deutsch, signed in as jackcy","1. Open AI Mini Drama
+2. Go through Landing, Story Outline and Characters & Scenes",No raw string key (e.g. 「modal.leave_editing_room」) shows,P3,R-200,"Kept as a spot check (user, 2026-11-30, REQ-004); no MUI section (mui.json languages: [])",new,

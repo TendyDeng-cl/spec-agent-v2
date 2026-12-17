@@ -1,0 +1,106 @@
+[
+  {
+    "id": "ME-MINIDRAMA-R096",
+    "status": "not_testable",
+    "text": "When everything in the first Generate Storyboard fails, the user stays on Characters & Scenes and all credits are refunded.",
+    "reason": "a server-side failure, not tested (user, 2026-11-30, REQ-004)",
+    "caseID": "",
+    "refs": "R-096"
+  },
+  {
+    "id": "ME-MINIDRAMA-R107",
+    "status": "not_testable",
+    "text": "A failed scene image shows the previous successful version when one exists, else a Failed card (Theme and Summary kept) whose hover tooltip says why and that credits were refunded; clicking it opens that scene's Edit popup; Story Preview plays that scene black and silent when it never succeeded.",
+    "reason": "a server-side failure, not tested (user, 2026-11-30, REQ-004)",
+    "caseID": "",
+    "refs": "R-107"
+  },
+  {
+    "id": "ME-MINIDRAMA-R132",
+    "status": "not_testable",
+    "text": "When background items (voice-over, subtitles, costume photos, scene images) still fail after one automatic retry, a global notice above Story Preview reads 「Some parts of your storyboard couldn't be generated. Click Retry to generate them again.」 with 「Retry ⓒ N」; scene cards show none.",
+    "reason": "a server-side failure, not tested (user, 2026-11-30, REQ-004)",
+    "caseID": "",
+    "refs": "R-132"
+  },
+  {
+    "id": "ME-MINIDRAMA-R133",
+    "status": "not_testable",
+    "text": "A failed voice-over keeps every scene on the previous voice-over (silent when none), counts as partial success, refunds its credits and does not block Generate Video.",
+    "reason": "a server-side failure, not tested (user, 2026-11-30, REQ-004)",
+    "caseID": "",
+    "refs": "R-133"
+  },
+  {
+    "id": "ME-MINIDRAMA-R134",
+    "status": "not_testable",
+    "text": "Retry regenerates only the failed items with each scene's current text (manual edits kept), with no confirmation and no Additional Generation Needed, adds no version; meanwhile Retry, Story Preview, Regenerate Storyboard and Generate Video are disabled; on success the notice goes away.",
+    "reason": "a server-side failure, not tested (user, 2026-11-30, REQ-004)",
+    "caseID": "",
+    "refs": "R-134"
+  },
+  {
+    "id": "ME-MINIDRAMA-R135",
+    "status": "not_testable",
+    "text": "The Edit popup shows the same notice below Storyboard Image Preview with a 「Retry ⓒ N」 button that works like the Storyboard Retry.",
+    "reason": "a server-side failure, not tested (user, 2026-11-30, REQ-004)",
+    "caseID": "",
+    "refs": "R-135"
+  },
+  {
+    "id": "ME-MINIDRAMA-R136",
+    "status": "not_testable",
+    "text": "A content-policy failure shows 「The content may violate our Terms of Service. Revise the Summary or Script manually or using Edit with AI, then try again.」.",
+    "reason": "a server-side failure, not tested (user, 2026-11-30, REQ-004)",
+    "caseID": "",
+    "refs": "R-136"
+  },
+  {
+    "id": "ME-MINIDRAMA-R145",
+    "status": "not_testable",
+    "text": "When every clip fails the user stays on Storyboard with 「Unable to Generate Your Video」 / 「Something went wrong while generating your video. Your credits have been refunded. Please try again.」 / Got it.",
+    "reason": "a server-side failure, not tested (user, 2026-11-30, REQ-004)",
+    "caseID": "",
+    "refs": "R-145"
+  },
+  {
+    "id": "ME-MINIDRAMA-R211",
+    "status": "not_testable",
+    "text": "A failed image in the selected version disables Generate Video, while a voice-over-only failure does not.",
+    "reason": "both server-failure-state branches are excluded by the user (REQ-004).",
+    "caseID": "",
+    "refs": "R-211"
+  },
+  {
+    "id": "ME-MINIDRAMA-R150",
+    "status": "not_testable",
+    "text": "A failed clip shows a Failed placeholder and plays black for its length; a notice under the player reads 「Some parts of your video couldn't be generated. Click Retry to generate them again.」 with 「Retry ⓒ N」 (no confirmation); a subtitle-only failure redoes subtitles only.",
+    "reason": "a server-side failure, not tested (user, 2026-11-30, REQ-004)",
+    "caseID": "",
+    "refs": "R-150"
+  },
+  {
+    "id": "ME-MINIDRAMA-R178",
+    "status": "not_testable",
+    "text": "When the first scene image or part video failed, the thumbnail uses the first successful one in order; all failed shows the default thumbnail.",
+    "reason": "a server-side failure, not tested (user, 2026-11-30, REQ-004)",
+    "caseID": "",
+    "refs": "R-178"
+  },
+  {
+    "id": "ME-MINIDRAMA-R193",
+    "status": "not_testable",
+    "text": "When some videos fail, the email 「Your AI Mini Drama is partially complete」 arrives, pointing to My Projects › AI Mini Drama.",
+    "reason": "a server-side failure, not tested (user, 2026-11-30, REQ-004)",
+    "caseID": "",
+    "refs": "R-193"
+  },
+  {
+    "id": "ME-MINIDRAMA-R195",
+    "status": "not_testable",
+    "text": "When every video fails, an email is sent (Figma 95, 10/27 note: the newest); Q-1.",
+    "reason": "a server-side failure, not tested (user, 2026-11-30, REQ-004)",
+    "caseID": "",
+    "refs": "R-195"
+  }
+]
