@@ -1,5 +1,53 @@
 [
   {
+    "id": "ME-MINIDRAMA-TC045-E1",
+    "status": "not_testable",
+    "text": "[TC-045] Step 2: 「Something went wrong」 / 「Please try again.」 / Got it shows",
+    "reason": "Removed by QA scope on 2026-12-18. The required controlled failure cannot be created in Demo.",
+    "caseID": "TC-045",
+    "refs": "R-053"
+  },
+  {
+    "id": "ME-MINIDRAMA-TC045-E2",
+    "status": "not_testable",
+    "text": "[TC-045] Step 3: Story Outline stays (step indicator still Step 1)",
+    "reason": "Removed by QA scope on 2026-12-18. The required controlled failure cannot be created in Demo.",
+    "caseID": "TC-045",
+    "refs": "R-053"
+  },
+  {
+    "id": "ME-MINIDRAMA-TC158-E1",
+    "status": "not_testable",
+    "text": "[TC-158] Step 3: 「Something went wrong」 / 「Please try again.」 / Got it shows",
+    "reason": "Removed by QA scope on 2026-12-18. The required controlled failure cannot be created in Demo.",
+    "caseID": "TC-158",
+    "refs": "R-053"
+  },
+  {
+    "id": "ME-MINIDRAMA-TC158-E2",
+    "status": "not_testable",
+    "text": "[TC-158] Step 4: Story Outline stays and the duration is still 30s",
+    "reason": "Removed by QA scope on 2026-12-18. The required controlled failure cannot be created in Demo.",
+    "caseID": "TC-158",
+    "refs": "R-053"
+  },
+  {
+    "id": "ME-MINIDRAMA-TC176-E1",
+    "status": "not_testable",
+    "text": "Reloading a saved Storyboard with a partial generation failure returns to the same project on Storyboard with its previously saved scenes and selected version.",
+    "reason": "Removed by QA scope on 2026-12-18. The required controlled failure cannot be created in Demo.",
+    "caseID": "TC-176",
+    "refs": "R-174, R-175"
+  },
+  {
+    "id": "ME-MINIDRAMA-TC176-E2",
+    "status": "not_testable",
+    "text": "Opening the same saved partial-failure project from My Projects returns to Storyboard with its previously saved scenes and selected version.",
+    "reason": "Removed by QA scope on 2026-12-18. The required controlled failure cannot be created in Demo.",
+    "caseID": "TC-176",
+    "refs": "R-174, R-175"
+  },
+  {
     "id": "ME-MINIDRAMA-R096",
     "status": "not_testable",
     "text": "When everything in the first Generate Storyboard fails, the user stays on Characters & Scenes and all credits are refunded.",

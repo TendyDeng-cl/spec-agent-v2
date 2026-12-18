@@ -19,17 +19,17 @@ TC-201,Entry and availability,"1. Start URL: https://demo.myedit.online/en/home
 4. [J1] Retain the clicked entry, source URL and resulting tab identity.
 5. [J1] On that destination preserve the Landing prompt box, Select a Template and full tab title.
 6. [J1] If it is a 404, preserve the URL, title and page, mark both dependent Claims blocked, and continue to the separate Agent route.
-7. [J5] Before each potentially chargeable action, record the disclosed quote, applicable row ceiling, same-account Demo ledger and project ID in the submission journal.
+7. [J5] Before each potentially chargeable action, record the Agent prompt, applicable row ceiling, same-account Demo ledger and project ID in the submission journal.
 8. [J5] Reuse matching prior submissions.
 9. [J5] Reconcile uncertain submissions before any retry.
 10. [J5] Never resubmit or spend without an applicable ceiling.
-11. [J5] Before any paid setup or Journey action, verify existing authorization for each action and its disclosed quote.
-12. [J5] The combined ceiling is 1 paid submissions.
+11. [J5] Before any paid setup or Journey action, verify existing authorization for each action.
+12. [J5] The combined ceiling is 1 paid submission.
 13. [J5] If authorization is insufficient, record blocked before submitting.
 14. [J5] For any paid action, check the same Demo account's ledger before and after, including each applicable refund.
 15. [J5] Set up: MyEdit Agent page
 16. [J5] Set up: The Demo Agent Send may charge an AI Agent Request.
-17. [J5] Set up: Verify the current disclosed quote and existing authorization for one request before sending.
+17. [J5] Set up: Verify existing authorization for one request before sending.
 18. [J5] Set up: Use the same-account Demo ledger and record the request separately from Mini Drama generation.
 19. [J5] Step 1: Type 「I want to make a mini drama about two friends」
 20. [J5] Step 2: Send the request once.

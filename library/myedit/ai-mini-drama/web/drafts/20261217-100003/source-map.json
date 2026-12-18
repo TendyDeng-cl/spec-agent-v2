@@ -1668,5 +1668,168 @@
       }
     ],
     "additional": []
+  },
+  {
+    "ID": "TC-208",
+    "id": "TC-ME-MINIDRAMA-08-CONTINUE-TO-CHARACTERS-AND-SCENES-2",
+    "priority": 2,
+    "url": "https://demo.myedit.online/en/video-editor/ai-drama-generator/edit",
+    "setup": "Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-042, TC-043, TC-044, TC-046 (Section 「Continue to Characters & Scenes」), in this order.\nEnvironment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise; read the build from version.json at the start.\nAccount: casebook web-account `jackcy` = JackCY_Lee@cyberlink.com, signed in on demo.myedit.online (MyEdit cloud 88.57 / 100 GB, no plan name shown, 2026-11-27). Verify the active Chrome profile is signed in as this address and has enough credits for the Test Case before the run.\nCredits: no row of this Test Case may confirm a paid generation.\nOrder: TC-147 ticks Don't show again on the almost-full dialog before TC-167. Generate Video, Generate Video In New Project and Regenerate All Videos are full video generations (many credits): run each once per round and reuse their projects for the later rows. AI Mini Drama is on demo only (preview and production redirect to Video Editor).\nSequential only: the rows edit account-scoped projects, uploads or credits.",
+    "mobile": null,
+    "journey": [
+      {
+        "id": "J9",
+        "goal": "Preserve the 90-second setting and the longer validation input",
+        "actions": [
+          "Use a fresh disposable Demo Landing. Select 90s and record the visible setting. Submit one Outline request only after verifying the operation is free; bind the new editable Story Outline to its recorded project identity.",
+          "Replace the Outline with this exact story while preserving a valid Title: Ann discovers flood water rising inside a subway tunnel and calls Ben. Ben reaches the closed control room but finds the public alarm unpowered. Cara radios Dan to open the maintenance gate while she clears a blocked exit. Dan reaches the gate and discovers a broken hand crank. Eve ferries a spare crank across the flooded loading bay. Ann climbs to the signal room to find the tunnel map. Ben delivers the alarm battery to Cara at the emergency station. Cara restores the alarm but discovers a second exit is under water. Dan fits the crank and slowly raises the maintenance gate. Eve follows a service walkway to inspect the far side. Ann descends to direct traffic toward the opened gate. Ben goes to the pump room and shuts off a ruptured pipe. Cara reconnects the emergency radio on an upper platform. Dan goes back through the tunnel to recover the missing route marker. Eve uses that marker to mark a safe stairway at the far end. Ann and Ben reach the stairway and realize the last landing is blocked. Cara unlocks a side door that leads into a dry service chamber. Dan checks the service chamber and signals the others to cross. Eve guides the group upstairs as the gate drops behind them. All five reach the outside plaza and confirm their team has escaped.",
+          "Capture the complete edited Outline and the visible Continue to Characters & Scenes control."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC042-E1",
+          "ME-MINIDRAMA-TC042-E2"
+        ]
+      },
+      {
+        "id": "J1",
+        "goal": "Observe the result for the 90-second overlength validation branch",
+        "actions": [
+          "Click Continue to Characters & Scenes once. Preserve the returned dialog, full copy, all controls and whether any duration choice is offered before dismissal. If this sample triggers a different semantic validation or does not exercise the overlength branch, record that outcome without inferring whether the overlength dialog works."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC042-E1",
+          "ME-MINIDRAMA-TC042-E2"
+        ]
+      },
+      {
+        "id": "J10",
+        "goal": "Preserve the 30-second setting and short validation input",
+        "actions": [
+          "If the previously captured overlength dialog is open, dismiss it after preserving it. In a separate fresh disposable Demo Landing select 30s, preserve the setting, and submit one free Outline request only after verifying its zero quote.",
+          "On the created project replace Outline with “Anna smiles at the sea.” while preserving a valid Title. Capture the complete edited Outline and visible Continue to Characters & Scenes control."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC043-E1",
+          "ME-MINIDRAMA-TC043-E2"
+        ]
+      },
+      {
+        "id": "J2",
+        "goal": "Observe the result for the 30-second underlength validation branch",
+        "actions": [
+          "Click Continue once and capture the returned dialog and all visible choices before dismissal. If the engine does not exercise the underlength branch, preserve the actual outcome and record the intended validation condition as unexercised."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC043-E1",
+          "ME-MINIDRAMA-TC043-E2"
+        ]
+      },
+      {
+        "id": "J3",
+        "goal": "Preserve the exact no-character Outline and starting screen",
+        "actions": [
+          "Dismiss the previously captured duration warning if it is still open. Use a disposable editable Story Outline with valid Title. Enter “Rain falls on an empty city all night. The streets shine. Morning comes.” and capture the exact input, Step 1 indicator and Continue control before clicking it."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC044-E1",
+          "ME-MINIDRAMA-TC044-E2"
+        ]
+      },
+      {
+        "id": "J4",
+        "goal": "Observe the no-character validation dialog",
+        "actions": [
+          "Click Continue once. Keep the returned dialog open and capture its title, message and Got it. Preserve any competing validation branch as observed."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC044-E1"
+        ]
+      },
+      {
+        "id": "J11",
+        "goal": "Compare the Outline after dismissing the no-character warning",
+        "actions": [
+          "Dismiss the captured No Characters Found dialog by choosing Got it. Preserve the Story Outline screen, active step and exact visible Outline and compare them with the no-character baseline."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC044-E2"
+        ]
+      },
+      {
+        "id": "J16",
+        "goal": "Bind the disposable Story Outline and its Continue control",
+        "actions": [
+          "Start in a fresh eligible editable Demo Story Outline with a valid Title and Outline that permits Continue. Preserve the named project identity, Step 1, Continue and the application Logo before starting the free Characters and Scenes transition."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC046-E1",
+          "ME-MINIDRAMA-TC046-E2"
+        ]
+      },
+      {
+        "id": "J17",
+        "goal": "Capture the active Characters and Scenes progress before attempting to leave",
+        "actions": [
+          "Click Continue once and capture the visibly active Characters and Scenes progress, the application Logo and active stage before trying to leave."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC046-E1"
+        ]
+      },
+      {
+        "id": "J7",
+        "goal": "Observe the leave dialog during Characters and Scenes generation",
+        "actions": [
+          "While the previously captured Characters and Scenes progress is visibly active, click the application Logo. Preserve the resulting dialog’s exact title, text, and Cancel and Leave before choosing an action. If progress ended before the logo action, the in-progress branch was not exercised."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC046-E1"
+        ]
+      },
+      {
+        "id": "J8",
+        "goal": "Verify the same project can be reopened after choosing Leave",
+        "actions": [
+          "Choose Leave from the recorded in-progress dialog. Use authenticated My Projects and find the same project by its bound identity. Reopen it and record its route, project identity and Characters and Scenes once settled. Do not resubmit generation. If the case reaches some other state, preserve that actual state rather than inferring that work continued in the background."
+        ],
+        "observe_claims": [
+          "ME-MINIDRAMA-TC046-E2"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "ME-MINIDRAMA-TC042-E1",
+        "text": "[TC-042] 「Adjust Your Outline」 / 「Your story is too long. The longest drama is 90 seconds, so try shortening your outline.」 / Got it shows"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC042-E2",
+        "text": "[TC-042] No duration option is offered"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC043-E1",
+        "text": "[TC-043] 「Adjust Your Outline」 / 「Your story is too short. The shortest drama is 30 seconds, so try adding more to your outline.」 / Got it shows"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC043-E2",
+        "text": "[TC-043] No duration option is offered"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC044-E1",
+        "text": "[TC-044] 「No Characters Found」 / 「We couldn't find any characters in your outline. Please add at least one character and try again.」 / Got it shows"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC044-E2",
+        "text": "[TC-044] Story Outline stays with the outline unchanged"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC046-E1",
+        "text": "[TC-046] Step 2: 「Do you want to leave the room?」 / 「Your characters and scenes are still being created. You can come back to this project from My Projects.」 / Cancel · Leave"
+      },
+      {
+        "id": "ME-MINIDRAMA-TC046-E2",
+        "text": "[TC-046] Step 4: the project opens with its characters and scenes"
+      }
+    ]
   }
 ]

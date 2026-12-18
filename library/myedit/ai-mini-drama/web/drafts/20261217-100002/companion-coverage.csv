@@ -43,14 +43,14 @@ R-043,main TC-207,"[PM:3-2_Continue to Cast; PM:0-1] Continue to Characters & Sc
 R-044,main TC-207,"[PM:3-2] After the checks pass, the transition 「Creating your Characters and Scenes...」 shows and the step indicator moves to Step 2."
 R-045,main TC-207,[PM: MyEdit AI Mini Drama 2026-12-17 review] Continue has no total character cap. At video generation and regeneration check capacity per scene for the selected model (Error Handle 48).
 R-046,main TC-207,[PM: MyEdit AI Mini Drama 2026-12-17 review] A Landing prompt explicitly naming six characters retains those roles in the generated Outline. Continue is not blocked by the total count.
-R-047,main TC-208,"[PM:3-2_Error Handling #3] An outline needing more than 90 seconds is blocked with 「Adjust Your Outline」 / 「Your story is too long. The longest drama is 90 seconds, so try shortening your outline.」 / Got it."
+R-047,manual TC-208,"[PM:3-2_Error Handling #3] An outline needing more than 90 seconds is blocked with 「Adjust Your Outline」 / 「Your story is too long. The longest drama is 90 seconds, so try shortening your outline.」 / Got it."
 R-048,main TC-207,"[PM:3-2_Error Handling #4] An outline needing a different supported duration is blocked with 「Adjust Your Outline」 / 「Your story needs about [60] seconds, but you selected [30] seconds. You can change the duration to [60] seconds or try shortening your outline.」 / Change to [60] seconds · Revise Outline; the outline is unchanged."
 R-049,main TC-207,"[PM:3-2_Error Handling #4 補充 (11/05)] 「Change to [N] seconds」 closes the dialog, applies that duration without clearing the outline and stays on Story Outline; the user clicks Continue again to proceed."
-R-050,main TC-208,"[PM:3-2_Error Handling #4-1 (11/05)] With 30s selected and a story needing about 15 seconds, the user sees 「Adjust Your Outline」 / 「Your story is too short. The shortest drama is 30 seconds, so try adding more to your outline.」 / Got it, with no duration option."
-R-051,main TC-208,[PM:3-2_Error Handling #6 (11/05)] An outline with no character is blocked with 「No Characters Found」 / 「We couldn't find any characters in your outline. Please add at least one character and try again.」 / Got it.
+R-050,manual TC-208,"[PM:3-2_Error Handling #4-1 (11/05)] With 30s selected and a story needing about 15 seconds, the user sees 「Adjust Your Outline」 / 「Your story is too short. The shortest drama is 30 seconds, so try adding more to your outline.」 / Got it, with no duration option."
+R-051,manual TC-208,[PM:3-2_Error Handling #6 (11/05)] An outline with no character is blocked with 「No Characters Found」 / 「We couldn't find any characters in your outline. Please add at least one character and try again.」 / Got it.
 R-052,main TC-207,[PM:3-2_Error Handling #2 (11/10 removed); KC #d2e90c275b9c] There is no separate 「Too Many Scenes」 check: too many or too few scenes fall under the length check.
-R-053,main TC-208,[PM:2-3_Error Handling #4 (11/06); KC #45] A system failure with no dedicated copy (e.g. on Continue to Characters & Scenes or Change to N seconds) keeps the current screen with 「Something went wrong」 / 「Please try again.」 / Got it.
-R-054,main TC-208,[PM:3-2_Error Handling #5 (10/29-3)] Leaving while characters and scenes are being created asks 「Do you want to leave the room?」 / 「Your characters and scenes are still being created. You can come back to this project from My Projects.」 / Cancel · Leave; the project can be reopened from My Projects.
+R-053,Excluded: controlled Continue failure unavailable on Demo,[PM:2-3_Error Handling #4 (11/06); KC #45] A system failure with no dedicated copy (e.g. on Continue to Characters & Scenes or Change to N seconds) keeps the current screen with 「Something went wrong」 / 「Please try again.」 / Got it.
+R-054,manual TC-208,[PM:3-2_Error Handling #5 (10/29-3)] Leaving while characters and scenes are being created asks 「Do you want to leave the room?」 / 「Your characters and scenes are still being created. You can come back to this project from My Projects.」 / Cancel · Leave; the project can be reopened from My Projects.
 R-055,main TC-209,"[PM:4-1_View Characters (11/05)] The Characters tab is titled 「Choose characters for your story」 and lists the outline's characters by name, every card empty (「Pick one from the Character Library or create your own」 + Choose Character); nothing is auto-matched."
 R-056,main TC-211,[PM:4-1 (11/05)] A card with a character shows Change Character; Choose Character and Change Character open the Character Library popup.
 R-057,main TC-209,"[KC AI Mini Drama, 2026-12-08 revision] An unassigned role card shows its new empty-state heading and subheading, plus Choose Character. Role cards show the matching read-only Outline description."
@@ -160,7 +160,7 @@ R-190,main TC-238,"[KC Pricing 首次試用 (11/05)] There is no free trial, Gen
 R-191,main TC-237,[KB: KP-040] The credit balance updates after a charge or refund without a reload.
 R-192,main TC-239,"[KC AI Mini Drama, 2026-12-08 revision] After all Step 4 videos succeed, the result email offers an Access Your AI Mini Drama control tied to the generated result. The project versus list destination remains unspecified for that exact control."
 R-194,main TC-239,[PM:95 (10/24)] Regenerate All Videos and Generate Video In New Project also send the email when done.
-R-196,"main TC-206, main TC-208, main TC-228, manual TC-028, manual TC-076, manual TC-103","[KB: KP-025, KP-026] A leave dialog does what was chosen: Cancel keeps the room as it was, Leave goes where the user asked."
+R-196,"main TC-206, main TC-228, manual TC-028, manual TC-076, manual TC-103, manual TC-208","[KB: KP-025, KP-026] A leave dialog does what was chosen: Cancel keeps the room as it was, Leave goes where the user asked."
 R-200,main TC-240,"[KB: KP-061, KP-062] With the UI in another language, the room shows no raw string keys."
 R-502,main TC-202,[DS: flow arrow 12410-10414-2 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12410-10414] Template detail → Landing. Apply the selected template and settings.
 R-503,manual TC-023,[DS: flow arrow 12437-25692-3 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12437-25692] Send → Story Outline. Show the generated Title and Outline.
@@ -176,7 +176,6 @@ R-303,main TC-203,[Casebook: TC-ME-MINIDRAMA-03-LANDING-TEMPLATES-AND-PROMPT-2] 
 R-304,main TC-204,[Casebook: TC-ME-MINIDRAMA-04-LANDING-VIDEO-SETTINGS] Journey checks for Landing: video settings.
 R-306,main TC-206,[Casebook: TC-ME-MINIDRAMA-06-STORY-OUTLINE] Journey checks for Story Outline.
 R-307,main TC-207,[Casebook: TC-ME-MINIDRAMA-07-CONTINUE-TO-CHARACTERS-AND-SCENES-1] Journey checks for Continue to Characters & Scenes.
-R-308,main TC-208,[Casebook: TC-ME-MINIDRAMA-08-CONTINUE-TO-CHARACTERS-AND-SCENES-2] Journey checks for Continue to Characters & Scenes.
 R-309,main TC-209,[Casebook: TC-ME-MINIDRAMA-09-CHARACTERS-1] Journey checks for Characters.
 R-310,main TC-210,[Casebook: TC-ME-MINIDRAMA-10-CHARACTERS-2] Journey checks for Characters.
 R-311,main TC-211,[Casebook: TC-ME-MINIDRAMA-11-CHARACTERS-3] Journey checks for Characters.
@@ -186,7 +185,6 @@ R-317,main TC-217,[Casebook: TC-ME-MINIDRAMA-17-STORYBOARD-OVERVIEW-AND-STORY-PR
 R-318,main TC-218,[Casebook: TC-ME-MINIDRAMA-18-EDIT-SCENE-POPUP-STORYBOARD-1] Journey checks for Edit scene popup (Storyboard).
 R-328,main TC-228,[Casebook: TC-ME-MINIDRAMA-28-SAVING-AND-LEAVING-1] Journey checks for Saving and leaving.
 R-329,main TC-229,[Casebook: TC-ME-MINIDRAMA-29-SAVING-AND-LEAVING-2] Journey checks for Saving and leaving.
-R-341,main TC-241,[Casebook: TC-ME-MINIDRAMA-41-STORYBOARD-PARTIAL-FAILURE-REOPEN] Journey checks for Storyboard partial failure and reopen.
 R-331,main TC-231,[Casebook: TC-ME-MINIDRAMA-31-MY-PROJECTS] Journey checks for My Projects.
 R-332,main TC-232,[Casebook: TC-ME-MINIDRAMA-32-CLOUD-STORAGE-1] Journey checks for Cloud storage.
 R-333,main TC-233,[Casebook: TC-ME-MINIDRAMA-33-CLOUD-STORAGE-2] Journey checks for Cloud storage.
@@ -198,14 +196,13 @@ R-339,main TC-239,[Casebook: TC-ME-MINIDRAMA-39-NOTIFICATION-EMAIL] Journey chec
 R-340,main TC-240,[Casebook: TC-ME-MINIDRAMA-40-PRODUCT-RULES] Journey checks for Product rules.
 R-401,"main TC-301, main TC-302, main TC-303, main TC-304, main TC-305",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=16045-11] Per-scene reference limits
 R-402,"main TC-306, main TC-307",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13422] Video Settings parity
-R-403,"main TC-308, main TC-309",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13149] Project naming
+R-403,main TC-308,[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13149] Project naming
 R-404,"main TC-310, main TC-311, main TC-312",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15968-18448] Leaving and unsaved changes
 R-406,"main TC-313, main TC-314",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12484-6196] Loading projects
-R-407,"main TC-315, main TC-316, main TC-317",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12758-82995] Preview and thumbnail fit
-R-408,"main TC-318, main TC-319",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15974-13580] Subtitle position
+R-407,main TC-317,[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12758-82995] Preview and thumbnail fit
 R-409,main TC-320,[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12948-135553] Launcher and Agent
 R-410,"main TC-321, main TC-322",[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11355] Character and scene controls
-R-412,main TC-323,[Review https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12640-18049] Storyboard controls
 R-413,"main TC-324, main TC-325, main TC-326",[Review https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=64-1808] Prompt height
 R-414,main TC-327,[Review https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=64-1805] Prompt width and motion
 R-415,"main TC-328, main TC-329",[Review https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=1078-274379] Video Production RWD
+R-308,manual TC-208,[Casebook: TC-ME-MINIDRAMA-08-CONTINUE-TO-CHARACTERS-AND-SCENES-2] Journey checks for Continue to Characters & Scenes.

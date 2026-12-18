@@ -8,17 +8,18 @@ import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {readRecords,writeRecords} from '../../../../../../scripts/lib/csv.ts'
 const here=import.meta.dirname
-const read=(p:string)=>readFileSync(p,'utf8').replace(/^\uFEFF/,'')
+const read=(p:string)=>readFileSync(p,'utf8').replaceAll('\r\n','\n').replace(/^\uFEFF/,'')
 
 const base=join(here,'../20261130-112252')
 const original=readRecords(read(join(base,'draft.csv')))
 type Claim={id:string,text:string}
 type Step={id:string,goal:string,actions:string[],observe_claims:string[]}
 type LocalCase={ID:string,id:string,priority:number,url:string,setup:string,mobile?:{device:string,orientation:string},journey:Step[],claims:Claim[]}
-const input=JSON.parse(read(join(here,'casebook-source.json'))) as {full:LocalCase[],retest:LocalCase[],baseline:Record<string,string>[]}
+const input=JSON.parse(read(join(here,'casebook-source.json'))) as {manual:LocalCase[],full:LocalCase[],retest:LocalCase[],baseline:Record<string,string>[]}
 const contracts=input.baseline.map(r=>({id:r.Claim,status:r.Status,text:r.SourceText,reason:r.Reason,caseID:r.Original,refs:r.Requirements}))
 for(const r of input.baseline)if(r.SourceRetestText)oldRetest.set(r.Claim,r.SourceRetestText)
-const human=contracts.filter(c=>c.status==='human_testable')
+const manualClaims=new Set(input.manual.flatMap(d=>d.claims.map(c=>c.id)))
+const human=contracts.filter(c=>c.status==='human_testable'&&!manualClaims.has(c.id))
 const coverage:Record<string,string>[]=[]
 const manualRows=original.filter(r=>human.some(c=>c.caseID===r.ID))
 const byClaim=new Map<string,string>()
@@ -59,7 +60,9 @@ for(const mode of ['full','retest','manual']){
   cs.forEach((c,i)=>updated.set(c.id,'['+r.ID+'] '+lines[i]))
   trace.push({ID:r.ID,mapping,claims:cs.map((c,i)=>({id:c.id,text:updated.get(c.id)})),additional:lines.slice(cs.length)})
   return {...current,Notes:['MANUAL ONLY. Use the web fixtures and the named account state.',cs[0].reason,current.Notes].filter(Boolean).join('\n')}
- }):input[retest?'retest':'full'].map(d=>{
+ }):[]
+ const journeys=manual?input.manual:retest?input.retest:input.full
+ for(const d of journeys){
   const {ID,priority:p}=d
   const ref='R-'+(Number(ID.slice(3))+100)
   const claims:Claim[]=d.claims, steps:Step[]=d.journey
@@ -87,9 +90,10 @@ for(const mode of ['full','retest','manual']){
   const expected=claims.flatMap(c=>checks(c.text).map(part=>'['+steps.filter(j=>j.observe_claims.includes(c.id)).map(j=>checkpoints.get(j.id)).join(', ')+'] ['+c.id+'] '+part))
   req.push('- '+ref+' [Casebook: '+d.id+'] Journey checks for '+section+'.\n  '+claims.map(c=>c.text).join(' '))
   trace.push(d)
-  return {ID,Section:section,Precondition:numbered(pre.flatMap(sentences).flatMap(x=>x.split(/; +/))),Action:numbered(actions),'Expected Result':expected.join('\n'),Priority:'P'+p,'Spec Ref':[ref,...refs].join(', '),Notes:[d.id+' (S'+p+'). Follow the listed order. A = action line, J = original checkpoint. Collect evidence across all listed checkpoints. Step numbers inside quotes or original TC text are local, never global.',...steps.map(j=>checkpoints.get(j.id)+' — '+j.goal),...d.setup.split('\n').filter((x:string)=>x.startsWith('Source:'))].join('\n'),Change:'new','Change Reason':'Import '+(retest?'S1 retest':'main suite')+' from Casebook'}
- })
+  rows.push({ID,Section:section,Precondition:numbered(pre.flatMap(sentences).flatMap(x=>x.split(/; +/))),Action:numbered(actions),'Expected Result':expected.join('\n'),Priority:'P'+p,'Spec Ref':[ref,...refs].join(', '),Notes:[...(manual?['MANUAL ONLY. Human execution only.']:[]),d.id+' (S'+p+'). Follow the listed order. A = action line, J = original checkpoint. Collect evidence across all listed checkpoints. Step numbers inside quotes or original TC text are local, never global.',...steps.map(j=>checkpoints.get(j.id)+' — '+j.goal),...d.setup.split('\n').filter((x:string)=>x.startsWith('Source:'))].join('\n'),Change:'new','Change Reason':'Import '+(retest?'S1 retest':'main suite')+' from Casebook'})
+ }
  assert.equal(new Set(all).size,all.length)
+ if(manual)assert.deepEqual(new Set(all),new Set(contracts.filter(c=>c.status==='human_testable').map(c=>c.id)))
  if(!retest&&!manual){
   assert.deepEqual(new Set(all),new Set(contracts.filter(c=>c.status==='testable').map(c=>c.id)))
   json('excluded-claims.json',contracts.filter(c=>c.status==='not_testable'))
@@ -118,8 +122,13 @@ for(const mode of ['full','retest','manual']){
  save('knowledge.md',read(join(base,'knowledge.md')))
  save('feature-catalog.md','# Cross-suite baseline (original case numbers)\n\n'+requirements(read(join(base,'requirements.md'))))
  const {result,index}=scope(inherited,rows,mode)
+ const observations=result.replace(/^- Q-(4|7|8) .*$/gm,(line,id)=>{
+  const owner=({4:'TC-214',7:'TC-235',8:'TC-228'} as Record<string,string>)[id]
+  const context=({4:'Scene tags require the Create Scene flow',7:'The threshold requires a nearly full account',8:'Project reopening requires a saved project on the source device'} as Record<string,string>)[id]
+  return line.replace(/ \(TC-\d+\)\.$/,'')+(mode==='full'?' ('+owner+').':' No row: '+context+', covered by main '+owner+' outside this subset.')
+ })
  routed.set(dir,index)
- req[1]=result+(!manual&&!retest?'\n\n### Q-48\nIf extra images were created before scene-limit rejection, separate their ledger entries pending PM clarification. No video charge is expected. See TC-305.\n':'')
+ req[1]=observations+(!manual&&!retest?'\n\n### Q-48\nIf extra images were created before scene-limit rejection, separate their ledger entries pending PM clarification. No video charge is expected. See TC-305.\n':'')
  save('requirements.md',req.join('\n')+'\n')
  const csv=writeRecords(Object.keys(original[0]),rows)
  save('draft.csv',csv)
@@ -137,6 +146,7 @@ for(const c of contracts){
 }
 for(const [folder,col] of [[here,'Full'],[join(here,'../'+manualDir),'Manual']] as const){
  for(const r of readRecords(read(join(folder,'draft.csv')))){
+  if(col==='Manual'&&input.manual.some(d=>d.ID===r.ID))continue
   const start=col==='Full'?0:human.filter(c=>c.caseID===r.ID).length
   if(col==='Full'&&!extra.some(e=>e.ID===r.ID))continue
   const checksForRow=col==='Full'?r['Expected Result'].split('\n'):human.filter(c=>c.caseID===r.ID).map(c=>updated.get(c.id)!).concat((JSON.parse(read(join(folder,'source-map.json'))) as {ID:string,additional:string[]}[]).find(t=>t.ID===r.ID)!.additional)
@@ -148,7 +158,9 @@ for(const [folder,col] of [[here,'Full'],[join(here,'../'+manualDir),'Manual']] 
  }
 }
 const groups=topics.map((Topic,i)=>({Group:'G'+(i+1),Topic,Rows:[...extra.filter(r=>r['Spec Ref']==='R-'+(401+i)).map(r=>r.ID),...({2:['TC-204'],3:['Manual TC-023','Manual TC-024'],5:['Full TC-226','Retest TC-226'],11:['Manual TC-100','Manual TC-124']} as Record<number,string[]>)[i+1]??[]].join(', '),Source:link(i+1),AlsoSee:({10:link(10).replace('14937-11355','12601-285921'),11:link(11).replace('12758-82997','12640-18059'),14:link(14).replace('64-1805','64-1806')+' '+link(14).replace('64-1805','64-1993'),15:link(15).replace('1078-274379','1096-264699')+' '+link(15).replace('1078-274379','1096-264700')} as Record<number,string>)[i+1]??''}))
-assert(groups.every(g=>g.Rows))
+assert.deepEqual(groups.filter(g=>!g.Rows).map(g=>g.Group),['G8','G12'])
+groups[11].Rows="Excluded: TC-323 removed by QA, no mismatched storyboard fixture"
+groups[7].Rows="Excluded: native two-line cues unavailable on Demo"
 writeFileSync(join(here,'review-coverage.csv'),writeRecords(Object.keys(groups[0]),groups))
 writeFileSync(target,writeRecords(Object.keys(coverage[0]),coverage))
 
@@ -159,9 +171,9 @@ for(const [folder,refs] of [[here,fullRefs],[join(here,'../'+manualDir),manualRe
 }
 const refs=[...new Set(original.flatMap(r=>r['Spec Ref'].match(/R-\d+/g)??[]))]
 const non=contracts.filter(c=>c.status==='not_testable')
-const reqRows=[...new Set([...refs,...fullRefs,...manualRefs,...non.map(c=>c.refs)])].sort().map(Requirement=>({
+const reqRows=[...new Set([...refs,...fullRefs,...manualRefs,...non.flatMap(c=>c.refs.match(/R-\d+/g)??[])])].sort().map(Requirement=>({
  Requirement,Full:fullRefs.has(Requirement)?'included':'',Manual:manualRefs.has(Requirement)?'included':'',
- Retest:retestRefs.has(Requirement)?'included':'',Exclusion:non.find(c=>c.refs===Requirement)?.reason??''
+ Retest:retestRefs.has(Requirement)?'included':'',Exclusion:non.find(c=>c.refs.split(', ').includes(Requirement))?.reason??''
 }))
 writeFileSync(join(here,'requirements-coverage.csv'),writeRecords(Object.keys(reqRows[0]),reqRows))
 
@@ -184,7 +196,7 @@ for(const [folder,lines] of routed){
  }
  const handoff=lines.map(line=>{
   const ref=line.split(' ')[1]
-  const target=owners.get(ref)
+  const target=owners.get(ref)??(ref==='R-053' && non.some(c=>c.refs===ref && c.reason.startsWith('Removed by QA scope')) ? ['Excluded: controlled Continue failure unavailable on Demo'] : undefined)
   assert(target?.length,'Missing coverage for '+ref)
   return {Requirement:ref,Owners:target.join(', '),Rule:line.slice(8)}
  })

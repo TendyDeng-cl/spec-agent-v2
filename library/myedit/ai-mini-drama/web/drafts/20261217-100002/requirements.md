@@ -84,9 +84,9 @@ Source tags: `PM:<section>` = the Figma Spec page section; `KC …` = the Knowle
 
 ## Open questions
 - Q-2 Closing the page while something generates: KC Q4 remains pending RD confirmation. Assumption: by user direction (2026-12-01, REQ-014), generation continues on the server after leaving. TC-103 requires an independently timestamped signal while the project room is closed; reopening verifies the result separately. The custom app dialog is checked on in-app navigation. [companion entry 32](companion-coverage.csv), [companion entry 52](companion-coverage.csv), [companion entry 95](companion-coverage.csv), [companion entry 131](companion-coverage.csv), R-144, [companion entry 141](companion-coverage.csv) (TC-028, TC-113, TC-103).
-- Q-4 Scene Filter and Create Scene tags: Figma 5-5 draws Space, Time, Weather, Season, Era with no options; KC says the options come from the CMS and the fields are still TBD. Assumption: the five fields; options as the CMS has them. [companion entry 81](companion-coverage.csv), [companion entry 82](companion-coverage.csv) (TC-066).
-- Q-7 Cloud almost-full threshold for Studio Pro: Figma 10 gives 300 MB (Free) and 900 MB (Creator / Audio Pro) and leaves Studio Pro empty; KC says 300 MB non-Pro, 900 MB Pro. Assumption: Studio Pro 900 MB. [companion entry 152](companion-coverage.csv) (TC-147).
-- Q-8 Where projects open: the Knowledge Center's code-derived My Projects page says an AI Mini Drama project opens only on the computer and browser that created it; no spec states it (the 11/23 saving dialog speaks of other devices). Assumption: none, no row; asked before a cross-device row is written. [companion entry 143](companion-coverage.csv) (TC-133).
+- Q-4 Scene Filter and Create Scene tags: Figma 5-5 draws Space, Time, Weather, Season, Era with no options; KC says the options come from the CMS and the fields are still TBD. Assumption: the five fields; options as the CMS has them. [companion entry 81](companion-coverage.csv), [companion entry 82](companion-coverage.csv) No row: Scene tags require the Create Scene flow, covered by main TC-214 outside this subset.
+- Q-7 Cloud almost-full threshold for Studio Pro: Figma 10 gives 300 MB (Free) and 900 MB (Creator / Audio Pro) and leaves Studio Pro empty; KC says 300 MB non-Pro, 900 MB Pro. Assumption: Studio Pro 900 MB. [companion entry 152](companion-coverage.csv) No row: The threshold requires a nearly full account, covered by main TC-235 outside this subset.
+- Q-8 Where projects open: the Knowledge Center's code-derived My Projects page says an AI Mini Drama project opens only on the computer and browser that created it; no spec states it (the 11/23 saving dialog speaks of other devices). Assumption: none, no row; asked before a cross-device row is written. [companion entry 143](companion-coverage.csv) No row: Project reopening requires a saved project on the source device, covered by main TC-228 outside this subset.
 
 
 ## Answered questions (user, 2026-11-30, REQ-003, REQ-004)
@@ -211,7 +211,7 @@ Only TC-prefixed entries are local assertions. Other suite references identify t
 | Unsent Landing | Other suite: main 312 | Other suite: main 312 | Other suite: main 312 | Other suite: main 203: cancel replace |
 | Creating Outline | Other suite: manual 028: cancel / leave main 311 | Other suite: main 311 | Other suite: main 311 | n/a: no popup |
 | Editable Outline | Other suite: main 310: unsaved | Other suite: main 310: unsaved | Other suite: main 310: unsaved | Other suite: main 206: cancel / continue |
-| Calculating characters and scenes | Other suite: main 208: leave and reopen main 311 | Other suite: main 311 | Other suite: main 311 | n/a: loading |
+| Calculating characters and scenes | Other suite: manual 208: leave and reopen main 311 | Other suite: main 311 | Other suite: main 311 | n/a: loading |
 | Assignments before Storyboard | n/a (coverage gap: no dedicated assertion) | n/a (coverage gap: no dedicated assertion) | n/a (coverage gap: no dedicated assertion) | TC-227: direct return |
 | Character or scene creation | Other suite: main 311 | Other suite: main 311 | Other suite: main 311 | Other suite: manual 061: background character |
 | Creating Storyboard | Other suite: manual 076: cancel main 311: leave | Other suite: main 311 | Other suite: main 311 | n/a: loading |
@@ -225,7 +225,7 @@ Only TC-prefixed entries are local assertions. Other suite references identify t
 | Batch video regeneration | Other suite: manual 127: confirmation main 311: leave | Other suite: main 311 | Other suite: main 311 | n/a: job in progress |
 | Storyboard Retry | Other suite: main 311 | Other suite: main 311 | Other suite: main 311 | n/a: running |
 | Video Production Retry | Other suite: main 311 | Other suite: main 311 | Other suite: main 311 | n/a: job in progress |
-| Partial Storyboard failure | n/a (coverage gap: no dedicated assertion) | n/a (coverage gap: no dedicated assertion) | Other suite: main 241: reload / reopen | n/a (coverage gap: no dedicated assertion) |
+| Partial Storyboard failure | n/a (coverage gap: no dedicated assertion) | n/a (coverage gap: no dedicated assertion) | n/a (coverage gap: no dedicated assertion) | n/a (coverage gap: no dedicated assertion) |
 | Autosave in progress | Other suite: main 228: leave to Home | Other suite: main 228: cancel | n/a (coverage gap: no dedicated assertion) | n/a: cloud state |
 | Export in progress | Other suite: main 312 | Other suite: main 312 | Other suite: main 312 | n/a: download |
 
@@ -234,11 +234,11 @@ Only TC-prefixed entries are local assertions. Other suite references identify t
 | Job | Invalid input or moderation | Service failure or partial output | Storage or balance | Recovery or charge check |
 |---|---|---|---|---|
 | Send / Outline | Other suite: manual 025 manual 026 | Other suite: manual 027 | Other suite: main 232 | Other suite: manual 027: prompt retained main 232: no debit |
-| Continue / duration adjustment | Other suite: main 206 main 208 | Other suite: main 208 | Other suite: manual 166 | Other suite: main 208: original Outline |
+| Continue / duration adjustment | Other suite: main 206 manual 208 | Other suite: manual 208 | Other suite: manual 166 | Other suite: manual 208: original Outline |
 | Create Character | Other suite: main 212: file manual 062: celebrity manual 063: moderation (4002) | Other suite: manual 063: failure card | Other suite: main 233 | Other suite: manual 062: no charge manual 063: refund |
 | Create Scene | Other suite: manual 069: mixed uploads manual 071: celebrity control | Other suite: manual 072 | n/a (coverage gap: no dedicated assertion) | Other suite: manual 072: refund |
 | Generate Storyboard | Other suite: manual 073: required roles | n/a: initial server failure excluded by REQ-004 | Other suite: manual 166 main 238 | Other suite: manual 075: surcharge cancel main 238: no debit |
-| Story Preview | n/a: playback | Other suite: main 217 main 241: partial state | n/a: playback | Other suite: main 241: reload persisted scene |
+| Story Preview | n/a: playback | Other suite: main 217: playback | n/a: playback | n/a (coverage gap: no dedicated assertion) |
 | Edit with AI | Other suite: manual 093 manual 094 manual 095 | Other suite: manual 096 | n/a (coverage gap: no dedicated assertion) | Other suite: manual 096: fields and ledger |
 | Regenerate photo | n/a (coverage gap: no dedicated assertion) | Other suite: manual 098 | n/a (coverage gap: no dedicated assertion) | Other suite: manual 098: refund manual 108: cancel |
 | Regenerate Storyboard | n/a (coverage gap: no dedicated assertion) | Other suite: manual 102: partial | n/a (coverage gap: no dedicated assertion) | Other suite: manual 102: refund manual 164: cancel |

@@ -5,7 +5,7 @@ import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {readRecords} from '../../../../../../scripts/lib/csv.ts'
 const dir=import.meta.dirname
-const read=(f:string)=>readFileSync(join(dir,f),'utf8')
+const read=(f:string)=>readFileSync(join(dir,f),'utf8').replaceAll('\r\n','\n')
 const load=(f:string)=>JSON.parse(read(f))
 const csv=(f:string)=>readRecords(read(f))
 const c=csv('coverage.csv'), groups=csv('review-coverage.csv')
@@ -14,9 +14,9 @@ unique(c.map(r=>r.Claim))
 const source=c.filter(r=>r.SourceText)
 assert.equal(source.length,550)
 assert.equal(source.filter(r=>r.Retest).length,68)
-assert.equal(source.filter(r=>r.Manual).length,172)
-assert.equal(source.filter(r=>r.Full).length,365)
-assert.equal(c.filter(r=>r.Status==='not_testable'&&!r.Full&&!r.Retest&&!r.Manual&&r.Reason).length,13)
+assert.equal(source.filter(r=>r.Manual).length,180)
+assert.equal(source.filter(r=>r.Full).length,351)
+assert.equal(c.filter(r=>r.Status==='not_testable'&&!r.Full&&!r.Retest&&!r.Manual&&r.Reason).length,19)
 const input=load('casebook-source.json')
 assert.deepEqual(source.map(r=>r.Claim+r.Status).sort(),input.baseline.map((r:Record<string,string>)=>r.Claim+r.Status).sort())
 const suites:Record<string,Record<string,string>>={}
@@ -48,7 +48,7 @@ for(const [scope,folder] of [['Full',''],['Retest','../20261217-100002/'],['Manu
    }else assert(text.replace(/^\[TC-\d+\] /,'').split('\n').every(part=>lines.includes(part)),v.Claim)
   }
   if(t.journey){
-   const original=input[scope.toLowerCase()][rows.indexOf(r)]
+   const original=input[scope.toLowerCase()].find((d:{ID:string})=>d.ID===r.ID)
    assert.deepEqual(t,original)
    assert(r.Precondition.includes(t.url))
    for(const v of vals){
@@ -63,15 +63,21 @@ for(const [scope,folder] of [['Full',''],['Retest','../20261217-100002/'],['Manu
  for(const f of ['draft.csv','requirements.md','source-map.json'])assert.doesNotMatch(read(folder+f),stale)
  console.log(scope,rows.length,expected.length)
 }
+assert(!suites['Full TC-208']&&!suites['Retest TC-208'])
+assert.match(suites['Manual TC-208'].Notes,/MANUAL ONLY/)
+assert.equal(source.filter(v=>v.Manual==='TC-208').length,8)
 assert.deepEqual(groups.map(r=>r.Group),Array.from({length:15},(_,i)=>'G'+(i+1)))
+assert.deepEqual(source.filter(r=>r.Reason.startsWith('Removed by QA scope')).map(r=>r.Original).sort(),['TC-045','TC-045','TC-158','TC-158','TC-176','TC-176'])
 for(const g of groups){
+ if(g.Group==='G12'){assert.equal(g.Rows,'Excluded: TC-323 removed by QA, no mismatched storyboard fixture');continue}
+ if(g.Group==='G8'){assert.equal(g.Rows,'Excluded: native two-line cues unavailable on Demo');continue}
  for(const id of g.Rows.split(', ')){
   const r=suites[id.startsWith('TC-')?'Full '+id:id]
   assert(r&&r.Precondition&&r.Action&&r['Expected Result']&&r['Spec Ref'],g.Group+' '+id)
  }
 }
-const extra=Array.from({length:29},(_,i)=>'TC-'+(301+i))
-assert.deepEqual(extra,csv('draft.csv').slice(33).map(r=>r.ID))
+const extra=Array.from({length:29},(_,i)=>'TC-'+(301+i)).filter(id=>!['TC-309','TC-323','TC-315','TC-316','TC-318','TC-319'].includes(id))
+assert.deepEqual(extra,csv('draft.csv').slice(31).map(r=>r.ID))
 for(const id of extra)assert(groups.some(r=>r.Rows.includes(id)))
 for(const [key,pattern] of Object.entries({
  'Manual TC-023':/before Outline generation completes.*YYYYMMDD[\s\S]*top bar and My Projects show the generated Title/,
@@ -83,5 +89,5 @@ for(const [key,pattern] of Object.entries({
  'Full TC-226':/new browser tab/,'Retest TC-226':/new browser tab/,
  'Retest TC-224':/X retains the completed clip 4/,'Retest TC-227':/No outline-editing hint/
 }))assert.match(Object.values(suites[key]).join('\n'),pattern,key)
-console.log('Verified original and revised coverage, checkpoints, web fixtures and all 15 groups.')
+console.log('Verified original and revised coverage, checkpoints, web fixtures and 13 active groups and the explicit G8 and G12 exclusions.')
 

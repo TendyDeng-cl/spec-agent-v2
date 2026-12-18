@@ -596,3 +596,87 @@ Step 3: no credits are deducted for the blocked Open in Editor action",P2,"R-185
 TC-ME-MINIDRAMA-34-CLOUD-STORAGE-3: assigned to the user for manual execution (REQ-020).
 Paid submission limit: 0
 Prepare fixtures only during authorized execution.",new,REQ-012: S1 semantic review corrections
+TC-208,Continue to Characters & Scenes,"1. Start URL: https://demo.myedit.online/en/video-editor/ai-drama-generator/edit
+2. Environment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise
+3. read the build from version.json at the start.
+4. Account: casebook web-account `jackcy` = JackCY_Lee@cyberlink.com, signed in on demo.myedit.online (MyEdit cloud 88.57 / 100 GB, no plan name shown, 2026-11-27).
+5. Verify the active Chrome profile is signed in as this address and has enough credits for the Test Case before the run.
+6. Credits: no row of this Test Case may confirm a paid generation.
+7. Order: TC-147 ticks Don't show again on the almost-full dialog before TC-167.
+8. Generate Video, Generate Video In New Project and Regenerate All Videos are full video generations (many credits): run each once per round and reuse their projects for the later rows.
+9. AI Mini Drama is on demo only (preview and production redirect to Video Editor).
+10. Sequential only: the rows edit account-scoped projects, uploads or credits.","1. [J9] Use a fresh disposable Demo Landing.
+2. [J9] Select 90s and record the visible setting.
+3. [J9] Submit one Outline request only after verifying the operation is free
+4. [J9] Bind the new editable Story Outline to its recorded project identity.
+5. [J9] Replace the Outline with this exact story while preserving a valid Title: Ann discovers flood water rising inside a subway tunnel and calls Ben.
+6. [J9] Ben reaches the closed control room but finds the public alarm unpowered.
+7. [J9] Cara radios Dan to open the maintenance gate while she clears a blocked exit.
+8. [J9] Dan reaches the gate and discovers a broken hand crank.
+9. [J9] Eve ferries a spare crank across the flooded loading bay.
+10. [J9] Ann climbs to the signal room to find the tunnel map.
+11. [J9] Ben delivers the alarm battery to Cara at the emergency station.
+12. [J9] Cara restores the alarm but discovers a second exit is under water.
+13. [J9] Dan fits the crank and slowly raises the maintenance gate.
+14. [J9] Eve follows a service walkway to inspect the far side.
+15. [J9] Ann descends to direct traffic toward the opened gate.
+16. [J9] Ben goes to the pump room and shuts off a ruptured pipe.
+17. [J9] Cara reconnects the emergency radio on an upper platform.
+18. [J9] Dan goes back through the tunnel to recover the missing route marker.
+19. [J9] Eve uses that marker to mark a safe stairway at the far end.
+20. [J9] Ann and Ben reach the stairway and realize the last landing is blocked.
+21. [J9] Cara unlocks a side door that leads into a dry service chamber.
+22. [J9] Dan checks the service chamber and signals the others to cross.
+23. [J9] Eve guides the group upstairs as the gate drops behind them.
+24. [J9] All five reach the outside plaza and confirm their team has escaped.
+25. [J9] Capture the complete edited Outline and the visible Continue to Characters & Scenes control.
+26. [J1] Click Continue to Characters & Scenes once.
+27. [J1] Preserve the returned dialog, full copy, all controls and whether any duration choice is offered before dismissal.
+28. [J1] If this sample triggers a different semantic validation or does not exercise the overlength branch, record that outcome without inferring whether the overlength dialog works.
+29. [J10] If the previously captured overlength dialog is open, dismiss it after preserving it.
+30. [J10] In a separate fresh disposable Demo Landing select 30s, preserve the setting, and submit one free Outline request only after verifying its zero quote.
+31. [J10] On the created project replace Outline with “Anna smiles at the sea.” while preserving a valid Title.
+32. [J10] Capture the complete edited Outline and visible Continue to Characters & Scenes control.
+33. [J2] Click Continue once and capture the returned dialog and all visible choices before dismissal.
+34. [J2] If the engine does not exercise the underlength branch, preserve the actual outcome and record the intended validation condition as unexercised.
+35. [J3] Dismiss the previously captured duration warning if it is still open.
+36. [J3] Use a disposable editable Story Outline with valid Title.
+37. [J3] Enter “Rain falls on an empty city all night.
+38. [J3] The streets shine.
+39. [J3] Morning comes.” and capture the exact input, Step 1 indicator and Continue control before clicking it.
+40. [J4] Click Continue once.
+41. [J4] Keep the returned dialog open and capture its title, message and Got it.
+42. [J4] Preserve any competing validation branch as observed.
+43. [J11] Dismiss the captured No Characters Found dialog by choosing Got it.
+44. [J11] Preserve the Story Outline screen, active step and exact visible Outline and compare them with the no-character baseline.
+45. [J16] Start in a fresh eligible editable Demo Story Outline with a valid Title and Outline that permits Continue.
+46. [J16] Preserve the named project identity, Step 1, Continue and the application Logo before starting the free Characters and Scenes transition.
+47. [J17] Click Continue once and capture the visibly active Characters and Scenes progress, the application Logo and active stage before trying to leave.
+48. [J7] While the previously captured Characters and Scenes progress is visibly active, click the application Logo.
+49. [J7] Preserve the resulting dialog’s exact title, text, and Cancel and Leave before choosing an action.
+50. [J7] If progress ended before the logo action, the in-progress branch was not exercised.
+51. [J8] Choose Leave from the recorded in-progress dialog.
+52. [J8] Use authenticated My Projects and find the same project by its bound identity.
+53. [J8] Reopen it and record its route, project identity and Characters and Scenes once settled.
+54. [J8] Do not resubmit generation.
+55. [J8] If the case reaches some other state, preserve that actual state rather than inferring that work continued in the background.","[J9 A1–A25, J1 A26–A28] [ME-MINIDRAMA-TC042-E1] [TC-042] 「Adjust Your Outline」 / 「Your story is too long. The longest drama is 90 seconds, so try shortening your outline.」 / Got it shows
+[J9 A1–A25, J1 A26–A28] [ME-MINIDRAMA-TC042-E2] [TC-042] No duration option is offered
+[J10 A29–A32, J2 A33–A34] [ME-MINIDRAMA-TC043-E1] [TC-043] 「Adjust Your Outline」 / 「Your story is too short. The shortest drama is 30 seconds, so try adding more to your outline.」 / Got it shows
+[J10 A29–A32, J2 A33–A34] [ME-MINIDRAMA-TC043-E2] [TC-043] No duration option is offered
+[J3 A35–A39, J4 A40–A42] [ME-MINIDRAMA-TC044-E1] [TC-044] 「No Characters Found」 / 「We couldn't find any characters in your outline. Please add at least one character and try again.」 / Got it shows
+[J3 A35–A39, J11 A43–A44] [ME-MINIDRAMA-TC044-E2] [TC-044] Story Outline stays with the outline unchanged
+[J16 A45–A46, J17 A47, J7 A48–A50] [ME-MINIDRAMA-TC046-E1] [TC-046] Step 2: 「Do you want to leave the room?」 / 「Your characters and scenes are still being created. You can come back to this project from My Projects.」 / Cancel · Leave
+[J16 A45–A46, J8 A51–A55] [ME-MINIDRAMA-TC046-E2] [TC-046] Step 4: the project opens with its characters and scenes",P2,"R-308, R-047, R-050, R-051, R-054, R-196","MANUAL ONLY. Human execution only.
+TC-ME-MINIDRAMA-08-CONTINUE-TO-CHARACTERS-AND-SCENES-2 (S2). Follow the listed order. A = action line, J = original checkpoint. Collect evidence across all listed checkpoints. Step numbers inside quotes or original TC text are local, never global.
+J9 A1–A25 — Preserve the 90-second setting and the longer validation input
+J1 A26–A28 — Observe the result for the 90-second overlength validation branch
+J10 A29–A32 — Preserve the 30-second setting and short validation input
+J2 A33–A34 — Observe the result for the 30-second underlength validation branch
+J3 A35–A39 — Preserve the exact no-character Outline and starting screen
+J4 A40–A42 — Observe the no-character validation dialog
+J11 A43–A44 — Compare the Outline after dismissing the no-character warning
+J16 A45–A46 — Bind the disposable Story Outline and its Continue control
+J17 A47 — Capture the active Characters and Scenes progress before attempting to leave
+J7 A48–A50 — Observe the leave dialog during Characters and Scenes generation
+J8 A51–A55 — Verify the same project can be reopened after choosing Leave
+Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-042, TC-043, TC-044, TC-046 (Section 「Continue to Characters & Scenes」), in this order.",new,Import main suite from Casebook

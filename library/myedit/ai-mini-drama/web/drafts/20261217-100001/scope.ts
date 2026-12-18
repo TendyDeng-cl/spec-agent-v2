@@ -24,7 +24,7 @@ const exits=[
  ['Batch video regeneration','127: confirmation 311: leave','311','311','n/a: job in progress'],
  ['Storyboard Retry','311','311','311','n/a: running'],
  ['Video Production Retry','311','311','311','n/a: job in progress'],
- ['Partial Storyboard failure','gap','gap','241: reload / reopen','gap'],
+ ['Partial Storyboard failure','gap','gap','gap','gap'],
  ['Autosave in progress','228: leave to Home','228: cancel','gap','n/a: cloud state'],
  ['Export in progress','312','312','312','n/a: download']
 ]
@@ -35,7 +35,7 @@ const errors=[
  ['Create Character','212: file 062: celebrity 063: moderation (4002)','063: failure card','233','062: no charge 063: refund'],
  ['Create Scene','069: mixed uploads 071: celebrity control','072','gap','072: refund'],
  ['Generate Storyboard','073: required roles','n/a: initial server failure excluded by REQ-004','166 238','075: surcharge cancel 238: no debit'],
- ['Story Preview','n/a: playback','217 241: partial state','n/a: playback','241: reload persisted scene'],
+ ['Story Preview','n/a: playback','217: playback','n/a: playback','gap'],
  ['Edit with AI','093 094 095','096','gap','096: fields and ledger'],
  ['Regenerate photo','gap','098','gap','098: refund 108: cancel'],
  ['Regenerate Storyboard','gap','102: partial','gap','102: refund 164: cancel'],
@@ -57,8 +57,8 @@ export function scope(text:string,rows:Row[],mode:string){
   const hits=s.match(/\b\d{3}\b/g)??[]
   if(!hits.length)return s
   const active=hits.filter(k=>ids.has('TC-'+k))
-  if(!active.length)return 'Other suite: '+s.replace(/\b(\d{3})\b/g,(_,k)=>(+k<200?'manual ':'main ')+k)
-  return s.replace(/\b(\d{3})\b/g,(_,k)=>active.includes(k)?'TC-'+k:(+k<200?'manual ':'main ')+k)
+  if(!active.length)return 'Other suite: '+s.replace(/\b(\d{3})\b/g,(_,k)=>((+k<200||k==='208')?'manual ':'main ')+k)
+  return s.replace(/\b(\d{3})\b/g,(_,k)=>active.includes(k)?'TC-'+k:((+k<200||k==='208')?'manual ':'main ')+k)
  }
  const grid=(name:string,items:string[][])=>['### '+name,'','| '+items[0].join(' | ')+' |','|'+items[0].map(()=>'---|').join(''),...items.slice(1).map(r=>'| '+[r[0],...r.slice(1).map(cell)].join(' | ')+' |')].join('\n')
  const index:string[]=[]
@@ -95,7 +95,7 @@ export function scope(text:string,rows:Row[],mode:string){
  const edgeLines:string[]=[],routed:string[]=[]
  for(const [i,f] of flows.entries()){
   const label='[DS: flow arrow '+f.arrow+' '+f.url+'] '+f.edge+'. '+f.expected+'.'
-  const owner=+clean(f.tc)<200?'manual':'main'
+  const owner=(+clean(f.tc)<200||f.tc==='TC-208')?'manual':'main'
   if(!ids.has(f.tc)||retest&&f.node==='12718-82471'){
    index.push('- R-'+(501+i)+' '+label)
    routed.push(label+' See '+owner+' '+f.tc+'.')

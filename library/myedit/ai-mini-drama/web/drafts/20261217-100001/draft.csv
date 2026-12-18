@@ -45,35 +45,36 @@ TC-201,Entry and availability,"1. Start URL: https://demo.myedit.online/en/home
 24. [J4] Demo only for now: preview and production redirect to Video Editor (KC derived-ai-mini-drama-shell-and-outline.md)
 25. [J4] Preserve the visible result for the listed Claims before continuing.
 26. [J14] On the authorized Demo Agent page type “I want to make a mini drama about two friends”.
-27. [J14] Capture the visible request, Send control and the disclosed request quote, and establish the same-account Demo ledger baseline.
-28. [J14] If cost or authorization for one request cannot be established, record TC003-E1 and TC003-E2 blocked and skip the submission and CTA steps.
-29. [J5] With the prior quote and authorization established, send at most the one prepared Agent request.
-30. [J5] Wait for the response and capture its text and Open AI Mini Drama CTA before navigation.
-31. [J5] Once the ledger has settled, preserve any corresponding debit separately from Mini Drama generation.
-32. [J6] Click the captured Open AI Mini Drama CTA.
-33. [J6] Capture the settled route and tab title, the prompt value and the visible default Video Settings without changing them.
-34. [J7] Use an eligible disposable Step 1 QA project verified by its Title and project identifier, such as Dawn Key if it is still present and unoccupied.
-35. [J7] If unavailable and the operation has a verified zero quote, prepare one free 60s Outline with “A tired office worker and a street cat become friends on rainy nights.”
-36. [J7] Wait for the Outline to settle without continuing to Step 2.
-37. [J7] Record the project identity and capture all four stage labels and the current-step highlight.
-38. [J15] In the authenticated Launcher, open the top Video Tools menu and, if present, its Editor section.
-39. [J15] Capture the visible Mini Drama entry name, icon and NEW state.
-40. [J8] Follow the authenticated Launcher menu entry.
-41. [J8] Capture the actual settled route, full browser tab title and visible Mini Drama Landing or unexpected destination.
-42. [J9] Open Demo Pricing and Compare Plans
-43. [J9] Scroll through the full Video Tools section.
-44. [J9] Capture the heading and the full list in overlapping screenshots.","[J10 A1–A3, J1 A4–A5, J11 A6–A8] [ME-MINIDRAMA-TC001-E1] [TC-001] The AI Mini Drama room opens on its Landing page
+27. [J14] Capture the visible request, and Send control.
+28. [J14] Establish the same-account Demo ledger baseline.
+29. [J14] If authorization for one request cannot be established, record TC003-E1 and TC003-E2 blocked and skip the submission and CTA steps.
+30. [J5] With authorization established, send at most the one prepared Agent request.
+31. [J5] Wait for the response and capture its text and Open AI Mini Drama CTA before navigation.
+32. [J5] Once the ledger has settled, preserve any corresponding debit separately from Mini Drama generation.
+33. [J6] Click the captured Open AI Mini Drama CTA.
+34. [J6] Capture the settled route and tab title, the prompt value and the visible default Video Settings without changing them.
+35. [J7] Use an eligible disposable Step 1 QA project verified by its Title and project identifier, such as Dawn Key if it is still present and unoccupied.
+36. [J7] If unavailable and the operation has a verified zero quote, prepare one free 60s Outline with “A tired office worker and a street cat become friends on rainy nights.”
+37. [J7] Wait for the Outline to settle without continuing to Step 2.
+38. [J7] Record the project identity and capture all four stage labels and the current-step highlight.
+39. [J15] In the authenticated Launcher, open the top Video Tools menu and, if present, its Editor section.
+40. [J15] Capture the visible Mini Drama entry name, icon and NEW state.
+41. [J8] Follow the authenticated Launcher menu entry.
+42. [J8] Capture the actual settled route, full browser tab title and visible Mini Drama Landing or unexpected destination.
+43. [J9] Open Demo Pricing and Compare Plans
+44. [J9] Scroll through the full Video Tools section.
+45. [J9] Capture the heading and the full list in overlapping screenshots.","[J10 A1–A3, J1 A4–A5, J11 A6–A8] [ME-MINIDRAMA-TC001-E1] [TC-001] The AI Mini Drama room opens on its Landing page
 [J10 A1–A3, J1 A4–A5, J11 A6–A8] [ME-MINIDRAMA-TC001-E2] [TC-001] The prompt box and 「Select a Template」 show
 [J10 A1–A3, J1 A4–A5, J11 A6–A8] [ME-MINIDRAMA-TC001-E3] [TC-001] The browser tab title names AI Mini Drama
 [J12 A9–A11, J2 A13–A15] [ME-MINIDRAMA-TC002-E1] [TC-002] Step 2: the card sits after AI Video Storytelling and carries 「NEW」
 [J12 A9–A11, J13 A12, J2 A13–A15, J3 A16–A18] [ME-MINIDRAMA-TC002-E2] [TC-002] Step 3: the AI Mini Drama room opens in the same tab
 [J4 A19–A25] [ME-MINIDRAMA-TC002-E3] [TC-002] Step 5: AI Mini Drama is listed in the loaded Demo Compare All Plans section
-[J14 A26–A28, J5 A29–A31] [ME-MINIDRAMA-TC003-E1] [TC-003] Step 2: the Agent replies 「To access more controls for generating drama videos, continue in AI Mini Drama.」 with the CTA 「Open AI Mini Drama」
-[J6 A32–A33] [ME-MINIDRAMA-TC003-E2] [TC-003] Step 3: the AI Mini Drama room opens in its empty state (empty prompt, default settings)
-[J7 A34–A37] [ME-MINIDRAMA-TC005-E1] [TC-005] It shows Story Outline → Characters & Scenes → Storyboard → Video Production
-[J7 A34–A37] [ME-MINIDRAMA-TC005-E2] [TC-005] Story Outline is the current step
-[J15 A38–A39, J8 A40–A41] [ME-MINIDRAMA-TC172-E1] The Launcher top Video Tools menu opens the AI Mini Drama editor.
-[J9 A42–A44] [ME-MINIDRAMA-TC173-E1] Pricing Compare All Plans lists AI Mini Drama under Video Tools.",P1,"R-301, R-001, R-005, R-002, R-210, R-004, R-006, R-501","TC-ME-MINIDRAMA-01-ENTRY-AND-AVAILABILITY (S1). Follow the listed order. A = action line, J = original checkpoint. Collect evidence across all listed checkpoints. Step numbers inside quotes or original TC text are local, never global.
+[J14 A26–A29, J5 A30–A32] [ME-MINIDRAMA-TC003-E1] [TC-003] Step 2: the Agent replies 「To access more controls for generating drama videos, continue in AI Mini Drama.」 with the CTA 「Open AI Mini Drama」
+[J6 A33–A34] [ME-MINIDRAMA-TC003-E2] [TC-003] Step 3: the AI Mini Drama room opens in its empty state (empty prompt, default settings)
+[J7 A35–A38] [ME-MINIDRAMA-TC005-E1] [TC-005] It shows Story Outline → Characters & Scenes → Storyboard → Video Production
+[J7 A35–A38] [ME-MINIDRAMA-TC005-E2] [TC-005] Story Outline is the current step
+[J15 A39–A40, J8 A41–A42] [ME-MINIDRAMA-TC172-E1] The Launcher top Video Tools menu opens the AI Mini Drama editor.
+[J9 A43–A45] [ME-MINIDRAMA-TC173-E1] Pricing Compare All Plans lists AI Mini Drama under Video Tools.",P1,"R-301, R-001, R-005, R-002, R-210, R-004, R-006, R-501","TC-ME-MINIDRAMA-01-ENTRY-AND-AVAILABILITY (S1). Follow the listed order. A = action line, J = original checkpoint. Collect evidence across all listed checkpoints. Step numbers inside quotes or original TC text are local, never global.
 J10 A1–A3 — Preserve the public Home Video Tools menu before opening Mini Drama
 J1 A4–A5 — Verify the public Home menu destination
 J11 A6–A8 — Inspect Video Tools from the Mini Drama editing room
@@ -82,13 +83,13 @@ J13 A12 — Verify the public Home card destination
 J2 A13–A15 — Inspect the authenticated Launcher AI Video tool card
 J3 A16–A18 — Verify the authenticated Launcher card destination
 J4 A19–A25 — Casebook TC-002 (P2, Entry and availability): R-002 The AI Video page (Video Tools) shows an 「AI Mini Drama」 card after AI Video Storytelling with a 「NEW」 tag; on a computer it opens the room in the same tab. (also R-210) — checkpoint after action 5
-J14 A26–A28 — Preserve the Agent request and its disclosed cost before sending
-J5 A29–A31 — Observe the Mini Drama response and CTA after one authorized Agent request
-J6 A32–A33 — Observe the destination of the Agent CTA
-J7 A34–A37 — Verify the four-step indicator on a verified Step 1 project
-J15 A38–A39 — Preserve the authenticated Launcher top Video Tools menu
-J8 A40–A41 — Verify the Launcher menu destination independently of the card destination
-J9 A42–A44 — Pricing Compare All Plans lists AI Mini Drama under Video Tools.
+J14 A26–A29 — Preserve the Agent request and ledger baseline before sending
+J5 A30–A32 — Observe the Mini Drama response and CTA after one authorized Agent request
+J6 A33–A34 — Observe the destination of the Agent CTA
+J7 A35–A38 — Verify the four-step indicator on a verified Step 1 project
+J15 A39–A40 — Preserve the authenticated Launcher top Video Tools menu
+J8 A41–A42 — Verify the Launcher menu destination independently of the card destination
+J9 A43–A45 — Pricing Compare All Plans lists AI Mini Drama under Video Tools.
 Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-001, TC-002, TC-003, TC-005 (Section 「Entry and availability」), in this order.",new,Import main suite from Casebook
 TC-242,Entry and availability,"1. Start URL: https://demo.myedit.online/en/video-editor/ai-drama-generator/edit
 2. Environment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise
@@ -664,120 +665,6 @@ J13 A59–A60 — Casebook TC-040 (P1, Continue to Characters & Scenes): R-048 A
 J14 A61–A67 — Casebook TC-041: record the baseline that the row's ""unchanged"" checks compare against, before its first action.
 J15 A68–A70 — Casebook TC-041 (P2, Continue to Characters & Scenes): R-048 An outline needing a different supported duration is blocked with 「Adjust Your Outline」 / 「Your story needs about [60] seconds, but you selected [30] seconds. You can change the duration to [60] seconds or try shortening your outline.」 / Change to [60] seconds · Revise Outline; the outline is unchanged. — checkpoint after action 2
 Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-037, TC-038, TC-039, TC-157, TC-040, TC-041 (Section 「Continue to Characters & Scenes」), in this order.",new,2026-12-17 PM revision
-TC-208,Continue to Characters & Scenes,"1. Start URL: https://demo.myedit.online/en/video-editor/ai-drama-generator/edit
-2. Environment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise
-3. read the build from version.json at the start.
-4. Account: casebook web-account `jackcy` = JackCY_Lee@cyberlink.com, signed in on demo.myedit.online (MyEdit cloud 88.57 / 100 GB, no plan name shown, 2026-11-27).
-5. Verify the active Chrome profile is signed in as this address and has enough credits for the Test Case before the run.
-6. Credits: no row of this Test Case may confirm a paid generation.
-7. Order: TC-147 ticks Don't show again on the almost-full dialog before TC-167.
-8. Generate Video, Generate Video In New Project and Regenerate All Videos are full video generations (many credits): run each once per round and reuse their projects for the later rows.
-9. TC-045 and TC-158 require separate authorized one-attempt Demo fixtures for a system failure on Continue to Characters & Scenes and on Change to 60 seconds, respectively.
-10. With no eligible fixture, record only the affected branch blocked and continue independent checks.
-11. AI Mini Drama is on demo only (preview and production redirect to Video Editor).
-12. Sequential only: the rows edit account-scoped projects, uploads or credits.","1. [J9] Use a fresh disposable Demo Landing.
-2. [J9] Select 90s and record the visible setting.
-3. [J9] Submit one Outline request only after verifying the operation is free
-4. [J9] Bind the new editable Story Outline to its recorded project identity.
-5. [J9] Replace the Outline with this exact story while preserving a valid Title: Ann discovers flood water rising inside a subway tunnel and calls Ben.
-6. [J9] Ben reaches the closed control room but finds the public alarm unpowered.
-7. [J9] Cara radios Dan to open the maintenance gate while she clears a blocked exit.
-8. [J9] Dan reaches the gate and discovers a broken hand crank.
-9. [J9] Eve ferries a spare crank across the flooded loading bay.
-10. [J9] Ann climbs to the signal room to find the tunnel map.
-11. [J9] Ben delivers the alarm battery to Cara at the emergency station.
-12. [J9] Cara restores the alarm but discovers a second exit is under water.
-13. [J9] Dan fits the crank and slowly raises the maintenance gate.
-14. [J9] Eve follows a service walkway to inspect the far side.
-15. [J9] Ann descends to direct traffic toward the opened gate.
-16. [J9] Ben goes to the pump room and shuts off a ruptured pipe.
-17. [J9] Cara reconnects the emergency radio on an upper platform.
-18. [J9] Dan goes back through the tunnel to recover the missing route marker.
-19. [J9] Eve uses that marker to mark a safe stairway at the far end.
-20. [J9] Ann and Ben reach the stairway and realize the last landing is blocked.
-21. [J9] Cara unlocks a side door that leads into a dry service chamber.
-22. [J9] Dan checks the service chamber and signals the others to cross.
-23. [J9] Eve guides the group upstairs as the gate drops behind them.
-24. [J9] All five reach the outside plaza and confirm their team has escaped.
-25. [J9] Capture the complete edited Outline and the visible Continue to Characters & Scenes control.
-26. [J1] Click Continue to Characters & Scenes once.
-27. [J1] Preserve the returned dialog, full copy, all controls and whether any duration choice is offered before dismissal.
-28. [J1] If this sample triggers a different semantic validation or does not exercise the overlength branch, record that outcome without inferring whether the overlength dialog works.
-29. [J10] If the previously captured overlength dialog is open, dismiss it after preserving it.
-30. [J10] In a separate fresh disposable Demo Landing select 30s, preserve the setting, and submit one free Outline request only after verifying its zero quote.
-31. [J10] On the created project replace Outline with “Anna smiles at the sea.” while preserving a valid Title.
-32. [J10] Capture the complete edited Outline and visible Continue to Characters & Scenes control.
-33. [J2] Click Continue once and capture the returned dialog and all visible choices before dismissal.
-34. [J2] If the engine does not exercise the underlength branch, preserve the actual outcome and record the intended validation condition as unexercised.
-35. [J3] Dismiss the previously captured duration warning if it is still open.
-36. [J3] Use a disposable editable Story Outline with valid Title.
-37. [J3] Enter “Rain falls on an empty city all night.
-38. [J3] The streets shine.
-39. [J3] Morning comes.” and capture the exact input, Step 1 indicator and Continue control before clicking it.
-40. [J4] Click Continue once.
-41. [J4] Keep the returned dialog open and capture its title, message and Got it.
-42. [J4] Preserve any competing validation branch as observed.
-43. [J11] Dismiss the captured No Characters Found dialog by choosing Got it.
-44. [J11] Preserve the Story Outline screen, active step and exact visible Outline and compare them with the no-character baseline.
-45. [J12] Use the authorized one-attempt Demo fixture that causes a system failure for Continue to Characters & Scenes, with an otherwise valid editable Story Outline.
-46. [J12] Preserve the Step 1 screen and available Continue control.
-47. [J12] If the fixture is unavailable, record TC045-E1 and TC045-E2 blocked and proceed to independent checks.
-48. [J5] With the verified eligible failure fixture active, click Continue to Characters & Scenes once.
-49. [J5] Preserve the full Something went wrong dialog and Got it before dismissal.
-50. [J13] Choose Got it in the previously captured Continue error.
-51. [J13] Preserve the Story Outline and active Step 1 indicator.
-52. [J13] Release the single-attempt fixture before moving to another journey branch.
-53. [J14] Use a dedicated editable Demo project for the authorized Change to 60 seconds failure fixture.
-54. [J14] Establish the 30s selection on Landing and use the known fixture whose validated Outline needs 60s.
-55. [J14] Click Continue and preserve the duration suggestion and visible Change to 60 seconds control before following it.
-56. [J14] If that specific failure fixture or suggestion is unavailable, record TC158-E1 and TC158-E2 blocked.
-57. [J6] With the dedicated one-attempt failure fixture active, choose Change to 60 seconds exactly once.
-58. [J6] Capture the entire returned Something went wrong dialog including Got it before dismissing it.
-59. [J15] Choose Got it in the previously captured duration error.
-60. [J15] Preserve active Step 1
-61. [J15] Use the visible Continue action again without changing or resubmitting a duration choice.
-62. [J15] Preserve the repeated suggestion showing the selected duration is still 30 seconds.
-63. [J15] Release the fixture when ending this branch.
-64. [J16] Start in a fresh eligible editable Demo Story Outline with a valid Title and Outline that permits Continue.
-65. [J16] Preserve the named project identity, Step 1, Continue and the application Logo before starting the free Characters and Scenes transition.
-66. [J17] Click Continue once and capture the visibly active Characters and Scenes progress, the application Logo and active stage before trying to leave.
-67. [J7] While the previously captured Characters and Scenes progress is visibly active, click the application Logo.
-68. [J7] Preserve the resulting dialog’s exact title, text, and Cancel and Leave before choosing an action.
-69. [J7] If progress ended before the logo action, the in-progress branch was not exercised.
-70. [J8] Choose Leave from the recorded in-progress dialog.
-71. [J8] Use authenticated My Projects and find the same project by its bound identity.
-72. [J8] Reopen it and record its route, project identity and Characters and Scenes once settled.
-73. [J8] Do not resubmit generation.
-74. [J8] If the case reaches some other state, preserve that actual state rather than inferring that work continued in the background.","[J9 A1–A25, J1 A26–A28] [ME-MINIDRAMA-TC042-E1] [TC-042] 「Adjust Your Outline」 / 「Your story is too long. The longest drama is 90 seconds, so try shortening your outline.」 / Got it shows
-[J9 A1–A25, J1 A26–A28] [ME-MINIDRAMA-TC042-E2] [TC-042] No duration option is offered
-[J10 A29–A32, J2 A33–A34] [ME-MINIDRAMA-TC043-E1] [TC-043] 「Adjust Your Outline」 / 「Your story is too short. The shortest drama is 30 seconds, so try adding more to your outline.」 / Got it shows
-[J10 A29–A32, J2 A33–A34] [ME-MINIDRAMA-TC043-E2] [TC-043] No duration option is offered
-[J3 A35–A39, J4 A40–A42] [ME-MINIDRAMA-TC044-E1] [TC-044] 「No Characters Found」 / 「We couldn't find any characters in your outline. Please add at least one character and try again.」 / Got it shows
-[J3 A35–A39, J11 A43–A44] [ME-MINIDRAMA-TC044-E2] [TC-044] Story Outline stays with the outline unchanged
-[J12 A45–A47, J5 A48–A49] [ME-MINIDRAMA-TC045-E1] [TC-045] Step 2: 「Something went wrong」 / 「Please try again.」 / Got it shows
-[J12 A45–A47, J13 A50–A52] [ME-MINIDRAMA-TC045-E2] [TC-045] Step 3: Story Outline stays (step indicator still Step 1)
-[J14 A53–A56, J6 A57–A58] [ME-MINIDRAMA-TC158-E1] [TC-158] Step 3: 「Something went wrong」 / 「Please try again.」 / Got it shows
-[J14 A53–A56, J15 A59–A63] [ME-MINIDRAMA-TC158-E2] [TC-158] Step 4: Story Outline stays and the duration is still 30s
-[J16 A64–A65, J17 A66, J7 A67–A69] [ME-MINIDRAMA-TC046-E1] [TC-046] Step 2: 「Do you want to leave the room?」 / 「Your characters and scenes are still being created. You can come back to this project from My Projects.」 / Cancel · Leave
-[J16 A64–A65, J8 A70–A74] [ME-MINIDRAMA-TC046-E2] [TC-046] Step 4: the project opens with its characters and scenes",P2,"R-308, R-047, R-050, R-051, R-053, R-054, R-196","TC-ME-MINIDRAMA-08-CONTINUE-TO-CHARACTERS-AND-SCENES-2 (S2). Follow the listed order. A = action line, J = original checkpoint. Collect evidence across all listed checkpoints. Step numbers inside quotes or original TC text are local, never global.
-J9 A1–A25 — Preserve the 90-second setting and the longer validation input
-J1 A26–A28 — Observe the result for the 90-second overlength validation branch
-J10 A29–A32 — Preserve the 30-second setting and short validation input
-J2 A33–A34 — Observe the result for the 30-second underlength validation branch
-J3 A35–A39 — Preserve the exact no-character Outline and starting screen
-J4 A40–A42 — Observe the no-character validation dialog
-J11 A43–A44 — Compare the Outline after dismissing the no-character warning
-J12 A45–A47 — Preserve the eligible Continue fixture before the forced failure branch
-J5 A48–A49 — Observe the system error before dismissing it
-J13 A50–A52 — Verify the app remains at Step 1 after dismissing the system error
-J14 A53–A56 — Preserve the valid 30-second Outline duration-change action
-J6 A57–A58 — Observe the duration-change system error while it is open
-J15 A59–A63 — Verify failed duration change preserved the 30-second setting
-J16 A64–A65 — Bind the disposable Story Outline and its Continue control
-J17 A66 — Capture the active Characters and Scenes progress before attempting to leave
-J7 A67–A69 — Observe the leave dialog during Characters and Scenes generation
-J8 A70–A74 — Verify the same project can be reopened after choosing Leave
-Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-042, TC-043, TC-044, TC-045, TC-158, TC-046 (Section 「Continue to Characters & Scenes」), in this order.",new,Import main suite from Casebook
 TC-209,Characters,"1. Start URL: https://demo.myedit.online/en/video-editor/ai-drama-generator/edit
 2. Environment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise
 3. read the build from version.json at the start.
@@ -2148,33 +2035,6 @@ J3 A36–A38 — Reopen the bound Characters & Scenes project and compare
 J8 A39–A49 — Preserve the automatic save and content baseline in Video Production
 J4 A50–A52 — Reopen the bound Video Production project and compare
 Source: casebook myedit/ai-mini-drama web, draft 20261130-112252 (not approved yet); rows TC-135 (Section 「Saving and leaving」), in this order.",new,Import main suite from Casebook
-TC-241,Storyboard partial failure and reopen,"1. Start URL: https://demo.myedit.online/en/video-editor/ai-drama-generator/edit
-2. Use the default MyEdit Demo account and registered casebook Chrome profile.
-3. Require an existing, unoccupied, same-account saved Storyboard with a visible partial-generation failure banner and Story Preview refresh error, identifiable saved scenes, and a selected version.
-4. Candidate: Lost Bell (20261201-4), historically observed in Demo build MyEdit-5.12.0-11302255.
-5. Verify project identity and both visible conditions on the current build before starting.
-6. If unavailable, use an existing equivalent with the same starting conditions or record the case blocked.
-7. No generation, Retry, editing, or new failure is needed.","1. [J1] Open the eligible saved fixture and verify its project ID, current URL, step, saved scene cards and selected version.
-2. [J1] Preserve the partial-failure banner and Story Preview refresh error.
-3. [J1] If the known fixture cannot establish this baseline, record blocked and stop.
-4. [J1] Do not treat an existing 404, a project-open conflict or a successful Storyboard with no qualifying failure as a baseline.
-5. [J1] If the historical candidate cannot be bound, try only an existing equivalent that matches both visible failure signals.
-6. [J1] Otherwise stop before reload or reopening.
-7. [J2] Reload the same tab once.
-8. [J2] Wait for its destination to settle.
-9. [J2] Preserve the final URL and project ID, Storyboard step, saved scenes and version, or any visible 404 or other error.
-10. [J2] Compare against J1 and finish the checkpoint before leaving.
-11. [J2] If the qualifying J1 baseline was established, do not repeat reload after an observed failure.
-12. [J2] Preserve the first settled response for this branch.
-13. [J3] Close the fixture tab or navigate it away before reopening so there is no duplicate editor.
-14. [J3] In My Projects > AI Mini Drama locate the same saved card by identity, open it, and wait for the destination to settle.
-15. [J3] Preserve the final URL, project ID, Storyboard step and saved scenes/version, or any visible 404 or project-open notice.
-16. [J3] Compare against J1.
-17. [J3] The My Projects reopening branch may run independently after J2 if the original project ID and saved baseline remain established and its card can still be identified.","[J1 A1–A6, J2 A7–A12] [ME-MINIDRAMA-TC176-E1] Reloading a saved Storyboard with a partial generation failure returns to the same project on Storyboard with its previously saved scenes and selected version.
-[J1 A1–A6, J3 A13–A17] [ME-MINIDRAMA-TC176-E2] Opening the same saved partial-failure project from My Projects returns to Storyboard with its previously saved scenes and selected version.",P2,R-341,"TC-ME-MINIDRAMA-41-STORYBOARD-PARTIAL-FAILURE-REOPEN (S2). Follow the listed order. A = action line, J = original checkpoint. Collect evidence across all listed checkpoints. Step numbers inside quotes or original TC text are local, never global.
-J1 A1–A6 — Bind the saved partial-failure Storyboard and its baseline.
-J2 A7–A12 — Reload the bound Storyboard and preserve its settled destination.
-J3 A13–A17 — Independently reopen the same project from My Projects.",new,Import main suite from Casebook
 TC-231,My Projects,"1. Start URL: https://demo.myedit.online/en/cloud/project/ai-mini-drama
 2. Environment: MyEdit demo https://demo.myedit.online, English (en), desktop Chrome 1440 × 900 on Windows unless a row says otherwise
 3. read the build from version.json at the start.
@@ -2602,12 +2462,6 @@ TC-308,Project naming — Independent edits,"1. Use the registered MyEdit Demo a
 Step 2: Its name still equals the recorded project name
 Step 3: The same card is named B
 Step 4: The project name is B and the saved Title is still A",P1,R-403,"G3 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13149 For temporary date, generated Title and collisions also run manual TC-023 and TC-024.",new,2026-12-17 PM and Design coverage review
-TC-309,Project naming — Temporary date collision,"1. Use the registered MyEdit Demo account in English Chrome.
-2. Use an authorized disposable account with the current creation-date name and its -1 variant already occupied, -2 unused and no concurrent creation.","1. Send a valid story from Landing and record the project identity before generation finishes.
-2. Compare the completed unedited Title and top-bar name to the existing names.
-3. Find the same ID in My Projects.","Step 1: The temporary name is YYYYMMDD-2 using the creation date
-Step 2: The temporary name is replaced by the Title with a numeric suffix only for a Title collision
-Step 3: The card matches the final top-bar name",P1,R-403,"G3 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13149 An unobserved temporary state is blocked, never inferred. Do not alter existing projects.",new,2026-12-17 PM and Design coverage review
 TC-310,Leaving and unsaved changes — Uncommitted edits,"1. Use the registered MyEdit Demo account in English Chrome.
 2. Use independent disposable fixtures for unsaved Outline Title or Outline text before Continue, and unconfirmed Storyboard or Video Production Edit changes.
 3. Use only existing authorized jobs.
@@ -2621,7 +2475,7 @@ Step 3: Navigation proceeds without an implicit confirmation of pending edits
 Step 4: The browser shows its native exit warning on both paths
 Step 5: The original tab and project remain open",P1,R-404,"G4 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15968-18448 Separate verdicts per variant. Preserve dedicated messages for Outline creation, Continue, Storyboard, video and batch generation. A completed job cannot prove the active case.",new,2026-12-17 PM and Design coverage review
 TC-311,Leaving and unsaved changes — Active jobs,"1. Use the registered MyEdit Demo account in English Chrome.
-2. Use independent disposable fixtures for active jobs in these separate states: Outline creation, Continue to Characters & Scenes, first Storyboard, Regenerate Storyboard, Storyboard Retry, first video, Regenerate All Videos, Video Production Retry, Edit popup Regenerate photo, Regenerate video, Edit with AI, Refine with AI, popup Retry, Create Character and Create Scene.
+2. Use independent disposable fixtures for active jobs in these separate states: Outline creation, Continue to Characters & Scenes, first Storyboard, Regenerate Storyboard, first video, Regenerate All Videos, Edit popup Regenerate photo, Regenerate video, Edit with AI, Refine with AI, Create Character and Create Scene.
 3. Use only existing authorized jobs.
 4. Repeat each supported exit on a fresh branch.","1. Click the Logo and repeat independently with a top navigation exit while the condition still holds.
 2. Choose Cancel and compare project identity and current edits or job.
@@ -2645,33 +2499,11 @@ TC-314,Loading projects — Active generation,"1. Use the registered MyEdit Demo
 2. Record loading from My Projects for an existing authorized in-progress project with a known latest generated stage.","1. Open the card and capture the loading interval frame by frame.
 2. Observe the first stable state after loading.","Step 1: Only the icon and 「Loading Project...」 appear during loading without a progress bar
 Step 2: The existing generation progress resumes directly with no duplicate job",P1,R-406,G6 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12484-6196 Block if the transient interval cannot be observed.,new,2026-12-17 PM and Design coverage review
-TC-315,Preview and thumbnail fit — Story Preview,"1. Use the registered MyEdit Demo account in English Chrome.
-2. Use saved samples at 16:9, 864×496, 1:1, 9:16 and just inside, at and outside both ±10% boundaries.
-3. Record intrinsic dimensions and the visible content bounds.","1. Inspect Story Preview with relative width/height difference from 16:9 no greater than 10%.
-2. Compare samples outside the tolerance at the same viewport.","Step 1: The frame follows the media aspect ratio without gray padding
-Step 2: The preview keeps a 16:9 frame with gray padding around the fitted media",P2,R-407,G7 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12758-82995 Compare |(width/height)/(16/9) − 1| to 0.10. Use actual media dimensions.,new,2026-12-17 PM and Design coverage review
-TC-316,Preview and thumbnail fit — Video Production,"1. Use the registered MyEdit Demo account in English Chrome.
-2. Use saved samples at 16:9, 864×496, 1:1, 9:16 and just inside, at and outside both ±10% boundaries.
-3. Record intrinsic dimensions and the visible content bounds.","1. Inspect Video Production with relative width/height difference from 16:9 no greater than 10%.
-2. Compare samples outside the tolerance at the same viewport.","Step 1: The frame follows the media aspect ratio without gray padding
-Step 2: The preview keeps a 16:9 frame with gray padding around the fitted media",P2,R-407,G7 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12758-82995 Compare |(width/height)/(16/9) − 1| to 0.10. Use actual media dimensions.,new,2026-12-17 PM and Design coverage review
 TC-317,Preview and thumbnail fit — My Projects thumbnail,"1. Use the registered MyEdit Demo account in English Chrome.
 2. Use saved samples at 16:9, 864×496, 1:1, 9:16 and just inside, at and outside both ±10% boundaries.
 3. Record intrinsic dimensions and the visible content bounds.","1. Inspect My Projects thumbnail with relative width/height difference from 16:9 no greater than 10%.
 2. Compare samples outside the tolerance at the same viewport.","Step 1: The image fills the card using cover without side strips
 Step 2: Contain shows the complete thumbnail without cropping",P2,R-407,G7 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12758-82995 Compare |(width/height)/(16/9) − 1| to 0.10. Use actual media dimensions.,new,2026-12-17 PM and Design coverage review
-TC-318,Subtitle position — Story Preview,"1. Use the registered MyEdit Demo account in English Chrome.
-2. Use completed 16:9, 1:1 and 9:16 samples with visible single-line and two-line cues in Story Preview.","1. Measure the last subtitle line bottom gap relative to the displayed video height for landscape and square.
-2. Measure portrait using the same method, excluding padding.
-3. Compare one and two lines at each aspect ratio.","Step 1: Both ratios place the bottom at approximately 7% of video height above the bottom edge
-Step 2: The gap is approximately 18% of video height
-Step 3: The lower anchor remains steady and the second line extends upward",P2,R-408,G8 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15974-13580 Record measured percentages. No invented pixel threshold.,new,2026-12-17 PM and Design coverage review
-TC-319,Subtitle position — Video Production,"1. Use the registered MyEdit Demo account in English Chrome.
-2. Use completed 16:9, 1:1 and 9:16 samples with visible single-line and two-line cues in Video Production.","1. Measure the last subtitle line bottom gap relative to the displayed video height for landscape and square.
-2. Measure portrait using the same method, excluding padding.
-3. Compare one and two lines at each aspect ratio.","Step 1: Both ratios place the bottom at approximately 7% of video height above the bottom edge
-Step 2: The gap is approximately 18% of video height
-Step 3: The lower anchor remains steady and the second line extends upward",P2,R-408,G8 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15974-13580 Record measured percentages. No invented pixel threshold.,new,2026-12-17 PM and Design coverage review
 TC-320,Launcher and Agent — Agent and Launcher,"1. Use the registered MyEdit Demo account in English Chrome.
 2. Start on Launcher away from Home and use an existing Agent reply offering Open AI Mini Drama.","1. Activate the Launcher MyEdit logo and capture the click.
 2. Hover Open AI Mini Drama in the Agent reply.
@@ -2688,12 +2520,6 @@ TC-322,Character and scene controls — Scene assignment,"1. Use the registered 
 2. Use a disposable editable project with an initially unassigned scene and two available presets.","1. Assign a preset and inspect the card and selection controls.
 2. Change to the second preset.","Step 1: There is no action to clear the assignment back to automatic generation
 Step 2: The new selection replaces the first without returning to the empty state",P2,R-410,"G10 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12601-285921 PM 5-1, node 12601:285921.",new,2026-12-17 PM and Design coverage review
-TC-323,Storyboard controls — Storyboard and Edit with AI,"1. Use the registered MyEdit Demo account in English Chrome.
-2. Use a completed Storyboard with total card duration different from the original requested length and an editable scene.","1. Inspect the Storyboard page actions.
-2. Compare the total with the requested length.
-3. Open Edit with AI and inspect the hint without submitting.","Step 1: Export is absent at this stage
-Step 2: There is no added duration mismatch warning
-Step 3: 「At least N credits per request」 uses a numeric N and secondary text inside the lower left of the input without a credit icon",P2,R-412,G12 https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12640-18049,new,2026-12-17 PM and Design coverage review
 TC-324,Prompt height — 100% display scale,"1. Use the registered MyEdit Demo account in English Chrome.
 2. Use a blank Landing at 100% display scale and 100% browser zoom.
 3. Keep all input below 1000 characters.","1. Enter four lines with Shift+Enter and record the input height.

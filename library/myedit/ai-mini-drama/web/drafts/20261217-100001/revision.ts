@@ -45,8 +45,11 @@ export const topics=[
  'Per-scene reference limits','Video Settings parity','Project naming','Leaving and unsaved changes','Open in Editor tabs','Loading projects','Preview and thumbnail fit','Subtitle position','Launcher and Agent','Character and scene controls','Regeneration quotes','Storyboard controls','Prompt height','Prompt width and motion','Video Production RWD']
 const nodes=['16045-11','15805-13422','15788-13149','15968-18448','12437-78011','12484-6196','12758-82995','15974-13580','12948-135553','14937-11355','12758-82997','12640-18049','64-1808','64-1805','1078-274379']
 export const link=(g:number)=>'https://www.figma.com/design/'+(g>=13?'JdDBWYNbd6qE4zGqzaEgel/Mini-Drama':'4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama')+'?node-id='+nodes[g-1]
+const retired=new Set([309,315,316,318,319,323])
+const activeIds=Array.from({length:29},(_,i)=>301+i).filter(id=>!retired.has(id))
 function add(g:number,title:string,pre:string,steps:Pair[],note=''){
- const ID='TC-'+(301+extra.length)
+ // Keep historical IDs stable when cases are retired.
+ const ID='TC-'+activeIds[extra.length]
  extra.push({ID,Section:topics[g-1]+' — '+title,Precondition:'1. Use the registered MyEdit Demo account in English Chrome.\n2. '+pre.split(/(?<=\.) (?=[A-Z])/).map((x,i)=>i?'\n'+(i+2)+'. '+x:x).join(''),Action:steps.map(([a],i)=>(i+1)+'. '+a).join('\n'),'Expected Result':steps.map(([,e],i)=>'Step '+(i+1)+': '+e).join('\n'),Priority:g<=6?'P1':g>=13?'P3':'P2','Spec Ref':'R-'+(400+g),Notes:'G'+g+' '+(g===15&&title.startsWith('150')?link(g).replace('1096-264699','1096-264700'):g===10&&title==='Scene assignment'?link(g).replace('14937-11355','12601-285921'):link(g))+(note?' '+note:''),Change:'new','Change Reason':'2026-12-17 PM and Design coverage review'})
 }
 for(const [button,page] of [['Generate Video','Storyboard'],['Generate Video In New Project','Storyboard after Previous from Video Production'],['Regenerate video','Video Production / Edit Scene'],['Regenerate All Videos','Video Production']]){
@@ -75,14 +78,9 @@ add(3,'Independent edits','Use a disposable generated project with its original 
  ['Rename that project to B in My Projects.','The same card is named B'],
  ['Reopen the same project and return to Story Outline.','The project name is B and the saved Title is still A']
  ],'For temporary date, generated Title and collisions also run manual TC-023 and TC-024.')
-add(3,'Temporary date collision','Use an authorized disposable account with the current creation-date name and its -1 variant already occupied, -2 unused and no concurrent creation.',[
- ['Send a valid story from Landing and record the project identity before generation finishes.','The temporary name is YYYYMMDD-2 using the creation date'],
- ['Compare the completed unedited Title and top-bar name to the existing names.','The temporary name is replaced by the Title with a numeric suffix only for a Title collision'],
- ['Find the same ID in My Projects.','The card matches the final top-bar name']
- ],'An unobserved temporary state is blocked, never inferred. Do not alter existing projects.')
 for(const [state,body] of [
  ['unsaved Outline Title or Outline text before Continue, and unconfirmed Storyboard or Video Production Edit changes', "You have unsaved changes. If you leave now, they'll be lost."],
- ['active jobs in these separate states: Outline creation, Continue to Characters & Scenes, first Storyboard, Regenerate Storyboard, Storyboard Retry, first video, Regenerate All Videos, Video Production Retry, Edit popup Regenerate photo, Regenerate video, Edit with AI, Refine with AI, popup Retry, Create Character and Create Scene', 'Generation is still in progress. You can reopen this project from My Projects to continue.']
+ ['active jobs in these separate states: Outline creation, Continue to Characters & Scenes, first Storyboard, Regenerate Storyboard, first video, Regenerate All Videos, Edit popup Regenerate photo, Regenerate video, Edit with AI, Refine with AI, Create Character and Create Scene', 'Generation is still in progress. You can reopen this project from My Projects to continue.']
 ]){
  add(4,state.startsWith('unsaved')?'Uncommitted edits':'Active jobs','Use independent disposable fixtures for '+state+'. Use only existing authorized jobs. Repeat each supported exit on a fresh branch.',[
  ['Click the Logo and repeat independently with a top navigation exit while the condition still holds.','An in-app confirmation offers Cancel and Leave with 「'+body+'」 unless a dedicated generation message applies'],
@@ -100,18 +98,13 @@ for(const active of [false,true])add(6,active?'Active generation':'Saved project
  ['Open the card and capture the loading interval frame by frame.','Only the icon and 「Loading Project...」 appear during loading without a progress bar'],
  ['Observe the first stable state after loading.',''+(active?'The existing generation progress resumes directly with no duplicate job':'The latest generated stage is restored without a generation progress bar')]
  ],'Block if the transient interval cannot be observed.')
-for(const page of ['Story Preview','Video Production','My Projects thumbnail']){
+for(const page of ['My Projects thumbnail']){
  const card=page.includes('thumbnail')
  add(7,page,'Use saved samples at 16:9, 864×496, 1:1, 9:16 and just inside, at and outside both ±10% boundaries. Record intrinsic dimensions and the visible content bounds.',[
  ['Inspect '+page+' with relative width/height difference from 16:9 no greater than 10%.',card?'The image fills the card using cover without side strips':'The frame follows the media aspect ratio without gray padding'],
  ['Compare samples outside the tolerance at the same viewport.',card?'Contain shows the complete thumbnail without cropping':'The preview keeps a 16:9 frame with gray padding around the fitted media']
  ],'Compare |(width/height)/(16/9) − 1| to 0.10. Use actual media dimensions.')
 }
-for(const page of ['Story Preview','Video Production'])add(8,page,'Use completed 16:9, 1:1 and 9:16 samples with visible single-line and two-line cues in '+page+'.',[
- ['Measure the last subtitle line bottom gap relative to the displayed video height for landscape and square.','Both ratios place the bottom at approximately 7% of video height above the bottom edge'],
- ['Measure portrait using the same method, excluding padding.','The gap is approximately 18% of video height'],
- ['Compare one and two lines at each aspect ratio.','The lower anchor remains steady and the second line extends upward']
- ],'Record measured percentages. No invented pixel threshold.')
 add(9,'Agent and Launcher','Start on Launcher away from Home and use an existing Agent reply offering Open AI Mini Drama.',[
  ['Activate the Launcher MyEdit logo and capture the click.','It returns home without a ripple effect'],
  ['Hover Open AI Mini Drama in the Agent reply.','It is a button without a destination URL on hover'],
@@ -126,11 +119,6 @@ add(10,'Scene assignment','Use a disposable editable project with an initially u
  ['Assign a preset and inspect the card and selection controls.','There is no action to clear the assignment back to automatic generation'],
  ['Change to the second preset.','The new selection replaces the first without returning to the empty state']
  ],'PM 5-1, node 12601:285921.')
-add(12,'Storyboard and Edit with AI','Use a completed Storyboard with total card duration different from the original requested length and an editable scene.',[
- ['Inspect the Storyboard page actions.','Export is absent at this stage'],
- ['Compare the total with the requested length.','There is no added duration mismatch warning'],
- ['Open Edit with AI and inspect the hint without submitting.','「At least N credits per request」 uses a numeric N and secondary text inside the lower left of the input without a credit icon']
- ])
 for(const dpi of [100,125,150]){
  add(13,dpi+'% display scale','Use a blank Landing at '+dpi+'% display scale and 100% browser zoom. Keep all input below 1000 characters.',[
  ['Enter four lines with Shift+Enter and record the input height.','The initial height accommodates four lines'],

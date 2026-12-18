@@ -1,16 +1,16 @@
 ﻿Group,Topic,Rows,Source,AlsoSee
 G1,Per-scene reference limits,"TC-301, TC-302, TC-303, TC-304, TC-305",https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=16045-11,
 G2,Video Settings parity,"TC-306, TC-307, TC-204",https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15805-13422,
-G3,Project naming,"TC-308, TC-309, Manual TC-023, Manual TC-024",https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13149,
+G3,Project naming,"TC-308, Manual TC-023, Manual TC-024",https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15788-13149,
 G4,Leaving and unsaved changes,"TC-310, TC-311, TC-312",https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15968-18448,
 G5,Open in Editor tabs,"Full TC-226, Retest TC-226",https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12437-78011,
 G6,Loading projects,"TC-313, TC-314",https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12484-6196,
-G7,Preview and thumbnail fit,"TC-315, TC-316, TC-317",https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12758-82995,
-G8,Subtitle position,"TC-318, TC-319",https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15974-13580,
+G7,Preview and thumbnail fit,TC-317,https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12758-82995,
+G8,Subtitle position,Excluded: native two-line cues unavailable on Demo,https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=15974-13580,
 G9,Launcher and Agent,TC-320,https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12948-135553,
 G10,Character and scene controls,"TC-321, TC-322",https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=14937-11355,https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12601-285921
 G11,Regeneration quotes,"Manual TC-100, Manual TC-124",https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12758-82997,https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12640-18059
-G12,Storyboard controls,TC-323,https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12640-18049,
+G12,Storyboard controls,"Excluded: TC-323 removed by QA, no mismatched storyboard fixture",https://www.figma.com/design/4U5xg8C7RRS5ZvRfHYyUSI/-MyEdit--AI-Mini-Drama?node-id=12640-18049,
 G13,Prompt height,"TC-324, TC-325, TC-326",https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=64-1808,
 G14,Prompt width and motion,TC-327,https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=64-1805,https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=64-1806 https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=64-1993
 G15,Video Production RWD,"TC-328, TC-329",https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=1078-274379,https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=1096-264699 https://www.figma.com/design/JdDBWYNbd6qE4zGqzaEgel/Mini-Drama?node-id=1096-264700
