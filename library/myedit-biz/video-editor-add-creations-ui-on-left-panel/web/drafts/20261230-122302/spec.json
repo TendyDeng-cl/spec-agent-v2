@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/video-editor-add-creations-ui-on-left-panel",
+  "platform": "web",
+  "title": "Video Editor: Add 'Creations' UI on Editing Page Left Panel",
+  "draft": "20261230-122302",
+  "created_at": "2026-12-30T04:23:02.651Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-video-editor-add-creations-ui-on-left-panel-20261230-e529e7c.md",
+      "sha256": "468e467fc18ae85b8a8fdcefc7f637636fee797c5fed3d5f006af08bd1151520",
+      "bytes": 6054
+    }
+  ],
+  "spec_set_sha256": "7bc96f6a863308bb87b80949b0224d835f995a9c93d26c2b47d3b883effdea7c"
+}

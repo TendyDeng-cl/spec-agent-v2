@@ -1,0 +1,321 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Entry and rail,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on MyEdit Biz demo with test account A (video and image creations from two or more tools in each tab)
+2. A Video Editor project is open","Read the left rail of the Video Editor from top to bottom","The rail items read Uploads, Creations, Text, Subtitles, Brand Kit, Stickers, Stock, Transitions, in that order
+Brand Kit sits right after Subtitles
+Projects is at the bottom of the rail
+There is no AI Generate item",P2,"R-001, R-002","PM-only: no Design frame yet (Design pending). Rail order is the same in the Uploads spec (B15).",new,
+TC-002,Entry and rail,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A Video Editor project is open on another rail item (for example Text)","Click 「Creations」 in the left rail","The Creations panel opens
+It has two tabs, 「Video」 and 「Image」, with Video first
+There is no Audio tab
+The Video tab is the selected tab (Q-1)",P1,"R-003, R-004","PM-only: no Design frame yet (Design pending). Q-1: the spec does not say which tab is selected on opening; the Launcher Creations page opens on Image. Record the selected tab.",new,
+TC-003,Entry and rail,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. In another tab, the Launcher Creations page › Video lists A's video creations","1. Open the Creations panel › Video tab
+2. Scroll to the end of the list","The Video tab lists every video creation the Launcher Creations page › Video lists, from every tool
+No image creation is listed in the Video tab",P1,R-005,"PM-only: no Design frame yet (Design pending). Failed and generating results are checked in their own rows (TC-044, TC-045).",new,
+TC-004,Entry and rail,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. In another tab, the Launcher Creations page › Image lists A's image creations","1. Open the Creations panel › Image tab
+2. Scroll to the end of the list","The Image tab lists every image creation the Launcher Creations page › Image lists, from every tool
+No video creation is listed in the Image tab",P1,R-005,PM-only: no Design frame yet (Design pending).,new,
+TC-005,Entry and rail,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed out of MyEdit Biz in this Chrome profile","Open the Video Editor on business-demo (from the site's tool page or its URL)","No guest version of the Video Editor opens
+The Creations panel cannot be reached without signing in",P2,R-031,"PM-only: no Design frame yet (Design pending). Record what the site shows instead (sign-in prompt or page).",new,
+TC-006,Made with,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel › Video tab is open
+3. In another tab, the Launcher Creations page › Video, with its More list open","1. Read the value the Made with dropdown shows
+2. Open the Made with dropdown","Step 1: the dropdown shows 「All」
+Step 2: 「All」 is first, followed by each tool that has video creations in A's account
+Step 2: the tools are sorted by tool name (A–Z), in the same order as the More list on the Launcher Creations page
+Step 2: no tool without video creations is listed
+Step 2: every tool is a MyEdit Biz tool",P2,"R-006, R-007",PM-only: no Design frame yet (Design pending).,new,
+TC-007,Made with,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel › Image tab is open","Open the Made with dropdown","「All」 is first, followed by each tool that has image creations in A's account
+The tools are sorted by tool name (A–Z), in the same order as the More list on the Launcher Creations page › Image
+No tool without image creations is listed",P2,R-007,PM-only: no Design frame yet (Design pending).,new,
+TC-008,Made with,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel › Video tab is open with Made with on 「All」","1. Select the first tool in the Made with dropdown
+2. Select a second tool in the Made with dropdown
+3. Select 「All」","Step 1: only the first tool's video creations are listed
+Step 2: only the second tool's video creations are listed, and the first tool is no longer selected
+Step 3: every video creation is listed again
+No tag or chip for a selected tool appears at any step",P2,"R-006, R-008",PM-only: no Design frame yet (Design pending).,new,
+TC-009,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Chrome profile where the panel's sort was never changed, signed in with test account A
+2. The Creations panel › Video tab is open","1. Read the sort control
+2. Open the sort control","Step 1: the sort is 「Created (New-Old)」 and the newest creation is listed first
+Step 2: the options are 「Created (New-Old)」, 「Created (Old-New)」, 「Alphabetical (A-Z)」, 「Alphabetical (Z-A)」",P2,"R-009, R-010",PM-only: no Design frame yet (Design pending). Pinned creations stay in their own row; compare the order inside the unpinned part.,new,
+TC-010,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel › Video tab is open","Choose 「Created (Old-New)」 in the sort control","The oldest creation is listed first and the newest last",P2,R-010,PM-only: no Design frame yet (Design pending). Compare with the creation dates in the info cards.,new,
+TC-011,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel › Video tab is open","Choose 「Alphabetical (A-Z)」 in the sort control","The creations are listed by name from A to Z",P3,R-010,PM-only: no Design frame yet (Design pending).,new,
+TC-012,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel › Video tab is open","Choose 「Alphabetical (Z-A)」 in the sort control","The creations are listed by name from Z to A",P3,R-010,PM-only: no Design frame yet (Design pending).,new,
+TC-013,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel › Video tab is open with the sort on 「Created (New-Old)」","1. Choose 「Alphabetical (A-Z)」
+2. Close the editor tab
+3. Open a Video Editor project again in the same Chrome profile
+4. Open the Creations panel","Step 4: the sort shows 「Alphabetical (A-Z)」 and the list is in that order",P2,R-011,PM-only: no Design frame yet (Design pending). One-way state: leaves the sort changed; reset it to Created (New-Old) after TC-014.,new,
+TC-014,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-013 left the sort on 「Alphabetical (A-Z)」 in Chrome profile 1
+2. A second Chrome profile, signed in with test account A, where the panel's sort was never changed","In profile 2, open a Video Editor project and the Creations panel","The sort shows 「Created (New-Old)」 (the choice in profile 1 is not carried to another browser)",P2,R-011,PM-only: no Design frame yet (Design pending). The user signs profile 2 in (web-account.ts).,new,
+TC-015,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The panel and the Launcher Creations page both on 「Created (New-Old)」","1. In the Creations panel › Video tab, choose 「Alphabetical (Z-A)」
+2. Switch to the Image tab
+3. Open the Launcher Creations page in a new tab","Record the Image tab's sort at step 2
+Record the Launcher page's sort at step 3
+Any outcome is recorded as Fail (question) for PM (Q-2)",P3,R-011,"PM-only: no Design frame yet (Design pending). Q-2: the spec does not say whether the panel shares its sort with the Launcher page or between its tabs. Reset both sorts afterwards.",new,
+TC-016,Pinned,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A has one pinned video creation and several unpinned ones","Open the Creations panel › Video tab","The pinned creation is first, in its own row
+A thin divider follows the pinned row
+The unpinned creations start on a new row below the divider",P2,R-012,PM-only: no Design frame yet (Design pending).,new,
+TC-017,Pinned,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A has four pinned image creations and several unpinned ones","Open the Creations panel › Image tab","The four pinned creations come first, filling two rows (three, then one)
+A thin divider follows the pinned rows
+The unpinned creations start on a new row below the divider, not next to the fourth pinned one",P2,R-012,PM-only: no Design frame yet (Design pending). Four pins in three columns leave the second row part-filled.,new,
+TC-018,Pinned,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. An unpinned video creation V1 is in the Creations panel › Video tab","1. Hover V1 and click the pin
+2. Open the Launcher Creations page › Video in a new tab","Step 1: V1 moves into the pinned row in the panel
+Step 2: V1 is pinned on the Launcher Creations page",P2,"R-012, R-013",PM-only: no Design frame yet (Design pending).,new,
+TC-019,Pinned,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-018 left V1 pinned
+2. The Video Editor tab and the Launcher Creations page are both open","1. On the Launcher Creations page, unpin V1
+2. In the editor, close and reopen the Creations panel › Video tab","Step 2: V1 is no longer in the pinned row and is listed among the unpinned creations",P2,R-013,PM-only: no Design frame yet (Design pending). The spec does not say whether the panel updates without reopening; record whether it did.,new,
+TC-020,Thumbnails,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel › Video tab is open","Look at the video thumbnails","Each video thumbnail is 16:9
+Each video thumbnail shows its duration",P2,R-014,PM-only: no Design frame yet (Design pending).,new,
+TC-021,Thumbnails,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel › Image tab is open","Look at the image thumbnails","The image thumbnails are square
+They are laid out in three columns",P2,R-015,PM-only: no Design frame yet (Design pending).,new,
+TC-022,Thumbnails,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel is open","1. In the Video tab, hover a thumbnail
+2. In the Image tab, hover a thumbnail","Steps 1–2: More and the pin appear on the hovered thumbnail
+Steps 1–2: More is to the left of the pin",P2,R-016,PM-only: no Design frame yet (Design pending).,new,
+TC-023,Thumbnails,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A has a creation whose tool name is too long for its tag","1. Open that creation's tab in the Creations panel
+2. Hover the tool tag","Step 1: the tool tag is cut off with …
+Step 2: the full tool name shows",P3,R-020,PM-only: no Design frame yet (Design pending). Where the tag sits is not stated in this spec (B07: bottom left); record it.,new,
+TC-024,Search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A has a video creation and an image creation whose names share a word","1. Open the Creations panel › Video tab
+2. Type that word in the search field","Only video creations whose names contain the word are listed
+The image creation with that word is not listed",P2,R-021,PM-only: no Design frame yet (Design pending).,new,
+TC-025,Search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A has a video creation and an image creation whose names share a word","1. Open the Creations panel › Image tab
+2. Type that word in the search field","Only image creations whose names contain the word are listed
+The video creation with that word is not listed",P2,R-021,PM-only: no Design frame yet (Design pending).,new,
+TC-026,Search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel › Video tab is open","Type 「zqxv0000」 (a text no creation name contains) in the search field","The panel shows 「No results found.」
+Under it, the panel shows 「Please try a different search.」
+The typed text 「zqxv0000」 does not appear in the message",P3,R-022,PM-only: no Design frame yet (Design pending). Existing strings.,new,
+TC-027,Info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel › Video tab is open","1. Hover a video thumbnail
+2. Click More","An info card opens
+It shows the file name, the creation date and time, the resolution and the duration
+It has a Download button and a Delete button",P2,R-017,PM-only: no Design frame yet (Design pending). Compare the values with the same creation on the Launcher Creations page.,new,
+TC-028,Info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The Creations panel › Image tab is open","1. Hover an image thumbnail
+2. Click More","An info card opens
+It shows the file name, the creation date and time and the resolution
+It shows no duration
+It has a Download button and a Delete button",P2,R-017,PM-only: no Design frame yet (Design pending).,new,
+TC-029,Info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The info card of a video creation that needs no upgrade is open","Click Download","The video file downloads in Chrome",P2,R-018,PM-only: no Design frame yet (Design pending). Record the file name and format; this spec states neither.,new,
+TC-030,Info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. The info card of an image creation that needs no upgrade is open","Click Download","The image file downloads in Chrome",P2,R-018,PM-only: no Design frame yet (Design pending). Record the file name and format.,new,
+TC-031,Info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A throwaway video creation D1 (its tool can make one again)
+3. The Launcher Creations page's Delete confirmation for a video creation was captured (title, text, buttons)","1. Open D1's info card in the Creations panel
+2. Click Delete","A confirmation appears
+Its title, text and buttons are the same as the Launcher Creations page's Delete confirmation",P2,R-019,PM-only: no Design frame yet (Design pending). Q-4: neither spec gives the confirmation's text; compare with the capture.,new,
+TC-032,Info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-031 left the Delete confirmation for D1 open","Choose the confirmation's cancel option","The confirmation closes
+D1 is still listed in the panel (Q-4)",P2,R-019,PM-only: no Design frame yet (Design pending). Q-4: cancelling is assumed to keep the creation.,new,
+TC-033,Info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. D1 is still listed (after TC-032)","1. Open D1's info card
+2. Click Delete
+3. Confirm the deletion
+4. Open the Launcher Creations page › Video in a new tab","Step 3: D1 is no longer listed in the panel
+Step 4: D1 is no longer listed on the Launcher Creations page (Q-3)",P2,R-019,"PM-only: no Design frame yet (Design pending). One-way: deletes D1; runs after TC-031, TC-032. Q-3: removal from the Launcher page is assumed.",new,
+TC-034,Empty states,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account E (no video creations)
+2. A Video Editor project is open","Open the Creations panel › Video tab","The tab shows 「You don't have any video creations yet」
+It shows an 「Explore AI Video Tools」 button
+Record whether Made with, the sort control and the search field are shown (Q-6), not judged",P2,R-023,PM-only: no Design frame yet (Design pending). Q-6.,new,
+TC-035,Empty states,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account E (no image creations)
+2. A Video Editor project is open","Open the Creations panel › Image tab","The tab shows 「You don't have any image creations yet」
+It shows an 「Explore Product Tools」 button
+Record whether Made with, the sort control and the search field are shown (Q-6), not judged",P2,R-024,PM-only: no Design frame yet (Design pending). Q-6.,new,
+TC-036,Empty states,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-034's empty Video tab is shown","Click 「Explore AI Video Tools」","The Launcher opens in a new browser tab
+The Video Editor tab stays open as it was
+Record which Launcher page opens and where it is scrolled (Q-5), not judged",P2,R-025,PM-only: no Design frame yet (Design pending). Q-5.,new,
+TC-037,Empty states,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-035's empty Image tab is shown","Click 「Explore Product Tools」","The Launcher opens in a new browser tab
+The Video Editor tab stays open as it was
+Record which Launcher page opens and where it is scrolled (Q-5), not judged",P2,R-025,PM-only: no Design frame yet (Design pending). Q-5.,new,
+TC-038,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A new, empty Video Editor project is open
+3. The Creations panel › Video tab is open","1. Click a video creation that needs no upgrade
+2. Choose an aspect ratio in the prompt","Step 1: the editor asks for the aspect ratio first, as today
+Step 2: the video is on the timeline",P1,"R-026, R-028","PM-only: no Design frame yet (Design pending). Q-7: the Uploads spec (B15) says today's videos are drag only and a click shows a hint; this row follows this spec (click adds).",new,
+TC-039,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A Video Editor project with one clip on the timeline is open
+3. The Creations panel › Video tab is open","Drag a video creation that needs no upgrade onto the timeline","The video is added to the timeline where it was dropped, following today's rules
+No aspect-ratio prompt appears (not the first clip)",P1,R-027,PM-only: no Design frame yet (Design pending). Record the track it lands on.,new,
+TC-040,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A Video Editor project with one clip on the timeline is open
+3. The Creations panel › Image tab is open","Click an image creation that needs no upgrade","The image is added to the project, following today's rules",P1,R-026,PM-only: no Design frame yet (Design pending). Record where it is added (timeline track or viewer).,new,
+TC-041,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A Video Editor project with one clip on the timeline is open
+3. The Creations panel › Image tab is open","Drag an image creation that needs no upgrade onto the timeline","The image is added to the timeline where it was dropped, following today's rules",P1,R-027,PM-only: no Design frame yet (Design pending).,new,
+TC-042,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A new, empty Video Editor project is open
+3. The Creations panel › Image tab is open","1. Drag an image creation that needs no upgrade onto the timeline
+2. Choose an aspect ratio in the prompt","Step 1: the editor asks for the aspect ratio first, as today
+Step 2: the image is on the timeline",P2,"R-027, R-028",PM-only: no Design frame yet (Design pending).,new,
+TC-043,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A Video Editor project is open
+3. The Uploads panel › Video tab was read (files listed)","1. Add a video creation from the Creations panel to the timeline
+2. Open the Uploads panel › Video tab","Step 1: the creation is added without a download or a file picker
+Step 2: Uploads lists the same files as before, with no copy of the creation (Q-8)",P2,R-046,PM-only: no Design frame yet (Design pending). Q-8.,new,
+TC-044,Generating and failed,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A Video Editor project is open
+3. A video generation was started just now in another tab from a Business video tool (costs credits)","Open the Creations panel › Video tab while the generation runs","The generating creation shows with today's processing UI
+Record where it is listed and what clicking it does (Q-9), not judged",P2,R-029,"PM-only: no Design frame yet (Design pending). Uses credits: record the balance before and after (device-web.ts credits). Q-9.",new,
+TC-045,Generating and failed,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A has a failed result that the Launcher Creations page lists as 「Failed」","Open the tab of the failed result's media type in the Creations panel and look for it","The failed result is not listed in the panel",P2,R-030,PM-only: no Design frame yet (Design pending). Parked until a failed result exists in the account.,new,
+TC-046,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account U (a plan whose results keep a watermark, with such video creations and other creations)
+2. A Video Editor project is open","Open the Creations panel › Video tab","Each video creation that needs an upgrade shows a small premium icon at the top left of its thumbnail
+Creations that need no upgrade show no such icon",P1,R-032,PM-only: no Design frame yet (Design pending). The UI designer decides the final icon. Q-14 (account U).,new,
+TC-047,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account U (with image creations that need an upgrade)
+2. A Video Editor project is open","Open the Creations panel › Image tab","Each image creation that needs an upgrade shows a small premium icon at the top left of its thumbnail
+Creations that need no upgrade show no such icon",P1,R-032,PM-only: no Design frame yet (Design pending). Q-14.,new,
+TC-048,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account U
+2. A Video Editor project with one clip on the timeline is open
+3. The Launcher Creations page's upgrade window was captured for the same creation","Click a video creation with the premium icon in the Creations panel","The creation is not added to the timeline
+The upgrade window opens, titled 「Upgrade to use this creation」
+The window is the same as the Launcher Creations page's upgrade window (compare with the capture)",P1,"R-033, R-036",PM-only: no Design frame yet (Design pending). The window's body text is given in B04 only; compare with the capture.,new,
+TC-049,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account U
+2. A Video Editor project with one clip on the timeline is open","Drag a video creation with the premium icon onto the timeline","The creation is not added to the timeline
+The upgrade window 「Upgrade to use this creation」 opens",P1,R-033,PM-only: no Design frame yet (Design pending).,new,
+TC-050,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account U
+2. A Video Editor project with one clip on the timeline is open","Click an image creation with the premium icon in the Creations panel","The creation is not added to the project
+The upgrade window 「Upgrade to use this creation」 opens",P1,R-033,PM-only: no Design frame yet (Design pending).,new,
+TC-051,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account U
+2. A Video Editor project with one clip on the timeline is open","Drag an image creation with the premium icon onto the timeline","The creation is not added to the timeline
+The upgrade window 「Upgrade to use this creation」 opens",P1,R-033,PM-only: no Design frame yet (Design pending).,new,
+TC-052,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account U
+2. The Creations panel shows a creation with the premium icon","1. Open that creation's info card
+2. Click Download","No file downloads
+The upgrade window 「Upgrade to use this creation」 opens",P1,R-034,PM-only: no Design frame yet (Design pending).,new,
+TC-053,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account U
+2. The upgrade window is open (from TC-048)","1. Click 「Upgrade now」
+2. Close the subscription window without buying","Step 1: the subscription window opens, as it does today from the site's other upgrade prompts
+Step 2: nothing is bought and the editor is shown again",P1,R-037,"PM-only: no Design frame yet (Design pending). Never complete a purchase. Record whether it opens in the same tab or a new one.",new,
+TC-054,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account U
+2. A project with one clip on the timeline, the timeline captured
+3. The upgrade window is open (from a click on a creation with the premium icon)","1. Close the upgrade window with its close control
+2. Open it again
+3. Press Esc
+4. Open it again
+5. Click outside it","Step 1: the window closes and the timeline is the same as the capture
+Steps 3 and 5: record whether the window closes (Q-11)
+After every step the timeline is the same as the capture",P2,R-038,PM-only: no Design frame yet (Design pending). Q-11: the spec does not name the way to close.,new,
+TC-055,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account U
+2. An unpinned creation with the premium icon is in the Creations panel","1. Hover it and click the pin
+2. Click the pin again","Step 1: the creation moves into the pinned row
+Step 2: it leaves the pinned row
+No upgrade window opens at either step",P2,R-035,PM-only: no Design frame yet (Design pending).,new,
+TC-056,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account U
+2. The Creations panel shows a creation with the premium icon","Type a word from that creation's name in the search field","The creation is listed among the results with its premium icon",P2,R-035,PM-only: no Design frame yet (Design pending).,new,
+TC-057,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account U
+2. A throwaway creation with the premium icon","1. Open its info card
+2. Click Delete
+3. Confirm the deletion","Step 2: the same Delete confirmation as for other creations appears, not the upgrade window
+Step 3: the creation is no longer listed in the panel",P2,"R-035, R-019",PM-only: no Design frame yet (Design pending). One-way: deletes the creation; runs last in this section.,new,
+TC-058,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Account U has been upgraded through a test purchase route QA approved (never a real purchase)
+2. A Video Editor project with one clip on the timeline is open","1. Open the Creations panel tab of a creation that had the premium icon
+2. Click that creation","Step 1: the premium icon is gone from its thumbnail
+Step 2: the creation is added to the project as usual, with no upgrade window",P1,R-039,PM-only: no Design frame yet (Design pending). Parked: needs a test purchase route on demo (Q-14).,new,
+TC-059,Error handling,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with an account holding a creation the Video Editor can't use (for example, an unsupported codec)
+2. A Video Editor project is open","Click that creation in the Creations panel","The Video Editor's existing error for an unusable file appears (the same as for that file added today)",P2,R-040,PM-only: no Design frame yet (Design pending). Parked until RD names such a creation (Q-13).,new,
+TC-060,Error handling,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A project with one clip on the timeline, the timeline captured
+3. In Chrome DevTools › Network request blocking, the creation's file URL is blocked (network otherwise fine)","Click the blocked video creation in the Creations panel","An error dialog appears with 「Could not link to server. Check your network connection and then try again.」
+It is the same dialog as the Photo Editor Creations panel's
+The timeline is the same as the capture",P2,R-041,PM-only: no Design frame yet (Design pending). Find the file URL in DevTools › Network on a first add; unblock afterwards.,new,
+TC-061,Error handling,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A Video Editor project is open with the Creations panel shown
+3. Chrome DevTools › Network set to Offline","Click a video creation in the Creations panel","The 「Your network connection was lost.」 dialog appears",P2,R-042,PM-only: no Design frame yet (Design pending). Set the network back to No throttling afterwards.,new,
+TC-062,Small screens,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A Video Editor project is open","Resize the Chrome window so the page is 1199 px wide","Today's small-screen mask covers the Video Editor
+The Creations panel cannot be used under it",P2,R-043,PM-only: no Design frame yet (Design pending). Read the width with window.innerWidth; mask text is not stated in this spec (record it).,new,
+TC-063,Small screens,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A Video Editor project is open","Resize the Chrome window so the page is exactly 1200 px wide","There is no small-screen mask (Q-10)
+The Creations panel can be used",P3,R-044,PM-only: no Design frame yet (Design pending). Q-10: the code-derived rule masks at 1200 px or less; the spec says below 1200 px.,new,
+TC-064,Small screens,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. A Video Editor project is open","Resize the Chrome window so the page is 1201 px wide","There is no small-screen mask
+The Creations panel can be used",P2,R-044,PM-only: no Design frame yet (Design pending).,new,
+TC-065,Small screens,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. Chrome DevTools device toolbar set to a phone (for example iPhone 14 Pro)","Open a Video Editor project","Today's small-screen mask is shown
+The Creations panel cannot be used",P3,R-045,PM-only: no Design frame yet (Design pending). Device emulation sets the phone user agent; a real phone may be used instead.,new,
+TC-066,Small screens,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with test account A
+2. Chrome DevTools device toolbar set to a tablet (for example iPad Pro), wider than 1200 px","Open a Video Editor project","Today's small-screen mask is shown even though the width is 1200 px or more
+The Creations panel cannot be used",P3,R-045,PM-only: no Design frame yet (Design pending). A real tablet may be used instead.,new,
