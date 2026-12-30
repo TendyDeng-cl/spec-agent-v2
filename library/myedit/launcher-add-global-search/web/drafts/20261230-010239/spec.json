@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/launcher-add-global-search",
+  "platform": "web",
+  "title": "Launcher: Add Global Search",
+  "draft": "20261230-010239",
+  "created_at": "2026-12-29T17:02:39.487Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-launcher-add-global-search-20261230-6b0dde9.md",
+      "sha256": "95d116d95539ffe553527a77fdb7ef95d687abe2cae4072bc90f0fb15c78a887",
+      "bytes": 35142
+    }
+  ],
+  "spec_set_sha256": "42b84aa307738bc1ba7999c19f35ae558a254733a02817e699dffa1b356ebe43"
+}

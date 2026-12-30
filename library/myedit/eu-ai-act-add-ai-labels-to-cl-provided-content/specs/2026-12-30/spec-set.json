@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/eu-ai-act-add-ai-labels-to-cl-provided-content",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-30T03:53:29.909Z",
+  "spec_set_sha256": "30519d958d21d054af18ac2d62a286eebdd93dfb52f29f620fa73e548a3b9681",
+  "files": [
+    {
+      "name": "kc-eu-ai-act-add-ai-labels-to-cl-provided-content-20261230-8d189b9.md",
+      "sha256": "efc326f82afe82ab33de9497c9c6fb795a0455951eefe75349aaa22031013776",
+      "bytes": 3886
+    }
+  ]
+}

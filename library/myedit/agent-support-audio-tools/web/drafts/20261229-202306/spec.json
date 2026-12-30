@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/agent-support-audio-tools",
+  "platform": "web",
+  "title": "Agent: Support audio tools",
+  "draft": "20261229-202306",
+  "created_at": "2026-12-29T12:23:06.619Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "kc-agent-support-audio-tools-20261229-ca1e07f.md",
+      "sha256": "bec5918ec98942045c02d8de398bacfd281cb7a9b153e0354599f23b26297cac",
+      "bytes": 14694
+    }
+  ],
+  "spec_set_sha256": "280a6a125d4187ee37560c72054c8f1300db35bc7415f222b49437fb3f931e37"
+}

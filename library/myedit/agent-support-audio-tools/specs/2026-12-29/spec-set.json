@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/agent-support-audio-tools",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T12:23:06.617Z",
+  "spec_set_sha256": "280a6a125d4187ee37560c72054c8f1300db35bc7415f222b49437fb3f931e37",
+  "files": [
+    {
+      "name": "kc-agent-support-audio-tools-20261229-ca1e07f.md",
+      "sha256": "bec5918ec98942045c02d8de398bacfd281cb7a9b153e0354599f23b26297cac",
+      "bytes": 14694
+    }
+  ]
+}

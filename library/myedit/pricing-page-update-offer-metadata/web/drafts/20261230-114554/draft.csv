@@ -1,0 +1,372 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Offers per locale,"The test site runs a build with this feature (confirmed by QA)
+Chrome at 1440 × 900, signed out of MyEdit","1. Open https://demo.myedit.online/en/pricing
+2. Read the rendered JSON-LD `WebApplication` block","`offers` holds exactly six Offers, in this order (name · price · billingDuration):
+「Audio Pro (Annual)」 · 72.00 · P1Y
+「Audio Pro (Monthly)」 · 14.00 · P1M
+「Creator Pro (Annual)」 · 96.00 · P1Y
+「Creator Pro (Monthly)」 · 18.00 · P1M
+「Studio Pro (Annual)」 · 120.00 · P1Y
+「Studio Pro (Monthly)」 · 22.00 · P1M
+Every Offer has `@type` Offer, exactly one `price` and exactly one `priceCurrency`, which is USD
+Every Offer has `availability` https://schema.org/InStock
+Every Offer's `url` has the path /en/pricing (host recorded, Q-2)
+Every Offer's `priceSpecification` has `@type` UnitPriceSpecification with the same `price` and `priceCurrency` as the Offer
+Prices are numbers only: no currency symbol, no thousands separator, two decimals
+No Offer is priced 0.00 and `RMB` appears nowhere",P1,"R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013","Evidence: the rendered JSON-LD text saved with the row. This read is the en baseline for TC-022 – TC-029, TC-035.",new,New table from the Knowledge Center spec (REQ-001)
+TC-002,Offers per locale,"The test site runs a build with this feature (confirmed by QA)
+Chrome at 1440 × 900, signed out of MyEdit","1. Open https://demo.myedit.online/de/pricing
+2. Read the rendered JSON-LD `WebApplication` block","`offers` holds exactly six Offers, in this order (name · price · billingDuration):
+「Audio Pro (Jährlich)」 · 72.00 · P1Y
+「Audio Pro (Monatlich)」 · 14.00 · P1M
+「Creator Pro (Jährlich)」 · 96.00 · P1Y
+「Creator Pro (Monatlich)」 · 18.00 · P1M
+「Studio Pro (Jährlich)」 · 120.00 · P1Y
+「Studio Pro (Monatlich)」 · 22.00 · P1M
+Every Offer has `@type` Offer, exactly one `price` and exactly one `priceCurrency`, which is EUR
+Every Offer has `availability` https://schema.org/InStock
+Every Offer's `url` has the path /de/pricing (host recorded, Q-2)
+Every Offer's `priceSpecification` has `@type` UnitPriceSpecification with the same `price` and `priceCurrency` as the Offer
+Prices are numbers only: no currency symbol, no thousands separator, two decimals
+No Offer is priced 0.00 and `RMB` appears nowhere",P1,"R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013",Evidence: the rendered JSON-LD text saved with the row.,new,New table from the Knowledge Center spec (REQ-001)
+TC-003,Offers per locale,"The test site runs a build with this feature (confirmed by QA)
+Chrome at 1440 × 900, signed out of MyEdit","1. Open https://demo.myedit.online/es/pricing
+2. Read the rendered JSON-LD `WebApplication` block","`offers` holds exactly six Offers, in this order (name · price · billingDuration):
+「Audio Pro (Anual)」 · 72.00 · P1Y
+「Audio Pro (Mensual)」 · 14.00 · P1M
+「Creador Pro (Anual)」 · 96.00 · P1Y
+「Creador Pro (Mensual)」 · 18.00 · P1M
+「Studio Pro (Anual)」 · 120.00 · P1Y
+「Studio Pro (Mensual)」 · 22.00 · P1M
+Every Offer has `@type` Offer, exactly one `price` and exactly one `priceCurrency`, which is EUR
+Every Offer has `availability` https://schema.org/InStock
+Every Offer's `url` has the path /es/pricing (host recorded, Q-2)
+Every Offer's `priceSpecification` has `@type` UnitPriceSpecification with the same `price` and `priceCurrency` as the Offer
+Prices are numbers only: no currency symbol, no thousands separator, two decimals
+No Offer is priced 0.00 and `RMB` appears nowhere",P1,"R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013",Evidence: the rendered JSON-LD text saved with the row.,new,New table from the Knowledge Center spec (REQ-001)
+TC-004,Offers per locale,"The test site runs a build with this feature (confirmed by QA)
+Chrome at 1440 × 900, signed out of MyEdit","1. Open https://demo.myedit.online/fr/pricing
+2. Read the rendered JSON-LD `WebApplication` block","`offers` holds exactly six Offers, in this order (name · price · billingDuration):
+「Audio Pro (Annuel)」 · 72.00 · P1Y
+「Audio Pro (Mensuel)」 · 14.00 · P1M
+「Créateur Pro (Annuel)」 · 96.00 · P1Y
+「Créateur Pro (Mensuel)」 · 18.00 · P1M
+「Studio Pro (Annuel)」 · 120.00 · P1Y
+「Studio Pro (Mensuel)」 · 22.00 · P1M
+Every Offer has `@type` Offer, exactly one `price` and exactly one `priceCurrency`, which is EUR
+Every Offer has `availability` https://schema.org/InStock
+Every Offer's `url` has the path /fr/pricing (host recorded, Q-2)
+Every Offer's `priceSpecification` has `@type` UnitPriceSpecification with the same `price` and `priceCurrency` as the Offer
+Prices are numbers only: no currency symbol, no thousands separator, two decimals
+No Offer is priced 0.00 and `RMB` appears nowhere",P1,"R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013",Evidence: the rendered JSON-LD text saved with the row.,new,New table from the Knowledge Center spec (REQ-001)
+TC-005,Offers per locale,"The test site runs a build with this feature (confirmed by QA)
+Chrome at 1440 × 900, signed out of MyEdit","1. Open https://demo.myedit.online/it/pricing
+2. Read the rendered JSON-LD `WebApplication` block","`offers` holds exactly six Offers, in this order (name · price · billingDuration):
+「Audio Pro (Annuale)」 · 72.00 · P1Y
+「Audio Pro (Mensile)」 · 14.00 · P1M
+「Creator Pro (Annuale)」 · 96.00 · P1Y
+「Creator Pro (Mensile)」 · 18.00 · P1M
+「Studio Pro (Annuale)」 · 120.00 · P1Y
+「Studio Pro (Mensile)」 · 22.00 · P1M
+Every Offer has `@type` Offer, exactly one `price` and exactly one `priceCurrency`, which is EUR
+Every Offer has `availability` https://schema.org/InStock
+Every Offer's `url` has the path /it/pricing (host recorded, Q-2)
+Every Offer's `priceSpecification` has `@type` UnitPriceSpecification with the same `price` and `priceCurrency` as the Offer
+Prices are numbers only: no currency symbol, no thousands separator, two decimals
+No Offer is priced 0.00 and `RMB` appears nowhere",P1,"R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013",Evidence: the rendered JSON-LD text saved with the row.,new,New table from the Knowledge Center spec (REQ-001)
+TC-006,Offers per locale,"The test site runs a build with this feature (confirmed by QA)
+Chrome at 1440 × 900, signed out of MyEdit","1. Open https://demo.myedit.online/jp/pricing
+2. Read the rendered JSON-LD `WebApplication` block","`offers` holds exactly six Offers, in this order (name · price · billingDuration):
+「オーディオ Pro (12 か月)」 · 10200 · P1Y
+「オーディオ Pro (1 か月)」 · 1980 · P1M
+「クリエイター Pro (12 か月)」 · 13800 · P1Y
+「クリエイター Pro (1 か月)」 · 2540 · P1M
+「スタジオ Pro (12 か月)」 · 16800 · P1Y
+「スタジオ Pro (1 か月)」 · 3100 · P1M
+Every Offer has `@type` Offer, exactly one `price` and exactly one `priceCurrency`, which is JPY
+Every Offer has `availability` https://schema.org/InStock
+Every Offer's `url` has the path /jp/pricing (host recorded, Q-2)
+Every Offer's `priceSpecification` has `@type` UnitPriceSpecification with the same `price` and `priceCurrency` as the Offer
+Prices are numbers only: no currency symbol, no thousands separator, no decimals
+No Offer is priced 0.00 and `RMB` appears nowhere",P1,"R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013",Evidence: the rendered JSON-LD text saved with the row.,new,New table from the Knowledge Center spec (REQ-001)
+TC-007,Offers per locale,"The test site runs a build with this feature (confirmed by QA)
+Chrome at 1440 × 900, signed out of MyEdit","1. Open https://demo.myedit.online/kr/pricing
+2. Read the rendered JSON-LD `WebApplication` block","`offers` holds exactly six Offers, in this order (name · price · billingDuration):
+「오디오 프로 (연간)」 · 94800 · P1Y
+「오디오 프로 (월간)」 · 18000 · P1M
+「크리에이터 프로 (연간)」 · 126000 · P1Y
+「크리에이터 프로 (월간)」 · 23100 · P1M
+「스튜디오 프로 (연간)」 · 154800 · P1Y
+「스튜디오 프로 (월간)」 · 28800 · P1M
+Every Offer has `@type` Offer, exactly one `price` and exactly one `priceCurrency`, which is KRW
+Every Offer has `availability` https://schema.org/InStock
+Every Offer's `url` has the path /kr/pricing (host recorded, Q-2)
+Every Offer's `priceSpecification` has `@type` UnitPriceSpecification with the same `price` and `priceCurrency` as the Offer
+Prices are numbers only: no currency symbol, no thousands separator, no decimals
+No Offer is priced 0.00 and `RMB` appears nowhere",P1,"R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013",Evidence: the rendered JSON-LD text saved with the row.,new,New table from the Knowledge Center spec (REQ-001)
+TC-008,Offers per locale,"The test site runs a build with this feature (confirmed by QA)
+Chrome at 1440 × 900, signed out of MyEdit","1. Open https://demo.myedit.online/cn/pricing
+2. Read the rendered JSON-LD `WebApplication` block","`offers` holds exactly six Offers, in this order (name · price · billingDuration):
+「音频 Pro (年缴)」 · 468.00 · P1Y
+「音频 Pro (月缴)」 · 98.00 · P1M
+「创作者 Pro (年缴)」 · 648.00 · P1Y
+「创作者 Pro (月缴)」 · 124.00 · P1M
+「工作室 Pro (年缴)」 · 828.00 · P1Y
+「工作室 Pro (月缴)」 · 155.00 · P1M
+Every Offer has `@type` Offer, exactly one `price` and exactly one `priceCurrency`, which is CNY
+Every Offer has `availability` https://schema.org/InStock
+Every Offer's `url` has the path /cn/pricing (host recorded, Q-2)
+Every Offer's `priceSpecification` has `@type` UnitPriceSpecification with the same `price` and `priceCurrency` as the Offer
+Prices are numbers only: no currency symbol, no thousands separator, two decimals
+No Offer is priced 0.00 and `RMB` appears nowhere",P1,"R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013",Evidence: the rendered JSON-LD text saved with the row. The page where the old data had RMB.,new,New table from the Knowledge Center spec (REQ-001)
+TC-009,Offers per locale,"The test site runs a build with this feature (confirmed by QA)
+Chrome at 1440 × 900, signed out of MyEdit","1. Open https://demo.myedit.online/tw/pricing
+2. Read the rendered JSON-LD `WebApplication` block","`offers` holds exactly six Offers, in this order (name · price · billingDuration):
+「音訊 Pro (年繳)」 · 2160.00 · P1Y
+「音訊 Pro (月繳)」 · 420.00 · P1M
+「創作者 Pro (年繳)」 · 2880.00 · P1Y
+「創作者 Pro (月繳)」 · 540.00 · P1M
+「工作室 Pro (年繳)」 · 3840.00 · P1Y
+「工作室 Pro (月繳)」 · 700.00 · P1M
+Every Offer has `@type` Offer, exactly one `price` and exactly one `priceCurrency`, which is TWD
+Every Offer has `availability` https://schema.org/InStock
+Every Offer's `url` has the path /tw/pricing (host recorded, Q-2)
+Every Offer's `priceSpecification` has `@type` UnitPriceSpecification with the same `price` and `priceCurrency` as the Offer
+Prices are numbers only: no currency symbol, no thousands separator, two decimals
+No Offer is priced 0.00 and `RMB` appears nowhere",P1,"R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013",Evidence: the rendered JSON-LD text saved with the row.,new,New table from the Knowledge Center spec (REQ-001)
+TC-010,Offers per locale,"The test site runs a build with this feature (confirmed by QA)
+Chrome at 1440 × 900, signed out of MyEdit","1. Open https://demo.myedit.online/br/pricing
+2. Read the rendered JSON-LD `WebApplication` block","`offers` holds exactly six Offers, in this order (name · price · billingDuration):
+「Audio Pro (Anual)」 · 348.00 · P1Y
+「Audio Pro (Mensal)」 · 69.00 · P1M
+「Criador Pro (Anual)」 · 468.00 · P1Y
+「Criador Pro (Mensal)」 · 88.00 · P1M
+「Studio Pro (Anual)」 · 588.00 · P1Y
+「Studio Pro (Mensal)」 · 110.00 · P1M
+Every Offer has `@type` Offer, exactly one `price` and exactly one `priceCurrency`, which is BRL
+Every Offer has `availability` https://schema.org/InStock
+Every Offer's `url` has the path /br/pricing (host recorded, Q-2)
+Every Offer's `priceSpecification` has `@type` UnitPriceSpecification with the same `price` and `priceCurrency` as the Offer
+Prices are numbers only: no currency symbol, no thousands separator, two decimals
+No Offer is priced 0.00 and `RMB` appears nowhere",P1,"R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013",Evidence: the rendered JSON-LD text saved with the row.,new,New table from the Knowledge Center spec (REQ-001)
+TC-011,Offers match the plan cards,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/en/pricing open on the Subscription tab","1. Select Monthly on the Monthly / Annual switch
+2. Read each plan card's plan name and price
+3. Select Annual
+4. Read each plan card's plan name and price
+5. Compare the cards with the six Offers in the rendered JSON-LD","Each monthly Offer's price equals the Monthly price on its plan's card (compared as numbers)
+Each annual Offer's price equals the one-year total of its plan's Annual card (the yearly amount the card states, or its per-month price × 12)
+Each Offer's plan name is the plan name on its card
+The cards carry the spec's amounts (Monthly 14.00 / 18.00 / 22.00, annual totals 72.00 / 96.00 / 120.00 USD) (Q-3)
+A difference between the cards, the spec and the Offers is recorded as a Fail (question)",P1,"R-014, R-008, R-012",Evidence: a screenshot of the cards in each billing view plus the JSON-LD text.,new,New table from the Knowledge Center spec (REQ-001)
+TC-012,Offers match the plan cards,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/de/pricing open on the Subscription tab","1. Select monthly billing on the Monthly / Annual switch
+2. Read each plan card's plan name and price
+3. Select annual billing
+4. Read each plan card's plan name and price
+5. Compare the cards with the six Offers in the rendered JSON-LD","Each monthly Offer's price equals the monthly price on its plan's card (compared as numbers)
+Each annual Offer's price equals the one-year total of its plan's annual card (the yearly amount the card states, or its per-month price × 12)
+Each Offer's plan name is the plan name on its card
+The cards carry the spec's amounts (monthly 14.00 / 18.00 / 22.00, annual totals 72.00 / 96.00 / 120.00 EUR) (Q-3)
+A difference between the cards, the spec and the Offers is recorded as a Fail (question)",P2,"R-014, R-008, R-012",Evidence: a screenshot of the cards in each billing view plus the JSON-LD text.,new,New table from the Knowledge Center spec (REQ-001)
+TC-013,Offers match the plan cards,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/es/pricing open on the Subscription tab","1. Select monthly billing on the Monthly / Annual switch
+2. Read each plan card's plan name and price
+3. Select annual billing
+4. Read each plan card's plan name and price
+5. Compare the cards with the six Offers in the rendered JSON-LD","Each monthly Offer's price equals the monthly price on its plan's card (compared as numbers)
+Each annual Offer's price equals the one-year total of its plan's annual card (the yearly amount the card states, or its per-month price × 12)
+Each Offer's plan name is the plan name on its card (「Creador Pro」 for Creator Pro)
+The cards carry the spec's amounts (monthly 14.00 / 18.00 / 22.00, annual totals 72.00 / 96.00 / 120.00 EUR) (Q-3)
+A difference between the cards, the spec and the Offers is recorded as a Fail (question)",P2,"R-014, R-008, R-012",Evidence: a screenshot of the cards in each billing view plus the JSON-LD text.,new,New table from the Knowledge Center spec (REQ-001)
+TC-014,Offers match the plan cards,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/fr/pricing open on the Subscription tab","1. Select monthly billing on the Monthly / Annual switch
+2. Read each plan card's plan name and price
+3. Select annual billing
+4. Read each plan card's plan name and price
+5. Compare the cards with the six Offers in the rendered JSON-LD","Each monthly Offer's price equals the monthly price on its plan's card (compared as numbers)
+Each annual Offer's price equals the one-year total of its plan's annual card (the yearly amount the card states, or its per-month price × 12)
+Each Offer's plan name is the plan name on its card (「Créateur Pro」 for Creator Pro)
+The cards carry the spec's amounts (monthly 14.00 / 18.00 / 22.00, annual totals 72.00 / 96.00 / 120.00 EUR) (Q-3)
+A difference between the cards, the spec and the Offers is recorded as a Fail (question)",P2,"R-014, R-008, R-012",Evidence: a screenshot of the cards in each billing view plus the JSON-LD text.,new,New table from the Knowledge Center spec (REQ-001)
+TC-015,Offers match the plan cards,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/it/pricing open on the Subscription tab","1. Select monthly billing on the Monthly / Annual switch
+2. Read each plan card's plan name and price
+3. Select annual billing
+4. Read each plan card's plan name and price
+5. Compare the cards with the six Offers in the rendered JSON-LD","Each monthly Offer's price equals the monthly price on its plan's card (compared as numbers)
+Each annual Offer's price equals the one-year total of its plan's annual card (the yearly amount the card states, or its per-month price × 12)
+Each Offer's plan name is the plan name on its card
+The cards carry the spec's amounts (monthly 14.00 / 18.00 / 22.00, annual totals 72.00 / 96.00 / 120.00 EUR) (Q-3)
+A difference between the cards, the spec and the Offers is recorded as a Fail (question)",P2,"R-014, R-008, R-012",Evidence: a screenshot of the cards in each billing view plus the JSON-LD text.,new,New table from the Knowledge Center spec (REQ-001)
+TC-016,Offers match the plan cards,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/jp/pricing open on the Subscription tab","1. Select monthly billing on the Monthly / Annual switch
+2. Read each plan card's plan name and price
+3. Select annual billing
+4. Read each plan card's plan name and price
+5. Compare the cards with the six Offers in the rendered JSON-LD","Each monthly Offer's price equals the monthly price on its plan's card (compared as numbers)
+Each annual Offer's price equals the one-year total of its plan's annual card (the yearly amount the card states, or its per-month price × 12)
+Each Offer's plan name is the plan name on its card (「オーディオ Pro」, 「クリエイター Pro」, 「スタジオ Pro」)
+The cards carry the spec's amounts (monthly 1980 / 2540 / 3100, annual totals 10200 / 13800 / 16800 JPY) (Q-3)
+A difference between the cards, the spec and the Offers is recorded as a Fail (question)",P2,"R-014, R-008, R-012",Evidence: a screenshot of the cards in each billing view plus the JSON-LD text.,new,New table from the Knowledge Center spec (REQ-001)
+TC-017,Offers match the plan cards,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/kr/pricing open on the Subscription tab","1. Select monthly billing on the Monthly / Annual switch
+2. Read each plan card's plan name and price
+3. Select annual billing
+4. Read each plan card's plan name and price
+5. Compare the cards with the six Offers in the rendered JSON-LD","Each monthly Offer's price equals the monthly price on its plan's card (compared as numbers)
+Each annual Offer's price equals the one-year total of its plan's annual card (the yearly amount the card states, or its per-month price × 12)
+Each Offer's plan name is the plan name on its card (「오디오 프로」, 「크리에이터 프로」, 「스튜디오 프로」)
+The cards carry the spec's amounts (monthly 18000 / 23100 / 28800, annual totals 94800 / 126000 / 154800 KRW) (Q-3)
+A difference between the cards, the spec and the Offers is recorded as a Fail (question)",P2,"R-014, R-008, R-012",Evidence: a screenshot of the cards in each billing view plus the JSON-LD text.,new,New table from the Knowledge Center spec (REQ-001)
+TC-018,Offers match the plan cards,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/cn/pricing open on the Subscription tab","1. Select monthly billing on the Monthly / Annual switch
+2. Read each plan card's plan name and price
+3. Select annual billing
+4. Read each plan card's plan name and price
+5. Compare the cards with the six Offers in the rendered JSON-LD","Each monthly Offer's price equals the monthly price on its plan's card (compared as numbers)
+Each annual Offer's price equals the one-year total of its plan's annual card (the yearly amount the card states, or its per-month price × 12)
+Each Offer's plan name is the plan name on its card (「音频 Pro」, 「创作者 Pro」, 「工作室 Pro」)
+The cards carry the spec's amounts (monthly 98.00 / 124.00 / 155.00, annual totals 468.00 / 648.00 / 828.00 CNY) (Q-3)
+A difference between the cards, the spec and the Offers is recorded as a Fail (question)",P2,"R-014, R-008, R-012",Evidence: a screenshot of the cards in each billing view plus the JSON-LD text.,new,New table from the Knowledge Center spec (REQ-001)
+TC-019,Offers match the plan cards,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/tw/pricing open on the Subscription tab","1. Select monthly billing on the Monthly / Annual switch
+2. Read each plan card's plan name and price
+3. Select annual billing
+4. Read each plan card's plan name and price
+5. Compare the cards with the six Offers in the rendered JSON-LD","Each monthly Offer's price equals the monthly price on its plan's card (compared as numbers)
+Each annual Offer's price equals the one-year total of its plan's annual card (the yearly amount the card states, or its per-month price × 12)
+Each Offer's plan name is the plan name on its card (「音訊 Pro」, 「創作者 Pro」, 「工作室 Pro」)
+The cards carry the spec's amounts (monthly 420.00 / 540.00 / 700.00, annual totals 2160.00 / 2880.00 / 3840.00 TWD) (Q-3)
+A difference between the cards, the spec and the Offers is recorded as a Fail (question)",P2,"R-014, R-008, R-012",Evidence: a screenshot of the cards in each billing view plus the JSON-LD text.,new,New table from the Knowledge Center spec (REQ-001)
+TC-020,Offers match the plan cards,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/br/pricing open on the Subscription tab","1. Select monthly billing on the Monthly / Annual switch
+2. Read each plan card's plan name and price
+3. Select annual billing
+4. Read each plan card's plan name and price
+5. Compare the cards with the six Offers in the rendered JSON-LD","Each monthly Offer's price equals the monthly price on its plan's card (compared as numbers)
+Each annual Offer's price equals the one-year total of its plan's annual card (the yearly amount the card states, or its per-month price × 12)
+Each Offer's plan name is the plan name on its card (「Criador Pro」 for Creator Pro)
+The cards carry the spec's amounts (monthly 69.00 / 88.00 / 110.00, annual totals 348.00 / 468.00 / 588.00 BRL) (Q-3)
+A difference between the cards, the spec and the Offers is recorded as a Fail (question)",P2,"R-014, R-008, R-012",Evidence: a screenshot of the cards in each billing view plus the JSON-LD text.,new,New table from the Knowledge Center spec (REQ-001)
+TC-021,Offers match the plan cards,"The test site runs a build with this feature (confirmed by QA)
+A promotion runs on the demo site and lowers at least one plan card's price (provided by RD, Q-4)
+Signed out, https://demo.myedit.online/en/pricing open on the Subscription tab","1. Read each plan card's price in the Monthly and the Annual view
+2. Read the six Offers in the rendered JSON-LD","Each Offer's price equals the promotion price its plan's card shows (annual: the one-year total), not the original price (Q-7)
+No Offer price is lower than the card price shown (a checkout-only discount code is not counted)",P2,"R-015, R-016",Parked: needs a promotion on demo (Q-4). Evidence: a screenshot of the promotion cards plus the JSON-LD text.,new,New table from the Knowledge Center spec (REQ-001)
+TC-022,Offers unchanged by view or account,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/en/pricing open on the Subscription tab, its six Offers read as in TC-001","1. Select Annual on the Monthly / Annual switch
+2. Read the rendered JSON-LD
+3. Select Monthly
+4. Read the rendered JSON-LD","Steps 2 and 4: the six Offers are identical to the baseline (order, names, prices, currency, url, billingDuration)",P2,R-017,,new,New table from the Knowledge Center spec (REQ-001)
+TC-023,Offers unchanged by view or account,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/en/pricing open on the Subscription tab, its six Offers read as in TC-001","1. Switch to the Credit tab with the page's Subscription / Credit switch
+2. Read the rendered JSON-LD","The six Offers are identical to the baseline (order, names, prices, currency, url, billingDuration)
+No credit pack price appears as an Offer",P2,R-018,,new,New table from the Knowledge Center spec (REQ-001)
+TC-024,Offers unchanged by view or account,"The test site runs a build with this feature (confirmed by QA)
+Signed out, the en baseline Offers of TC-001 at hand","1. Open https://demo.myedit.online/en/pricing?pageType=CREDIT
+2. Read the rendered JSON-LD","The page opens on the Credit tab
+The six Offers are identical to the baseline (order, names, prices, currency, url, billingDuration)
+No credit pack price appears as an Offer",P2,R-019,,new,New table from the Knowledge Center spec (REQ-001)
+TC-025,Offers unchanged by view or account,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/en/pricing open, its six Offers read as in TC-001
+A Free test account","1. Sign in from the Pricing page with the Free test account
+2. Read the rendered JSON-LD without reloading
+3. Reload the page
+4. Read the rendered JSON-LD","Steps 2 and 4: the six Offers are identical to the signed-out baseline (order, names, prices, currency, url, billingDuration)",P2,R-020,Account from the web test accounts (run-web.md); no credentials in the table.,new,New table from the Knowledge Center spec (REQ-001)
+TC-026,Offers unchanged by view or account,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account on the Free plan
+The en signed-out baseline Offers of TC-001 at hand","1. Open https://demo.myedit.online/en/pricing
+2. Read the rendered JSON-LD","The six Offers are identical to the signed-out baseline (order, names, prices, currency, url, billingDuration)",P2,R-021,,new,New table from the Knowledge Center spec (REQ-001)
+TC-027,Offers unchanged by view or account,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that holds Audio Pro
+The en signed-out baseline Offers of TC-001 at hand","1. Open https://demo.myedit.online/en/pricing
+2. Read the rendered JSON-LD","The six Offers are identical to the signed-out baseline (order, names, prices, currency, url, billingDuration)",P2,R-021,Needs a test account on Audio Pro; Blocked (test-data) if none.,new,New table from the Knowledge Center spec (REQ-001)
+TC-028,Offers unchanged by view or account,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that holds Creator Pro
+The en signed-out baseline Offers of TC-001 at hand","1. Open https://demo.myedit.online/en/pricing
+2. Read the rendered JSON-LD","The six Offers are identical to the signed-out baseline (order, names, prices, currency, url, billingDuration)",P2,R-021,Needs a test account on Creator Pro; Blocked (test-data) if none.,new,New table from the Knowledge Center spec (REQ-001)
+TC-029,Offers unchanged by view or account,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that holds Studio Pro
+The en signed-out baseline Offers of TC-001 at hand","1. Open https://demo.myedit.online/en/pricing
+2. Read the rendered JSON-LD","The six Offers are identical to the signed-out baseline (order, names, prices, currency, url, billingDuration)",P2,R-021,Needs a test account on Studio Pro; Blocked (test-data) if none.,new,New table from the Knowledge Center spec (REQ-001)
+TC-030,Switching language,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/en/pricing open","1. Switch the site language to Japanese (jp) with the site's language selector
+2. Read the rendered JSON-LD","`offers` holds exactly six Offers, the jp ones of TC-006: 「オーディオ Pro (12 か月)」 · 10200 … 「スタジオ Pro (1 か月)」 · 3100
+Every Offer's `priceCurrency` is JPY and its `url` has the path /jp/pricing
+No en Offer (USD, 「Annual」 or 「Monthly」 in a name) is left",P2,R-022,,new,New table from the Knowledge Center spec (REQ-001)
+TC-031,Switching language,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/jp/pricing open","1. Switch the site language to Simplified Chinese (cn) with the site's language selector
+2. Read the rendered JSON-LD","`offers` holds exactly six Offers, the cn ones of TC-008: 「音频 Pro (年缴)」 · 468.00 … 「工作室 Pro (月缴)」 · 155.00
+Every Offer's `priceCurrency` is CNY and its `url` has the path /cn/pricing
+`RMB` appears nowhere
+No jp Offer (JPY) is left",P2,"R-022, R-013",,new,New table from the Knowledge Center spec (REQ-001)
+TC-032,Switching language,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/de/pricing open","1. Switch the site language to French (fr) with the site's language selector
+2. Read the rendered JSON-LD","`offers` holds exactly six Offers, the fr ones of TC-004: 「Audio Pro (Annuel)」 · 72.00 … 「Studio Pro (Mensuel)」 · 22.00
+Every Offer's `priceCurrency` is EUR and its `url` has the path /fr/pricing
+No Offer name with 「Jährlich」 or 「Monatlich」 is left",P2,R-022,Same currency on both pages: only the names and the url change.,new,New table from the Knowledge Center spec (REQ-001)
+TC-033,Leaving the Pricing page,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/en/pricing open on the Subscription tab","1. Open a tool page from the site's top menu (e.g. Video Enhancer)
+2. Read the tool page's rendered JSON-LD
+3. Open the same tool page address directly in a new tab
+4. Read its rendered JSON-LD","The Offers of step 2 are identical to those of step 4
+Step 2: none of the six Pricing Offers (e.g. 「Audio Pro (Annual)」) is on the tool page",P2,"R-023, R-024",Record the tool page address used.,new,New table from the Knowledge Center spec (REQ-001)
+TC-034,Leaving the Pricing page,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/en/pricing open on the Subscription tab","1. Go to a page that is not a tool page through an in-site link (e.g. Home from the header)
+2. Read that page's rendered JSON-LD
+3. Open the same address directly in a new tab
+4. Read its rendered JSON-LD","The JSON-LD of step 2 is identical to that of step 4
+Step 2: none of the six Pricing Offers is on the page",P2,R-023,Record the page address used.,new,New table from the Knowledge Center spec (REQ-001)
+TC-035,Leaving the Pricing page,"The test site runs a build with this feature (confirmed by QA)
+TC-033 steps 1–2 done: the tool page opened from https://demo.myedit.online/en/pricing","1. Press the browser's Back button
+2. Read the Pricing page's rendered JSON-LD","The Pricing page is shown again
+Its six Offers are identical to the en baseline of TC-001",P2,R-025,,new,New table from the Knowledge Center spec (REQ-001)
+TC-036,Leaving the Pricing page,"The test site runs a build with this feature (confirmed by QA)
+Signed out, https://demo.myedit.online/en/pricing?pageType=CREDIT open on the Credit tab","1. Open a tool page from the site's top menu (e.g. Video Enhancer)
+2. Read the tool page's rendered JSON-LD
+3. Open the same tool page address directly in a new tab
+4. Read its rendered JSON-LD","The Offers of step 2 are identical to those of step 4
+Step 2: none of the six Pricing Offers is on the tool page",P2,"R-023, R-024",,new,New table from the Knowledge Center spec (REQ-001)
+TC-037,Initial HTML without JavaScript,"The test site runs a build with this feature (confirmed by QA)
+Signed out","1. Open view-source:https://demo.myedit.online/en/pricing (the HTML as served, no JavaScript run)
+2. Find the `WebApplication` JSON-LD in it","`WebApplication` has no `offers`
+The initial HTML has no Offer priced 0.00 and no `RMB`",P1,R-026,The spec's acceptance 7 is checked on this HTML only.,new,New table from the Knowledge Center spec (REQ-001)
+TC-038,Initial HTML without JavaScript,"The test site runs a build with this feature (confirmed by QA)
+Signed out","1. Open view-source:https://demo.myedit.online/cn/pricing (the HTML as served, no JavaScript run)
+2. Find the `WebApplication` JSON-LD in it","`WebApplication` has no `offers`
+The initial HTML has no Offer priced 0.00 and no `RMB`",P2,"R-026, R-013",,new,New table from the Knowledge Center spec (REQ-001)
+TC-039,Initial HTML without JavaScript,"The test site runs a build with this feature (confirmed by QA)
+Signed out","1. Open view-source: of a tool editing page (e.g. https://demo.myedit.online/en/video-editor/video-enhancer/edit)
+2. Find the `WebApplication` JSON-LD in it","`WebApplication` has no `offers`
+The initial HTML has no Offer priced 0.00 and no `RMB`",P2,R-026,Tool route taken from the myedit/video-enhancer table; any tool /edit page will do. Record the address used.,new,New table from the Knowledge Center spec (REQ-001)
+TC-040,Initial HTML without JavaScript,"The test site runs a build with this feature (confirmed by QA)
+Signed in with any test account","1. Open view-source: of the Launcher page (the address the signed-in site opens as its home)
+2. Find the `WebApplication` JSON-LD in it","`WebApplication` has no `offers`
+The initial HTML has no Offer priced 0.00 and no `RMB`",P2,R-026,Record the Launcher address used.,new,New table from the Knowledge Center spec (REQ-001)
+TC-041,Initial HTML without JavaScript,"The test site runs a build with this feature (confirmed by QA)
+Production (https://myedit.online) still runs a build without this feature (its version read before the row)
+Signed out","1. Open https://demo.myedit.online/en/video-editor/video-enhancer/edit
+2. Read the rendered JSON-LD `offers`
+3. Open https://myedit.online/en/video-editor/video-enhancer/edit
+4. Read the rendered JSON-LD `offers`","The rendered `offers` on demo are identical to those on production (Q-5)",P3,R-027,Reference is production before v6.1 (Q-5); after the release the row needs another reference.,new,New table from the Knowledge Center spec (REQ-001)
+TC-042,Validation tools,"The test site runs a build with this feature (confirmed by QA)
+Signed out, the en Offers of TC-001 at hand","1. Copy the rendered JSON-LD `WebApplication` block of https://demo.myedit.online/en/pricing
+2. Paste it into the Schema Markup Validator (https://validator.schema.org/) as code
+3. Run the test","No syntax error is reported
+The validator lists six Offers whose `price` and `priceCurrency` match TC-001 one by one (USD, two decimals)",P2,R-028,Evidence: a screenshot of the validator result.,new,New table from the Knowledge Center spec (REQ-001)
+TC-043,Validation tools,"The test site runs a build with this feature (confirmed by QA)
+Signed out, the jp Offers of TC-006 at hand","1. Copy the rendered JSON-LD `WebApplication` block of https://demo.myedit.online/jp/pricing
+2. Paste it into the Schema Markup Validator (https://validator.schema.org/) as code
+3. Run the test","No syntax error is reported
+The validator lists six Offers whose `price` and `priceCurrency` match TC-006 one by one (JPY, no decimals)",P2,R-028,Evidence: a screenshot of the validator result.,new,New table from the Knowledge Center spec (REQ-001)
+TC-044,Validation tools,"The test site runs a build with this feature (confirmed by QA)
+Signed out, the cn Offers of TC-008 at hand","1. Copy the rendered JSON-LD `WebApplication` block of https://demo.myedit.online/cn/pricing
+2. Paste it into the Schema Markup Validator (https://validator.schema.org/) as code
+3. Run the test","No syntax error is reported
+The validator lists six Offers whose `price` and `priceCurrency` match TC-008 one by one (CNY, two decimals)",P2,R-028,Evidence: a screenshot of the validator result.,new,New table from the Knowledge Center spec (REQ-001)
+TC-045,Validation tools,"The test site runs a build with this feature (confirmed by QA)
+Signed out","1. Copy the rendered HTML of https://demo.myedit.online/en/pricing (with its JSON-LD)
+2. Test it as code in Google's Rich Results Test","A notice that `aggregateRating` or `review` is missing is accepted as the expected result
+The JSON-LD holds no `aggregateRating` and no `review`
+Any other warning or error is recorded as a Fail (question) for PM (Q-6)",P3,R-029,Evidence: a screenshot of the test result.,new,New table from the Knowledge Center spec (REQ-001)

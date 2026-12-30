@@ -1,0 +1,33 @@
+{
+ "draft": "20261229-210356",
+ "current": [],
+ "needs": {
+  "TC-030": ["account-without-subscription", "released-build-baseline"],
+  "TC-053": ["second-account-same-profile"],
+  "TC-054": ["same-account-second-profile"],
+  "TC-055": ["stock-library-51"],
+  "TC-056": ["stock-item-removed"],
+  "TC-058": ["signed-out-profile"]
+ },
+ "unavailable": {
+  "feature-build": "demo has no build with this feature yet (RD started 2026-12-29); every row waits until QA confirms the build",
+  "second-account-same-profile": "the run rules switch test accounts by Chrome profile, never by signing out and in; signing a second account into the default profile needs the user's go-ahead",
+  "same-account-second-profile": "a second Chrome profile signed in as the default account needs the user's sign-in",
+  "stock-item-removed": "RD must remove a stock item from the library on demo (Q-4)",
+  "stock-library-51": "the stock library may hold fewer than 51 items in a tab (spec 16.1 §5: still small)"
+ },
+ "phases": [
+  {
+   "id": "R1",
+   "name": "First full run (web, MyEdit demo), after QA confirms a build with the feature",
+   "round": true,
+   "note": "Chrome 1440 × 900, default account, its own Chrome profile. Read the build (version.json) at every segment start. Empty-state rows (TC-004 – TC-007) run before any row that adds stock: adding fills the browser-kept lists and only clearing browser data undoes it (one-way state).",
+   "segments": [
+    { "id": "R1-a", "name": "Stock panel and empty lists", "cases": ["TC-001", "TC-002", "TC-003", "TC-004", "TC-005", "TC-006", "TC-007", "TC-008", "TC-009", "TC-010", "TC-011", "TC-012", "TC-013", "TC-014", "TC-015", "TC-016"] },
+    { "id": "R1-b", "name": "Adding to the timeline", "cases": ["TC-017", "TC-018", "TC-019", "TC-020", "TC-021", "TC-022", "TC-023", "TC-024", "TC-025", "TC-026", "TC-027", "TC-028", "TC-029", "TC-030"] },
+    { "id": "R1-c", "name": "Recently used", "cases": ["TC-031", "TC-032", "TC-033", "TC-034", "TC-035", "TC-036", "TC-037", "TC-038", "TC-039", "TC-040", "TC-041", "TC-042", "TC-043", "TC-044", "TC-045", "TC-046", "TC-047", "TC-048", "TC-049", "TC-050", "TC-051", "TC-052", "TC-057", "TC-055"] },
+    { "id": "R1-d", "name": "Accounts, browsers, removed item, guest, layout", "cases": ["TC-053", "TC-054", "TC-056", "TC-058", "TC-059", "TC-060"] }
+   ]
+  }
+ ]
+}

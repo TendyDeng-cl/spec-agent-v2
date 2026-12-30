@@ -1,0 +1,387 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+"TC-001","Rename","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. Launcher Home open","1. Look at the Launcher left sidebar
+2. Click 「Projects」 in the left sidebar","Step 1: the sidebar item reads 「Projects」, not 「My Projects」
+Step 2: the Projects page opens
+Step 2: the page title reads 「Projects」
+Step 2: 「My Projects」 shows nowhere on the page","P1","R-001, R-002, R-043","","new",""
+"TC-002","Rename","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. Every tab of the Projects page holds at least one project
+3. Production https://myedit.online open in a second window with the same account, as the baseline
+4. Projects page open on demo","1. Click each tab in turn
+2. Open the sort control and choose another order
+3. Open the More menu of a project card
+4. Click New Project","Step 1: each tab lists its projects as on production
+Step 2: the list reorders as on production
+Step 3: the card menu offers the same actions as on production
+Step 4: New Project opens the same new-project flow as on production","P2","R-003","Spec: tabs, New Project, sort and card actions 「維持現狀」. Production is the baseline until this feature ships there.","new",""
+"TC-003","Rename","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. A Design project open in Photo Editor (opened from the Design tab of the Projects page)","1. Look at the tabs of the Photo Editor left panel
+2. Click the tab that used to read 「My Projects」","Step 1: the tab reads 「Projects」, not 「My Projects」
+Step 2: the panel opens and lists projects as before","P2","R-004","","new",""
+"TC-004","Rename","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. A project with at least one clip open in Video Editor (opened from the Video Editor tab of the Projects page)","1. Look at the tabs of the Video Editor left panel
+2. Click the tab that used to read 「My Projects」","Step 1: the tab reads 「Projects」, not 「My Projects」
+Step 2: the panel opens and lists projects as before","P2","R-005","","new",""
+"TC-005","Rename","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. Launcher Home open","1. Open the user menu (account button, top right)
+2. Click the link to the projects page","Step 1: the link reads 「Projects」, not 「My Projects」
+Step 2: the Projects page opens","P2","R-007, R-043","","new",""
+"TC-006","Rename","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The account has Podcast projects, so Podcast Studio shows the link that used to read 「More projects」
+3. Podcast Studio open where that link shows","1. Find the link that used to read 「More projects」
+2. Click it","Step 1: the link reads 「Projects」 (Q-2)
+Step 1: its exact text is recorded with a screenshot
+Step 2: the Projects page opens","P2","R-008, R-043","Q-2: the spec lists 「More projects」 among the link texts that change to 「Projects」. Where the link sits comes from the code-derived KC page derived-seo-entry-top-section (Podcast Studio entry area, Recently Used projects), not from PM.","new",""
+"TC-007","Rename","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account","1. Open the Launcher and each of its header menus
+2. Open the user menu
+3. Open the left side panels of Photo Editor, Video Editor and Podcast Studio
+4. Open the Projects page and each of its tabs","No label for this page reads 「My Projects」 in any of these places
+Every place where 「My Projects」 still shows is recorded with a screenshot (Q-2)","P3","R-009","Q-2: the spec's list of renamed places ends with 「等」.","new",""
+"TC-010","Search entry","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. Projects page open on the Design tab, which holds at least one project","1. Look at the controls beside New Project and the sort control
+2. Click the search icon","Step 1: a search icon sits beside New Project and the sort control
+Step 2: a search field expands
+Step 2: the empty field shows the placeholder 「Search projects」","P1","R-010, R-011","The look of the icon, the field (width, how it expands) and × is not checked until Design's new design is out (spec row 9, Q-7).","new",""
+"TC-012","Filtering","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. The Video Editor tab holds exactly two projects: 「TripVideo」, 「Clip01」
+4. Projects page open on the Design tab, search field expanded and empty","Type 「trip」 one letter at a time, without pressing Enter","The results follow each letter as it is typed, with no loading indicator
+After the last letter 「Trip Alpha」, 「my trip」, 「Weekend TRIP」 and 「Roadtrip」 show
+「Beach」 is hidden
+「TripVideo」 from the Video Editor tab does not show","P1","R-013, R-014, R-015, R-016","Project names are test data: set them up by renaming projects on their cards.","new",""
+"TC-013","Filtering","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab, search field expanded and empty","Type 「TRIP」","「Trip Alpha」, 「my trip」, 「Weekend TRIP」 and 「Roadtrip」 show, the same four as for 「trip」
+「Beach」 is hidden","P2","R-014","","new",""
+"TC-014","Filtering","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab, search field expanded and empty","1. Type 「oadtr」
+2. Delete the text with Backspace
+3. Type 「pha」","Step 1: only 「Roadtrip」 shows
+Step 3: only 「Trip Alpha」 shows","P2","R-015","Step 1 matches the middle of a name, step 3 its end.","new",""
+"TC-016","Filtering","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab
+4. 「trip」 typed in the search field (four results show)","1. Open the sort control and choose an alphabetical order
+2. Open the sort control and choose the opposite alphabetical order
+3. Click × and look at the full list in that same order","Step 1: the four results reorder
+Step 1: 「Beach」 stays hidden
+Step 1: 「trip」 stays in the field
+Step 2: the four results show in the opposite order
+Step 3: the four projects keep in the full list the same order they had among the results","P2","R-018","The spec does not define the sort orders themselves; the row checks that the results follow the chosen sort.","new",""
+"TC-017","Filtering","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds 「Beach」 and no other name containing 「beach」 or 「lagoon」
+3. Projects page open on the Design tab","1. Click the 「Beach」 card to open it in Photo Editor
+2. In Photo Editor rename the project to 「Lagoon」 and press Enter
+3. Go back to the browser tab with the Projects page and reload it
+4. Click the search icon
+5. Type 「lagoon」
+6. Delete the text with Backspace
+7. Type 「beach」","Step 5: the renamed project 「Lagoon」 shows
+Step 7: no project card shows
+Step 7: the no-results state shows 「No results found.」","P2","R-019, R-035","Renaming in the editor: click the name in the top bar (code-derived KC page derived-my-projects, not PM). Rename the project back afterwards. Renaming on the card during a search: Q-5, TC-048.","new",""
+"TC-018","Filtering","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Video Editor tab holds 「Clip01」 (with at least one clip) and no other name containing 「clip01」 or 「harbor」
+3. Projects page open on the Video Editor tab","1. Click the 「Clip01」 card to open it in Video Editor
+2. In Video Editor rename the project to 「Harbor」 and press Enter
+3. Go back to the browser tab with the Projects page and reload it
+4. Click the search icon
+5. Type 「harbor」
+6. Delete the text with Backspace
+7. Type 「clip01」","Step 5: the renamed project 「Harbor」 shows
+Step 7: no project card shows
+Step 7: the no-results state shows 「No results found.」","P2","R-019, R-035","Rename the project back to 「Clip01」 afterwards.","new",""
+"TC-019","Filtering","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab, search field expanded and empty","1. Type 「trip 」 (trip followed by one space)
+2. Delete the text with Backspace
+3. Type 「 trip」 (one space followed by trip)","Step 1: only 「Trip Alpha」 shows
+Step 3: only 「my trip」 and 「Weekend TRIP」 show","P2","R-020","KC#6d69a874e8ec: leading and trailing spaces are kept.","new",""
+"TC-020","Filtering","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab, search field expanded and empty","1. Type one space
+2. Click an empty area of the page outside the field","Step 1: only 「Trip Alpha」, 「my trip」 and 「Weekend TRIP」 show
+Step 1: 「Roadtrip」 and 「Beach」 are hidden
+Step 2: the field stays expanded with the space in it
+Step 2: the results stay the same","P2","R-021, R-023","","new",""
+"TC-021","Filtering","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Video Editor tab holds exactly two projects: 「TripVideo」, 「Clip01」
+3. Projects page open on the Video Editor tab, search field expanded and empty","Type one space","No project card shows
+The no-results state shows 「No results found.」 and 「Please try a different search.」","P2","R-022, R-035","","new",""
+"TC-023","Filtering","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds 「Summer_Trip(1)」, 「Trip Alpha」 and 「Beach」, and no other name containing 「(1)」 or 「_」
+3. Projects page open on the Design tab, search field expanded and empty","1. Type 「(1)」
+2. Delete the text with Backspace
+3. Type 「_trip」","Step 1: only 「Summer_Trip(1)」 shows
+Step 3: only 「Summer_Trip(1)」 shows","P3","R-024, R-014","Punctuation is matched as typed (partial match, KC#6d69a874e8ec).","new",""
+"TC-024","Filtering","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds more projects than fit on one screen (at least 40), one of them named 「Zebra Last」 and placed at the end of the list by the chosen sort
+3. Projects page open on the Design tab, scrolled to the top","1. Without scrolling, click the search icon
+2. Type 「zebra」
+3. Click ×
+4. Scroll the list to the bottom","Step 2: 「Zebra Last」 shows at once, with no loading indicator
+Step 4: the list holds every project of the tab (the count set up in Precondition 2)
+Step 4: no more projects load while scrolling and no loading indicator shows","P2","R-017, R-016","KC#b40417ce31d0: the tab loads all its projects on entry and search filters that full list.","new",""
+"TC-025","Filtering","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The AI Mini Drama tab holds 「Trip Drama」 and one other project whose name has no 「trip」
+3. Projects page open on the AI Mini Drama tab, search field expanded and empty","Type 「trip」","Only 「Trip Drama」 shows
+The other project is hidden","P3","R-013","Fixture: an AI Mini Drama project exists only after a story is submitted; park the row if the account has none and none may be made.","new",""
+"TC-030","Clear and collapse","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab
+4. 「trip」 typed in the search field (four results show)","Click × in the search field","The text is cleared
+The field collapses to the search icon
+All five Design projects show again","P1","R-025","","new",""
+"TC-031","Clear and collapse","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab, search field expanded and empty","Click an empty area of the page outside the field","The field collapses to the search icon
+All five Design projects still show","P2","R-026","","new",""
+"TC-032","Clear and collapse","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab, search field expanded and empty","1. Click in the empty search field
+2. Press Esc","Step 2: the field collapses to the search icon
+Step 2: all five Design projects still show","P2","R-027","","new",""
+"TC-033","Clear and collapse","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab
+4. 「trip」 typed in the search field (four results show)","Click an empty area of the page outside the field (not a card)","The field stays expanded
+「trip」 stays in the field
+Only the four results still show","P2","R-028","","new",""
+"TC-034","Clear and collapse","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab
+4. 「trip」 typed in the search field (four results show)","1. Click in the search field
+2. Press Esc","Step 2: 「trip」 stays in the field
+Step 2: the field stays expanded
+Step 2: only the four results still show","P2","R-029","KC#2e8b0c4de8ec: Esc with text does nothing.","new",""
+"TC-035","Clear and collapse","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab
+4. 「trip」 typed in the search field (four results show)","1. Delete all the text with Backspace
+2. Click an empty area of the page outside the field","Step 1: the field stays expanded and empty
+Step 1: all five Design projects show
+Step 2: the field collapses to the search icon","P2","R-030","","new",""
+"TC-036","Clear and collapse","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab, search field expanded and empty","1. Look for × in the empty field
+2. If × shows, click it","Step 1: whether × shows while the field is empty is recorded (Q-6)
+Step 2: the field collapses to the search icon and all five Design projects show","P3","R-025","Q-6: the spec states × only for clearing text.","new",""
+"TC-040","Tabs and navigation","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. The Video Editor tab holds exactly two projects: 「TripVideo」, 「Clip01」
+4. Projects page open on the Design tab
+5. 「trip」 typed in the search field (four results show)","1. Click the Video Editor tab
+2. Click the Design tab","Step 1: the field stays expanded with 「trip」
+Step 1: only 「TripVideo」 shows
+Step 1: 「Clip01」 is hidden
+Step 2: the four Design results show again with 「trip」 in the field","P1","R-031, R-013","","new",""
+"TC-042","Tabs and navigation","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab
+4. 「trip」 typed in the search field (four results show)","1. Click Home in the Launcher left sidebar
+2. Click 「Projects」 in the left sidebar","Step 2: the search field is still expanded with 「trip」
+Step 2: the Design tab still shows only the four results","P2","R-032","","new",""
+"TC-043","Tabs and navigation","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab
+4. 「trip」 typed in the search field (four results show)","1. Click Creations in the Launcher left sidebar
+2. Click 「Projects」 in the left sidebar","Step 2: the search field is still expanded with 「trip」
+Step 2: the Design tab still shows only the four results","P2","R-032","","new",""
+"TC-044","Tabs and navigation","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab
+4. 「trip」 typed in the search field (four results show)","1. In the same browser tab, open a MyEdit page outside the Launcher (for example a tool page, by its address)
+2. Press the browser's Back button","Step 2: the Projects page shows the search collapsed to the icon
+Step 2: the full list shows (all five Design projects)","P2","R-033","Use the same browser tab: a tool opened from a Launcher menu may open a new browser tab and leave the Projects page in place.","new",""
+"TC-045","Tabs and navigation","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab
+4. 「trip」 typed in the search field (four results show)","1. In the same browser tab, open a MyEdit page outside the Launcher (for example a tool page, by its address)
+2. Open the Launcher from that page
+3. Click 「Projects」 in the left sidebar","Step 3: the search is collapsed to the icon
+Step 3: the full list shows","P2","R-033","","new",""
+"TC-046","Tabs and navigation","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab
+4. 「trip」 typed in the search field (four results show)","Reload the page (F5)","The search is collapsed to the icon
+The full list shows (all five Design projects)","P2","R-034","","new",""
+"TC-047","Tabs and navigation","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. One tab holds no project at all (for example AI Mini Drama)
+4. Projects page open on the Design tab
+5. 「trip」 typed in the search field (four results show)","1. Click the tab with no project
+2. Reload the page
+3. Click the tab with no project again","Step 1: whether the field stays with 「trip」 is recorded (Q-4)
+Step 1: whether the no-results state or the usual no-projects page shows is recorded (Q-4)
+Step 3: whether the search icon shows in the empty tab is recorded (Q-4)
+Any outcome is recorded as a Fail (question) for PM, not a pass","P3","R-031","Q-4: the spec does not say what an empty tab shows during a search.","new",""
+"TC-048","Tabs and navigation","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab
+4. 「trip」 typed in the search field (four results show)","1. Rename the 「Roadtrip」 card on the list to 「Road」 (click its name, type, press Enter)
+2. Click × in the search field
+3. Click the search icon
+4. Type 「trip」
+5. Rename the 「Beach」 card to 「Beach trip」 the same way","Step 1: whether 「Road」 leaves the results at once is recorded (Q-5)
+Step 5: whether 「Beach trip」 joins the results at once is recorded (Q-5)
+Any outcome is recorded as a Fail (question) for PM, not a pass","P3","R-019","Q-5. Rename both projects back afterwards.","new",""
+"TC-050","No results","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab, search field expanded and empty","Type 「zzzz」","No project card shows
+A light grey illustration shows in the centre of the list area
+The line 「No results found.」 shows with it
+The line 「Please try a different search.」 shows under it
+New Project still shows above the list","P2","R-035, R-036","Keep a screenshot: the illustration and layout are compared with the finished design when QA has it (Q-3).","new",""
+"TC-051","No results","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Projects page open on the Design tab
+4. 「zzzz」 typed in the search field (no-results state shows)","Click New Project","The same new-project flow opens as without a search (TC-002)","P2","R-036","","new",""
+"TC-052","No results","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. Every tab holds at least one project and no name containing 「zzzz」
+3. Projects page open on the Design tab
+4. 「zzzz」 typed in the search field","1. Click the Video Editor tab
+2. Click the AI Video Storyteller tab
+3. Click the AI Mini Drama tab
+4. Click the Podcast tab","Steps 1–4: each tab shows no project card
+Steps 1–4: each tab shows 「No results found.」 and 「Please try a different search.」 in the centre of the list area
+Steps 1–4: New Project still shows above the list","P3","R-035, R-036, R-031","Each tab draws its own no-results state (code-derived KC guide feature-launcher-projects-add-search-bar), so each is checked. Keep a screenshot per tab (Q-3).","new",""
+"TC-060","Special cards and global search","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The AI Video Storyteller tab holds one task card still generating, one failed task card and one completed project, each with a different name (task cards are named by time, like 261104_1530)
+3. Projects page open on the AI Video Storyteller tab, search field expanded and empty","1. Type the full name of the generating card
+2. Delete the text with Backspace
+3. Type the full name of the failed card","Step 1: the generating card shows
+Step 1: the failed card and the completed project are hidden
+Step 3: the failed card shows
+Step 3: the generating card and the completed project are hidden","P2","R-038, R-013","Fixture: a generating card exists only while a generation runs (starting one costs credits: needs QA's go-ahead); a failed card needs a failed generation. Park the row when either is missing.","new",""
+"TC-061","Special cards and global search","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The build also has the Launcher header global search (spec Launcher: Add Global Search)
+3. The AI Video Storyteller tab holds a generating task card, a failed task card and a completed project whose names share one part (for example 「2612」)
+4. Launcher open","1. Click the header global search
+2. Type the shared part of the names","Step 2: the global search's Projects group lists the completed project
+Step 2: it lists neither the generating nor the failed task card","P2","R-039","Global search is its own spec; the row is Blocked while the build lacks it. Same fixture as TC-060.","new",""
+"TC-062","Special cards and global search","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The account has never created the Podcast demo project, so the Podcast tab shows the demo project card (「建立示範專案」 in the spec) first
+3. The Podcast tab also holds 「Trip Talk」 and 「Interview」
+4. Projects page open on the Podcast tab, search field expanded and empty","Type 「trip」","The demo project card is hidden
+Only 「Trip Talk」 shows
+「Interview」 is hidden","P2","R-040, R-013","Never click or delete the demo card: either ends it for the account for good (code-derived KC page derived-my-projects). The spec names the card in Chinese; the site shows its own English label.","new",""
+"TC-063","Special cards and global search","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The account has never created the Podcast demo project, so the Podcast tab shows the demo project card first
+3. The Podcast tab also holds 「Trip Talk」 and 「Interview」
+4. Projects page open on the Podcast tab, search field expanded and empty","Type one space","The demo project card is hidden
+Only 「Trip Talk」 shows
+「Interview」 is hidden","P3","R-023, R-040","KC#6d69a874e8ec: spaces only count as text, so the demo card hides.","new",""
+"TC-064","Special cards and global search","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The account has never created the Podcast demo project
+3. The Podcast tab also holds 「Trip Talk」 and 「Interview」
+4. Projects page open on the Podcast tab
+5. 「trip」 typed in the search field (demo card hidden)","Click × in the search field","The field collapses to the search icon
+The demo project card shows again as the first card
+「Trip Talk」 and 「Interview」 show","P2","R-041, R-025","","new",""
+"TC-065","Special cards and global search","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The account has never created the Podcast demo project
+3. The Podcast tab also holds 「Trip Talk」 and 「Interview」
+4. Projects page open on the Podcast tab
+5. 「trip」 typed in the search field (demo card hidden)","Delete all the text with Backspace","The field stays expanded and empty
+The demo project card shows again as the first card
+「Trip Talk」 and 「Interview」 show","P3","R-041, R-030","","new",""
+"TC-066","Special cards and global search","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The build also has the Launcher header global search (spec Launcher: Add Global Search)
+3. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+4. Projects page open on the Design tab, search collapsed","1. Type 「beach」 in the header global search
+2. Click the search icon on the Projects page
+3. Type 「trip」 in the Projects search field
+4. Click the header global search","Step 2: the Projects search field is empty and shows 「Search projects」
+Step 3: only the four 「trip」 results show
+Step 4: the header global search does not show 「trip」
+Step 4: the Projects search field still holds 「trip」","P2","R-037","Global search is its own spec; what it lists is not checked here. Blocked while the build lacks it.","new",""
+"TC-070","Entry › User menu › Projects","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds exactly five projects: 「Trip Alpha」, 「my trip」, 「Weekend TRIP」, 「Roadtrip」, 「Beach」
+3. Launcher Home open","1. Open the user menu
+2. Click 「Projects」
+3. Click the search icon
+4. Type 「trip」
+5. Click ×","Step 2: the Projects page opens with the search icon beside New Project and the sort control
+Step 3: the field expands with the placeholder 「Search projects」
+Step 4: only the names in the open tab that contain 「trip」 show
+Step 5: the field collapses to the icon and the full list shows","P3","R-043, R-010, R-011, R-013, R-025","UI pass (pass 12): the controls of TC-010, TC-012 and TC-030 once from this entry.","new",""
+"TC-071","Entry › Podcast link","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Podcast tab holds 「Trip Talk」 and 「Interview」
+3. Podcast Studio open where the renamed link shows (as in TC-006)","1. Click the link that used to read 「More projects」
+2. On the page that opens, click the search icon
+3. Type 「trip」
+4. Click ×","Step 1: the Projects page opens with the search icon beside New Project and the sort control
+Step 2: the field expands with the placeholder 「Search projects」
+Step 3: only the names in the open tab that contain 「trip」 show
+Step 4: the field collapses to the icon and the full list shows","P3","R-043, R-010, R-011, R-013, R-025","UI pass (pass 12). The link may open the page in a new browser tab (code-derived KC page derived-seo-entry-top-section).","new",""
+"TC-072","Entry › Editor panel","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+2. The Design tab holds more than nine projects, 「Trip Alpha」 among them
+3. A Design project open in Photo Editor","1. Open the 「Projects」 tab of the left panel
+2. Click the panel's link to the full projects page
+3. Click the search icon
+4. Type 「trip」
+5. Click ×","Step 2: the Projects page opens with the search icon beside New Project and the sort control
+Step 3: the field expands with the placeholder 「Search projects」
+Step 4: only the names in the open tab that contain 「trip」 show
+Step 5: the field collapses to the icon and the full list shows","P3","R-004, R-010, R-011, R-013, R-025","UI pass (pass 12). The panel shows its link to the full page only with more than nine projects (code-derived KC page derived-my-projects › Editor Side Panel, not PM).","new",""
+"TC-080","Mobile","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online with the test account
+2. Chrome DevTools device emulation on, with a phone and its user agent (for example iPhone 14 Pro), page reloaded
+3. Launcher Home open","Click the link to the projects page in the Launcher's mobile navigation","The Projects page does not open
+The mobile not-supported notice shows
+The notice names the page 「Projects」 and does not contain 「My Projects」
+The notice's full text is recorded (Q-1)","P2","R-006, R-042","The spec is for PC only; emulation is used only to see the notice. Q-1: the spec quotes only the start of the old text.","new",""
+"TC-081","Mobile","The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online with the test account
+2. Chrome DevTools device emulation on, with a phone and its user agent (for example iPhone 14 Pro)","Open https://demo.myedit.online/en/cloud/project directly in the address bar","The project list does not show
+The mobile not-supported notice shows
+The notice names the page 「Projects」 and does not contain 「My Projects」","P2","R-042, R-006","Address from the KC page derived-my-projects › Live Pages (code-derived). KB KP-046: a direct link is blocked too.","new",""

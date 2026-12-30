@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/photo-editor-v2-pip-bg-tools",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T13:34:13.103Z",
+  "spec_set_sha256": "6ecdd1afb3d4d908aab94badbcfd4869f1c29e3501d2643f8deaf24c0f6841c4",
+  "files": [
+    {
+      "name": "kc-photo-editor-v2-pip-bg-tools-20261229-d7aacbd.md",
+      "sha256": "c837a30ad19689e250386c595de407fcae87cb679ccc6fc1158b81e1141d3af5",
+      "bytes": 14285
+    }
+  ]
+}

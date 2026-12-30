@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/eu-ai-act-add-ai-labels-to-cl-provided-content",
+  "platform": "web",
+  "title": "EU AI Act: Add AI labels to CL-provided content",
+  "draft": "20261230-115329",
+  "created_at": "2026-12-30T03:53:29.917Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-eu-ai-act-add-ai-labels-to-cl-provided-content-20261230-8d189b9.md",
+      "sha256": "efc326f82afe82ab33de9497c9c6fb795a0455951eefe75349aaa22031013776",
+      "bytes": 3886
+    }
+  ],
+  "spec_set_sha256": "30519d958d21d054af18ac2d62a286eebdd93dfb52f29f620fa73e548a3b9681"
+}

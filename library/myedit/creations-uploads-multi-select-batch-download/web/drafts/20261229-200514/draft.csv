@@ -1,0 +1,427 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Launcher › Creations page open, not in select mode, the current tab holds at least 3 finished creations","1. Move the mouse over one card
+2. Move the mouse off the card","Step 1: the hovered card shows its checkbox at its top left
+Step 1: the cards not hovered show no checkbox
+Step 2: the checkbox is hidden again",P2,R-001,,new,New table (REQ-001)
+TC-002,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Launcher › Creations page open, not in select mode, the current tab holds at least 3 finished creations","1. Hover a card
+2. Click its checkbox","The page enters select mode
+Every card shows its checkbox without hovering
+The clicked card's checkbox is checked
+The bottom bar shows 「1 Selected」, Select All, Download, Delete and ×
+Download is drawn as the primary button","P1","R-002, R-003, R-004",Note whether the bottom bar covers the last row of cards (KP-053 context; not asserted).,new,New table (REQ-001)
+TC-003,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 1 card checked, the current tab holds at least 3 finished creations","1. Check a second card
+2. Check a third card
+3. Uncheck the first card","Step 1: the bar shows 「2 Selected」
+Step 2: the bar shows 「3 Selected」
+Step 3: the bar shows 「2 Selected」",P2,R-004,,new,New table (REQ-001)
+TC-004,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page with at least two tabs that hold creations, select mode with 2 cards checked in the current tab","1. Switch to another tab
+2. Switch back to the first tab","Step 1: no card in the new tab is checked and the count no longer shows 2
+Step 2: the 2 cards checked before are no longer checked",P2,R-005,The spec does not say whether switching tabs also leaves select mode; record whether the bottom bar stays.,new,New table (REQ-001)
+TC-005,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. A creation is still generating (start one in any tool just before)
+4. Creations page open on the tab that shows the generating item, select mode with 1 other card checked","Try to check the generating item (click where its checkbox would be)","The generating item cannot be checked
+The count stays 「1 Selected」",P2,R-006,Fixture: a generation long enough to reach the page while it runs.,new,New table (REQ-001)
+TC-006,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. A creation is still generating
+4. Creations page open on the tab that shows it, select mode with 1 card checked
+5. Count the tab's finished and failed items (N)",Click Select All,"Every finished and failed item of the tab is checked
+The generating item is not checked
+The bar shows 「N Selected」",P2,"R-006, R-009",,new,New table (REQ-001)
+TC-007,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page open on a tab that holds a failed item (a failed generation)","1. Hover the failed item
+2. Check its checkbox","Step 1: the failed item shows a checkbox
+Step 2: it is checked, select mode starts and the bar shows 「1 Selected」",P2,R-007,Fixture: a failed generation on the account.,new,New table (REQ-001)
+TC-008,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page open on a tab that holds a creation with the premium icon (needs an upgrade)","1. Hover the premium creation
+2. Check its checkbox","Step 1: the premium creation shows a checkbox like other cards
+Step 2: it is checked and the bar shows 「1 Selected」
+Step 2: no upgrade dialog opens on checking",P2,R-008,Fixture: a watermarked creation the account's plan cannot download without a watermark.,new,New table (REQ-001)
+TC-009,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page, current tab fully loaded with finished creations, at least 1 premium creation and 1 failed item, nothing generating
+4. Count the tab's items (N)
+5. Select mode with 1 card checked",Click Select All,"Every item of the tab is checked, the premium creation and the failed item included
+The bar shows 「N Selected」",P1,"R-009, R-008, R-007",,new,New table (REQ-001)
+TC-010,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome on Windows at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page, current tab fully loaded with finished creations and at least 1 premium creation, nothing generating
+4. Count the tab's items (N)
+5. Not in select mode, focus on the page (not in a text field)",Press Ctrl+A,"Every item of the tab is checked, the premium creation included
+The page is in select mode and the bar shows 「N Selected」",P2,"R-009, R-008",The spec does not say whether Ctrl+A also starts select mode from outside it; record if it does nothing until a card is checked first.,new,New table (REQ-001)
+TC-011,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome on macOS at 1440 × 900 with the Studio Pro test account
+3. Creations page, current tab fully loaded, nothing generating, N items
+4. Select mode with 1 card checked, focus on the page","1. Press ⌘+A
+2. Press ⌘+A again","Step 1: every item of the tab is checked and the bar shows 「N Selected」
+Step 2: no item is checked",P3,"R-009, R-012",Needs a Mac with Chrome.,new,New table (REQ-001)
+TC-012,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome on Windows at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode, every item of the tab checked with Ctrl+A, focus on the page",Press Ctrl+A again,"No item is checked
+The page stays in select mode",P2,"R-012, R-015",,new,New table (REQ-001)
+TC-013,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. A Creations tab with more items than the first load shows (keeps loading on scroll), its total known (N)
+4. Page just opened, not scrolled, select mode with 1 card checked","1. Click Select All at once
+2. Wait without scrolling until loading ends
+3. Scroll to the end of the list","Step 1: the bar shows 「N Selected」, the real total, not only the loaded cards
+Step 1: Download is not enabled while the remaining items load
+Step 2: Download becomes enabled once loading ends
+Step 3: every card down to the last is checked",P2,"R-010, R-011","Q-1: record what the bar shows while loading (S13 / My Library show 「Selecting... {count} items」; S12 does not quote it) and the time until Download is enabled. Fixture: an account with many creations in one tab.",new,New table (REQ-001)
+TC-014,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 1 card checked","1. Type 「ab」 in the page's search field and keep the cursor there
+2. Press Ctrl+A","Step 2: the text 「ab」 in the search field is selected
+Step 2: no further card is checked",P2,R-013,Typing changes the search text and clears the selection (R-017); the check is that Ctrl+A checks no cards.,new,New table (REQ-001)
+TC-015,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 1 card checked","1. Click the header's Global Search and type 「ab」
+2. Press Ctrl+A","Step 2: the text in Global Search is selected
+Step 2: the cards stay as they were (1 checked)",P3,R-020,Rule from KC question #3ab59356899e (S13 answer; PM said it holds on any page).,new,New table (REQ-001)
+TC-016,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 2 cards checked","1. Uncheck both cards
+2. Try Download and Delete
+3. Click ×","Step 1: the page stays in select mode: every card still shows its checkbox and the bottom bar stays
+Step 2: record whether Download and Delete can be pressed and what happens (Q-2)
+Step 2: any outcome is recorded as Fail (question) for PM until Q-2 is answered
+Step 3: the page leaves select mode and the bottom bar disappears",P2,"R-015, R-014",Q-2. Record the count text at zero.,new,New table (REQ-001)
+TC-017,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 2 cards checked",Click × in the bottom bar,"The page leaves select mode
+The bottom bar disappears
+No card is checked and the cards show no checkbox until hovered",P1,"R-014, R-003",,new,New table (REQ-001)
+TC-018,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page, the current tab holds items whose names match a search word and items that do not
+4. The word typed in the page's search field, the results shown (M items)
+5. Select mode with 1 shown card checked","1. Click Select All
+2. Clear the search text","Step 1: the bar shows 「M Selected」 and every shown result is checked
+Step 2: the items the search had hidden are not checked",P2,"R-016, R-017","Step 2 changes the search text, which clears the selection (R-017); judge step 2 by the hidden items only.",new,New table (REQ-001)
+TC-019,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome on Windows at 1440 × 900 with the Studio Pro test account
+3. Creations page, a search word typed in the page's search field that shows M of the tab's items
+4. Select mode with 1 shown card checked, focus moved out of the search field onto the page",Press Ctrl+A,"Only the M shown results are checked
+The bar shows 「M Selected」",P2,R-016,,new,New table (REQ-001)
+TC-020,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page, a search word typed, 2 shown results checked","Add one letter to the search text","No item is checked any more
+The page stays in select mode",P2,"R-017, R-015",,new,New table (REQ-001)
+TC-021,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page with creations from at least two tools, one tool tag filter on that shows K items
+4. Select mode with 1 shown card checked",Click Select All,"Only the K items of the tag are checked
+The bar shows 「K Selected」",P2,R-018,,new,New table (REQ-001)
+TC-022,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome on Windows at 1440 × 900 with the Studio Pro test account
+3. Creations page, one tool tag filter on that shows K items
+4. Select mode with 1 shown card checked, focus on the page",Press Ctrl+A,"Only the K items of the tag are checked
+The bar shows 「K Selected」",P3,R-018,,new,New table (REQ-001)
+TC-023,Select mode,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page, one tool tag filter on, 2 of its items checked",Choose another tool tag,"No item is checked any more
+The page stays in select mode",P2,"R-019, R-015",,new,New table (REQ-001)
+TC-024,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 2 finished creations checked that may be deleted",Click Delete in the bottom bar,"Exactly one confirmation dialog opens
+Its title is 「Permanently Delete」
+Its body is 「After clicking 'Delete', you will permanently delete these files and they can't be retrieved anymore.」
+Its buttons are Cancel and Delete
+The dialog shows no number of selected files",P1,"R-023, R-024, R-025, R-026, R-027",Today's My Library multi-select delete shows two dialogs; this one must show one.,new,New table (REQ-001)
+TC-025,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 2 creations checked, the 「Permanently Delete」 dialog open",Click Cancel,"The dialog closes
+Both creations stay in the list
+After a page reload both creations are still there",P2,R-028,Record whether the 2 cards stay checked after Cancel (spec silent).,new,New table (REQ-001)
+TC-026,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 3 disposable creations checked, their names noted
+4. My Library's multi-select delete seen once on the same account for comparison","1. Click Delete in the bottom bar
+2. Click Delete in the dialog
+3. Wait for the delete to end
+4. Reload the page","Step 2: the deleting progress is the same as My Library's multi-select delete
+Step 2: no wait with no other useful action lasts over 5 s without animation or 10 s with animation
+Step 3: the 3 creations are gone from the list
+Step 4: the 3 creations are still gone",P1,"R-029, R-030, R-059","Q-4: record the progress text and look. Q-5: record whether the page leaves select mode after the delete; any outcome is recorded as Fail (question) for PM. Delete is permanent: use disposable creations.",new,New table (REQ-001)
+TC-027,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page in select mode with 1 disposable premium creation, 1 failed item and 1 disposable finished creation checked","1. Click Delete in the bottom bar
+2. Click Delete in the dialog
+3. Reload the page","Step 1: the 「Permanently Delete」 dialog opens, with no upgrade dialog
+Step 2: all 3 items are deleted, the premium creation and the failed item included
+Step 3: the 3 items are still gone",P2,"R-032, R-007, R-029",Delete is permanent: use disposable items.,new,New table (REQ-001)
+TC-028,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 2 disposable creations checked, the 「Permanently Delete」 dialog open
+4. My Library's multi-select delete failure seen once on the same account with the network offline, for comparison","1. Set Chrome DevTools › Network to Offline
+2. Click Delete in the dialog
+3. Set the network back online
+4. Reload the page","Step 2: the error handling is the same as My Library's multi-select delete under the same failure
+Step 4: the creations that the error said were not deleted are still in the list",P2,R-031,"Q-4: record the error text and which items stay. Free route: DevTools offline, no fixture needed.",new,New table (REQ-001)
+TC-029,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page, one finished image creation downloaded once from its card's single Download and the file's name and size noted
+4. Select mode with only that creation checked",Click Download in the bottom bar,"The file downloads the same way as the single download: one file, no ZIP
+Its name, extension and size match the single download's",P1,R-033,,new,New table (REQ-001)
+TC-030,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 2 finished creations checked (one image, one video), their names noted
+4. The computer's clock noted","1. Click Download in the bottom bar
+2. Open the downloaded ZIP","Step 1: one ZIP downloads, named MyEdit_Creations_YYMMDD_HHMM.zip with the date and time when Download was pressed
+Step 2: the ZIP holds the 2 files with their names and extensions
+Step 2: each file opens",P1,"R-034, R-038",Q-6: the row assumes the computer's local time to the minute; record the name.,new,New table (REQ-001)
+TC-031,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. A Creations tab with at least 51 finished creations, total under 1 GB
+4. Select mode with exactly 50 creations checked","1. Click Download in the bottom bar
+2. Open the ZIP","Step 1: one ZIP downloads, named MyEdit_Creations_YYMMDD_HHMM.zip with no _1 suffix
+Step 2: it holds all 50 files",P2,R-036,Fixture: 51 or more small creations in one tab.,new,New table (REQ-001)
+TC-032,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. A Creations tab with at least 51 finished creations, total under 1 GB
+4. Select mode with exactly 51 creations checked","1. Click Download in the bottom bar
+2. Open both ZIPs","Step 1: two ZIPs download one after another, MyEdit_Creations_YYMMDD_HHMM_1.zip and MyEdit_Creations_YYMMDD_HHMM_2.zip
+Step 2: the first holds 50 files and the second 1, together the 51 selected files with no file twice",P1,R-036,Chrome may ask once to allow multiple downloads; allow it and note it.,new,New table (REQ-001)
+TC-033,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. A Creations tab with video creations that together exceed 1 GB in fewer than 50 files, sizes noted
+4. Select mode with those creations checked","1. Click Download in the bottom bar
+2. Open each ZIP","Step 1: more than one ZIP downloads, one after another, named with _1, _2 and so on
+Step 2: no ZIP is much over 1 GB
+Step 2: together the ZIPs hold every selected file once",P2,R-037,Q-7: record each ZIP's size and file count. Fixture: large video creations.,new,New table (REQ-001)
+TC-034,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Three finished creations in one tab with the same file name and extension (renamed if needed)
+4. Select mode with those 3 checked","1. Click Download in the bottom bar
+2. Open the ZIP","Step 2: the ZIP holds 3 files
+Step 2: one keeps the plain name, the others carry (1) and (2)
+Step 2: all three keep the extension",P2,R-039,Q-8: record the exact form (where (1) goes and any space).,new,New table (REQ-001)
+TC-035,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 2 disposable finished creations checked","1. Click Download in the bottom bar
+2. Once the download starts, click Delete in the bottom bar
+3. Click Delete in the dialog","Step 1: after the download starts both creations are still checked and the bar still shows 「2 Selected」
+Step 3: both creations are deleted",P2,"R-040, R-029",,new,New table (REQ-001)
+TC-036,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Two creations without the premium icon, each downloaded once from its card's single Download, noting whether each file has a watermark
+4. Select mode with those 2 checked","1. Click Download in the bottom bar
+2. Open the ZIP","Step 2: each file in the ZIP has a watermark exactly when its single download has one
+Step 2: each file's content matches its single download",P2,R-055,,new,New table (REQ-001)
+TC-037,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. A video creation whose single Download is limited on this account (Q-13), its single-download result noted
+4. Select mode with that video and 1 image creation checked",Click Download in the bottom bar,"The video gets the same limit as its single download (the same prompt or the same limited file)
+The image downloads as usual",P3,R-056,Q-13: which video download limit applies is not stated; parked until PM names it (needs: limited video fixture).,new,New table (REQ-001)
+TC-038,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 2 finished creations and 1 failed item checked","1. Click Download in the bottom bar
+2. Open the ZIP","Step 1: one ZIP downloads
+Step 2: it holds only the 2 finished creations, nothing for the failed item",P2,R-053,,new,New table (REQ-001)
+TC-039,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page with at least 2 failed items and 1 finished creation in the tab","1. Check one failed item
+2. Check a second failed item
+3. Check the finished creation","Step 1: Download is disabled
+Step 2: Download is disabled
+Step 3: Download is enabled",P2,R-054,,new,New table (REQ-001)
+TC-040,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 3 finished creations checked
+4. One of their file requests blocked with Chrome DevTools › Network request blocking (only if the ZIP is built in the browser, Q-12)","1. Click Download in the bottom bar
+2. Open the ZIP","Step 1: a toast says how many files couldn't be downloaded (1)
+Step 2: the ZIP holds the 2 other files",P2,R-052,"Q-12: record the toast text. Parked (needs: failure fixture) if the ZIP is built on the server and no file can be made to fail.",new,New table (REQ-001)
+TC-041,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Chrome tab A: Creations page in select mode with 10 creations checked
+4. Chrome tab B: Uploads page in select mode with 10 files checked","1. Click Download in tab A
+2. Click Download in tab B at once
+3. Open both ZIPs","Step 3: two ZIPs arrive, MyEdit_Creations_YYMMDD_HHMM.zip and MyEdit_Uploads_YYMMDD_HHMM.zip
+Step 3: each holds its own page's 10 files and none of the other page's",P3,R-057,,new,New table (REQ-001)
+TC-042,Batch download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Creations page in select mode with 30 or more creations checked (several hundred MB)","1. Click Download in the bottom bar
+2. Watch the page until the browser download starts","No wait with no other useful action lasts over 5 s without animation or 10 s with animation
+The download starts",P2,R-058,Q-15: record what the page shows between the press and the download (progress or none) and the times. Evidence: screen recording.,new,New table (REQ-001)
+TC-043,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page in select mode with 2 premium creations and 2 creations without the premium icon checked (no Image Enhancer (Classic) results)","1. Click Download in the bottom bar
+2. Try to close the dialog without its buttons (× if shown, Esc)","Step 1: a dialog opens titled 「Your selection includes premium content」
+Step 1: its text is 「2 of the selected creations need an upgrade to download without a watermark. Upgrade to download them all, or continue to download the rest without them.」
+Step 1: its buttons are Upgrade now (primary) and Continue download (secondary)
+Step 1: nothing downloads yet",P1,"R-041, R-042",Q-16: record whether the dialog can be closed and whether the selection stays.,new,New table (REQ-001)
+TC-044,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page in select mode with 2 premium creations and 2 creations without the premium icon checked, 「Your selection includes premium content」 open","1. Click Continue download
+2. Open the ZIP","Step 1: the dialog closes and one ZIP named MyEdit_Creations_YYMMDD_HHMM.zip downloads
+Step 2: it holds only the 2 creations without the premium icon",P1,R-044,,new,New table (REQ-001)
+TC-045,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page in select mode with 2 premium creations and 1 creation without the premium icon checked","1. Click Download in the bottom bar
+2. Click Continue download","Step 1: 「Your selection includes premium content」 opens with 「2 of the selected creations need an upgrade …」
+Step 2: the one remaining creation downloads as a single file, as its single download would (no ZIP)",P3,"R-044, R-033",Q-9: the row assumes 「as usual」 means the 1-file rule; record what downloads.,new,New table (REQ-001)
+TC-046,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page in select mode with 1 premium creation and 2 creations without the premium icon checked, 「Your selection includes premium content」 open (text starting 「1 of the selected creations」)","1. Click Upgrade now
+2. Close the subscription window without buying","Step 1: the subscription window opens, as the site's other Upgrade buttons open it today
+Step 1: nothing downloads
+Step 2: record whether the selection is still there",P2,"R-043, R-041",Never complete a purchase.,new,New table (REQ-001)
+TC-047,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page in select mode with 1 premium creation and 1 creation without the premium icon checked
+4. Upgrade now pressed in 「Your selection includes premium content」 and the account upgraded in the subscription window","1. Return to the Creations page after the upgrade
+2. Wait 30 s
+3. Click Download in the bottom bar
+4. Open the ZIP","Step 1: both creations are still checked
+Step 2: nothing has downloaded by itself
+Step 3: one ZIP downloads with no upgrade dialog
+Step 4: it holds both files, the formerly premium one without a watermark",P2,R-045,Parked (needs: plan upgrade purchase on a test account; ask before any purchase).,new,New table (REQ-001)
+TC-048,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page in select mode with 2 premium creations checked and nothing else",Click Download in the bottom bar,"A dialog opens titled 「Upgrade to download these creations」
+Its text is 「The selected creations have a watermark on your current plan. Upgrade to download them without a watermark and unlock all premium features.」
+Its only button is Upgrade now
+Nothing downloads",P1,R-046,,new,New table (REQ-001)
+TC-049,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page in select mode with 2 premium creations checked, 「Upgrade to download these creations」 open","1. Try to close the dialog without Upgrade now (× if shown, Esc)
+2. Open the dialog again with Download
+3. Click Upgrade now
+4. Close the subscription window without buying","Step 3: the subscription window opens, as today
+Steps 1–4: nothing downloads","P2","R-046, R-043",Q-16: record whether step 1 closes the dialog and whether the selection stays. Never complete a purchase.,new,New table (REQ-001)
+TC-050,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page in select mode with only 1 premium creation checked",Click Download in the bottom bar,"S04's existing 「Upgrade to use this creation」 dialog opens (the one the premium card opens when clicked)
+Neither 「Upgrade to download these creations」 nor 「Your selection includes premium content」 opens
+Nothing downloads",P2,R-047,Compare with the dialog the same premium card opens when clicked.,new,New table (REQ-001)
+TC-051,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page in select mode with 2 premium creations and 1 failed item checked",Click Download in the bottom bar,"「Upgrade to download these creations」 opens with Upgrade now only
+Nothing downloads",P2,R-048,,new,New table (REQ-001)
+TC-052,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. Creations page in select mode with 1 premium creation and 1 failed item checked",Click Download in the bottom bar,"Record which dialog opens (「Upgrade to use this creation」 or 「Upgrade to download these creations」)
+Any outcome is recorded as Fail (question) for PM until Q-10 is answered
+Nothing downloads",P3,"R-048, R-047",Q-10.,new,New table (REQ-001)
+TC-053,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. The account has Image Enhancer (Classic) free downloads left (R) and at least R Classic results without the premium icon
+4. Creations page in select mode with exactly R Classic results and 1 other creation without the premium icon checked","1. Click Download in the bottom bar
+2. Open the ZIP
+3. Read the remaining Classic free downloads","Step 1: no dialog opens and one ZIP downloads
+Step 2: it holds the R Classic results and the other creation
+Step 3: the remaining free downloads went down by R, one per Classic file in the ZIP",P1,R-049,Q-11: read the count where the site shows it; Blocked (observability) if it is shown nowhere. Each run uses free downloads: run after TC-054 and TC-055.,new,New table (REQ-001)
+TC-054,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. The account has Image Enhancer (Classic) free downloads left (R, at least 1) and R + 1 Classic results without the premium icon
+4. Creations page in select mode with those R + 1 Classic results and 2 other creations without the premium icon checked","1. Click Download in the bottom bar
+2. Click Continue download
+3. Open the ZIP
+4. Read the remaining Classic free downloads","Step 1: 「Your selection includes premium content」 opens, its {n} being R + 1 (every selected Classic result)
+Step 3: the ZIP holds only the 2 other creations
+Step 4: the remaining free downloads are still R",P1,R-050,Q-11. Run before TC-053 (TC-053 uses free downloads).,new,New table (REQ-001)
+TC-055,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. The account has Image Enhancer (Classic) free downloads left (R, at least 1) and R + 1 Classic results without the premium icon
+4. Creations page in select mode with only those R + 1 Classic results checked","1. Click Download in the bottom bar
+2. Read the remaining Classic free downloads","Step 1: 「Upgrade to download these creations」 opens with Upgrade now only
+Step 1: nothing downloads
+Step 2: the remaining free downloads are still R",P2,R-050,Q-11. Run before TC-053.,new,New table (REQ-001)
+TC-069,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account without Creator Pro / Studio Pro
+3. The account has no Image Enhancer (Classic) free downloads left and at least 2 Classic results
+4. Creations page open on the tab with those results","1. Look at the Classic result cards
+2. Check 2 Classic results
+3. Click Download in the bottom bar","Step 1: the Classic result cards show the premium icon
+Step 3: 「Upgrade to download these creations」 opens with Upgrade now only
+Step 3: nothing downloads",P2,"R-060, R-046","Run after TC-053, which uses the free downloads up (Q-11).",new,New table (REQ-001)
+TC-056,Premium creations in a download,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account whose cloud storage is full and has files locked because of it (plan and used / total storage recorded)
+3. Creations page in select mode with 1 locked file and 2 unlocked creations checked",Click Download in the bottom bar,"Today's locked-file prompt appears
+Nothing downloads, not even the 2 unlocked creations",P2,R-051,"Parked (needs: storage-full account with locked files). Never fill the account, delete data or change the plan to make it (KP-067).",new,New table (REQ-001)
+TC-057,Uploads page,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Launcher › Uploads page open, not in select mode, the current tab holds at least 3 uploaded files","1. Hover a card
+2. Click its checkbox
+3. Check a second card","Step 1: the hovered card shows its checkbox at its top left
+Step 2: the page enters select mode and every card shows its checkbox
+Step 2: the bottom bar shows 「1 Selected」, Select All, Download (primary), Delete and ×
+Step 3: the bar shows 「2 Selected」",P1,"R-001, R-002, R-003, R-004",,new,New table (REQ-001)
+TC-058,Uploads page,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome on Windows at 1440 × 900 with the Studio Pro test account
+3. Uploads page, current tab fully loaded with N files, select mode with 1 card checked, focus on the page","1. Click Select All
+2. Click × in the bottom bar
+3. Check one card
+4. Press Ctrl+A
+5. Press Ctrl+A again","Step 1: every file of the tab is checked and the bar shows 「N Selected」
+Step 4: every file of the tab is checked and the bar shows 「N Selected」
+Step 5: no file is checked and the page stays in select mode",P2,"R-009, R-012, R-015",,new,New table (REQ-001)
+TC-059,Uploads page,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Uploads page, a search word typed in the page's search field that shows M of the tab's files
+4. Select mode with 1 shown card checked","1. Click Select All
+2. Add one letter to the search text","Step 1: only the M shown files are checked and the bar shows 「M Selected」
+Step 2: no file is checked any more",P2,"R-016, R-017",,new,New table (REQ-001)
+TC-060,Uploads page,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Uploads page with at least two tabs holding files, select mode with 2 files checked in the current tab","1. Switch to another tab
+2. Switch back","Step 2: the 2 files checked before are no longer checked",P3,R-005,If the Uploads page has no tabs in the build: record it and mark n/a.,new,New table (REQ-001)
+TC-061,Uploads page,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Uploads page in select mode with 2 disposable uploaded files checked","1. Click Delete in the bottom bar
+2. Click Delete in the dialog
+3. Reload the page","Step 1: exactly one dialog opens: title 「Permanently Delete」, body 「After clicking 'Delete', you will permanently delete these files and they can't be retrieved anymore.」, buttons Cancel and Delete, no file count
+Step 2: both files are deleted
+Step 3: both files are still gone",P1,"R-023, R-024, R-025, R-026, R-027, R-029",Delete is permanent: use disposable files.,new,New table (REQ-001)
+TC-062,Uploads page,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Uploads page, one file downloaded once from its card's single download, name and size noted
+4. Select mode with only that file checked",Click Download in the bottom bar,"The file downloads the same way as the single download: one file, no ZIP
+Its name, extension and size match the single download's",P2,R-033,,new,New table (REQ-001)
+TC-063,Uploads page,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Uploads page in select mode with 2 files checked (different types), names noted
+4. The computer's clock noted","1. Click Download in the bottom bar
+2. Open the ZIP","Step 1: one ZIP downloads, named MyEdit_Uploads_YYMMDD_HHMM.zip with the date and time when Download was pressed
+Step 2: it holds the 2 files with their names and extensions",P1,"R-035, R-038",Q-6.,new,New table (REQ-001)
+TC-064,Uploads page,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Uploads page with at least 51 files in one tab, total under 1 GB
+4. Select mode with exactly 51 files checked","1. Click Download in the bottom bar
+2. Open both ZIPs","Step 1: two ZIPs download one after another, MyEdit_Uploads_YYMMDD_HHMM_1.zip and MyEdit_Uploads_YYMMDD_HHMM_2.zip
+Step 2: they hold 50 and 1 files, the 51 selected files once each",P2,R-036,Fixture: 51 or more small uploaded files.,new,New table (REQ-001)
+TC-065,Uploads page,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. Uploads page in select mode with 2 files checked",Click × in the bottom bar,"The page leaves select mode
+The bottom bar disappears and no file is checked",P2,R-014,,new,New table (REQ-001)
+TC-066,Uploads page,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with the Studio Pro test account
+3. A large file being uploaded (or still processing) shows on the Uploads page
+4. Select mode with 1 other file checked","1. Try to check the file still uploading
+2. Click Select All","Step 1: record whether the uploading file can be checked
+Step 2: record whether Select All checks and counts it
+Steps 1–2: any outcome is recorded as Fail (question) for PM until Q-14 is answered",P3,"R-002, R-006",Q-14: the spec states the rule only for generating Creations items.,new,New table (REQ-001)
+TC-067,Mobile,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in Chrome with a phone-width window (375 × 812 device-metrics override) with the Studio Pro test account
+3. Creations page open, not in select mode, at least 3 creations","1. Look at the cards without touching them
+2. Tap one card's checkbox
+3. Try to leave select mode","Step 1: every card shows its checkbox
+Step 2: select mode starts and the bottom navigation is replaced by a bar showing 「1 Selected」, Select All, Download and Delete
+Step 3: record how select mode can be left (Q-3)
+Step 3: any outcome is recorded as Fail (question) for PM",P3,"R-021, R-022",Q-3. Mobile layout is in the spec; this table's platform is desktop Chrome.,new,New table (REQ-001)
+TC-068,Mobile,"The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in Chrome with a phone-width window (375 × 812 device-metrics override) with the Studio Pro test account
+3. Uploads page open, not in select mode, at least 3 files","1. Look at the cards without touching them
+2. Tap one card's checkbox","Step 1: every card shows its checkbox
+Step 2: select mode starts and the bottom navigation is replaced by a bar showing 「1 Selected」, Select All, Download and Delete",P3,"R-021, R-022",,new,New table (REQ-001)

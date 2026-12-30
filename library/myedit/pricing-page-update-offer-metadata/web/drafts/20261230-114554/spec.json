@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/pricing-page-update-offer-metadata",
+  "platform": "web",
+  "title": "Pricing Page: Update Offer Metadata",
+  "draft": "20261230-114554",
+  "created_at": "2026-12-30T03:45:54.950Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-pricing-page-update-offer-metadata-20261230-d331a5f.md",
+      "sha256": "84f595093f06120016c097051fd401bb273af735e2aced455e5e4f44bafd0697",
+      "bytes": 9573
+    }
+  ],
+  "spec_set_sha256": "61b8edf9de54bf0f8cdbaca3fd6029c6c39a3940f77f338f1658f29661226b12"
+}

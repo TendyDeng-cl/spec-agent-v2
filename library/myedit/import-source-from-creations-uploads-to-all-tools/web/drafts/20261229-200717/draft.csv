@@ -1,0 +1,991 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Import area,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Background Removal SEO page is open on demo",Look at the import area,"Two stacked buttons show: 「Upload from device」 and 「Choose from MyEdit」
+「Upload from device」 is styled as the primary button",P1,R-001,Fixture: media account. Background Removal is this table's primary tool (Image only and single file).,new,New table (REQ-001)
+TC-002,Import area,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Background Removal SEO page is open on demo","1. Click 「Upload from device」
+2. Cancel the file picker","Step 1: the device file picker opens, as the tool's file choice does today",P1,R-003,Fixture: media account.,new,New table (REQ-001)
+TC-003,Import area,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Background Removal SEO page is open on demo",Drag an image file from the computer into the import area,The image is added to Background Removal as a file chosen with 「Upload from device」 is,P2,R-002,Fixture: media account and a JPG on the computer.,new,New table (REQ-001)
+TC-004,Import area,"The test site runs a build with this feature (confirmed by QA)
+1. Not signed in (guest)
+2. The Background Removal SEO page is open on demo",Click 「Choose from MyEdit」,"The sign-in dialog opens
+The Choose from MyEdit popup does not open before sign-in",P1,R-005,,new,New table (REQ-001)
+TC-005,Import area,"The test site runs a build with this feature (confirmed by QA)
+1. Guest on the Background Removal SEO page
+2. The sign-in dialog from 「Choose from MyEdit」 is open (TC-004)",Sign in with the media account in that dialog,After sign-in the Choose from MyEdit popup opens on the Background Removal page,P1,R-005,Fixture: media account. The user types the password when the dialog asks (run-web.md).,new,New table (REQ-001)
+TC-006,Import area,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Launcher is open","1. Open Background Removal from the Launcher
+2. Click 「Choose from MyEdit」","Step 1: the empty tool page shows the same import area as the SEO page, 「Upload from device」 and 「Choose from MyEdit」 stacked
+Step 2: the popup opens with images only",P2,R-004,Fixture: media account. Entry: Launcher.,new,New table (REQ-001)
+TC-007,Import area,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Launcher is open","1. Search for 「Background Removal」 in the site search
+2. Open the result
+3. Click 「Choose from MyEdit」","Step 2: the empty tool page shows the same import area as the SEO page, 「Upload from device」 and 「Choose from MyEdit」 stacked
+Step 3: the popup opens with images only",P2,R-004,Fixture: media account. Entry: search.,new,New table (REQ-001)
+TC-008,Import area,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. A page with the Background Removal tool card is open","1. Click the Background Removal tool card
+2. Click 「Choose from MyEdit」","Step 1: the empty tool page shows the same import area as the SEO page, 「Upload from device」 and 「Choose from MyEdit」 stacked
+Step 2: the popup opens with images only",P2,R-004,Fixture: media account. Entry: tool card.,new,New table (REQ-001)
+TC-009,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Background Removal SEO page is open on demo",Click 「Choose from MyEdit」,"Uploads and Creations sit on the left, Uploads first
+Search and sort are at the top, with the file grid below
+No media tabs are shown",P1,"R-010, R-011, R-080",Fixture: media account.,new,New table (REQ-001)
+TC-010,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Uploads",Scroll through the whole Uploads grid,"Only images are listed
+None of the account's uploaded videos or audio files is listed",P1,"R-011, R-080",Fixture: media account (it holds videos and audio files too).,new,New table (REQ-001)
+TC-011,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open","1. Click 「Creations」
+2. Scroll through the whole grid","Only image creations are listed
+None of the account's video or audio creations is listed",P1,"R-011, R-080",Fixture: media account.,new,New table (REQ-001)
+TC-012,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Agent is open","1. Click + in the Agent's input
+2. Click 「Choose from MyEdit」","Step 1: the + menu offers 「Choose from MyEdit」
+Step 2: the popup shows the tabs Image | Video | Audio in that order
+Step 2: Image is the first tab",P1,"R-012, R-073, R-080",Fixture: media account. Entry: Agent + menu.,new,New table (REQ-001)
+TC-013,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. AI Video Generator is open","1. Open the reference media import
+2. Click 「Choose from MyEdit」","The popup shows the tabs Image | Video, Image first
+No Audio tab is shown",P2,"R-012, R-080",Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-014,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Speech to Text SEO page is open",Click 「Choose from MyEdit」,"The popup has no media tabs
+The Uploads side lists audio files only
+The tags 「All」, 「Uploads」 and 「Recordings」 show",P2,"R-013, R-080",Fixture: media account.,new,New table (REQ-001)
+TC-015,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account (with a Podcast Studio recording)
+2. The Choose from MyEdit popup of Speech to Text is open on Uploads","1. Click 「Recordings」
+2. Select a Podcast Studio recording
+3. Click 「Use audio」","Step 1: the account's Podcast Studio recordings are listed
+Step 3: Speech to Text takes the recording as it takes an audio file added from the device",P2,"R-013, R-056",Fixture: media account.,new,New table (REQ-001)
+TC-016,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account in a Chrome profile where no popup sort was chosen yet
+2. The Choose from MyEdit popup of Background Removal is open on Uploads",Open the sort menu,"Before the menu opens the sort reads 「Uploaded (New-Old)」
+The menu lists 「Uploaded (New-Old)」, 「Uploaded (Old-New)」, 「Alphabetical (A-Z)」 and 「Alphabetical (Z-A)」",P2,R-014,Fixture: media account. Run before TC-017 and TC-032 (they change the remembered sort).,new,New table (REQ-001)
+TC-017,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Uploads","1. Choose 「Uploaded (Old-New)」
+2. Choose 「Alphabetical (A-Z)」
+3. Choose 「Alphabetical (Z-A)」
+4. Choose 「Uploaded (New-Old)」","Step 1: the oldest upload comes first
+Step 2: names run from A to Z
+Step 3: names run from Z to A
+Step 4: the newest upload comes first
+Steps 1–4: pinned images stay in their own first row and are sorted among themselves",P2,"R-016, R-017",Fixture: media account (names sort differently from dates).,new,New table (REQ-001)
+TC-018,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account in a Chrome profile where no popup sort was chosen yet
+2. The Choose from MyEdit popup of Background Removal is open","1. Click 「Creations」
+2. Open the sort menu","Step 2: before the menu opens the sort reads 「Created (New-Old)」
+Step 2: the menu lists 「Created (New-Old)」, 「Created (Old-New)」, 「Alphabetical (A-Z)」 and 「Alphabetical (Z-A)」",P2,R-015,Fixture: media account. Run before TC-019 and TC-032.,new,New table (REQ-001)
+TC-019,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Creations","1. Choose 「Created (Old-New)」
+2. Choose 「Alphabetical (A-Z)」
+3. Choose 「Alphabetical (Z-A)」
+4. Choose 「Created (New-Old)」","Step 1: the oldest creation comes first
+Step 2: names run from A to Z
+Step 3: names run from Z to A
+Step 4: the newest creation comes first
+Steps 1–4: pinned creations stay in their own first row and are sorted among themselves",P2,"R-016, R-017",Fixture: media account.,new,New table (REQ-001)
+TC-020,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account (an image pinned in Uploads)
+2. The Choose from MyEdit popup of Background Removal is open on Uploads",Look at the top of the grid,"The pinned images come first, in their own row
+A divider separates them from the other images",P2,R-024,Fixture: media account.,new,New table (REQ-001)
+TC-021,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account (an image creation pinned)
+2. The Choose from MyEdit popup of Background Removal is open on Creations",Look at the top of the grid,"The pinned creations come first, in their own row
+A divider separates them from the other creations",P3,R-024,Fixture: media account.,new,New table (REQ-001)
+TC-022,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open","1. Hover over an upload's thumbnail
+2. Click 「Creations」
+3. Hover over a creation's thumbnail","Steps 1 and 3: no More button and no pin show
+Steps 1 and 3: nothing offers to pin, download or delete the file",P2,R-025,Fixture: media account.,new,New table (REQ-001)
+TC-023,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account (tags in the Creations page's tag row)
+2. The Choose from MyEdit popup of Background Removal is open on Creations",Look at the tag row,"The row reads 「All」, the account's tags, and 「More」 last
+The tags are the same as in the Launcher Creations page's row",P2,"R-018, R-019",Fixture: media account.,new,New table (REQ-001)
+TC-024,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Creations","1. Click 「More」
+2. Add a tool tag that is not in the row yet
+3. Click 「Cancel」
+4. Open the Launcher's Creations page","Step 2: the tag appears in the popup's tag row
+Step 4: the same tag is in the Creations page's tag row",P2,R-019,Fixture: media account. Adding a tag from More works as on the Creations page (launcher-creations-ui-revamp 4.5).,new,New table (REQ-001)
+TC-025,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Creations
+3. The tag added in TC-024 is in the row","1. Click × on that tag
+2. Click 「Cancel」
+3. Open the Launcher's Creations page","Step 1: the tag leaves the popup's tag row
+Step 3: the tag is gone from the Creations page's tag row too",P2,"R-020, R-022",Fixture: media account.,new,New table (REQ-001)
+TC-026,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Launcher's Creations page is open","1. Add a tool tag to the Creations page's tag row
+2. Open the Background Removal SEO page
+3. Click 「Choose from MyEdit」
+4. Click 「Creations」",Step 4: the tag added on the Creations page is in the popup's tag row,P2,R-019,Fixture: media account. Remove the tag afterwards.,new,New table (REQ-001)
+TC-027,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Enough tags added that the row is wider than the popup
+3. The Choose from MyEdit popup of Background Removal is open on Creations",Look at the tag row,"The tags wrap onto a second row (or more)
+No tag is moved into 「More」
+Every tag shows ×",P3,"R-021, R-022",Fixture: media account. Remove the added tags afterwards.,new,New table (REQ-001)
+TC-028,Popup layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Creations","1. Add a tool tag from 「More」
+2. Reload the page
+3. Click 「Choose from MyEdit」
+4. Click 「Creations」","Step 4: the tag is still in the popup's tag row
+The Creations page's row also still has it",P3,R-092,Fixture: media account. Remove the tag afterwards.,new,New table (REQ-001)
+TC-029,Popup memory,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Agent is open","1. Open 「Choose from MyEdit」 from the + menu
+2. Click 「Creations」
+3. Click the Video tab
+4. Click 「Cancel」
+5. Open 「Choose from MyEdit」 from the + menu again",Step 5: the popup opens on Creations with the Video tab,P2,R-026,Fixture: media account. Sets the remembered side and tab: run after TC-031's first-open check in a fresh profile.,new,New table (REQ-001)
+TC-030,Popup memory,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. TC-029 done in this Chrome profile","1. Open AI Video Generator
+2. Open its reference media import
+3. Click 「Choose from MyEdit」",The popup opens on Creations with the Video tab,P3,R-026,Fixture: media account. The choice is kept per browser across tools.,new,New table (REQ-001)
+TC-031,Popup memory,"The test site runs a build with this feature (confirmed by QA)
+1. A second Chrome profile, signed in with the media account by the user, where the popup was never opened
+2. TC-029 done in the first profile","1. In the second profile, open the Agent
+2. Open 「Choose from MyEdit」 from the + menu","The popup does not open on Creations with the Video tab (the choice is per browser)
+Assumption (Q-3): it opens on Uploads with the Image tab",P3,R-026,Fixture: media account in a second profile (web-account.ts). Q-3.,new,New table (REQ-001)
+TC-032,Popup memory,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Uploads","1. Choose the sort 「Uploaded (Old-New)」
+2. Click 「Creations」
+3. Choose the sort 「Alphabetical (A-Z)」
+4. Click 「Cancel」
+5. Reload the page
+6. Click 「Choose from MyEdit」
+7. Look at the sort on each side","Step 7: Uploads still sorts by 「Uploaded (Old-New)」
+Step 7: Creations still sorts by 「Alphabetical (A-Z)」 (assumption Q-4: one choice per side)",P2,R-027,Fixture: media account. Q-4. Restore the default sorts afterwards.,new,New table (REQ-001)
+TC-033,Storage,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The used / total storage on the Launcher sidebar is noted
+3. The Choose from MyEdit popup of Background Removal is open",Look at the bottom of the left side,"Below Uploads and Creations the popup shows 「Storage」, used / total (written like 「7.7 GB / 50 GB」) and a progress bar
+The used and total values equal the Launcher sidebar's",P2,R-028,Fixture: media account. 7.7 GB / 50 GB is the spec's example of the form; the values are the account's.,new,New table (REQ-001)
+TC-034,Storage,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open","1. Hover over the storage area
+2. Click the 「Storage」 text
+3. Click the progress bar","Steps 1–3: nothing happens
+No upgrade card is shown",P3,R-030,Fixture: media account.,new,New table (REQ-001)
+TC-035,Storage,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the full-storage account (used over total)
+2. The Background Removal SEO page is open",Click 「Choose from MyEdit」,The storage progress bar shows the error color,P3,R-029,needs: full-storage account (parked until one exists; KP-067: never fill an account to make it).,new,New table (REQ-001)
+TC-036,Storage,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the empty account
+2. The Background Removal SEO page is open","1. Click 「Choose from MyEdit」
+2. Note the storage used amount
+3. Click 「Upload」
+4. Choose an image in the device file picker","Step 4: the storage line is checked again and shows the new used amount
+Step 4: record where the image appears (Q-7)
+Assumption (Q-7): the image appears in Uploads with the popup, unselected",P2,"R-031, R-044",Fixture: empty account. This makes the account's first upload: run TC-042 and TC-045 first. Q-7.,new,New table (REQ-001)
+TC-037,Storage,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the full-storage account, its Uploads image tab empty
+2. The Background Removal SEO page is open","1. Click 「Choose from MyEdit」
+2. Click 「Upload」
+3. Choose an image in the device file picker","Step 3: today's storage-full dialog opens
+Step 3: the image is not added to Uploads
+Record the dialog's title and buttons (Q-12)",P2,R-032,needs: full-storage account with an empty Uploads image tab (parked until one exists; KP-067). Q-12.,new,New table (REQ-001)
+TC-038,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Uploads","1. Look at the search field
+2. Click 「Creations」
+3. Look at the search field","Step 1: the placeholder reads 「Search uploads」
+Step 3: the placeholder reads 「Search creations」",P3,R-040,Fixture: media account.,new,New table (REQ-001)
+TC-039,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Uploads","Type the first three letters of one upload's name, one letter at a time","After each letter the grid narrows to the files whose names match
+Only images from the Uploads side are listed",P2,R-041,Fixture: media account.,new,New table (REQ-001)
+TC-040,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Creations","Type the first three letters of one creation's name, one letter at a time","After each letter the grid narrows to the creations whose names match
+No upload is listed",P2,R-041,Fixture: media account.,new,New table (REQ-001)
+TC-041,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Uploads",Type 「zzqx-no-match」 in search,"「No results found.」 shows with the hint 「Please try a different search.」
+The message does not contain 「zzqx-no-match」",P2,R-042,Fixture: media account.,new,New table (REQ-001)
+TC-042,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the empty account
+2. The Agent is open","1. Open 「Choose from MyEdit」 from the + menu
+2. Click 「Uploads」
+3. Click the Image tab","「You don't have any image uploads yet」 shows
+An 「Upload」 button shows",P2,"R-043, R-044",Fixture: empty account. Run before TC-036.,new,New table (REQ-001)
+TC-043,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the empty account
+2. The Agent's Choose from MyEdit popup is open on Uploads",Click the Video tab,"「You don't have any video uploads yet」 shows
+An 「Upload」 button shows",P3,"R-043, R-044",Fixture: empty account.,new,New table (REQ-001)
+TC-044,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the empty account
+2. The Agent's Choose from MyEdit popup is open on Uploads",Click the Audio tab,"「You don't have any audio uploads yet」 shows
+An 「Upload」 button shows",P3,"R-043, R-044",Fixture: empty account.,new,New table (REQ-001)
+TC-045,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the empty account
+2. The Agent's Choose from MyEdit popup is open on Uploads with the Image tab","1. Click 「Upload」
+2. Cancel the file picker",Step 1: the device file picker opens,P2,R-044,Fixture: empty account. Run before TC-036.,new,New table (REQ-001)
+TC-046,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the empty account
+2. The Agent's Choose from MyEdit popup is open","1. Click 「Creations」
+2. Click the Image tab","「You don't have any image creations yet」 shows
+A blue 「Explore」 button shows",P2,"R-045, R-046",Fixture: empty account.,new,New table (REQ-001)
+TC-047,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the empty account
+2. The Agent's Choose from MyEdit popup is open on Creations",Click the Video tab,"Assumption (Q-9): 「You don't have any video creations yet」 shows
+A blue 「Explore」 button shows",P3,"R-045, R-046",Fixture: empty account. Q-9 (the spec quotes the image string only).,new,New table (REQ-001)
+TC-048,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the empty account
+2. The Agent's Choose from MyEdit popup is open on Creations",Click the Audio tab,"Assumption (Q-9): 「You don't have any audio creations yet」 shows
+A blue 「Explore」 button shows",P3,"R-045, R-046",Fixture: empty account. Q-9.,new,New table (REQ-001)
+TC-049,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the empty account
+2. The Agent's Choose from MyEdit popup is open on Creations with the Image tab",Click 「Explore」,The Launcher opens in a new browser tab,P2,R-046,Fixture: empty account.,new,New table (REQ-001)
+TC-050,Single select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Uploads",Click an image,"The image shows a check mark
+「Use photo」 becomes enabled",P1,"R-050, R-052",Fixture: media account.,new,New table (REQ-001)
+TC-051,Single select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open on Uploads","1. Click image A
+2. Click image B","Step 2: image B shows the check mark
+Step 2: image A no longer shows it",P1,R-050,Fixture: media account.,new,New table (REQ-001)
+TC-052,Single select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open with nothing selected",Click 「Use photo」,"「Use photo」 looks disabled
+The click does nothing and the popup stays open",P2,"R-052, R-093",Fixture: media account.,new,New table (REQ-001)
+TC-053,Single select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open",Look at the footer,The footer shows 「Cancel」 and 「Use photo」,P2,R-051,Fixture: media account.,new,New table (REQ-001)
+TC-054,Single select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Video Enhancer SEO page is open","1. Click 「Choose from MyEdit」
+2. Look at both sides
+3. Look at the footer","Step 2: both sides list videos only, with no media tabs
+Step 3: the footer shows 「Cancel」 and 「Use video」",P2,"R-051, R-080",Fixture: media account. Also the Video Enhancer line of the tool list.,new,New table (REQ-001)
+TC-055,Single select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Speech to Text SEO page is open","1. Click 「Choose from MyEdit」
+2. Click 「Creations」
+3. Look at the footer","Step 2: the Creations side lists audio creations only
+Step 3: the footer shows 「Cancel」 and 「Use audio」",P2,"R-051, R-080",Fixture: media account. Also the Speech to Text line of the tool list.,new,New table (REQ-001)
+TC-056,Single select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Choose from MyEdit popup of Background Removal is open","1. Select an image
+2. Click 「Cancel」","Assumption (Q-5): the popup closes
+Assumption (Q-5): Background Removal stays as before, with no image added",P2,R-051,Fixture: media account. Q-5.,new,New table (REQ-001)
+TC-057,Using files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. A copy of one uploaded image is on the computer
+3. The Background Removal SEO page is open","1. Click 「Choose from MyEdit」
+2. Select that uploaded image
+3. Click 「Use photo」","Step 3: the popup closes
+Step 3: Background Removal goes to the same next step, with the same checks, as when the same image is added from the device
+Step 3: the image in the tool is the one whose thumbnail and name were selected",P1,"R-056, R-007, R-099",Fixture: media account. Compare with the same file added through 「Upload from device」.,new,New table (REQ-001)
+TC-058,Using files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Background Removal SEO page is open","1. Click 「Choose from MyEdit」
+2. Click 「Creations」
+3. Select an image creation
+4. Click 「Use photo」","Step 4: the popup closes
+Step 4: Background Removal goes to the same next step as with an image added from the device",P1,R-056,Fixture: media account.,new,New table (REQ-001)
+TC-059,Using files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The number of images in the Launcher's Uploads image tab is noted","1. Open the Background Removal SEO page
+2. Click 「Choose from MyEdit」
+3. Select an uploaded image
+4. Click 「Use photo」
+5. Open the Launcher's Uploads image tab","Step 5: the number of images is unchanged
+Step 5: no copy of the used image appears",P2,"R-060, R-007",Fixture: media account.,new,New table (REQ-001)
+TC-060,Using files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. TC-057 done (an uploaded image in Background Removal)","1. Run Background Removal on the image to its result
+2. Open the Launcher's Creations page","Step 2: the result is listed as a new creation
+Step 2: the uploaded image it came from is still in Uploads, unchanged",P1,R-061,Fixture: media account. May spend the tool's credits (record them).,new,New table (REQ-001)
+TC-061,Using files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Uploads hold a video over Video Enhancer's resolution limit
+3. The Video Enhancer SEO page is open","1. Click 「Choose from MyEdit」
+2. Select that video
+3. Click 「Use video」","Step 2: the video can be selected (it is not disabled)
+Step 3: Video Enhancer shows the same error it shows when that video is added from the device
+Step 3: the video does not stay processing",P2,"R-057, R-091",Fixture: media account with an over-limit video. Video Enhancer's own limits are in its table; this row compares with adding the file from the device.,new,New table (REQ-001)
+TC-062,Using files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Uploads hold a file that a listed tool rejects for its size when it is added from the device
+3. That tool's SEO page is open","1. Click 「Choose from MyEdit」
+2. Select that file
+3. Click the Use button","Step 2: the file can be selected (it is not disabled)
+Step 3: the tool shows the same size error it shows when that file is added from the device
+Step 3: the file does not stay processing",P2,"R-057, R-091",Fixture: an over-size file and a tool whose size limit it breaks (chosen by the run from the tool's own limit).,new,New table (REQ-001)
+TC-063,Using files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Uploads hold a file that a listed tool rejects for its duration when it is added from the device
+3. That tool's SEO page is open","1. Click 「Choose from MyEdit」
+2. Select that file
+3. Click the Use button","Step 2: the file can be selected (it is not disabled)
+Step 3: the tool shows the same duration error it shows when that file is added from the device
+Step 3: the file does not stay processing",P2,"R-057, R-091",Fixture: an over-length file and a tool whose duration limit rejects it with an error (chosen by the run).,new,New table (REQ-001)
+TC-064,Using files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Background Removal SEO page shows the Recent row (S11)","1. Note the order of the Recent row
+2. Click 「Choose from MyEdit」
+3. Use an image that is not first in the Recent row
+4. Open the Background Removal SEO page again",Step 4: the used image has moved to the front of the Recent row (its last-used time is now),P3,R-058,Fixture: media account. Q-10: Blocked if the build has no Recent row.,new,New table (REQ-001)
+TC-065,Using files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. A large video is being added in Video Editor in another tab","1. While it still processes, open 「Choose from MyEdit」 on the Video Enhancer SEO page
+2. Look at Uploads
+3. Wait for Video Editor to finish
+4. Click 「Cancel」
+5. Click 「Choose from MyEdit」 again","Step 2: the video still processing is not listed
+Step 5: the finished video is listed",P2,R-059,Fixture: media account and a large video.,new,New table (REQ-001)
+TC-066,Using files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Uploads hold a photo stored rotated with EXIF orientation (a portrait phone photo)
+3. The Background Removal SEO page is open","1. Click 「Choose from MyEdit」
+2. Select that photo
+3. Click 「Use photo」","The photo shows upright in Background Removal
+It looks the same as the same file added from the device",P3,R-096,Fixture: EXIF test photo (KP-069: compare with an upright reference).,new,New table (REQ-001)
+TC-067,Multi-select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Agent's Choose from MyEdit popup is open on Uploads with the Image tab","1. Click image A
+2. Click image B
+3. Click image C","Image A shows 1, image B 2 and image C 3
+The button reads 「Use photos」, with no number",P1,"R-053, R-055",Fixture: media account.,new,New table (REQ-001)
+TC-068,Multi-select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Agent's Choose from MyEdit popup is open on Uploads with the Image tab",Click one image,"The image shows 1
+The button reads 「Use photo」",P2,R-055,Fixture: media account.,new,New table (REQ-001)
+TC-069,Multi-select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Agent has no attachment
+3. The Agent's Choose from MyEdit popup is open on Uploads with the Image tab","1. Click images one by one until no further image can be selected
+2. Click a file that is not selected","Step 1: once the limit is reached the files not selected look disabled
+Step 2: the click does nothing
+Record the limit (Q-2)",P1,"R-054, R-093",Fixture: media account with more images than the limit. Q-2 (the limit is not stated).,new,New table (REQ-001)
+TC-070,Multi-select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Agent has one attachment added
+3. The Agent's Choose from MyEdit popup is open on Uploads with the Image tab",Click images one by one until no further image can be selected,"The limit is one fewer than the count recorded in TC-069 (the remaining slots)
+The files not selected look disabled",P2,R-054,Fixture: media account. Q-2.,new,New table (REQ-001)
+TC-071,Multi-select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Agent's Choose from MyEdit popup is open on Uploads with the Video tab","1. Click one video
+2. Click a second video","Step 1: the button reads 「Use video」
+Step 2: the button reads 「Use videos」",P2,R-055,Fixture: media account.,new,New table (REQ-001)
+TC-072,Multi-select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Agent's Choose from MyEdit popup is open on Uploads with the Audio tab","1. Click one audio file
+2. Click a second audio file","Step 1: the button reads 「Use audio」
+Step 2: the button reads 「Use audio files」",P2,R-055,Fixture: media account.,new,New table (REQ-001)
+TC-073,Multi-select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Agent's Choose from MyEdit popup is open on Uploads with the Image tab","1. Click one image
+2. Click the Video tab
+3. Click one video","Step 1: record the button (assumption Q-13: 「Use photo」)
+Step 3: the button reads 「Use files」",P2,R-055,Fixture: media account. Q-13.,new,New table (REQ-001)
+TC-074,Multi-select,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Agent has no attachment
+3. The Agent's Choose from MyEdit popup is open on Uploads with the Image tab","1. Click two images
+2. Click the Video tab
+3. Click one video
+4. Click 「Use files」","Step 4: the popup closes
+Step 4: the Agent's attachments show the three files, as files added from the device are shown",P1,"R-056, R-073",Fixture: media account.,new,New table (REQ-001)
+TC-075,Upgrade-needed creations,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the upgrade account
+2. The Choose from MyEdit popup of Background Removal is open on Creations",Click an image creation that needs an upgrade,"It shows a check mark like any other file
+「Use photo」 becomes enabled",P1,R-062,Fixture: upgrade account.,new,New table (REQ-001)
+TC-076,Upgrade-needed creations,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the upgrade account
+2. In the Background Removal popup an upgrade-needed creation is selected (TC-075)",Click 「Use photo」,"A window opens titled 「Upgrade to use this creation」
+Its text reads 「This creation has a watermark on your current plan. Upgrade to use it without a watermark and unlock all premium features.」
+It has the button 「Upgrade now」
+The creation is not passed to Background Removal",P1,"R-063, R-068",Fixture: upgrade account. Window text from the S07 / S04 specs (knowledge-center.md).,new,New table (REQ-001)
+TC-077,Upgrade-needed creations,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the upgrade account
+2. The 「Upgrade to use this creation」 window is open (TC-076)","1. Click 「Upgrade now」
+2. Close the subscription window without buying","Step 1: the subscription window opens
+No purchase is made",P1,R-064,Fixture: upgrade account. Never buy (purchase rules).,new,New table (REQ-001)
+TC-078,Upgrade-needed creations,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the upgrade account
+2. The Choose from MyEdit popup of Background Removal is open on Creations",Look at the thumbnails,"Assumption (Q-6): each creation that needs an upgrade shows the S07 premium icon
+The other creations show no premium icon",P3,R-066,Fixture: upgrade account. Q-6 (draft detail).,new,New table (REQ-001)
+TC-079,Upgrade-needed creations,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the upgrade account
+2. The Agent's Choose from MyEdit popup is open on Creations with the Image tab","1. Click a creation that needs no upgrade
+2. Click a creation that needs an upgrade
+3. Click 「Use photos」
+4. Close the upgrade window","Step 3: the 「Upgrade to use this creation」 window opens (assumption Q-8)
+Step 3: no file is passed to the Agent (assumption Q-8)
+Step 4: the popup shows again with both creations still selected (assumption Q-6)",P2,"R-063, R-067",Fixture: upgrade account. Q-6 and Q-8.,new,New table (REQ-001)
+TC-080,Upgrade-needed creations,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the upgrade account after its plan was upgraded
+2. The Choose from MyEdit popup of Background Removal is open on Creations","1. Select a creation that needed an upgrade before
+2. Click 「Use photo」","No upgrade window opens
+The creation is passed to Background Removal as usual",P2,R-065,needs: a plan upgrade (purchase); parked until a no-cost route is agreed.,new,New table (REQ-001)
+TC-081,Import menu,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. AI Collage is open with no file added",Look at the upload box,The upload box shows both 「Upload from device」 and 「Choose from MyEdit」,P2,R-071,Fixture: media account. Entry: AI Collage upload box.,new,New table (REQ-001)
+TC-082,Import menu,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. AI Collage is open with one image added",Click the + tile,"A dropdown menu opens with two options
+「Upload from device」 with the line 「From your computer or phone」
+「Choose from MyEdit」 with the line 「Your uploads and creations」",P1,"R-070, R-071",Fixture: media account. Entry: + tile.,new,New table (REQ-001)
+TC-083,Import menu,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. AI Collage is open with one image added","1. Click the + tile
+2. Click 「Choose from MyEdit」
+3. Select an image
+4. Click 「Use photo」","Step 2: the popup lists images only, with no media tabs
+Step 4: AI Collage adds the image as it adds an image from the device",P1,"R-070, R-080",Fixture: media account. Also the AI Collage line of the tool list.,new,New table (REQ-001)
+TC-084,Import menu,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. AI Collage is open with one image added","1. Click the + tile
+2. Click 「Upload from device」
+3. Cancel the file picker",Step 2: the device file picker opens,P2,R-070,Fixture: media account.,new,New table (REQ-001)
+TC-085,Import menu,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Character Motion Swap is open","1. Look at the character image area
+2. Click its 「Choose from MyEdit」
+3. Look at both sides","Step 1: the character image area shows both 「Upload from device」 and 「Choose from MyEdit」
+Step 3: the popup lists images only",P2,"R-072, R-080",Fixture: media account.,new,New table (REQ-001)
+TC-086,Import menu,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Character Motion Swap is open","1. Look at the reference video area
+2. Click its 「Choose from MyEdit」
+3. Look at both sides","Step 1: the reference video area shows both 「Upload from device」 and 「Choose from MyEdit」
+Step 3: the popup lists videos only",P2,"R-072, R-080",Fixture: media account.,new,New table (REQ-001)
+TC-087,Import menu,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Background Removal has an image added",Click the Replace icon (the first icon in the toolbar above the canvas),"A small menu opens with 「Upload from device」 and 「Choose from MyEdit」
+The file picker does not open right away",P1,R-074,Fixture: media account. Entry: Replace.,new,New table (REQ-001)
+TC-088,Import menu,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Background Removal has an image added","1. Click the Replace icon
+2. Click 「Choose from MyEdit」
+3. Select another image
+4. Click 「Use photo」","Step 4: the new image replaces the current one
+Step 4: the replacement follows Background Removal's existing replace rules (as when replacing from the device)",P1,R-075,Fixture: media account.,new,New table (REQ-001)
+TC-089,Import menu,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Background Removal has an image added","1. Click the Replace icon
+2. Click 「Upload from device」
+3. Cancel the file picker",Step 2: the device file picker opens,P2,R-074,Fixture: media account.,new,New table (REQ-001)
+TC-090,Import menu,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. AI Collage is open with one image added","1. Click the + tile
+2. Look at the dropdown
+3. Click 「Choose from MyEdit」
+4. Open the sort menu","Step 2: the dropdown opens beside the + tile without covering it, both options visible
+Step 4: the sort menu opens beside the sort control without covering it, all four options visible
+Step 4: no other menu stays open",P3,R-094,Fixture: media account.,new,New table (REQ-001)
+TC-091,Import menu,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Chrome window is 1280 × 720 at 150 % zoom
+3. The Background Removal SEO page is open","1. Click 「Choose from MyEdit」
+2. Select an image
+3. Scroll the popup if needed","The grid, the sort, 「Cancel」 and 「Use photo」 can all be reached
+「Use photo」 can be clicked",P3,R-095,Fixture: media account. Restore 1440 × 900 at 100 % afterwards.,new,New table (REQ-001)
+TC-092,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Photo Edit by Chat page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and Photo Edit by Chat takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-093,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Create from Scratch SEO page is open","1. Click 「Upload photos」
+2. Click 「Choose from MyEdit」
+3. Look at both sides","Step 1: a dropdown menu opens with 「Upload from device」 and 「Choose from MyEdit」, not the file picker
+Step 3: the popup lists images only, with no media tabs",P2,"R-083, R-080",Fixture: media account.,new,New table (REQ-001)
+TC-094,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Create from Scratch empty tool page is open (from the Launcher)","1. Click 「Upload photos」
+2. Click 「Choose from MyEdit」
+3. Look at both sides","Step 1: a dropdown menu opens with 「Upload from device」 and 「Choose from MyEdit」, not the file picker
+Step 3: the popup lists images only, with no media tabs",P2,"R-083, R-080",Fixture: media account.,new,New table (REQ-001)
+TC-095,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Create from Scratch choose-size page is open","1. Click the 「Upload Photo」 tile (the first tile in the common layout)
+2. Click 「Choose from MyEdit」
+3. Select one image
+4. Click 「Use photo」","Step 1: the same dropdown menu opens, not the file picker
+Step 2: the popup lists images only, with no media tabs
+Step 4: Create from Scratch takes the image as it takes one added from the device",P2,"R-084, R-080",Fixture: media account. KC #27f5d15f4e64.,new,New table (REQ-001)
+TC-096,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. AI Image Generator is open","1. Click the Reference image entry
+2. Look at what opens
+3. Click 「Choose from MyEdit」
+4. Select one image
+5. Click 「Use photo」","Step 2: the dropdown menu opens, and the Reference image window shows both 「Upload from device」 and 「Choose from MyEdit」 (assumption Q-11)
+Step 3: the popup lists images only, with no media tabs
+Step 5: the image is taken as the reference image",P2,"R-085, R-080",Fixture: media account. Q-11.,new,New table (REQ-001)
+TC-097,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Photoshoot page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Photoshoot takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-098,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Image Fusion page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Image Fusion takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-099,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Image to Video is open with no start frame added","1. Click 「Choose from MyEdit」 for the start frame
+2. Look at both sides
+3. Select one image
+4. Click 「Use photo」","Step 2: both sides list images only, with no media tabs
+Step 4: the image becomes the start frame as one added from the device does",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-100,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Image to Video is open with no end frame added","1. Click 「Choose from MyEdit」 for the end frame
+2. Look at both sides
+3. Select one image
+4. Click 「Use photo」","Step 2: both sides list images only, with no media tabs
+Step 4: the image becomes the end frame as one added from the device does",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-101,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. AI Photo Slideshow is open (inside the tool) with no photo added","1. Look at the photo import area
+2. Click its 「Choose from MyEdit」
+3. Look at both sides
+4. Select one image
+5. Click 「Use photo」","Step 1: the photo import area shows both 「Upload from device」 and 「Choose from MyEdit」
+Step 3: both sides list images only, with no media tabs
+Step 5: AI Photo Slideshow takes the image as it takes one added from the device",P2,"R-087, R-080",Fixture: media account.,new,New table (REQ-001)
+TC-102,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Cinematic Shorts page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Cinematic Shorts takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-103,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Image Enhancer page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and Image Enhancer takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-104,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Image Upscaler page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and Image Upscaler takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-105,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Reflection Removal page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and Reflection Removal takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-106,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Deblur page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and Deblur takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-107,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Denoise page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and Denoise takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-108,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Replace page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Replace takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-109,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Removal page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Removal takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-110,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Extender page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Extender takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-111,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Art page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Art takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-112,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Face Swap page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Face Swap takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-113,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Headshot page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Headshot takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-114,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Hairstyle page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Hairstyle takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-115,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Try On page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Try On takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-116,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Pet Try On page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and Pet Try On takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-117,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Sketch page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Sketch takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-118,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Cartoonize Effect page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and Cartoonize Effect takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-119,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Shadow page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI Shadow takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-120,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI People Background page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and AI People Background takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-121,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Crop/Rotate/Flip page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and Crop/Rotate/Flip takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-122,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Resize Image page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and Resize Image takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-123,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Convert to JPG page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and Convert to JPG takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-124,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Convert to PNG page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one image
+5. Click 「Use photo」","Steps 2–3: both sides list images only, with no media tabs
+Step 5: the popup closes and Convert to PNG takes the image as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-125,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Video Edit by Chat is open","1. Click 「Choose from MyEdit」 for the reference images
+2. Look at both sides
+3. Select one image
+4. Click 「Use photo」","Step 2: both sides list images only, with no media tabs
+Step 4: the image is added as a reference image, as one added from the device is",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-126,Tool list › Image only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. AI Music Generator is open","1. Click 「Choose from MyEdit」 for the reference images
+2. Look at both sides
+3. Select one image
+4. Click 「Use photo」","Step 2: both sides list images only, with no media tabs
+Step 4: the image is added as a reference image, as one added from the device is",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-127,Tool list › Video only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Video Edit by Chat is open with no source video added","1. Click 「Choose from MyEdit」 for the source video
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one video
+5. Click 「Use video」","Steps 2–3: both sides list videos only, with no media tabs
+Step 5: Video Edit by Chat takes the video as its source, as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-128,Tool list › Video only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. Video Edit by Chat has a source video added","1. Click Replace video
+2. Click 「Choose from MyEdit」 in the dropdown
+3. Look at both sides
+4. Select another video
+5. Click 「Use video」","Step 1: a dropdown menu opens with 「Upload from device」 and 「Choose from MyEdit」
+Step 3: both sides list videos only, with no media tabs
+Step 5: the new video replaces the source video under the tool's existing replace rules",P2,"R-086, R-080",Fixture: media account.,new,New table (REQ-001)
+TC-129,Tool list › Video only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Video to Anime page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one video
+5. Click 「Use video」","Steps 2–3: both sides list videos only, with no media tabs
+Step 5: the popup closes and Video to Anime takes the video as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-130,Tool list › Video only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The AI Sound for Video page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one video
+5. Click 「Use video」","Steps 2–3: both sides list videos only, with no media tabs
+Step 5: the popup closes and AI Sound for Video takes the video as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-131,Tool list › Video only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Video Restoration page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one video
+5. Click 「Use video」","Steps 2–3: both sides list videos only, with no media tabs
+Step 5: the popup closes and Video Restoration takes the video as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-132,Tool list › Video only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Video Auto Reframe page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one video
+5. Click 「Use video」","Steps 2–3: both sides list videos only, with no media tabs
+Step 5: the popup closes and Video Auto Reframe takes the video as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-133,Tool list › Video only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Video Trimmer page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one video
+5. Click 「Use video」","Steps 2–3: both sides list videos only, with no media tabs
+Step 5: the popup closes and Video Trimmer takes the video as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-134,Tool list › Video only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Video Merger page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one video
+5. Click 「Use video」","Steps 2–3: both sides list videos only, with no media tabs
+Step 5: the popup closes and Video Merger takes the video as it takes one added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1). If the popup numbers files it is multi-select (Q-2): record the limit.,new,New table (REQ-001)
+TC-135,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. AI Photo Slideshow is open (inside the tool)","1. Click 「Import Audio」
+2. Click 「Choose from MyEdit」 in the dropdown
+3. Look at both sides
+4. Select one audio file
+5. Click 「Use audio」","Step 1: a dropdown menu opens with 「Upload from device」 and 「Choose from MyEdit」
+Step 3: both sides list audio only, with no media tabs
+Step 5: AI Photo Slideshow takes the audio as it takes audio added from the device",P2,"R-087, R-080",Fixture: media account.,new,New table (REQ-001)
+TC-136,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Audio Denoise page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one audio file
+5. Click 「Use audio」","Steps 2–3: both sides list audio only, with no media tabs
+Step 5: the popup closes and Audio Denoise takes the audio as it takes audio added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-137,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Speech Enhancement page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one audio file
+5. Click 「Use audio」","Steps 2–3: both sides list audio only, with no media tabs
+Step 5: the popup closes and Speech Enhancement takes the audio as it takes audio added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-138,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Voice Cleaner page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one audio file
+5. Click 「Use audio」","Steps 2–3: both sides list audio only, with no media tabs
+Step 5: the popup closes and Voice Cleaner takes the audio as it takes audio added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-139,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Wind Remover page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one audio file
+5. Click 「Use audio」","Steps 2–3: both sides list audio only, with no media tabs
+Step 5: the popup closes and Wind Remover takes the audio as it takes audio added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-140,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Noise Gate page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one audio file
+5. Click 「Use audio」","Steps 2–3: both sides list audio only, with no media tabs
+Step 5: the popup closes and Noise Gate takes the audio as it takes audio added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-141,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Voice Changer page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one audio file
+5. Click 「Use audio」","Steps 2–3: both sides list audio only, with no media tabs
+Step 5: the popup closes and Voice Changer takes the audio as it takes audio added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-142,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Vocal Remover page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one audio file
+5. Click 「Use audio」","Steps 2–3: both sides list audio only, with no media tabs
+Step 5: the popup closes and Vocal Remover takes the audio as it takes audio added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-143,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Vocal Isolator page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one audio file
+5. Click 「Use audio」","Steps 2–3: both sides list audio only, with no media tabs
+Step 5: the popup closes and Vocal Isolator takes the audio as it takes audio added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-144,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Pitch Changer page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one audio file
+5. Click 「Use audio」","Steps 2–3: both sides list audio only, with no media tabs
+Step 5: the popup closes and Pitch Changer takes the audio as it takes audio added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-145,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Audio Trimmer page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one audio file
+5. Click 「Use audio」","Steps 2–3: both sides list audio only, with no media tabs
+Step 5: the popup closes and Audio Trimmer takes the audio as it takes audio added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-146,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The BPM Finder page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select one audio file
+5. Click 「Use audio」","Steps 2–3: both sides list audio only, with no media tabs
+Step 5: the popup closes and BPM Finder takes the audio as it takes audio added from the device",P2,R-080,Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-147,Tool list › Audio only,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. The Audio Merger page is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the Uploads side
+3. Click 「Creations」
+4. Select audio files one by one until no further file can be selected
+5. Click the Use button","Steps 2–3: both sides list audio only, with no media tabs
+Step 4: record whether files are numbered and how many can be selected (Q-2)
+Step 5: the popup closes and Audio Merger takes the audio as it takes audio added from the device",P2,"R-080, R-054",Fixture: media account. Q-2 (KC #3c8a29e382cb waits for PM).,new,New table (REQ-001)
+TC-148,Tool list › Image and Video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. AI Video Storytelling is open with no file added","1. Click 「Choose from MyEdit」 in the tool's import area or its import dropdown
+2. Look at the tabs
+3. Select one image
+4. Click the Use button","Step 2: the popup shows the tabs Image | Video, Image first, with no Audio tab
+Step 4: AI Video Storytelling takes the image as it takes one added from the device",P2,"R-012, R-080",Fixture: media account. Import control per Figma 10.4 (Q-1).,new,New table (REQ-001)
+TC-149,Tool list › Editors and special entries,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. A Photo Editor project is open","1. Open the editor's Uploads panel
+2. Add an image from it
+3. Open the editor's Creations panel","Step 2: the image is added from the panel
+Steps 1–3: no Choose from MyEdit popup opens inside the editor",P2,R-081,Fixture: media account.,new,New table (REQ-001)
+TC-150,Tool list › Editors and special entries,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. A Create from Scratch design is open in its editor","1. Open the editor's Uploads panel
+2. Add an image from it
+3. Open the editor's Creations panel","Step 2: the image is added from the panel
+Steps 1–3: no Choose from MyEdit popup opens inside the editor",P2,R-081,Fixture: media account.,new,New table (REQ-001)
+TC-151,Tool list › Editors and special entries,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. A Video Editor project is open","1. Open the editor's Uploads panel
+2. Add a video from it
+3. Open the editor's Creations panel","Step 2: the video is added from the panel
+Steps 1–3: no Choose from MyEdit popup opens inside the editor",P2,R-081,Fixture: media account.,new,New table (REQ-001)
+TC-152,Tool list › Editors and special entries,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. A Photo Editor project is open","1. Click the background image import
+2. Click 「Choose from MyEdit」","Step 1: a dropdown menu opens with 「Upload from device」 and 「Choose from MyEdit」
+Step 2: the Choose from MyEdit popup opens",P2,R-082,Fixture: media account.,new,New table (REQ-001)
+TC-153,Tool list › Editors and special entries,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. A Photo Editor project with a photo PiP selected is open","1. Click Replace for the photo PiP
+2. Click 「Choose from MyEdit」","Step 1: a dropdown menu opens with 「Upload from device」 and 「Choose from MyEdit」
+Step 2: the Choose from MyEdit popup opens",P2,R-082,Fixture: media account.,new,New table (REQ-001)
+TC-154,Tool list › Editors and special entries,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with the media account
+2. A Use Case page that opens Background Removal is open","1. Click 「Choose from MyEdit」 in the page's import
+2. Look at both sides","Step 1: the popup opens
+Step 2: it lists images only, as Background Removal's popup does",P3,R-088,Fixture: media account. Entry: Use Case page (pick any that opens an Image-only tool).,new,New table (REQ-001)

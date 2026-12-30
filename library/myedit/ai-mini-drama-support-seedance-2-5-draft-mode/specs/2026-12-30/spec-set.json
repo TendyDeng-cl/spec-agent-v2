@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/ai-mini-drama-support-seedance-2-5-draft-mode",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-30T03:26:43.733Z",
+  "spec_set_sha256": "0b5300335262af5e8d3dcc19a786cca4e7a9fa291ec61f3c095e31c92d882cab",
+  "files": [
+    {
+      "name": "kc-ai-mini-drama-support-seedance-2-5-draft-mode-20261230-c771b3d.md",
+      "sha256": "05d40feece6f2dcc023740166c1284a76fa03e0a2ca905f1eed49348b3be12b3",
+      "bytes": 20952
+    }
+  ]
+}

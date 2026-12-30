@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/support-recent-files-in-import-area-to-all-tools",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T11:55:26.913Z",
+  "spec_set_sha256": "31f35a544c02a29efdc8ed027612be0668d43b00790a1c2c2b9516b58d7f8cfe",
+  "files": [
+    {
+      "name": "kc-support-recent-files-in-import-area-to-all-tools-20261229-85ff9cd.md",
+      "sha256": "5f349c5778820ff8b091f4a87f208282889fd1c66cf59d7a7c4b96748c5e020c",
+      "bytes": 4980
+    }
+  ]
+}

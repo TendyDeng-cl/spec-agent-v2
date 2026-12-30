@@ -1,0 +1,192 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Motion Path availability,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo, Image to Video › Custom tab open","1. Choose the model Seedance 2.5
+2. Choose the mode Flash","The Motion Path card is shown in the settings panel.",P1,"R-001, R-004","Mode variant Flash (Q-2). Before this feature Seedance 2.5 showed no Motion Path card.",new,New table
+TC-002,Motion Path availability,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo, Image to Video › Custom tab open","1. Choose the model Seedance 2.5
+2. Choose the mode Pro","The Motion Path card is shown in the settings panel.",P1,R-004,"Mode variant Pro. Q-2: the spec does not say both modes offer Motion Path; this row assumes they do.",new,New table
+TC-003,Motion Path availability,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo, Image to Video › Custom tab open",Choose the model Seedance 2.0,"The Motion Path card is still shown, as before this feature.",P2,R-002,Regression: the existing Seedance 2.0 Motion Path stays.,new,New table
+TC-004,Motion Path availability,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo, Image to Video › Custom tab open","1. Open the model list
+2. Choose each model other than Seedance 2.0 and Seedance 2.5 in turn","No other model shows a Motion Path card.",P2,R-003,Record the model list read from the build.,new,New table
+TC-005,Motion Path on Seedance 2.5,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Chrome profile that has never opened Image to Video's Motion Path (site data for demo.myedit.online cleared)
+3. Signed in on demo, Image to Video › Custom tab open
+4. A photo at hand to add","1. Choose the model Seedance 2.5
+2. Close the intro bubble shown by the Motion Path toggle with its button
+3. Add the photo
+4. Turn the Motion Path toggle on
+5. Close the tutorial","Step 2: the intro bubble appears by the Motion Path toggle and closes, as on Seedance 2.0.
+Step 4: the Motion Path tutorial opens by itself, as on Seedance 2.0.
+Step 5: the tutorial closes and the toggle state is as on Seedance 2.0 after the same step.","P2","R-012","Run before every other row on this profile: the bubble and the tutorial show once per browser (one-way state). Compare with a Seedance 2.0 recording on another fresh profile.",new,New table
+TC-006,Motion Path on Seedance 2.5,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-005 done on this Chrome profile (bubble and tutorial seen on Seedance 2.5)
+3. A photo added","1. Choose the model Seedance 2.0
+2. Turn the Motion Path toggle off and on again","The intro bubble does not appear again.
+The tutorial does not open by itself.","P3","R-012","Q-5: the spec does not say whether seeing them on one model counts for the other; assumption: once per browser for both models.",new,New table
+TC-007,Motion Path on Seedance 2.5,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo, Image to Video › Custom tab open, no photo added
+3. The model Seedance 2.5 chosen","1. Hover the Motion Path toggle
+2. Click it","The toggle stays off.
+The reason shown on hover is the same text as on Seedance 2.0 in the same state.","P2","R-010","Compare with Seedance 2.0 on the same build.",new,New table
+TC-008,Motion Path on Seedance 2.5,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 chosen, a photo added, the Last Frame option on","1. Hover the Motion Path toggle
+2. Click it","The Motion Path toggle stays off.
+The reason shown is the same text as on Seedance 2.0 in the same state.","P2","R-011","If Seedance 2.5 offers no Last Frame option on this build, record it and mark the row n/a.",new,New table
+TC-009,Motion Path on Seedance 2.5,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 chosen, a photo added, Motion Path on","1. Hover the Last Frame toggle
+2. Click it","The Last Frame toggle stays off.
+The reason shown is the same text as on Seedance 2.0 in the same state.","P2","R-011","If Seedance 2.5 offers no Last Frame option on this build, record it and mark the row n/a.",new,New table
+TC-010,Motion Path on Seedance 2.5,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 (Flash) chosen, a photo added, Motion Path on","1. Open the path drawing dialog from the Motion Path card
+2. Draw one path from a subject across the photo with the brush
+3. Click the dialog's confirm button","Step 2: the path is drawn as on Seedance 2.0 (same line, arrow and brush cursor).
+Step 3: the dialog closes.
+Step 3: the card's thumbnail shows the photo with the drawn path.","P1","R-013","The spec states no button labels; record the labels read on Seedance 2.0 and 2.5 and compare.",new,New table
+TC-011,Motion Path on Seedance 2.5,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 chosen, a photo added, Motion Path on, the path drawing dialog open with no path","1. Look at the eraser
+2. Draw two paths
+3. Move the size slider to its lowest and highest values and draw a path at each
+4. Touch one path with the eraser
+5. Clear all paths with the dialog's clear button","Each step behaves as the same step on Seedance 2.0 on the same build.
+Step 1: the eraser is unavailable with no path, as on Seedance 2.0.
+Step 4: the eraser removes the path the same way as on Seedance 2.0.
+Step 5: every path is removed and the brush is selected, as on Seedance 2.0.","P2","R-013","Record the slider range and default read from Seedance 2.0 and 2.5; any difference is a Fail.",new,New table
+TC-012,Motion Path on Seedance 2.5,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 chosen, a photo added, Motion Path on, one path confirmed","1. Open the path drawing dialog
+2. Draw a second path
+3. Click the dialog's cancel button
+4. Open the dialog again
+5. Draw a second path
+6. Click the dialog's X","Step 3: the dialog closes and the card shows only the first path.
+Step 6: the dialog closes and the card shows only the first path.","P2","R-013","Exit × stage: Cancel and X of the path dialog. Compare with Seedance 2.0.",new,New table
+TC-013,Motion Path on Seedance 2.5,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 chosen, a photo added, the prompt box empty","1. Turn Motion Path on
+2. Click each prompt chip once
+3. Click each prompt chip again","Step 1: the prompt box shows the same placeholder and the same chips as on Seedance 2.0.
+Step 2: each chip adds the same sentence to the prompt as on Seedance 2.0.
+Step 3: each chip removes its sentence and the prompt is empty again.","P2","R-014","Copy the chips' sentences from Seedance 2.0 on the same build and compare word for word.",new,New table
+TC-014,Motion Path on Seedance 2.5,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 chosen, a photo added, Motion Path on, one path confirmed
+3. A second photo at hand","1. Replace the photo with the second photo
+2. Confirm the warning","Step 1: the same warning as on Seedance 2.0 appears before the photo is replaced.
+Step 2: the photo is replaced and the path is cleared, as on Seedance 2.0.","P2","R-015","",new,New table
+TC-015,Motion Path on Seedance 2.5,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 chosen, a photo added, Motion Path on, one path confirmed","1. Crop the photo
+2. Confirm the warning","Step 1: the same warning as on Seedance 2.0 appears before cropping.
+Step 2: the photo is cropped and the path is cleared, as on Seedance 2.0.","P2","R-015","",new,New table
+TC-016,Motion Path on Seedance 2.5,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 chosen, a landscape photo added, aspect ratio 16:9, Motion Path on
+3. Two paths confirmed: one near the left edge, one in the centre","1. Change the aspect ratio to 9:16
+2. Confirm the warning without ticking any box that stops it showing again","Step 1: the same warning as on Seedance 2.0 appears.
+Step 2: the path outside the new frame is removed and the centre path is kept, as on Seedance 2.0.","P3","R-015","Leave any box that stops the warning unticked: it is a kept state other rows need.",new,New table
+TC-034,Model and mode switching,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 chosen, a photo added","1. Note the duration and aspect-ratio options with Motion Path off
+2. Turn Motion Path on and open the same options","Step 2: the same durations and aspect ratios are offered as in step 1.","P2","R-023","Q-7: the spec does not say whether Motion Path limits Seedance 2.5's options; assumption: no limit. Record both lists.",new,New table
+TC-017,Model and mode switching,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 in Flash, a photo added, Motion Path on, one path confirmed","1. Switch the mode to Pro
+2. Switch the mode back to Flash","After each step the Motion Path toggle is still on.
+After each step the card still shows the confirmed path.","P2","R-021","Q-3 assumption: both modes offer Motion Path, so the switch keeps it.",new,New table
+TC-018,Model and mode switching,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.0 chosen, a photo added, Motion Path on, one path confirmed","1. Switch the model to Seedance 2.5
+2. Switch back to Seedance 2.0","Record after each step whether the Motion Path toggle is on and whether the confirmed path is kept.
+Whatever happens is recorded as a Fail (question) for PM (Q-3), not a pass.","P2","R-020","Q-3: no assumption possible.",new,New table
+TC-019,Model and mode switching,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 chosen, a photo added, Motion Path on, one path confirmed","1. Switch the model to one without Motion Path (as found in TC-004)
+2. Switch back to Seedance 2.5","Step 1: the Motion Path card and its prompt chips are not shown.
+Step 1: the settings and the price on Generate are those of the chosen model.
+Step 2: record whether the toggle is on and the path is kept, as a Fail (question) for PM (Q-3).","P2","R-022","",new,New table
+TC-020,Generate with Motion Path,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with enough credits for a Pro generation, balance read (device-web.ts credits)
+3. Seedance 2.5 in Flash, Audio On, default duration, a photo with a clear subject added
+4. Motion Path on, one path confirmed from the subject to the right edge
+5. A prompt typed","1. Note the credits shown on Generate
+2. Click Generate
+3. Wait for the result
+4. Play the result","Step 2: no credit-shortage dialog appears.
+Step 3: the progress starts at 0, never goes back and ends with the video done.
+Step 4: the subject or camera moves along the drawn path.
+Step 4: the video has the chosen duration and an audio track.
+The balance drops by exactly the credits noted in step 1, without a reload.","P1","R-030, R-031, R-032, R-033, R-042","Combination Mode=Flash · Audio=On. Record the credits shown for Q-1 (TC-027). Evidence: screen recording of the generation and of the played result.",new,New table
+TC-021,Generate with Motion Path,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with enough credits, balance read
+3. Seedance 2.5 in Flash, Audio Off, default duration, a photo with a clear subject added
+4. Motion Path on, one path confirmed
+5. A prompt typed","1. Note the credits shown on Generate
+2. Click Generate
+3. Wait for the result
+4. Play the result","Step 3: the generation ends with the video done.
+Step 4: the subject or camera moves along the drawn path.
+Step 4: the video has the chosen duration and no audio track.
+The balance drops by exactly the credits noted in step 1, without a reload.","P1","R-030, R-031, R-032, R-033, R-042","Combination Mode=Flash · Audio=Off.",new,New table
+TC-022,Generate with Motion Path,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with enough credits, balance read
+3. Seedance 2.5 in Pro, Audio On, default duration, a photo with a clear subject added
+4. Motion Path on, one path confirmed
+5. A prompt typed","1. Note the credits shown on Generate
+2. Click Generate
+3. Wait for the result
+4. Play the result","Step 3: the generation ends with the video done.
+Step 4: the subject or camera moves along the drawn path.
+Step 4: the video has the chosen duration and an audio track.
+The balance drops by exactly the credits noted in step 1, without a reload.","P1","R-030, R-031, R-032, R-033, R-042","Combination Mode=Pro · Audio=On (Q-2).",new,New table
+TC-023,Generate with Motion Path,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with enough credits, balance read
+3. Seedance 2.5 in Pro, Audio Off, default duration, a photo with a clear subject added
+4. Motion Path on, one path confirmed
+5. A prompt typed","1. Note the credits shown on Generate
+2. Click Generate
+3. Wait for the result
+4. Play the result","Step 3: the generation ends with the video done.
+Step 4: the subject or camera moves along the drawn path.
+Step 4: the video has the chosen duration and no audio track.
+The balance drops by exactly the credits noted in step 1, without a reload.","P1","R-030, R-031, R-032, R-033, R-042","Combination Mode=Pro · Audio=Off (Q-2).",new,New table
+TC-024,Generate with Motion Path,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-020's result in the result area","1. Play the result in the preview
+2. Download it
+3. Play the downloaded file","The downloaded video matches the preview in content, aspect ratio, duration and audio.","P2","R-034","",new,New table
+TC-025,Generate with Motion Path,"1. The test site runs a build with this feature (confirmed by QA)
+2. A photo added, Chrome DevTools › Network open","1. On Seedance 2.0, turn Motion Path on with no path drawn and note the credits on Generate
+2. Turn Motion Path off and note the credits again
+3. Repeat steps 1–2 on Seedance 2.5 (Flash)","Seedance 2.5 shows the same relation as Seedance 2.0: the credits with Motion Path on and no path compare with the credits with Motion Path off in the same way.","P2","R-035","No generation needed. If Seedance 2.0 shows different prices in steps 1 and 2, generate once on Seedance 2.5 with no path and check the request in Network is the same kind as Seedance 2.0's.",new,New table
+TC-026,Credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with enough credits, Chrome DevTools › Network open (preserve log)
+3. Seedance 2.5 in Flash, Audio On, 5 s, a photo added","1. With Motion Path off, generate a video
+2. Turn Motion Path on, confirm one path, generate again
+3. Read the credit action ID in each generation request","The two generations use different credit action IDs.
+The Motion Path generation's action ID is not the ordinary Seedance 2.5 one.","P1","R-040","Hidden clause read in Network. Record both action IDs for PM (KC#7c0e15f5a929).",new,New table
+TC-027,Credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Seedance 2.5 chosen, a photo added, Motion Path on, one path confirmed","1. Read the credits on Generate in Flash with Audio On and Off, at the shortest, the default and the longest duration
+2. Repeat in Pro","Record each price.
+Until PM gives the Seedance 2.5 Motion Path prices (Q-1) the row is a Fail (question), not a pass.","P1","R-041","Q-1. Once PM answers, the Expected Result becomes the given prices.",new,New table
+TC-028,Credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has not used its one free trial
+3. Seedance 2.5 chosen, a photo added, Motion Path on, one path confirmed","1. Look at Generate
+2. Repeat on Seedance 2.0 in the same state","Generate on Seedance 2.5 offers the free trial exactly when Seedance 2.0 does.","P2","R-043","Q-4 assumption: as on Seedance 2.0. Needs an account with its free trial unused; Blocked (test-data) without one. Do not generate.",new,New table
+TC-029,Credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo, balance read
+3. Seedance 2.5 chosen, Motion Path on, one path confirmed
+4. A way to make the generation fail (a prompt or photo the content check blocks)","1. Click Generate
+2. Wait for the result
+3. Repeat on Seedance 2.0 with the same inputs","Step 2: the failure is shown with the same message as on Seedance 2.0.
+Step 2: the page does not reload and the photo, path and prompt are kept.
+The balance after the failure matches what Seedance 2.0 leaves after its failure.","P2","R-044","Parked: needs a failure fixture; Blocked (test-data) when none is available.",new,New table
+TC-030,My Library,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-020 done","1. Open My Library
+2. Open the folder where a Seedance 2.0 Motion Path video is saved
+3. Reload the page","The Seedance 2.5 Motion Path video is in the same folder as Seedance 2.0 Motion Path videos.
+After the reload it is still there, shown as done.","P2","R-050","",new,New table
+TC-031,My Library,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-020 done","1. Open the video's preview from My Library's Recent Creations
+2. Open its preview from its folder","Both previews name the model 「Seedance 2.5」.
+The thumbnail and duration belong to TC-020's video.","P2","R-051","",new,New table
+TC-032,Other entries,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo, the AI Agent chat open
+3. A photo at hand","1. Attach the photo and ask the Agent to draw a motion path on the image
+2. Click the button the Agent offers","Record which model Image to Video opens with.
+Whatever model is preselected is recorded as a Fail (question) for PM (Q-6), not a pass.","P3","R-060","Q-6: today the button preselects Seedance 2.0 (code-derived page).",new,New table
+TC-033,Image to Video website page,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out","1. Open the Image to Video SEO page on demo in English
+2. Read the Motion Path selling point","The selling point does not limit Motion Path to Seedance 2.0 alone.
+It names no model, or names both Seedance 2.0 and Seedance 2.5.","P3","R-070","Changed by the website team (PM 2026-12-09), may ship apart from the tool build. Q-8: the wording is not settled.",new,New table

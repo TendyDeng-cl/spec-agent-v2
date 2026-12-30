@@ -1,0 +1,366 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Left rail,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A new Photo Editor V2 project is open",Read the left rail from top to bottom,"The rail lists, in this order: 「Uploads」, 「Creations」, 「AI Generate」, 「Text」, 「Elements」, 「Stock」, 「Background」
+「Projects」 sits at the very bottom of the rail
+No rail item is named 「Photos」 or 「My Projects」",P2,"R-001, R-003, R-004",,new,New table (REQ-001)
+TC-002,Left rail,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The Launcher is open",Start a new Photo Editor V2 project from the Launcher,"The editor opens with the 「Uploads」 panel open in the left panel
+「Uploads」 is the selected rail item",P1,R-002,"Primary entry. Use the Launcher's own way to start a Photo Editor V2 project on the build under test and name it in the run record.",new,New table (REQ-001)
+TC-003,Editor navigation,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A new Photo Editor V2 project is open",Look over the whole editor (top bar and left rail) for a Back button,"The editor shows no Back button anywhere",P1,R-005,Variant: new project (Q-8 lists the project types).,new,New table (REQ-001)
+TC-004,Editor navigation,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The account has at least one saved Photo Editor V2 project
+4. The Launcher is open in one tab","1. Open Launcher › 「Projects」
+2. Open the saved Photo Editor V2 project
+3. Look over the editor for a Back button","Step 2: the project opens in a new browser tab
+Step 2: the Launcher tab stays open
+Step 3: the editor shows no Back button",P1,"R-005, R-006",Variant: existing project (Q-8).,new,New table (REQ-001)
+TC-005,Editor navigation,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The Launcher is open in one tab",Start a new Photo Editor V2 project from the Launcher,"The project opens in a new browser tab
+The Launcher tab stays open",P2,R-006,,new,New table (REQ-001)
+TC-006,Editor navigation,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The account has a design project made before Cloud P2 (an earlier AI Magic Designer project in Launcher › 「Projects」)","1. Open Launcher › 「Projects」
+2. Open the design project
+3. Look over the editor for a Back button","Step 3: the editor shows no Back button
+Record what the editor shows: a Back button here is a Fail (question) for PM (Q-1), not a pass",P2,R-005,"Q-1: the spec says it does not change the Redirect spec's Back rule for design projects, and also that the editor has no Back button. Assumption: no Back button.",new,New table (REQ-001)
+TC-007,Editor navigation,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project was opened from the Launcher, so the Launcher tab is also open
+4. No upload is running",Click the MyEdit logo in the editor,"The Launcher shows
+Record which tab shows it (the editor's tab navigates, or the earlier Launcher tab comes to the front) and whether the project tab stays open: any outcome is recorded for PM (Q-2)",P2,R-007,Q-2.,new,New table (REQ-001)
+TC-008,Uploads panel: top controls,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel",Read the top of the panel from left to right and top to bottom,"The controls are, in this order: 「Upload your photo」, a search field, a sort button
+The search field's placeholder reads 「Search uploads」",P2,R-008,,new,New table (REQ-001)
+TC-009,Uploads panel: top controls,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The account's Launcher › Uploads page holds at least one image, one video and one audio file (note their names)
+4. A Photo Editor V2 project is open on the 「Uploads」 panel",Scroll through the whole panel list,"Every image file is listed
+No video file is listed
+No audio file is listed",P2,R-009,,new,New table (REQ-001)
+TC-010,Uploads panel: top controls,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A new Photo Editor V2 project is open on the 「Uploads」 panel
+4. A JPG photo under today's size limit is on the computer (Q-9)","1. Click 「Upload your photo」
+2. Choose the JPG in the file picker","The photo appears in the panel list
+The same photo is added to the canvas without a further click or drag",P1,R-010,,new,New table (REQ-001)
+TC-011,Uploads panel: top controls,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. TC-010 has just uploaded its JPG","1. Reload the editor tab
+2. Open the Launcher › Uploads page in another tab on its image tab","Step 1: after the reload the photo is still in the panel list
+Step 2: the photo is listed on the Launcher Uploads page",P1,"R-010, R-041",Persistence is judged after a reload (KP-068).,new,New table (REQ-001)
+TC-012,Uploads panel: top controls,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A new Photo Editor V2 project is open on the 「Uploads」 panel
+4. Three different photos under today's size limit are on the computer","1. Click 「Upload your photo」
+2. Select the three photos together in the file picker","All three photos appear in the panel list
+All three photos are added to the canvas",P2,R-011,,new,New table (REQ-001)
+TC-013,Uploads panel: top controls,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A new Photo Editor V2 project is open on the 「Uploads」 panel
+4. 20 small photos with numbered names (01–20) are on the computer","1. Click 「Upload your photo」
+2. Select all 20 photos in the file picker","All 20 photos appear in the panel list
+No limit dialog appears",P2,R-016,Boundary: exactly 20.,new,New table (REQ-001)
+TC-014,Uploads panel: top controls,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A new Photo Editor V2 project is open on the 「Uploads」 panel
+4. 21 small photos with numbered names (01–21) are on the computer","1. Click 「Upload your photo」
+2. Select all 21 photos in the file picker","Exactly 20 photos are uploaded and listed
+One photo is skipped (record which)
+An error dialog appears, the same one the Launcher Uploads page shows for more than 20 files",P2,R-016,"Over the limit by one. The Launcher spec's wording for this dialog is 「You can upload up to 20 files at a time」; compare the two pages, do not judge the editor from this note alone.",new,New table (REQ-001)
+TC-015,Uploads panel: top controls,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A new Photo Editor V2 project is open on the 「Uploads」 panel
+4. An image just over today's upload size limit is on the computer (Q-9)","1. Click 「Upload your photo」
+2. Choose the oversized image","The size error dialog the site showed before this feature appears
+The image is not listed in the panel
+The image is not added to the canvas",P2,"R-017, R-047",Fixture and dialog wording come from the build before this feature (Q-9).,new,New table (REQ-001)
+TC-016,Drag-and-drop upload,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel
+4. Two photos are selected in the computer's file manager","1. Drag the two photos over the left panel area
+2. Hold them there without dropping","An overlay covers the 「Uploads」 panel with 「Drop files here to upload」
+The overlay shows while the files are held over the panel",P2,R-012,The design does not draw this state (spec).,new,New table (REQ-001)
+TC-017,Drag-and-drop upload,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A new Photo Editor V2 project is open on the 「Uploads」 panel
+4. One photo under today's size limit is on the computer",Drag the photo from the file manager and drop it on the left panel area,"The photo appears in the panel list
+The photo is added to the canvas",P1,R-015,,new,New table (REQ-001)
+TC-018,Drag-and-drop upload,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with the 「Text」 panel open
+4. One photo is selected in the file manager",Drag the photo over the left panel area without dropping,"The left panel switches to 「Uploads」
+The 「Drop files here to upload」 overlay shows",P2,R-013,Variant: Text (the spec's example).,new,New table (REQ-001)
+TC-019,Drag-and-drop upload,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open
+4. One photo is selected in the file manager","1. Open 「Creations」 and drag the photo over the left panel without dropping
+2. Open 「AI Generate」 and drag the photo over the left panel without dropping
+3. Open 「Elements」 and drag the photo over the left panel without dropping
+4. Open 「Stock」 and drag the photo over the left panel without dropping
+5. Open 「Background」 and drag the photo over the left panel without dropping
+6. Open 「Projects」 and drag the photo over the left panel without dropping","1. The left panel switches to 「Uploads」 with the overlay
+2. The left panel switches to 「Uploads」 with the overlay
+3. The left panel switches to 「Uploads」 with the overlay
+4. The left panel switches to 「Uploads」 with the overlay
+5. The left panel switches to 「Uploads」 with the overlay
+6. The left panel switches to 「Uploads」 with the overlay",P3,R-013,Variants: every other rail panel.,new,New table (REQ-001)
+TC-020,Drag-and-drop upload,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel
+4. A photo not yet in the account is on the computer (note the panel's file count)",Drag the photo from the file manager and drop it on the canvas,"The photo is not uploaded: the panel list is unchanged
+After a reload the photo is not in the panel list",P2,R-014,Variant: canvas.,new,New table (REQ-001)
+TC-021,Drag-and-drop upload,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel
+4. A photo not yet in the account is on the computer",Drag the photo from the file manager and drop it on the editor's top bar,"The photo is not uploaded: the panel list is unchanged
+After a reload the photo is not in the panel list",P3,R-014,Variant: elsewhere (top bar).,new,New table (REQ-001)
+TC-022,Drag-and-drop upload,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A new Photo Editor V2 project is open on the 「Uploads」 panel
+4. 20 small photos with numbered names (01–20) are on the computer",Drag all 20 photos together and drop them on the left panel area,"All 20 photos appear in the panel list
+No limit dialog appears",P2,R-016,Boundary: exactly 20.,new,New table (REQ-001)
+TC-023,Drag-and-drop upload,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A new Photo Editor V2 project is open on the 「Uploads」 panel
+4. 21 small photos with numbered names (01–21) are on the computer",Drag all 21 photos together and drop them on the left panel area,"Exactly 20 photos are uploaded and listed
+One photo is skipped (record which)
+An error dialog appears, the same one the Launcher Uploads page shows for more than 20 files",P2,R-016,Over the limit by one. See TC-014 Notes for the Launcher wording.,new,New table (REQ-001)
+TC-024,Drag-and-drop upload,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A new Photo Editor V2 project is open on the 「Uploads」 panel
+4. Two photos and one MP4 video are on the computer",Drag the three files together and drop them on the left panel area,"An error dialog appears for the MP4, the one the site showed before this feature for a file that is not an image
+The MP4 is not listed and not added to the canvas
+Both photos are listed and added to the canvas
+Nothing stays in a processing state",P2,"R-018, R-047",Dialog wording from the build before this feature (Q-9).,new,New table (REQ-001)
+TC-025,Drag-and-drop upload,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A new Photo Editor V2 project is open on the 「Uploads」 panel
+4. An image just over today's upload size limit is on the computer (Q-9)",Drag the oversized image and drop it on the left panel area,"The size error dialog the site showed before this feature appears
+The image is not listed and not added to the canvas
+Nothing stays in a processing state",P2,"R-017, R-047",Fixture and wording from the build before this feature (Q-9).,new,New table (REQ-001)
+TC-026,Drag-and-drop upload,"1. The test site runs a build with this feature (confirmed by QA)
+2. A demo account whose cloud storage is already full (record plan and used / total storage, KP-067)
+3. A Photo Editor V2 project is open on the 「Uploads」 panel
+4. A photo not yet in the account is on the computer","1. Drop the photo on the left panel area
+2. Close the dialog
+3. Click 「Upload your photo」 and choose the same photo
+4. Close the dialog
+5. Reload the editor tab","Steps 1 and 3: the storage-full dialog the site showed before this feature appears
+Step 5: the photo is not in the panel list",P2,"R-017, R-049","Parked until an account with full storage exists: never fill an account, delete data or change a plan to make one (KP-067).",new,New table (REQ-001)
+TC-027,Sorting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900 with a fresh browser profile (no site data)
+3. A Photo Editor V2 project is open on the 「Uploads」 panel with at least three uploads",Click the sort button,"The menu lists, in this order: 「Uploaded (New-Old)」, 「Uploaded (Old-New)」, 「Alphabetical (A-Z)」, 「Alphabetical (Z-A)」
+「Uploaded (New-Old)」 is the selected option
+The menu opens beside the sort button without covering it, with all four options visible",P2,"R-019, R-046",First use in this browser: default.,new,New table (REQ-001)
+TC-028,Sorting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. Three photos named b.jpg, c.jpg and a.jpg were uploaded in that order, none pinned
+4. A Photo Editor V2 project is open on the 「Uploads」 panel","1. Click the sort button
+2. Choose 「Uploaded (New-Old)」","The three photos show newest upload first: a.jpg, c.jpg, b.jpg",P2,R-020,Thumbnails carry no names: tell them apart by their info cards or distinct images.,new,New table (REQ-001)
+TC-029,Sorting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The three photos of TC-028 are uploaded, none pinned
+4. A Photo Editor V2 project is open on the 「Uploads」 panel","1. Click the sort button
+2. Choose 「Uploaded (Old-New)」","The three photos show oldest upload first: b.jpg, c.jpg, a.jpg",P2,R-020,,new,New table (REQ-001)
+TC-030,Sorting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The three photos of TC-028 are uploaded, none pinned
+4. A Photo Editor V2 project is open on the 「Uploads」 panel","1. Click the sort button
+2. Choose 「Alphabetical (A-Z)」","The three photos show in file-name order: a.jpg, b.jpg, c.jpg",P2,R-020,,new,New table (REQ-001)
+TC-031,Sorting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The three photos of TC-028 are uploaded, none pinned
+4. A Photo Editor V2 project is open on the 「Uploads」 panel","1. Click the sort button
+2. Choose 「Alphabetical (Z-A)」","The three photos show in reverse file-name order: c.jpg, b.jpg, a.jpg",P2,R-020,,new,New table (REQ-001)
+TC-032,Sorting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel with the photos of TC-028","1. Choose 「Alphabetical (Z-A)」 in the sort menu
+2. Reload the editor tab
+3. Start another new Photo Editor V2 project from the Launcher","Step 2: 「Alphabetical (Z-A)」 is still the selected option and the order is c.jpg, b.jpg, a.jpg
+Step 3: the new project's panel also uses 「Alphabetical (Z-A)」",P2,R-021,Restore 「Uploaded (New-Old)」 at the end.,new,New table (REQ-001)
+TC-033,Sorting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. Photos a.jpg, b.jpg, c.jpg, d.jpg uploaded in that order
+4. b.jpg and d.jpg are pinned
+5. A Photo Editor V2 project is open on the 「Uploads」 panel","1. Choose 「Uploaded (New-Old)」
+2. Choose 「Uploaded (Old-New)」
+3. Choose 「Alphabetical (A-Z)」
+4. Choose 「Alphabetical (Z-A)」","1. Pinned row: d.jpg, b.jpg; others: c.jpg, a.jpg
+2. Pinned row: b.jpg, d.jpg; others: a.jpg, c.jpg
+3. Pinned row: b.jpg, d.jpg; others: a.jpg, c.jpg
+4. Pinned row: d.jpg, b.jpg; others: c.jpg, a.jpg",P2,R-022,Pinned and unpinned files are each sorted on their own (Launcher Uploads rule shared by this spec). Restore 「Uploaded (New-Old)」 at the end.,new,New table (REQ-001)
+TC-034,Sorting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The editor and the Launcher Uploads page both use 「Uploaded (New-Old)」","1. In the editor's panel choose 「Alphabetical (A-Z)」
+2. Open the Launcher Uploads page in another tab
+3. Read its selected sort option","Step 3: the Launcher Uploads page also uses 「Alphabetical (A-Z)」
+A different option there is recorded as a Fail (question) for PM (Q-3)",P3,R-023,Q-3. Restore 「Uploaded (New-Old)」 on both pages at the end.,new,New table (REQ-001)
+TC-035,Pinned row,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel with at least two uploads, none pinned","1. Look at a thumbnail without hovering
+2. Hover the thumbnail","Step 1: the thumbnail shows no More or Pin control
+Step 2: 「More」 and 「Pin」 show at the thumbnail's top-right
+Step 2: 「More」 sits to the left of 「Pin」",P2,"R-025, R-045",,new,New table (REQ-001)
+TC-036,Pinned row,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel with at least five uploads, none pinned","1. Hover the third thumbnail and click 「Pin」
+2. Reload the editor tab","Step 1: the file moves to the first row, on its own
+Step 1: a thin divider follows the pinned row
+Step 1: the other files start on a new row under the divider
+Step 1: the file's Pin control now looks pinned and differs from an unpinned file's
+Step 2: after the reload the file is still in the pinned row",P2,"R-024, R-026, R-041, R-045",,new,New table (REQ-001)
+TC-037,Pinned row,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel with more uploads than fit in two panel rows",Pin files one by one until the pinned files fill more than one row,"The pinned files take as many rows as they need, all above the divider
+The thin divider follows the last pinned row
+The other files start on a new row under the divider",P3,R-024,Variant: pinned rows (plural).,new,New table (REQ-001)
+TC-038,Pinned row,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel sorted by 「Uploaded (New-Old)」
+4. Exactly one file is pinned",Hover the pinned file and click 「Pin」,"The file leaves the pinned row and returns among the other files at its 「Uploaded (New-Old)」 place
+Its Pin control looks unpinned again",P2,"R-026, R-045",,new,New table (REQ-001)
+TC-039,Pinned row,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel with a file not pinned (note it)","1. Pin the file in the editor's panel
+2. Open the Launcher Uploads page in another tab on its image tab","Step 2: the same file is pinned on the Launcher Uploads page",P2,R-027,Direction: editor → Launcher.,new,New table (REQ-001)
+TC-040,Pinned row,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The Launcher Uploads page is open on its image tab with a pinned image (note it)","1. Unpin the image on the Launcher Uploads page
+2. Pin another image there
+3. Open a Photo Editor V2 project on the 「Uploads」 panel","Step 3: the first image is not pinned in the panel
+Step 3: the second image is in the panel's pinned row",P2,R-027,Direction: Launcher → editor.,new,New table (REQ-001)
+TC-041,More info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A photo of known name, pixel size and upload time is in the panel (note them)",Hover the photo's thumbnail and click 「More」,"An info card opens for that photo
+It shows the photo's file name
+It shows the date and time it was uploaded
+It shows its resolution, matching the photo's pixel size
+It has a 「Download」 button and a 「Delete」 button",P2,"R-028, R-044",,new,New table (REQ-001)
+TC-042,More info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A large photo (several MB) is in the panel
+4. Chrome DevTools network throttling set to a slow profile",Hover the large photo and click 「More」,"The file name and the upload time show as soon as the card opens
+The resolution shows only after the original image has loaded",P3,R-029,"Evidence: screen recording from the click to the resolution showing. Answer #06404ce635d5 (PM, 2026-12-28). Turn throttling off afterwards.",new,New table (REQ-001)
+TC-043,More info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A JPG of known name is in the panel","1. Open the photo's info card with 「More」
+2. Click 「Download」
+3. Open the downloaded file","Step 2: a file downloads
+Step 3: the file opens and shows the same image, orientation and aspect ratio as the thumbnail
+Step 3: its extension matches its real format
+Record the downloaded file's name and format for PM (Q-4)",P2,"R-030, R-043",Q-4.,new,New table (REQ-001)
+TC-044,More info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A photo to delete is in the panel","1. Open the photo's info card with 「More」
+2. Click 「Delete」","A delete confirmation dialog appears
+Its title, text and buttons are the same as the dialog the Launcher Uploads page shows when deleting one file",P2,R-031,Compare with the Launcher Uploads page's single-file delete on the same build.,new,New table (REQ-001)
+TC-045,More info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The delete confirmation dialog of TC-044 is open",Click the dialog's cancel button,"The dialog closes
+The photo is still in the panel list",P2,R-031,Cancel branch.,new,New table (REQ-001)
+TC-046,More info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The delete confirmation dialog of TC-044 is open","1. Click the dialog's delete button
+2. Reload the editor tab
+3. Open the Launcher Uploads page on its image tab","Step 1: the photo disappears from the panel list
+Step 2: after the reload the photo is still gone
+Step 3: the photo is not on the Launcher Uploads page",P2,"R-031, R-041",Confirm branch. Persistence judged after a reload (KP-068).,new,New table (REQ-001)
+TC-047,More info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel with several uploads",Look at the thumbnails with and without hovering,"No file name shows under any thumbnail",P3,R-032,,new,New table (REQ-001)
+TC-048,More info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel with several uploads","1. Open a photo's info card with 「More」
+2. Click the sort button
+3. Open another photo's info card with 「More」","Step 2: the sort menu opens and the info card closes, so only one is open
+Step 3: the sort menu closes and only the second photo's info card is open",P3,R-046,,new,New table (REQ-001)
+TC-049,Search and empty state,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. Uploads include beach-01.jpg, beach-02.jpg and city.jpg
+4. A Photo Editor V2 project is open on the 「Uploads」 panel",Type 「beach」 in the search field,"Only beach-01.jpg and beach-02.jpg are listed
+city.jpg is not listed",P2,R-033,Search filters by file name.,new,New table (REQ-001)
+TC-050,Search and empty state,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel",Type 「zzqx」 (no file name contains it) in the search field,"The panel shows 「No results found.」
+Under it the hint 「Please try a different search.」 shows
+The message does not repeat 「zzqx」",P2,R-034,,new,New table (REQ-001)
+TC-051,Search and empty state,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The account has more image uploads than the panel loads at first (over 30), and the oldest is named oldest-unique.jpg
+4. A Photo Editor V2 project is open on the 「Uploads」 panel sorted by 「Uploaded (New-Old)」, not scrolled",Type 「oldest-unique」 in the search field,"oldest-unique.jpg is listed even though it had not been loaded by scrolling
+Another result is recorded as a Fail (question) for PM (Q-5)",P3,R-037,Q-5.,new,New table (REQ-001)
+TC-052,Search and empty state,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has no uploaded files at all
+3. A Photo Editor V2 project is open on the 「Uploads」 panel",Read the panel under the top controls,"The panel shows only the text 「You don't have any image uploads yet」
+There is no call-to-action button under the text
+The text 「No uploads yet」 does not show
+The text is in regular font weight",P2,"R-035, R-036","Apostrophe: the spec writes don't with a straight quote, the change log with a curly one; the run does not judge its shape.",new,New table (REQ-001)
+TC-053,Search and empty state,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account whose Launcher Uploads page holds videos or audio but no images
+3. A Photo Editor V2 project is open on the 「Uploads」 panel",Read the panel under the top controls,"The panel shows only the text 「You don't have any image uploads yet」
+No video or audio file is listed",P3,"R-035, R-009",Variant: only non-image uploads.,new,New table (REQ-001)
+TC-054,Adding to the canvas,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel
+4. Nothing is selected on the canvas",Click a photo's thumbnail,"The photo is added to the canvas",P1,R-038,Nothing selected: the add path of today's Photos panel.,new,New table (REQ-001)
+TC-055,Adding to the canvas,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel",Drag a photo's thumbnail and drop it in the middle of the canvas,"The photo is added to the canvas",P1,R-039,Drop in the middle: the add path of today's Photos panel.,new,New table (REQ-001)
+TC-056,Adding to the canvas,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open on the 「Uploads」 panel
+4. Two large photos (several MB) are on the computer
+5. Chrome DevTools network throttling set to a slow profile","1. Upload one photo with 「Upload your photo」
+2. Drop the other photo on the left panel area","Steps 1–2: while each photo uploads, its thumbnail shows the processing UI the site showed before this feature
+Steps 1–2: any progress shown starts at 0 and never goes back
+Steps 1–2: each upload ends as a normal thumbnail",P2,"R-040, R-048",Evidence: screen recording. Turn throttling off afterwards.,new,New table (REQ-001)
+TC-057,Adding to the canvas,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A portrait phone photo whose pixels are stored sideways with an EXIF Orientation tag, and an upright reference copy, are on the computer
+4. A Photo Editor V2 project is open on the 「Uploads」 panel",Upload the EXIF photo with 「Upload your photo」,"The thumbnail shows the photo upright, like the reference
+The photo is upright on the canvas",P3,R-042,KP-069 method.,new,New table (REQ-001)
+TC-058,Signed out,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out on demo in desktop Chrome at 1440 × 900",Open a new Photo Editor V2 project the way a signed-out user can,"Record the rail items, which panel the editor opens on, and what 「Uploads」 shows or asks for
+Any outcome is recorded for PM (Q-6), not judged",P3,R-050,Q-6.,new,New table (REQ-001)
+TC-059,Exits during an upload,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project opened from the Launcher
+4. Chrome DevTools network throttling set to a slow profile","1. Start uploading a large photo with 「Upload your photo」
+2. Click the MyEdit logo while it is still uploading
+3. Return to the project tab, or reopen the project, and reload","Record whether a dialog asks first (its text), where the logo leads, and whether the photo ends up in the panel list after step 3
+Any outcome is recorded for PM (Q-7)",P3,R-051,Q-7. Turn throttling off afterwards.,new,New table (REQ-001)
+TC-060,Entry › Photo Editor landing page,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. The Photo Editor landing page is open from the site's top menu","1. Click the landing page's call-to-action into the editor
+2. Look over the editor for a Back button
+3. Upload one photo with 「Upload your photo」
+4. Click the MyEdit logo","Step 1: Photo Editor V2 opens on the 「Uploads」 panel
+Step 2: there is no Back button
+Step 3: the photo is listed and added to the canvas
+Step 4: the Launcher shows",P3,"R-002, R-005, R-010, R-007",UI pass from another entry; checklist: the primary rows' controls.,new,New table (REQ-001)
+TC-061,Entry › Launcher › Projects,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo in desktop Chrome at 1440 × 900
+3. An existing Photo Editor V2 project and at least three image uploads in the account","1. Open the project from Launcher › 「Projects」
+2. Click the sort button and choose 「Uploaded (Old-New)」
+3. Type part of a file name in the search field
+4. Clear the search field
+5. Hover a thumbnail and click 「Pin」
+6. Click 「Pin」 again
+7. Click 「More」 and close the info card
+8. Click a thumbnail
+9. Click the MyEdit logo","Step 1: the project opens in a new tab on the 「Uploads」 panel
+Step 2: the list re-sorts oldest first
+Step 3: only matching files are listed
+Step 5: the file moves to the pinned row
+Step 6: it leaves the pinned row
+Step 7: the info card shows the name, upload time, resolution, 「Download」 and 「Delete」
+Step 8: the photo is added to the canvas
+Step 9: the Launcher shows
+No step shows an error, freeze or empty panel",P2,"R-002, R-006, R-020, R-033, R-026, R-028, R-038, R-007",UI pass from another entry; checklist: the primary rows' controls. Step 4 (clearing the search) has no stated result: it is a reset only.,new,New table (REQ-001)

@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/text-to-sound-effect-upgrade-to-elevenlabs",
+  "platform": "web",
+  "title": "Text to Sound Effect: Upgrade to ElevenLabs",
+  "draft": "20261229-205355",
+  "created_at": "2026-12-29T12:53:55.479Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "kc-text-to-sound-effect-upgrade-to-elevenlabs-20261229-12d0448.md",
+      "sha256": "e67918626f221a55f8619905b2b9367d2da691ce67df6582ea8f851e627b37aa",
+      "bytes": 18646
+    }
+  ],
+  "spec_set_sha256": "f001457011436b2da7c8a48f85334cafa29f26451d2b01bf1d9cb89c1da50dba"
+}

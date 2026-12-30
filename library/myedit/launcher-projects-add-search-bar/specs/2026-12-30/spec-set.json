@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/launcher-projects-add-search-bar",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T17:34:00.767Z",
+  "spec_set_sha256": "90d0828c635a59ed0d692a517162ffb04263a2c27d95e6af9ff39a084b26cfa2",
+  "files": [
+    {
+      "name": "kc-launcher-projects-add-search-bar-20261230-190b3ec.md",
+      "sha256": "f613deab10cd96318fbb16da11c59767589043c09b3ec6c9a1b96ba28f862010",
+      "bytes": 13316
+    }
+  ]
+}

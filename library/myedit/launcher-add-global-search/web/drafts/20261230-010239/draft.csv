@@ -1,0 +1,753 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Header,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open at 1440 × 900",Read the header's tool dropdowns,"The header shows 「Image」, 「Video」 and 「Audio」
+The header shows no 「Image Tools」, 「Video Tools」 or 「Audio Tools」 label",P1,R-001,,new,
+TC-002,Header,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open in one tab
+4. Background Removal's tool page (/edit) open in a second tab","1. In the Launcher tab, open 「Image」 and list its tools in order
+2. In the tool page tab, open 「Image Tools」 and list its tools in order
+3. Repeat steps 1–2 with 「Video」 and 「Video Tools」
+4. Repeat steps 1–2 with 「Audio」 and 「Audio Tools」",Each Launcher menu lists the same tools in the same order as the tool page menu of the same category,P2,R-002,"The spec says the menus stay as they are now; the tool page header keeps the old menus (R-003), so it is the baseline.",new,
+TC-003,Header,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Background Removal's tool page (/edit) open",Read the header,"The header shows 「Image Tools」, 「Video Tools」 and 「Audio Tools」
+The header has the Explore menu
+The header has no search bar",P2,"R-003, R-008",,new,
+TC-004,Header,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Photo Editor open (an editor)",Read the header,"The header shows 「Image Tools」, 「Video Tools」 and 「Audio Tools」
+The header has no search bar",P2,"R-003, R-008",,new,
+TC-005,Header,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out","1. Open the website's home page
+2. Read the header
+3. Open the Background Removal SEO page
+4. Read the header","Steps 2 and 4: the header shows 「Image Tools」, 「Video Tools」 and 「Audio Tools」
+Steps 2 and 4: the header has the Explore menu",P3,R-003,Signed out so the website home page is not replaced by the Launcher (Launcher Guest Access: only signed-in users are sent to the Launcher).,new,
+TC-006,Header,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open at 1440 × 900",Read the header and the sidebar,"The header has no Explore and no Pricing
+The sidebar has Explore",P2,"R-005, R-006",,new,
+TC-007,Header,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)","1. Open Home
+2. Open Explore
+3. Open Agent
+4. Open Image Tools
+5. Open Video Tools
+6. Open Audio Tools
+7. Open Projects
+8. Open Creations
+9. Open Uploads",Steps 1–9: the header shows the search bar,P1,R-007,,new,
+TC-008,Header,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open in Chrome on Windows",Read the empty search bar,"The placeholder reads 「Search tools and your files」
+The shortcut hint reads 「Ctrl K」",P2,R-009,,new,
+TC-009,Header,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open in Chrome on a Mac","1. Read the empty search bar
+2. Press ⌘K
+3. Type 「video」
+4. Press ⌘+A","Step 1: the shortcut hint reads 「⌘K」
+Step 2: the dropdown opens under the search bar with the cursor in the input
+Step 4: only 「video」 in the search bar is selected",P3,"R-010, R-014, R-024",Needs a Mac: parked until one is available (the web runner drives Chrome on Windows).,new,
+TC-010,Header,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Set the window width to 1200 px
+2. Read the header from left to right","The header shows ☰, the MyEdit logo, the search icon, the What’s New bell and the avatar
+The search icon is to the left of the bell",P2,R-011,1200 px is the top of the spec's 「1200px 以下」 range; TC-011 takes 1201 px.,new,
+TC-011,Header,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Set the window width to 1201 px
+2. Click the search bar
+3. Press Esc
+4. Open 「Image」","Step 1: the header shows the search bar and 「Image」, 「Video」 and 「Audio」
+Step 2: the dropdown opens under the search bar
+Step 4: the Image menu opens and its tools can be clicked",P3,R-012,,new,
+TC-012,Header,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open at a window width of 1200 px",Open ☰,"The menu shows 「Image Tools」, 「Video Tools」 and 「Audio Tools」
+The menu has Explore and Pricing",P2,R-004,,new,
+TC-013,Open and close,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open",Click the search bar,"The dropdown opens under the search bar
+The cursor is in the input",P1,R-013,,new,
+TC-014,Open and close,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Chrome on Windows","1. Open Home
+2. Click an empty area of the page
+3. Press Ctrl+K
+4. Press Esc
+5. Repeat steps 2–4 on Explore, Agent, Image Tools, Video Tools, Audio Tools, Projects, Creations and Uploads",Step 3 on each page: the dropdown opens under the search bar with the cursor in the input,P1,R-014,,new,
+TC-015,Open and close,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「remove bg」
+3. Press Esc
+4. Click the search bar","Step 3: the dropdown closes and the search bar still shows 「remove bg」
+Step 4: the dropdown shows the results for 「remove bg」, with Background Removal in the Tools group",P1,"R-015, R-018, R-036",,new,
+TC-016,Open and close,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「remove bg」
+3. Click an empty area of the page outside the dropdown
+4. Press Ctrl+K","Step 3: the dropdown closes and the search bar still shows 「remove bg」
+Step 4: the dropdown shows the results for 「remove bg」",P1,"R-016, R-018",,new,
+TC-017,Open and close,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「Creative Reel」
+3. Click Creative Reel in the Agent group
+4. Click the search bar","Step 3: the dropdown closes and the search bar is empty
+Step 4: the input is empty",P1,R-017,A skill chosen on Home stays on Home (R-078): the cleared bar can be read on the same page.,new,
+TC-018,Open and close,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「remove bg」
+3. Press Esc
+4. Click Projects in the sidebar
+5. Click the search bar",Step 5: the input is empty,P2,R-019,,new,
+TC-019,Open and close,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「remove bg」
+3. Press Esc
+4. Reload the page
+5. Click the search bar",Step 5: the input is empty,P2,R-020,,new,
+TC-020,Open and close,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Projects page open with at least 2 projects, only one of them with 「video」 in its name
+4. The Projects page's own search is empty","1. Click the header search bar
+2. Type 「video」
+3. Read the project list behind the dropdown
+4. Press Esc
+5. Read the Projects page's own search box","Step 2: the dropdown's Projects group lists the project with 「video」 in its name
+Step 3: the project list still shows every project (not filtered)
+Step 5: the page's own search box is still empty",P2,"R-023, R-059",,new,
+TC-021,Open and close,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Projects page open with at least 3 projects
+4. Chrome on Windows","1. Select 2 projects (multi-select)
+2. Click the header search bar
+3. Type 「video」
+4. Press Ctrl+A","Step 4: only 「video」 in the search bar is selected
+Step 4: no further project is selected and the 2 chosen projects stay selected",P2,R-024,,new,
+TC-022,Open and close,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Click 「Image」 in the header","Step 2: the search dropdown closes
+Step 2: only the Image menu is open",P3,"R-016, R-025",,new,
+TC-023,Open and close,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click Home's Agent input
+2. Type 「hello」
+3. Press Ctrl+K
+4. Open Projects
+5. Click the Projects page's own search box
+6. Press Ctrl+K","Steps 3 and 6: record whether the global search dropdown opens or the key stays in the field
+Any outcome is recorded as Fail (question) for PM, not as a pass",P3,R-014,Q-5: the spec does not say whether Ctrl+K opens the search from inside another text field.,new,
+TC-024,Recent searches and Recommended,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to a test account that has never chosen a search result (no recent searches)
+3. Launcher Home open",Click the search bar,"No Recent searches section shows
+Recommended for you shows",P2,R-030,"One-way state: run before any row that chooses a search result on this account (TC-017, TC-026 and later), or on a second test account.",new,
+TC-025,Recent searches and Recommended,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open
+4. The Recent searches list noted","1. Click the search bar
+2. Type 「deblur」
+3. Press Esc
+4. Reload the page
+5. Click the search bar",Step 5: Recent searches is the same as noted and does not list 「deblur」,P2,R-027,,new,
+TC-026,Recent searches and Recommended,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. In the search bar, type 「remove bg」
+2. Click Background Removal
+3. Close the new tool tab
+4. In the search bar, type 「denoise」
+5. Click Denoise
+6. Close the new tool tab
+7. In the search bar, type 「upscale」
+8. Click Image Upscaler
+9. Close the new tool tab
+10. In the search bar, type 「sketch」
+11. Click AI Sketch
+12. Close the new tool tab
+13. Click the search bar","Step 13: Recent searches lists exactly 3 searches: 「sketch」, 「upscale」, 「denoise」, in that order
+Step 13: 「remove bg」 is no longer listed",P1,"R-026, R-027",,new,
+TC-027,Recent searches and Recommended,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. TC-026 done: Recent searches lists 「sketch」 and the search bar is empty","1. Click the search bar
+2. Click 「sketch」 in Recent searches","Step 2: the input shows 「sketch」
+Step 2: the Tools group shows AI Sketch",P2,"R-021, R-029",,new,
+TC-028,Recent searches and Recommended,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. TC-026 done
+4. A second Chrome profile signed in to the same test account","1. Reload Launcher Home
+2. Click the search bar
+3. In the second profile, open Launcher Home
+4. Click the search bar","Steps 2 and 4: Recent searches lists 「sketch」, 「upscale」, 「denoise」, in that order",P2,R-028,"The second profile stands for another device (web-account.ts: one profile per port, signed in once by the user).",new,
+TC-029,Recent searches and Recommended,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The account has at least 1 pinned tool
+4. Home's Pinned Tools and Popular Tools noted",Click the search bar,"Recommended for you shows 3 different tools
+Each of them is one of Home's Pinned Tools or Popular Tools
+Each shows its category, 「Image」, 「Video」 or 「Audio」",P2,R-031,Q-9: 3 different tools is an assumption.,new,
+TC-030,Recent searches and Recommended,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Home's Pinned Tools and Popular Tools noted","1. Click the search bar
+2. Note the 3 tools in Recommended for you
+3. Press Esc
+4. Repeat steps 1–3 four more times","Across the 5 openings the tools shown change at least once
+Every tool shown is one of Home's Pinned Tools or Popular Tools",P2,R-032,A random pick: 5 openings are drawn so a fixed list would show.,new,
+TC-031,Recent searches and Recommended,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open
+4. The Recent searches list noted","1. Click the search bar
+2. Click the first tool in Recommended for you
+3. Close the new tool tab
+4. Click the search bar","Step 4: record whether Recent searches gained an entry and what it reads
+Any outcome is recorded as Fail (question) for PM, not as a pass",P3,R-027,Q-6: the spec does not say whether choosing a recommended tool (no text typed) saves a search.,new,
+TC-032,Recent searches and Recommended,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. TC-026 done: Recent searches lists 「sketch」, 「upscale」, 「denoise」","1. In the search bar, type 「denoise」
+2. Click Denoise
+3. Close the new tool tab
+4. Click the search bar","Step 4: record the Recent searches list (「denoise」 twice, moved to the top, or unchanged)
+Any outcome is recorded as Fail (question) for PM, not as a pass",P3,"R-026, R-027",Q-6: the spec does not say what repeating a saved search does.,new,
+TC-033,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「d」
+3. Type 「e」
+4. Type 「b」
+5. Type 「l」
+6. Type 「u」
+7. Type 「r」","Steps 2–7: the results change after each letter with no Enter pressed
+Step 7: the Tools group shows Deblur first",P1,"R-034, R-043",,new,
+TC-034,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「BACKGROUND REM」
+3. Clear the input
+4. Type 「ground rem」","Step 2: Background Removal shows in the Tools group
+Step 4: Background Removal shows in the Tools group",P2,R-035,,new,
+TC-035,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「remove bg」",Background Removal shows in the Tools group,P1,"R-036, R-038",,new,
+TC-036,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The account has a project, a finished Background Removal creation and an upload whose names contain 「QAGS」 (renamed for the test where the page allows it)","1. Click the search bar
+2. Type 「qags」
+3. Clear the input
+4. Type 「Made with」","Step 2: the Projects, Creations and Uploads groups each list the 「QAGS」 file
+Step 4: none of the 「QAGS」 files shows",P2,"R-035, R-037",Fixture 「QAGS」 files: a name the account uses for nothing else.,new,
+TC-037,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The account has at least 4 projects, 4 finished creations and 4 uploads whose names contain 「video」, each made at a different time","1. Click the search bar
+2. Type 「video」","The groups show in this order: Tools, Agent, Projects, Creations, Uploads
+The Agent group lists Story to Video",P1,"R-040, R-089",,new,
+TC-038,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The fixture of TC-037, with the times the files were made noted","1. Click the search bar
+2. Type 「video」","Each group shows at most 3 results
+Projects, Creations and Uploads each show their 3 newest matching files, newest first",P1,R-041,,new,
+TC-039,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. No project, creation or upload name contains 「deblur」
+4. The account has no Deblur creation","1. Click the search bar
+2. Type 「deblur」","Only the Tools group shows
+The Agent, Projects, Creations and Uploads groups are hidden
+No 「See all results」 link shows",P2,R-042,,new,
+TC-040,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. No file name contains 「denoise」","1. Click the search bar
+2. Type 「Denoise」","Denoise is the first tool (exact name)
+Audio Denoise shows below it (the name contains the text)
+Video Restoration (only its keyword 「video denoiser」 matches) never shows above a tool whose name contains 「denoise」",P1,R-043,"If another menu tool outside the spec's keyword table also contains 「denoise」, judge its place by the same ranking.",new,
+TC-041,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The Audio menu's order noted","1. Click the search bar
+2. Type 「Voice」","Voice Changer and Voice Cleaner show first (their names start with the text), in their Audio menu order
+Text to Speech, Speech Enhancement and Vocal Isolator (keyword matches only) show only below them, if shown",P2,"R-043, R-044",,new,
+TC-042,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「remove noise」","Denoise and Audio Denoise both show in the Tools group
+Denoise (Image menu) shows above Audio Denoise (Audio menu)",P2,"R-044, R-069","Both match only by the shared keyword 「remove noise」, so the menu order decides.",new,
+TC-043,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「remove bg」",Background Removal shows a thumbnail with its name and the line 「Image」,P2,"R-045, R-061",,new,
+TC-044,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The account has an image project named with 「QAGS」, edited today","1. Click the search bar
+2. Type 「qags」","The project shows a thumbnail, its name and a line with its project type (for example 「Image project」)
+The line shows no edit time and no date",P2,R-046,,new,
+TC-045,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The account has a finished Background Removal creation named with 「QAGS」","1. Click the search bar
+2. Type 「qags」","The creation shows a thumbnail, its name and the line 「Made with {tool}」 with the tool's name, Background Removal",P2,R-047,,new,
+TC-046,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The account has an image upload, a video upload and an audio upload whose names contain 「QAGS」","1. Click the search bar
+2. Type 「qags」","The image upload's line reads 「Image upload」
+The video upload's line reads 「Video upload」
+The audio upload's line reads 「Audio upload」",P2,R-048,Q-12: the spec writes 「Image／Video／Audio upload」; one word per media type is the assumption.,new,
+TC-047,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Open the Skills dropdown of Home's Agent input and note the AI Agent thumbnail
+2. Close the Skills dropdown
+3. Click the search bar
+4. Type 「agent」","Step 4: a group titled 「Agent」 lists AI Agent
+Step 4: AI Agent shows the same thumbnail as in the Skills dropdown",P2,"R-049, R-050",,new,
+TC-048,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. In the search bar, type 「Creative Reel」
+2. Clear the input
+3. Type 「Story to Video」
+4. Clear the input
+5. Type 「AI Transition」
+6. Clear the input
+7. Type 「AI Multi-Angle」
+8. Clear the input
+9. Type 「AI Effect」
+10. Clear the input
+11. Type 「story video」","Steps 1, 3, 5, 7, 9: the skill shows in the Agent group with a skill tag
+Steps 1, 3, 5, 7, 9: the skill does not show in the Tools group
+Step 11: AI Video Storytelling shows in the Tools group
+Step 11: Story to Video does not show in the Agent group",P2,"R-049, R-062, R-065, R-070","Step 11: 「story video」 is a keyword of AI Video Storytelling but not part of the skill's name, so the skill must not match.",new,
+TC-049,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The account has at least 3 finished Background Removal creations, their times noted
+4. No project, creation or upload name contains 「remove bg」","1. Click the search bar
+2. Type 「remove bg」","「Recent results from Background Removal」 shows
+It lists the 2 newest Background Removal creations
+Record where the section sits among the groups",P2,R-051,Q-13: the spec does not place the section; its place is recorded for PM.,new,
+TC-050,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The account has no BPM Finder creation
+4. No file name contains 「bpm finder」","1. Click the search bar
+2. Type 「bpm finder」","BPM Finder shows in the Tools group
+No 「Recent results from BPM Finder」 section shows",P2,R-052,,new,
+TC-051,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The account has at least 1 finished AI Image Generator creation
+4. If the account has a failed creation, its name noted","1. In a second tab, start an AI Image Generator job and leave it generating
+2. In the Creations page, note the generating creation's name
+3. In the Launcher tab, type 「AI Image Generator」 in the search bar
+4. Clear the input
+5. Type the generating creation's name
+6. Clear the input
+7. Type the failed creation's name, if there is one","Step 3: 「Recent results from AI Image Generator」 lists only finished creations, not the generating one
+Step 5: the generating creation does not show in the Creations group
+Step 7: the failed creation does not show",P2,R-056,"Step 1 costs one AI Image Generator generation's credits. A failed creation cannot be made on demand: step 7 runs only when the account already has one, else it is recorded as not reached.",new,
+TC-052,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「zqxwv」","The dropdown shows 「No results found.」 and 「Please try a different search.」
+Neither message contains 「zqxwv」
+Recommended for you shows below the messages",P1,R-053,,new,
+TC-053,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. No file name contains 「make my photo sharper」","1. Click the search bar
+2. Type 「make my photo sharper」","Image Enhancer does not show
+「No results found.」 shows",P2,"R-039, R-068",,new,
+TC-054,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The fixture of TC-037","1. Click the search bar
+2. Type 「video」
+3. Press ↓ until the highlight reaches the first Projects result
+4. Press ↑ once
+5. Press ↓ once
+6. Press Enter","Step 2: the first Tools result is highlighted
+Step 2: keyboard hints show at the bottom of the dropdown
+Step 2: no result or item offers to ask Agent with the typed text
+Step 3: the highlight moves one result per press, from Tools through Agent into Projects
+Step 4: the highlight is back on the last Agent result
+Step 6: the highlighted project opens in its editor in a new tab",P1,"R-054, R-055, R-081",,new,
+TC-056,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The account has a project whose name contains 「QAGS」 and is longer than a result row (about 80 characters)","1. Click the search bar
+2. Type 「qags」
+3. Hover over the long name","Step 2: the long name is cut with an ellipsis
+Step 3: the full name shows",P3,R-057,,new,
+TC-057,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. A second test account has an upload named 「QAGSOTHER」
+3. Signed in to the test account, which has no file of that name","1. Click the search bar
+2. Type 「qagsother」","No project, creation or upload shows
+The other account's upload does not show",P2,R-058,Needs a second test account with its own Chrome profile (web-account.ts).,new,
+TC-058,Results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The 「QAGS」 project, creation and upload of TC-036","1. Open Creations
+2. Type 「zzz」 in the Creations page's own search
+3. Click the header search bar
+4. Type 「qags」","Step 4: the dropdown lists the 「QAGS」 project, creation and upload
+Step 4: the Creations list behind the dropdown still shows only what 「zzz」 filters",P2,R-059,,new,
+TC-060,Keywords and labels,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","Type each keyword below in the search bar, one at a time, clearing the input between them:
+1. AI Image Generator: 「text to image」, 「generate image」, 「create image」, 「ai art generator」
+2. AI Photoshoot: 「product photo」, 「photo shoot」
+3. AI Collage: 「collage」, 「photo grid」
+4. AI Image Fusion: 「merge images」, 「combine photos」, 「blend images」
+5. Image Enhancer: 「sharpen」, 「improve quality」, 「enhance photo」, 「low quality」
+6. Image Upscaler: 「upscale」, 「increase resolution」, 「enlarge image」, 「4k」
+7. Reflection Removal: 「remove reflection」, 「glare」
+8. Deblur: 「unblur」, 「blurry photo」, 「fix blur」
+9. Denoise: 「remove noise」, 「grainy」, 「noise reduction」
+10. AI Replace: 「replace object」, 「swap object」
+11. AI Removal: 「remove object」, 「erase」, 「eraser」, 「remove person」
+12. AI Extender: 「expand image」, 「extend background」, 「outpaint」, 「uncrop」
+13. AI Art: 「art style」, 「ai filter」
+14. AI Headshot: 「profile photo」, 「linkedin photo」, 「professional portrait」",Each keyword: the tool named on its step's line shows in the Tools group,P2,R-064,"Q-8: the spec's table; the maintained Google Sheet was not read. If a keyword matches more than 3 tools ranked above its tool, record it.",new,
+TC-061,Keywords and labels,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","Type each keyword below in the search bar, one at a time, clearing the input between them:
+1. AI Hairstyle: 「haircut」, 「hair color」
+2. AI Try On: 「virtual try on」, 「outfit」, 「clothes」
+3. Pet Try On: 「pet costume」, 「dog outfit」, 「cat outfit」
+4. AI Sketch: 「sketch」, 「line art」, 「pencil drawing」
+5. Cartoonize Effect: 「cartoon」, 「caricature」
+6. Background Removal: 「remove bg」, 「remove background」, 「cutout」, 「transparent background」, 「change background」
+7. AI Shadow: 「product shadow」
+8. AI People Background: 「change background」, 「replace background」
+9. Resize Image: 「change size」, 「image size」
+10. Convert to JPG: 「jpeg」, 「png to jpg」, 「webp to jpg」
+11. Convert to PNG: 「jpg to png」, 「webp to png」
+12. Photo Editor: 「edit photo」, 「image editor」
+13. Photo Edit by Chat: 「edit with prompt」, 「chat edit」
+14. Create from Scratch: 「blank canvas」, 「design」",Each keyword: the tool named on its step's line shows in the Tools group,P2,R-064,"Q-8: the spec's table; the maintained Google Sheet was not read. If a keyword matches more than 3 tools ranked above its tool, record it.",new,
+TC-062,Keywords and labels,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","Type each keyword below in the search bar, one at a time, clearing the input between them:
+1. Image to Video: 「animate photo」, 「photo to video」
+2. AI Photo Slideshow: 「slideshow」, 「photo video」
+3. AI Cinematic Shorts: 「cinematic」, 「short video」
+4. AI Video Generator: 「text to video」, 「generate video」
+5. Character Motion Swap: 「motion transfer」, 「dance video」, 「motion swap」
+6. Video to Anime: 「anime video」, 「cartoon video」
+7. AI Sound for Video: 「add sound effects」, 「video sound」, 「foley」
+8. AI Video Object Removal: 「remove object」, 「remove person」, 「video eraser」, 「erase object」
+9. Video Enhancer: 「enhance video」, 「improve video quality」, 「hd video converter」, 「convert to hd」, 「upscale video」, 「4k video」, 「frame interpolation」, 「slow motion」, 「frame rate」, 「fps」, 「smooth video」
+10. Video Restoration: 「restore video」, 「video denoiser」, 「video noise」, 「grainy video」, 「video brightener」, 「brighten video」, 「dark video」, 「low light」
+11. Video Auto Reframe: 「vertical video」, 「aspect ratio」, 「resize video」
+12. Video Merger: 「combine videos」, 「join videos」
+13. Video Edit by Chat: 「edit video with prompt」
+14. AI Video Storytelling: 「story video」, 「narrated video」
+15. AI Mini Drama: 「short drama」, 「mini series」",Each keyword: the tool named on its step's line shows in the Tools group,P2,"R-065, R-067","Steps 9–10 hold the use cases' words (HD Video Converter, AI Frame Interpolation, Video Denoiser, Video Brightener). Q-8: the spec's table; the Google Sheet was not read.",new,
+TC-063,Keywords and labels,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","Type each keyword below in the search bar, one at a time, clearing the input between them:
+1. Text to Speech: 「tts」, 「voiceover」, 「read aloud」, 「ai voice」
+2. Speech to Text: 「transcribe」, 「transcription」, 「subtitles」, 「captions」, 「clean transcript」, 「exact transcript」, 「ai rewrite」, 「rewrite transcript」
+3. AI Music Generator: 「generate music」, 「background music」
+4. Lyrics to Song: 「song from lyrics」, 「write a song」
+5. Text to Sound Effect: 「sfx」, 「sound effect」
+6. Audio Denoise: 「remove noise」, 「background noise」
+7. Speech Enhancement: 「improve voice」, 「clear voice」
+8. Voice Cleaner: 「clean audio」
+9. Wind Remover: 「wind noise」
+10. Voice Changer: 「change voice」, 「voice effect」
+11. Vocal Remover: 「karaoke」, 「instrumental」, 「remove vocals」
+12. Vocal Isolator: 「extract vocals」, 「acapella」, 「isolate voice」
+13. Pitch Changer: 「change key」, 「pitch shift」
+14. Audio Merger: 「combine audio」, 「join audio」
+15. BPM Finder: 「tempo」, 「beats per minute」
+16. Podcast Studio: 「record podcast」",Each keyword: the tool named on its step's line shows in the Tools group,P2,R-066,"Q-8: the spec's table; the maintained Google Sheet was not read. If a keyword matches more than 3 tools ranked above its tool, record it.",new,
+TC-064,Keywords and labels,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「TRANSPAR」
+3. Clear the input
+4. Type 「beats per」","Step 2: Background Removal shows in the Tools group
+Step 4: BPM Finder shows in the Tools group",P2,R-063,Both are parts of a keyword (「transparent background」 and 「beats per minute」); step 2 is in capitals.,new,
+TC-065,Keywords and labels,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The Image menu's order noted","1. Click the search bar
+2. Type 「change background」
+3. Clear the input
+4. Type 「remove object」","Step 2: Background Removal and AI People Background both show, in their Image menu order
+Step 4: AI Removal and AI Video Object Removal both show, AI Removal (Image menu) above AI Video Object Removal (Video menu)",P2,"R-044, R-069",,new,
+TC-066,Keywords and labels,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. Click the search bar
+2. Type 「Video Editor」",Video Editor shows in the Tools group,P2,R-068,Video Editor is not in the spec's keyword table: it is found by its name alone.,new,
+TC-067,Keywords and labels,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account
+3. Site language set to 繁體中文 (/tw/)
+4. Launcher Home open","1. Open the Image menu and note Background Removal's name in this language
+2. Close the menu
+3. Type that name in the search bar
+4. Clear the input
+5. Type 「remove bg」
+6. Read every text of the dropdown","Step 3: Background Removal (with its name in this language) shows in the Tools group
+Step 5: Background Removal does not show
+Step 6: the texts are in this language, with no raw string key or English default
+Step 6: no text is cut off or covers another",P2,"R-038, R-108",Keywords exist only in the English site (R-038).,new,
+TC-068,Keywords and labels,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. In the search bar, type 「Image to Video」
+2. Clear the input
+3. Type 「AI Photo Slideshow」
+4. Clear the input
+5. Type 「AI Cinematic Shorts」",Steps 1–5: each tool's line reads 「Video」,P2,R-060,These three are listed under both Image Tools and Video Tools.,new,
+TC-069,Keywords and labels,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. In the search bar, type 「Background Removal」
+2. Clear the input
+3. Type 「Video Merger」
+4. Clear the input
+5. Type 「Vocal Remover」","Step 1: Background Removal's line reads 「Image」
+Step 3: Video Merger's line reads 「Video」
+Step 5: Vocal Remover's line reads 「Audio」",P2,"R-045, R-061",,new,
+TC-070,Choosing a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. In the search bar, type 「remove bg」
+2. Click Background Removal","A new tab opens on Background Removal's tool page at its /edit address, before any file is added (not the SEO page)
+The Launcher tab stays on Home",P1,R-072,,new,
+TC-072,Choosing a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out
+3. Launcher Home open","1. In the search bar, type 「remove bg」
+2. Click Background Removal","A new tab opens on Background Removal's /edit page
+No sign-in dialog shows on arrival",P2,R-073,,new,
+TC-073,Choosing a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out
+3. Launcher Home open","1. In the search bar, type 「Podcast Studio」
+2. Click Podcast Studio
+3. Return to the Launcher tab
+4. In the search bar, type 「Video Editor」
+5. Click Video Editor","Step 2: the new tab ends on Podcast Studio's intro page, not its editor
+Step 5: the new tab ends on Video Editor's intro page, not its editor",P2,R-074,KC #a3f2c06d81be (2026-12-22) added Video Editor to this exception.,new,
+TC-074,Choosing a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Image Tools page open","1. In the search bar, type 「agent」
+2. Click AI Agent","The Agent page opens in the same tab
+No new tab opens",P1,R-077,,new,
+TC-075,Choosing a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. In the search bar, type 「agent」
+2. Click AI Agent","The Agent page opens in the same tab
+The page is not left on Home with Home's Agent input",P2,R-077,,new,
+TC-076,Choosing a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open","1. In the search bar, type 「AI Effect」
+2. Click AI Effect","The page stays on Home
+Home's Agent input shows AI Effect selected",P1,R-078,,new,
+TC-077,Choosing a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Agent page open with a conversation (one prompt sent and answered)","1. In the search bar, type 「Creative Reel」
+2. Click Creative Reel","The Agent page stays on the same conversation
+Creative Reel is selected in the conversation's input
+No leave dialog shows",P2,R-079,The setup prompt costs Agent credits; a short text prompt is enough.,new,
+TC-078,Choosing a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Uploads page open","1. In the search bar, type 「Story to Video」
+2. Click Story to Video","The Agent page opens in the same tab
+Story to Video is selected in its input",P2,R-080,,new,
+TC-079,Choosing a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The 「QAGS」 image project of TC-044
+4. Launcher Home open","1. In the search bar, type 「qags」
+2. Click the 「QAGS」 project","A new tab opens the project in its editor
+The Launcher tab stays on Home as it was",P1,R-081,,new,
+TC-080,Choosing a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The account has a finished video creation named with 「QAGS」, far enough down the Video tab that it is not in the first screen
+4. Creations page open on the Image tab with a tag filter selected and 「abc」 in its page search","1. In the header search bar, type 「qags」
+2. Click the 「QAGS」 video creation
+3. Close the preview","Step 2: Creations stays in this tab and switches to the Video tab
+Step 2: no tag filter is selected and the page search is empty
+Step 2: the list is scrolled to the creation and its preview is open
+Step 3: the list stays scrolled at that creation",P1,R-082,,new,
+TC-081,Choosing a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The account has a video upload named with 「QAGS」, far enough down the Video tab that it is not in the first screen
+4. Uploads page open on the Image tab with 「abc」 in its page search","1. In the header search bar, type 「qags」
+2. Click the 「QAGS」 video upload
+3. Close the preview","Step 2: Uploads stays in this tab and switches to the Video tab
+Step 2: the page search is empty
+Step 2: the list is scrolled to the upload and its preview is open
+Step 3: the list stays scrolled at that upload",P1,R-083,,new,
+TC-083,Leaving the Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Agent page open with a finished conversation (one prompt sent and answered)
+4. The 「QAGS」 creation of TC-036","1. In the search bar, type 「qags」
+2. Click the 「QAGS」 creation
+3. Click Cancel","Step 2: a dialog 「Do you want to leave the room?」 shows with the body 「If you have generated any results, they have been saved. You can view or download them in My Library, but further edits will not be possible.」
+Step 2: the dialog has Cancel and Leave
+Step 3: the dialog closes and the Agent page shows the same conversation",P1,"R-084, R-085, R-086",The setup prompt costs Agent credits; a short text prompt is enough.,new,
+TC-084,Leaving the Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Agent page open with a finished conversation (one prompt sent and answered)
+4. The 「QAGS」 creation of TC-036","1. In the search bar, type 「qags」
+2. Click the 「QAGS」 creation
+3. Click Leave
+4. Close the preview
+5. Open Agent from the sidebar","Step 3: Creations opens in this tab with the 「QAGS」 creation's preview
+Step 5: the Agent page shows a new empty conversation",P1,"R-082, R-085, R-087",,new,
+TC-085,Leaving the Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Agent page open with a prompt sent and its reply still generating
+4. The 「QAGS」 upload of TC-036","1. In the search bar, type 「qags」
+2. Click the 「QAGS」 upload
+3. Click Cancel","Step 2: the 「Do you want to leave the room?」 dialog shows with Cancel and Leave
+Step 3: the dialog closes and the Agent page stays with its generation running",P2,"R-084, R-085, R-086",Q-2: PM may change the text while Agent generates; the existing dialog is the assumption. The prompt costs Agent credits.,new,
+TC-086,Leaving the Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Agent page open on a new conversation with 「draw a cat」 typed and an image attached, not sent
+4. The 「QAGS」 creation of TC-036","1. In the search bar, type 「qags」
+2. Click the 「QAGS」 creation
+3. Click Leave
+4. Open Agent from the sidebar","Step 2: the 「Do you want to leave the room?」 dialog shows
+Step 3: Creations opens with the creation's preview
+Step 4: the Agent input is empty and has no attachment",P2,"R-084, R-087",,new,
+TC-087,Leaving the Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open with 「draw a cat」 typed in Home's Agent input, not sent
+4. The 「QAGS」 creation of TC-036","1. Click the header search bar
+2. Type 「qags」
+3. Click the 「QAGS」 creation","Step 3: a leave dialog shows before Creations opens
+If Creations opens with no dialog, record it as Fail (question) for PM",P2,R-084,Q-3: the PM rule asks first; RD's description of the current site says Home leaves with no dialog and clears the text.,new,
+TC-088,Leaving the Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Agent page open on a new empty conversation, nothing typed
+4. The 「QAGS」 creation of TC-036","1. In the search bar, type 「qags」
+2. Click the 「QAGS」 creation","No dialog shows
+Creations opens with the creation's preview",P2,R-088,,new,
+TC-089,Leaving the Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Agent page open with a finished conversation (one prompt sent and answered)","1. In the search bar, type 「agent」
+2. Click AI Agent","Record whether the conversation stays, a new conversation starts or a dialog shows
+Any outcome is recorded as Fail (question) for PM, not as a pass",P3,R-077,Q-4: the spec does not say what choosing Agent does on the Agent page mid-conversation.,new,
+TC-090,Guest,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out
+3. Launcher Home open",Click the search bar,"Recommended for you shows 3 different tools from Home's Popular Tools
+No Recent searches section shows",P2,"R-031, R-089",Q-9: the pool for a Guest (no Pinned Tools) is an assumption.,new,
+TC-091,Guest,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out
+3. Launcher Home open","1. Click the search bar
+2. Type 「video」","Only the Tools and Agent groups show
+No Projects, Creations or Uploads group shows",P2,R-089,,new,
+TC-093,Mobile web,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open at a window width of 1200 px
+4. TC-026 done (Recent searches has entries)",Click the search icon,"A full-screen search page opens
+The cursor is in the input
+The placeholder reads 「Search MyEdit」
+Recent searches shows at most 3 searches
+Recommended for you shows 3 tools",P2,"R-090, R-091, R-092",Q-11: desktop Chrome shows no on-screen keyboard; the cursor in the input stands for it.,new,
+TC-094,Mobile web,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Uploads page open at a window width of 1200 px","1. Click the search icon
+2. Type 「remove bg」
+3. Click ←
+4. Click the search icon","Step 3: the search page closes and the Uploads page shows again
+Step 4: the input still shows 「remove bg」 with its results",P2,"R-022, R-093",,new,
+TC-095,Mobile web,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The fixture of TC-037
+4. Launcher Home open at a window width of 1200 px","1. Click the search icon
+2. Type 「video」","The groups are Tools, Agent, Creations and Uploads, each with at most 3 results
+No Projects group shows
+No keyboard hints show",P2,R-094,,new,
+TC-096,Mobile web,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open at a window width of 1200 px","1. Click the search icon
+2. Type 「remove bg」
+3. Click Background Removal","Background Removal's SEO page opens, the page a tool card opens at this width",P2,R-096,,new,
+TC-097,Mobile web,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The 「QAGS」 video creation of TC-080
+4. Launcher Home open at a window width of 1200 px","1. Click the search icon
+2. Type 「qags」
+3. Click the 「QAGS」 video creation
+4. Close the preview","Step 3: Creations opens on the Video tab, scrolled to the creation, with the mobile preview open
+Step 4: the list stays scrolled at that creation",P2,R-098,,new,
+TC-098,Mobile web,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The 「QAGS」 video upload of TC-081
+4. Launcher Home open at a window width of 1200 px","1. Click the search icon
+2. Type 「qags」
+3. Click the 「QAGS」 video upload
+4. Close the preview","Step 3: Uploads opens on the Video tab, scrolled to the upload, with the mobile preview open
+Step 4: the list stays scrolled at that upload",P2,R-099,,new,
+TC-099,Mobile web,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open at a window width of 1200 px","1. Click the search icon
+2. Type 「agent」
+3. Click AI Agent
+4. Open Home
+5. Click the search icon
+6. Type 「AI Effect」
+7. Click AI Effect","Step 3: the Agent page opens in the same tab
+Step 7: the page stays on Home with AI Effect selected in Home's Agent input",P2,R-097,,new,
+TC-100,Mobile web,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open at a window width of 1200 px","1. Click the search icon
+2. Type 「zqxwv」","「No results found.」 and 「Please try a different search.」 show
+Recommended for you shows below them",P2,R-095,,new,
+TC-102,GA events,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open with DevTools recording the GA4 requests (filter 「collect」)","1. Click the search bar
+2. Press Esc
+3. Press Ctrl+K
+4. Press Esc","Steps 1 and 3: one 「open_global_search」 event each
+Steps 1 and 3: the event has no event parameter (nothing tells click from Ctrl+K)
+Steps 2 and 4: the dropdown closes and no 「search」 event is sent (the input is empty)",P3,"R-015, R-100",,new,
+TC-103,GA events,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open with DevTools recording the GA4 requests","1. Click the search bar
+2. Type 「deblur」 one letter at a time
+3. Press Esc","Step 2: no 「search」 event is sent while typing
+Step 3: one 「search」 event with 「search_term」 = 「deblur」",P3,R-101,,new,
+TC-104,GA events,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open with DevTools recording the GA4 requests","1. Click the search bar
+2. Type 「remove bg」
+3. Click Background Removal","Step 3: one 「search」 event with 「search_term」 = 「remove bg」
+Step 3: one 「select_content」 event with 「content_type」 = 「tools」 and 「content_id」 = 「Background Removal」
+Step 3: no 「click_launcher_tool」 event
+Step 3: no parameter gives the result's position",P3,"R-101, R-102, R-103",,new,
+TC-105,GA events,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. The 「QAGS」 files of TC-036 and the Background Removal creations of TC-049
+4. Launcher Home open with DevTools recording the GA4 requests","1. Type 「agent」 in the search bar and click AI Agent
+2. Open Home
+3. Type 「qags」 and click the 「QAGS」 project
+4. Return to the Launcher tab
+5. Type 「qags」 and click the 「QAGS」 creation
+6. Open Home
+7. Type 「qags」 and click the 「QAGS」 upload
+8. Open Home
+9. Type 「remove bg」 and click the first creation under 「Recent results from Background Removal」
+10. Open Home
+11. Click the search bar and click the first tool in Recommended for you","Step 1: 「select_content」 with 「content_type」 = 「agent」 and 「content_id」 = the result's name
+Step 3: 「select_content」 with 「content_type」 = 「project」 and no 「content_id」
+Step 5: 「select_content」 with 「content_type」 = 「creation」 and no 「content_id」
+Step 7: 「select_content」 with 「content_type」 = 「upload」 and no 「content_id」
+Step 9: 「select_content」 with 「content_type」 = 「recent_results」
+Step 11: 「select_content」 with 「content_type」 = 「recommended」",P3,R-102,"Each 「Type … and click …」 line is one search and its choice, kept on one line so each step matches one event.",new,
+TC-106,GA events,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. TC-026 done: Recent searches lists 「sketch」
+4. Launcher Home open with DevTools recording the GA4 requests","1. Click the search bar
+2. Click 「sketch」 in Recent searches
+3. Click AI Sketch","Step 2: 「select_content」 with 「content_type」 = 「recent_search」
+Step 3: another 「select_content」 with 「content_type」 = 「tools」 and 「content_id」 = 「AI Sketch」",P3,"R-102, R-104",,new,
+TC-107,GA events,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open with DevTools recording the GA4 requests","1. Click the search bar
+2. Type 「zqx」
+3. Type 「w」
+4. Type 「v」
+5. Press Esc","Step 2: 「No results found.」 shows and one 「global_search_no_results」 event is sent with 「search_term」
+Steps 3–4: no further 「global_search_no_results」 event
+Step 5: one 「search」 event with 「search_term」 = 「zqxwv」",P3,R-105,,new,
+TC-108,GA events,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to the test account (English site)
+3. Launcher Home open at a window width of 1200 px with DevTools recording the GA4 requests","1. Click the search icon
+2. Type 「remove bg」
+3. Click Background Removal","Step 1: one 「open_global_search」 event
+Step 3: one 「search」 event with 「search_term」 = 「remove bg」
+Step 3: one 「select_content」 event with 「content_type」 = 「tools」",P3,R-106,,new,

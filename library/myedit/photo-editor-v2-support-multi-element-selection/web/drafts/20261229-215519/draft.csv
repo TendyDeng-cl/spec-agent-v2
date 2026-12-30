@@ -1,0 +1,613 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A canvas whose background does not cover the whole canvas, holding an image and a text apart from each other
+3. Nothing selected","Press on an empty part of the canvas and drag a box that fully covers the image and the text","A selection box appears while dragging
+After release, the image and the text are both selected inside one selection box
+The toolbar changes to a multi-select toolbar that contains 「Order」",P1,"R-008, R-003",,new,
+TC-002,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image background that covers the whole canvas
+3. A sticker and a shape on the canvas
+4. Nothing selected","Press on the image background and drag a box over the sticker and the shape","A selection box is drawn instead of the background moving or being selected
+After release, the sticker and the shape are selected together
+The background is not part of the selection (it has no selection handles and is not marked in the layer panel)",P1,"R-009, R-006",Variant: image background,new,
+TC-003,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A solid colour background that covers the whole canvas
+3. A color block and a Graphic (SVG) on the canvas
+4. Nothing selected","Press on the solid colour background and drag a box over the color block and the Graphic","A selection box is drawn
+After release, the color block and the Graphic are selected together
+The background is not part of the selection",P1,"R-009, R-006",Variant: solid colour background,new,
+TC-004,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image, a sticker and a text on the canvas, apart from each other
+3. Nothing selected","Drag a box that fully covers the image, touches only one corner of the sticker and does not touch the text","The image and the sticker are selected
+The text is not selected",P1,R-010,,new,
+TC-005,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. On the canvas, each on its own layer: an image, a color block, a sticker, a shape, a Graphic (SVG), a text and a Title Template
+3. Nothing selected","Drag a box that covers all seven objects","All seven objects are selected in one selection box
+The Title Template is selected as a whole group (every element of it inside the selection)
+The layer panel marks all seven selected layers",P1,"R-003, R-005, R-017",,new,
+TC-006,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image, a sticker and a text on the canvas, apart from each other
+3. The image selected alone","1. Hold Shift and click the sticker
+2. Hold Shift and click the text","Step 1: the image and the sticker are selected together
+Step 2: the image, the sticker and the text are selected together
+Step 2: the layer panel marks the three selected layers",P1,"R-011, R-017",,new,
+TC-007,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image, a sticker and a text selected together","Hold Shift and click the sticker","The sticker is no longer selected
+The image and the text stay selected
+The layer panel no longer marks the sticker",P1,R-012,,new,
+TC-008,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A sticker on a higher layer partly overlapping an image
+3. A text elsewhere on the canvas, selected alone","Hold Shift and click inside the area where the sticker overlaps the image","The sticker (the object on top under the pointer) is added: the text and the sticker are selected
+The image is not selected",P2,R-075,,new,
+TC-009,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five objects on layers 1–5 (layer 1 on top), apart from each other on the canvas
+3. The layer 1 object selected alone","Hold Shift and click the layer 4 object on the canvas","Only the layer 1 and layer 4 objects are selected
+The layer 2 and layer 3 objects are not selected (no range is selected from the canvas)",P2,R-016,,new,
+TC-010,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A text being edited (text cursor in it)
+3. An image elsewhere on the canvas","Hold Shift and click the image","Text editing ends (no text cursor and no text being typed into)
+The text and the image are selected together as a multi-selection
+The toolbar is the multi-select toolbar for a text plus an image (version A: only 「Order」, version B: 「Opacity」 and 「Order」)",P1,"R-013, R-026, R-027",,new,
+TC-011,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five objects on layers 1–5 (layer 1 on top)
+3. Layer panel open","1. Click layer 1 in the layer panel
+2. Hold Shift and click layer 4 in the layer panel","Step 2: layers 1, 2, 3 and 4 are selected and marked in the layer panel
+Step 2: the same four objects are selected on the canvas
+Step 2: layer 5 is not selected",P1,"R-014, R-017, R-073",,new,
+TC-012,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five objects on layers 1–5 (layer 1 on top)
+3. Layer panel open with layer 1 selected","Hold Ctrl and click layer 3 in the layer panel","Only layers 1 and 3 are selected and marked
+Layer 2 is not selected
+The same two objects are selected on the canvas",P1,"R-015, R-017",Ctrl on Windows (Cmd on macOS is not run on this machine),new,
+TC-013,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Layer panel open with layers 1, 2 and 3 selected","Hold Ctrl and click layer 2 in the layer panel","Layer 2 is no longer selected or marked
+Layers 1 and 3 stay selected on the canvas and in the layer panel",P2,R-015,Ctrl on Windows,new,
+TC-014,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image background
+3. An image, a sticker, a text and a Title Template on the canvas
+4. Nothing selected and no text being edited","Press Ctrl + A","The image, the sticker, the text and the Title Template are all selected
+The background is not selected
+The layer panel marks the four selected layers",P1,"R-018, R-006",Ctrl on Windows,new,
+TC-015,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image background with empty background area visible around the objects
+3. A sticker and a shape selected together","Hold Shift and click an empty part of the background","The background is never selected together with the sticker or the shape
+Record what the selection is after the click (unchanged, background alone, or nothing): any outcome other than unchanged is recorded as Fail (question Q-4) for PM",P2,R-006,Q-4,new,
+TC-016,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A Title Template with at least two elements on the canvas
+3. One element inside the Title Template selected","Hold Shift and click another element of the same Title Template","The selection does not change: only the first element stays selected",P2,R-019,KC product rule photo-editor-title-template-multi-select.md (current behaviour kept),new,
+TC-017,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A Title Template and an image on the canvas
+3. Nothing selected","Drag a box that covers the image and touches only one element of the Title Template","The image and the whole Title Template are selected
+Every element of the Title Template is inside the selection, not only the touched one",P2,"R-005, R-010",,new,
+TC-018,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A canvas with an empty area outside the background (or a background with empty area) and a sticker and a text selected together","1. Click an empty part of the canvas
+2. Select the sticker and the text together again
+3. Press Esc
+4. Select the sticker and the text together again
+5. Click the background","Record for each of steps 1, 3 and 5 whether the multi-selection ends and what is selected afterwards
+The outcome of each step is recorded as Fail (question Q-5) for PM, not a pass",P3,R-008,Q-5,new,
+TC-019,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image and a sticker selected together","1. Look at the toolbar's right side
+2. Click the layer panel toggle
+3. Click the layer panel toggle again","Step 1: 「Resize」 and the layer panel toggle are shown
+Step 2: the layer panel opens or closes as for a single selection
+Step 3: the layer panel returns to its earlier state
+Steps 2–3: the image and the sticker stay selected",P2,R-007,,new,
+TC-020,Selecting,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image and a sticker on the canvas
+3. The image selected alone with its Floating menu shown","1. Hold Shift and click the sticker
+2. Hold Shift and click the sticker again","Step 1: the Floating menu is no longer shown
+Step 2: only the image is selected
+Step 2: the Floating menu is shown again",P1,R-060,,new,
+TC-022,Toolbar: one kind,"The test site runs a build with this feature (confirmed by QA), and:
+1. Version A build: the single-text toolbar shows no 「Opacity」
+2. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+3. Three texts on the canvas","Select the three texts together (Shift + click)","The toolbar shows, left to right: the font control, the font size control, 「Color」, 「Bold」, 「Italics」, 「Effect」, 「Direction」, 「Alignment」, 「Spacing」, 「Order」
+The toolbar shows no 「Opacity」",P1,"R-020, R-002","Version A; Q-2. Font and font size have no English label in the spec, so they are checked by role",new,
+TC-023,Toolbar: one kind,"The test site runs a build with this feature (confirmed by QA), and:
+1. Version B build: the single-text toolbar shows 「Opacity」
+2. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+3. Three texts on the canvas","Select the three texts together (Shift + click)","The toolbar shows, left to right: the font control, the font size control, 「Color」, 「Bold」, 「Italics」, 「Underline」, 「Strikethrough」, 「Bullet Points」, 「Effect」, 「Direction」, 「Alignment」, 「Spacing」, 「Opacity」, 「Order」
+「Opacity」 sits after 「Spacing」 and before 「Order」",P1,"R-021, R-070, R-002","Version B; a button whose own spec is not live on the build is recorded against Q-3, not failed",new,
+TC-024,Toolbar: one kind,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts on the canvas","1. Select one text alone and record the toolbar's buttons left to right
+2. Hold Shift and click the other text","Step 2: the toolbar shows the same buttons in the same order as the single-text toolbar of step 1 (「Underline」, 「Strikethrough」 and 「Bullet Points」 included exactly when step 1 shows them)",P1,R-022,Q-3,new,
+TC-025,Toolbar: one kind,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Three images on the canvas","1. Select one image alone and record its toolbar
+2. Hold Shift and click the other two images","Step 2: the toolbar shows only 「Opacity」 and 「Order」 (plus 「Resize」 and the layer panel toggle on the right)
+Step 2: the toolbar differs from the single-image toolbar of step 1",P1,R-023,Variant: images only,new,
+TC-026,Toolbar: one kind,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two color blocks on the canvas","Select the two color blocks together (Shift + click)","The toolbar shows only 「Opacity」 and 「Order」 (plus 「Resize」 and the layer panel toggle on the right)",P2,R-023,Variant: color blocks only,new,
+TC-027,Toolbar: one kind,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two stickers on the canvas","Select the two stickers together (Shift + click)","The toolbar shows only 「Opacity」 and 「Order」 (plus 「Resize」 and the layer panel toggle on the right)",P2,R-023,Variant: stickers only,new,
+TC-028,Toolbar: one kind,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two shapes on the canvas","Select the two shapes together (Shift + click)","The toolbar shows only 「Opacity」 and 「Order」 (plus 「Resize」 and the layer panel toggle on the right)",P2,R-023,Variant: shapes only,new,
+TC-029,Toolbar: one kind,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two Graphics (SVG) on the canvas","Select the two Graphics together (Shift + click)","The toolbar shows only 「Opacity」 and 「Order」 (plus 「Resize」 and the layer panel toggle on the right)",P2,"R-023, R-004",Variant: Graphics only,new,
+TC-030,Toolbar: one kind,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Three texts: the top-layer text not bold, the middle one bold, the bottom one not bold
+3. The three texts selected together","1. Look at 「Bold」
+2. Click 「Bold」","Step 1: 「Bold」 shows the not-applied state (the top text's state)
+Step 2: all three texts are bold
+Step 2: 「Bold」 shows the applied state",P1,"R-024, R-046, R-048",Variant: Bold applied,new,
+TC-021,Toolbar: mixed kinds,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A Graphic (SVG) and a sticker on the canvas","1. Select the Graphic and the sticker together
+2. Click 「Opacity」 and set a different value","Step 1: the toolbar shows 「Opacity」 and 「Order」, the same as for two stickers
+Step 2: the Graphic and the sticker both take the new Opacity value",P2,"R-004, R-025, R-024",,new,
+TC-031,Toolbar: mixed kinds,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image and a sticker on the canvas","Select the image and the sticker together","The toolbar shows 「Opacity」 and 「Order」",P1,R-025,The spec's own example (both versions),new,
+TC-032,Toolbar: mixed kinds,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A color block, a shape and a Graphic (SVG) on the canvas","Select the three objects together","The toolbar shows 「Opacity」 and 「Order」",P2,"R-025, R-004",,new,
+TC-033,Toolbar: mixed kinds,"The test site runs a build with this feature (confirmed by QA), and:
+1. Version A build: the single-text toolbar shows no 「Opacity」
+2. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+3. A shape and a text on the canvas","Select the shape and the text together","The toolbar shows only 「Order」
+The toolbar shows no 「Opacity」 and no text buttons",P1,"R-026, R-002",Version A; the spec's own example; Q-2,new,
+TC-034,Toolbar: mixed kinds,"The test site runs a build with this feature (confirmed by QA), and:
+1. Version A build: the single-text toolbar shows no 「Opacity」
+2. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+3. An image, a color block, a sticker and a text on the canvas","Select the four objects together","The toolbar shows only 「Order」",P2,"R-026, R-002",Version A; Q-2,new,
+TC-035,Toolbar: mixed kinds,"The test site runs a build with this feature (confirmed by QA), and:
+1. Version B build: the single-text toolbar shows 「Opacity」
+2. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+3. A shape and a text on the canvas","Select the shape and the text together","The toolbar shows 「Opacity」 and 「Order」
+The toolbar shows no text buttons",P1,"R-027, R-002",Version B; the spec's own example,new,
+TC-036,Toolbar: mixed kinds,"The test site runs a build with this feature (confirmed by QA), and:
+1. Version B build: the single-text toolbar shows 「Opacity」
+2. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+3. An image at Opacity 100 and a text at Opacity 100 selected together","Click 「Opacity」 and type 40","The image and the text both show at Opacity 40 on the canvas
+Selecting each one alone shows 「Opacity」 40",P1,"R-027, R-045, R-002",Version B,new,
+TC-037,Toolbar: Title Templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A Title Template on the canvas","Select the whole Title Template (box select it)","The toolbar shows only 「Opacity」 and 「Order」
+The toolbar shows no text buttons",P2,"R-028, R-031",Variant: one Title Template,new,
+TC-038,Toolbar: Title Templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two Title Templates on the canvas","Select the two Title Templates together","The toolbar shows only 「Opacity」 and 「Order」
+The toolbar shows no text buttons",P2,"R-028, R-031",Variant: two Title Templates,new,
+TC-039,Toolbar: Title Templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Version A build: the single-text toolbar shows no 「Opacity」
+2. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+3. A Title Template and a text on the canvas","Select the Title Template and the text together","The toolbar shows only 「Opacity」 and 「Order」
+The toolbar shows no text buttons (no 「Bold」, 「Italics」, 「Effect」, 「Alignment」 or 「Spacing」)",P1,"R-029, R-031, R-002",Version A; Q-2,new,
+TC-040,Toolbar: Title Templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Version B build: the single-text toolbar shows 「Opacity」
+2. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+3. A Title Template and a text on the canvas","Select the Title Template and the text together","The toolbar shows only 「Opacity」 and 「Order」
+The toolbar shows no text buttons",P1,"R-029, R-031, R-002",Version B,new,
+TC-041,Toolbar: Title Templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A Title Template, an image and a sticker on the canvas","Select the three together","The toolbar shows only 「Opacity」 and 「Order」",P2,"R-030, R-031",,new,
+TC-042,Toolbar: Title Templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Version A build: the single-text toolbar shows no 「Opacity」
+2. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+3. A Title Template and a text, both fully opaque, selected together","Click 「Opacity」 and type 50","The Title Template and the text both look half transparent on the canvas, to the same degree
+Selecting the Title Template alone shows 「Opacity」 50",P1,"R-032, R-002",Version A; Q-2,new,
+TC-043,Font size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts, one at size 12 and one at size 24","Select the two texts together","The font size field shows 「--」",P1,R-033,,new,
+TC-044,Font size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts, both at size 24","Select the two texts together","The font size field shows 24",P2,R-034,,new,
+TC-045,Font size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts, one at size 12 and one at size 24, selected together","1. Click + on the font size control once
+2. Select each text alone and read its size","Step 2: the texts are at 13 and 25 (not 13 and 26)",P1,R-035,The spec's own example,new,
+TC-046,Font size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts, one at size 12 and one at size 24, selected together","1. Click − on the font size control once
+2. Select each text alone and read its size","Step 2: the texts are at 11 and 23",P1,R-036,,new,
+TC-047,Font size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Text A set to the lower limit: selected alone, − clicked until the size stops changing (record the value)
+3. Text B at size 24
+4. Texts A and B selected together","1. Click − on the font size control once
+2. Select each text alone and read its size","Step 2: text A is still at the lower limit recorded in the Precondition
+Step 2: text B is at 23",P1,R-037,The spec's own example; Q-7 (limit values not given),new,
+TC-048,Font size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Text A set to the upper limit: selected alone, + clicked (or a large size typed) until the size stops changing (record the value)
+3. Text B at size 24
+4. Texts A and B selected together","1. Click + on the font size control once
+2. Select each text alone and read its size","Step 2: text A is still at the upper limit recorded in the Precondition
+Step 2: text B is at 25",P2,R-038,Q-7,new,
+TC-049,Font size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts, one at size 12 and one at size 24, selected together","1. Type 36 in the font size field
+2. Press Enter","Both texts are at size 36
+The font size field shows 36",P1,R-039,,new,
+TC-050,Font size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts, one at size 12 and one at size 24, selected together","1. Open the font size dropdown
+2. Pick a size other than 12 and 24","Both texts take the picked size
+The font size field shows the picked size",P1,R-040,,new,
+TC-051,Font size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts, each set to the lower limit alone (as in TC-047)
+3. The two texts selected together","Click − on the font size control","− is shown disabled
+Neither text's size changes",P2,R-041,Q-7,new,
+TC-052,Font size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts, each set to the upper limit alone (as in TC-048)
+3. The two texts selected together","Click + on the font size control","+ is shown disabled
+Neither text's size changes",P3,R-041,Q-7,new,
+TC-053,Font size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts, one at size 12 and one at size 24, selected together
+3. The lower limit known from TC-047","1. Type 1 in the font size field
+2. Press Enter","The value is rejected (both sizes unchanged) or both texts are set to the lower limit
+Neither text is set to the upper limit",P3,R-042,Q-7,new,
+TC-054,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Three texts in three different colours, selected together","1. Click 「Color」
+2. Pick a colour none of the texts has","Step 2: all three texts take the picked colour",P2,R-024,,new,
+TC-055,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts in different fonts (the top-layer one in font X, the other in font Y)","Select the two texts together","The font control shows font X (the top text's font)",P2,R-043,,new,
+TC-056,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts with different Spacing settings","1. Select the two texts together
+2. Click 「Spacing」","Step 2: the Spacing controls show the top-layer text's values",P2,R-043,,new,
+TC-057,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts with different effects (the top-layer one with one effect, the other with another effect or none)","1. Select the two texts together
+2. Click 「Effect」","Step 2: the Effect panel shows the top-layer text's effect and its values",P2,R-043,,new,
+TC-058,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two images, the top-layer one at Opacity 30 and the other at Opacity 80","1. Select the two images together
+2. Click 「Opacity」","Step 2: 「Opacity」 shows 30 (the top image's value)",P2,R-043,,new,
+TC-059,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Three texts: the top-layer text bold, the middle one not bold, the bottom one bold
+3. The three texts selected together","1. Look at 「Bold」
+2. Click 「Bold」","Step 1: 「Bold」 shows the applied state (the top text's state)
+Step 2: none of the three texts is bold",P1,"R-046, R-047",Variant: Bold removed,new,
+TC-060,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Three texts: the top-layer text in italics, the other two not
+3. The three texts selected together","1. Look at 「Italics」
+2. Click 「Italics」","Step 1: 「Italics」 shows the applied state
+Step 2: none of the three texts is in italics",P2,"R-046, R-047",Variant: Italics removed,new,
+TC-061,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Three texts: the top-layer text not in italics, the middle one in italics, the bottom one not
+3. The three texts selected together","1. Look at 「Italics」
+2. Click 「Italics」","Step 1: 「Italics」 shows the not-applied state
+Step 2: all three texts are in italics",P2,"R-046, R-048",Variant: Italics applied,new,
+TC-067,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. The single-text toolbar of this build shows 「Underline」
+2. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+3. Two texts: the top-layer text not underlined, the other underlined
+4. The two texts selected together","Click 「Underline」","Both texts are underlined",P3,"R-048, R-022",Variant: Underline; Q-3 (Blocked when Underline is not live),new,
+TC-068,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. The single-text toolbar of this build shows 「Strikethrough」
+2. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+3. Two texts: the top-layer text without strikethrough, the other with it
+4. The two texts selected together","Click 「Strikethrough」","Both texts have strikethrough",P3,"R-048, R-022",Variant: Strikethrough; Q-3 (Blocked when Strikethrough is not live),new,
+TC-062,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Three texts: the top-layer one centred, one left-aligned, one right-aligned
+3. The three texts selected together","Click 「Alignment」 once","All three texts are right-aligned",P1,R-049,The spec's own example (centre → right),new,
+TC-063,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Three texts: the top-layer one right-aligned, one centred, one left-aligned
+3. The three texts selected together","Click 「Alignment」 once","All three texts are left-aligned",P2,R-049,Right → left,new,
+TC-064,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Three texts: the top-layer one left-aligned, one centred, one right-aligned
+3. The three texts selected together","Click 「Alignment」 once","All three texts are centred",P2,R-049,Left → centre,new,
+TC-065,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts with different effects: the top-layer text with an effect that has adjustable values, the other with a different effect
+3. The two texts selected together","1. Click 「Effect」
+2. Change one value of the shown effect","Both texts now have the top text's effect with all its settings, including the changed value
+The bottom text's earlier effect is gone",P2,R-050,,new,
+TC-066,Text settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts with different Spacing settings (every Spacing value differs)
+3. The two texts selected together","1. Click 「Spacing」
+2. Change one Spacing value","Both texts now have the top text's whole Spacing settings, including the changed value
+Selecting the bottom text alone shows the same Spacing values as the top text",P2,R-051,,new,
+TC-069,Opacity,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two images and a sticker at different Opacity values, selected together","1. Click 「Opacity」
+2. Drag the Opacity control to another value
+3. Select each object alone","Step 2: all three objects change to the same transparency on the canvas
+Step 3: each object shows the same Opacity value",P1,R-044,Variant: drag,new,
+TC-070,Opacity,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A color block, a shape and a Graphic at different Opacity values, selected together","1. Click 「Opacity」
+2. Type 40 in the Opacity value
+3. Select each object alone","Step 3: each object shows 「Opacity」 40",P1,R-045,Variant: type,new,
+TC-071,Opacity,"The test site runs a build with this feature (confirmed by QA), and:
+1. Version B build: the single-text toolbar shows 「Opacity」
+2. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+3. Four texts at Opacity 100, one with each effect: Shadow, Glow, Neon, Backdrop
+4. The four texts selected together","1. Click 「Opacity」
+2. Type 30","Each text's letters become transparent to Opacity 30
+The Shadow, the Glow, the Neon and the Backdrop keep their earlier look (not faded)",P2,"R-072, R-045, R-002",Version B; known limitation stated by the spec,new,
+TC-072,Opacity,"The test site runs a build with this feature (confirmed by QA), and:
+1. Version B build: the Photo Editor V2 single-text toolbar shows 「Opacity」
+2. The legacy Photo Editor open on https://demo.myedit.online with a text added","Select the text","The legacy Photo Editor's text toolbar shows no 「Opacity」",P3,"R-071, R-002",Version B; legacy Photo Editor = the photo and add-text-to-image pages (KC spec photo-editor-add-opacity-setting-for-text),new,
+TC-073,Order,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five overlapping stickers or shapes L1–L5 above the background (L1 on layer 1, the top)
+3. L1 and L4 selected together","1. Click 「Order」 in the toolbar
+2. Click 「Bring Forward」","L1 and L4 are on layers 1 and 2, L1 above L4
+The order from the top is L1, L4, L2, L3, L5 on the canvas
+The layer panel shows the same order",P1,"R-052, R-073",The spec's own example (1 and 4 → 1 and 2),new,
+TC-074,Order,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five overlapping stickers or shapes L1–L5 above the background (L1 on top)
+3. L3 and L5 selected together","1. Click 「Order」 in the toolbar
+2. Click 「Bring Forward」","L3 and L5 are on layers 2 and 3, L3 above L5
+The order from the top is L1, L3, L5, L2, L4 in the layer panel",P1,"R-052, R-073",The spec's own example (3 and 5 → 2 and 3),new,
+TC-075,Order,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five overlapping stickers or shapes L1–L5 above the background (L1 on top)
+3. L1 and L2 selected together","1. Click 「Order」 in the toolbar
+2. Click 「Bring Forward」","Step 1: 「Bring Forward」 is shown disabled
+Step 2: the layer order does not change",P2,R-053,,new,
+TC-076,Order,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five overlapping stickers or shapes L1–L5 above the background (L1 on top)
+3. L2 and L5 selected together","1. Click 「Order」 in the toolbar
+2. Click 「Send Backward」","L2 and L5 are on layers 4 and 5, L2 above L5
+The order from the top is L1, L3, L4, L2, L5
+The background stays below every object",P1,R-054,Q-1 (mirror of the 1 and 4 example),new,
+TC-077,Order,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five overlapping stickers or shapes L1–L5 above the background (L1 on top)
+3. L1 and L3 selected together","1. Click 「Order」 in the toolbar
+2. Click 「Send Backward」","L1 and L3 are on layers 3 and 4, L1 above L3
+The order from the top is L2, L4, L1, L3, L5",P2,R-054,Q-1 (mirror of the 3 and 5 example),new,
+TC-078,Order,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five overlapping stickers or shapes L1–L5 above the background (L1 on top)
+3. L4 and L5 selected together","1. Click 「Order」 in the toolbar
+2. Click 「Send Backward」","Step 1: 「Send Backward」 is shown disabled
+Step 2: the layer order does not change",P2,R-054,Q-1 (mirror of the disabled rule),new,
+TC-079,Order,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five overlapping stickers or shapes L1–L5 above the background (L1 on top)
+3. L3 and L5 selected together","1. Click 「Order」 in the toolbar
+2. Click 「Bring to Front」","L3 and L5 are on layers 1 and 2, L3 above L5
+The order from the top is L3, L5, L1, L2, L4",P1,R-055,,new,
+TC-080,Order,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five overlapping stickers or shapes L1–L5 above an image background (L1 on top)
+3. L1 and L3 selected together","1. Click 「Order」 in the toolbar
+2. Click 「Send to Back」","L1 and L3 are on the two lowest object layers, L1 above L3
+The order from the top is L2, L4, L5, L1, L3
+The background stays below L3",P1,R-055,,new,
+TC-081,Order,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five stickers or shapes L1–L5 above the background (L1 on top): L3 and L4 overlap each other, L1 and L2 do not overlap L3 or L4
+3. L3 and L4 selected together","1. Click 「Order」 in the toolbar
+2. Click 「Bring Forward」","L3 and L4 move up one layer only: the order from the top is L1, L3, L4, L2, L5
+L2 is not skipped even though it does not overlap the selection",P2,R-056,,new,
+TC-082,"Move, rotate, resize","The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image, a sticker and a text selected together, a screenshot taken","Drag the sticker to another place on the canvas","All three objects move together during the drag and after release
+The distances between the three objects are the same as in the screenshot
+The three objects stay selected",P1,R-067,Variant: dragging a non-text object; Evidence: screen recording of the whole drag,new,
+TC-083,"Move, rotate, resize","The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image, a sticker and a text selected together, a screenshot taken","Drag the text to another place on the canvas","All three objects move together
+The distances between the three objects are the same as in the screenshot
+The text does not enter text editing",P2,R-067,Variant: dragging a text; Evidence: screen recording of the whole drag,new,
+TC-084,"Move, rotate, resize","The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image and a text selected together, a screenshot taken","Drag the selection box's rotation handle about 45° clockwise","During the drag the angle hint shows how far the group has turned in this rotation, starting from 0°
+The selection box turns with the objects
+The group turns around the centre of the selection box (the box's centre stays in place)
+Each object is turned by the same angle as the hint shows",P1,"R-068, R-069",Evidence: screen recording of the whole drag,new,
+TC-085,"Move, rotate, resize","The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image and a text selected together and already rotated once as a group","1. Click an empty part of the canvas to clear the selection
+2. Select the same image and text together again
+3. Drag the rotation handle a little","Step 3: the angle hint starts from 0°, not from the earlier rotation",P2,R-069,"Step 1 uses the way out TC-018 records (Q-5); use Esc or a single selection if a click does not clear it",new,
+TC-086,"Move, rotate, resize","The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image and a text at size 24 selected together, a screenshot taken","Drag the bottom-right corner of the selection box outward","The whole group grows proportionally (width and height ratio of every object and the distances between them scale together)
+The text grows with the group
+Selecting the text alone shows a font size above 24",P1,R-065,Variant: bottom-right corner outward; Evidence: screen recording of the drag,new,
+TC-087,"Move, rotate, resize","The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image and a text at size 48 selected together, a screenshot taken","Drag the top-left corner of the selection box a little inward","The whole group shrinks proportionally
+Selecting the text alone shows a font size below 48",P2,R-065,Variant: top-left corner inward,new,
+TC-088,"Move, rotate, resize","The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A sticker and a shape selected together","1. Drag the top-right corner of the selection box outward
+2. Drag the bottom-left corner of the selection box inward","Step 1: the group grows proportionally
+Step 2: the group shrinks proportionally",P2,R-065,Variant: the other two corners,new,
+TC-089,"Move, rotate, resize","The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. A small image and a large sticker selected together, a screenshot taken","Drag a corner of the selection box inward until the group stops shrinking","The group stops shrinking as soon as the small image reaches its minimum size
+The large sticker stops at the same moment (it does not go on shrinking alone)
+The size ratio between the image and the sticker is the same as in the screenshot",P2,R-066,Evidence: screen recording of the drag,new,
+TC-090,Keys and right-click menu,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image, a sticker and a text selected together (no text being edited)","Press the Delete key","The image, the sticker and the text are all deleted from the canvas and the layer panel",P1,R-061,,new,
+TC-091,Keys and right-click menu,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image, a sticker and a text selected together (no text being edited)","1. Press Ctrl + C
+2. Press Ctrl + V","Step 2: one copy each of the image, the sticker and the text is added (three new layers in the layer panel)
+Step 2: the three originals stay where they were
+Record where the copies are placed and what is selected afterwards (Q-6)",P1,R-062,Ctrl on Windows; Q-6,new,
+TC-092,Keys and right-click menu,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image and a text selected together","Right-click on one of the selected objects","A menu opens with only these items: 「Copy」, 「Paste」, 「Duplicate」, 「Delete」, 「Bring to Front」, 「Bring Forward」, 「Send Backward」, 「Send to Back」
+The image and the text stay selected",P1,R-063,,new,
+TC-093,Keys and right-click menu,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image and a text selected together","1. Right-click on the selection
+2. Click 「Copy」
+3. Right-click on the selection
+4. Click 「Paste」","Step 4: one copy each of the image and the text is added
+Step 4: the originals stay
+Record where the copies are placed and what is selected afterwards (Q-6)",P2,"R-064, R-063",Q-6,new,
+TC-094,Keys and right-click menu,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image, a sticker and a text selected together","1. Right-click on the selection
+2. Click 「Duplicate」","Step 2: one duplicate each of the image, the sticker and the text is added
+Step 2: the originals stay
+Record where the duplicates are placed and what is selected afterwards (Q-6)",P2,R-064,Q-6,new,
+TC-095,Keys and right-click menu,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image, a sticker and a text selected together","1. Right-click on the selection
+2. Click 「Delete」","Step 2: the image, the sticker and the text are all deleted",P2,R-064,,new,
+TC-096,Keys and right-click menu,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five overlapping stickers or shapes L1–L5 above the background (L1 on top)
+3. L3 and L5 selected together","1. Right-click on the selection
+2. Click 「Bring to Front」","Step 2: the order from the top is L3, L5, L1, L2, L4",P2,"R-064, R-055",,new,
+TC-097,Keys and right-click menu,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five overlapping stickers or shapes L1–L5 above the background (L1 on top)
+3. L1 and L4 selected together","1. Right-click on the selection
+2. Click 「Bring Forward」","Step 2: the order from the top is L1, L4, L2, L3, L5",P2,"R-064, R-052",,new,
+TC-098,Keys and right-click menu,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five overlapping stickers or shapes L1–L5 above the background (L1 on top)
+3. L1 and L3 selected together","1. Right-click on the selection
+2. Click 「Send Backward」","Step 2: the order from the top is L2, L4, L1, L3, L5",P2,"R-064, R-054",Q-1,new,
+TC-099,Keys and right-click menu,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Five overlapping stickers or shapes L1–L5 above the background (L1 on top)
+3. L1 and L3 selected together","1. Right-click on the selection
+2. Click 「Send to Back」","Step 2: the order from the top is L2, L4, L5, L1, L3
+Step 2: the background stays below L3",P2,"R-064, R-055",,new,
+TC-100,Undo and Redo,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two texts at sizes 12 and 24 and an image on the canvas
+3. The two texts selected together","1. Click + on the font size control once
+2. Click the image to select it alone
+3. Click Undo once
+4. Click Redo once","Step 3: the texts are back at 12 and 24
+Step 3: the image is still the only selected object
+Step 4: the texts are at 13 and 25 again
+Step 4: the image is still the only selected object",P1,"R-057, R-058",The spec's own example,new,
+TC-101,Undo and Redo,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image, a sticker and a text selected together, a screenshot taken","1. Drag the group to another place
+2. Click Undo once
+3. Click Redo once","Step 2: all three objects are back at their places in the screenshot after one Undo
+Step 2: the three objects stay selected
+Step 3: all three objects are at the moved place again
+Step 3: the three objects stay selected",P1,"R-057, R-058",,new,
+TC-102,Undo and Redo,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. Two images and a sticker at Opacity 100 selected together","1. Set 「Opacity」 to 40 by dragging the control once
+2. Click Undo once","Step 2: all three objects are back at Opacity 100 after one Undo",P2,R-057,,new,
+TC-103,Undo and Redo,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in
+2. An image on the canvas
+3. A sticker added as the last edit
+4. The image and the new sticker selected together","Click Undo once","The new sticker is removed from the canvas
+Only the image stays selected (the removed sticker is no longer in the selection)",P2,R-059,,new,
+TC-105,Saving,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 editing page open on https://demo.myedit.online with a test account signed in, on a saved project
+2. Five overlapping objects L1–L5","1. Select L1 and L4 and drag them to another place
+2. Rotate the selection about 30°
+3. Set 「Opacity」 to 50 for the selection (or for two non-text objects in version A)
+4. Click 「Order」
+5. Click 「Bring to Front」
+6. Take a screenshot and save the project
+7. Reopen the project (reload the page, or open it again from My Projects)","Step 7: every object has the position, rotation, Opacity and layer order shown in the step 6 screenshot",P2,"R-074, R-073",Domain rule KP-035 / KP-068: checked by reopening and comparing,new,
+TC-106,Entry › AI Magic Designer,"The test site runs a build with this feature (confirmed by QA), and:
+1. An AI Magic Designer design open in its editing page on https://demo.myedit.online (from My Projects or after choosing a design), signed in
+2. The design holds at least an image or sticker, a text and a background","1. Drag a box from the background over two non-text objects
+2. Hold Shift and click a text
+3. Open the layer panel and Ctrl + click one selected layer
+4. Press Ctrl + A","Step 1: the two objects are selected and the toolbar shows 「Opacity」 and 「Order」, with 「Resize」 and the layer panel toggle on the right
+Step 2: the text is added
+Step 3: that layer is removed from the selection
+Step 4: every object except the background is selected",P2,"R-001, R-008, R-025, R-007, R-011, R-015, R-018",UI pass from this entry: every control once (checklist = primary rows),new,
+TC-107,Entry › AI Magic Designer,"The test site runs a build with this feature (confirmed by QA), and:
+1. An AI Magic Designer design open in its editing page on https://demo.myedit.online, signed in
+2. The design holds at least two texts and one non-text object","1. Select two texts together and compare the toolbar with one text's toolbar
+2. Click 「Bold」
+3. Click + on the font size control once
+4. Add the non-text object to the selection and drag the group
+5. Rotate the group with the rotation handle
+6. Drag a corner of the selection box outward","Step 1: the multi-text toolbar has the same buttons as the single-text toolbar
+Step 2: both texts follow the top text's opposite Bold state
+Step 3: each text's size goes up by 1
+Step 4: the group moves together with its relative positions kept
+Step 5: the group turns around the selection box's centre with an angle hint from 0°
+Step 6: the group grows proportionally",P2,"R-001, R-022, R-048, R-035, R-067, R-068, R-065",UI pass from this entry,new,
+TC-108,Entry › AI Magic Designer,"The test site runs a build with this feature (confirmed by QA), and:
+1. An AI Magic Designer design open in its editing page on https://demo.myedit.online, signed in
+2. Two overlapping non-text objects selected together","1. Right-click on the selection
+2. Click 「Bring to Front」
+3. Click Undo once
+4. Press Ctrl + C and Ctrl + V
+5. Press the Delete key","Step 1: the menu shows only 「Copy」, 「Paste」, 「Duplicate」, 「Delete」, 「Bring to Front」, 「Bring Forward」, 「Send Backward」, 「Send to Back」
+Step 2: both objects move to the top layers in their order
+Step 3: the order returns after one Undo and the selection does not change
+Step 4: both objects are copied once
+Step 5: every selected object is deleted",P2,"R-001, R-063, R-064, R-055, R-057, R-058, R-062, R-061",UI pass from this entry,new,
+TC-109,Entry › Create from Scratch,"The test site runs a build with this feature (confirmed by QA), and:
+1. Launcher › Create from Scratch opened on https://demo.myedit.online, signed in, and a size or template chosen
+2. The editing page holds at least an image or sticker, a text and a background","1. Drag a box from the background over two non-text objects
+2. Hold Shift and click a text
+3. Open the layer panel and Ctrl + click one selected layer
+4. Press Ctrl + A","Step 1: the two objects are selected and the toolbar shows 「Opacity」 and 「Order」, with 「Resize」 and the layer panel toggle on the right
+Step 2: the text is added
+Step 3: that layer is removed from the selection
+Step 4: every object except the background is selected",P2,"R-001, R-008, R-025, R-007, R-011, R-015, R-018",UI pass from this entry,new,
+TC-110,Entry › Create from Scratch,"The test site runs a build with this feature (confirmed by QA), and:
+1. The Create from Scratch editing page open on https://demo.myedit.online, signed in
+2. At least two texts and one non-text object on the canvas","1. Select two texts together and compare the toolbar with one text's toolbar
+2. Click 「Bold」
+3. Click + on the font size control once
+4. Add the non-text object to the selection and drag the group
+5. Rotate the group with the rotation handle
+6. Drag a corner of the selection box outward","Step 1: the multi-text toolbar has the same buttons as the single-text toolbar
+Step 2: both texts follow the top text's opposite Bold state
+Step 3: each text's size goes up by 1
+Step 4: the group moves together with its relative positions kept
+Step 5: the group turns around the selection box's centre with an angle hint from 0°
+Step 6: the group grows proportionally",P2,"R-001, R-022, R-048, R-035, R-067, R-068, R-065",UI pass from this entry,new,
+TC-111,Entry › Create from Scratch,"The test site runs a build with this feature (confirmed by QA), and:
+1. The Create from Scratch editing page open on https://demo.myedit.online, signed in
+2. Two overlapping non-text objects selected together","1. Right-click on the selection
+2. Click 「Bring to Front」
+3. Click Undo once
+4. Press Ctrl + C and Ctrl + V
+5. Press the Delete key","Step 1: the menu shows only 「Copy」, 「Paste」, 「Duplicate」, 「Delete」, 「Bring to Front」, 「Bring Forward」, 「Send Backward」, 「Send to Back」
+Step 2: both objects move to the top layers in their order
+Step 3: the order returns after one Undo and the selection does not change
+Step 4: both objects are copied once
+Step 5: every selected object is deleted",P2,"R-001, R-063, R-064, R-055, R-057, R-058, R-062, R-061",UI pass from this entry,new,

@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/podcast-studio-remove-filler-words",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T13:55:24.223Z",
+  "spec_set_sha256": "484333ade388205d524290bf9454b4bbbee6277488cda58897c07ded43e9514b",
+  "files": [
+    {
+      "name": "kc-podcast-studio-remove-filler-words-20261229-5a15994.md",
+      "sha256": "ba4a64a7d461c73bef20ec0920299b5117aa9be1a0416afc93feeaf2373cc2e1",
+      "bytes": 28057
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/launcher-creations-ui-revamp",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T11:16:18.798Z",
+  "spec_set_sha256": "42c95b147960da2337de39cd314f123cf80e9382d05ba0f7b52718aea973c536",
+  "files": [
+    {
+      "name": "kc-launcher-creations-ui-revamp-20261229-c927f04.md",
+      "sha256": "8b9194fa50a662cac5ec703029e4c8dba031953fa45e327b1138ac4c7e67e9cc",
+      "bytes": 31100
+    }
+  ]
+}

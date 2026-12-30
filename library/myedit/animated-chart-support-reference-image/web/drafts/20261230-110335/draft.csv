@@ -1,0 +1,304 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Input box,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown",Read the placeholder of the empty input box,The placeholder reads 「Upload a CSV or describe the data to look up. Add an image if you want a specific style.」,P3,R-001,,new,New table (REQ-001)
+TC-002,Input box,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown","1. Expand the Animated Chart guide card under the input box if it is folded
+2. Read its Steps","The Steps read, in this order: 「Upload a CSV or describe a topic」, 「pick a style or add your own image」, 「get your video」
+The former step 「confirm the settings in the chat」 is no longer shown",P3,R-002,The spec writes the Steps as one line joined by →; check the three texts and their order with whatever separator the card draws. The former step is from the original Animated Chart spec.,new,New table (REQ-001)
+TC-003,Input box,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat with no skill selected","1. Open the Skills dropdown
+2. Read the Animated Chart item
+3. Select Animated Chart
+4. Read the guide card's You'll get line and tags","Step 2: the description reads 「Turn your data or a topic into an animated chart video.」 with the tags 「1 CSV file or a topic」 and 「CSV up to 1 MB」
+Step 4: You'll get reads 「An animated chart video from your CSV or data found online.」
+Step 4: the tags read 「1 CSV file or a topic → 1 video · 1080p」",P3,R-003,Copy unchanged by this spec; the texts come from the original Animated Chart spec (KC agent-skill-csv-to-chart.md).,new,New table (REQ-001)
+TC-004,Input box,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown","1. Attach chart-sales.csv
+2. Attach ref-a.png","Step 2: the image attaches with no message or block
+Step 2: the image shows in the input box as a normal image thumbnail beside the CSV file card
+Send is enabled",P2,"R-004, R-005",,new,New table (REQ-001)
+TC-005,Input box,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown
+4. chart-sales.csv and ref-a.png attached, not sent",Click × on the image thumbnail,"The image thumbnail is removed from the input box
+The CSV file card stays",P2,R-006,,new,New table (REQ-001)
+TC-006,Input box,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown
+4. chart-sales.csv attached","1. Attach ref-a.png
+2. Attach ref-b.png
+3. Attach ref.gif","Steps 2–3: each file attaches with no popup, toast, error state or block
+All three images stay in the input box until Send",P2,R-007,Checks run only after Send (TC-031 and TC-032 check the replies). Remove the files after this row.,new,New table (REQ-001)
+TC-007,Chart templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown","1. Attach chart-sales.csv
+2. Send with no image and no prompt","IRIS's reply shows the chart templates first and asks to pick one or to add your own image as the reference
+No video settings are asked before a template or an image is chosen
+While IRIS prepares the reply a waiting animation shows (no wait over 5 s without animation or over 10 s with one before the reply starts)
+Record how many templates show and their names (Q-1)",P1,"R-008, R-012, R-017, R-037",Template count and content are per the RD kick-off (Q-1).,new,New table (REQ-001)
+TC-008,Chart templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown",Type 「global EV sales by year」 and send with no file,"IRIS shows the chart templates and asks to pick one or to add your own image as the reference
+No video is generated before a template or an image is chosen",P1,"R-008, R-012","A code-derived KC page (not confirmed) says IRIS may first ask about the topic or list the data it found; answer and go on until the templates show, and record what came before them.",new,New table (REQ-001)
+TC-009,Chart templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown","1. Attach chart-sales.csv
+2. Type 「Use a dark neon style with glowing bars」 and send",IRIS still shows the chart templates first (no reference image is attached),P2,R-012,"The spec says the templates show 「always」 without a reference image (unlike Creative Reel, which skips its style step when the prompt names one).",new,New table (REQ-001)
+TC-010,Chart templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat with Animated Chart selected
+3. chart-sales.csv sent with no image and the chart templates showing (as TC-007)","1. Hover over each template card in turn
+2. Move the pointer off the last card","Step 1: each card plays its preview video while hovered
+Step 1: the hovered card looks different from the cards not hovered
+Step 2: the preview stops playing
+Record any card with no preview video (Q-1)",P2,"R-013, R-017, R-032, R-033",,new,New table (REQ-001)
+TC-011,Chart templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat with Animated Chart selected
+3. chart-sales.csv sent with no image and the chart templates showing (as TC-007)","1. Click the first template card
+2. Hover over the template shown in the sent message","Step 1: the choice is sent at once with no further confirm
+Step 1: the template options fold away
+Step 1: the sent user message shows the chosen template
+Step 1: no template preview keeps playing after the choice
+Step 2: the template's preview plays",P1,"R-014, R-015, R-016, R-032",The chosen template in the user's message comes from the Creative Reel Video Style rule the spec reuses.,new,New table (REQ-001)
+TC-012,Chart templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat with Animated Chart selected
+3. chart-sales.csv sent with no image and a template chosen (TC-011)","1. Answer IRIS's questions until it lists the video settings
+2. Confirm the settings
+3. Wait for the result","Step 1: IRIS lists Duration, Aspect Ratio and Language for confirmation (it may ask about the CSV first)
+Step 2: generation starts
+Step 3: the chart video's colours and look follow the chosen template's preview (Q-9)",P1,"R-019, R-022",Combination Data=CSV · Style=template. Note the credits charged for TC-030.,new,New table (REQ-001)
+TC-013,Chart templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown","1. Type 「global EV sales by year」 and send with no file
+2. Click a template card when the templates show
+3. Confirm the video settings IRIS lists
+4. Wait for the result","Step 2: IRIS goes on to the video settings
+Step 4: the chart video shows the topic's data in the chosen template's style (Q-9)",P1,"R-012, R-019, R-022",Combination Data=topic · Style=template.,new,New table (REQ-001)
+TC-014,Chart templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat with Animated Chart selected
+3. chart-sales.csv sent with no image and the chart templates showing (as TC-007)","1. Without clicking a template, attach ref-a.png in the input box and send it
+2. Confirm the video settings IRIS lists
+3. Wait for the result","Step 1: IRIS takes the image as the reference and goes on to the video settings (Duration, Aspect Ratio, Language)
+Step 1: no template has to be picked
+Step 3: the chart video's colours and look follow ref-a.png (Q-9)",P1,"R-018, R-019, R-022",Combination Data=CSV · Style=image at the template step. How the image is given at this step is not stated (Q-8): the input box is assumed.,new,New table (REQ-001)
+TC-015,Chart templates,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown","1. Type 「global EV sales by year」 and send with no file
+2. When the templates show, attach ref-a.png in the input box and send it
+3. Confirm the video settings IRIS lists
+4. Wait for the result","Step 2: IRIS takes the image as the reference and goes on to the video settings
+Step 4: the chart video shows the topic's data in ref-a.png's style (Q-9)",P2,"R-018, R-019, R-022",Combination Data=topic · Style=image at the template step (Q-8).,new,New table (REQ-001)
+TC-016,Reference image,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown","1. Attach chart-sales.csv
+2. Attach ref-a.png
+3. Send","No chart templates are shown
+IRIS confirms it received the CSV and the reference image
+IRIS goes on to the video settings",P1,"R-009, R-020, R-021",PNG variant of R-009.,new,New table (REQ-001)
+TC-017,Reference image,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat with Animated Chart selected
+3. chart-sales.csv and ref-a.png sent (TC-016)","1. Answer IRIS's questions until it lists the video settings
+2. Confirm the settings
+3. Wait on the page for the result","Step 1: IRIS lists Duration, Aspect Ratio and Language for confirmation
+Step 2: generation starts under the existing Video Generation Processing UI
+Step 3: progress never goes back and the job ends in a result, never staying in processing
+Step 3: the result arrives in about 5–7 minutes (record the time)
+Step 3: the chart video's colours and look follow ref-a.png (Q-9)",P1,"R-021, R-022, R-024, R-031",Combination Data=CSV · Style=attached image. Note the credits charged for TC-030. Evidence: screen recording of the progress.,new,New table (REQ-001)
+TC-018,Reference image,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown","1. Type 「global EV sales by year」
+2. Attach ref-a.png
+3. Send
+4. Confirm the video settings IRIS lists
+5. Wait for the result","Step 3: no chart templates are shown
+Step 3: IRIS acknowledges the topic and the reference image (Q-5)
+Step 5: the chart video shows the topic's data in ref-a.png's style (Q-9)",P1,"R-020, R-021, R-022",Combination Data=topic · Style=attached image.,new,New table (REQ-001)
+TC-019,Reference image,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown","1. Attach chart-sales.csv
+2. Attach ref-a.jpg
+3. Send","Step 2: the image attaches as a thumbnail
+Step 3: no chart templates are shown
+Step 3: IRIS confirms it received the CSV and the reference image and raises no format problem",P2,"R-009, R-020",JPG variant. Stop after IRIS's confirmation; no generation needed.,new,New table (REQ-001)
+TC-020,Reference image,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown","1. Attach chart-sales.csv
+2. Attach ref-a.jpeg
+3. Send","Step 2: the image attaches as a thumbnail
+Step 3: no chart templates are shown
+Step 3: IRIS confirms it received the CSV and the reference image and raises no format problem",P2,"R-009, R-020",JPEG (.jpeg extension) variant. Stop after IRIS's confirmation; no generation needed.,new,New table (REQ-001)
+TC-021,Reference image,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown","1. Attach chart-sales.csv
+2. Attach ref-a.webp
+3. Send","Step 2: the image attaches as a thumbnail
+Step 3: no chart templates are shown
+Step 3: IRIS confirms it received the CSV and the reference image and raises no format problem",P2,"R-009, R-020",WEBP variant. Stop after IRIS's confirmation; no generation needed.,new,New table (REQ-001)
+TC-022,Image size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown
+4. Chrome DevTools open on the Network tab (Q-7)","1. Attach chart-sales.csv
+2. Attach big-landscape.png (3000 × 2000)
+3. Send
+4. Read the pixel size of the uploaded image in the Network tab","Steps 2–3: no notice about the image size shows
+Step 3: IRIS does not mention the resize and goes on as with a small image (no chart templates, the video settings next)
+Step 4: the uploaded image is 768 × 512",P2,"R-010, R-011",Landscape over 768. How QA sees the uploaded image is assumed (Q-7).,new,New table (REQ-001)
+TC-023,Image size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown
+4. Chrome DevTools open on the Network tab (Q-7)","1. Attach chart-sales.csv
+2. Attach big-portrait.png (1000 × 3000)
+3. Send
+4. Read the pixel size of the uploaded image in the Network tab","Steps 2–3: no notice about the image size shows
+Step 3: IRIS does not mention the resize
+Step 4: the uploaded image is 256 × 768",P2,"R-010, R-011",Portrait over 768: the height is the long side.,new,New table (REQ-001)
+TC-024,Image size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown
+4. Chrome DevTools open on the Network tab (Q-7)","1. Attach chart-sales.csv
+2. Attach edge-768.png (768 × 512)
+3. Send
+4. Read the pixel size of the uploaded image in the Network tab",Step 4: the uploaded image is still 768 × 512 (not scaled),P3,R-010,Exactly 768 on the long side: the spec scales only a long side over 768.,new,New table (REQ-001)
+TC-025,Image size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown
+4. Chrome DevTools open on the Network tab (Q-7)","1. Attach chart-sales.csv
+2. Attach edge-769.png (769 × 513)
+3. Send
+4. Read the pixel size of the uploaded image in the Network tab","Step 4: the uploaded image is 768 px wide
+Step 4: its height is scaled in proportion (513 × 768 ÷ 769, about 512 px)",P3,R-010,"Just over the limit. The spec does not state the rounding, so a height of 512 or 513 px passes.",new,New table (REQ-001)
+TC-026,Image size,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat
+3. Animated Chart selected in the Skills dropdown
+4. Chrome DevTools open on the Network tab (Q-7)
+5. An upright reference of exif-6.jpg made first (KP-069)","1. Attach chart-sales.csv
+2. Attach exif-6.jpg
+3. Send
+4. Compare the uploaded image in the Network tab with the upright reference","Step 2: the thumbnail shows the photo upright
+Step 4: the uploaded image is upright, the same way as the reference
+Step 4: its long side is 768 px",P3,"R-030, R-010",exif-6.jpg is a portrait photo stored landscape with EXIF Orientation 6 and a long side over 768 px. Upload success alone is no pass (KP-069).,new,New table (REQ-001)
+TC-027,Result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. The reference-image result of TC-017 in the Agent chat","1. Read the result message
+2. Click play on the result video
+3. Click 「Download」 in the preview popup
+4. Read the downloaded file's format, resolution and length","Step 1: the result video shows in the chat with the note that it is saved to the Animated Chart folder
+Step 2: the video result preview popup opens with 「Open in Editor」 and 「Download」
+Step 4: the file is an mp4 at 1080p, 5–20 s long",P1,"R-023, R-024",Unchanged from the original Animated Chart spec (KC agent-skill-csv-to-chart.md).,new,New table (REQ-001)
+TC-028,Result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. TC-017 finished","1. Open My Library › Video › Animated Chart
+2. Reload the page","Step 1: the reference-image result of TC-017 is in the folder
+Step 2: it is still there after the reload",P2,"R-023, R-035",,new,New table (REQ-001)
+TC-029,Result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. The test account's mailbox can be read
+3. In a new Animated Chart chat, chart-sales.csv and ref-b.png sent and the video settings confirmed (generation running)","1. Leave the Agent page while it generates
+2. Wait for the mail
+3. Open My Library › Video › Animated Chart","Step 2: a mail arrives with the subject 「Your Animated Chart Video result is ready!」 and the CTA 「Access Your Animated Chart Video」
+Step 3: the result is in the folder",P2,R-023,Leave and return during a reference-image generation. Mail texts from the original Animated Chart spec.,new,New table (REQ-001)
+TC-030,Result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. The credit balance and the credit ledger read before the first generation","1. In a new Animated Chart chat, generate from chart-sales.csv with ref-a.png attached and fixed video settings
+2. Read the credits charged in the ledger
+3. In another new Animated Chart chat, generate from chart-sales.csv with no image (pick a template) and the same video settings
+4. Read the credits charged in the ledger","No credit-shortage or purchase dialog shows on either start
+The balance shown updates after each charge without a reload
+The credits charged in step 2 equal those charged in step 4 (Q-6)",P1,"R-024, R-034",The charges of TC-017 and TC-012 may be used when their settings match. Demo (stage) credits are not production prices.,new,New table (REQ-001)
+TC-031,Error handling,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat with Animated Chart selected
+3. chart-sales.csv, ref-a.png and ref-b.png attached","1. Send
+2. Answer IRIS by choosing ref-a.png","Step 1: IRIS's reply tells the user about the two images (e.g. asks which one to use) and its wording is not checked
+Step 1: no popup shows
+Step 2: the flow goes on with ref-a.png as the reference, with no chart templates and the video settings next (Q-2)",P2,R-025,,new,New table (REQ-001)
+TC-032,Error handling,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat with Animated Chart selected
+3. chart-sales.csv and ref.gif attached",Send,"IRIS's reply tells the user the image format is not supported (wording not checked)
+No popup shows
+The chat does not hang: IRIS replies
+No video is generated with the GIF (Q-3)
+Record the next step IRIS offers (Q-3)",P2,"R-026, R-036",,new,New table (REQ-001)
+TC-033,Error handling,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat with Animated Chart selected
+3. chart-sales.csv and ref.bmp attached",Send,"IRIS's reply tells the user the image format is not supported (wording not checked)
+No popup shows
+No video is generated with the BMP (Q-3)
+Record the next step IRIS offers (Q-3)",P3,R-026,"If the Agent's own file picker refuses BMP before this skill sees it, record it: that is the Agent's upload rule, not this feature's.",new,New table (REQ-001)
+TC-034,Error handling,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat with Animated Chart selected
+3. Only ref-a.png attached, with no CSV and no prompt",Send,"IRIS's reply tells the user that a CSV or a topic is missing (wording not checked)
+No popup shows
+No generation starts (Q-4)",P2,R-027,,new,New table (REQ-001)
+TC-035,Error handling,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. MyEdit Agent open in a new chat with Animated Chart selected
+3. chart-sales.csv and broken.png (a text file renamed .png) attached",Send,"IRIS's reply tells the user the image could not be used (wording not checked)
+No popup shows
+The chat does not hang: IRIS replies",P3,"R-028, R-036","If broken.png is refused when attaching, record it: the spec puts every upload check after Send.",new,New table (REQ-001)
+TC-036,Revision,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. The reference-image result of TC-017 (made with ref-a.png) in the Agent chat","1. Attach ref-b.png
+2. Type 「Use this image's style instead」 and send
+3. Confirm anything IRIS asks
+4. Wait for the new result","Step 4: a new chart video is made
+Step 4: its colours and look follow ref-b.png, not ref-a.png (Q-9)",P1,"R-029, R-022",,new,New table (REQ-001)
+TC-037,Revision,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. The template result of TC-012 in the Agent chat","1. Attach ref-a.png
+2. Type 「Use this image's style instead」 and send
+3. Confirm anything IRIS asks
+4. Wait for the new result","Step 4: a new chart video is made
+Step 4: its colours and look follow ref-a.png, not the template (Q-9)",P2,"R-029, R-022",,new,New table (REQ-001)
+TC-038,Revision,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. A finished Animated Chart result in the Agent chat (TC-036)","1. Attach ref-a.png
+2. Attach ref-b.png
+3. Type 「Restyle the chart」 and send","Step 3: IRIS's reply tells the user about the two images (e.g. asks which one to use) and its wording is not checked
+Step 3: no popup shows",P3,R-025,At most 1 reference image each time also holds for a revision (Q-2).,new,New table (REQ-001)
+TC-039,Entry › My Library › Animated Chart,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. My Library › Video › Animated Chart open with at least one result","1. Click 「Create New」
+2. Read the input box placeholder in the new tab
+3. Attach chart-sales.csv
+4. Attach ref-a.png
+5. Send","Step 1: the Agent opens in a new tab with Animated Chart selected
+Step 2: the placeholder reads 「Upload a CSV or describe the data to look up. Add an image if you want a specific style.」
+Step 5: no chart templates are shown and IRIS confirms it received the CSV and the reference image",P3,"R-001, R-020",UI pass of the My Library entry (original spec: Create New opens the Agent in a new tab with the skill selected).,new,New table (REQ-001)
+TC-040,Entry › My Library › Animated Chart,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits and no Animated Chart results (empty folder)","1. Open My Library › Video › Animated Chart
+2. Click 「Start Now」
+3. Attach chart-sales.csv
+4. Send with no image","Step 2: the Agent opens in a new tab with Animated Chart selected
+Step 4: IRIS shows the chart templates first",P3,R-012,UI pass of the empty-folder entry. Needs an account whose Animated Chart folder is empty.,new,New table (REQ-001)

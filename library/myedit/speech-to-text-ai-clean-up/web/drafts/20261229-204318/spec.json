@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/speech-to-text-ai-clean-up",
+  "platform": "web",
+  "title": "Speech to Text: AI Clean Transcript",
+  "draft": "20261229-204318",
+  "created_at": "2026-12-29T12:43:18.977Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "kc-speech-to-text-ai-clean-up-20261229-ff30652.md",
+      "sha256": "4e6c557086a0e7fba372037c4131424eb448e3a1d35b8cf335d1723076a0f1b1",
+      "bytes": 19899
+    }
+  ],
+  "spec_set_sha256": "a2f0736ef34e44a0fb631be17a15520a66be14fdec3ed87a1c1e603de91be9b9"
+}

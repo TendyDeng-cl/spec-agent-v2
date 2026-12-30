@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/podcast-studio-change-my-favorites-to-pinned",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T17:47:32.617Z",
+  "spec_set_sha256": "65ab957d2559209f729151203a5cf8888eb10c8279ade64d59404599f2eb33d8",
+  "files": [
+    {
+      "name": "kc-podcast-studio-change-my-favorites-to-pinned-20261230-8459bd6.md",
+      "sha256": "94610a669ca9d414f1603f3eff04a5d643df7ccb608f5bd0dd81f3e10d1141df",
+      "bytes": 5706
+    }
+  ]
+}

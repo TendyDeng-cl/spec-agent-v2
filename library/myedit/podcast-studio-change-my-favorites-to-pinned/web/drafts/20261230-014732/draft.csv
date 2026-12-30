@@ -1,0 +1,480 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Pin in every tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The 「Recordings」 tab has at least 3 items and none is pinned","1. Open the Add Audio panel from the editor's left sidebar
+2. Open the 「Recordings」 tab
+3. Hover over the third item
+4. Click the item's pin
+5. Move the mouse off the list
+6. Hover over the item and click its pin again
+7. Move the mouse off the list","Step 3: a pin shows on the hovered item and no heart shows on any item
+Step 4: the item shows the pinned pin and moves to the first place in the list
+Step 5: the item still shows the pinned pin
+Step 6: the item shows the unpinned pin and goes back to the third place
+Step 7: no pin shows on the item",P1,"R-001, R-003, R-004, R-005, R-006, R-012, R-015",Variant Tab=Add Audio Recordings · View=compact (primary row of the feature),new,
+TC-002,Pin in every tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The Add Audio panel's 「Uploads」 tab has at least 3 items and none is pinned","1. Open the Add Audio panel from the editor's left sidebar
+2. Open the 「Uploads」 tab
+3. Hover over the third item
+4. Click the item's pin
+5. Move the mouse off the list
+6. Hover over the item and click its pin again
+7. Move the mouse off the list","Step 3: a pin shows on the hovered item and no heart shows on any item
+Step 4: the item shows the pinned pin and moves to the first place in the list
+Step 5: the item still shows the pinned pin
+Step 6: the item shows the unpinned pin and goes back to the third place
+Step 7: no pin shows on the item",P1,"R-001, R-003, R-004, R-005, R-006, R-007, R-012, R-015",Variant Tab=Add Audio Uploads · View=compact,new,
+TC-003,Pin in every tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The 「Recordings」 tab has at least 4 items and none is pinned","1. Open the Add Audio panel from the editor's left sidebar
+2. Open the 「Recordings」 tab
+3. Click 「See All」
+4. Hover over the fourth card
+5. Click the card's pin
+6. Move the mouse off the grid
+7. Hover over the card and click its pin again
+8. Move the mouse off the grid","Step 4: a pin shows on the hovered card and no heart shows on any card
+Step 5: the card shows the pinned pin and moves to the first place of the grid
+Step 6: the card still shows the pinned pin
+Step 7: the card shows the unpinned pin and goes back to the fourth place
+Step 8: no pin shows on the card",P1,"R-001, R-003, R-004, R-005, R-006, R-007, R-012, R-015",Variant Tab=Add Audio Recordings · View=See All,new,
+TC-004,Pin in every tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The Add Audio panel's 「Uploads」 tab has at least 4 items and none is pinned","1. Open the Add Audio panel from the editor's left sidebar
+2. Open the 「Uploads」 tab
+3. Click 「See All」
+4. Hover over the fourth card
+5. Click the card's pin
+6. Move the mouse off the grid
+7. Hover over the card and click its pin again
+8. Move the mouse off the grid","Step 4: a pin shows on the hovered card and no heart shows on any card
+Step 5: the card shows the pinned pin and moves to the first place of the grid
+Step 6: the card still shows the pinned pin
+Step 7: the card shows the unpinned pin and goes back to the fourth place
+Step 8: no pin shows on the card",P1,"R-001, R-003, R-004, R-005, R-006, R-007, R-012, R-015",Variant Tab=Add Audio Uploads · View=See All,new,
+TC-005,Pin in every tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. No 「Intro」 item is pinned","1. Open the Music panel from the editor's left sidebar
+2. Open the 「Intro」 tab
+3. Hover over the third item
+4. Click the item's pin
+5. Move the mouse off the list
+6. Hover over the item and click its pin again
+7. Move the mouse off the list","Step 3: a pin shows on the hovered item and no heart shows on any item
+Step 4: the item shows the pinned pin and moves to the first place in the list
+Step 5: the item still shows the pinned pin
+Step 6: the item shows the unpinned pin and goes back to the third place
+Step 7: no pin shows on the item",P1,"R-001, R-003, R-004, R-005, R-006, R-007, R-012, R-015",Variant Tab=Music Intro · View=compact (built-in tab: its heart is replaced; KC#39e276ac2a14),new,
+TC-006,Pin in every tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. No 「Outro」 item is pinned","1. Open the Music panel from the editor's left sidebar
+2. Open the 「Outro」 tab
+3. Hover over the third item
+4. Click the item's pin
+5. Move the mouse off the list
+6. Hover over the item and click its pin again
+7. Move the mouse off the list","Step 3: a pin shows on the hovered item and no heart shows on any item
+Step 4: the item shows the pinned pin and moves to the first place in the list
+Step 5: the item still shows the pinned pin
+Step 6: the item shows the unpinned pin and goes back to the third place
+Step 7: no pin shows on the item",P1,"R-001, R-003, R-004, R-005, R-006, R-007, R-012, R-015",Variant Tab=Music Outro · View=compact,new,
+TC-007,Pin in every tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. No 「Sound Effect」 item is pinned","1. Open the Music panel from the editor's left sidebar
+2. Open the 「Sound Effect」 tab
+3. Hover over the third item
+4. Click the item's pin
+5. Move the mouse off the list
+6. Hover over the item and click its pin again
+7. Move the mouse off the list","Step 3: a pin shows on the hovered item and no heart shows on any item
+Step 4: the item shows the pinned pin and moves to the first place in the list
+Step 5: the item still shows the pinned pin
+Step 6: the item shows the unpinned pin and goes back to the third place
+Step 7: no pin shows on the item",P1,"R-001, R-003, R-004, R-005, R-006, R-007, R-012, R-015",Variant Tab=Music Sound Effect · View=compact,new,
+TC-008,Pin in every tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The Music panel's 「Uploads」 tab has at least 3 music files imported with 「Import Music」 and none is pinned","1. Open the Music panel from the editor's left sidebar
+2. Open the 「Uploads」 tab
+3. Hover over the third item
+4. Click the item's pin
+5. Move the mouse off the list
+6. Hover over the item and click its pin again
+7. Move the mouse off the list","Step 3: a pin shows on the hovered item and no heart shows on any item
+Step 4: the item shows the pinned pin and moves to the first place in the list
+Step 5: the item still shows the pinned pin
+Step 6: the item shows the unpinned pin and goes back to the third place
+Step 7: no pin shows on the item",P1,"R-001, R-003, R-004, R-005, R-006, R-007, R-012, R-015",Variant Tab=Music Uploads · View=compact,new,
+TC-009,Pin in every tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. No 「Intro」 item is pinned","1. Open the Music panel from the editor's left sidebar
+2. Open the 「Intro」 tab
+3. Click 「See All」
+4. Hover over the fourth card
+5. Click the card's pin
+6. Move the mouse off the grid
+7. Hover over the card and click its pin again
+8. Move the mouse off the grid","Step 4: a pin shows on the hovered card and no heart shows on any card
+Step 5: the card shows the pinned pin and moves to the first place of the grid
+Step 6: the card still shows the pinned pin
+Step 7: the card shows the unpinned pin and goes back to the fourth place
+Step 8: no pin shows on the card",P1,"R-001, R-003, R-004, R-005, R-006, R-007, R-012, R-015",Variant Tab=Music Intro · View=See All,new,
+TC-010,Pin in every tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. No 「Outro」 item is pinned","1. Open the Music panel from the editor's left sidebar
+2. Open the 「Outro」 tab
+3. Click 「See All」
+4. Hover over the fourth card
+5. Click the card's pin
+6. Move the mouse off the grid
+7. Hover over the card and click its pin again
+8. Move the mouse off the grid","Step 4: a pin shows on the hovered card and no heart shows on any card
+Step 5: the card shows the pinned pin and moves to the first place of the grid
+Step 6: the card still shows the pinned pin
+Step 7: the card shows the unpinned pin and goes back to the fourth place
+Step 8: no pin shows on the card",P1,"R-001, R-003, R-004, R-005, R-006, R-007, R-012, R-015",Variant Tab=Music Outro · View=See All,new,
+TC-011,Pin in every tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. No 「Sound Effect」 item is pinned","1. Open the Music panel from the editor's left sidebar
+2. Open the 「Sound Effect」 tab
+3. Click 「See All」
+4. Hover over the fourth card
+5. Click the card's pin
+6. Move the mouse off the grid
+7. Hover over the card and click its pin again
+8. Move the mouse off the grid","Step 4: a pin shows on the hovered card and no heart shows on any card
+Step 5: the card shows the pinned pin and moves to the first place of the grid
+Step 6: the card still shows the pinned pin
+Step 7: the card shows the unpinned pin and goes back to the fourth place
+Step 8: no pin shows on the card",P1,"R-001, R-003, R-004, R-005, R-006, R-007, R-012, R-015",Variant Tab=Music Sound Effect · View=See All,new,
+TC-012,Pin in every tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The Music panel's 「Uploads」 tab has at least 4 music files imported with 「Import Music」 and none is pinned","1. Open the Music panel from the editor's left sidebar
+2. Open the 「Uploads」 tab
+3. Click 「See All」
+4. Hover over the fourth card
+5. Click the card's pin
+6. Move the mouse off the grid
+7. Hover over the card and click its pin again
+8. Move the mouse off the grid","Step 4: a pin shows on the hovered card and no heart shows on any card
+Step 5: the card shows the pinned pin and moves to the first place of the grid
+Step 6: the card still shows the pinned pin
+Step 7: the card shows the unpinned pin and goes back to the fourth place
+Step 8: no pin shows on the card",P1,"R-001, R-003, R-004, R-005, R-006, R-007, R-012, R-015",Variant Tab=Music Uploads · View=See All,new,
+TC-013,Pin look and layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Launcher › Uploads page with its Audio tab is on the same build
+3. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+4. A Podcast Studio project with at least one audio clip is open in the editor
+5. One recording is pinned and at least one is not","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Hover over an unpinned recording
+3. In a second browser tab, open Launcher › Uploads › Audio
+4. Hover over an unpinned recording card","The unpinned pin of step 2 is the same icon as the unpinned pin of step 4
+The pinned recording shows the same pinned icon in both tabs",P3,"R-002",Needs the Launcher Uploads revamp (launcher-uploads-ui-revamp.md) on the same build,new,
+TC-014,Pin look and layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The 「Recordings」 tab has at least 3 items and none is pinned","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Hover over the second item
+3. Click the item's pin
+4. Click 「See All」
+5. Hover over an unpinned card","Steps 2 and 5: the pin sits at the item's far right, to the right of ＋ (Q-1 assumption)
+Steps 3–4: the pinned pin looks different from the unpinned pin of steps 2 and 5
+Any difference from the Design frame of the spec's Figma link is recorded as Fail (question) for Q-1",P3,"R-008, R-004","Q-1: the spec leaves the pin's position and style to the UI designer; compare the screenshots with the Design frame (Figma not read for this draft)",new,
+TC-015,Pin look and layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. In the 「Recordings」 tab one recording is pinned and at least one is not","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Click 「See All」
+3. Hover over the pinned card
+4. Hover over an unpinned card","Steps 3–4: the trash shows outside the card, on its right",P3,"R-009",Trash only shows for the user's own items in See All (code-derived page; context only),new,
+TC-016,Pin look and layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. In the 「Recordings」 tab one recording is pinned and at least one is not","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Hold the mouse on the pin of an unpinned recording for 3 seconds
+3. Hold the mouse on the pin of the pinned recording for 3 seconds","Steps 2–3: no tooltip or text shows next to the pin",P3,"R-010",,new,
+TC-017,Pin look and layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The 「Recordings」 tab has at least 4 items and exactly 2 are pinned","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Look at the list from its first item to the first unpinned item","The two pinned items are the first two items
+No divider line shows between the pinned items and the others
+No 「Pinned」 text shows in the list",P2,"R-017, R-012",,new,
+TC-018,Pin look and layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The Add Audio panel's 「Uploads」 tab has at least 4 items and exactly 1 is pinned","1. Open the Add Audio panel and its 「Uploads」 tab
+2. Click 「See All」","The pinned item is the first card of the first grid row
+The other cards of that row are unpinned items
+No divider line shows between the pinned card and the others
+No 「Pinned」 text shows in the grid",P2,"R-018, R-017, R-012",,new,
+TC-019,Pin look and layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor","1. Open the Add Audio panel
+2. Open each of its tabs in the compact panel and in 「See All」
+3. Open the Music panel
+4. Open each of its tabs in the compact panel and in 「See All」","Steps 2 and 4: no 「My Favorites」 text shows in either panel",P3,"R-011",,new,
+TC-020,Order,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The Add Audio panel's 「Uploads」 tab has at least 5 items and none is pinned
+5. The order of the tab's items is written down","1. Open the Add Audio panel and its 「Uploads」 tab
+2. Pin the third item (A)
+3. Pin the fifth item in the original order (B)
+4. Pin the last item (C)","Step 4: the list starts with C, B and A in that order
+Step 4: the unpinned items follow in the order they had before step 2",P2,"R-014, R-012",,new,
+TC-021,Order,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. TC-020 has just run: C, B and A are pinned and the original order is written down","1. Open the Add Audio panel and its 「Uploads」 tab
+2. Unpin B","B goes back to the place it had among the unpinned items before it was pinned
+C and A stay first, C before A",P2,"R-015, R-012",,new,
+TC-022,Order,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. A search word matches at least three 「Intro」 items
+5. One of them (X) is not the first match in the list order and X is pinned","1. Open the Music panel and its 「Intro」 tab
+2. Type the search word in the search box","X is the first search result and shows the pinned pin
+The other matches follow it",P2,"R-013",Variant View=compact,new,
+TC-023,Order,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. A search word matches at least three recordings
+5. One of them (Y) is not the first match in the list order and Y is pinned","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Click 「See All」
+3. Type the search word in the search box","Y is the first card of the search results and shows the pinned pin
+The other matches follow it",P2,"R-013",Variant View=See All,new,
+TC-024,Order,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. No 「Intro」 item is pinned","1. Open the Music panel and its 「Intro」 tab
+2. Pin every item of the tab, from the first to the last","Every item shows the pinned pin
+No message or limit stops a pin
+The item pinned last is first in the list",P3,"R-016, R-014",Unpin every item after the row (reset for later rows),new,
+TC-025,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. A music file M was imported with the Music panel's 「Import Music」 and is not pinned","1. Open the Add Audio panel and its 「Uploads」 tab
+2. Pin M
+3. Open the Music panel and its 「Uploads」 tab","Step 3: M shows the pinned pin and is first in the list",P1,"R-019",,new,
+TC-026,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. TC-025 has just run: M is pinned","1. Open the Music panel and its 「Uploads」 tab
+2. Unpin M
+3. Open the Add Audio panel and its 「Uploads」 tab","Step 3: M shows no pin with the mouse away and is back in its earlier place",P1,"R-019, R-015",,new,
+TC-027,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. A music file not yet in the account is on the computer","1. Open the Music panel
+2. Click 「Import Music」 and choose the music file
+3. Open the Add Audio panel and its 「Uploads」 tab","Step 3: the imported music file is listed in the Add Audio panel's 「Uploads」 tab",P2,"R-019",,new,
+TC-028,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The 「Recordings」 tab has at least 4 items and none is pinned","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Click 「See All」
+3. Pin the fourth card
+4. Close See All
+5. Unpin the item in the compact panel
+6. Click 「See All」","Step 4: the compact list shows the item with the pinned pin, first in the list
+Step 6: the card shows no pin with the mouse away and is back in the fourth place",P2,"R-024, R-015",,new,
+TC-029,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The 「Recordings」 tab has at least 3 items and none is pinned","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Pin the third item
+3. Close the panel
+4. Open the panel and its 「Recordings」 tab again
+5. Reload the page
+6. Open the panel and its 「Recordings」 tab","Step 4: the item shows the pinned pin and is first in the list
+Step 6: the item shows the pinned pin and is first in the list",P1,"R-024, R-012",,new,
+TC-030,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. Two Podcast Studio projects with at least one audio clip each exist
+4. One recording R was pinned in the first project","1. Open the second project in the editor
+2. Open the Add Audio panel and its 「Recordings」 tab","R shows the pinned pin and is first in the list",P2,"R-024",,new,
+TC-031,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Launcher › Uploads page with its Audio tab is on the same build
+3. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+4. A Podcast Studio project with at least one audio clip is open in the editor
+5. A recording R is not pinned","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Pin R
+3. Open Launcher › Uploads › Audio
+4. Select the 「Recordings」 tag","Step 4: R shows as pinned",P1,"R-022",Launcher's own pinned layout (divider line) belongs to the Launcher Uploads table,new,
+TC-032,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Launcher › Uploads page with its Audio tab is on the same build
+3. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+4. A Podcast Studio project with at least one audio clip is open in the editor
+5. An uploaded audio file U is not pinned","1. Open the Add Audio panel and its 「Uploads」 tab
+2. Pin U
+3. Open Launcher › Uploads › Audio
+4. Select the 「Uploads」 tag","Step 4: U shows as pinned",P1,"R-022",,new,
+TC-033,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Launcher › Uploads page with its Audio tab is on the same build
+3. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+4. A Podcast Studio project with at least one audio clip is open in the editor
+5. TC-031 has just run: R is pinned","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Unpin R
+3. Open Launcher › Uploads › Audio
+4. Select the 「Recordings」 tag","Step 4: R shows as not pinned",P1,"R-022",,new,
+TC-034,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Launcher › Uploads page with its Audio tab is on the same build
+3. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+4. A recording R2 is not pinned
+5. A Podcast Studio project with at least one audio clip exists","1. Open Launcher › Uploads › Audio
+2. Select the 「Recordings」 tag
+3. Hover over R2 and click its pin
+4. Open the Podcast Studio project
+5. Open the Add Audio panel and its 「Recordings」 tab","Step 5: R2 shows the pinned pin and is first in the list",P1,"R-023, R-014",,new,
+TC-035,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Launcher › Uploads page with its Audio tab is on the same build
+3. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+4. TC-034 has just run: R2 is pinned
+5. A Podcast Studio project with at least one audio clip exists","1. Open Launcher › Uploads › Audio
+2. Select the 「Recordings」 tag
+3. Click the pin of R2
+4. Open the Podcast Studio project
+5. Open the Add Audio panel and its 「Recordings」 tab","Step 5: R2 shows no pin with the mouse away and is back in its earlier place",P1,"R-023, R-015",,new,
+TC-036,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Launcher › Uploads page with its Audio tab is on the same build
+3. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+4. A Podcast Studio project with at least one audio clip is open in the editor in browser tab 1
+5. A recording R3 is not pinned","1. In tab 1, open the Add Audio panel and its 「Recordings」 tab and leave it open
+2. In browser tab 2, open Launcher › Uploads › Audio
+3. Select the 「Recordings」 tag
+4. Pin R3
+5. Return to tab 1 without touching the panel
+6. Close the panel
+7. Open the panel and its 「Recordings」 tab again","Step 5: record whether the open panel already shows R3 pinned and first (Q-3)
+Step 7: R3 shows the pinned pin and is first in the list",P3,"R-023","Q-3: the spec does not say when the other side updates; step 5 is recorded, not judged",new,
+TC-037,Shared pins and sync,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Launcher › Uploads page with its Audio tab is on the same build
+3. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+4. One 「Intro」, one 「Outro」 and one 「Sound Effect」 item are pinned in Podcast Studio and their names are written down","1. Open Launcher › Uploads › Audio
+2. Select the 「All」 tag
+3. Select the 「Uploads」 tag
+4. Select the 「Recordings」 tag","Steps 2–4: none of the three pinned built-in items shows",P2,"R-020",,new,
+TC-038,Existing favorites,"1. The test site runs a build with this feature (confirmed by QA)
+2. Before that build was deployed, on the earlier demo build, the test account hearted two items in 「Recordings」 (first R-a, then R-b) and one item in each of the Add Audio panel's 「Uploads」 and the Music panel's 「Intro」, 「Outro」, 「Sound Effect」 and 「Uploads」 tabs
+3. The names and the order of those items were written down before the build changed
+4. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+5. A Podcast Studio project with at least one audio clip is open in the editor","1. Open the Add Audio panel
+2. Open its 「Recordings」 tab
+3. Open its 「Uploads」 tab
+4. Open the Music panel
+5. Open its 「Intro」, 「Outro」, 「Sound Effect」 and 「Uploads」 tabs one by one","Steps 2–5: every item hearted before the build shows the pinned pin with the mouse away
+Steps 3–5: the hearted item is first in its tab
+Step 2: R-a and R-b are the first two items
+Step 2: record which of R-a and R-b comes first (Q-4)",P1,"R-025, R-012, R-014","Fixture: prepare the hearts on the current demo build before the feature build is deployed. One-way state: run this row before any row that pins or unpins these items. Q-4: the order of migrated pins is recorded, not judged",new,
+TC-039,Existing favorites,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Launcher › Uploads page with its Audio tab is on the same build
+3. TC-038's fixture: the recording and the upload hearted before the build are still unchanged
+4. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account","1. Open Launcher › Uploads › Audio
+2. Select the 「Recordings」 tag
+3. Select the 「Uploads」 tag","Step 2: the recordings hearted before the build show as pinned
+Step 3: the upload hearted before the build shows as pinned",P2,"R-025, R-022",,new,
+TC-040,Other actions on a pinned item,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. One 「Intro」 item is pinned","1. Open the Music panel and its 「Intro」 tab
+2. Click the play button of the pinned item","The pinned item plays its preview as before this build
+The item keeps the pinned pin and stays first",P2,"R-026",,new,
+TC-041,Other actions on a pinned item,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. One recording is pinned
+5. No clip is selected on the timeline","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Click ＋ on the pinned recording","The recording is added to the project as before this build
+The item keeps the pinned pin and stays first",P2,"R-026",,new,
+TC-042,Other actions on a pinned item,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. One recording is pinned","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Click 「See All」
+3. Click the pinned recording's name
+4. Type a new name and press Enter","The recording shows the new name
+The card keeps the pinned pin and stays first",P2,"R-026",Rename is in See All on the user's own items (code-derived page; context only),new,
+TC-043,Other actions on a pinned item,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. An uploaded audio file not used in any project is pinned","1. Open the Add Audio panel and its 「Uploads」 tab
+2. Click 「See All」
+3. Click the trash of the pinned file
+4. Confirm every delete dialog","Step 3: the same delete confirmations show as before this build
+Step 4: the file no longer shows in the grid",P2,"R-026",Uses a disposable upload,new,
+TC-044,Other actions on a pinned item,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. One recording is pinned
+4. A new blank Podcast Studio project shows its welcome screen","1. Click 「Add Audio」 on the welcome screen
+2. Open the 「Recordings」 tab
+3. Drag the pinned recording onto the project","The recording is added to the project as dragging did before this build",P3,"R-026",Drag works only while the project has no clip (code-derived page; context only),new,
+TC-045,Welcome screen entry,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. One recording and one uploaded audio file are pinned and other items are not
+4. A new blank Podcast Studio project shows its welcome screen","1. Click 「Add Audio」 on the welcome screen
+2. Open the 「Recordings」 tab
+3. Hover over an unpinned recording
+4. Open the 「Uploads」 tab","Step 2: the pinned recording shows the pinned pin and is first in the list
+Step 3: a pin shows on the hovered item and no heart shows on any item
+Step 4: the pinned upload shows the pinned pin and is first in the list",P2,"R-021, R-001, R-003, R-004, R-012",Entry UI pass (pass 12): Variant Entry=welcome screen,new,
+TC-046,Welcome screen entry,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. The 「Recordings」 tab has at least 3 items and none is pinned
+4. A new blank Podcast Studio project shows its welcome screen","1. Click 「Add Audio」 on the welcome screen
+2. Open the 「Recordings」 tab
+3. Pin the third item
+4. Close the panel
+5. Click 「Add Audio」 again and open 「Recordings」
+6. Click 「See All」
+7. Click the pinned card's pin","Step 3: the item shows the pinned pin and is first in the list
+Step 5: the item still shows the pinned pin and is first
+Step 7: the card shows the unpinned pin and goes back to the third place",P2,"R-021, R-005, R-006, R-015",Entry UI pass (pass 12): Variant Entry=welcome screen,new,
+TC-047,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. The 「Recordings」 tab has at least 3 items and none is pinned
+5. Chrome DevTools is open on its Network panel","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Set the DevTools network to 「Offline」
+3. Click the pin of the third item
+4. Set the DevTools network to 「No throttling」
+5. Reload the page
+6. Open the Add Audio panel and its 「Recordings」 tab","Step 3: no error message and no failure state shows
+Step 3: record whether the item shows the pinned or the unpinned pin (Q-2)
+Step 6: the item is not pinned and is in the third place",P2,"R-027","Q-2: the look right after the failed click is recorded, not judged. Variant Tab kind=own files",new,
+TC-048,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. One recording is pinned
+5. Chrome DevTools is open on its Network panel","1. Open the Add Audio panel and its 「Recordings」 tab
+2. Set the DevTools network to 「Offline」
+3. Click the pin of the pinned recording
+4. Set the DevTools network to 「No throttling」
+5. Reload the page
+6. Open the Add Audio panel and its 「Recordings」 tab","Step 3: no error message and no failure state shows
+Step 3: record whether the item shows the pinned or the unpinned pin (Q-2)
+Step 6: the recording is still pinned and first in the list",P2,"R-027","Q-2: the look right after the failed click is recorded, not judged. Variant Tab kind=own files",new,
+TC-049,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in at https://demo.myedit.online in desktop Chrome (1440 × 900) with the test account
+3. A Podcast Studio project with at least one audio clip is open in the editor
+4. No 「Intro」 item is pinned
+5. Chrome DevTools is open on its Network panel","1. Open the Music panel and its 「Intro」 tab
+2. Set the DevTools network to 「Offline」
+3. Click the pin of the third item
+4. Set the DevTools network to 「No throttling」
+5. Reload the page
+6. Open the Music panel and its 「Intro」 tab","Step 3: no error message and no failure state shows
+Step 3: record whether the item shows the pinned or the unpinned pin (Q-2)
+Step 6: the item is not pinned and is in the third place",P2,"R-027","Q-2: the look right after the failed click is recorded, not judged. Variant Tab kind=built-in (built-in tabs keep favorites in another store, Knowledge Center code-derived page)",new,

@@ -1,0 +1,238 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Header menus,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. A Podcast Studio project with at least two audio clips is open, reached from the Podcast Studio intro page (/en/audio-editor/podcast-studio) › 「Recently Used」",Look at the top menus in the header,"The header shows three top menus reading 「Image」, 「Video」 and 「Audio」
+「Image Tools」, 「Video Tools」 and 「Audio Tools」 are not shown anywhere in the header",P1,"R-001, R-019",PM-only: no Design frame read yet (Figma not read in this run).,new,New table
+TC-002,Header menus,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. Tab 1: the Podcast Studio project of TC-001 is open
+4. Tab 2: a Photo Editor project is open
+5. Tab 3: a Video Editor project is open","1. Take a screenshot of the header in each of the three tabs
+2. Compare the top menus of the three headers","The three headers show the same menu names in the same order
+The menus sit in the same place in all three headers (same position after the logo, same spacing)",P2,"R-002, R-014","Q-1: exact look comes from the Photo Editor / Video Editor headers, Figma not read. PM-only: no Design frame read yet.",new,New table
+TC-003,Header menus,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open
+4. The baseline menu lists of the old Podcast Studio header are at hand (requirements.md › Baseline)","1. Open the 「Image」 menu the way the baseline 「Image Tools」 menu opened (hover or click)
+2. Read every item in the menu","Step 1: the 「Image」 menu opens
+Step 2: it lists the same items, in the same order, as the baseline 「Image Tools」 menu
+Step 2: any difference from Photo Editor's 「Image」 menu is recorded for Q-5 (not judged)",P2,R-003,Q-5 (which item list the menus keep).,new,New table
+TC-004,Header menus,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open
+4. The baseline menu lists of the old Podcast Studio header are at hand (requirements.md › Baseline)","1. Open the 「Video」 menu the way the baseline 「Video Tools」 menu opened (hover or click)
+2. Read every item in the menu","Step 1: the 「Video」 menu opens
+Step 2: it lists the same items, in the same order, as the baseline 「Video Tools」 menu
+Step 2: any difference from Video Editor's 「Video」 menu is recorded for Q-5 (not judged)",P2,R-003,Q-5 (which item list the menus keep).,new,New table
+TC-005,Header menus,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open
+4. The baseline menu lists of the old Podcast Studio header are at hand (requirements.md › Baseline)","1. Open the 「Audio」 menu the way the baseline 「Audio Tools」 menu opened (hover or click)
+2. Read every item in the menu","Step 1: the 「Audio」 menu opens
+Step 2: it lists the same items, in the same order, as the baseline 「Audio Tools」 menu
+Step 2: any difference from the Photo Editor header's 「Audio」 menu is recorded for Q-5 (not judged)",P2,R-003,Q-5 (which item list the menus keep).,new,New table
+TC-006,Header menus,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open and shows its saved state
+4. The baseline of what the first item of each old menu opened is at hand (requirements.md › Baseline)","1. Open the 「Image」 menu
+2. Click its first item
+3. Reopen the project from the Podcast Studio intro page › 「Recently Used」
+4. Open the 「Video」 menu
+5. Click its first item
+6. Reopen the project from the Podcast Studio intro page › 「Recently Used」
+7. Open the 「Audio」 menu
+8. Click its first item","Step 2: the same tool opens as the first item of the baseline 「Image Tools」 menu
+Step 5: the same tool opens as the first item of the baseline 「Video Tools」 menu
+Step 8: the same tool opens as the first item of the baseline 「Audio Tools」 menu
+Steps 2, 5, 8: leaving the editor shows the same dialog as the baseline, or none when the baseline showed none",P2,R-003,Leaving the editor is not changed by this spec (Domain rules: KP-025 – KP-027 n/a).,new,New table
+TC-007,Header menus,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open","1. Open the 「Image」 menu
+2. Open the 「Video」 menu
+3. With 「Video」 open, click 「Audio」
+4. Click an empty part of the editor below the header","Step 1: the 「Image」 menu opens beside its name without covering it, and every item is visible or can be scrolled to
+Step 2: 「Image」 closes and only 「Video」 is open
+Step 3: 「Audio」 responds to the first click (the open menu does not block it) and only 「Audio」 is open
+Step 4: no menu stays open",P3,R-015,KB: KP-047 / KP-051 / KP-058.,new,New table
+TC-008,Header menus,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 has just been opened, with no edit in this visit","1. Hover over 「Image」
+2. Hover over 「Video」
+3. Hover over 「Audio」
+4. Hover over Undo
+5. Hover over Redo
+6. Press Tab repeatedly to move the focus through the header items","Steps 1–5: each item shows visible hover feedback
+Steps 4–5: a button that is disabled at this point still reads as disabled while hovered
+Step 6: the focused item shows a visible focus mark",P3,R-017,KB: KP-056.,new,New table
+TC-009,File name and save status,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open",Look at the header and at the area just below it,"The project's file name is inside the header, to the right of the 「Audio」 menu
+The save status is beside the file name, inside the header
+Neither the file name nor the save status is shown below the header",P1,"R-004, R-005, R-019",PM-only: no Design frame read yet (Figma not read in this run).,new,New table
+TC-010,File name and save status,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. Tab 1: the Podcast Studio project of TC-001 is open
+4. Tab 2: a Photo Editor project is open","1. Wait until both tabs show their saved state
+2. Hover over the save status in each tab
+3. Compare the two headers","Podcast Studio shows its saved state in the same form as Photo Editor (icon, text, tooltip on hover)
+The save status sits in the same place relative to the file name as in Photo Editor
+The file name sits in the same place relative to the menus as in Photo Editor",P2,"R-004, R-006, R-014","Q-1, Q-7. Photo Editor is the reference the spec names (「呈現方式比照 Photo Editor」).",new,New table
+TC-011,File name and save status,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open","1. Click the file name in the header
+2. Select the whole name
+3. Type 「Header Test 01」
+4. Press Enter
+5. Reload the page
+6. Open My Projects › Audio","Step 4: the header shows 「Header Test 01」 in the file name's place and the text field closes
+Step 5: the header still shows 「Header Test 01」
+Step 6: the project's card shows 「Header Test 01」",P1,R-007,Renaming is existing behaviour the spec keeps (the name only moves). 「Header Test 01」 is test data.,new,New table
+TC-012,File name and save status,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open and shows its saved state
+4. Tab 2: a Photo Editor project is open, to compare save states","1. Move one clip on the timeline
+2. Watch the save status beside the file name until it settles","Step 2: the status beside the file name shows a saving state, then the saved state, inside the header
+Step 2: each state has the same form as Photo Editor's save status for that state
+Step 2: no save status appears below the header",P1,"R-005, R-006",Q-7 (which save states the header shows).,new,New table
+TC-013,File name and save status,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open and shows its saved state
+4. Photo Editor's offline save state has been recorded the same way, for comparison","1. Open DevTools › Network and set it to Offline
+2. Move one clip on the timeline
+3. Set the network back to No throttling
+4. Wait 30 seconds","Step 2: the status beside the file name shows a not-saved or offline state, in the same form as Photo Editor's for that state
+Step 4: the status beside the file name returns to the saved state
+Steps 2–4: no save status appears below the header",P3,R-006,Q-7. The 30 s wait is test setup only. The offline state is named on a code-derived Knowledge Center page (not a spec).,new,New table
+TC-014,File name and save status,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with an account whose cloud storage is already full (record plan and used / total storage; never fill an account to make this state, KP-067)
+3. A Podcast Studio project of that account is open","1. Move one clip on the timeline
+2. Watch the save status beside the file name until it settles","Step 2: the status beside the file name shows the storage-full state, in the same form as Photo Editor's for that state
+Step 2: no save status appears below the header",P3,R-006,Q-7. Parked: needs a storage-full account (phases.json). Blocked as test-data without it.,new,New table
+TC-015,File name and save status,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open","1. Click the file name in the header
+2. Select the whole name
+3. Type 「Podcast header layout check long file name 2026」
+4. Press Enter
+5. Hover over the file name","Step 4: the name stays inside its place in the header and does not overlap the menus, the save status or Undo / Redo
+Step 4: the header stays on one line and keeps its height
+Steps 4–5: how the name is shortened and what the hover shows are recorded for Q-4",P3,R-020,"Q-4. A code-derived Knowledge Center page says the name shows at most 20 characters (not a spec). Rename back afterwards (TC-011 name).",new,New table
+TC-016,Undo / Redo,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. Tab 1: the Podcast Studio project of TC-001 is open
+4. Tab 2: a Photo Editor project is open","1. Look at the left and right sides of the Podcast Studio header
+2. Compare with the Photo Editor header","Step 1: Undo and Redo are on the left side of the header
+Step 1: Undo and Redo are not on the right side of the header
+Step 2: Undo and Redo sit in the same place relative to the menus and the file name as in Photo Editor",P1,"R-008, R-014, R-019",Q-1 (exact place follows Photo Editor). PM-only: no Design frame read yet.,new,New table
+TC-017,Undo / Redo,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open","1. Move one clip to a new place on the timeline
+2. Click Undo in the header
+3. Click Redo in the header","Step 2: the clip goes back to where it was before step 1
+Step 3: the clip goes back to the place step 1 gave it",P1,R-009,,new,New table
+TC-018,Undo / Redo,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 has just been opened, with no edit in this visit
+4. The baseline screenshots of the old Undo / Redo for the same steps are at hand (requirements.md › Baseline)","1. Look at Undo and Redo
+2. Click Undo
+3. Click Redo
+4. Move one clip on the timeline
+5. Click Undo
+6. Click Redo","Steps 1–6: after each step, Undo and Redo each look enabled or disabled as in the baseline for the same step
+Steps 2–3: a button that looks disabled does nothing when clicked
+Steps 5–6: the enabled button acts on the clip moved in step 4",P2,"R-009, R-017",KB: KP-050. Pass 10b control states.,new,New table
+TC-019,What stays as it is,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open
+4. The baseline screenshots of the old Podcast Studio header are at hand (requirements.md › Baseline)",Look at the right side of the header,"「Get Credits」, 「Export & Share」 and the avatar are shown
+They are in the same order and place as in the baseline",P1,"R-010, R-019",,new,New table
+TC-020,What stays as it is,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open
+4. The baseline of what each right-side item opened is at hand (requirements.md › Baseline)","1. Click 「Get Credits」
+2. Return to the project
+3. Click 「Export & Share」
+4. Close what it opened
+5. Click the avatar","Step 1: the same page or panel opens as in the baseline
+Step 3: the same panel opens as in the baseline
+Step 5: the same menu opens as in the baseline",P2,R-010,No credits are bought: step 1 only opens what 「Get Credits」 shows.,new,New table
+TC-021,What stays as it is,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open",Look along the whole header for a back button,The header has no back button (as now),P2,R-012,PM 2026-11-26: the Phase 1 Podcast Back Button is not handled in this change.,new,New table
+TC-022,What stays as it is,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open
+4. The baseline screenshots of the old Podcast Studio editor are at hand (requirements.md › Baseline)",Compare the screen below the header with the baseline,"The side bar, editing panel, timeline and playback controls look and sit as in the baseline
+What remains of the bar that held the file name and Undo / Redo is recorded for Q-2",P2,R-011,Q-2.,new,New table
+TC-023,What stays as it is,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. A Podcast Studio project with a transcribed clip is open
+4. The baseline of the transcript search box is at hand (requirements.md › Baseline)","1. Find the transcript search box
+2. Search for one word of the transcript","Step 1: the transcript search box is shown
+Step 2: the search finds the word as it did in the baseline
+Step 1: where the search box sits is recorded for Q-2",P2,R-011,Q-2. The search box is named on a code-derived Knowledge Center page (not a spec).,new,New table
+TC-024,What stays as it is,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The baseline screenshots of the old Audio Merger editing screen are at hand (requirements.md › Baseline)","1. Open Audio Merger
+2. Add two audio files so its editing screen opens
+3. Compare its header and the bar below it with the baseline","Step 3: Audio Merger's header is unchanged from the baseline, its top menus included
+Step 3: the bar below the header is unchanged from the baseline
+Step 3: the top menus' names are recorded for Q-3",P1,R-013,"Q-3. PM 2026-11-26: only Podcast Studio changes, Audio Merger keeps its header.",new,New table
+TC-025,Layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio project of TC-001 is open","1. Resize the window to 1280 × 720
+2. Set the browser zoom to 150 %
+3. Set the zoom back to 100 %
+4. Resize the window back to 1440 × 900","Steps 1–2: every header item (menus, file name, save status, Undo / Redo, 「Get Credits」, 「Export & Share」, avatar) is visible and clickable, none overlapping another
+Steps 1–4: the same project stays open with the same file name and save status",P3,"R-016, R-018",KB: KP-028 / KP-052 / KP-053. The sizes are test setup.,new,New table
+TC-026,New empty project,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Podcast Studio intro page (/en/audio-editor/podcast-studio) is open
+4. The baseline screenshot of the old header on an empty project is at hand (requirements.md › Baseline)","1. Start a new project from the intro page
+2. Look at the header","Step 2: the top menus read 「Image」, 「Video」 and 「Audio」
+Step 2: the file name and save status are inside the header, to the right of the menus
+Step 2: Undo and Redo are on the left side of the header
+Step 2: 「Get Credits」, 「Export & Share」 and the avatar are on the right as in the baseline for an empty project",P2,"R-001, R-004, R-005, R-008, R-010",Variant: a new project with no clips.,new,New table
+TC-027,Entry › Launcher top menu,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The upload privacy consent has been accepted on this account
+4. The Launcher is open","1. In the Launcher's top menu, click Podcast Studio
+2. Open the 「Image」 menu
+3. Open the 「Video」 menu
+4. Open the 「Audio」 menu
+5. Click the file name
+6. Type 「Entry Launcher」
+7. Press Enter","Step 1: the Podcast Studio editor opens with the menus 「Image」, 「Video」 and 「Audio」, the file name and save status to their right, Undo and Redo on the left, and 「Get Credits」, 「Export & Share」 and the avatar on the right
+Steps 2–4: each menu opens and lists the same items as TC-003 – TC-005
+Step 7: the header shows 「Entry Launcher」",P2,R-019,"UI pass (pass 12), checklist: TC-001, TC-003 – TC-005, TC-009, TC-011, TC-016, TC-019. The Launcher link straight to /en/audio-editor/podcast-studio/edit is planned with v5.12 (KC); if the build opens the intro page instead, record it and open a new project from there.",new,New table
+TC-028,Entry › My Projects,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. My Projects › Audio lists at least one Podcast Studio project with clips","1. Open the Podcast Studio project card
+2. Open the 「Image」 menu
+3. Open the 「Video」 menu
+4. Open the 「Audio」 menu
+5. Move one clip on the timeline
+6. Click Undo
+7. Click Redo","Step 1: the editor opens the project with the menus 「Image」, 「Video」 and 「Audio」, the file name and save status to their right, Undo and Redo on the left, and 「Get Credits」, 「Export & Share」 and the avatar on the right
+Steps 2–4: each menu opens and lists the same items as TC-003 – TC-005
+Step 6: the clip goes back
+Step 7: the clip moves again",P2,R-019,"UI pass (pass 12), checklist: TC-001, TC-003 – TC-005, TC-009, TC-016, TC-017, TC-019.",new,New table
+TC-029,Entry › Audio Editor,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Launcher is open","1. Open Audio Editor
+2. Start a project with one audio file so the Podcast Studio editor opens
+3. Open the 「Audio」 menu","Step 2: the editor shows the menus 「Image」, 「Video」 and 「Audio」, the file name and save status to their right, Undo and Redo on the left, and 「Get Credits」, 「Export & Share」 and the avatar on the right
+Step 3: the menu lists the same items as TC-005",P2,R-019,"UI pass (pass 12). KC (PM 2026-12-02, another Podcast Studio spec): Audio Editor projects open the same Podcast Studio editor.",new,New table
+TC-030,Entry › Online Voice Recorder,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online, signed in with the default test account
+3. The Launcher is open
+4. Chrome may use the microphone (a recording is not needed)","1. Open Online Voice Recorder
+2. Start a project so the Podcast Studio editor opens
+3. Open the 「Audio」 menu","Step 2: the editor shows the menus 「Image」, 「Video」 and 「Audio」, the file name and save status to their right, Undo and Redo on the left, and 「Get Credits」, 「Export & Share」 and the avatar on the right
+Step 3: the menu lists the same items as TC-005",P2,R-019,"UI pass (pass 12). KC (PM 2026-12-02, another Podcast Studio spec): Online Voice Recorder projects open the same Podcast Studio editor.",new,New table
+TC-031,Entry › Shared project link,"1. The test site runs a build with this feature (confirmed by QA)
+2. Desktop Chrome at 1440 × 900 on https://demo.myedit.online
+3. The default test account copied the share link of the TC-001 project from 「Export & Share」
+4. A second test account is signed in in its own Chrome profile (web-account.ts)","1. In the second account's profile, open the share link
+2. Look at the header","Step 2: the header shows the menus 「Image」, 「Video」 and 「Audio」 and the file name inside the header, as in TC-001 and TC-009
+Step 2: what the header shows (file name, save status, Undo / Redo) is recorded for Q-6",P3,R-021,Q-6. Parked: needs a second test account (phases.json).,new,New table

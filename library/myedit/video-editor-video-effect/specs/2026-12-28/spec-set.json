@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/video-editor-video-effect",
+  "folder": "2026-12-28",
+  "received_at": "2026-12-28T12:27:05.023Z",
+  "spec_set_sha256": "18489ff5ed407d5a11456c386ad1828a351dd22475b011632c1e7dd455628e73",
+  "files": [
+    {
+      "name": "kc-video-editor-video-effect-20261228-db44699.md",
+      "sha256": "8d960df232bdc756b9ef365773f7efc21fcd0344f5e207d5c95cf1cc40ffe15f",
+      "bytes": 15438
+    }
+  ]
+}

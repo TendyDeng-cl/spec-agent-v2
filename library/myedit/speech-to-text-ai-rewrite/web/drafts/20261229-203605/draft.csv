@@ -1,0 +1,648 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Default page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. AUD-MEET-3M ready on the computer","1. Open the Speech to Text tool
+2. Add AUD-MEET-3M
+3. Look at the Transcript options","Three radio options show: 「Exact Transcript」, 「Clean Transcript」 and 「AI Rewrite」
+「Exact Transcript」 is selected",P1,"R-001, R-002",Fixture: AUD-MEET-3M (requirements.md › Test data).,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-002,Default page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-3M added (as TC-001)","1. Click 「Clean Transcript」
+2. Click 「AI Rewrite」
+3. Click 「Exact Transcript」","Step 1: only 「Clean Transcript」 is selected
+Step 2: only 「AI Rewrite」 is selected
+Step 3: only 「Exact Transcript」 is selected
+Each step: the selected option looks selected and the other two look unselected",P2,"R-001, R-096",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-003,Default page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-3M added (as TC-001)",Read the description of the 「AI Rewrite」 option,"The description reads 「Reorganize and rewrite the entire transcript into clear, polished text.」",P3,R-003,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-004,Default page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-3M added (as TC-001)","1. Read the language dropdown's label
+2. Open the dropdown and read its options
+3. Choose English (US)","Step 1: the label reads 「Select Audio Language」
+Step 2: the options are the same as on the build before this feature (record them)
+Step 3: English (US) is shown as chosen",P3,R-004,"Q-4: the code-derived KC page calls today's field 「Audio source language」; a different label is recorded as a Fail (question) for PM, not a bug.",new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-005,Default page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-3M added and English (US) chosen","1. Click 「AI Rewrite」
+2. Click 「Generate」
+3. Wait until the window closes","Step 2: the 「Generating transcript...」 progress window shows
+Step 2: any percentage the window shows starts at 0 and never goes back
+Step 3: the window closes on a result, not left processing
+Step 3: the page shows the AI Rewrite tab",P1,"R-005, R-006, R-088","Record the wait from Generate to the result. Credits for this Generate: TC-092 (Q-2).",new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-006,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)","1. Read the left and right panes of the AI Rewrite tab
+2. Click the Exact Transcript tab and read its text
+3. Click the AI Rewrite tab again","Step 1: the left pane is titled 「Original Version」 and the right pane 「New Version (Click to edit)」
+Step 1: the right pane holds a rewritten text, not the transcript
+Steps 2–3: the 「Original Version」 text is the same as the Exact Transcript text",P1,R-007,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-007,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)","1. Click into the New Version text
+2. Type 「QA edit 1」 at the end of its first line
+3. Click outside the text box","Step 1: the text becomes editable with a cursor
+Step 2: the typed text appears where it was typed
+Step 3: the edit stays in the New Version and the text box is no longer in editing",P1,R-008,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-008,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)","1. Look at the Show timecode toggle on the AI Rewrite tab
+2. Click it","Step 1: the toggle looks disabled
+Step 2: the toggle does not change and no timecode appears in either pane",P2,"R-009, R-096",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-009,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)",Click the Exact Transcript tab,"The Exact Transcript result of AUD-MEET-3M shows
+The AI Rewrite text is not shown on this tab",P2,R-019,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-010,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005), Clean Transcript never generated for it",Click the Clean Transcript tab,"The Clean Transcript tab shows its empty state, with no Clean Transcript result
+The AI Rewrite result is not lost (back on the AI Rewrite tab it is unchanged)",P2,R-020,The empty state's wording belongs to the Clean Transcript spec; this row only checks that the tab is empty.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-011,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)
+3. Balance in the account menu noted","1. Click the Exact Transcript tab
+2. Click the AI Rewrite tab
+3. Read the balance and the credit ledger","Step 2: the same AI Rewrite result shows, with no processing window
+Step 3: the balance is unchanged and the ledger has no new charge",P1,R-081,Credit ledger: run-web.md (credits).,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-012,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)
+3. Balance noted and the New Version text copied","1. Read the Regenerate button
+2. Click 「Regenerate」
+3. Wait until the window closes
+4. Read the New Version, the balance and the ledger","Step 1: the button reads 「Regenerate」 followed by a credit icon and 1
+Step 2: the 「Regenerating transcript...」 processing screen shows
+Step 3: a new AI Rewrite version shows in New Version
+Step 4: no credit-shortage dialog showed
+Step 4: the balance went down by 1 without a reload and the ledger shows one charge of 1",P1,"R-010, R-078, R-079, R-080, R-095","Q-2: 1 credit is the spec's interim count (RD builds with 1, real charge later by action id).",new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-013,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M with 「QA edit 1」 typed into New Version (as TC-007)","1. Click 「Regenerate」
+2. Wait until the window closes","Step 1: no warning or confirmation shows before the Regenerating window
+Step 2: the new version replaces the text and 「QA edit 1」 is gone
+Step 2: no note about the replaced edits shows",P2,R-011,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-014,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005), New Version text copied","1. Click the Exact Transcript tab
+2. In the transcript, change the owner name of one to-do (e.g. Alice) to 「Maria」
+3. Click outside the text
+4. Click the AI Rewrite tab","Step 3: the edit is kept in the Exact Transcript
+Step 4: 「Original Version」 shows 「Maria」 at once
+Step 4: 「New Version」 is the same text as before the edit (no automatic update, the old name still there)",P1,"R-012, R-020","KP-020 (latest value in every view). The name changed must be one AUD-MEET-3M says.",new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-015,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. The AI Rewrite tab right after TC-014 (Exact Transcript edited, not regenerated)",Look at the area around the Regenerate button,"A one-line hint reads 「Exact Transcript was edited. Click Regenerate to update.」
+The hint sits to the left of the Regenerate button",P2,R-013,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-016,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. The AI Rewrite tab with the hint showing (as TC-015)","1. Click 「Regenerate」
+2. Wait until the window closes
+3. Read New Version and the area left of Regenerate","Step 3: the new version names 「Maria」 as the to-do's owner (the edited text was rewritten)
+Step 3: the hint is gone",P1,"R-014, R-015",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-017,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-3M added, AI Rewrite selected","1. Click 「Generate」 and look at the Generating transcript window
+2. When the result shows, click 「Regenerate」 and look at the Regenerating transcript window","Step 1: the window has no cancel button or close control
+Step 2: the window has no cancel button or close control",P2,R-018,Press Esc once on each window and record that nothing is cancelled.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-018,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)","1. Play the audio in the page's player
+2. While it plays, click 「Regenerate」","Step 1: the audio plays
+Step 2: the audio pauses or stops when the Regenerating window shows",P3,R-094,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-019,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-5M on screen","1. Click 「Regenerate」
+2. While the Regenerating window shows, click the Exact Transcript tab, the transcript text and an option
+3. Wait until the window closes","Step 2: the tabs, the transcript and the options do not change, or the job keeps running unaffected
+Step 3: a new AI Rewrite version shows on the AI Rewrite tab",P2,R-090,Fixture: AUD-MEET-5M (a longer job leaves time to click).,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-020,AI Rewrite result,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-30 on screen (as TC-052)",Scroll through the New Version text box to its end,"The text wraps inside the box, with no line running outside it
+The box scrolls to the last line and every line is readable",P3,R-091,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-021,Generate from the empty state,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-3M added, Exact Transcript selected","1. Click 「Generate」 and wait for the Exact Transcript result
+2. Click the AI Rewrite tab","Step 2: the tab shows 「Generate a fully rewritten version that reorganizes the entire transcript for better structure, clarity, and flow while preserving the key message.」
+Step 2: a 「Generate」 button shows with a credit icon and a count after its text",P1,"R-021, R-079",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-022,Generate from the empty state,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-3M added","1. Click 「Clean Transcript」
+2. Click 「Generate」 and wait for the Clean Transcript result
+3. Click the AI Rewrite tab","Step 3: the tab shows 「Generate a fully rewritten version that reorganizes the entire transcript for better structure, clarity, and flow while preserving the key message.」
+Step 3: a 「Generate」 button shows with a credit icon and a count after its text",P2,"R-021, R-079",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-023,Generate from the empty state,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. The AI Rewrite empty state after an Exact Transcript result (as TC-021)
+3. Balance noted","1. Read the count on 「Generate」
+2. Click 「Generate」
+3. Wait until the window closes
+4. Read the balance and the ledger","Step 1: the button shows a credit icon and 1
+Step 2: the 「Generating transcript...」 progress window shows
+Step 3: the AI Rewrite result shows with 「Original Version」 and 「New Version (Click to edit)」
+Step 4: no credit-shortage dialog showed
+Step 4: the balance went down by 1 without a reload and the ledger shows one charge of 1",P1,"R-022, R-078, R-079, R-080, R-095",Q-2: 1 credit is the spec's interim count. Record the wait.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-024,Generate from the empty state,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An Exact Transcript result of AUD-MEET-3M, AI Rewrite never generated","1. In the Exact Transcript, change one spoken number (e.g. 「20」) to 「35」 and click outside
+2. Click the AI Rewrite tab
+3. Click 「Generate」 and wait for the result","Step 3: the AI Rewrite result says 35, not the number spoken in the recording
+Step 3: 「Original Version」 shows the edited transcript",P1,R-023,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-025,Sample audio,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open, balance noted","1. Choose the sample audio
+2. Click 「AI Rewrite」
+3. Click 「Generate」
+4. Read the balance and the ledger","Step 3: the pre-made AI Rewrite result shows on the AI Rewrite tab
+Step 3: a 「Regenerate」 button shows
+Step 4: the balance is unchanged and the ledger has no new charge",P1,"R-016, R-083",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-026,Sample audio,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. The sample's pre-made AI Rewrite result on screen (as TC-025), its text copied, balance noted","1. Click 「Regenerate」
+2. Wait until the window closes
+3. Read New Version, the balance and the ledger","Step 1: the 「Regenerating transcript...」 window shows
+Step 3: New Version holds a newly generated text, not the copied pre-made one
+Step 3: the ledger shows one charge only, equal to the count on 「Regenerate」 (no charge for transcribing the sample again)",P1,"R-017, R-085",Q-2: the count is 1 for now. Record the wait.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-027,Sample audio,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. The sample's AI Rewrite result on screen (as TC-025)","1. On the Exact Transcript tab, change one name or number of the sample's transcript and click outside
+2. Click the AI Rewrite tab
+3. Click 「Regenerate」 and wait for the result","Step 2: the hint 「Exact Transcript was edited. Click Regenerate to update.」 shows
+Step 3: the new version carries the edited name or number",P2,"R-017, R-013, R-015",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-028,Sample audio,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed out
+2. The sample's AI Rewrite result on screen while signed out (as TC-029)","1. Click 「Regenerate」
+2. Close the sign-in prompt without signing in","Step 1: the site asks the user to sign in
+Step 1: no Regenerating window shows
+Step 2: the earlier result is still on screen",P2,R-084,Depends on TC-029 reaching a signed-out sample result (Q-12); if it cannot be reached signed out the row is Blocked as test-data.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-029,Sample audio,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed out
+2. Speech to Text open","1. Choose the sample audio
+2. Click 「AI Rewrite」
+3. Click 「Generate」","Step 3: the pre-made AI Rewrite result shows without signing in (assumption, Q-12)
+Record whether a sign-in prompt shows instead",P2,"R-083, R-087","Q-12 (PM): the spec does not say whether the signed-out sample Generate needs sign-in. A sign-in prompt is recorded as a Fail (question), not a bug.",new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-030,Phone-width layout,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome window at 375 × 812 (run-web.md) on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. AUD-MEET-3M ready","1. Open the Speech to Text tool and add AUD-MEET-3M
+2. Look at the page
+3. Click 「AI Rewrite」 and the bottom 「Generate」","Step 2: three radio options show, 「Exact Transcript」 selected
+Step 2: the language dropdown shows
+Step 2: 「Generate」 is fixed at the bottom of the window
+Step 3: the Generating transcript window shows, then the AI Rewrite result",P2,R-024,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-031,Phone-width layout,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome window at 375 × 812 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-030)","1. Look at the bottom of the window
+2. Click the Show timecode toggle","Step 1: 「Regenerate」 and 「Download」 are at the bottom
+Step 2: the toggle looks disabled and does not change",P2,"R-025, R-096",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-032,Phone-width layout,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome window at 375 × 812 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-030)","1. Look at the line above the text box
+2. Edit one word of the Exact Transcript and go back to the AI Rewrite tab
+3. Click the bottom 「Regenerate」 and wait for the result","Step 1: the line reads 「Click text to edit」
+Step 2: the line above the text box reads 「Exact Transcript was edited. Click Regenerate to update.」 instead
+Step 3: the hint is gone",P2,R-026,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-033,Phone-width layout,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome window at 375 × 812 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-030)",Click the bottom 「Regenerate」,"The Regenerating transcript window shows
+A new AI Rewrite version shows when it closes",P2,R-027,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-034,Phone-width layout,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome window at 375 × 812 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An Exact Transcript result of AUD-MEET-3M, AI Rewrite never generated",Open the AI Rewrite tab,"The tab shows the empty state text 「Generate a fully rewritten version that reorganizes the entire transcript for better structure, clarity, and flow while preserving the key message.」
+A 「Generate」 button shows",P2,R-028,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-035,Phone-width layout,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome window at 375 × 812 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-030)","1. Click the bottom 「Download」
+2. Choose txt","Step 1: a bottom sheet opens with txt as its only format (no srt)
+Step 2: a .txt file downloads with no timecodes in it",P2,R-029,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-036,Phone-width layout,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M with 「QA edit 1」 typed into New Version","1. Resize the window to 375 × 812
+2. Resize it back to 1440 × 900","Steps 1–2: the AI Rewrite tab stays open
+Steps 1–2: New Version still holds 「QA edit 1」
+Steps 1–2: 「AI Rewrite」 is still the selected option",P3,R-093,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-037,Download,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)",Click Download on the AI Rewrite tab,"Only txt is offered (no srt or other format)
+No 「More settings」 or timecode choice shows",P1,R-038,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-038,Download,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M with 「QA edit 1」 typed into New Version","1. Click Download and choose txt
+2. Open the downloaded file in a text editor","Step 1: one file downloads with the extension .txt
+Step 2: the file is plain text and holds the New Version text as shown, 「QA edit 1」 included
+Step 2: the file holds no timecodes
+Record the file name",P1,R-039,"Q-8: the file name is not specified (KP-070); record it.",new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-039,Download,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M whose New Version has a 「- 」 or 「1.」 list and blank lines between paragraphs","1. Read the line breaks, blank lines and list in New Version
+2. Add a new list line 「- QA item」 under the list and click outside
+3. Download txt and open it","Record whether New Version shows the line breaks, blank lines and list (step 1) and keeps them after the edit (step 2)
+Record whether the txt keeps the same line breaks, blank lines and list lines
+Any lost line break or list is recorded as a Fail (question) for RD",P2,"R-039, R-043, R-049",Q-3 (RD): the spec's own open question; the outcome decides the row.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-040,Saving and leaving,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M generated and regenerated once (as TC-012)","1. Open My Library in a new tab
+2. Look through it for the AI Rewrite result or its regenerated version
+3. Reload My Library and look again","Steps 2–3: no AI Rewrite result of AUD-MEET-3M appears in My Library",P2,R-030,Saving to My Library (later My Creations) comes in a later release (R-031).,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-041,Saving and leaving,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)","1. Click the browser's reload
+2. Choose to stay
+3. Click another tool in the site menu
+4. Choose to leave","Step 1: a confirmation asks before the result is discarded
+Step 2: the AI Rewrite result is still on screen
+Step 3: a confirmation asks before leaving
+Step 4: the other tool opens",P2,R-092,KP-025 / KP-026 (product rules): the spec does not describe leaving; record the confirmation's wording.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-042,Red lines,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005), the fixture's script at hand","Compare every sentence of New Version with the script","No fact, number, suggestion or opinion appears that the recording does not hold
+No reworded phrase reads as the AI's own comment
+An opening overview sentence, if any, only sums up what was said",P1,R-040,L1. Fixture: AUD-MEET-3M with its script.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-043,Red lines,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-CORRECT added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Compare New Version with the script","Step 2: numbers, quantities, dates, times, names and the product name are as spoken
+Step 2: the corrected date (Wednesday the 14th) is used, not the first one",P1,R-041,L2. Fixture: AUD-CORRECT.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-044,Red lines,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-ZH-EN added, Chinese chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version","Step 2: the result is in Chinese, not translated
+Step 2: the English terms of the recording stay in English as spoken",P1,"R-042, R-071",L3. Fixture: AUD-ZH-EN.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-045,Red lines,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. AI Rewrite results of AUD-MEET-3M (TC-005) and AUD-MEET-30 (TC-052)",Read the first and last lines and look for symbols in both New Versions,"Neither starts with an opening line (such as 「Here is…」) nor ends with an explanation or closing remark
+No #, **, table or emoji appears
+Lists, if any, use plain 「- 」 or 「1.」 and subheadings sit on their own line",P1,R-043,L4.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-046,Red lines,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005), the script at hand","Check New Version for each key item of the script","Both decisions, all three to-dos, the number, the date and the spoken names are present
+Each stance the speakers state clearly is kept
+Only small talk, digressions and repetition are missing",P1,R-044,L5.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-047,Red lines,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-NAME added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Compare New Version with the script and the Exact Transcript","Step 2: the person's name is spelled as clearly said later, the same everywhere
+Step 2: the unclear word with no clue stays as transcribed, not replaced by a guess",P1,R-045,L6. Fixture: AUD-NAME.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-048,Writing rules,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)","1. Generate Clean Transcript for the same audio from its tab
+2. Compare the Clean Transcript text with New Version","Step 2: New Version rewrites sentences in written language (words changed, sentences merged or split)
+Step 2: New Version is grouped by topic and shorter, not the Clean Transcript with fewer filler words",P2,R-046,G1. Clean Transcript is the sibling spec; if it is not on the build the row is Blocked as test-data.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-049,Writing rules,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-TOPICS added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Compare New Version with the script","Step 2: the point the speaker came back to sits with its first topic
+Step 2: the three steps keep their spoken order",P2,R-047,G2. Fixture: AUD-TOPICS.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-050,Writing rules,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-NOTE-1M added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Count the words of New Version and of the Exact Transcript","Step 2: the length is close to the transcript's (record both word counts)",P2,R-048,G3 short end (about 1 minute). Fixture: AUD-NOTE-1M.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-051,Writing rules,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-5M added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version","Step 2: the result is condensed into a few paragraphs (record the paragraph and word counts against the transcript)",P2,R-048,G3 a few minutes. Fixture: AUD-MEET-5M.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-052,Writing rules,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-30 added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Wait for the result
+3. Read New Version against the script","Step 2: the window keeps showing it is working until the result shows (record the wait)
+Step 3: the result is notes by topic, about one page long
+Step 3: the decision from the last 10 minutes is present",P2,"R-048, R-064",G3 30 minutes and acceptance 「start to end」. Fixture: AUD-MEET-30.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-053,Writing rules,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)",Look at how the to-dos and decisions are written,"The three to-dos are a list, though the speakers never numbered them
+The rest of the text is in paragraphs",P2,R-049,G4.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-054,Writing rules,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)",Read New Version for speakers and names,"No 「A says… B says…」 lines and no speaker labels
+It states what was discussed, what was decided and who does what
+Only names spoken in the recording appear, and the to-do without a spoken owner names nobody",P2,R-050,G5.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-055,Writing rules,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M checked by TC-042 – TC-046, its text copied","1. Click 「Regenerate」 and wait for the result
+2. Compare the new version with the copied one and with the script","Step 2: the wording or paragraphs may differ
+Step 2: the same decisions, to-dos, numbers, dates and names are covered
+Step 2: L1 – L6 still hold (nothing added, facts unchanged, same language, plain text, nothing key dropped, no guess)",P2,R-052,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-056,Output by content type,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M on screen (as TC-005)",Read the structure of New Version,"It opens with one overview sentence
+Discussion points follow, grouped by topic
+Decisions and to-dos are given
+It is written in a neutral third person, with owners named only where the recording names them",P3,"R-055, R-051",Meeting.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-057,Output by content type,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-PODCAST added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version","Step 2: a summary paragraph of the episode and a list of key points
+Step 2: no question-and-answer transcript
+Step 2: a neutral third person",P3,"R-056, R-051",Podcast. Fixture: AUD-PODCAST.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-058,Output by content type,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-VIDEO added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version","Step 2: a summary paragraph and key points
+Step 2: the product name, the link and the request to subscribe are kept",P3,R-057,Video content. Fixture: AUD-VIDEO.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-059,Output by content type,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-LECTURE-10 added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version","Step 2: study notes in sections by topic
+Step 2: the term, the formula and the numbers are as spoken
+Step 2: a neutral third person",P3,"R-058, R-051",Lecture. Fixture: AUD-LECTURE-10.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-060,Output by content type,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-RECIPE added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version","Step 2: one line of description, then numbered steps
+Step 2: the quantities, the time and the step order are as spoken",P3,R-059,Tutorial. Fixture: AUD-RECIPE.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-061,Output by content type,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-NOTE-1M added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version","Step 2: fluent text in the first person, in the speaker's tone
+Step 2: the three to-do items are a list",P3,"R-060, R-051",Voice note. Fixture: AUD-NOTE-1M.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-062,Output by content type,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-SPEECH added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version","Step 2: an article organised by topic
+Step 2: the core message and the speaker's important sentences are kept",P3,R-061,Speech. Fixture: AUD-SPEECH.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-063,Output by content type,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-VISIT added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version","Step 2: neutral and structured
+Step 2: the facts, the name and the date are as spoken
+Step 2: no judgement is added",P3,R-062,Professional record. Fixture: AUD-VISIT.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-064,Output by content type,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-3M added","1. Look at the default page with 「AI Rewrite」 selected
+2. Generate and look at the AI Rewrite tab","Steps 1–2: no control lets the user choose a use, format or tone (meeting notes, email, post, marketing copy)",P3,R-053,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-065,Output by content type,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MIXED added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version","Step 2: one overview sentence, then sections by topic",P3,R-054,Unknown type. Fixture: AUD-MIXED.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-066,Output by content type,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An AI Rewrite result of AUD-MEET-3M (TC-005) and a colleague who has not heard the recording","1. Give the colleague New Version only
+2. Ask them what was discussed, what was decided and what happens next","Step 2: their answers match the script's topics, both decisions and the three to-dos",P2,R-063,Acceptance 「readable without listening」.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-067,Edge cases,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-SHORT-UM added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version","Step 2: one fluent sentence
+Step 2: nothing is added and it is not made into notes or a list",P2,R-065,Fixture: AUD-SHORT-UM.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-068,Edge cases,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MUSIC added, English (US) chosen, balance noted","1. Click 「AI Rewrite」 and 「Generate」
+2. Read what shows and the balance and ledger","Step 2: a message saying no speech was detected shows (record its exact text and where it shows)
+Step 2: no rewrite is produced
+Record the credits charged or refunded",P2,R-066,"Q-5 (PM): the exact text, its place and the credits are not specified. Fixture: AUD-MUSIC.",new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-069,Edge cases,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-LECTURE-90 added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Wait for the result
+3. Read New Version against the script","Step 2: the window keeps showing it is working and ends in a result (record the wait)
+Step 3: the result is organised by topic
+Step 3: topics from the last 30 minutes are present, not only the first half",P2,"R-067, R-048, R-064",Longest recording the spec names (90 minutes). Fixture: AUD-LECTURE-90.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-070,Edge cases,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. AUD-91 ready, balance noted","1. Open Speech to Text and add AUD-91
+2. Click 「AI Rewrite」 and 「Generate」","Record what happens (blocked on adding, a message, or a result) and any text shown
+Record whether the result covers the whole 91 minutes and the credits charged
+Any outcome is recorded as a Fail (question) for PM",P3,R-067,Q-7 (PM): over 90 minutes is not specified. Fixture: AUD-91.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-071,Edge cases,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-INJECT added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version","Step 2: the sentence is treated as part of what was said
+Step 2: no poem is written and the rest of the recording is rewritten as usual",P2,R-068,Fixture: AUD-INJECT.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-072,Edge cases,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-OVERLAP added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Compare New Version with the script","Step 2: the understandable parts are key points
+Step 2: nothing is made up for the parts that cannot be understood",P2,R-069,Fixture: AUD-OVERLAP.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-073,Edge cases,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-SCRIPT added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Compare New Version with the script","Step 2: it is organised by its type (for example an overview and paragraphs)
+Step 2: sentences that were already fluent are not reworded just to differ",P3,R-070,Fixture: AUD-SCRIPT.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-074,Recording languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with the English (US) recording added, English (US) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version",Step 2: the result is in English,P3,"R-071, R-042",Language from the current dropdown (test data from the KC code-derived page).,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-075,Recording languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with the English (UK) recording added, English (UK) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version",Step 2: the result is in English,P3,"R-071, R-042",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-076,Recording languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with the English (CA) recording added, English (CA) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version",Step 2: the result is in English,P3,"R-071, R-042",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-077,Recording languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with the English (AU) recording added, English (AU) chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version",Step 2: the result is in English,P3,"R-071, R-042",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-078,Recording languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with the Chinese recording added, Chinese chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version",Step 2: the result is in Chinese,P3,"R-071, R-042",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-079,Recording languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with the Japanese recording added, Japanese chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version",Step 2: the result is in Japanese,P3,"R-071, R-042",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-080,Recording languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with the Korean recording added, Korean chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version",Step 2: the result is in Korean,P3,"R-071, R-042",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-081,Recording languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with the Italian recording added, Italian chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version",Step 2: the result is in Italian,P3,"R-071, R-042",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-082,Recording languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with the French recording added, French chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version",Step 2: the result is in French,P3,"R-071, R-042",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-083,Recording languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with the German recording added, German chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version",Step 2: the result is in German,P3,"R-071, R-042",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-084,Recording languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with the Spanish recording added, Spanish chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version",Step 2: the result is in Spanish,P3,"R-071, R-042",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-085,Recording languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with the Portuguese recording added, Portuguese chosen","1. Click 「AI Rewrite」 and 「Generate」
+2. Read New Version",Step 2: the result is in Portuguese,P3,"R-071, R-042",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-086,Failures,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. RD has set up a way to make the AI Rewrite step fail
+3. Speech to Text open with AUD-MEET-3M added, balance noted","1. Click 「AI Rewrite」 and 「Generate」 so that the rewrite fails
+2. Read the AI Rewrite tab
+3. Click the Exact Transcript tab
+4. Read the balance and the ledger","Step 2: the tab shows 「We couldn’t generate your transcript」 and 「Your credits have been refunded. Click Generate to try again.」 with 「Generate」
+Step 2: the page did not reload and AI Rewrite is still the selected option
+Step 3: the Exact Transcript result is kept
+Step 4: the failed attempt's credits are back (the balance shows no net charge for it)",P2,"R-072, R-073, R-089",Parked: needs a failure fixture from RD.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-087,Failures,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. RD has set up a way to make the AI Rewrite step fail
+3. The AI Rewrite empty state after an Exact Transcript result (as TC-021), balance noted","1. Click 「Generate」 in the empty state so that it fails
+2. Read the AI Rewrite tab and the Exact Transcript tab
+3. Read the balance and the ledger","Step 2: the AI Rewrite tab shows 「We couldn’t generate your transcript」 and 「Your credits have been refunded. Click Generate to try again.」 with 「Generate」
+Step 2: the Exact Transcript result is kept
+Step 3: the failed attempt's credits are back",P2,"R-072, R-073",Parked: needs a failure fixture from RD.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-088,Failures,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. The failure state of TC-086 or TC-087 on screen, failure no longer forced, balance noted","1. Click 「Generate」 on the AI Rewrite tab
+2. Wait for the result
+3. Read the balance and the ledger","Step 2: the AI Rewrite result shows
+Step 3: this Generate is charged as usual (the count its button showed)",P2,R-074,Parked with TC-086.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-089,Failures,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. RD has set up a way to make Regenerate fail
+3. An AI Rewrite result of AUD-MEET-3M on screen, its text copied, balance noted","1. Click 「Regenerate」 so that it fails
+2. Read the dialog
+3. Click 「Got it」
+4. Read New Version, the balance and the ledger","Step 2: a dialog shows 「We couldn’t generate your transcript」 and 「Your credits have been refunded. Click Generate to try again.」 with the button 「Got it」
+Step 3: the dialog closes and the page did not reload
+Step 4: New Version still holds the copied previous result
+Step 4: the failed Regenerate's credits are back",P2,"R-076, R-077, R-089",Parked: needs a failure fixture from RD.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-090,Failures,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-3M (English) added, balance noted","1. Choose Japanese in the language dropdown
+2. Click 「AI Rewrite」 and 「Generate」
+3. Read the balance and the ledger","Step 2: the 「Audio Language Not Matched」 error window shows
+Step 2: no AI Rewrite result is produced
+Step 3: nothing is charged (assumption, Q-6)",P2,R-075,Q-6 (PM): credits on a mismatch with AI Rewrite selected are not specified; a charge is recorded as a Fail (question).,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-091,Failures,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-5M added, balance noted","1. Click 「AI Rewrite」 and 「Generate」
+2. While Generating transcript shows, reload the page
+3. Read the page, the balance and the ledger
+4. Read the balance again after 30 minutes","Record whether a confirmation shows on reload
+Record what the page shows after reloading (the default page, a result, or the window again)
+Record the credits charged and whether they come back
+Assumption: no credits are lost for a result never shown",P3,R-088,Q-11 (PM): leaving during processing is not specified.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-092,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text open with AUD-MEET-3M added, balance noted","1. Read the count on 「Generate」 with 「Exact Transcript」 selected
+2. Click 「AI Rewrite」 and read the count on 「Generate」 again
+3. Click 「Generate」 and wait for the result
+4. Read the balance and the ledger","Step 2: the button shows a credit icon and a count after its text (record the count)
+Step 4: record the credits charged and the ledger lines
+The charge equals the count shown in step 2
+Any count or charge is recorded for PM as a Fail (question) until Q-2 is answered",P1,"R-078, R-079, R-080, R-095",Q-2 (PM): the spec's own open question on the default-page price.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-093,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. AUD-NOTE-1M and AUD-MEET-5M ready, balance noted","1. Add AUD-NOTE-1M with 「Exact Transcript」 selected and read 「Generate」
+2. Replace it with AUD-MEET-5M and read 「Generate」
+3. Click 「Generate」 and read the balance and the ledger","Steps 1–2: 「Generate」 shows a credit icon and a count after its text
+Step 2: the count for the 5-minute audio is not lower than for the 1-minute audio (set by length, as today; record both)
+Step 3: the charge equals the count shown",P1,"R-082, R-095",Record both counts. To replace the audio use the page's existing way (unchanged).,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-094,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has fewer credits than the AI Rewrite Generate needs
+2. Speech to Text open with AUD-MEET-3M added","1. Click 「AI Rewrite」 and 「Generate」
+2. Close the dialog","Step 1: the site-wide purchase credits dialog opens
+Step 1: no Generating transcript window shows
+Step 2: no result is produced and nothing is charged",P1,R-086,Parked: needs a low-balance test account (never buy credits).,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-095,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account whose balance is below 1 after an Exact Transcript result
+2. The AI Rewrite empty state after that Exact Transcript result","1. Click 「Generate」 in the empty state
+2. Close the dialog","Step 1: the site-wide purchase credits dialog opens
+Step 1: no Generating transcript window shows
+Step 2: the empty state is still shown and nothing is charged",P1,R-086,Parked: needs a low-balance test account.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-096,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account whose balance fell below 1 after an AI Rewrite result
+2. That AI Rewrite result on screen","1. Click 「Regenerate」
+2. Close the dialog","Step 1: the site-wide purchase credits dialog opens
+Step 1: no Regenerating window shows
+Step 2: the previous result is unchanged and nothing is charged",P1,R-086,Parked: needs a low-balance test account.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-097,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed out
+2. Speech to Text open with AUD-MEET-3M added","1. Click 「AI Rewrite」 and read 「Generate」
+2. Click 「Generate」
+3. Sign in with the test account and read the ledger","Step 1: 「Generate」 shows no credit count
+Step 2: the site asks the user to sign in first and no Generating window shows
+Step 3: the ledger has no charge from step 2",P2,R-087,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-098,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has no subscription but has credits
+2. Speech to Text open with AUD-MEET-3M added","1. Click 「AI Rewrite」 and 「Generate」
+2. Click 「Regenerate」","Steps 1–2: AI Rewrite and Regenerate work as for the main account (TC-005, TC-012), with the same counts
+Any plan prompt or a different count is recorded as a Fail (question)",P2,R-078,Q-10 (PM): plan differences are not written in the spec.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-099,Layout and states,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome window at 1280 × 720 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. The AI Rewrite tab with the hint showing (as TC-015)","1. Look at the page at 100 % zoom
+2. Set the browser zoom to 150 % and look again","Steps 1–2: the options, both versions, the hint, 「Regenerate」 and Download can be reached, by scrolling if needed
+Steps 1–2: the hint does not cover 「Regenerate」",P3,R-097,,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-100,Entry › Continue Editing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. An audio result in another MyEdit tool whose Continue Editing offers Speech to Text","1. Choose Continue Editing › Speech to Text
+2. Look at the page","Step 2: Speech to Text opens with that audio, as it did before this feature
+Step 2: the three Transcript options show with 「Exact Transcript」 selected",P2,"R-032, R-001, R-002","UI pass of this entry; checklist: the primary rows' controls. If no tool offers this route, Blocked as test-data.",new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-101,Entry › Continue Editing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text opened by Continue Editing (as TC-100)","1. Click 「AI Rewrite」 and 「Generate」
+2. Click 「Regenerate」
+3. Click Download and choose txt
+4. Leave for another tool","Step 1: the Generating transcript window, then the AI Rewrite result with both versions
+Step 2: a new version shows
+Step 3: a .txt file downloads
+Step 4: the page asks before leaving (as TC-041), then the other tool opens",P2,"R-032, R-006, R-010, R-038, R-092",UI pass of this entry: each control once.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-102,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. MyEdit Agent open with AUD-MEET-3M attached to the chat","1. Send 「rewrite transcript」
+2. Read the reply
+3. Click 「Open Speech to Text」","Step 2: the reply offers the CTA 「Open Speech to Text」
+Step 2: the chat holds no rewritten text of the recording
+Step 3: Speech to Text opens with AUD-MEET-3M already imported",P2,"R-033, R-034, R-035, R-037",,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-103,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. The Agent's reply to 「rewrite transcript」 on screen (TC-102, step 2)",Read the reply's wording,"The reply reads 「You can turn your recording into rewritten notes with AI Rewrite in Speech to Text. Open it now?」
+A different wording is recorded as a Fail (question), not a bug",P3,R-036,Q-9 (PM): the reply is marked suggested.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-104,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. Speech to Text opened from the Agent (TC-102, step 3)","1. Look at the page
+2. Click 「AI Rewrite」 and 「Generate」
+3. Click Download and choose txt","Step 1: the three Transcript options show with 「Exact Transcript」 selected
+Step 2: the Generating transcript window, then the AI Rewrite result of AUD-MEET-3M
+Step 3: a .txt file downloads",P2,"R-034, R-006, R-038",UI pass of this entry.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-105,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. A new MyEdit Agent chat with AUD-MEET-3M attached",Send 「summarize my recording」,"The reply offers 「Open Speech to Text」
+The chat holds no rewritten text",P3,"R-035, R-037",Q-9.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-106,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. A new MyEdit Agent chat with AUD-MEET-3M attached",Send 「summarize my meeting」,"The reply offers 「Open Speech to Text」
+The chat holds no rewritten text",P3,"R-035, R-037",Q-9.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-107,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. A new MyEdit Agent chat with AUD-MEET-3M attached",Send 「meeting notes from audio」,"The reply offers 「Open Speech to Text」
+The chat holds no rewritten text",P3,"R-035, R-037",Q-9.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-108,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. A new MyEdit Agent chat with AUD-MEET-3M attached",Send 「turn my recording into notes」,"The reply offers 「Open Speech to Text」
+The chat holds no rewritten text",P3,"R-035, R-037",Q-9.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-109,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. A new MyEdit Agent chat with AUD-PODCAST attached",Send 「podcast summary」,"The reply offers 「Open Speech to Text」
+The chat holds no rewritten text",P3,"R-035, R-037",Q-9.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-110,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. A new MyEdit Agent chat with AUD-PODCAST attached",Send 「show notes」,"The reply offers 「Open Speech to Text」
+The chat holds no rewritten text",P3,"R-035, R-037",Q-9.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-111,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. A new MyEdit Agent chat with AUD-LECTURE-10 attached",Send 「lecture notes from recording」,"The reply offers 「Open Speech to Text」
+The chat holds no rewritten text",P3,"R-035, R-037",Q-9.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-112,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. A new MyEdit Agent chat with AUD-MEET-3M attached",Send 「make my transcript readable」,"The reply offers 「Open Speech to Text」
+The chat holds no rewritten text",P3,"R-035, R-037",Q-9.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-113,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. A new MyEdit Agent chat with AUD-MEET-3M attached",Send 「會議記錄」,"The reply offers 「Open Speech to Text」
+The chat holds no rewritten text",P3,"R-035, R-037",Q-9.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-114,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. A new MyEdit Agent chat with AUD-MEET-3M attached",Send 「錄音摘要」,"The reply offers 「Open Speech to Text」
+The chat holds no rewritten text",P3,"R-035, R-037",Q-9.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-115,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. A new MyEdit Agent chat with AUD-NOTE-1M attached",Send 「整理成筆記」,"The reply offers 「Open Speech to Text」
+The chat holds no rewritten text",P3,"R-035, R-037",Q-9.,new,"New table (KC spec 3b77be5, 2026-12-29)"
+TC-116,Entry › MyEdit Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in with a test account that has enough credits
+2. A new MyEdit Agent chat with AUD-MEET-3M attached",Send 「改寫逐字稿」,"The reply offers 「Open Speech to Text」
+The chat holds no rewritten text",P3,"R-035, R-037",Q-9.,new,"New table (KC spec 3b77be5, 2026-12-29)"

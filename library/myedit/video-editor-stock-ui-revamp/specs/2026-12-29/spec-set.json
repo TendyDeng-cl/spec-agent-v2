@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/video-editor-stock-ui-revamp",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T13:03:56.648Z",
+  "spec_set_sha256": "2edf8514593177a2d9c766ad12641f39a6b10e4da3652ba9f5e3e77149f526f0",
+  "files": [
+    {
+      "name": "kc-video-editor-stock-ui-revamp-20261229-afc6577.md",
+      "sha256": "d352766fc7a7f6684eee748c002c535465dacec129cf53dc2b789f5e60eb77fd",
+      "bytes": 7301
+    }
+  ]
+}

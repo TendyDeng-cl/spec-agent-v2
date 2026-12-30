@@ -1,0 +1,338 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Default page,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. The filler-word English audio is added in Speech to Text (default page shown)",Look at the Transcript options on the default page,"Three radio options show: 「Exact Transcript」, 「Clean Transcript」, 「AI Rewrite」
+「Exact Transcript」 is selected
+No option, tab or description on the page reads 「Clean Up」",P1,"R-001, R-006",,new,New table (REQ-001)
+TC-002,Default page,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo
+3. The filler-word English audio is added in Speech to Text (default page shown)","1. Click 「Clean Transcript」
+2. Click 「AI Rewrite」
+3. Click 「Exact Transcript」","Step 1: only 「Clean Transcript」 is selected
+Step 2: only 「AI Rewrite」 is selected
+Step 3: only 「Exact Transcript」 is selected",P2,R-001,,new,New table (REQ-001)
+TC-003,Default page,"1. The test site runs a build with this feature (confirmed by QA)
+2. The filler-word English audio is added in Speech to Text (default page shown)",Read the description under each Transcript option,"Exact Transcript reads 「Transcribe every word exactly as spoken.」
+Clean Transcript reads 「Remove filler words and repeated words or phrases」
+AI Rewrite reads 「Reorganize and rewrite the entire transcript into clear, polished text.」",P3,R-002,,new,New table (REQ-001)
+TC-004,Default page,"1. The test site runs a build with this feature (confirmed by QA)
+2. The filler-word English audio is added in Speech to Text (default page shown)","1. Click the language dropdown
+2. Choose English (US)","Step 1: the dropdown is labelled 「Select Audio Language」
+Step 1: the list opens beside the dropdown without covering it and every language can be reached
+Step 2: the dropdown shows English (US) and the list closes",P2,"R-003, R-067","Q-2: the Knowledge Center's code-derived page says the current label is 「Audio source language」; record the label shown.",new,New table (REQ-001)
+TC-005,Default page,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. The filler-word English audio is added in Speech to Text
+4. 「Exact Transcript」 selected",Look at the Generate button and the area around it,"「Generate」 shows a credit icon and a credit number after its text
+No line 「1 credits = 1 minute」 (or any 「credits = … minute」 line) shows by Generate
+Record the number and the audio length",P1,"R-005, R-053, R-056",Priced by the audio length as today (the current per-minute rule is code-derived and not quoted here).,new,New table (REQ-001)
+TC-006,Default page,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. Balance noted
+4. The filler-word English audio is added in Speech to Text
+5. 「Exact Transcript」 selected",Click 「Generate」,"The 「Generating transcript...」 progress dialog shows
+The dialog closes with the result and never stays open without end
+The Exact Transcript result shows
+No credit-shortage dialog shows
+The balance drops by the number shown on Generate (TC-005), without a reload",P1,"R-004, R-056, R-061, R-062",,new,New table (REQ-001)
+TC-007,Default page,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. The filler-word English audio is added in Speech to Text",Click 「Clean Transcript」 and look at the Generate button,"「Generate」 shows a credit icon and a credit number after its text
+No 「1 credits = 1 minute」 line shows
+Record the number shown",P1,"R-005, R-053, R-054",Q-1: the spec has not settled this price (transcription plus clean-up); the number is recorded and checked against the charge in TC-008.,new,New table (REQ-001)
+TC-008,Clean Transcript result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. Balance noted
+4. The filler-word English audio is added in Speech to Text
+5. 「Clean Transcript」 selected",Click 「Generate」,"The 「Generating transcript...」 progress dialog shows
+The dialog has no cancel button
+When done the page shows the Clean Transcript tab selected
+No credit-shortage dialog shows
+The balance drops by the number shown on Generate (TC-007), without a reload",P1,"R-004, R-007, R-023, R-052, R-061, R-062",Q-1: record the charge.,new,New table (REQ-001)
+TC-009,Clean Transcript result,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)",Look at the Clean Transcript result,"No timecode shows
+The left column is titled 「Original Version」 and holds the Exact Transcript text
+Each removed filler word (um, uh, the repeated phrase) shows in blue with a strikethrough in Original Version
+The tab reads 「Clean Transcript」",P1,"R-006, R-008",,new,New table (REQ-001)
+TC-010,Clean Transcript result,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)","1. Read the right column
+2. Click a word in it and type a new word
+3. Click outside the column","Step 1: the right column is titled 「New Version (Click to edit)」 and holds the text without the filler words
+Step 2: the text can be edited in place
+Step 3: the typed word stays in New Version",P1,R-009,,new,New table (REQ-001)
+TC-011,Clean Transcript result,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. Clean Transcript generated for the audio with one line made only of filler words","1. Find that line in New Version
+2. Click its cell and type a word
+3. Click outside the cell","Step 1: New Version keeps an empty cell where the removed line was
+Step 2: the cell takes the typed word
+Step 3: the word stays in that cell",P2,R-010,,new,New table (REQ-001)
+TC-012,Clean Transcript result,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)
+3. Balance noted","1. Click the 「Exact Transcript」 tab
+2. Click the 「Clean Transcript」 tab","Step 1: the Exact Transcript result shows
+Step 2: the same Clean Transcript result shows again with no progress dialog
+The balance is unchanged after both steps",P2,"R-014, R-055",,new,New table (REQ-001)
+TC-013,Clean Transcript result,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown, AI Rewrite never generated)
+3. Balance noted",Click the 「AI Rewrite」 tab,"The AI Rewrite tab shows its empty state
+No generation starts
+The balance is unchanged",P2,"R-015, R-055",The AI Rewrite empty state's own text is in the AI Rewrite spec (not part of this table).,new,New table (REQ-001)
+TC-014,Show timecode and Regenerate,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)","1. Turn Show timecode on
+2. Click a word of the text and type
+3. Turn Show timecode off","Step 1: the Clean Transcript text shows with timecodes
+Steps 2–3: record whether the text can be edited and whether the edit shows in the other view",P2,R-011,Q-7: editing with timecodes is not specified; any result is recorded as Fail (question) for PM.,new,New table (REQ-001)
+TC-015,Show timecode and Regenerate,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)
+3. Show timecode off
+4. Balance noted","1. Look at 「Regenerate」
+2. Click 「Regenerate」","Step 1: 「Regenerate」 shows a credit icon and 1 after its text
+Step 2: 「Regenerating transcript...」 shows with no cancel button
+Step 2: a new Clean Transcript version shows when done
+Step 2: the balance drops by 1, without a reload",P1,"R-012, R-052, R-053, R-054, R-061",Q-1: 1 credit is the spec's interim price.,new,New table (REQ-001)
+TC-016,Show timecode and Regenerate,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)
+3. Show timecode on
+4. Balance noted",Click 「Regenerate」,"「Regenerate」 can be pressed
+「Regenerating transcript...」 shows
+A new Clean Transcript version shows with timecodes when done
+The balance drops by the number shown on Regenerate",P2,"R-012, R-052",,new,New table (REQ-001)
+TC-017,Show timecode and Regenerate,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)
+3. Show timecode off","1. Type the word 「EDITED」 into New Version
+2. Click 「Regenerate」","Step 2: no warning or confirmation shows
+Step 2: the new version replaces New Version and 「EDITED」 is gone",P2,R-013,,new,New table (REQ-001)
+TC-018,Show timecode and Regenerate,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)","1. Play the audio
+2. Click 「Regenerate」 while it plays",Step 2: the audio pauses when Regenerate is pressed,P3,R-064,,new,New table (REQ-001)
+TC-019,Exact Transcript edited after a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)
+3. New Version text noted","1. Click the 「Exact Transcript」 tab
+2. Change one word of the first sentence to 「EDITED」
+3. Click outside the text
+4. Click the 「Clean Transcript」 tab","Step 4: Original Version shows 「EDITED」 at once
+Step 4: no word in Original Version is blue or struck through
+Step 4: New Version is unchanged from the noted text
+Step 4: 「Exact Transcript was edited. Click Regenerate to update.」 shows to the left of 「Regenerate」",P1,"R-016, R-017",,new,New table (REQ-001)
+TC-020,Exact Transcript edited after a result,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-019 done (hint shown)",Click 「Regenerate」,"「Regenerating transcript...」 shows
+New Version is rebuilt and holds 「EDITED」
+Original Version marks the removed filler words in blue with a strikethrough again
+The 「Exact Transcript was edited. Click Regenerate to update.」 line is gone",P1,"R-017, R-018",,new,New table (REQ-001)
+TC-021,Empty state,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-006 done (Exact Transcript result, Clean Transcript never generated for this audio)",Click the 「Clean Transcript」 tab,"The tab shows 「Create a cleaner transcript by removing filler words and repetitions.」
+「Generate」 shows under it with a credit icon and 1 after its text",P1,"R-020, R-053, R-054",Q-1: 1 credit is the spec's interim price.,new,New table (REQ-001)
+TC-022,Empty state,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-021 done (empty state shown)
+3. Balance noted",Click 「Generate」 in the empty state,"The Generating transcript progress dialog shows with no cancel button
+The Clean Transcript result shows when done (Original Version and New Version)
+The balance drops by the number shown on Generate",P1,"R-021, R-023, R-052, R-054",,new,New table (REQ-001)
+TC-023,Empty state,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. Exact Transcript generated for the filler-word audio (Clean Transcript never generated)","1. Change one word of the Exact Transcript to 「EDITED」
+2. Click outside the text
+3. Click the 「Clean Transcript」 tab
+4. Click 「Generate」","Step 4: Original Version holds 「EDITED」
+Step 4: New Version holds 「EDITED」",P1,R-022,,new,New table (REQ-001)
+TC-024,Exact Transcript tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-006 done (Exact Transcript result shown)",Look at the Exact Transcript result,"Each sentence shows its timecode
+The panel title reads 「Transcription (Click on text to edit)」",P2,"R-024, R-026",,new,New table (REQ-001)
+TC-025,Exact Transcript tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-006 done (Exact Transcript result shown)",Turn off the Show timecode toggle at the top right,"The timecodes are hidden
+The text is still split into the same sentences as with timecodes",P2,R-025,,new,New table (REQ-001)
+TC-026,Exact Transcript tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. Exact Transcript and Clean Transcript generated for an English audio longer than 1 minute","1. Read the timecodes of the Exact Transcript tab
+2. Turn Show timecode on in the Clean Transcript tab and read its timecodes","Steps 1–2: no timecode shows xx:60
+Steps 1–2: the time after 00:59 reads 01:00",P3,R-065,,new,New table (REQ-001)
+TC-027,Sample audio,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. Balance noted
+4. Speech to Text opened with a sample audio that has filler words","1. Click 「Clean Transcript」
+2. Click 「Generate」","Step 2: the pre-made Clean Transcript result shows
+Step 2: 「Regenerate」 shows on the result
+Step 2: the balance is unchanged",P1,"R-019, R-057","Q-11: use a sample with filler words (Knowledge Center #1d5ce0feb512 names the Chinese, German and Portuguese samples).",new,New table (REQ-001)
+TC-028,Sample audio,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-027 done (pre-made result shown)
+3. New Version text and balance noted",Click 「Regenerate」,"「Regenerating transcript...」 shows
+A newly generated version shows when done
+The balance drops by exactly the number shown on Regenerate and nothing more",P1,"R-019, R-058",Q-1: the number is the interim 1 credit; any extra transcription charge is a Fail.,new,New table (REQ-001)
+TC-029,Sample audio,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-027 done (pre-made result shown)","1. Change one word of the sample's Exact Transcript to 「EDITED」
+2. Click the 「Clean Transcript」 tab
+3. Click 「Regenerate」","Step 2: 「Exact Transcript was edited. Click Regenerate to update.」 shows to the left of 「Regenerate」
+Step 3: New Version holds 「EDITED」 when done",P2,"R-017, R-019",,new,New table (REQ-001)
+TC-030,Sample audio,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out
+3. Speech to Text opened with a sample audio that has filler words","1. Click 「Clean Transcript」
+2. Click 「Generate」
+3. If the result shows, click 「Regenerate」","Step 2: the pre-made result shows (record if sign-in is asked instead)
+Step 3: the site asks to sign in
+Step 3: nothing is regenerated",P2,"R-057, R-058, R-060",Q-5: step 2 follows the assumption; a sign-in request at step 2 is recorded as Fail (question) for PM.,new,New table (REQ-001)
+TC-031,Download,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)",Click 「Download」 on the Clean Transcript tab,"A dropdown opens with 「txt」 and 「srt」
+The dropdown opens beside 「Download」 without covering it",P2,"R-045, R-067",,new,New table (REQ-001)
+TC-032,Download,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)
+3. The word 「EDITED」 typed into New Version","1. Click 「Download」
+2. Choose 「txt」","A .txt file downloads with a non-empty name
+The file holds the New Version text, including 「EDITED」, with no filler words",P2,"R-045, R-066",Q-3 and Q-8: the content and the name are not specified; this row asserts the assumption.,new,New table (REQ-001)
+TC-033,Download,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)","1. Click 「Download」
+2. Choose 「srt」","A .srt file downloads with a non-empty name
+The file holds the Clean Transcript text with the timecodes Show timecode shows",P2,"R-045, R-066",Q-3 and Q-8: the content and the name are not specified; this row asserts the assumption.,new,New table (REQ-001)
+TC-034,Download,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-006 done (Exact Transcript result shown)","1. Click 「Download」 on the Exact Transcript tab and choose 「txt」
+2. Click 「Download」 again and choose 「srt」","Step 1: a .txt file with the Exact Transcript text downloads
+Step 2: a .srt file with the Exact Transcript text and its timecodes downloads
+Steps 1–2: each file name is not empty",P2,"R-044, R-066",Q-8: the file name format is not specified.,new,New table (REQ-001)
+TC-035,Credits and sign-in,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has 0 credits
+3. The filler-word English audio is added in Speech to Text
+4. 「Clean Transcript」 selected",Click 「Generate」,"The site-wide buy-credits dialog opens
+No progress dialog shows and no result appears
+The balance stays 0",P1,R-059,Parked until a 0-credit test account is available.,new,New table (REQ-001)
+TC-036,Credits and sign-in,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account whose balance is below the number on Regenerate
+3. A Clean Transcript result is shown",Click 「Regenerate」,"The site-wide buy-credits dialog opens
+No 「Regenerating transcript...」 shows
+The previous result stays",P2,R-059,Parked until an account with a result and a balance below one Regenerate is available.,new,New table (REQ-001)
+TC-037,Credits and sign-in,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out
+3. The filler-word English audio is added in Speech to Text
+4. 「Clean Transcript」 selected","1. Look at 「Generate」
+2. Click 「Generate」","Step 1: 「Generate」 shows no credit number
+Step 2: the site asks to sign in
+Step 2: no progress dialog shows and no result appears",P1,R-060,,new,New table (REQ-001)
+TC-038,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. Balance noted
+4. A way to make the clean-up fail is set up (Q-9)
+5. The filler-word English audio is added with 「Clean Transcript」 selected",Click 「Generate」,"The Exact Transcript result is kept and opens from its tab
+The Clean Transcript tab shows 「We couldn’t generate your transcript」
+The Clean Transcript tab shows 「Your credits have been refunded. Click Generate to try again.」 and 「Generate」
+The balance ends where it was before the attempt",P2,"R-046, R-047",Parked (test-data) until RD gives a failure switch or file (Q-9).,new,New table (REQ-001)
+TC-039,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-038 done (failure screen shown)
+3. The failure switch turned off
+4. Balance noted",Click 「Generate」 on the failure screen,"The Generating transcript progress dialog shows
+The Clean Transcript result shows when done
+The balance drops by the number shown on Generate",P2,"R-048, R-052",Parked with TC-038 (Q-9).,new,New table (REQ-001)
+TC-040,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-021 done (empty state shown)
+3. A way to make the clean-up fail is set up (Q-9)
+4. Balance noted",Click 「Generate」 in the empty state,"The Exact Transcript result is kept
+The Clean Transcript tab shows 「We couldn’t generate your transcript」
+The Clean Transcript tab shows 「Your credits have been refunded. Click Generate to try again.」 and 「Generate」
+The balance ends where it was before the attempt",P2,"R-046, R-047",Parked (test-data) until RD gives a failure switch or file (Q-9).,new,New table (REQ-001)
+TC-041,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)
+3. New Version text and balance noted
+4. A way to make the clean-up fail is set up (Q-9)","1. Click 「Regenerate」
+2. Click 「Got it」","Step 1: a dialog shows 「We couldn’t generate your transcript」
+Step 1: the dialog shows 「Your credits have been refunded. Click Generate to try again.」 and 「Got it」
+Step 2: the dialog closes and New Version still holds the noted text
+Step 2: the balance ends where it was before Regenerate",P2,"R-050, R-051",Parked (test-data) until RD gives a failure switch or file (Q-9).,new,New table (REQ-001)
+TC-042,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. Balance noted
+4. The filler-word English audio is added in Speech to Text
+5. 「Clean Transcript」 selected
+6. Japanese chosen in 「Select Audio Language」",Click 「Generate」,"The 「Audio Language Not Matched」 dialog shows
+No Clean Transcript result appears
+The balance ends where it was before",P2,R-049,Q-4: credits on a mismatch are not specified; the row asserts the assumption.,new,New table (REQ-001)
+TC-043,Phone-width window,"1. The test site runs a build with this feature (confirmed by QA)
+2. Window held at 375 × 812 by the CDP override
+3. The filler-word English audio is added in Speech to Text",Look at the default page,"Three Transcript radio options show with 「Exact Transcript」 selected
+The language dropdown shows
+「Generate」 stays fixed at the bottom while the page scrolls",P2,R-027,,new,New table (REQ-001)
+TC-044,Phone-width window,"1. The test site runs a build with this feature (confirmed by QA)
+2. Window held at 375 × 812 by the CDP override
+3. Signed in on demo with an account that has enough credits
+4. Clean Transcript generated for the filler-word audio","1. Look at the Clean Transcript tab
+2. Click a word of the text and type","Step 1: an Original Version / New Version switch shows instead of two columns
+Step 1: New Version is shown
+Step 2: the text can be edited",P2,R-028,,new,New table (REQ-001)
+TC-045,Phone-width window,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-044 done","1. Switch to Original Version
+2. Click a word of the text","Step 1: removed filler words show in blue with a strikethrough
+Step 2: the text cannot be edited",P2,R-029,,new,New table (REQ-001)
+TC-046,Phone-width window,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-044 done","1. Open the Exact Transcript tab and change one word to 「EDITED」
+2. Open the Clean Transcript tab
+3. Switch to Original Version
+4. Switch to New Version and click 「Regenerate」","Step 2: 「Exact Transcript was edited. Click Regenerate to update.」 shows above the text box where 「Click text to edit」 was
+Step 3: no word is struck through
+Step 4: the hint is gone when Regenerate completes",P2,"R-029, R-030",,new,New table (REQ-001)
+TC-047,Phone-width window,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-044 done",Turn Show timecode on in the Clean Transcript tab,"The cleaned text shows sentence by sentence with timecodes
+The Original Version / New Version switch is not shown",P2,R-031,,new,New table (REQ-001)
+TC-048,Phone-width window,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-044 done","1. Read the bottom buttons with Show timecode off
+2. Turn Show timecode on and read them
+3. Click 「Regenerate」","Steps 1–2: the bottom buttons are 「Regenerate」 and 「Download」
+Step 3: the Regenerating transcript dialog shows and a new version follows",P2,R-032,,new,New table (REQ-001)
+TC-049,Phone-width window,"1. The test site runs a build with this feature (confirmed by QA)
+2. Window held at 375 × 812 by the CDP override
+3. Exact Transcript generated (Clean Transcript never generated)","1. Open the Clean Transcript tab
+2. Click the bottom 「Download」","Step 1: the empty state shows with 「Generate」
+Step 1: the bottom 「Download」 looks disabled
+Step 2: nothing happens",P2,"R-033, R-068",,new,New table (REQ-001)
+TC-050,Phone-width window,"1. The test site runs a build with this feature (confirmed by QA)
+2. Window held at 375 × 812 by the CDP override
+3. Exact Transcript generated for the filler-word audio","1. Look at the Exact Transcript result
+2. Play the audio
+3. Turn Show timecode off","Step 1: timecodes show
+Step 2: the sentence playing is highlighted
+Step 3: the timecodes are hidden",P2,R-034,,new,New table (REQ-001)
+TC-051,Phone-width window,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-044 done","1. Click the bottom 「Download」
+2. Choose 「txt」","Step 1: a bottom sheet opens from the bottom with 「txt」 and 「srt」
+Step 2: a .txt file downloads",P2,R-035,,new,New table (REQ-001)
+TC-052,Saving and leaving,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)","1. Open My Library in a new tab
+2. Reload it","No new Speech to Text or Clean Transcript item appears in My Library",P3,R-037,,new,New table (REQ-001)
+TC-053,Saving and leaving,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-008 done (Clean Transcript result shown)","1. Click another tool in the top menu
+2. Choose to stay
+3. Click the same tool again
+4. Choose to leave","Step 1: a leave confirmation shows
+Step 2: the page and the Clean Transcript result stay
+Step 4: the other tool opens",P2,R-063,Q-10: the spec is silent; the team rule KP-025 is the assumption.,new,New table (REQ-001)
+TC-054,Saving and leaving,"1. The test site runs a build with this feature (confirmed by QA)
+2. Speech to Text opened with no audio added",Click another tool in the top menu,"The other tool opens with no leave warning",P3,R-063,,new,New table (REQ-001)
+TC-055,Entry › Continue Editing,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. A result in another audio tool that offers Continue Editing to Speech to Text","1. Click Continue Editing and choose Speech to Text
+2. Click 「Clean Transcript」
+3. Click 「Generate」
+4. Click 「Download」 and choose 「txt」","Step 1: Speech to Text opens with that audio added, with no extra step
+Step 1: the three Transcript options show with 「Exact Transcript」 selected
+Step 3: the Clean Transcript result shows for that audio
+Step 4: a .txt file downloads",P2,"R-038, R-007",UI pass of the Continue Editing entry (pass 12); controls from the primary rows.,new,New table (REQ-001)
+TC-056,Entry › MyEdit Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on demo with an account that has enough credits
+3. MyEdit Agent open with the filler-word English audio attached","1. Send 「clean up transcript」
+2. Click 「Open Speech to Text」","Step 1: the Agent does not clean the transcript in the chat
+Step 1: the reply offers Speech to Text with the CTA 「Open Speech to Text」
+Step 1: record the reply text against 「You can clean up the transcript in Speech to Text. Open it now?」
+Step 2: Speech to Text opens with the attached audio imported",P2,"R-039, R-040, R-042, R-043",Q-6: the trigger phrases and the reply are marked suggested in the spec.,new,New table (REQ-001)
+TC-057,Entry › MyEdit Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Agent open with the filler-word English audio attached",Send 「clean transcript」,The reply offers Speech to Text with the CTA 「Open Speech to Text」,P3,R-040,Q-6,new,New table (REQ-001)
+TC-058,Entry › MyEdit Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Agent open with the filler-word English audio attached",Send 「remove filler words from transcript」,The reply offers Speech to Text with the CTA 「Open Speech to Text」,P3,R-040,Q-6,new,New table (REQ-001)
+TC-059,Entry › MyEdit Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Agent open with the filler-word English audio attached",Send 「remove ums / uhs from the text」,The reply offers Speech to Text with the CTA 「Open Speech to Text」,P3,R-040,Q-6,new,New table (REQ-001)
+TC-060,Entry › MyEdit Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Agent open with the filler-word English audio attached",Send 「tidy up my transcript」,The reply offers Speech to Text with the CTA 「Open Speech to Text」,P3,R-040,Q-6,new,New table (REQ-001)
+TC-061,Entry › MyEdit Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Agent open with the filler-word English audio attached",Send 「逐字稿去贅字」,The reply offers Speech to Text with the CTA 「Open Speech to Text」,P3,R-040,Q-6,new,New table (REQ-001)
+TC-062,Entry › MyEdit Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Agent open with the filler-word English audio attached",Send 「整理逐字稿」,The reply offers Speech to Text with the CTA 「Open Speech to Text」,P3,R-040,Q-6,new,New table (REQ-001)
+TC-063,Entry › MyEdit Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Agent open with the filler-word English audio attached",Send 「cut the ums and uhs out of my audio」,"The reply leads to Podcast Studio
+The reply does not offer Speech to Text",P2,R-041,The message is test input written for this row; the spec gives the rule (sound clean-up → Podcast Studio).,new,New table (REQ-001)
+TC-064,Entry › MyEdit Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Agent open with the filler-word English audio attached",Send 「remove the ums」,"The Agent asks whether to process the sound or the text
+No tool opens before the answer",P2,R-041,The message is test input written for this row; record the reply.,new,New table (REQ-001)

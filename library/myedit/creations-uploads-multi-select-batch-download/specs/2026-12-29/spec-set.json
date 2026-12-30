@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/creations-uploads-multi-select-batch-download",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T12:05:14.792Z",
+  "spec_set_sha256": "354d82b3eb94a55802493bf97d825edee977dea3d1c59533af5f8bb1040f9618",
+  "files": [
+    {
+      "name": "kc-creations-uploads-multi-select-batch-download-20261229-c3d2e88.md",
+      "sha256": "47340a03a534f16a5c1ee5b73527a1209f897b678dc4c7a52dfaa7214f85e18d",
+      "bytes": 12294
+    }
+  ]
+}

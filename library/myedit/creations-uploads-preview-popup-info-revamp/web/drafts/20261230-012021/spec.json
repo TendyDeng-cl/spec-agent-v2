@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/creations-uploads-preview-popup-info-revamp",
+  "platform": "web",
+  "title": "Creations & Uploads: Preview Popup Info Revamp",
+  "draft": "20261230-012021",
+  "created_at": "2026-12-29T17:20:21.853Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-creations-uploads-preview-popup-info-revamp-20261230-61dc199.md",
+      "sha256": "d3abc70061511b723a027b1c950c8341e8ccf20088cf0d69b34cb488dd3011b6",
+      "bytes": 10407
+    }
+  ],
+  "spec_set_sha256": "8ee8c45a29bee9b2085a03b474a8d0309d26deda24ea9a25f7adea7595011041"
+}

@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/podcast-studio-remove-filler-words",
+  "platform": "web",
+  "title": "Podcast Studio: Remove Filler Words",
+  "draft": "20261229-215524",
+  "created_at": "2026-12-29T13:55:24.226Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "kc-podcast-studio-remove-filler-words-20261229-5a15994.md",
+      "sha256": "ba4a64a7d461c73bef20ec0920299b5117aa9be1a0416afc93feeaf2373cc2e1",
+      "bytes": 28057
+    }
+  ],
+  "spec_set_sha256": "484333ade388205d524290bf9454b4bbbee6277488cda58897c07ded43e9514b"
+}

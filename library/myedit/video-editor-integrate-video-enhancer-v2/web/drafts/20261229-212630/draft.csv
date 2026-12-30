@@ -1,0 +1,728 @@
+"ID","Section","Precondition","Action","Expected Result","Priority","Spec Ref","Notes","Change","Change Reason"
+"TC-001","Scope and entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900) with an account that has never selected a main-track video clip in Video Editor since this build
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s)","Click FX-A on the timeline","An introduction bubble appears beside 「Enhance」 in the top toolbar
+「Enhance」 carries no 「New」 tag
+Record the bubble's text for PM (Q-8)","P2","R-010","First-use state: run this row and TC-002 before any other row on this account. Q-8: per account or per browser is not stated.","new","New table (REQ-001)"
+"TC-002","Scope and entry","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-001 just ran: the bubble is on screen","1. Click 「Got it」 on the bubble
+2. Click an empty part of the timeline
+3. Click FX-A again
+4. Reload the page
+5. Click FX-A again","Step 1: the bubble closes
+Step 3: the bubble does not appear
+Step 5: the bubble does not appear","P2","R-011","","new","New table (REQ-001)"
+"TC-003","Scope and entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Reset (part of this case): a second test account that has never selected a main-track video clip in Video Editor
+2. A Video Editor project whose main track holds FX-A","1. Click FX-A on the timeline
+2. Without pressing 「Got it」, click 「Enhance」 in the toolbar
+3. Click an empty part of the timeline
+4. Reload the page
+5. Click FX-A again","Step 1: the bubble appears beside 「Enhance」
+Step 2: the Enhance panel opens
+Step 5: the bubble does not appear","P3","R-012","One-way state: needs a second fresh account (Q-8).","new","New table (REQ-001)"
+"TC-004","Scope and entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A","Click FX-A on the timeline","The top toolbar shows, in this order: Split, Trim, divider, 「Enhance」, Adjust, Clip Effects, Corner, BG Blur, Fade In, Fade Out, Audio, divider, Delete
+Clip Effects is there only when Video Effect is live on this build (record whether it is)","P2","R-002","Record the build's Video Effect state with the screenshot.","new","New table (REQ-001)"
+"TC-005","Scope and entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A","Click FX-A on the timeline and look at the toolbar","The 「Enhance」 icon and label are drawn in the AI gradient (purple to blue)
+The other tools' icons are black","P3","R-003","The UI design (Figma ZB9BpGIGsjikfB5p7sc8ma node 6329-1379) was not read for this draft: compare with it at review.","new","New table (REQ-001)"
+"TC-006","Scope and entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A","1. Right-click FX-A on the timeline
+2. Click 「Enhance」 in the menu","Step 1: the menu reads Split, Trim, Enhance, Add Transition, Delete
+Step 2: the left panel switches to the Enhance panel and the toolbar's 「Enhance」 shows selected","P2","R-004, R-005, R-013","Entry point: timeline right-click (pass 12).","new","New table (REQ-001)"
+"TC-007","Scope and entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A","1. Hover FX-A on the timeline and click its top-right more button
+2. Click 「Enhance」 in the menu","Step 1: the menu reads Split, Trim, Enhance, Add Transition, Delete
+Step 2: the same Enhance panel opens as from the toolbar","P2","R-004, R-005","Entry point: clip more button (pass 12).","new","New table (REQ-001)"
+"TC-008","Scope and entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A, playhead inside FX-A","1. Right-click FX-A on the canvas (preview)
+2. Click 「Enhance」 in the menu","Step 1: the menu reads Split, Trim, Enhance, Add Transition, Delete
+Step 2: the same Enhance panel opens as from the toolbar","P2","R-004, R-005","Entry point: canvas right-click (pass 12).","new","New table (REQ-001)"
+"TC-009","Scope and entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A and a photo clip","1. Click the photo clip on the timeline
+2. Right-click the photo clip","Step 1: the toolbar has no 「Enhance」
+Step 2: the menu has no 「Enhance」","P2","R-001, R-006","","new","New table (REQ-001)"
+"TC-010","Scope and entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project with FX-A on the main track and a PiP video clip over it","1. Select the PiP video clip
+2. Open its menu with the canvas 「...」 or a right-click on the canvas","Step 1: the toolbar has no 「Enhance」
+Step 2: the menu has no 「Enhance」","P2","R-001, R-007","","new","New table (REQ-001)"
+"TC-011","Scope and entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main-track video clip shows the missing-media state (its source deleted in the Launcher Uploads page)","1. Click the clip on the timeline
+2. Click 「Enhance」 in the toolbar
+3. Right-click the clip on the timeline","Step 1: 「Enhance」 is greyed out, like Trim
+Step 2: nothing opens
+Step 3: 「Enhance」 in the menu is greyed out (Q-12)","P2","R-008","","new","New table (REQ-001)"
+"TC-012","Enhance panel","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A
+3. The left panel shows another tab (for example Uploads)","1. Click FX-A on the timeline
+2. Click 「Enhance」 in the toolbar","The left panel's content is replaced by the Enhance panel, as Adjust does
+「Enhance」 in the toolbar shows selected
+The panel has Mode (Standard, Professional), Enhance Style (HD, Natural) and Output Resolution (Original, 720P, 1080P, 4K)
+There is no Frame Rate setting","P1","R-013, R-014","","new","New table (REQ-001)"
+"TC-013","Enhance panel","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480)","Select FX-A and open the Enhance panel","Mode is Standard, Enhance Style is HD and Output Resolution is 1080P
+Original, 720P, 1080P and 4K can all be selected","P2","R-015, R-016","Q-1.","new","New table (REQ-001)"
+"TC-014","Enhance panel","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-B (1920 × 1080)","Select FX-B and open the Enhance panel","Output Resolution is 4K
+720P and 1080P are disabled
+Original can be selected","P2","R-015, R-016","Q-1: assumes V2's disabled-option rule holds in the editor.","new","New table (REQ-001)"
+"TC-015","Enhance panel","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-E (1280 × 720)","Select FX-E and open the Enhance panel","Output Resolution is 1080P
+720P is disabled
+Original, 1080P and 4K can be selected","P3","R-015, R-016","Q-1.","new","New table (REQ-001)"
+"TC-016","Enhance panel","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds a 2560 × 1440, 30 fps, 20 s clip","Select the clip and open the Enhance panel","Output Resolution is 4K
+720P and 1080P are disabled
+Original can be selected
+No red box shows","P3","R-015, R-016, R-100","Q-1.","new","New table (REQ-001)"
+"TC-017","Enhance panel","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A, Enhance panel open","1. Select Mode 「Professional」
+2. Select Mode 「Standard」","Step 1: a hint says processing takes longer (record its text for PM, Q-5)
+Step 2: the hint is gone","P3","R-027","Q-5: no English text in the spec.","new","New table (REQ-001)"
+"TC-018","Enhance panel","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A and FX-B, Enhance panel open for FX-A","1. Click 「Adjust」 in the toolbar
+2. Click 「Enhance」 in the toolbar
+3. Click 「Enhance」 in the toolbar once more
+4. Click FX-B on the timeline","Step 1: the left panel switches to Adjust, as between other tools
+Steps 3–4: record what each action does to the Enhance panel (Q-11)
+Nothing is charged","P3","R-013","Q-11: the spec does not say how the panel is left before sending; any outcome is recorded for PM.","new","New table (REQ-001)"
+"TC-019","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Standard」
+2. Select Enhance Style 「HD」
+3. Select Output Resolution 「Original」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 1
+Enhance shows 20 credits","P1","R-017, R-018, R-019, R-020, R-024","Q-2: Original of a 480p source assumed at the 720p tier. Q-3: decimals and singular recorded.","new","New table (REQ-001)"
+"TC-020","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Standard」
+2. Select Enhance Style 「HD」
+3. Select Output Resolution 「720P」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 1
+Enhance shows 20 credits","P1","R-017, R-018, R-019, R-020","Q-3.","new","New table (REQ-001)"
+"TC-021","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Standard」
+2. Select Enhance Style 「HD」
+3. Select Output Resolution 「1080P」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 2
+Enhance shows 40 credits","P1","R-017, R-018, R-019, R-020","Q-3.","new","New table (REQ-001)"
+"TC-022","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Standard」
+2. Select Enhance Style 「HD」
+3. Select Output Resolution 「4K」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 3
+Enhance shows 60 credits","P1","R-017, R-018, R-019, R-020","Q-3.","new","New table (REQ-001)"
+"TC-023","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Standard」
+2. Select Enhance Style 「Natural」
+3. Select Output Resolution 「Original」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 1
+Enhance shows 20 credits","P1","R-017, R-018, R-019, R-020, R-024","Q-2, Q-3.","new","New table (REQ-001)"
+"TC-024","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Standard」
+2. Select Enhance Style 「Natural」
+3. Select Output Resolution 「720P」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 1
+Enhance shows 20 credits","P1","R-017, R-018, R-019, R-020","Q-3.","new","New table (REQ-001)"
+"TC-025","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Standard」
+2. Select Enhance Style 「Natural」
+3. Select Output Resolution 「1080P」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 2
+Enhance shows 40 credits","P1","R-017, R-018, R-019, R-020","Q-3.","new","New table (REQ-001)"
+"TC-026","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Standard」
+2. Select Enhance Style 「Natural」
+3. Select Output Resolution 「4K」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 3
+Enhance shows 60 credits","P1","R-017, R-018, R-019, R-020","Q-3.","new","New table (REQ-001)"
+"TC-027","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Professional」
+2. Select Enhance Style 「HD」
+3. Select Output Resolution 「Original」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 2
+Enhance shows 40 credits","P1","R-017, R-018, R-019, R-020, R-024","Q-2, Q-3.","new","New table (REQ-001)"
+"TC-028","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Professional」
+2. Select Enhance Style 「HD」
+3. Select Output Resolution 「720P」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 2
+Enhance shows 40 credits","P1","R-017, R-018, R-019, R-020","Q-3.","new","New table (REQ-001)"
+"TC-029","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Professional」
+2. Select Enhance Style 「HD」
+3. Select Output Resolution 「1080P」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 4
+Enhance shows 80 credits","P1","R-017, R-018, R-019, R-020","Q-3.","new","New table (REQ-001)"
+"TC-030","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Professional」
+2. Select Enhance Style 「HD」
+3. Select Output Resolution 「4K」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 12
+Enhance shows 240 credits","P1","R-017, R-018, R-019, R-020","Q-3.","new","New table (REQ-001)"
+"TC-031","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Professional」
+2. Select Enhance Style 「Natural」
+3. Select Output Resolution 「Original」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 2
+Enhance shows 40 credits","P1","R-017, R-018, R-019, R-020, R-024","Q-2, Q-3.","new","New table (REQ-001)"
+"TC-032","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Professional」
+2. Select Enhance Style 「Natural」
+3. Select Output Resolution 「720P」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 2
+Enhance shows 40 credits","P1","R-017, R-018, R-019, R-020","Q-3.","new","New table (REQ-001)"
+"TC-033","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Professional」
+2. Select Enhance Style 「Natural」
+3. Select Output Resolution 「1080P」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 4
+Enhance shows 80 credits","P1","R-017, R-018, R-019, R-020","Q-3.","new","New table (REQ-001)"
+"TC-034","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A (854 × 480, 30 fps, 20 s), Enhance panel open","1. Select Mode 「Professional」
+2. Select Enhance Style 「Natural」
+3. Select Output Resolution 「4K」","The line under Enhance reads 「Enhance {seconds} seconds ({rate} credits/sec)」 with seconds 20 and rate 12
+Enhance shows 240 credits","P1","R-017, R-018, R-019, R-020","Q-3.","new","New table (REQ-001)"
+"TC-035","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-C (854 × 480, 60 fps, 20 s), Enhance panel open, Mode 「Standard」","1. Select Output Resolution 「720P」
+2. Select Output Resolution 「1080P」
+3. Select Output Resolution 「4K」","Step 1: rate 1, Enhance shows 20 credits
+Step 2: rate 2, Enhance shows 40 credits
+Step 3: rate 6, Enhance shows 120 credits","P1","R-018, R-021, R-023","60 fps tier.","new","New table (REQ-001)"
+"TC-036","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-C (854 × 480, 60 fps, 20 s), Enhance panel open, Mode 「Professional」","1. Select Output Resolution 「720P」
+2. Select Output Resolution 「1080P」
+3. Select Output Resolution 「4K」","Step 1: rate 4, Enhance shows 80 credits
+Step 2: rate 8, Enhance shows 160 credits
+Step 3: rate 24, Enhance shows 480 credits","P1","R-018, R-021, R-023","60 fps tier.","new","New table (REQ-001)"
+"TC-037","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-D (854 × 480, 120 fps, 20 s), Enhance panel open, Mode 「Standard」","1. Select Output Resolution 「720P」
+2. Select Output Resolution 「1080P」
+3. Select Output Resolution 「4K」","Step 1: rate 1, Enhance shows 20 credits
+Step 2: rate 2, Enhance shows 40 credits
+Step 3: rate 8, Enhance shows 160 credits","P1","R-018, R-022, R-023","120 fps tier.","new","New table (REQ-001)"
+"TC-038","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-D (854 × 480, 120 fps, 20 s), Enhance panel open, Mode 「Professional」","1. Select Output Resolution 「720P」
+2. Select Output Resolution 「1080P」
+3. Select Output Resolution 「4K」","Step 1: rate 8, Enhance shows 160 credits
+Step 2: rate 16, Enhance shows 320 credits
+Step 3: rate 48, Enhance shows 960 credits","P1","R-018, R-022, R-023","120 fps tier.","new","New table (REQ-001)"
+"TC-039","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds a 1 fps clip (854 × 480, 20 s), Enhance panel open","1. Select Mode 「Standard」 and Output Resolution 「4K」
+2. Select Mode 「Professional」 and Output Resolution 「720P」","Step 1: rate 3 (30 fps tier)
+Step 2: rate 2 (30 fps tier)
+Enhance can be pressed in both steps","P2","R-019, R-023","Lowest end of the 30 fps band (pass 4, ranges).","new","New table (REQ-001)"
+"TC-040","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds a 29.97 fps clip and a 30 fps clip (854 × 480, 20 s each)","1. Select the 29.97 fps clip and open Enhance
+2. Select Standard 4K
+3. Select Professional 720P
+4. Select the 30 fps clip
+5. Select Standard 4K
+6. Select Professional 720P","Steps 2 and 5: rate 3
+Steps 3 and 6: rate 2","P2","R-023","Top end of the 30 fps band. Q-4.","new","New table (REQ-001)"
+"TC-041","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds a 31 fps clip (854 × 480, 20 s), Enhance panel open","1. Select Mode 「Standard」 and Output Resolution 「4K」
+2. Select Mode 「Professional」 and Output Resolution 「720P」","Step 1: rate 6 (60 fps tier)
+Step 2: rate 4 (60 fps tier)","P2","R-023","Lowest end of the 60 fps band. Q-4.","new","New table (REQ-001)"
+"TC-042","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds a 59.94 fps clip and a 60 fps clip (854 × 480, 20 s each)","1. Select the 59.94 fps clip and open Enhance
+2. Select Standard 4K
+3. Select Professional 720P
+4. Select the 60 fps clip
+5. Select Standard 4K
+6. Select Professional 720P","Steps 2 and 5: rate 6
+Steps 3 and 6: rate 4","P2","R-023","Top end of the 60 fps band.","new","New table (REQ-001)"
+"TC-043","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds a 61 fps clip (854 × 480, 20 s), Enhance panel open","1. Select Mode 「Standard」 and Output Resolution 「4K」
+2. Select Mode 「Professional」 and Output Resolution 「720P」","Step 1: rate 8 (120 fps tier)
+Step 2: rate 8 (120 fps tier)","P2","R-023","Lowest end of the 120 fps band.","new","New table (REQ-001)"
+"TC-044","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds a 120 fps clip (854 × 480, 20 s), Enhance panel open","1. Select Mode 「Standard」 and Output Resolution 「4K」
+2. Select Mode 「Professional」 and Output Resolution 「720P」","No red box shows and Enhance can be pressed
+Step 1: rate 8
+Step 2: rate 8","P2","R-023, R-103","Top end of the 120 fps band and of the accepted range.","new","New table (REQ-001)"
+"TC-045","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-E (1280 × 720), FX-B (1920 × 1080) and a 2560 × 1440 clip, all 30 fps, 20 s","1. Select FX-E, open Enhance, select Standard and Original
+2. Select FX-B, select Standard and Original
+3. Select the 2560 × 1440 clip, select Standard and Original","Step 1: rate 1 (720p tier)
+Step 2: rate 2 (1080p tier)
+Step 3: rate 3 (4K tier)","P2","R-024","Q-2: thresholds from the code-derived page only; a difference is recorded for PM, not filed as a bug.","new","New table (REQ-001)"
+"TC-046","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-F (60 s) trimmed on the timeline to 20.3 s","Select the clip, open Enhance, select Standard, HD and 1080P","The line reads seconds 21 and rate 2
+Enhance shows 42 credits","P1","R-017, R-018, R-026","Rounded up. Q-3.","new","New table (REQ-001)"
+"TC-047","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-F (60 s source) trimmed on the timeline to 10 s, starting after 00:00 of the source","Select the clip, open Enhance, select Standard, HD and 1080P","The line reads seconds 10 (the timeline length, not 60)
+Enhance shows 20 credits","P1","R-017, R-018, R-026","","new","New table (REQ-001)"
+"TC-048","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds clips of 3.2 s, 90 s and 8:00 (480 s) and FX-I (2:30.5), all 854 × 480, 30 fps","1. Select the 3.2 s clip, open Enhance, select Standard 1080P
+2. Select the 90 s clip, Standard 1080P
+3. Select the 8:00 clip, Standard 1080P
+4. Select FX-I, Professional 720P","Step 1: seconds 4, Enhance shows 8 credits
+Step 2: seconds 90, Enhance shows 180 credits
+Step 3: seconds 480, Enhance shows 960 credits
+Step 4: seconds 151, Enhance shows 302 credits","P2","R-017, R-018, R-099","Short, middle and limit lengths (pass 4, scenarios).","new","New table (REQ-001)"
+"TC-049","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-A, Enhance panel open with Standard, HD, 1080P","1. Select Mode 「Professional」
+2. Select Mode 「Standard」
+3. Select Output Resolution 「4K」
+4. Select Output Resolution 「1080P」
+5. Select Enhance Style 「Natural」
+6. Select Enhance Style 「HD」","Step 1: 80 credits
+Step 2: 40 credits
+Step 3: 60 credits
+Step 4: 40 credits
+Steps 5–6: 40 credits","P2","R-019","Both directions of each switch.","new","New table (REQ-001)"
+"TC-050","Price","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-F (60 s)","1. Split FX-F at 00:25 with Split in the toolbar
+2. Select the first part, open Enhance, select Standard 1080P
+3. Select the second part","Step 2: seconds 25, Enhance shows 50 credits
+Step 3: seconds 35, Enhance shows 70 credits","P2","R-026","","new","New table (REQ-001)"
+"TC-051","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-H (2:31, 151 s)","1. Select FX-H and click 「Enhance」 in the toolbar
+2. Select Mode 「Professional」","Step 1: the panel opens
+Step 2: a red box under Mode reads 「Professional mode supports videos up to 2:30. This clip is longer, so switch to Standard or shorten the clip to enhance it.」
+Step 2: Enhance is disabled
+Step 2: there is no button to switch Mode and Mode stays Professional
+Credits balance unchanged","P1","R-094, R-095, R-097, R-099","Draft copy (Q-13).","new","New table (REQ-001)"
+"TC-052","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-I (2:30.5, 150.5 s)","Select FX-I, open Enhance and select Mode 「Professional」","No red box shows
+Enhance can be pressed","P2","R-099","0.5 s tolerance.","new","New table (REQ-001)"
+"TC-053","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-051 just ran: FX-H selected, Professional, red box shown","Select Mode 「Standard」","The red box is gone
+Enhance can be pressed","P2","R-095","","new","New table (REQ-001)"
+"TC-054","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-J (8:01, 481 s)","Select FX-J and click 「Enhance」 in the toolbar","The panel opens
+A red box above Enhance reads 「Enhance supports videos up to 8 minutes. Trim or split this clip to continue.」
+Enhance is disabled
+The red box has no button","P1","R-094, R-096, R-097, R-099","Draft copy (Q-13).","new","New table (REQ-001)"
+"TC-055","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-K (8:00.5, 480.5 s)","Select FX-K and open Enhance with Mode 「Standard」","No red box shows
+Enhance can be pressed","P2","R-099","0.5 s tolerance.","new","New table (REQ-001)"
+"TC-056","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-G (9:00), Enhance panel open with the 8-minute red box","1. Click 「Trim」 in the toolbar and trim the clip to 7:00 starting at 01:00
+2. Select the clip and look at the Enhance panel","Step 2: the red box is gone and Enhance can be pressed without any other action
+Step 2: the line reads seconds 420","P2","R-026, R-094, R-098","","new","New table (REQ-001)"
+"TC-057","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-G (9:00)","1. Split FX-G at 04:00
+2. Select the first part and open Enhance
+3. Select the second part","Step 2: no red box, Enhance can be pressed, seconds 240
+Step 3: no red box, Enhance can be pressed, seconds 300","P2","R-098","","new","New table (REQ-001)"
+"TC-058","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds FX-L (3840 × 2160, 30 fps, 20 s)","Select FX-L and click 「Enhance」 in the toolbar","「Enhance」 in the toolbar can be clicked and the panel opens
+A red box reads 「Enhance supports videos up to 2560 × 1440 (or 1440 × 2560 for vertical videos). This clip is larger, so it can’t be enhanced. Try a lower-resolution version of this clip.」
+Enhance in the panel is disabled
+Credits balance unchanged","P1","R-009, R-094, R-100","Draft copy (Q-13).","new","New table (REQ-001)"
+"TC-059","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds 2560 × 1440, 1440 × 2560 and 1390 × 2560 clips (30 fps, 20 s)","Select each clip in turn and open Enhance","For each clip no red box shows and Enhance can be pressed","P2","R-100","Edges of the resolution limit.","new","New table (REQ-001)"
+"TC-060","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds 2562 × 1440 and 1440 × 2562 clips (30 fps, 20 s)","Select each clip in turn and open Enhance","For each clip the resolution red box of TC-058 shows and Enhance is disabled","P2","R-100","Just over the limit, landscape and vertical. Q-13.","new","New table (REQ-001)"
+"TC-061","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds 224 × 126 and 228 × 128 clips (30 fps, 20 s)","1. Select the 224 × 126 clip and open Enhance
+2. Select the 228 × 128 clip","Step 1: a red box reads 「This clip is below the minimum resolution (shorter side of 128 px).」 and Enhance is disabled
+Step 2: no red box, Enhance can be pressed","P2","R-101","If the editor itself refuses such a small file, record Blocked with the editor's message. Q-13.","new","New table (REQ-001)"
+"TC-062","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds an AV1 clip and an H.265 clip (854 × 480, 30 fps, 20 s)","1. Select the AV1 clip and open Enhance
+2. Select the H.265 clip","Step 1: a red box reads 「This clip uses an unsupported video codec.」 and Enhance is disabled
+Step 2: no red box, Enhance can be pressed","P2","R-102","If the main track refuses the AV1 file on import, record Blocked with the editor's message. Q-13.","new","New table (REQ-001)"
+"TC-063","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds a 121 fps clip (854 × 480, 20 s)","Select the clip and open Enhance","A red box reads 「This clip exceeds the supported frame rate (120 fps).」
+Enhance is disabled","P2","R-103","120 fps is TC-044. Q-13.","new","New table (REQ-001)"
+"TC-064","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds a clip whose frame rate cannot be read","Select the clip and open Enhance","A red box reads 「This clip is missing required information, such as the frame rate.」
+Enhance is disabled","P3","R-104","Needs: unreadable-fps fixture (none is known to exist); parked, recorded Blocked. Q-13.","new","New table (REQ-001)"
+"TC-065","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900)
+2. A Video Editor project whose main track holds a clip brought from Video Trimmer's delete mode with removed sections","Select the clip and open Enhance","A red box reads 「This clip has removed sections. Open Trim and apply your changes, then try again.」
+Enhance is disabled","P2","R-106","Q-13.","new","New table (REQ-001)"
+"TC-066","Input limits","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-065 just ran","1. Click 「Trim」 in the toolbar and apply in the Trim dialog without other changes
+2. Select the clip and open Enhance","Step 2: the red box is gone
+Step 2: Enhance can be pressed","P2","R-106","","new","New table (REQ-001)"
+"TC-067","Sending a clip","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900) with more than 40 credits (note the balance)
+2. A Video Editor project whose main track holds FX-A, Enhance panel open with Standard, HD, 1080P (40 credits)","Click 「Enhance」 in the panel","No insufficient-credits window appears
+The upload progress shows, starting at 0 and never going back
+When the upload completes the panel collapses
+The toast 「Enhancing in the background. You can keep editing.」 appears once and is gone about 3 seconds later
+No 「Available after enhancement」 tooltip shows while the toast is on screen
+The balance shown drops by 40 without a reload","P1","R-034, R-035, R-036, R-118","Evidence: screen recording from the press to the toast's end.","new","New table (REQ-001)"
+"TC-068","Sending a clip","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900) with enough credits (note the balance)
+2. A Video Editor project whose main track holds the 90 s clip of TC-048, Enhance panel open with Standard 1080P (180 credits)","1. Click 「Enhance」 in the panel
+2. While the upload progress shows, read the credits balance
+3. Read the balance again after the upload completes","Step 2: the balance has not changed
+Step 3: the balance is 180 lower","P1","R-037","Q-6: RD answer #dfed049fda18 says V2 deducts before the upload. Evidence: screen recording.","new","New table (REQ-001)"
+"TC-069","Sending a clip","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-067 has run","Open the account's credit history (ledger) and find the entry for TC-067","There is exactly one charge for it, of 40 credits
+Record the entry's name and tool label (Feature ID VideoEditorEnhanceV2 per spec)","P1","R-030","","new","New table (REQ-001)"
+"TC-070","Sending a clip","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900) with fewer credits than 960 (note the balance)
+2. A Video Editor project whose main track holds FX-D (120 fps, 20 s), Enhance panel open with Professional, 4K (960 credits)","Click 「Enhance」 in the panel","The site-wide insufficient-credits window appears
+No upload progress shows and the clip shows no 「Enhancing…」
+Balance and credit history unchanged","P1","R-033","Free route: an expensive setting on the normal test account, no extra account (value check 4). If the balance is 960 or more, pick a longer 120 fps clip.","new","New table (REQ-001)"
+"TC-071","Sending a clip","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with an account whose cloud storage is full (record plan and used / total storage)
+2. A Video Editor project whose main track holds FX-A, Enhance panel open","Click 「Enhance」 in the panel","V2's existing cloud-storage prompt appears
+The clip is not sent: no progress, no 「Enhancing…」
+Balance unchanged","P2","R-032","Needs: storage-full-account (KP-067: never fill an account to make it); parked, recorded Blocked.","new","New table (REQ-001)"
+"TC-072","Sending a clip","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900) (note the balance)
+2. A Video Editor project whose main track holds FX-A, Enhance panel open
+3. The same account signed out in another tab","Click 「Enhance」 in the panel","The site asks to sign in again
+The clip is not sent and shows no 「Enhancing…」
+After signing in again the balance is unchanged","P2","R-038","","new","New table (REQ-001)"
+"TC-073","Sending a clip","The test site runs a build with this feature (confirmed by QA), and:
+1. The server is busy or its queue is full","Click 「Enhance」 in the panel","The existing long-task prompt appears and offers a retry
+Nothing is charged","P3","R-039","Needs: failure-fixture (server busy cannot be forced); parked, recorded Blocked.","new","New table (REQ-001)"
+"TC-074","Sending a clip","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-068 is running (during the upload, then while processing)","Look for a Cancel or Stop control on the panel, the clip and its menu, during the upload and while processing","No Cancel or Stop control is offered at either stage","P2","R-040","","new","New table (REQ-001)"
+"TC-075","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-067 just ran: FX-A is processing","1. Look at FX-A on the timeline
+2. Play the preview over FX-A","Step 1: the thumbnail is covered by 「Enhancing…」 with a progress that moves forward
+Step 2: the preview plays the original FX-A","P1","R-041","","new","New table (REQ-001)"
+"TC-076","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. A project whose main track holds FX-A (processing), FX-B, and a text and a PiP placed over FX-A","Drag FX-A to after FX-B on the timeline","FX-A moves to its new position and keeps processing
+The text and the PiP over it move with it","P1","R-042, R-060","","new","New table (REQ-001)"
+"TC-077","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A is processing and selected","Click each of Trim, Split, Corner, BG Blur, Adjust, Fade In, Fade Out, Audio, Delete and 「Enhance」 in the toolbar (and Clip Effects when shown)","Every one of them reads as disabled
+None of them does anything
+FX-A keeps processing","P1","R-043","","new","New table (REQ-001)"
+"TC-078","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A is processing and selected, and the sending toast has gone","Hover each disabled button of TC-077 in turn","Each shows the tooltip 「Available after enhancement」, 「Enhance」 and 「Delete」 included","P2","R-044, R-036","","new","New table (REQ-001)"
+"TC-079","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A is processing","Right-click FX-A on the timeline","Split, Trim and Delete are greyed out
+「Enhance」 is greyed out (Q-9)
+Add Transition can be clicked","P2","R-045","","new","New table (REQ-001)"
+"TC-080","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A is processing and selected, playhead inside FX-A","1. Press S
+2. Press Delete
+3. Press Backspace
+4. Drag FX-A's left edge
+5. Drag FX-A's right edge","Step 1: FX-A is not split
+Steps 2–3: FX-A is not deleted
+Steps 4–5: FX-A's length does not change","P1","R-046","","new","New table (REQ-001)"
+"TC-081","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. A project whose main track holds FX-B, FX-A and FX-E in that order, FX-A processing","1. Add a transition between FX-B and FX-A
+2. Change it to another transition
+3. Wait until FX-A is done","Steps 1–2: the transition is added and changed
+Step 3: the changed transition is still there after the replacement","P2","R-047","","new","New table (REQ-001)"
+"TC-082","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. A project whose main track holds FX-A (processing) and FX-B, with background music","1. Trim FX-B
+2. Add a text
+3. Change the music's volume","Each edit works as usual
+FX-A keeps processing","P2","R-048","","new","New table (REQ-001)"
+"TC-083","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. A project with an earlier edit in its history, FX-A sent just now (processing)","1. Look at Undo and Redo at the top left
+2. Press Ctrl+Z
+3. Press Ctrl+Y
+4. Press Ctrl+Shift+Z","Step 1: Undo and Redo are disabled
+Steps 2–4: nothing is undone or redone (Q-14)","P1","R-049","","new","New table (REQ-001)"
+"TC-084","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-083 just ran","1. Add a text
+2. Click Undo
+3. Click Undo again
+4. Wait until FX-A is done
+5. Click Undo","Step 2: the text is removed
+Step 3: Undo is disabled or does nothing and FX-A keeps processing
+Step 5: Undo works again (the replacement is undone first)","P1","R-049","","new","New table (REQ-001)"
+"TC-085","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. A project whose main track holds FX-F (60 s) and FX-A, enough credits","1. Send FX-F with Standard 1080P
+2. Send FX-A with Standard 1080P
+3. Add a text and click Undo twice
+4. When FX-F is done and FX-A still processing, add a text and click Undo twice","Step 2: both clips show 「Enhancing…」 at the same time
+Step 3: the text is removed, the second Undo does nothing
+Step 4: the text is removed, the second Undo does nothing (FX-A's sending step is still the floor)","P2","R-050, R-051","","new","New table (REQ-001)"
+"TC-086","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. Exactly one clip (FX-A) is processing","1. Click Export
+2. Click 「Cancel」","Step 1: a dialog titled 「1 clip is still processing」 reads 「Exporting now will use the original version of this clip. To include the AI result, wait until it’s done and export again.」 with 「Cancel」 and 「Export」
+Step 2: the dialog closes and nothing is exported","P1","R-052","","new","New table (REQ-001)"
+"TC-087","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. Exactly one clip (FX-A) is processing","1. Click Export
+2. Click 「Export」 in the dialog","The export runs as usual
+The exported video holds the original FX-A","P2","R-052","","new","New table (REQ-001)"
+"TC-088","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. Two clips are processing (TC-085)","Click Export","A dialog titled 「2 clips are still processing」 reads 「Exporting now will use the original versions of these clips. To include the AI results, wait until they’re done and export again.」 with 「Cancel」 and 「Export」","P2","R-053","","new","New table (REQ-001)"
+"TC-089","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A is processing (note its progress)","Reload the page","The project opens with FX-A still 「Enhancing…」
+Its progress continues from where it was, not from 0","P1","R-054","","new","New table (REQ-001)"
+"TC-090","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A is processing (note its progress)","1. Leave the project for Projects
+2. Open the project again","FX-A is still 「Enhancing…」 and its progress continues, not from 0 (or it is done)","P2","R-054","","new","New table (REQ-001)"
+"TC-091","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. The 90 s clip of TC-048 in a project, Standard 1080P (180 credits), balance noted","1. Click 「Enhance」 in the panel
+2. While the upload progress shows, reload the page
+3. In the browser's leave confirmation, choose to leave
+4. Read the balance at once and again 6 hours later","Step 2: the browser's own leave confirmation appears
+Step 3: the project reopens with the clip as the original, no 「Enhancing…」, no progress
+Step 4: the balance is unchanged both times","P1","R-037, R-055","Q-6: if 180 credits are taken and come back within 3–6 hours, record it for PM.","new","New table (REQ-001)"
+"TC-092","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. The 90 s clip of TC-048 in a project, Standard 1080P","1. Click 「Enhance」 in the panel
+2. While the upload progress shows, close the tab
+3. In the browser's leave confirmation, choose to stay","Step 2: the browser's own leave confirmation appears
+Step 3: the page stays and the upload goes on to completion","P3","R-055","KP-026: staying keeps the page.","new","New table (REQ-001)"
+"TC-093","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A sent and its upload completed
+2. The project closed","1. Wait long enough for the job to finish (check My Creations › Video Enhancer)
+2. Open the project
+3. Click Undo","Step 2: FX-A is already the enhanced version with the ✦ mark
+Step 2: the toast 「Clip enhanced」 appears
+Step 3: FX-A is the original again (one step)","P1","R-056","","new","New table (REQ-001)"
+"TC-094","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A and FX-B sent and both uploads completed
+2. The project closed","1. Wait until both jobs finished
+2. Open the project","Both clips are enhanced
+One toast reads 「2 clips enhanced」","P2","R-056, R-069","","new","New table (REQ-001)"
+"TC-095","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A is processing
+2. The left panel shows Uploads","1. Hover FX-A's source thumbnail
+2. Click 「More」 to open its info card
+3. Click 「Delete」 in the info card","Step 1: the thumbnail has no delete button
+Step 3: 「Delete」 is disabled, no tooltip and no dialog appear, and the source stays","P2","R-057","Uploads panel as in Cloud P2 (Figma 2-2, not read here).","new","New table (REQ-001)"
+"TC-096","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A is processing in the editor tab (balance noted)","1. In another tab, delete FX-A's source in the Launcher Uploads page
+2. Wait until FX-A is done in the editor tab","Step 1: no warning about the running enhancement
+Step 2: FX-A is replaced by the enhanced version
+The balance is lower by the quoted credits only","P2","R-058","","new","New table (REQ-001)"
+"TC-097","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-096 just ran","1. Click 「Before」 in the Enhance panel
+2. Click 「After」
+3. Click Undo","Step 1: FX-A shows the existing missing-media state
+Step 3: FX-A shows the missing-media state again","P2","R-059","","new","New table (REQ-001)"
+"TC-098","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. A project open with FX-E and FX-B, both sources still in Launcher Uploads","1. In another tab, delete FX-E's source in My Library
+2. Send FX-E
+3. Send FX-B
+4. During FX-B's upload, delete its source in Launcher Uploads in another tab","Both clips are enhanced and replaced
+Each is charged as usual","P3","R-058","","new","New table (REQ-001)"
+"TC-099","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A is processing in the owner's project","1. Share the project and open the shared link in another browser profile
+2. Use Create Copy of Project and open the copy
+3. After FX-A is done, open the shared link and the copy again","Steps 1–3: the shared project and the copy show the original FX-A
+Step 3: the owner's project shows the enhanced FX-A","P2","R-061","","new","New table (REQ-001)"
+"TC-100","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A is processing in tab 1","1. Open the same project in tab 2
+2. Look at tab 1","Tab 2 shows FX-A 「Enhancing…」 with the progress continuing, not from 0
+Tab 1 shows at the top 「This project was opened in another tab. Refresh to continue editing.」
+The notice has no close control and stays","P1","R-062","","new","New table (REQ-001)"
+"TC-101","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-100 just ran","1. In tab 1, try to add a text and to move a clip
+2. Reload tab 2
+3. Refresh tab 1","Step 1: tab 1 does not change the project
+Step 2: tab 2 shows nothing from step 1
+Step 3: tab 1 can edit again","P2","R-063","","new","New table (REQ-001)"
+"TC-102","While enhancing","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A with clear speech is processing","Generate AI subtitles for the project","The subtitles follow FX-A's original speech","P3","R-064","","new","New table (REQ-001)"
+"TC-103","When done","The test site runs a build with this feature (confirmed by QA), and:
+1. A project whose main track holds FX-B followed by FX-F
+2. FX-F trimmed to 00:10–00:40 and split at 00:25
+3. A transition between FX-B and the first FX-F part
+4. Fade In, Corner, BG Blur and Adjust set on the first FX-F part
+5. A text and a PiP placed over the first FX-F part
+6. The first FX-F part sent with Standard 1080P","Wait until the clip is done","The clip shows the enhanced version in the timeline and the preview
+Its position, split, trim, transition, Fade In, Corner, BG Blur and Adjust are as before
+The text and the PiP are still over it","P1","R-065","Evidence: screenshots before and after.","new","New table (REQ-001)"
+"TC-104","When done","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-103 just ran","1. Turn Corner off and set Adjust back to its defaults
+2. Turn them on again with the old values","Step 1: the clip shows without rounded corners and without the colour change (they were not burned in)
+Step 2: they show again","P1","R-029, R-066","","new","New table (REQ-001)"
+"TC-105","When done","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A sent and processing","1. Add a text and move FX-A
+2. Wait until FX-A is done
+3. Click Undo
+4. Click Undo again","Step 2: the text and the new position are kept
+Step 3: FX-A returns to the original only
+Step 4: the move is undone","P1","R-067","","new","New table (REQ-001)"
+"TC-106","When done","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A is processing, the editor open","Wait until FX-A is done","The toast 「Clip enhanced」 appears, with no button
+It is gone about 3 seconds later","P2","R-068","","new","New table (REQ-001)"
+"TC-107","When done","The test site runs a build with this feature (confirmed by QA), and:
+1. Two clips sent a few seconds apart, the editor open","Wait until both are done","When the second finishes while the first toast shows, one toast reads 「2 clips enhanced」
+Its 3-second timer restarts
+No second toast stacks","P3","R-069, R-070","Timing depends on the server; retry when the second finishes after the toast.","new","New table (REQ-001)"
+"TC-108","When done","The test site runs a build with this feature (confirmed by QA), and:
+1. Two clips processing, one of which will fail","Wait until both end","The toast reads 「Clip enhanced」 (the failed clip is not counted)
+The failure dialog shows for the other clip","P3","R-071","Needs: failure-fixture; parked, recorded Blocked.","new","New table (REQ-001)"
+"TC-109","When done","The test site runs a build with this feature (confirmed by QA), and:
+1. An enhanced clip with Fade In","1. Look at the clip on the timeline
+2. Hover the ✦ mark","Step 1: a ✦ mark sits at the top-left and the Fade icon at the bottom-right
+Step 2: the tooltip 「Enhanced」 shows in the editor's usual tooltip style
+Step 2: the mark does not expand into text","P2","R-072, R-074","Mark style per the UI design (not read here).","new","New table (REQ-001)"
+"TC-110","When done","The test site runs a build with this feature (confirmed by QA), and:
+1. An enhanced clip with Fade In","Split the clip until one part is a fraction of a second, and zoom the timeline out","When the part is too short for the ✦ the mark is not shown, as the Fade icon is not","P3","R-073","","new","New table (REQ-001)"
+"TC-111","When done","The test site runs a build with this feature (confirmed by QA), and:
+1. An enhanced clip in a project","1. Reload the page
+2. Click 「Before」
+3. Click 「After」","Step 1: the clip is still enhanced with its ✦ mark
+Step 2: the clip shows the original
+Step 3: the clip shows the enhanced version","P2","R-114","","new","New table (REQ-001)"
+"TC-112","When done","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-I (2:30.5) in a project, Professional 4K, enough credits","1. Send FX-I
+2. Keep the editor open until it ends","FX-I ends replaced (or with a failure dialog), never stuck at 「Enhancing…」
+The progress keeps moving while processing
+Record the time from sending to the end","P3","R-115","Longest wait. Evidence: screen recording sampled every minute.","new","New table (REQ-001)"
+"TC-113","When done","The test site runs a build with this feature (confirmed by QA), and:
+1. A phone portrait video stored landscape with a rotation flag on the main track (upright in the preview)","1. Send it with Standard 1080P
+2. Wait until it is done","The enhanced clip is upright in the timeline and the preview, as before","P3","R-113","KP-069: compare with an upright reference frame.","new","New table (REQ-001)"
+"TC-114","Before / After and Enhance again","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A enhanced (balance noted), selected, Enhance panel open","Click 「Before」","FX-A shows the original in the timeline and the preview
+The ✦ mark is gone
+The preview carries no label
+The balance is unchanged","P1","R-075, R-076","","new","New table (REQ-001)"
+"TC-115","Before / After and Enhance again","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-114 just ran","Click 「After」","FX-A shows the enhanced version again with its ✦ mark
+The preview carries no label
+The balance is unchanged","P1","R-076","","new","New table (REQ-001)"
+"TC-116","Before / After and Enhance again","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A enhanced, 「Before」 chosen","Export the project","The exported video holds the original FX-A","P2","R-075","","new","New table (REQ-001)"
+"TC-117","Before / After and Enhance again","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A enhanced, After chosen","1. Click 「Before」
+2. Click Undo
+3. Click Redo","Step 2: FX-A is enhanced again
+Step 3: FX-A is the original again
+The balance is unchanged","P2","R-077","","new","New table (REQ-001)"
+"TC-118","Before / After and Enhance again","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A enhanced with Standard 1080P (balance noted), Enhance panel open","1. Look at 「Enhance」 with the settings unchanged
+2. Select Output Resolution 「4K」
+3. Click 「Enhance」 and wait until it is done","Step 1: record whether Enhance is disabled (Q-7)
+Step 2: Enhance shows 60 credits and its wording shows a new charge (record it, Q-7)
+Step 3: the balance is 60 lower
+Step 3: FX-A shows the new result with the ✦ mark","P1","R-079, R-080","","new","New table (REQ-001)"
+"TC-119","Before / After and Enhance again","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-118 just ran","1. Click 「Before」
+2. Click 「After」
+3. Look for a Restore original clip button","Step 1: FX-A is the very original, not the first enhanced version
+Step 2: FX-A is the 4K result of TC-118
+Step 3: there is none","P2","R-078, R-080","","new","New table (REQ-001)"
+"TC-120","Before / After and Enhance again","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-118 just ran (After chosen)","1. Click Undo until the second replacement is undone
+2. Click 「Before」
+3. Click 「After」
+4. Click Redo until the second result is back","Step 1: FX-A is the first (1080P) enhanced version
+Step 3: After shows the 1080P version
+Step 4: FX-A is the 4K result
+The balance is unchanged","P2","R-077, R-081","","new","New table (REQ-001)"
+"TC-121","Before / After and Enhance again","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A just enhanced for the first time (balance noted)","1. Click Undo
+2. Click Redo","Step 1: FX-A is the original
+Step 2: FX-A is enhanced again
+The balance is unchanged","P1","R-082","","new","New table (REQ-001)"
+"TC-122","Before / After and Enhance again","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A processing, a text added after sending","1. Just before FX-A finishes, click Undo (the text is removed)
+2. Wait until FX-A is done
+3. Look at Redo","Step 2: FX-A is replaced
+Step 3: Redo is disabled: the text cannot be brought back","P3","R-083","Timing: watch the progress near its end.","new","New table (REQ-001)"
+"TC-123","Before / After and Enhance again","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-F trimmed to 20 s and enhanced (balance noted)","Split it in the middle","Both parts keep the enhanced media and the ✦ mark
+The balance is unchanged","P2","R-084","","new","New table (REQ-001)"
+"TC-124","Before / After and Enhance again","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-F trimmed to 00:10–00:30 and enhanced","1. Drag the right edge outward
+2. Drag the left edge outward
+3. Drag the right edge inward","Steps 1–2: each edge stops at the enhanced range, with no dialog
+Step 3: the clip gets shorter","P2","R-085","","new","New table (REQ-001)"
+"TC-125","Results and storage","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A enhanced (TC-067)","1. Open My Creations › Video Enhancer
+2. Open Recent Creations
+3. Open the editor's Uploads panel and the Launcher Uploads page","Step 1: the result is there, with a thumbnail and length matching FX-A
+Step 2: the result is there
+Step 3: the result is not there","P2","R-086","","new","New table (REQ-001)"
+"TC-126","Results and storage","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-F trimmed to 10 s on the timeline, enhanced with Standard 1080P","Download the result from My Creations › Video Enhancer and read its properties","It is 10 s long (the trimmed range)
+Its resolution is the 1080P output
+Its frame rate equals the source's 30 fps","P2","R-014, R-028","","new","New table (REQ-001)"
+"TC-127","Results and storage","The test site runs a build with this feature (confirmed by QA), and:
+1. Cloud storage use noted before sending FX-A","Read the cloud storage meter after FX-A is done","Storage use has grown by about the enhanced file's size (the project's copy)","P3","R-087","Record both copies' effect if the meter grows twice.","new","New table (REQ-001)"
+"TC-128","Results and storage","The test site runs a build with this feature (confirmed by QA), and:
+1. FX-A enhanced (balance noted)","1. Delete the result in My Creations
+2. Back in the editor, play FX-A, export the project
+3. Click 「Before」, 「After」, Undo and Redo","Step 2: FX-A plays and exports enhanced, with no missing-media state
+Step 3: each works as before
+The balance is unchanged","P2","R-088","","new","New table (REQ-001)"
+"TC-129","Emails","The test site runs a build with this feature (confirmed by QA), and:
+1. The test account's mailbox can be read
+2. FX-A enhanced (TC-067)","Open the email that arrived after the replacement","The title is 「Your Video Enhancer result is ready!」
+The text is 「Hey {first name}, Your Video Enhancer has been generated successfully. Click the button below to view the results and start using your video.」 with the account's first name
+The button reads 「Access Your Video Enhancer」 and links to /en/cloud/project/video (https://myedit.online/en/cloud/project/video), not to the project","P2","R-089, R-090, R-091","Needs: mailbox. Q-10: record the link's host.","new","New table (REQ-001)"
+"TC-130","Emails","The test site runs a build with this feature (confirmed by QA), and:
+1. The test account's mailbox can be read
+2. A clip failed after processing and was refunded","Open the email that arrived after the refund","The title is 「Your Video Enhancer result failed to generate.」
+The text is 「Hi {first name}, Your Video Enhancer could not be generated. This may be due to content that violates our policy, or temporary server issues. To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""My Projects"", and navigate to the Video tab.」
+There is no button","P3","R-092","Needs: failure-fixture, mailbox; parked, recorded Blocked.","new","New table (REQ-001)"
+"TC-131","Failures","The test site runs a build with this feature (confirmed by QA), and:
+1. A clip sent whose processing ends in a general error (balance noted)","1. Wait for the end
+2. Click 「Cancel」 in the dialog
+3. Open the Enhance panel","Step 1: a dialog titled 「Video Enhancement Failed」 reads 「The video enhancement did not complete successfully. Please try again. Your credits have been refunded.」 with 「Cancel」 and 「Retry」
+Step 2: the clip is the original with no mark
+Step 3: the panel can be used
+The balance is back to the noted value without a reload","P2","R-107, R-108, R-118","Needs: failure-fixture; parked, recorded Blocked. Q-13.","new","New table (REQ-001)"
+"TC-132","Failures","The test site runs a build with this feature (confirmed by QA), and:
+1. The general-error dialog of TC-131 is shown (balance noted)","Click 「Retry」","The clip is sent again with the same settings
+The quoted credits are charged again","P2","R-116","Needs: failure-fixture; parked, recorded Blocked.","new","New table (REQ-001)"
+"TC-133","Failures","The test site runs a build with this feature (confirmed by QA), and:
+1. TC-132 ran and the retry also fails","Wait for the end","The 「Video Enhancement Failed」 dialog shows again
+The retry's credits are refunded too
+The clip stays the original","P3","R-107","Needs: failure-fixture; parked, recorded Blocked.","new","New table (REQ-001)"
+"TC-134","Failures","The test site runs a build with this feature (confirmed by QA), and:
+1. A clip sent whose processing ends in SERVICE_UNAVAILABLE","Wait for the end","A dialog titled 「Video Enhancement Failed」 reads 「Our servers are busy right now. Please try again in a few minutes. Your credits have been refunded.」 with 「OK」
+The credits are refunded","P3","R-107, R-109","Needs: failure-fixture; parked, recorded Blocked. Q-13.","new","New table (REQ-001)"
+"TC-135","Failures","The test site runs a build with this feature (confirmed by QA), and:
+1. A clip sent whose processing ends in VOL_POLLING_TIMEOUT","Wait for the end","A dialog titled 「Video Enhancement Failed」 reads 「Enhancing this clip took longer than expected. Try again, or use a shorter clip or Standard mode. Your credits have been refunded.」 with 「Cancel」 and 「Retry」
+The credits are refunded","P3","R-107, R-110","Needs: failure-fixture; parked, recorded Blocked. Q-13.","new","New table (REQ-001)"
+"TC-136","Failures","The test site runs a build with this feature (confirmed by QA), and:
+1. A clip sent whose processing ends in MODERATION_ERROR or PRIVACY_SENSITIVE_CONTENT","Wait for the end","A dialog titled 「Video Enhancement Failed」 reads 「We couldn’t enhance this clip because its content may violate our Terms of Service. Your credits have been refunded.」 with 「OK」
+The credits are refunded","P3","R-107, R-111","Needs: failure-fixture; parked, recorded Blocked. Q-13.","new","New table (REQ-001)"
+"TC-137","Failures","The test site runs a build with this feature (confirmed by QA), and:
+1. A clip sent, the project closed, and the processing failed meanwhile","Open the project","A dialog titled 「Video Enhancement Failed」 reads 「The video enhancement from your previous session did not complete successfully. Please try again. Your credits have been refunded.」 with 「Cancel」 and 「Retry」
+The clip is the original","P3","R-107, R-112","Needs: failure-fixture; parked, recorded Blocked. Q-13.","new","New table (REQ-001)"
+"TC-138","Plans","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a test account on a different plan from the main test account
+2. A Video Editor project whose main track holds FX-A","Open Enhance and read the price for Standard 1080P and Professional 4K","The prices are 40 and 240 credits, the same as on the main account (TC-021, TC-030)","P3","R-117","Needs: second-plan-account; parked, recorded Blocked.","new","New table (REQ-001)"
+"TC-139","Entry: context menu","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo.myedit.online (desktop Chrome, 1440 × 900) with enough credits
+2. A Video Editor project whose main track holds FX-E (1280 × 720, 20 s)","1. Right-click FX-E on the canvas and click 「Enhance」
+2. Keep the defaults and click 「Enhance」 in the panel","Step 1: the Enhance panel opens with Standard, HD, 1080P and 40 credits
+Step 2: the upload progress shows, the panel collapses and the toast 「Enhancing in the background. You can keep editing.」 appears
+Step 2: FX-E shows 「Enhancing…」","P2","R-005, R-013, R-035","Entry point UI pass: landing and the main action once from the context menu (pass 12); the panel's exits are TC-018.","new","New table (REQ-001)"

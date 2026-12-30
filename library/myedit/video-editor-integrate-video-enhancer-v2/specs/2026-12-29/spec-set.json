@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/video-editor-integrate-video-enhancer-v2",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T13:26:30.667Z",
+  "spec_set_sha256": "b843cd95c1ce1a8abd3b19c474a0745fded95fcaa3c7dc13b962cdd6e5d99108",
+  "files": [
+    {
+      "name": "kc-video-editor-integrate-video-enhancer-v2-20261229-5f9f3b1.md",
+      "sha256": "7a1b954796b9e6e416c84c8a56e22aad65ad7fdcd5a2819eae06d0bf12bc52b0",
+      "bytes": 43564
+    }
+  ]
+}

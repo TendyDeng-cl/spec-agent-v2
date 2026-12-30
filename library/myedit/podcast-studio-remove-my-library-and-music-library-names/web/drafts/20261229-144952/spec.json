@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/podcast-studio-remove-my-library-and-music-library-names",
+  "platform": "web",
+  "title": "Podcast Studio: Remove 'My Library' and 'Music Library' Names",
+  "draft": "20261229-144952",
+  "created_at": "2026-12-29T06:49:52.246Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "kc-podcast-studio-remove-my-library-and-music-library-names-20261229-cbdda8d.md",
+      "sha256": "e2ed6daab1fe41ca18eed6bbefc33c887dcd13d5c843e8b7f0df2d6f15be43dd",
+      "bytes": 6920
+    }
+  ],
+  "spec_set_sha256": "d377d0e852b7903c61e09fd5e4bdaacb065225d00cdf168aab87ec4dc033330d"
+}

@@ -1,0 +1,215 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Skill entry and copy,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, no skill selected","Open the Skills dropdown and find Story to Video","Story to Video's tag reads 「Text prompt or URL」
+「Text prompt」 alone is no longer shown as its tag
+Its description reads 「Tell a story, explain an idea, or show how it’s done in a narrated video.」",P3,"R-001, R-002",Description from the original Story to Video spec (unchanged per this spec).,new,
+TC-002,Skill entry and copy,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, input empty","Select Story to Video in the Skills dropdown","The empty input's placeholder reads 「Describe your story or idea, e.g. how to start a morning journaling habit. Or paste a URL to turn a web page into a video.」",P3,R-003,Q-1: when the placeholder shows next to the guide card.,new,
+TC-003,Skill entry and copy,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected
+3. Story to Video guide card expanded","Read the guide card's tags and steps","The tags read 「Your story or a URL → 1 video · Voice-over」
+The steps read 「Describe your story or paste a URL → the Agent writes the script and scenes → get your video」",P3,"R-004, R-005",,new,
+TC-004,Skill entry and copy,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected","Collapse the Story to Video guide card","The collapsed card's You’ll get reads 「A narrated video with scenes and voice-over from your idea.」
+The sentence fits on one line, not cut or wrapped",P3,R-006,You’ll get text from the Collapsible Skill Guide spec (unchanged per this spec).,new,
+TC-005,URL tag in the input,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected, input empty
+3. A readable public article page address starting with https:// copied to the clipboard (QA's choice, recorded in the run)","1. Click in the input
+2. Press Ctrl+V","The pasted address becomes a URL tag in the input
+The tag shows the URL",P1,"R-007, R-013",Q-3: tag look from the Design Figma (not read).,new,
+TC-006,URL tag in the input,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected, input empty
+3. A web page address starting with http:// copied to the clipboard (QA's choice, recorded in the run)","1. Click in the input
+2. Press Ctrl+V","The pasted address becomes a URL tag in the input",P2,R-008,,new,
+TC-007,URL tag in the input,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected
+3. A readable public article page address starting with https:// copied to the clipboard","1. Type a sentence of story text in the input
+2. Click in the middle of the sentence
+3. Press Ctrl+V
+4. Type a word right before the tag
+5. Type a word right after the tag","Step 3: the URL tag appears at the cursor position, inside the sentence
+Step 3: the text before and after the tag stays in place, not moved above the input
+Steps 4–5: each typed word appears on its side of the tag",P1,R-009,,new,
+TC-008,URL tag in the input,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected, input empty
+3. A web address without a scheme (starting with www.) copied to the clipboard","1. Click in the input
+2. Press Ctrl+V","The pasted text stays plain text
+No URL tag appears",P2,R-010,,new,
+TC-009,URL tag in the input,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected, input empty","1. Copy a line of words followed by an https:// address and paste it in the input
+2. Clear the input
+3. Copy an https:// address followed by a line of words and paste it in the input","Step 1: the pasted text stays plain text, no URL tag (assumption, Q-2)
+Step 3: record what the input shows (tag, text, or both)
+Step 3: any outcome is recorded as a Fail (question) for PM until Q-2 is answered",P3,R-010,Q-2: a paste that holds a URL among other words.,new,
+TC-010,URL tag in the input,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected, input empty","Type a full https:// web address by hand, key by key","The typed address stays plain text
+No URL tag appears",P2,R-011,Same as CapCut per the spec.,new,
+TC-011,URL tag in the input,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected, input empty
+3. A readable page address starting with https:// and longer than the input is wide copied to the clipboard","1. Click in the input
+2. Press Ctrl+V","The URL tag shows the start of the URL
+The tag's text ends with 「…」",P2,R-013,Q-3: the tag's maximum width is on the Design Figma (not read).,new,
+TC-012,URL tag in the input,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected
+3. A URL tag of a long address (as in TC-011) in the input","1. Hover the URL tag
+2. Move the pointer away from the tag","Step 1: a tooltip shows the full URL
+Step 1: the tooltip does not cover the input text or the send button, or step 2 closes it",P2,"R-014, R-032",,new,
+TC-013,URL tag in the input,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected
+3. Story text and a pasted URL tag in the input","Click the tag's ✕","The whole URL tag is removed in one click",P2,R-015,,new,
+TC-014,URL tag in the input,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected
+3. Story text and a pasted URL tag in the input","1. Click right after the URL tag so the cursor sits behind it
+2. Press Backspace once","The whole URL tag is removed by the one Backspace",P2,R-016,,new,
+TC-015,URL tag in the input,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected
+3. One pasted URL tag in the input
+4. A second, different https:// page address copied to the clipboard","1. Click after the first tag
+2. Press Ctrl+V","The second address also becomes a URL tag
+Nothing blocks or warns in the input
+The send control stays available",P2,R-024,Sending this message is TC-023.,new,
+TC-016,Sending,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected, input empty
+3. A readable public article page address starting with https:// copied to the clipboard","1. Paste the address in the input
+2. Click the send control","Step 1: with only the URL tag and no typed text, the send control is enabled
+Step 2: the message goes out
+Step 2: in the user's message in the chat, the URL shows as a tag",P1,"R-017, R-018",Continues in TC-019.,new,
+TC-017,Sending,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. A message with a URL tag sent in Story to Video (as in TC-016)","Hover the URL tag in the user's message","The tag in the user's message has no ✕
+The tag cannot be deleted",P2,R-019,,new,
+TC-018,Sending,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. A message with a URL tag sent in Story to Video (as in TC-016)","Click the URL tag in the user's message","The URL opens in a new browser tab
+The Agent chat stays open in its own tab",P2,R-020,,new,
+TC-019,Story to Video from a URL,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. Story to Video selected
+3. A message with only a URL tag of a readable public article page sent (TC-016)
+4. The same page open in another tab for comparison","1. Answer each video setting the Agent asks for
+2. Read the script the Agent shows","Step 1: the Agent goes on with the Story to Video flow and asks for the video settings
+Step 2: the script tells the web page's content (its topic and main points match the page)
+Step 2: no popup appears at any point",P1,R-022,Hidden clause: the page is the story material.,new,
+TC-020,Story to Video from a URL,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected
+3. A readable public article page address starting with https:// copied to the clipboard
+4. The same page open in another tab for comparison","1. Type a sentence of story text
+2. Paste the address after it
+3. Click the send control
+4. Answer each video setting the Agent asks for
+5. Read the script","Step 3: the message with the text and the URL tag goes out
+Step 5: the script tells the web page's content (its topic and main points match the page)
+Step 5: record how the script uses the typed text (Q-4)",P1,R-022,Q-4: how typed story text and the page combine.,new,
+TC-021,Story to Video from a URL,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. Enough credits for one Story to Video video
+3. A script made from a URL tag shown in the chat (TC-019)
+4. Credit balance noted","1. Click 「Create storyboard image」
+2. Note the balance when the storyboard is shown
+3. Click 「Create Video」
+4. Note the balance when the video is shown
+5. Reload the page and open My Library › Video › Story to Video","Step 1: the storyboard images are made from the script, no insufficient-credits or purchase dialog appears
+Step 3: the video ends in a finished result, it does not stay processing
+Step 3: the Agent says the video is saved to the Story to Video folder
+Step 5: the new video is in the Story to Video folder
+Steps 2 and 4: record the balance at each stage for Q-5",P1,R-023,"Spends credits: full generation. Q-5: extra charge for reading a URL. CTA names from the original Story to Video spec.",new,
+TC-022,Story to Video from a URL,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected, input empty
+3. The address of a readable public article page known (QA's choice) and the page open in another tab","1. Type the full address by hand (it stays plain text, TC-010)
+2. Click the send control
+3. Answer each video setting the Agent asks for
+4. Read the script","Step 4: the script tells the web page's content (its topic and main points match the page)",P2,R-012,Hidden clause: a typed URL is read too.,new,
+TC-023,More than one URL and errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. Story to Video selected
+3. Two URL tags of different readable pages in the input (TC-015)","Click the send control","The message goes out, nothing blocks it
+The Agent replies in the conversation
+No popup appears
+Record the reply and whether either page is used (Q-6)",P2,R-025,Q-6: which page is used and whether the reply names the one-URL limit.,new,
+TC-024,More than one URL and errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected
+3. The https:// address of a page that shows its content only after signing in, copied to the clipboard (QA's choice)","1. Paste the address
+2. Click the send control","Step 1: the address becomes a URL tag, nothing blocks it
+Step 2: the Agent replies in the conversation
+Step 2: no popup appears",P2,R-026,Reply wording is AI RD's (R-029).,new,
+TC-025,More than one URL and errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected
+3. The https:// address of an article behind a paywall, copied to the clipboard (QA's choice)","1. Paste the address
+2. Click the send control","Step 1: the address becomes a URL tag, nothing blocks it
+Step 2: the Agent replies in the conversation
+Step 2: no popup appears",P2,R-026,Reply wording is AI RD's (R-029).,new,
+TC-026,More than one URL and errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected
+3. The address of a page of a type the Agent does not support, copied to the clipboard (example from AI RD, Q-7)","1. Paste the address
+2. Click the send control","Step 1: the address becomes a URL tag, nothing blocks it
+Step 2: the Agent replies in the conversation
+Step 2: no popup appears",P2,R-027,Q-7: needs an unsupported page example; Blocked (test-data) until AI RD gives one.,new,
+TC-027,More than one URL and errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Story to Video selected
+3. The address of a page the model refuses to write from, copied to the clipboard (example from AI RD, Q-7)","1. Paste the address
+2. Click the send control","Step 2: the Agent replies in the conversation
+Step 2: no popup appears",P3,R-028,Q-7: needs a refusal example; Blocked (test-data) until AI RD gives one.,new,
+TC-028,Other skills and Auto,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open with no skill selected (Auto)
+3. A readable public article page address starting with https:// copied to the clipboard","1. Paste the address in the input
+2. Click the send control","Step 1: the address becomes a URL tag
+Step 2: the Agent's reply does not use the web page's content
+Step 2: record the reply (its wording is AI RD's, Q-8)",P2,"R-030, R-031",Q-8,new,
+TC-029,Other skills and Auto,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Creative Reel selected
+3. A readable public article page address starting with https:// copied to the clipboard","1. Paste the address in the input
+2. Click the send control","Step 1: the address becomes a URL tag
+Step 2: the Agent's reply and any result do not use the web page's content
+Step 2: record the reply (its wording is AI RD's, Q-8)",P2,"R-030, R-031",Q-8,new,
+TC-030,Other skills and Auto,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, Animated Chart selected
+3. A readable public article page address starting with https:// copied to the clipboard","1. Paste the address in the input
+2. Click the send control","Step 1: the address becomes a URL tag
+Step 2: the Agent's reply and any result do not use the web page's content
+Step 2: record the reply (its wording is AI RD's, Q-8)",P2,"R-030, R-031",Q-8. Animated Chart may search data online for a topic by its own spec; only the pasted page must not be read.,new,
+TC-031,Other skills and Auto,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, AI Transition selected
+3. A readable public article page address starting with https:// copied to the clipboard","1. Paste the address in the input
+2. Click the send control","Step 1: the address becomes a URL tag
+Step 2: the Agent's reply and any result do not use the web page's content
+Step 2: record the reply (its wording is AI RD's, Q-8)",P2,"R-030, R-031",Q-8,new,
+TC-032,Other skills and Auto,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, AI Multi-Angle selected
+3. A readable public article page address starting with https:// copied to the clipboard","1. Paste the address in the input
+2. Click the send control","Step 1: the address becomes a URL tag
+Step 2: the Agent's reply and any result do not use the web page's content
+Step 2: record the reply (its wording is AI RD's, Q-8)",P2,"R-030, R-031",Q-8,new,
+TC-033,Other skills and Auto,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in to https://demo.myedit.online in desktop Chrome with a test account
+2. MyEdit Agent chat open, AI Effect selected
+3. A readable public article page address starting with https:// copied to the clipboard","1. Paste the address in the input
+2. Click the send control","Step 1: the address becomes a URL tag
+Step 2: the Agent's reply and any result do not use the web page's content
+Step 2: record the reply (its wording is AI RD's, Q-8)",P2,"R-030, R-031",Q-8,new,

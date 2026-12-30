@@ -1,0 +1,375 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new Video Editor project is open",Read the left rail from top to bottom,"The rail lists Uploads, Creations, Text, Subtitles, Stickers, Stock, Transitions, in this order
+Stock sits right after Stickers
+Projects sits at the very bottom of the rail",P2,R-001,Rail order shared with S15 (video-editor-add-upload-ui-on-left-panel),new,New table
+TC-002,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new Video Editor project is open",Click 「Stock」 in the left rail,"One Stock panel opens
+It has the tabs 「Video」, 「Image」 and 「Audio」, in this order
+Record which tab is selected on opening (Q-10)",P1,"R-002, R-040",Q-10: the default tab is not in the spec; any tab is recorded and sent to PM / Design,new,New table
+TC-003,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new Video Editor project is open","1. Open each rail panel other than Stock in turn
+2. Look in each for stock videos, stock photos or stock audio","No panel other than Stock holds Stock Videos, stock photos or stock audio
+The rail has no separate Videos, Photos or Music stock entry",P2,R-003,"Before the revamp these were in the Videos, Photos and Music panels (KC derived-video-editor-video-panel / music-panel, context only)",new,New table
+TC-004,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. This account has added no stock video in this Chrome profile since the build (run before every row that adds stock)
+3. A new Video Editor project is open",Open Stock › 「Video」,"No Recently used section shows in the Video tab
+The stock library shows with the title 「Stock videos」
+Exactly one See all shows, next to 「Stock videos」
+Record the exact wording and capitals of See all (Q-1)",P2,"R-004, R-009, R-012, R-022","Q-1: wording checked against the Design when read. Q-6: if the list is not empty on first open, record what it holds",new,New table
+TC-005,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. This account has added no stock photo in this Chrome profile since the build, in the Video Editor or the Photo Editor
+3. A new Video Editor project is open",Open Stock › 「Image」,"No Recently used section shows in the Image tab
+The stock library shows with the title 「Stock photos」
+Exactly one See all shows, next to 「Stock photos」",P2,"R-009, R-012, R-022","Q-6: the Photo Editor's earlier stock recently-used list may be carried over; if the list is not empty, record what it holds",new,New table
+TC-006,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. This account has added no stock music in this Chrome profile since the build, in the Video Editor or Podcast Studio
+3. A new Video Editor project is open","1. Open Stock › 「Audio」
+2. Select the 「Music」 tag","Step 1: the Audio tab shows two tags, 「Music」 and 「Sound Effects」
+Step 1: record which tag is selected on opening (Q-10)
+Step 2: no Recently used row shows under Music
+Step 2: the Music library shows with a title and exactly one See all next to it
+Record the library title word for word (Q-2)",P2,"R-009, R-012, R-014, R-022","Q-2 (library title text), Q-6 (Podcast Studio's earlier items), Q-10 (default tag)",new,New table
+TC-007,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. This account has added no stock sound effect in this Chrome profile since the build, in the Video Editor or Podcast Studio
+3. A new Video Editor project is open","1. Open Stock › 「Audio」
+2. Select the 「Sound Effects」 tag","No Recently used row shows under Sound Effects
+The Sound Effects library shows with a title and exactly one See all next to it
+The Sound Effects library lists different items from the Music library
+Record the library title word for word (Q-2)",P2,"R-009, R-012, R-014, R-022",Q-2,new,New table
+TC-008,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new Video Editor project is open","1. Open Stock › 「Video」
+2. Open 「Image」
+3. Open 「Audio」 › 「Music」
+4. Open 「Sound Effects」",No search field shows in any tab or tag of the Stock panel,P3,R-013,Search comes later with third-party stock (spec 16.1 §5),new,New table
+TC-009,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new Video Editor project is open","1. Open Stock › 「Audio」 › 「Music」
+2. Read five library rows
+3. Open 「Sound Effects」 and read five library rows","Each row shows the item's name and duration, a play button and an add (+) button
+No row shows a category
+Every duration keeps its seconds at 00–59 (never xx:60)",P2,"R-015, R-043",KC #cda2bf1ee166: no category on audio rows,new,New table
+TC-010,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new Video Editor project is open
+3. Speakers or headphones on","1. Open Stock › 「Audio」 › 「Music」
+2. Click the play button of the first library row","The item plays (sound heard, the row shows it is playing)
+Nothing is added to the timeline",P2,R-016,Evidence: screen recording with sound,new,New table
+TC-011,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new Video Editor project is open
+3. Speakers or headphones on","1. Open Stock › 「Audio」 › 「Music」 and play the first row
+2. Select 「Sound Effects」
+3. Play the first Sound Effects row
+4. Open the 「Video」 tab","Step 2: the music stops playing
+Step 4: the sound effect stops playing",P2,R-039,Evidence: screen recording with sound. KP-029,new,New table
+TC-012,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new Video Editor project is open","1. Open Stock › 「Video」
+2. Click See all next to 「Stock videos」
+3. Click the back arrow","Step 2: a page opens that shows only the stock video library, with no Recently used
+Step 2: its thumbnails are larger than the panel's thumbnails
+Step 2: the page has a back arrow
+Step 3: the Stock panel shows again with the 「Video」 tab selected",P2,"R-010, R-011, R-041",The design does not draw the library pages yet (spec 16.1 §4),new,New table
+TC-013,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new Video Editor project is open","1. Open Stock › 「Image」
+2. Click See all next to 「Stock photos」
+3. Click the back arrow","Step 2: a page opens that shows only the stock photo library, with no Recently used
+Step 2: its thumbnails are larger than the panel's thumbnails
+Step 2: the page has a back arrow
+Step 3: the Stock panel shows again with the 「Image」 tab selected",P2,"R-010, R-011, R-041",,new,New table
+TC-014,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new Video Editor project is open","1. Open Stock › 「Audio」 › 「Music」
+2. Click See all next to the Music library title
+3. Click the back arrow","Step 2: a page opens that shows only the Music library, with no Recently used
+Step 2: each row shows name, duration, play and add (+), as in the panel
+Step 2: the page has a back arrow
+Step 3: the Stock panel shows again with 「Audio」 › 「Music」 selected",P2,"R-010, R-011, R-041",Audio keeps today's rows on the library page (spec 16.1 §4),new,New table
+TC-015,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new Video Editor project is open","1. Open Stock › 「Audio」 › 「Sound Effects」
+2. Click See all next to the Sound Effects library title
+3. Click the back arrow","Step 2: a page opens that shows only the Sound Effects library, with no Recently used
+Step 2: each row shows name, duration, play and add (+)
+Step 2: the page has a back arrow
+Step 3: the Stock panel shows again with 「Audio」 › 「Sound Effects」 selected",P2,"R-010, R-011, R-041",,new,New table
+TC-016,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new Video Editor project is open","1. Open Stock
+2. Click 「Video」, 「Image」 and 「Audio」 in turn
+3. In Audio, click 「Music」 and 「Sound Effects」 in turn
+4. Hover each tab, each tag and a See all","Steps 2–3: only the selected tab and the selected tag look selected
+Step 4: hover looks different from normal on each",P3,R-040,Q-1: exact styles from the Design when read. KP-050 / KP-056,new,New table
+TC-017,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open",Click a stock video thumbnail in Stock › 「Video」 (library),"The hint 「Drag a video to the timeline to add it.」 shows
+Nothing is added to the timeline or the viewer
+The Video tab's Recently used does not gain the video",P1,R-029,"Video as PiP (KC, need_rd_check, planned v6.2) will replace this hint with a Video PiP; not part of this spec",new,New table
+TC-018,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new, empty Video Editor project is open (no clip, no aspect ratio set yet)
+3. Runs after TC-004 (this row fills the Video list)","1. Open Stock › 「Video」
+2. Drag a stock video (video A) from the library to the timeline
+3. Choose an aspect ratio in the prompt","Step 2: the project asks for the aspect ratio
+Step 3: video A is on the timeline as a main clip
+Step 3: the Video tab shows Recently used above the library, with video A first
+Step 3: the Video tab now shows two See all (Recently used and 「Stock videos」)",P1,"R-004, R-012, R-017, R-030, R-035",,new,New table
+TC-019,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open
+3. Runs after TC-005 (this row fills the Image list)","1. Open Stock › 「Image」
+2. Drag a stock photo (photo A) from the library to the timeline","Photo A is added to the timeline as a main clip
+The Image tab shows Recently used above the library, with photo A first",P1,"R-017, R-032",,new,New table
+TC-020,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip of 10 s or more is open
+3. The playhead is in the middle of the main clip","1. Open Stock › 「Image」
+2. Click a stock photo (photo B) in the library","Photo B is added as a PiP starting at the playhead
+The main track does not change
+Photo B is first in the Image tab's Recently used",P1,"R-017, R-031",,new,New table
+TC-021,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open","1. Open Stock › 「Image」
+2. Drag a stock photo (photo C) from the library onto the viewer","Photo C is added as a photo PiP
+The main track does not change
+Photo C is first in the Image tab's Recently used",P1,"R-017, R-033",,new,New table
+TC-022,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open
+3. Runs after TC-006 (this row fills the Music list)","1. Open Stock › 「Audio」 › 「Music」
+2. Click add (+) on a library row (music A)","Music A is added to the timeline
+The Music tag shows Recently used above its library, with music A first
+The Sound Effects tag's Recently used does not gain music A",P1,"R-017, R-034",Today's add rules (position and overlap prompts) are not restated by the spec and are not judged here,new,New table
+TC-023,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open
+3. Runs after TC-007 (this row fills the Sound Effects list)","1. Open Stock › 「Audio」 › 「Sound Effects」
+2. Click add (+) on a library row (sound effect A)","Sound effect A is added to the timeline
+The Sound Effects tag shows Recently used above its library, with sound effect A first
+The Music tag's Recently used does not gain sound effect A",P1,"R-014, R-017, R-034",,new,New table
+TC-024,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A new, empty Video Editor project is open (no clip, no aspect ratio set yet)","1. Open Stock › 「Image」
+2. Drag a stock photo from the library to the timeline
+3. Choose an aspect ratio in the prompt","Step 2: the project asks for the aspect ratio
+Step 3: the photo is on the timeline as a main clip",P2,"R-032, R-035",,new,New table
+TC-025,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open
+3. The Video tab's Recently used holds at least one video","1. Open Stock › 「Video」
+2. Click the first video in Recently used
+3. Drag the same video from Recently used to the timeline","Step 2: the hint 「Drag a video to the timeline to add it.」 shows and nothing is added
+Step 3: the video is added to the timeline as a main clip",P2,"R-029, R-030, R-037",Video as PiP (v6.2) note as TC-017,new,New table
+TC-026,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip of 10 s or more is open, the playhead in its middle
+3. The Image tab's Recently used holds at least two photos","1. Open Stock › 「Image」
+2. Click the second photo in Recently used","The photo is added as a PiP starting at the playhead
+It moves to the first place in Recently used",P2,"R-018, R-031, R-037",,new,New table
+TC-027,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open
+3. The Music tag's Recently used holds at least one item","1. Open Stock › 「Audio」 › 「Music」
+2. Click add (+) on the first Recently used row",The music is added to the timeline,P2,"R-034, R-037",,new,New table
+TC-028,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip of 10 s or more is open, the playhead in its middle","1. Open Stock › 「Video」 › See all next to 「Stock videos」
+2. Drag a video from the page to the timeline
+3. Open Stock › 「Image」 › See all next to 「Stock photos」
+4. Click a photo on the page","Step 2: the video is added as a main clip
+Step 4: the photo is added as a PiP starting at the playhead",P2,"R-030, R-031, R-037",,new,New table
+TC-029,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip of 10 s or more is open, the playhead in its middle
+3. The Image tab's Recently used holds at least three photos","1. Open Stock › 「Image」 › the Recently used See all
+2. Click the last photo on the page","The photo is added as a PiP starting at the playhead
+It is now first in the Recently used list",P3,"R-018, R-031, R-037",,new,New table
+TC-030,Adding to the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as a test account without a subscription
+2. A Video Editor project with one main clip is open
+3. The same account's view of the same Premium stock items in the released build (production) is captured for comparison","1. In Stock › 「Video」, 「Image」 and 「Audio」, find the items with a Premium mark
+2. Add one Premium video (drag), one Premium photo (click) and one Premium music (+)","Step 1: Premium items carry the same Premium mark as in the released build
+Step 2: each add shows the same upgrade prompt as in the released build
+Record the mark and every prompt's text (Q-5)",P2,R-036,Q-5: no written list of Premium marks and prompts; compare with the released build,new,New table
+TC-031,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open
+3. Runs after TC-018","1. Drag stock video B to the timeline
+2. Drag stock video C to the timeline
+3. Look at the Video tab's Recently used","Recently used shows 2 items: video C, then video B
+They sit in one row of two 16:9 thumbnails
+The row does not scroll and has no scroll arrows
+Video A is not in the row
+The Video tab shows two See all (Recently used and 「Stock videos」)",P1,"R-004, R-005, R-012, R-017",KC #7637921d29d0,new,New table
+TC-032,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip of 10 s or more is open, the playhead in its middle
+3. The Image list holds no photo other than those added in this table","1. Click stock photos D, E, F and G in this order
+2. Look at the Image tab's Recently used","Recently used shows 3 items: G, F, E, in this order
+D does not show in the panel's Recently used",P1,"R-004, R-006, R-017",,new,New table
+TC-033,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open","1. In Stock › 「Audio」 › 「Music」, click add (+) on music B, C, D and E in this order
+2. Look at the Music tag's Recently used","Recently used shows 3 items: E, D, C, in this order
+B does not show in the panel's Recently used",P2,"R-004, R-007, R-017",Q-3: 3 per tag assumed,new,New table
+TC-034,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open","1. In Stock › 「Audio」 › 「Sound Effects」, click add (+) on sound effects B, C, D and E in this order
+2. Look at the Sound Effects tag's Recently used","Recently used shows 3 items: E, D, C, in this order
+B does not show in the panel's Recently used",P2,"R-004, R-007, R-017",Q-3,new,New table
+TC-035,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project is open
+3. Runs after TC-031 (videos A, B, C added)","1. Open Stock › 「Video」
+2. Click the Recently used See all
+3. Click the back arrow","Step 2: a page lists C, B, A, newest first, and only recently used videos
+Step 2: the page has a back arrow
+Step 3: the Stock panel shows again with the 「Video」 tab selected",P1,"R-008, R-041",,new,New table
+TC-036,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project is open
+3. Runs after TC-032","1. Open Stock › 「Image」
+2. Click the Recently used See all
+3. Click the back arrow","Step 2: the page lists every recently used photo, newest first (G, F, E, D, then the earlier ones)
+Step 3: the Stock panel shows again with the 「Image」 tab selected",P2,"R-008, R-041",,new,New table
+TC-037,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project is open
+3. Runs after TC-033","1. Open Stock › 「Audio」 › 「Music」
+2. Click the Recently used See all
+3. Click the back arrow","Step 2: the page lists every recently used music item, newest first (E, D, C, B, then the earlier ones), and no sound effect
+Step 3: the Stock panel shows again with 「Audio」 › 「Music」 selected",P2,"R-008, R-041",,new,New table
+TC-038,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project is open
+3. Runs after TC-034","1. Open Stock › 「Audio」 › 「Sound Effects」
+2. Click the Recently used See all
+3. Click the back arrow","Step 2: the page lists every recently used sound effect, newest first (E, D, C, B, then the earlier ones), and no music
+Step 3: the Stock panel shows again with 「Audio」 › 「Sound Effects」 selected",P2,"R-008, R-041",,new,New table
+TC-039,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open
+3. Runs after TC-035 (the Video list is C, B, A)","1. Drag video A to the timeline again from the library
+2. Open the Video tab's Recently used See all","Step 1: the panel's Recently used shows A, then C
+Step 2: the list reads A, C, B
+Step 2: A is listed once",P1,R-018,,new,New table
+TC-040,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip of 10 s or more is open, the playhead in its middle
+3. Runs after TC-036","1. Click photo D in the Image library
+2. Open the Image tab's Recently used See all","Step 1: the panel's Recently used shows D, G, F
+Step 2: D is first and listed once",P2,R-018,,new,New table
+TC-041,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open
+3. Runs after TC-037","1. Click add (+) on music B in the Music library
+2. Open the Music tag's Recently used See all","Step 1: the Music Recently used shows B, E, D
+Step 2: B is first and listed once",P2,R-018,The Sound Effects list follows the same rule (update-plan.md › Not added),new,New table
+TC-042,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. Runs after TC-041 (items added in an earlier project)",Open a different Video Editor project (a new one) and open Stock in each tab and tag,"Video, Image, Music and Sound Effects show the same Recently used items, in the same order, as in the earlier project",P1,R-017,,new,New table
+TC-043,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project is open
+3. Each Recently used list has items
+4. The order of each list is recorded","1. Reload the browser page
+2. Open Stock in each tab and tag",Every Recently used list shows the same items in the same order as before the reload,P2,R-038,KP-031 / KP-068,new,New table
+TC-044,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project is open
+3. Each Recently used list has items","In each tab and tag, compare the first Recently used item with the same item in the library","Video and image items show the same thumbnail as in the library
+Audio items show the same name and duration as in the library",P3,R-042,KP-034,new,New table
+TC-045,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. Runs after TC-039 (stock videos added)","1. Open Stock › 「Image」, 「Audio」 › 「Music」 and 「Sound Effects」
+2. Open the Photo Editor in the same Chrome profile and its Stock panel","Step 1: no stock video shows in the Image, Music or Sound Effects Recently used
+Step 2: no stock video shows in the Photo Editor's Recently used",P2,R-024,,new,New table
+TC-046,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. The build also has the Photo Editor Stock revamp (photo-editor-v2-stock-ui-revamp)","1. Open the Photo Editor in this Chrome profile and add stock photo H from its Stock panel
+2. Open a Video Editor project in the same profile and open Stock › 「Image」",Photo H is first in the Video Editor's Image Recently used,P1,R-023,KC #6e246e9106fe; the Photo Editor side is that spec's feature,new,New table
+TC-047,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. The build also has the Photo Editor Stock revamp
+3. A Video Editor project with one main clip of 10 s or more is open, the playhead in its middle","1. Click stock photo J in Stock › 「Image」
+2. Open the Photo Editor in the same Chrome profile and its Stock panel",Photo J is first in the Photo Editor's Recently used,P1,R-023,,new,New table
+TC-048,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account","1. Open Podcast Studio in this Chrome profile and add a stock music item (music F) to a project
+2. Open a Video Editor project in the same profile and open Stock › 「Audio」 › 「Music」",Music F is first in the Music Recently used,P2,R-025,PM confirmed 2026-12-01,new,New table
+TC-049,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open","1. Click add (+) on music G in Stock › 「Audio」 › 「Music」
+2. Open Podcast Studio in the same Chrome profile and its recently used music",Music G is first in Podcast Studio's recently used music,P2,R-025,,new,New table
+TC-050,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account","1. Open Podcast Studio in this Chrome profile and add a stock sound effect (sound effect F) to a project
+2. Open a Video Editor project in the same profile and open Stock › 「Audio」 › 「Sound Effects」","Sound effect F is first in the Sound Effects Recently used
+It does not show in the Music Recently used",P2,R-025,,new,New table
+TC-051,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip is open","1. Click add (+) on sound effect G in Stock › 「Audio」 › 「Sound Effects」
+2. Open Podcast Studio in the same Chrome profile and its recently used sound effects",Sound effect G is first in Podcast Studio's recently used sound effects,P2,R-025,,new,New table
+TC-052,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. The Music list holds at least three items","1. In Podcast Studio, pin the oldest item of its recently used music
+2. Open a Video Editor project in the same Chrome profile and open Stock › 「Audio」 › 「Music」 and its Recently used See all","No pin mark and no pin control show on any Music row
+The list stays newest first
+The pinned item is not moved to the top",P3,R-026,Q-8: whether hiding the pins also means no pinned order is assumed,new,New table
+TC-053,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en)
+2. The default test account has Recently used items in this Chrome profile
+3. A second test account that has added no stock in this profile can sign in here (needs the user's go-ahead: the run rules switch accounts by profile, not by signing out)","1. Sign out and sign in as the second account
+2. Open a Video Editor project and Stock in each tab and tag
+3. Sign out and sign in as the default account again
+4. Open Stock in each tab and tag","Step 2: none of the default account's Recently used items show (lists hidden)
+Step 4: the default account's Recently used items show again, in the same order",P2,R-020,Parked: second-account-same-profile (phases.json),new,New table
+TC-054,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. The default test account has Recently used items in its usual Chrome profile
+2. A second Chrome profile signed in as the same account (needs the user's go-ahead and sign-in)","1. In the second profile, open a Video Editor project
+2. Open Stock in each tab and tag",No Recently used shows in any tab or tag (each shows only its library and its See all),P2,"R-021, R-022",Parked: same-account-second-profile (phases.json). Evidence that the lists are kept in the browser only,new,New table
+TC-055,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. The Image library has at least 51 photos (else Blocked as test-data)
+3. A Video Editor project with one main clip of 10 s or more is open, the playhead in its middle","1. Click 50 different stock photos, in a recorded order
+2. Open the Image Recently used See all and count
+3. Click a 51st photo never added before
+4. Open the Recently used See all and count","Step 2: 50 photos, newest first
+Step 4: 50 photos, the 51st photo first
+Step 4: record which photo left the list (Q-7: the oldest is assumed)",P3,R-019,Parked when the library has fewer than 51 photos (stock-library-51). Q-7,new,New table
+TC-056,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A stock item in a Recently used list has been removed from the stock library by RD on demo (needs RD)","1. Open Stock in the tab of the removed item
+2. Open its Recently used See all
+3. Try to add the removed item if it shows","Record what Recently used and its See all show for the removed item, and what adding it does
+Any outcome is recorded as Fail (question) for RD and PM until Q-4 is answered",P3,R-027,Parked: stock-item-removed (phases.json). Q-4,new,New table
+TC-057,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on demo (en), signed in as the default test account
+2. A Video Editor project with one main clip of 10 s or more is open, the playhead in its middle","1. Click stock photo K (never added before) in Stock › 「Image」
+2. Press Ctrl+Z
+3. Look at the Image Recently used","Step 2: photo K leaves the timeline
+Step 3: photo K stays first in Recently used (Q-9 assumption)
+Record what the list shows",P3,R-017,Q-9,new,New table
+TC-058,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. A Chrome window on demo (en) with no MyEdit sign-in (a separate signed-out profile; never sign the test accounts out for this)","Open the Video Editor from its landing page /en/video-editor/online-video-editor and its button into the tool","The Video Editor does not open while signed out
+No Stock panel can be reached
+Record what is shown instead (a sign-in prompt or page)",P3,R-028,Landing page from KC derived-video-editor-music-panel (Live Pages). KP-041,new,New table
+TC-059,Layout,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome on demo (en), signed in as the default test account
+2. A Video Editor project is open with Stock › 「Audio」 › 「Sound Effects」 selected","1. Resize the window from 1440 × 900 to 1280 × 720
+2. Resize it back to 1440 × 900","Steps 1–2: 「Audio」 stays the selected tab
+Steps 1–2: 「Sound Effects」 stays the selected tag",P3,R-045,KP-028,new,New table
+TC-060,Layout,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1280 × 720 on demo (en), signed in as the default test account
+2. A Video Editor project is open
+3. Each Recently used list has items","1. Open Stock
+2. In each tab and tag, scroll to the end of the panel","The tabs, Recently used, both See all and the library are reachable in every tab and tag
+Nothing is cut off without a way to scroll to it",P3,R-044,KP-052,new,New table

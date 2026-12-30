@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/animated-chart-support-reference-image",
+  "platform": "web",
+  "title": "Animated Chart: Support Reference Image",
+  "draft": "20261230-110335",
+  "created_at": "2026-12-30T03:03:35.827Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-animated-chart-support-reference-image-20261230-ba88f31.md",
+      "sha256": "989a8552196d8ae5c01234d1b5ed87431c93fadd33413a14c67132c0a217d67a",
+      "bytes": 3954
+    }
+  ],
+  "spec_set_sha256": "7a3ab78fb35f9a8f4e2057efdaa81ceee60de729ad8526557cf9e52a05333763"
+}

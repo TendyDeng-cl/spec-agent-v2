@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/video-editor-add-upload-ui-on-left-panel",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T13:22:46.659Z",
+  "spec_set_sha256": "5ad126a306ce4251022559402b3e8c297bdd4b5a2dc32332caad554818a1e24d",
+  "files": [
+    {
+      "name": "kc-video-editor-add-upload-ui-on-left-panel-20261229-a705083.md",
+      "sha256": "3848339abdada2c1b4eb1c7905b56e582a31e8f7200208f1c6482caa246bc65f",
+      "bytes": 11586
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/photo-editor-v2-title-template",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T22:22:10.243Z",
+  "spec_set_sha256": "931ee2fe6d9e55be194b16a55280400e2f03fb2cc0e2000d88abdd07096ae543",
+  "files": [
+    {
+      "name": "kc-photo-editor-v2-title-template-20261230-2418b0c.md",
+      "sha256": "3b54d6f69984e651703c4cc366dde713fad730775f7b22fb0219e1c739fcf7e0",
+      "bytes": 12752
+    }
+  ]
+}

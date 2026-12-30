@@ -1,0 +1,443 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Entry and navigation,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The Launcher is open
+3. The account has at least one Video Editor project",Open a Video Editor project from the Launcher's project list,"The project opens in a new browser tab
+The Launcher tab stays open",P1,R-001,,new,New table (REQ-001)
+TC-002,Entry and navigation,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The account has uploaded videos",Open a Video Editor project and look at the left panel as the editor loads,"The left panel shows the Uploads panel
+Its 「Video」 tab is selected
+The videos listed are the account's own uploaded videos (the same as the Launcher Uploads page's Video tab)",P1,R-004,,new,New table (REQ-001)
+TC-003,Entry and navigation,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open",Look over the editor's top bar and left rail for a Back button,There is no Back button,P2,R-002,,new,New table (REQ-001)
+TC-004,Entry and navigation,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open",Click the MyEdit logo,The Launcher opens,P2,R-003,Record whether the Launcher opens in the same tab or switches to the Launcher tab (the spec does not say).,new,New table (REQ-001)
+TC-005,Left rail,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project has just opened",Read the left rail from top to bottom,"The items are, in order: Uploads, Creations, Text, Subtitles, Stickers, Stock, Transitions
+「Projects」 is at the very bottom of the rail",P2,"R-005, R-007",,new,New table (REQ-001)
+TC-006,Left rail,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open",Look for the old panels in the left rail,"There is no Videos, Photos or Music item
+No item reads 「My Projects」",P2,"R-006, R-007",,new,New table (REQ-001)
+TC-007,Panel top and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on the Uploads panel",Read the top of the Uploads panel before typing anything,"「Upload your media」 is at the top of the panel
+A search field shows the placeholder 「Search uploads」
+A sort button is there",P1,R-008,,new,New table (REQ-001)
+TC-008,Panel top and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on the Uploads panel","1. Read the tabs
+2. Click 「Image」","Step 1: the tabs are 「Video」 | 「Image」 | 「Audio」, with Video first
+Step 1: the selected Video tab looks clearly different from the others
+Step 2: Image becomes the selected tab and lists image files",P2,"R-009, R-062",,new,New table (REQ-001)
+TC-009,Panel top and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on the Uploads panel",Click the 「Audio」 tab and read the tag row in full,"There are two tags, 「Uploads」 and 「Recordings」
+「Uploads」 is selected and looks clearly different from 「Recordings」
+There is no other tag",P2,"R-010, R-062",Q-1: the Launcher page now has 「All」 too; KC question #fa3df926b34f is open. A third tag is recorded as a Fail (question) for PM.,new,New table (REQ-001)
+TC-010,Panel top and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The account has a recording made in Podcast Studio and an uploaded audio file
+3. A Video Editor project is open on the Uploads panel","1. Click the 「Audio」 tab
+2. Click 「Recordings」","The Podcast Studio recording is listed
+The uploaded audio file is not listed under Recordings",P2,R-011,Fixture: one recording made in Podcast Studio (desktop Chrome) before the run.,new,New table (REQ-001)
+TC-011,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video
+3. A short MP4 video file is on the computer","1. Click 「Upload your media」
+2. Choose the MP4 video","While it uploads the video shows the same processing UI the editor shows today
+The processing state never goes back and ends as a normal thumbnail
+The video is listed first in the Video tab",P1,"R-012, R-013, R-022, R-055","Evidence: screen recording from the choice to the finished thumbnail. Compare the processing UI with the current editor's (before this build).",new,New table (REQ-001)
+TC-012,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video
+3. A JPG image file is on the computer","1. Click 「Upload your media」
+2. Choose the JPG image","The panel switches to the Image tab
+The image is listed first in the Image tab",P1,"R-012, R-014",,new,New table (REQ-001)
+TC-013,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Image
+3. An MP3 audio file is on the computer","1. Click 「Upload your media」
+2. Choose the MP3 file","The panel switches to the Audio tab with the 「Uploads」 tag selected
+The audio file is listed first",P1,"R-012, R-014",Q-1: if PM adds 「All」 the tag selected after an upload changes (RD suggests All).,new,New table (REQ-001)
+TC-014,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Audio
+3. A short MP4 video file is on the computer","1. Click 「Upload your media」
+2. Choose the MP4 video","The panel switches to the Video tab
+The video is listed first in the Video tab",P2,R-014,,new,New table (REQ-001)
+TC-015,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video
+3. A JPG image, an MP4 video and an MP3 file are on the computer","1. Click 「Upload your media」
+2. Choose the JPG first, the MP4 second and the MP3 last in one picker","The panel switches to the Image tab (the first file's type)
+The video is listed in the Video tab and the audio file in the Audio tab",P2,"R-012, R-015",Q-6: which file counts as first in a picker is not defined; record the picker's order.,new,New table (REQ-001)
+TC-016,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video
+3. A JPG image file is on the computer","1. Click 「Upload your media」
+2. Choose the JPG image","The panel does not stay on the Video tab
+Record whether a toast appears after the upload and its text",P3,R-016,Q-3: a toast is recorded as a Fail (question) for PM. The Launcher page's toast is 「Your files have been uploaded.」 (Launcher spec).,new,New table (REQ-001)
+TC-017,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on the Uploads panel
+3. 20 small JPG files with numbered names are on the computer","1. Click 「Upload your media」
+2. Choose all 20 JPG files","All 20 images are added to the Image tab
+No error dialog appears",P2,R-022,,new,New table (REQ-001)
+TC-018,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on the Uploads panel
+3. 21 small JPG files with numbered names are on the computer","1. Click 「Upload your media」
+2. Choose all 21 JPG files
+3. Reload the editor and open the Image tab","No more than 20 of the images are added
+A dialog names the 20-file limit
+Record which files were added and the dialog's text",P2,R-022,Q-4: the Launcher spec adds the first 20 and shows 「You can upload up to 20 files at a time」; this spec only says the limit is the same.,new,New table (REQ-001)
+TC-019,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video
+3. An MP4 video, a JPG image and a PDF file are on the computer","1. Click 「Upload your media」
+2. Choose the MP4 first, the PDF second and the JPG last
+3. Reload the editor","Step 2: today's error dialog appears for the PDF
+Step 2: the PDF is not listed in any tab
+Step 3: the MP4 and the JPG are still listed in their tabs",P2,"R-023, R-012","Compare the dialog with the current editor's unsupported-file dialog. The spec gives no format list, so only a plainly non-media file is used.",new,New table (REQ-001)
+TC-020,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video
+3. A PDF file and a JPG image are on the computer","1. Click 「Upload your media」
+2. Choose the PDF first and the JPG second
+3. Close the error dialog","The JPG is added to the Image tab
+Record which tab the panel shows after the upload",P3,"R-015, R-023",Q-6: the first file is skipped; the spec does not say which tab follows. Any outcome is recorded for PM.,new,New table (REQ-001)
+TC-021,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video
+3. Sort is 「Uploaded (New-Old)」
+4. One video is pinned and two others are not","1. Click 「Upload your media」
+2. Choose a new MP4 video","The pinned video stays first in its own row
+The new video is the first of the unpinned videos",P2,"R-012, R-030",Q-7 assumption.,new,New table (REQ-001)
+TC-022,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video
+3. Sort is 「Alphabetical (A-Z)」
+4. A video file named 「zz-new.mp4」 is on the computer","1. Click 「Upload your media」
+2. Choose 「zz-new.mp4」","Record where the new video is listed (first, or in its alphabetical place)",P3,"R-012, R-036",Q-7: any outcome is recorded for PM.,new,New table (REQ-001)
+TC-023,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The account's cloud storage is full (plan, used and total storage recorded)
+3. A Video Editor project is open on the Uploads panel","1. Click 「Upload your media」
+2. Choose a short MP4 video
+3. Reload the editor","Step 2: today's storage-full dialog appears
+Step 3: record whether the video is listed in the Video tab",P2,R-024,"Needs an account whose storage is already full (KP-067): never fill an account, delete data or change the plan to make one. Without it the row is Blocked (test-data).",new,New table (REQ-001)
+TC-024,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on the Uploads panel
+3. A short MP4 video file is on the computer",Drag the MP4 from the computer and hold it over the left panel without dropping,The Uploads panel shows an overlay with 「Drop files here to upload」,P1,R-017,Evidence: screenshot taken while the file is held over the panel. The design does not draw this state.,new,New table (REQ-001)
+TC-025,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Image
+3. The project's timeline has one main clip
+4. A short MP4 video file is on the computer","1. Drag the MP4 over the left panel
+2. Drop it on the panel","While it uploads the video shows today's processing UI
+The panel switches to the Video tab and the video is listed first
+The timeline still has only its one main clip",P1,"R-020, R-021, R-012",,new,New table (REQ-001)
+TC-026,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Audio
+3. A JPG image file is on the computer",Drag the JPG onto the left panel and drop it,"The panel switches to the Image tab
+The image is listed first",P2,R-020,,new,New table (REQ-001)
+TC-027,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video
+3. An MP3 file, a JPG image and an MP4 video are on the computer",Select the MP3 first and the other two after it in the file manager and drop the three on the left panel together,"The panel switches to the Audio tab
+The image is listed in the Image tab and the video in the Video tab
+Nothing is added to the timeline",P2,"R-020, R-015, R-021",Q-6: record the order the file manager hands the files over.,new,New table (REQ-001)
+TC-028,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open with the Text panel open
+3. A JPG image file is on the computer","1. Drag the JPG over the left panel and hold it there
+2. Drop it","Step 1: the left panel switches to Uploads and shows 「Drop files here to upload」
+Step 2: the image is listed first in the Image tab",P2,"R-018, R-017, R-020",,new,New table (REQ-001)
+TC-029,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A new Video Editor project is open with an empty timeline (the viewer shows its import screen)
+3. A JPG image file not uploaded before is on the computer","1. Drag the JPG onto the viewer and drop it
+2. Reload the editor and open the Image tab","Record whether the image is added to the project
+Record whether the image is listed in the Image tab after the reload
+Any outcome is recorded as a Fail (question) for PM until Q-2 is answered",P2,R-019,Q-2 (KC #dc9d027a6031): the spec says the drop does not upload but also that add behaviour stays as today. Today the drop adds a main clip and saves the file.,new,New table (REQ-001)
+TC-030,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open with one main clip on the timeline
+3. An MP4 video not uploaded before is on the computer","1. Drag the MP4 onto the timeline and drop it
+2. Reload the editor and open the Video tab","Record whether the video is added to the timeline
+Record whether the video is listed in the Video tab after the reload
+Any outcome is recorded as a Fail (question) for PM until Q-2 is answered",P2,R-019,Q-2 (KC #dc9d027a6031).,new,New table (REQ-001)
+TC-031,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on the Uploads panel
+3. A JPG image not uploaded before is on the computer","1. Drag the JPG onto the editor's top bar and drop it
+2. Reload the editor and open the Image tab","No overlay shows over the top bar
+The image is not listed in the Image tab",P3,R-019,,new,New table (REQ-001)
+TC-032,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on the Uploads panel
+3. 21 small JPG files with numbered names are on the computer","1. Drop all 21 JPG files on the left panel together
+2. Reload the editor and open the Image tab","No more than 20 of the images are added
+A dialog names the 20-file limit
+Record which files were added and the dialog's text",P2,R-022,Q-4.,new,New table (REQ-001)
+TC-033,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on the Uploads panel
+3. A PDF file and a JPG image are on the computer","1. Drop the PDF and the JPG on the left panel together
+2. Reload the editor","Step 1: today's error dialog appears for the PDF
+Step 2: the JPG is listed in the Image tab
+Step 2: the PDF is not listed in any tab",P2,R-023,,new,New table (REQ-001)
+TC-034,Thumbnails and audio rows,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The account has at least three uploaded videos, one of exactly 1:00
+3. A Video Editor project is open on Uploads › Video",Look at the video thumbnails,"Each thumbnail is 16:9 and shows the video's duration
+No file name is shown under the thumbnails
+The 1:00 video reads as one minute, never 00:60",P2,"R-025, R-028, R-061",Fixture: a 60-second MP4.,new,New table (REQ-001)
+TC-035,Thumbnails and audio rows,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The account has at least four uploaded images
+3. A Video Editor project is open on Uploads › Image",Look at the image thumbnails,"The thumbnails are square
+They are laid out in three columns
+No file name is shown under the thumbnails",P2,"R-026, R-028",,new,New table (REQ-001)
+TC-036,Thumbnails and audio rows,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The account has uploaded audio files, one of exactly 1:00
+3. A Video Editor project is open on Uploads › Audio",Look at the audio rows,"Each row shows the file's name and duration
+Each row has a Play button and an Add (+) button
+The 1:00 file reads as one minute, never 00:60",P2,"R-027, R-061",Fixture: a 60-second MP3.,new,New table (REQ-001)
+TC-037,Thumbnails and audio rows,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The account has an uploaded audio file at least 20 seconds long
+3. A Video Editor project is open on Uploads › Audio","1. Click Play on the audio row
+2. Click the 「Video」 tab while it plays","Step 1: the audio plays
+Step 2: the audio stops",P2,"R-027, R-060",Evidence: screen recording with sound.,new,New table (REQ-001)
+TC-038,Thumbnails and audio rows,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video with uploaded videos",Hover over a video thumbnail,"More and Pin appear on the thumbnail
+More is to the left of Pin",P2,R-029,,new,New table (REQ-001)
+TC-039,Thumbnails and audio rows,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Image with uploaded images",Hover over an image thumbnail,"More and Pin appear on the thumbnail
+More is to the left of Pin",P2,R-029,,new,New table (REQ-001)
+TC-040,Thumbnails and audio rows,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Audio with uploaded audio files",Hover over an audio row,"More and Pin appear on the row
+More is to the left of Pin",P2,R-029,,new,New table (REQ-001)
+TC-041,Thumbnails and audio rows,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video
+3. A portrait video recorded on a phone (rotation metadata) with a recognisable upright subject is on the computer","1. Click 「Upload your media」
+2. Choose the portrait video",The video's thumbnail shows the subject upright,P3,R-057,KP-069: make an upright reference first and upload the untouched original.,new,New table (REQ-001)
+TC-042,Thumbnails and audio rows,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Image
+3. A JPG with an EXIF orientation tag and a recognisable upright subject is on the computer","1. Click 「Upload your media」
+2. Choose the JPG",The image's thumbnail shows the subject upright,P3,R-057,KP-069.,new,New table (REQ-001)
+TC-043,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video with at least four uploaded videos and none pinned","1. Hover over the third video
+2. Click Pin","The video moves to the first row on its own
+A thin divider follows the pinned row
+The other videos start on a new row below the divider
+The pinned video's Pin looks clearly different from an unpinned one",P1,"R-030, R-062",,new,New table (REQ-001)
+TC-044,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Image with at least six uploaded images and none pinned",Pin four of the images one after another,"The four pinned images fill the first row and start a second row
+A thin divider follows the pinned rows
+The unpinned images start on a new row below the divider",P2,R-030,,new,New table (REQ-001)
+TC-045,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A video was pinned in the Video Editor's Uploads panel (TC-043)",Open the Launcher Uploads page and its Video tab in another browser tab,The video pinned in the editor is pinned on the Launcher page too,P2,R-031,,new,New table (REQ-001)
+TC-046,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open in one browser tab and the Launcher Uploads page in another","1. On the Launcher page pin an image that is not pinned
+2. Reload the editor tab and open its Image tab",The image pinned on the Launcher page is pinned in the editor,P2,R-031,,new,New table (REQ-001)
+TC-047,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video with one pinned video","1. Hover over the pinned video
+2. Click Pin","The video is no longer pinned
+It returns among the unpinned videos and the pinned row and divider are gone",P3,R-030,Q-8: the spec does not say how a pin is removed; record what the click does.,new,New table (REQ-001)
+TC-048,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video with an uploaded video of known name, resolution and duration","1. Hover over the video
+2. Click More","An info card opens
+It shows the file name, the date and time the file was added, the resolution and the duration
+The name, resolution and duration are those of this video
+It has Download and Delete buttons",P2,"R-032, R-058, R-061",,new,New table (REQ-001)
+TC-049,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Image with an uploaded image of known name and resolution","1. Hover over the image
+2. Click More","An info card opens
+It shows the file name, the date and time the file was added and the resolution
+The name and resolution are those of this image
+It has Download and Delete buttons",P2,"R-032, R-058",,new,New table (REQ-001)
+TC-050,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Audio with an uploaded audio file of known name and duration","1. Hover over the audio row
+2. Click More","An info card opens
+It shows the file name, the date and time the file was added and the duration
+The name and duration are those of this file
+It has Download and Delete buttons",P2,"R-032, R-058",,new,New table (REQ-001)
+TC-051,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video with an uploaded MP4 whose original is on the computer","1. Open the video's info card
+2. Click Download","The video is downloaded
+The downloaded file has the original's content, orientation and duration
+Its extension matches its format (.mp4)",P2,"R-033, R-059",,new,New table (REQ-001)
+TC-052,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Image with an uploaded image","1. Open the image's info card
+2. Click Delete",The same delete confirmation dialog as on the Launcher Uploads page appears (same title and buttons),P2,R-034,Compare with the Launcher Uploads page's delete confirmation on the same build; the spec quotes no dialog text.,new,New table (REQ-001)
+TC-053,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The delete confirmation is open for an image (TC-052)",Choose the dialog's cancel button,"The dialog closes
+The image is still listed in the Image tab",P2,R-034,,new,New table (REQ-001)
+TC-054,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The delete confirmation is open for an image that no project uses","1. Choose the dialog's confirm button
+2. Open the Launcher Uploads page's Image tab in another browser tab","Step 1: the image is gone from the editor's Image tab
+Step 2: the image is not listed on the Launcher page",P1,R-034,Use a throwaway image uploaded for this row.,new,New table (REQ-001)
+TC-055,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on the Uploads panel",Click the sort button,"A menu opens beside the sort button without covering it
+It lists, in order: 「Uploaded (New-Old)」, 「Uploaded (Old-New)」, 「Alphabetical (A-Z)」, 「Alphabetical (Z-A)」
+All four options are visible or can be scrolled to inside the menu",P2,"R-035, R-063",,new,New table (REQ-001)
+TC-056,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 in a Chrome profile where the sort was never changed
+2. A Video Editor project is open on the Uploads panel",Click the sort button,"「Uploaded (New-Old)」 is the chosen option
+It looks clearly different from the other options",P2,"R-035, R-062",Use a fresh Chrome profile or clear the site's stored data first.,new,New table (REQ-001)
+TC-057,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. Three videos were uploaded one after another in this order: 「b-clip」, 「c-clip」, 「a-clip」
+3. A Video Editor project is open on Uploads › Video",Choose 「Uploaded (New-Old)」 in the sort menu,The order is a-clip · c-clip · b-clip (newest first),P2,R-036,No video pinned during the sort rows.,new,New table (REQ-001)
+TC-058,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The three videos of TC-057 are uploaded
+3. A Video Editor project is open on Uploads › Video",Choose 「Uploaded (Old-New)」 in the sort menu,The order is b-clip · c-clip · a-clip (oldest first),P2,R-036,,new,New table (REQ-001)
+TC-059,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The three videos of TC-057 are uploaded
+3. A Video Editor project is open on Uploads › Video",Choose 「Alphabetical (A-Z)」 in the sort menu,The order is a-clip · b-clip · c-clip,P2,R-036,,new,New table (REQ-001)
+TC-060,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The three videos of TC-057 are uploaded
+3. A Video Editor project is open on Uploads › Video",Choose 「Alphabetical (Z-A)」 in the sort menu,The order is c-clip · b-clip · a-clip,P2,R-036,,new,New table (REQ-001)
+TC-061,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video","1. Choose 「Alphabetical (A-Z)」 in the sort menu
+2. Reload the editor
+3. Open the sort menu","「Alphabetical (A-Z)」 is still chosen
+The videos are still in A-Z order",P2,R-037,,new,New table (REQ-001)
+TC-062,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video","1. Choose 「Alphabetical (Z-A)」 in the sort menu
+2. Click the 「Image」 tab
+3. Open the sort menu",「Alphabetical (Z-A)」 is chosen on the Image tab too,P3,R-037,Q-5 assumption: one choice for the three tabs (as the Launcher page).,new,New table (REQ-001)
+TC-063,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The editor's sort is 「Alphabetical (Z-A)」 (TC-062) and the Launcher page's sort was left at its default",Open the Launcher Uploads page in the same browser and open its sort menu,Record which sort option the Launcher page shows,P3,R-037,Q-5: whether the editor and the Launcher page share the stored choice is not stated; any outcome is recorded for PM.,new,New table (REQ-001)
+TC-064,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video with uploaded videos","1. Click the sort button
+2. With the sort menu open, hover over a video and click More",Only one of the sort menu and the info card is open,P3,R-063,,new,New table (REQ-001)
+TC-065,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The three videos of TC-057 are uploaded
+3. A Video Editor project is open on Uploads › Video",Type 「a-cl」 in the search field,"Only 「a-clip」 is listed
+The other videos are hidden",P1,R-038,,new,New table (REQ-001)
+TC-066,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A video named 「beach.mp4」 and an image named 「beach.jpg」 are uploaded
+3. A Video Editor project is open on Uploads › Image",Type 「beach」 in the search field,"Only 「beach.jpg」 is listed in the Image tab
+The video 「beach.mp4」 does not appear in the Image tab",P2,R-038,,new,New table (REQ-001)
+TC-067,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video",Type 「qqzzxx」 in the search field,"The panel shows 「No results found.」
+The hint 「Please try a different search.」 shows with it
+The message does not repeat 「qqzzxx」",P2,R-039,,new,New table (REQ-001)
+TC-068,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Image with sort 「Alphabetical (Z-A)」 and 「beach」 in the search field","1. Resize the browser window to 1280 × 720
+2. Resize it back to 1440 × 900","The Image tab stays selected
+The sort is still 「Alphabetical (Z-A)」
+The search field still holds 「beach」",P3,R-064,,new,New table (REQ-001)
+TC-069,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account that has no uploaded videos
+2. A Video Editor project is open on Uploads › Video",Look at the Video tab,"Only the line 「You don't have any video uploads yet」 is shown
+There is no button in the empty tab
+「No uploads yet」 does not appear",P2,R-040,Needs a test account with no uploads. The Launcher spec writes the same strings with a curly apostrophe (don’t); the spec here uses a straight one.,new,New table (REQ-001)
+TC-070,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account that has no uploaded images
+2. A Video Editor project is open on the Uploads panel",Click the 「Image」 tab,"Only the line 「You don't have any image uploads yet」 is shown
+There is no button in the empty tab",P2,R-041,,new,New table (REQ-001)
+TC-071,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account that has no uploaded audio
+2. A Video Editor project is open on the Uploads panel",Click the 「Audio」 tab,"Under the 「Uploads」 tag only the line 「You don't have any audio uploads yet」 is shown
+There is no button in the empty tab",P2,R-042,,new,New table (REQ-001)
+TC-072,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900 with a test account that has no Podcast Studio recordings
+2. A Video Editor project is open on Uploads › Audio",Click the 「Recordings」 tag,"Only the line 「You don't have any recordings yet」 is shown
+There is no button",P2,R-043,,new,New table (REQ-001)
+TC-073,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open on Uploads › Video with one main clip on the timeline",Click a video thumbnail,"The hint 「Drag a video to the timeline to add it.」 shows
+Nothing is added to the timeline or the viewer",P1,R-044,,new,New table (REQ-001)
+TC-074,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A new Video Editor project is open with an empty timeline, on Uploads › Video",Drag a video thumbnail to the timeline and drop it,"The aspect ratio prompt appears (first main clip)
+After the prompt the video is on the timeline as a main clip",P1,"R-045, R-053",,new,New table (REQ-001)
+TC-075,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open with a main clip of at least 10 s and the playhead at 00:05
+3. The Uploads panel is on its Image tab",Click an image thumbnail,The image is added as a PiP starting at the playhead (00:05),P1,R-046,,new,New table (REQ-001)
+TC-076,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open with one main clip, on Uploads › Image",Drag an image thumbnail to the timeline and drop it,The image is added to the timeline as a main clip,P1,R-047,,new,New table (REQ-001)
+TC-077,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open with one main clip, on Uploads › Image",Drag an image thumbnail onto the viewer and drop it,The image is added as a photo PiP,P2,R-048,,new,New table (REQ-001)
+TC-078,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A new Video Editor project is open with an empty timeline, on Uploads › Image",Drag an image thumbnail to the timeline and drop it,"The aspect ratio prompt appears (first main clip)
+After the prompt the image is on the timeline as a main clip",P2,"R-047, R-053",,new,New table (REQ-001)
+TC-079,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open with a main clip of at least 20 s, no music clip and the playhead at 00:05
+3. The Uploads panel is on its Audio tab",Click + on an audio row,The audio is added starting at the playhead (00:05),P1,R-049,,new,New table (REQ-001)
+TC-080,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open with a main clip of at least 60 s and a 10 s music clip at 00:00
+3. The playhead is on the music clip
+4. An uploaded audio file shorter than the time left after the music clip is on the Audio tab",Click + on that audio row,The editor offers to add the new audio or to replace the music clip,P2,R-050,"Compare the choice with the current editor (unchanged behaviour, KC #6cd73123de0e).",new,New table (REQ-001)
+TC-081,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open with a 20 s main clip and a 15 s music clip at 00:00
+3. The playhead is on the music clip
+4. An uploaded audio file longer than 10 s is on the Audio tab","1. Click + on that audio row
+2. Confirm","Step 1: a confirmation appears before anything changes
+Step 2: the new audio replaces the overlapping music",P2,R-051,The new audio does not fit after the music clip (only 5 s left). Compare with the current editor.,new,New table (REQ-001)
+TC-082,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. A Video Editor project is open with one main clip, on Uploads › Audio",Drag an audio row to the timeline and drop it,Nothing is added to the timeline,P2,R-052,KC #6cd73123de0e: audio is + only.,new,New table (REQ-001)
+TC-083,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. The account has an uploaded file the Video Editor can't use (for example a video with an unsupported codec)
+3. A Video Editor project is open with one main clip",Drag that file's thumbnail to the timeline and drop it,"The editor's existing error for that file appears
+The file is not added",P3,R-054,"Fixture: a file that uploads but the editor can't use; if none can be made, the row is Blocked (test-data).",new,New table (REQ-001)
+TC-084,Product rules,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+2. Files were added in this session by 「Upload your media」 (TC-011) and by dropping (TC-025)","1. Reload the editor
+2. Open the Launcher Uploads page in another browser tab","Step 1: both files are still listed in their tabs
+Step 2: the Launcher page lists both files in the matching tabs",P2,"R-056, R-012, R-020",KP-068: persistence is checked after a reload.,new,New table (REQ-001)
+TC-085,Product rules,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome at 1280 × 720
+2. A Video Editor project is open on Uploads › Video with uploaded videos","1. Look at the left panel
+2. Open a video's info card","Step 1: 「Upload your media」, the search field, the sort button, the tabs and the thumbnails can be reached, by scrolling if needed
+Step 2: the info card can be closed and does not leave the tabs unreachable",P3,R-065,,new,New table (REQ-001)

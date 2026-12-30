@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/animated-chart-support-reference-image",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-30T03:03:35.825Z",
+  "spec_set_sha256": "7a3ab78fb35f9a8f4e2057efdaa81ceee60de729ad8526557cf9e52a05333763",
+  "files": [
+    {
+      "name": "kc-animated-chart-support-reference-image-20261230-ba88f31.md",
+      "sha256": "989a8552196d8ae5c01234d1b5ed87431c93fadd33413a14c67132c0a217d67a",
+      "bytes": 3954
+    }
+  ]
+}

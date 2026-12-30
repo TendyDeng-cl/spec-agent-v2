@@ -1,0 +1,72 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Custom tab photo slot,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a test account
+2. Chrome window 1440 × 900
+3. Image to Video open on its Custom tab (https://demo.myedit.online/en/video-editor/image-to-video, entered into the tool from that page)
+4. The photo slot is empty",Look at the Custom tab's photo slot,"「Import a Photo」 is shown in the photo slot
+「Create Image with AI」 is not shown anywhere on the Custom tab",P1,"R-001, R-002","PM-only: no Design frame yet (Design not needed, spec 2026-12-01). Q-1: the slot's layout is not checked. Builds without the feature still show both buttons (Knowledge Center, 2026-12-29).",new,New table (REQ-001)
+TC-002,Custom tab photo slot,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a test account
+2. Chrome window 1440 × 900
+3. Image to Video open on its Custom tab (https://demo.myedit.online/en/video-editor/image-to-video, entered into the tool from that page)
+4. The photo slot is empty
+5. A JPG photo on the computer","1. Click 「Import a Photo」
+2. Choose the JPG photo from the computer","The chosen photo appears in the photo slot
+「Create Image with AI」 does not appear at any step",P1,R-002,"PM-only: no Design frame yet (Design not needed, spec 2026-12-01). Q-3: if the build shows an import menu or popup first, choose the computer option in it.",new,New table (REQ-001)
+TC-003,Custom tab photo slot,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a test account
+2. Chrome window 1440 × 900
+3. Image to Video open on its Custom tab (https://demo.myedit.online/en/video-editor/image-to-video, entered into the tool from that page)
+4. The photo slot is empty","1. Hover over the empty photo slot
+2. Read every button and link in the slot","The slot offers 「Import a Photo」 only
+No entry in the slot leads to AI Image Generator or another tool for making the source photo",P2,R-003,"PM-only: no Design frame yet (Design not needed, spec 2026-12-01). PM confirmed no replacement entry (2026-12-01).",new,New table (REQ-001)
+TC-004,Custom tab photo slot,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a test account
+2. Chrome window 1440 × 900
+3. Image to Video open on its Custom tab (https://demo.myedit.online/en/video-editor/image-to-video, entered into the tool from that page)
+4. A photo is in the photo slot, imported through 「Import a Photo」",Hover over the photo in the photo slot,「Create Image with AI」 is not shown,P2,R-004,"PM-only: no Design frame yet (Design not needed, spec 2026-12-01). Q-2: the replace control's name and look are not checked.",new,New table (REQ-001)
+TC-005,Custom tab photo slot,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a test account
+2. Chrome window 1440 × 900
+3. Image to Video open on its Custom tab (https://demo.myedit.online/en/video-editor/image-to-video, entered into the tool from that page)
+4. The photo slot is empty","1. Open the Model list
+2. Choose a model other than the one chosen on arrival
+3. Look at the photo slot","「Create Image with AI」 is not shown
+「Import a Photo」 is shown",P3,R-001,"PM-only: no Design frame yet (Design not needed, spec 2026-12-01). Variant of TC-001: the spec removes the button from the Custom tab with no model condition.",new,New table (REQ-001)
+TC-006,Unchanged areas,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a test account
+2. Chrome window 1440 × 900
+3. Image to Video open on its Custom tab (https://demo.myedit.online/en/video-editor/image-to-video, entered into the tool from that page)
+4. A model is chosen that shows the 「Specify last frame」 switch
+5. 「Specify last frame」 is on
+6. Both frame slots are empty
+7. Two JPG photos on the computer","1. Look at the first and last frame slots
+2. Open the first frame slot's photo import
+3. Choose the first photo
+4. Open the last frame slot's photo import
+5. Choose the second photo","Step 1: neither slot shows 「Create Image with AI」
+Steps 2–3: the first photo appears in the first frame slot
+Steps 4–5: the second photo appears in the last frame slot
+Steps 2–5: 「Create Image with AI」 does not appear",P2,R-005,"PM-only: no Design frame yet (Design not needed, spec 2026-12-01). The spec says these slots never had the button. Q-3: if the build shows an import menu or popup first, choose the computer option in it.",new,New table (REQ-001)
+TC-007,Unchanged areas,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a test account
+2. Chrome window 1440 × 900
+3. Image to Video open on its Custom tab (https://demo.myedit.online/en/video-editor/image-to-video, entered into the tool from that page)
+4. The photo slot is empty
+5. A JPG photo on the computer","1. Click the Templates tab
+2. Choose a template
+3. Open the photo slot's import
+4. Choose the JPG photo","Steps 1–2: the Templates tab shows no 「Create Image with AI」
+Steps 3–4: the chosen photo appears in the photo slot",P2,R-006,"PM-only: no Design frame yet (Design not needed, spec 2026-12-01). The spec says the Templates tab never had the button and is unchanged. Q-3.",new,New table (REQ-001)
+TC-008,Phone-width layout,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a test account
+2. Page held at 375 × 812 by the CDP device-metrics override
+3. Image to Video open on its Custom tab (https://demo.myedit.online/en/video-editor/image-to-video, entered into the tool from that page)
+4. The photo slot is empty
+5. A JPG photo on the computer","1. Look at the Custom tab's photo area
+2. Click 「Import a Photo」
+3. Choose the JPG photo
+4. Click the added photo","Step 1: 「Import a Photo」 is visible, scrolling if needed
+Step 1: 「Create Image with AI」 is not shown
+Steps 2–3: the chosen photo appears in the photo slot
+Step 4: 「Create Image with AI」 is not shown",P2,R-007,"PM-only: no Design frame yet (Design not needed, spec 2026-12-01). Q-4: the spec names no layout; the removal is assumed to hold at phone width. Q-3 for the import step.",new,New table (REQ-001)

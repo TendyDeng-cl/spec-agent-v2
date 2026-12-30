@@ -1,0 +1,723 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+"TC-001","Entry and toolbar","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP","1. Click the PiP to select it
+2. Read the PiP toolbar from left to right","The toolbar reads, in order: Replace, AI Tools, BG Tools, Enhance, Text Lift, Cutout, Crop/Rotate, Mask, Border, Corner, Adjust, Drop Shadow, Opacity, Flip, Order
+「BG Tools」 sits between 「AI Tools」 and 「Enhance」
+Cutout, Border and Corner are still there and open as before","P1","R-001, R-006","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-002","Entry and toolbar","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The PiP selected","Hold the pointer over 「BG Tools」 for 3 seconds","No tooltip appears over or near 「BG Tools」","P3","R-005","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-003","Entry and toolbar","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP and a text object","1. Click the text object
+2. Read its toolbar
+3. Click the canvas background outside the PiP and the text
+4. Read the toolbar shown","Steps 1–2: the text object's toolbar has no 「BG Tools」
+Steps 3–4: the toolbar shown has no 「BG Tools」","P2","R-004","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-004","Entry and toolbar","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The PiP selected","Click 「BG Tools」","The BG Tools menu opens on the left, in the place where the AI Tools menu opens
+It lists 「Remove Background」, 「Blur」 and 「AI Background」
+It has no AI Product Background entry","P1","R-007, R-062","PM-only: Figma not read (REQ-001). Order of the three tools taken from the spec's list.","new","New table (REQ-001)"
+"TC-005","Entry and toolbar","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The BG Tools menu open","Click the X of the BG Tools menu","The BG Tools menu closes
+The PiP is unchanged","P2","R-008","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-006","Entry and toolbar","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The PiP selected","1. Click 「AI Tools」
+2. Click 「BG Tools」","Step 1: the AI Tools menu opens on the left
+Step 2: the BG Tools menu is the only left menu open, with no AI Tools menu left over or overlapping","P3","R-088","PM-only: Figma not read (REQ-001). KP-051.","new","New table (REQ-001)"
+"TC-007","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The BG Tools menu open
+4. The standalone Background Removal open in a second tab with the same photo, for comparison","1. Click 「Remove Background」
+2. Watch the room until the cutout shows","Step 2: while the cutout runs, the processing screen looks and reads the same as the standalone Background Removal's
+Step 2: any progress shown starts at 0 and never goes back
+Step 2: the processing ends with the cutout shown, never left processing","P2","R-065, R-080","PM-only: Figma not read (REQ-001). Evidence: screen recording of the processing.","new","New table (REQ-001)"
+"TC-008","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The BG Tools menu open","1. Click 「Remove Background」
+2. Wait for the cutout","The PiP's person is cut out with no step by the user
+「Transparent」 is the selected background
+「AI Shadow」 is Off
+The toolbar shows 「Done」 / 「Discard」 in place of the PiP toolbar","P1","R-009, R-021, R-022","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-009","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout","Read the left panel from top to bottom","The panel reads 「AI Shadow」, Background with 「Transparent」 and 「Custom」, 「Color」, 「Greenery」, 「Wood」, 「Light & Shadow」, 「Leaves」, in this order
+「Color」 and each of the four template categories have 「See all」
+The panel title has no Back on its left","P2","R-023, R-024","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-010","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room right after the cutout, nothing changed","Click 「Done」","「Done」 can be clicked at once
+The editor returns to the BG Tools menu
+The same PiP now shows the cut-out person on a transparent background (the canvas shows through)
+No new layer is added","P1","R-045, R-010, R-063, R-064","PM-only: Figma not read (REQ-001). Combination Background=Transparent · AI Shadow=Off.","new","New table (REQ-001)"
+"TC-011","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout","1. Click a colour under 「Color」
+2. Click 「Discard」","The editor returns to the BG Tools menu
+The PiP shows the original photo exactly as before entering (no cutout, no colour)
+Undo in the editor has no BG Tools step to undo","P1","R-011","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-012","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout","1. Click a colour under 「Color」
+2. Click a template under 「Greenery」
+3. Click 「Transparent」","Step 1: only the colour is selected and it is the background
+Step 2: only the template is selected and it is the background
+Step 3: only 「Transparent」 is selected and the background is transparent","P2","R-025","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-013","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout, AI Shadow Off","1. Click the first colour under 「Color」
+2. Click 「Done」","Step 1: the background behind the person becomes that solid colour
+Step 2: the PiP keeps the person on the solid colour","P1","R-028, R-010","PM-only: Figma not read (REQ-001). Combination Background=Color · AI Shadow=Off.","new","New table (REQ-001)"
+"TC-014","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account that has never picked a colour in Background Removal or BG Tools
+2. The standalone Background Removal open in a second tab on a photo
+3. In the Remove Background room after the cutout","1. Read the three cells under 「Color」 in the BG Tools panel
+2. Read the three colour cells of the standalone Background Removal","The three BG Tools colours are the same colours, in the same order, as the standalone Background Removal's
+They are not the white, pink and skin colours drawn in Figma 02-6 (unless Background Removal shows those)","P2","R-030","PM-only: Figma not read (REQ-001). Design answer KC #0f75cbf3de3f (2026-12-24).","new","New table (REQ-001)"
+"TC-015","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout","1. Click 「＋」 under 「Color」
+2. Pick a colour not shown in the panel
+3. Close the colour picker
+4. Open 「See all」 of 「Color」","Step 1: a colour picker opens that looks like the outer editor's, with an eyedropper
+Step 2: the background changes to the picked colour
+Step 4: the picked colour is listed under 「Recently Used」","P2","R-029","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-016","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout
+4. At least one colour picked earlier (TC-015)","Click 「See all」 beside 「Color」","The page shows a back arrow and the title 「Color」, with no dropdown
+It has two parts, 「Recently Used」 and 「Color Options」
+Each part shows 4 colours per row
+The first cell of 「Color Options」 is 「＋」","P2","R-031","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-017","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room on Color's 「See all」 page","1. Click a colour under 「Color Options」
+2. Click the back arrow","Step 1: the background becomes that colour at once
+Step 1: the colour shows selected and the page stays on 「See all」
+Step 2: the main panel shows again
+Step 2: the main panel shows the same colour selected and the background is unchanged","P2","R-033, R-034","PM-only: Figma not read (REQ-001). KP-024.","new","New table (REQ-001)"
+"TC-018","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout, AI Shadow Off","1. Click the first template under 「Greenery」
+2. Click the first template under 「Wood」
+3. Click the first template under 「Light & Shadow」
+4. Click the first template under 「Leaves」
+5. Click 「Done」","Steps 1–4: each click makes that template the background behind the person, and only it is selected
+Step 5: the PiP keeps the person on the 「Leaves」 template","P1","R-025, R-023, R-010","PM-only: Figma not read (REQ-001). Combination Background=Template · AI Shadow=Off.","new","New table (REQ-001)"
+"TC-019","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout","1. Click 「See all」 beside 「Greenery」
+2. Open the dropdown at the top","Step 1: the page shows a back arrow and a dropdown reading 「Greenery」
+Step 1: templates show 2 per row with square (1:1) thumbnails
+Step 2: the dropdown lists 「Greenery」, 「Wood」, 「Light & Shadow」, 「Leaves」 and no 「Color」","P2","R-032","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-020","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room on Greenery's 「See all」 page","1. Open the dropdown
+2. Choose 「Wood」","Step 1: the dropdown opens beside its selector without covering it, with all four categories visible
+Step 2: the page shows the Wood templates, 2 per row
+Step 2: the dropdown reads 「Wood」","P3","R-032, R-090","PM-only: Figma not read (REQ-001). KP-058.","new","New table (REQ-001)"
+"TC-021","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room on Leaves' 「See all」 page","1. Click a template on the page
+2. Click the back arrow","Step 1: the background becomes that template at once
+Step 1: the template shows selected and the page stays on 「See all」
+Step 2: the main panel shows again with the same template selected under 「Leaves」 (if shown there) and the background unchanged","P2","R-033, R-034","PM-only: Figma not read (REQ-001). KP-024.","new","New table (REQ-001)"
+"TC-022","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with AI Shadow On, on Wood's 「See all」 page
+4. A Wood template picked on the page","1. Read the toolbar, the preview and the panel
+2. Click 「Done」","Step 1: 「Done」 / 「Discard」 show in the toolbar
+Step 1: 「Edit Cutout」 shows at the bottom left of the preview
+Step 1: 「AI Shadow」 is not shown on the page
+Step 2: the Wood template is applied to the PiP and the editor returns to the BG Tools menu","P2","R-035, R-010","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-023","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout, AI Shadow Off
+4. A JPG landscape photo on the computer","1. Click 「Custom」
+2. Choose the landscape photo
+3. Click 「Open」
+4. Click 「Done」","Step 1: the system's native file picker opens at once, with no panel or list of images before it
+Step 3: the landscape photo becomes the background behind the person and 「Custom」 shows selected
+Step 4: the PiP keeps the person on the landscape photo","P1","R-026, R-010","PM-only: Figma not read (REQ-001). Combination Background=Custom · AI Shadow=Off.","new","New table (REQ-001)"
+"TC-024","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with a Custom background chosen (TC-023)","1. Click 「Transparent」
+2. Click 「Custom」","Step 2: the native file picker opens again
+No earlier Custom image is listed or offered in the panel","P2","R-027","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-025","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with a colour background chosen","1. Click 「Custom」
+2. Click 「Cancel」 in the file picker","The file picker closes
+The colour stays the background and stays selected (assumption, Q-8)
+Record what the panel and preview show","P3","R-026","Q-8. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-026","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout
+4. A PDF file on the computer","1. Click 「Custom」
+2. Switch the picker to all files and choose the PDF
+3. Click 「Open」","A clear message names the problem, or the file cannot be chosen
+The room never stays processing
+The background stays as before
+Record the message text for PM (Q-8)","P3","R-079","Q-8. KP-002, KP-006. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-027","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout","Look at the bottom left of the preview","「Edit Cutout」 shows at the bottom left of the preview, in the same row as 「Fit」","P3","R-036","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-028","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout","1. Click 「Edit Cutout」
+2. Click 「Confirm」 without making a change","Step 1: the left panel shows 「Eraser」 / 「Restore」, 「Size」, 「Clear Brush」, 「Cancel」 / 「Confirm」
+Step 1: 「Confirm」 looks disabled
+Step 1: 「Edit Cutout」 at the bottom left of the preview is replaced by 「Mask」
+Step 1: record what the toolbar shows during cutout editing
+Step 2: nothing happens and the panel stays in cutout editing","P2","R-037, R-038, R-039, R-087","PM-only: Figma not read (REQ-001). KP-050, KP-056.","new","New table (REQ-001)"
+"TC-029","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In cutout editing of the Remove Background room","1. Click 「Mask」
+2. Switch the mask to another display colour","Step 1: the mask display options open
+Step 2: the mask over the preview shows in the new colour
+Step 2: the cutout itself does not change","P3","R-039","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-030","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In cutout editing of the Remove Background room","1. Choose 「Eraser」
+2. Brush over the person's hand
+3. Click 「Confirm」","Step 2: 「Confirm」 becomes enabled
+Step 3: the panel returns to the main panel
+Step 3: the hand is removed from the cutout on the preview","P2","R-037, R-038","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-031","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In cutout editing of the Remove Background room, the hand erased with 「Eraser」
+4. The standalone Background Removal's cutout editing open in a second tab on the same photo","1. Change 「Size」
+2. Choose 「Restore」
+3. Brush over the erased hand
+4. Click 「Clear Brush」
+5. Do the same steps in the standalone tool","Step 1: the brush size changes as the standalone tool's does
+Step 3: the hand comes back into the cutout
+Step 4: the result matches what 「Clear Brush」 does in the standalone tool (assumption, Q-11)
+No error, freeze or empty preview","P3","R-037","Q-11. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-032","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In cutout editing of the Remove Background room","1. Erase the person's hand with 「Eraser」
+2. Click 「Cancel」","The panel returns to the main panel
+The cutout is as before cutout editing (the hand is still there)
+「Mask」 at the bottom left is replaced by 「Edit Cutout」 again","P2","R-037, R-050","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-033","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout","1. Drag the person to the left
+2. Drag a corner handle of the person outward","Step 1: the person moves in the preview
+Step 2: the person gets larger","P2","R-040","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-034","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP that was moved on the canvas before entering
+3. In the Remove Background room after the cutout","1. Click a colour
+2. Click a Greenery template
+3. Click Undo
+4. Click Undo
+5. Click Undo
+6. Click Redo","Step 3: the colour background is back
+Step 4: the background is 「Transparent」 again
+Step 5: nothing outside the room is undone: the PiP keeps the position it had before entering, and the room stays open
+Step 6: the colour background is back","P1","R-012","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-035","Remove Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room: a colour background chosen, the person moved, AI Shadow On","1. Click 「Done」
+2. Click Undo in the editor once
+3. Click Redo in the editor once","Step 2: the PiP is back to the original photo as before entering, in one Undo
+Step 3: the whole result (cutout, colour, position, shadow) comes back in one Redo","P1","R-013","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-036","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room after the cutout, AI Shadow Off
+4. The standalone Background Removal open in a second tab, for comparison","Turn 「AI Shadow」 on","A shadow is generated under the person
+「Strength」 appears with the AI Shadow control
+The processing screen while the shadow generates looks and reads the same as the standalone tool's AI Shadow","P1","R-042, R-046, R-065","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-037","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. A Remove Background result with a colour background and AI Shadow On applied with 「Done」","1. Click 「Remove Background」 again
+2. Wait for the cutout","The new room starts with 「Transparent」 selected and 「AI Shadow」 Off
+The earlier colour and shadow are not shown as settings that can be switched off
+The new cutout works on the flattened picture (the earlier colour and shadow are part of the input)","P1","R-022, R-014","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-038","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with AI Shadow On","1. Read the left panel
+2. Click the person in the preview","Step 1: the panel has no button to regenerate the shadow
+Step 2: 「Regenerate Shadow」 shows above the person","P2","R-043","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-039","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with AI Shadow On, the shadow generated
+4. A JPG landscape photo on the computer","1. Click a colour
+2. Click a Wood template
+3. Click 「Custom」 and open the landscape photo
+4. Click 「Transparent」","Steps 1–4: the shadow stays under the person on each background
+Steps 1–4: the shadow keeps the same shape and is not generated again (no shadow processing shows)
+Steps 1–4: 「Strength」 keeps its value","P1","R-044, R-053","PM-only: Figma not read (REQ-001). Combinations Color / Template / Custom with AI Shadow On.","new","New table (REQ-001)"
+"TC-040","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with AI Shadow On","Drag 「Strength」 to a lower value","The shadow gets lighter
+The shadow is not generated again (same shape, no shadow processing shows)","P2","R-053","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-041","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with AI Shadow On","1. Drag the person to the right
+2. Make the person smaller with a corner handle","Steps 1–2: the shadow moves and scales with the person
+Steps 1–2: the shadow is not generated again (no shadow processing shows)","P2","R-048, R-040","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-042","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with AI Shadow On, 「Strength」 changed from the value it showed when turned on
+4. The person moved and made smaller","1. Click the person
+2. Click 「Regenerate Shadow」","A new shadow is generated for the person's current size and position
+「Strength」 returns to the value it showed when AI Shadow was first turned on (its default)","P1","R-047","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-043","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with AI Shadow On","1. Click 「Edit Cutout」
+2. Erase the person's raised arm with 「Eraser」
+3. Click 「Confirm」","Step 3: the shadow is generated again by itself, with no click on 「Regenerate Shadow」
+Step 3: the new shadow follows the new cutout (no shadow of the erased arm)","P2","R-049","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-044","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with AI Shadow On","1. Click 「Edit Cutout」
+2. Erase the person's raised arm with 「Eraser」
+3. Click 「Cancel」","The shadow is not generated again (same shape, no shadow processing shows)
+The cutout is as before cutout editing","P2","R-050","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-045","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with AI Shadow On","1. Click 「Edit Cutout」
+2. Erase part of the person with 「Eraser」
+3. Click 「Clear Brush」
+4. Click 「Confirm」 if it can be clicked","Step 3: record whether 「Confirm」 is enabled
+Step 4: 「Confirm」 stays disabled with no net change, or, if clickable, the shadow is not generated again (assumption, Q-5)
+Record the outcome for PM","P3","R-038, R-050","Q-5. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-046","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with AI Shadow On, 「Strength」 changed","1. Turn 「AI Shadow」 off
+2. Drag the person to another place
+3. Turn 「AI Shadow」 on","Step 3: the shadow is generated again for the new position
+Step 3: 「Strength」 shows its default value again","P2","R-051","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-047","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with AI Shadow On, 「Strength」 changed","1. Turn 「AI Shadow」 off
+2. Turn 「AI Shadow」 on with no other change","The same shadow as before shows (same shape), with no shadow processing
+「Strength」 keeps the value set before","P2","R-052","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-048","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with AI Shadow On
+4. The arm erased in Edit Cutout and confirmed, so the shadow was generated again (TC-043)","1. Click Undo
+2. Click Redo","Step 1: the cutout with the arm and the shadow it had before come back, with no shadow processing
+Step 2: the cutout without the arm and its newer shadow come back, with no shadow processing","P2","R-054","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-049","AI Shadow","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with 「Transparent」 and AI Shadow On","Click 「Done」","The editor returns to the BG Tools menu
+The PiP shows the person and the shadow on a transparent background","P1","R-010, R-044, R-064","PM-only: Figma not read (REQ-001). Combination Background=Transparent · AI Shadow=On.","new","New table (REQ-001)"
+"TC-050","Blur","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The BG Tools menu open
+4. The standalone Background Removal open in a second tab, for comparison","1. Click 「Blur」
+2. Wait for the result","Step 2: the processing screen looks and reads the same as the standalone Background Removal's
+Step 2: the person is cut out with no step by the user and the background behind is blurred
+Step 2: the 「Degree」 slider shows 50
+The toolbar shows 「Done」 / 「Discard」","P1","R-055, R-009, R-065","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-051","Blur","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Blur room, 「Degree」 at 50","1. Drag 「Degree」 fully to the left
+2. Drag 「Degree」 fully to the right","Step 1: the slider stops at 1 and the background is only slightly blurred
+Step 2: the slider stops at 100 and the background is blurred the most","P2","R-056, R-055","PM-only: Figma not read (REQ-001). Range ends 1 and 100 (pass 4).","new","New table (REQ-001)"
+"TC-052","Blur","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Blur room","1. Read the left panel
+2. Click the person in the preview","Step 1: the panel has no 「AI Shadow」
+Step 2: no 「Regenerate Shadow」 shows","P2","R-041","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-053","Blur","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Blur room, 「Degree」 set to 80","1. Click 「Done」
+2. Click 「Blur」 again
+3. Change 「Degree」
+4. Click 「Discard」","Step 1: the PiP keeps the sharp person on the blurred background and the editor returns to the BG Tools menu
+Step 4: the PiP is as after step 1 and the editor returns to the BG Tools menu","P1","R-010, R-011","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-054","Blur","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Blur room","Look at the bottom left of the preview","Record whether 「Edit Cutout」 shows beside 「Fit」 and, if it does, whether cutout editing works as in Remove Background
+Either outcome is recorded as a Fail (question) for PM (Q-6)","P3","R-036","Q-6. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-055","Blur","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. A Blur result at 「Degree」 100 applied with 「Done」","1. Click 「Blur」 again
+2. Click 「Done」
+3. Click Undo in the editor twice
+4. Click 「Blur」 again","Step 1: 「Degree」 starts at 50
+Step 1: the new blur builds on the earlier result (the background is blurred more than one Blur at 50)
+Step 3: the PiP is the original photo
+Step 4: the input is the original photo again and the blur is a single Blur at 50","P2","R-055, R-017","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-056","AI Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The BG Tools menu open
+4. The standalone AI People Background open in a second tab, for comparison","1. Click 「AI Background」
+2. Click 「Done」","Step 1: the room is named 「AI Background」
+Step 1: the panel has 「Styles」 and 「Recent Gen」 and works as the standalone AI People Background's
+Step 1: the panel has no 「AI Shadow」
+Step 1: 「Done」 looks disabled
+Step 2: nothing happens","P1","R-058, R-059, R-061, R-041, R-087","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-057","AI Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. In the AI Background room
+3. The standalone AI People Background open in a second tab","1. Read every style under 「Styles」
+2. Read every style of the standalone AI People Background","The two style lists have the same styles in the same order, with the same names and thumbnails","P3","R-060","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-058","AI Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account with enough credits for two generations
+2. In the AI Background room
+3. The standalone AI People Background open in a second tab
+4. The credit balance noted","1. Pick a free style
+2. Generate
+3. Wait for the result","Steps 1–2: the credits shown for a generation equal the standalone AI People Background's for the same style (assumption, Q-3)
+Step 2: no credit-shortage dialog shows
+Step 3: the processing screen looks and reads the same as the standalone tool's and ends with a result, never left processing
+Step 3: the balance drops by exactly the credits shown, without reloading the page","P1","R-065, R-072, R-076, R-078, R-085, R-080","Q-3. KP-039, KP-040, KP-043. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-059","AI Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. In the AI Background room after one generation (TC-058)","1. Click a result under 「Recent Gen」
+2. Click 「Done」","Step 1: the preview shows the person on that generated background
+Step 1: 「Done」 becomes enabled
+Step 2: the PiP keeps the image shown on the preview (assumption, Q-10) and the editor returns to the BG Tools menu","P1","R-058, R-010, R-061","Q-10. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-060","AI Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with an account holding fewer credits than one AI Background generation
+2. In the AI Background room
+3. The standalone AI People Background open in a second tab on the same account","1. Pick a free style
+2. Generate
+3. Do the same in the standalone tool","Step 2: no generation starts and no credits are taken
+Step 2: the dialog or message is the same as the standalone tool shows at step 3 (title, text, buttons)","P2","R-067, R-072","Needs an account with too few credits (park if none). PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-061","AI Background","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account with enough credits
+2. In the AI Background room
+3. The credit balance noted","1. Pick a style
+2. Generate
+3. Click 「Discard」 while it is still generating","The editor returns to the BG Tools menu and the PiP is unchanged (assumption, Q-7)
+No generation-failed message shows
+Record whether the generation went on, whether its result appears in 「Recent Gen」 later and whether the credits were taken or returned (Q-7)","P3","R-086, R-061","Q-7. KP-009. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-062","PiP settings on entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The PiP cropped to the upper half with Crop/Rotate, a Mask shape applied and Brightness raised in Adjust","1. Click 「BG Tools」
+2. Click 「Remove Background」
+3. Click 「Done」","Step 2: the room's input is the cropped, masked and brightened picture (all three already part of the image)
+Step 3: the result keeps the crop, the mask shape and the brightness","P2","R-015","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-063","PiP settings on entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. Border, Corner, Drop Shadow and Opacity (50) set on the PiP","1. Click 「BG Tools」
+2. Click 「Remove Background」
+3. Click a colour
+4. Click 「Done」
+5. Open Border, Corner, Drop Shadow and Opacity","Step 4: the result shows the border, rounded corners, drop shadow and 50 opacity on top of the new picture
+Step 5: each still holds the value set before entering","P1","R-016","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-064","PiP settings on entry","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. A Remove Background result with a Wood template applied with 「Done」","1. Click 「Blur」
+2. Click 「Done」
+3. Click Undo in the editor once
+4. Click Undo in the editor once more
+5. Click 「Blur」","Step 1: the input is the person on the Wood template, and the blur is made on that picture
+Step 3: the PiP is the person on the Wood template
+Step 4: the PiP is the original photo
+Step 5: the input is the original photo","P2","R-014, R-017","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-065","Other toolbar functions","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. A Remove Background result with 「Transparent」 applied with 「Done」","1. Close the BG Tools menu
+2. Click 「Enhance」 in the PiP toolbar","「Enhance」 is disabled and does nothing","P2","R-018","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-066","Other toolbar functions","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. A Blur result applied with 「Done」","1. Close the BG Tools menu
+2. Click 「Enhance」","「Enhance」 is enabled and opens as for any PiP","P2","R-019","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-067","Other toolbar functions","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. An AI Background result applied with 「Done」","1. Close the BG Tools menu
+2. Click 「Enhance」","「Enhance」 is enabled and opens as for any PiP","P3","R-019","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-068","Other toolbar functions","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. A Remove Background result with a solid colour applied with 「Done」","1. Close the BG Tools menu
+2. Click 「Enhance」","「Enhance」 is enabled and opens as for any PiP","P3","R-019","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-069","Other toolbar functions","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. A Remove Background result with a template applied with 「Done」","1. Close the BG Tools menu
+2. Click 「Enhance」","「Enhance」 is enabled and opens as for any PiP","P3","R-019","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-070","Other toolbar functions","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. A Remove Background result with a Custom background applied with 「Done」","1. Close the BG Tools menu
+2. Click 「Enhance」","「Enhance」 is enabled and opens as for any PiP","P3","R-019","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-071","Other toolbar functions","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. Cutout used on the PiP before
+4. A Remove Background result with a colour background applied with 「Done」","1. Close the BG Tools menu
+2. Read the state of 「Cutout」
+3. Click 「Cutout」","Step 2: 「Cutout」 shows as not enabled
+Step 3: Cutout works on the new picture (the person on the colour background), not on the original photo","P2","R-020","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-072","Plans","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Free account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The PiP selected","1. Read the crown on 「Cutout」 in the PiP toolbar
+2. Click 「BG Tools」","Step 2: a crown like Cutout's shows beside 「Remove Background」 and beside 「Blur」
+Step 2: no crown shows beside 「AI Background」","P1","R-068","Tentative rule (spec TBD): Q-1, Q-2. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-073","Plans","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Free account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The BG Tools menu open","1. Click 「Remove Background」
+2. Click a colour
+3. Turn 「AI Shadow」 on","Step 1: the room opens and the cutout is made with no upgrade prompt
+Steps 1–3: the preview carries a watermark
+Steps 2–3: the colour and the shadow can be used with no separate lock or upgrade prompt
+The toolbar shows 「Upgrade to apply」 in place of 「Done」","P1","R-069, R-071","Tentative rule (spec TBD): Q-1. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-074","Plans","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Free account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room with a colour chosen
+4. The upgrade dialog of Photo Editor's Enhance seen on the same account, for comparison","1. Click 「Upgrade to apply」
+2. Close the dialog","Step 1: the upgrade dialog opens and is the same as Photo Editor's Enhance shows a Free account
+Step 2: nothing is applied to the PiP","P1","R-069","Tentative rule (spec TBD): Q-1. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-075","Plans","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Free account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The BG Tools menu open","1. Click 「Blur」
+2. Change 「Degree」
+3. Click 「Upgrade to apply」
+4. Close the dialog","Step 1: the room opens with the blurred background and a watermark on the preview
+Step 1: the toolbar shows 「Upgrade to apply」 in place of 「Done」
+Step 3: the upgrade dialog opens, the same as Photo Editor's Enhance shows
+Step 4: nothing is applied to the PiP","P1","R-070","Tentative rule (spec TBD): Q-1, Q-2 (Figma 00-4 says all free). PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-076","Plans","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Free account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. In the Remove Background room
+4. A JPG landscape photo on the computer","1. Click a template marked as paid
+2. Click 「Custom」 and open the landscape photo","Steps 1–2: each is applied to the watermarked preview with no lock or upgrade prompt of its own","P2","R-071","Tentative rule (spec TBD): Q-1. How a paid template is marked comes from the build (Figma not read). PM-only (REQ-001)","new","New table (REQ-001)"
+"TC-077","Plans","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Free account with enough credits for one generation
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The BG Tools menu open
+4. The credit balance noted","1. Click 「AI Background」
+2. Pick a free style
+3. Generate
+4. Click a result under 「Recent Gen」
+5. Click 「Done」","Step 1: the room opens with no upgrade prompt
+Step 3: the generation runs and the balance drops by the credits shown, the same as the standalone AI People Background charges
+Step 5: the result is applied to the PiP","P1","R-072, R-078","Tentative rule (spec TBD): Q-1, Q-3. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-078","Plans","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Free account
+2. In the AI Background room","1. Find a style with the Premium mark
+2. Click it","Step 1: paid styles show a Premium mark
+Step 2: the upgrade dialog opens
+Step 2: no generation starts and no credits are taken","P2","R-073","Tentative rule (spec TBD): Q-1. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-079","Plans","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro account with enough credits
+2. Photo Editor V2 open with a person photo added as a PiP","1. Open Remove Background
+2. Click a template marked as paid
+3. Click 「Done」
+4. Open AI Background
+5. Click a style with the Premium mark
+6. Generate","Steps 1–2: the preview has no watermark
+Step 3: the template is applied to the PiP
+Step 5: the paid style is chosen with no upgrade dialog
+Step 6: the generation runs and charges credits","P1","R-075, R-076, R-073","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-080","Plans","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Studio Pro account with enough credits
+2. Photo Editor V2 open with a person photo added as a PiP","1. Open Blur
+2. Click 「Done」
+3. Open AI Background
+4. Click a style with the Premium mark
+5. Generate","Step 1: the preview has no watermark and 「Done」 shows (not 「Upgrade to apply」)
+Step 2: the blur is applied to the PiP
+Step 4: the paid style is chosen with no upgrade dialog
+Step 5: the generation runs and charges credits","P1","R-075, R-076","PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-081","Plans","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed out on https://demo.myedit.online
+2. Photo Editor V2 open with a person photo added as a PiP, if the site lets a signed-out user do so","1. Click the PiP
+2. Click 「BG Tools」
+3. Click 「Remove Background」","The site asks to sign in before any BG Tools result is made or applied, the way it does elsewhere on the site
+Record at which step the sign-in is asked (Q-12)","P2","R-074","Q-12. KP-041. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-082","Plans","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with an account that holds only an old Image Plan
+2. Photo Editor V2 open with a person photo added as a PiP","1. Click 「BG Tools」
+2. Open Remove Background
+3. Read the toolbar and the preview","Record whether the menu shows crowns, the preview has a watermark and the toolbar shows 「Done」 or 「Upgrade to apply」
+Any outcome is recorded as a Fail (question) for PM (Q-4)","P3","R-077","Q-4, KC #7de9db16876b. Needs an old Image Plan account (park if none). PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-083","Errors","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. The BG Tools menu open
+4. The standalone Background Removal's message for the same network loss seen on the same build, for comparison","1. Set the DevTools network to Offline
+2. Click 「Remove Background」
+3. Set the network back to Online","Step 2: the error is handled as the standalone Background Removal handles a network loss (same message and buttons)
+Step 2: the page does not reload and the PiP is unchanged
+Step 2: the room never stays processing
+Step 3: entering Remove Background again works","P2","R-066, R-081, R-080","KP-010. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-084","Errors","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account with enough credits
+2. In the AI Background room
+3. The credit balance noted","1. Pick a style
+2. Set the DevTools network to Offline
+3. Generate
+4. Set the network back to Online","Step 3: the error is handled as the standalone AI People Background handles a network loss
+Step 3: the page does not reload and the room stays usable
+Step 4: the balance is as the standalone tool leaves it for a failed generation","P2","R-066, R-081","KP-010. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-085","General","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a portrait person photo stored landscape with EXIF Orientation 6 added as a PiP (upright on the canvas)","1. Open Remove Background
+2. Click a colour
+3. Click 「Done」","Step 1: the person shows upright in the room and the cutout follows the upright person
+Step 3: the result is upright","P2","R-083","KP-013, KP-069. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-086","General","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Chrome window at 1280 × 720
+3. Photo Editor V2 open with a person photo added as a PiP","1. Open Remove Background
+2. Turn 「AI Shadow」 on
+3. Click the person
+4. Set the browser zoom to 150 %
+5. Scroll the left panel to its end","Steps 1–5: 「Done」 and 「Discard」 stay visible or reachable by scrolling
+Step 3: 「Regenerate Shadow」 does not cover 「Done」 or 「Discard」
+Step 5: every panel item down to 「Leaves」 can be reached","P3","R-089","KP-052, KP-053. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-087","General","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. In the Remove Background room with a Wood template, AI Shadow On and 「Strength」 changed","1. Resize the Chrome window to 1280 × 720
+2. Resize it back to 1440 × 900","The Wood template stays selected and shown
+AI Shadow stays on with the same 「Strength」 value","P3","R-091","KP-028. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-088","General","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. In the Remove Background room with a colour chosen, not applied","1. Reload the page
+2. Choose to stay if asked","Step 1: the editor asks before leaving (assumption, Q-9)
+Step 2: the room stays as it was, with the colour chosen
+Record what happens if no prompt shows (Q-9)","P3","R-084","Q-9. KP-025, KP-026. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-089","General","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. Photo Editor V2 open with a person photo added as a PiP
+3. A Remove Background result with a colour and AI Shadow On applied with 「Done」","1. Download the design from the editor
+2. Open the downloaded file","The file shows the same picture as the canvas (person, colour background, shadow, orientation)
+The file name's extension matches the file's real format","P3","R-082","KP-012, KP-014. PM-only: Figma not read (REQ-001)","new","New table (REQ-001)"
+"TC-090","Entry › AI Magic Designer","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. An AI Magic Designer project open in MyEdit with a person photo as a PiP","1. Click the PiP
+2. Read the PiP toolbar
+3. Click 「BG Tools」
+4. Click the menu's X","Step 2: the toolbar has 「BG Tools」 between 「AI Tools」 and 「Enhance」, named as in Photo Editor V2
+Step 3: the BG Tools menu opens on the left with 「Remove Background」, 「Blur」 and 「AI Background」
+Step 4: the menu closes","P2","R-002, R-006, R-007, R-008","UI pass (pass 12): controls of TC-001 – TC-061. New AI Magic Designer projects go to MyEdit Business (KC #f5e3e4865824, context): use a project made earlier. PM-only (REQ-001)","new","New table (REQ-001)"
+"TC-091","Entry › AI Magic Designer","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. An AI Magic Designer project open in MyEdit with a person photo as a PiP
+3. The BG Tools menu open
+4. A JPG landscape photo on the computer","1. Click 「Remove Background」
+2. Turn 「AI Shadow」 on
+3. Click a colour
+4. Click a Greenery template
+5. Open 「See all」 of 「Color」 and come back with the back arrow
+6. Click 「Custom」 and open the landscape photo
+7. Click 「Edit Cutout」
+8. Click 「Cancel」
+9. Click 「Done」","Step 1: the person is cut out with 「Transparent」 and 「AI Shadow」 Off
+Steps 2–8: each control responds as in Photo Editor V2, with no error, freeze or empty preview
+Step 9: the PiP in the AI Magic Designer project shows the person with the shadow on the landscape photo","P2","R-002, R-021, R-010","UI pass (pass 12). PM-only (REQ-001)","new","New table (REQ-001)"
+"TC-092","Entry › AI Magic Designer","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account with enough credits
+2. An AI Magic Designer project open in MyEdit with a person photo as a PiP
+3. The BG Tools menu open","1. Click 「Blur」
+2. Change 「Degree」
+3. Click 「Discard」
+4. Click 「AI Background」
+5. Pick a style and generate
+6. Click the result under 「Recent Gen」
+7. Click 「Done」","Step 1: the blurred background shows with 「Degree」 at 50
+Step 3: the PiP is unchanged and the BG Tools menu shows
+Step 5: the generation runs and charges credits as in Photo Editor V2
+Step 7: the PiP shows the person on the generated background","P2","R-002, R-055, R-011, R-058","UI pass (pass 12). PM-only (REQ-001)","new","New table (REQ-001)"
+"TC-093","Entry › Create from Scratch","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. A Create from Scratch design open with a person photo added as a PiP","1. Click the PiP
+2. Read the PiP toolbar
+3. Click 「BG Tools」
+4. Click the menu's X","Step 2: the toolbar has 「BG Tools」 between 「AI Tools」 and 「Enhance」, named as in Photo Editor V2
+Step 3: the BG Tools menu opens on the left with 「Remove Background」, 「Blur」 and 「AI Background」
+Step 4: the menu closes","P2","R-003, R-006, R-007, R-008","UI pass (pass 12): controls of TC-001 – TC-061. PM-only (REQ-001)","new","New table (REQ-001)"
+"TC-094","Entry › Create from Scratch","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account
+2. A Create from Scratch design open with a person photo added as a PiP
+3. The BG Tools menu open
+4. A JPG landscape photo on the computer","1. Click 「Remove Background」
+2. Turn 「AI Shadow」 on
+3. Click a colour
+4. Click a Greenery template
+5. Open 「See all」 of 「Color」 and come back with the back arrow
+6. Click 「Custom」 and open the landscape photo
+7. Click 「Edit Cutout」
+8. Click 「Cancel」
+9. Click 「Done」","Step 1: the person is cut out with 「Transparent」 and 「AI Shadow」 Off
+Steps 2–8: each control responds as in Photo Editor V2, with no error, freeze or empty preview
+Step 9: the PiP in the design shows the person with the shadow on the landscape photo","P2","R-003, R-021, R-010","UI pass (pass 12). PM-only (REQ-001)","new","New table (REQ-001)"
+"TC-095","Entry › Create from Scratch","The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online with a Creator Pro or Studio Pro account with enough credits
+2. A Create from Scratch design open with a person photo added as a PiP
+3. The BG Tools menu open","1. Click 「Blur」
+2. Change 「Degree」
+3. Click 「Discard」
+4. Click 「AI Background」
+5. Pick a style and generate
+6. Click the result under 「Recent Gen」
+7. Click 「Done」","Step 1: the blurred background shows with 「Degree」 at 50
+Step 3: the PiP is unchanged and the BG Tools menu shows
+Step 5: the generation runs and charges credits as in Photo Editor V2
+Step 7: the PiP shows the person on the generated background","P2","R-003, R-055, R-011, R-058","UI pass (pass 12). PM-only (REQ-001)","new","New table (REQ-001)"

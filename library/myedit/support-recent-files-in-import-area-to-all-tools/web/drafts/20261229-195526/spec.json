@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/support-recent-files-in-import-area-to-all-tools",
+  "platform": "web",
+  "title": "Support Recent Files in Import Area to All Tools",
+  "draft": "20261229-195526",
+  "created_at": "2026-12-29T11:55:26.919Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "kc-support-recent-files-in-import-area-to-all-tools-20261229-85ff9cd.md",
+      "sha256": "5f349c5778820ff8b091f4a87f208282889fd1c66cf59d7a7c4b96748c5e020c",
+      "bytes": 4980
+    }
+  ],
+  "spec_set_sha256": "31f35a544c02a29efdc8ed027612be0668d43b00790a1c2c2b9516b58d7f8cfe"
+}

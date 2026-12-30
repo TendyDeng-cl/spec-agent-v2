@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/launcher-uploads-ui-revamp",
+  "platform": "web",
+  "title": "Launcher: 'Uploads' UI Revamp",
+  "draft": "20261229-194225",
+  "created_at": "2026-12-29T11:42:25.820Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "kc-launcher-uploads-ui-revamp-20261229-1764276.md",
+      "sha256": "0a41850956745729ac3edf4121ce6e6c061db22cf8b0c02b0a71275bed4d6dc1",
+      "bytes": 11297
+    }
+  ],
+  "spec_set_sha256": "a22902b9b1e6cc070e07463e53bfaf5e09c85d89bb18b1b16c8b7ba22c58d38f"
+}

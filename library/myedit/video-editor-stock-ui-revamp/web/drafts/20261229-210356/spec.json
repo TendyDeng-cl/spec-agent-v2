@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/video-editor-stock-ui-revamp",
+  "platform": "web",
+  "title": "Video Editor: 'Stock' UI Revamp",
+  "draft": "20261229-210356",
+  "created_at": "2026-12-29T13:03:56.650Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "kc-video-editor-stock-ui-revamp-20261229-afc6577.md",
+      "sha256": "d352766fc7a7f6684eee748c002c535465dacec129cf53dc2b789f5e60eb77fd",
+      "bytes": 7301
+    }
+  ],
+  "spec_set_sha256": "2edf8514593177a2d9c766ad12641f39a6b10e4da3652ba9f5e3e77149f526f0"
+}

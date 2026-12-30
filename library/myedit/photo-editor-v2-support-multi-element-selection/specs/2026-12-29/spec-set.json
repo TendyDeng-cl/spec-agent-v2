@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/photo-editor-v2-support-multi-element-selection",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T13:55:19.193Z",
+  "spec_set_sha256": "e17f3e12b0d1b586c8e37a31d705ba60a9f468a00f283de98cc87d30abd7cd26",
+  "files": [
+    {
+      "name": "kc-photo-editor-v2-support-multi-element-selection-20261229-2524e9a.md",
+      "sha256": "05102ab3dab944abf674e1ee2a1beb648dadfafffb79736424e84f750778ed4f",
+      "bytes": 16726
+    }
+  ]
+}
