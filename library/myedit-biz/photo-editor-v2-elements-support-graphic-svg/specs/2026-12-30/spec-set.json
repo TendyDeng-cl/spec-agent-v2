@@ -1,0 +1,13 @@
+{
+  "feature": "myedit-biz/photo-editor-v2-elements-support-graphic-svg",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T22:02:25.717Z",
+  "spec_set_sha256": "f2b9687d724ec9dd3220029167b4acadaedd079222f93c028a74c1c6ecbaab30",
+  "files": [
+    {
+      "name": "kc-photo-editor-v2-elements-support-graphic-svg-20261230-610189d.md",
+      "sha256": "a84b271c1015e5fbca5b234cbd179423c3cbcaabe1c8ae7012f7bdacb99116fe",
+      "bytes": 6616
+    }
+  ]
+}

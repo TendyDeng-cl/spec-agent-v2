@@ -1,0 +1,16 @@
+# Knowledge Center — myedit-biz/image-to-video-remove-create-with-ai (web), draft 20261230-115934
+
+Standing input 7 (product profile). Connection: cl-knowledge-center-myedit-biz only; every reply said 「📌 專案：MyEdit Biz」.
+Read 2026-12-30. Calls: `mcp-checkpoints.md`.
+
+| Source | What applies | Authority |
+|---|---|---|
+| [myedit-biz/features/image-to-video-remove-create-with-ai.md](https://rdccwebengine.clt.gocyberlink.com/doc/myedit-biz/features/image-to-video-remove-create-with-ai.md) (version e89817c, updated 2026-12-09) | The spec: 「Create Image with AI」 removed from the Image to Video Custom tab and Product Video (same dialog, PM 2026-12-01); the slot keeps only 「Import a Photo」; no replacement entry; Templates tab and Specify last frame unchanged; MyEdit design is behaviour only, Biz styling kept. Status `ready_for_rd`, Design `not_needed`, Priority P1 (board), planned for v2.1 on 2027-01-28 (board date, may move). | Approved spec: sets Expected Results |
+| get_spec_change_log (same path) | 2026-12-01 moved from MyEdit and set ready_for_rd (Christine Lin); 2026-12-09 note that the MyEdit design is behaviour only and Biz styling stays (kevin_yang). Nothing after the spec version read. | Change log |
+| list_questions specPath | 0 questions linked to the spec. | — |
+| [myedit-biz/product-rules/derived-image-to-video.md](https://rdccwebengine.clt.gocyberlink.com/doc/myedit-biz/product-rules/derived-image-to-video.md) (updated 2026-12-29) | Code-derived (「未經人確認」): the removal is in code from @bc39487fbb for v2.1; Custom tab reached also from Product Video and Image to Video Template; the empty slot shows only 「Import a Photo」, a filled slot on desktop only 「Replace Image」; three entries (Image to Video Template, Product Video, Image to Video) share one tool screen, and Image to Video Template opens the same address as Product Video; Product Video's Template tab has only 「Import a Photo」 and Video Settings; the default model is the same when opened from AI Model Lab. | Code-derived: may not set an Expected Result. Used only for entries to visit (Q-3, Q-4) and navigation |
+| [myedit-biz/tech-guides/derived-image-to-video.md](https://rdccwebengine.clt.gocyberlink.com/doc/myedit-biz/tech-guides/derived-image-to-video.md) | Code-derived: the button and dialog code is still in the code but unreachable; the dialog generated 4 images through Text to Image with cloud sync. | Code-derived: context for Q-5 only |
+| [myedit-biz/features/support-clear-all-action-in-prompt-field.md](https://rdccwebengine.clt.gocyberlink.com/doc/myedit-biz/features/support-clear-all-action-in-prompt-field.md) | Lists 「Image to Video：Create Image with AI 對話框（Product Video 也用同一個）」 as not getting a clear button because it is to be sunset: consistent with this spec. | Approved spec (other feature): no row |
+| myedit-biz/meetings/2025-11-25-r-team.md (slide 275, AI-extracted) | A MyEdit slide shows the Custom tab's Upload Photo with 「Import a photo／Create with AI」: the old label may differ from the spec's name (Q-1). | Meeting notes, MyEdit screen: no Expected Result |
+
+Not available: `list_ebugs` was refused by the session's permissions, so known tickets were not read (Not added).

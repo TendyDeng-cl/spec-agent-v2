@@ -1,0 +1,360 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Elements tabs,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account",Click 「Elements」 in the left panel,"The Elements tabs read 「Stickers」, 「Graphics」 and 「Shapes」
+No tab of its own reads 「Color Board」
+The order of the tabs is recorded (assumed Stickers, Graphics, Shapes: Q-4)",P1,R-003,PM-only: no Design frame yet (Q-1). Q-4.,new,
+TC-002,Elements tabs,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. Screenshots of the Stickers tab taken on a build without this feature (QA baseline)","1. Click 「Elements」
+2. Click 「Stickers」","The Stickers tab shows the same search field, Recently Used and sticker categories as the baseline
+A sticker click adds the sticker as on the baseline",P2,R-004,PM-only: no Design frame yet.,new,
+TC-003,Elements tabs,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account","1. Click 「Elements」
+2. Click 「Shapes」
+3. Click 「Color Board」
+4. Click 「Basic Shapes」","Step 2: sub-tabs 「Basic Shapes」 and 「Color Board」 show inside Shapes
+Step 2: the sub-tab open first is recorded (assumed 「Basic Shapes」: Q-4)
+Step 3: the Color Board content shows
+Step 4: the Basic Shapes content shows",P1,R-005,PM-only: no Design frame yet. Q-4.,new,
+TC-004,Elements tabs,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. Screenshots of the Shapes tab taken on a build without this feature (QA baseline)","1. Open Elements › Shapes › 「Basic Shapes」
+2. Click the first shape","Step 1: the same shapes as the baseline Shapes tab show, in the same order
+Step 2: the shape is added to the canvas as on the baseline",P2,R-006,PM-only: no Design frame yet.,new,
+TC-005,Elements tabs,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. Screenshots of the Color Board tab taken on a build without this feature (QA baseline)","1. Open Elements › Shapes › 「Color Board」
+2. Click the first colour","Step 1: the same colours (and Recently Used, when it has colours) as the baseline Color Board tab show
+Step 2: the colour is added to the canvas as on the baseline",P2,R-007,PM-only: no Design frame yet.,new,
+TC-006,Graphics tab,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. At least one sticker and one graphic added earlier in this browser (both Recently Used sections show)","1. Open Elements › 「Stickers」 and note its layout
+2. Click 「Graphics」","Graphics has the same layout as Stickers: the same parts in the same places
+A difference in layout is recorded with a screenshot of each tab",P1,R-008,PM-only: no Design frame yet. The spec gives no layout of its own (「同 Stickers」).,new,
+TC-007,Graphics tab,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account",Open Elements › 「Graphics」 and scroll through every category cover card,"Each category shows as a cover card
+Each cover card shows 9 graphic thumbnails and the category name",P1,R-009,PM-only: no Design frame yet.,new,
+TC-008,Graphics tab,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. The spec's demo API open in another Chrome tab: https://genesis-test.cyberlink.com/service/MyEdit/All/All/Web/SVG_content/contents?lang=en_US&contentVer=1.0&sindex=1&eindex=1000","1. Open Elements › 「Graphics」
+2. Compare the cover cards with the API response, category by category
+3. Click the first cover card
+4. Compare its full list with that category's graphics in the API response","Step 2: the category names match the API's en_US names
+Step 2: the cover cards are in the API's category order
+Step 2: each cover card's thumbnails are graphics of that category
+Step 4: the full list holds that category's graphics in the API's order
+An empty Graphics tab is recorded as a Fail (question: Q-2)",P2,"R-012, R-013","PM-only: no Design frame yet. Q-2: RD's note (2026-12-28) reads the MyEditBiz CMS, which held no SVG graphics that day.",new,
+TC-009,Graphics tab,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. Elements › 「Graphics」 open",Click the first category cover card,"That category's full list (second level) opens
+Every graphic of the cover card is in the list",P1,"R-010, R-013",PM-only: no Design frame yet.,new,
+TC-010,Graphics tab,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A Graphics category's full list open (TC-009)",Click the back button at the top left of the list,「Graphics」 shows again with the category cover cards,P1,R-011,PM-only: no Design frame yet.,new,
+TC-011,Recently Used (Graphics),"The test site runs a build with this feature (confirmed by QA), and:
+1. A fresh Chrome profile in which no graphic has been added
+2. Photo Editor V2 open with a project, signed in with a Biz Pro account",Open Elements › 「Graphics」,No 「Recently Used」 section shows in Graphics,P2,R-023,PM-only: no Design frame yet. Run before any row that adds a graphic in this profile.,new,
+TC-012,Recently Used (Graphics),"The test site runs a build with this feature (confirmed by QA), and:
+1. No graphic added yet in this Chrome profile (TC-011)
+2. Elements › 「Graphics」 open","1. Click the first cover card
+2. Click a free graphic in the list
+3. Click the back button at the top left","「Recently Used」 shows at the top of Graphics
+It holds the graphic added in step 2",P1,R-022,PM-only: no Design frame yet.,new,
+TC-013,Recently Used (Graphics),"The test site runs a build with this feature (confirmed by QA), and:
+1. A fresh Chrome profile: neither the Graphics nor the Stickers Recently Used holds anything
+2. Photo Editor V2 open with a project, signed in with a Biz Pro account","1. In 「Graphics」 add three free graphics A, B and C, in that order
+2. In 「Stickers」 add three free stickers A, B and C, in that order
+3. Compare the two Recently Used lists","The Graphics Recently Used orders A, B and C the same way as the Stickers Recently Used orders its three
+Both orders are recorded",P2,R-025,PM-only: no Design frame yet. Q-9: the spec gives no order of its own (「同既有 Photo Editor」).,new,
+TC-014,Recently Used (Graphics),"The test site runs a build with this feature (confirmed by QA), and:
+1. The Graphics and Stickers Recently Used each hold three items (TC-013)
+2. Photo Editor V2 open with a project, signed in with a Biz Pro account","1. Reload the page
+2. Open Elements › 「Graphics」 and 「Stickers」
+3. Open another project
+4. Open Elements › 「Graphics」 and 「Stickers」","Steps 2 and 4: the Graphics Recently Used is kept whenever the Stickers Recently Used is kept, with the same three items in the same order
+What each list keeps is recorded",P2,R-025,PM-only: no Design frame yet. Q-9.,new,
+TC-015,Recently Used (Graphics),"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account","1. Add different free graphics one at a time until the Graphics Recently Used stops growing
+2. Count its items
+3. Add different free stickers the same way and count the Stickers Recently Used","The Graphics Recently Used stops at the same count as the Stickers Recently Used
+Both counts are recorded",P3,R-025,PM-only: no Design frame yet. Q-9: the spec gives no number.,new,
+TC-016,Recently Used (Graphics),"The test site runs a build with this feature (confirmed by QA), and:
+1. The Graphics Recently Used holds graphics
+2. Elements › 「Graphics」 open",Click 「See All」 in the Graphics Recently Used,The full Recently Used list opens with every graphic of Recently Used,P2,R-024,PM-only: no Design frame yet.,new,
+TC-017,Recently Used (Graphics),"The test site runs a build with this feature (confirmed by QA), and:
+1. A fresh Chrome profile
+2. Photo Editor V2 open with a project, signed in with a Biz Pro account","1. Add a free graphic from 「Graphics」
+2. Add a free sticker from 「Stickers」
+3. Open the Stickers Recently Used
+4. Open the Graphics Recently Used","Step 3: the Stickers Recently Used holds the sticker and not the graphic
+Step 4: the Graphics Recently Used holds the graphic and not the sticker",P1,R-026,PM-only: no Design frame yet.,new,
+TC-018,Graphics search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. Elements › 「Graphics」 open
+3. A search keyword of one graphic, taken from the spec's demo API response",Type the keyword in the Graphics search field and wait 5 seconds without pressing Enter,"No search runs: the cover cards stay as they were
+The same typing in the Stickers search field also runs no search",P2,R-015,PM-only: no Design frame yet.,new,
+TC-019,Graphics search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. Elements › 「Graphics」 open
+3. A search keyword of one graphic, taken from the spec's demo API response","1. Type the keyword in the Graphics search field
+2. Press Enter","Search results show
+The graphic the keyword belongs to is among the results",P1,"R-014, R-015",PM-only: no Design frame yet.,new,
+TC-020,Graphics search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. Elements › 「Graphics」 open
+3. The keyword of TC-019","1. Type the keyword in the Graphics search field
+2. Click the search icon",The same results show as with Enter in TC-019,P2,R-015,PM-only: no Design frame yet.,new,
+TC-021,Graphics search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. Elements › 「Graphics」 open","1. Type 「zzqqxx」 in the Graphics search field
+2. Press Enter
+3. Search 「zzqqxx」 the same way in 「Stickers」","Step 2: Graphics shows a fixed no-result text
+Step 3: the Stickers no-result text is word for word the same as the Graphics one",P2,R-016,PM-only: no Design frame yet. 「zzqqxx」 is a test term that no graphic should have as a keyword. The spec does not give the text: it is the Stickers one.,new,
+TC-022,CMS failure,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro account
+2. The Graphics Recently Used holds at least one graphic
+3. In Chrome DevTools › Network, the Graphics CMS request (SVG_content) is blocked with Block request URL","1. Open Photo Editor V2 with a project
+2. Open Elements › 「Graphics」","Graphics shows only Recently Used and the search field
+No category cover card shows
+No dialog or overlay blocks the editor
+The canvas and the other tabs stay usable",P2,R-027,PM-only: no Design frame yet. Remove the block after the row.,new,
+TC-023,Add to canvas,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. Nothing selected on the canvas
+3. A Graphics category's full list open",Click a free graphic,"The graphic is added at the centre of the canvas
+The graphic is selected",P1,R-028,PM-only: no Design frame yet.,new,
+TC-024,Add to canvas,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A Graphics category's full list open",Drag a free graphic onto the canvas near its top-left corner and release it there,The graphic is added where it was released,P1,R-029,PM-only: no Design frame yet.,new,
+TC-025,Add to canvas,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account","1. Click a free graphic in 「Graphics」
+2. Click a free sticker in 「Stickers」
+3. Compare their sizes on the canvas","The graphic is added at the same default size as the sticker, by the same rule (its longer side takes the same share of the canvas)
+Both sizes are recorded",P2,R-030,PM-only: no Design frame yet. The spec gives no size of its own (「同 Stickers」).,new,
+TC-026,Graphic toolbar,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic on the canvas",Select the graphic on the canvas,"The toolbar shows 「Graphic Color」, 「Opacity」, 「Flip」 and 「Order」, in that order
+No 「Border」 shows
+No 「Shadow」 shows",P1,"R-031, R-032",PM-only: no Design frame yet.,new,
+TC-027,Graphic toolbar,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic and a sticker on the canvas","1. Select the graphic
+2. Click 「Opacity」 and lower the opacity to about half
+3. Do the same on the sticker","Opacity opens the same control on the graphic as on the sticker
+The graphic turns see-through to the same degree as the sticker",P2,R-033,PM-only: no Design frame yet.,new,
+TC-028,Graphic toolbar,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic and a sticker on the canvas","1. Select the graphic
+2. Click 「Flip」 and use each choice it offers
+3. Do the same on the sticker","Flip offers the same choices on the graphic as on the sticker
+Each choice flips the graphic as it flips the sticker",P2,R-034,PM-only: no Design frame yet.,new,
+TC-029,Graphic toolbar,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic overlapping a sticker and a text on the canvas","1. Select the graphic
+2. Click 「Order」 and use each choice it offers
+3. Do the same on the sticker","Order offers the same choices on the graphic as on the sticker
+Each choice moves the graphic in front of or behind the other objects as it moves the sticker",P2,R-035,PM-only: no Design frame yet.,new,
+TC-030,Graphic toolbar,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic and a sticker on the canvas","1. Select the graphic and note the small menu on the canvas
+2. Use each item of the menu
+3. Select the sticker and do the same","The graphic's small menu has the same items, in the same order, as the sticker's
+Each item does on the graphic what it does on the sticker",P2,R-036,PM-only: no Design frame yet.,new,
+TC-031,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic of 5 colours on the canvas (counted on its thumbnail)",Select the graphic,"「Graphic Color」 shows 5 swatches
+Each swatch shows one of the graphic's 5 colours, none twice",P1,R-037,PM-only: no Design frame yet.,new,
+TC-032,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic of 1 colour on the canvas",Select the graphic,「Graphic Color」 shows 1 swatch in the graphic's colour,P2,R-037,PM-only: no Design frame yet.,new,
+TC-033,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic selected",Hover the first swatch of 「Graphic Color」,The tooltip 「Change color of graphics」 shows,P3,R-039,PM-only: no Design frame yet.,new,
+TC-034,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic of several colours selected",Click the first swatch of 「Graphic Color」,"The swatch shows selected
+The left side switches to the second level 「Graphic Colors」
+The panel has 「Recently Used」 with an add-colour cell 「+」, and 「Default」
+The panel title is recorded (assumed 「Graphic Colors」: Q-3)",P1,R-040,PM-only: no Design frame yet (Q-1). Q-3: RD's note titles the panel Color Options.,new,
+TC-035,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic just added, in its original colours
+3. One of its swatches has a colour that is not in 「Default」 (compared by colour code)",Click that swatch,"No colour is selected in 「Graphic Colors」
+The toolbar swatch shows the original colour",P2,R-042,PM-only: no Design frame yet.,new,
+TC-036,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic of several colours selected, one colour used in two or more separate regions","1. Click the swatch of the colour used in several regions
+2. Click a colour in 「Default」","The new colour shows at once on every region that had the swatch's colour
+The other regions keep their colours
+The selection in the panel moves to the new colour
+The toolbar swatch shows the new colour",P1,"R-046, R-047, R-048",PM-only: no Design frame yet.,new,
+TC-037,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. A graphic whose first swatch was changed to a 「Default」 colour (TC-036)
+2. 「Graphic Colors」 closed",Click the first swatch again,The swatch's current colour shows selected in 「Default」,P2,R-041,PM-only: no Design frame yet.,new,
+TC-038,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic of several colours selected
+3. 「Graphic Colors」 open on the first swatch","1. Click the second swatch
+2. Click a colour in 「Default」","Step 1: the second swatch shows selected and the panel stays open
+Step 2: only the regions of the second swatch take the colour
+Step 2: the regions of the first swatch keep their colour",P1,R-043,PM-only: no Design frame yet.,new,
+TC-039,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic selected
+3. A Graphics category's full list showing on the left","1. Click a swatch of 「Graphic Color」
+2. Click 「X」 on 「Graphic Colors」","「Graphic Colors」 closes
+The left side shows the same category's full list again, as before the panel opened",P1,R-044,PM-only: no Design frame yet.,new,
+TC-040,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic selected","1. Click a swatch of 「Graphic Color」
+2. Click the empty workspace around the canvas to deselect the graphic","The graphic is no longer selected
+「Graphic Colors」 closes",P2,R-045,PM-only: no Design frame yet.,new,
+TC-041,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. A fresh Chrome profile: the Graphic Colors Recently Used is empty
+2. Photo Editor V2 open with a project, signed in with a Biz Pro account
+3. A graphic selected","1. Click a swatch of 「Graphic Color」
+2. Click six different 「Default」 colours c1 – c6, one after another","Each colour applied enters 「Recently Used」 of 「Graphic Colors」
+「Recently Used」 shows 「+」 first and at most 5 colours
+After step 2 it shows c6, c5, c4, c3, c2, newest first",P2,R-049,PM-only: no Design frame yet.,new,
+TC-042,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic selected","1. Click a swatch of 「Graphic Color」
+2. Click 「+」 in 「Recently Used」
+3. Choose a custom colour in the colour picker
+4. Close the colour picker
+5. Click Undo once","Step 2: the colour picker opens
+Step 3: the swatch's regions take the custom colour
+Step 4: the custom colour is the first colour after 「+」 in 「Recently Used」
+Step 5: the regions go back to the colour they had before the picker
+Whether one Undo reverts the whole picker change, and when the colour entered Recently Used, are recorded (Q-6)",P2,"R-051, R-054",PM-only: no Design frame yet. Q-6.,new,
+TC-043,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. The Graphic Colors Recently Used holds colours (TC-041)
+2. A shape and a text on the canvas
+3. The Recently Used of Shape fill, Outline, text colour and background colour noted before the row","1. Select the shape and open its fill colour
+2. Open its Outline colour
+3. Select the text and open its colour
+4. Open the background colour
+5. Apply a new colour to the shape's fill
+6. Select the graphic and open 「Graphic Colors」 from a swatch","Steps 1–4: none of these Recently Used lists gained a colour applied to the graphic
+Step 6: the shape fill colour of step 5 is not in the Graphic Colors Recently Used",P2,R-050,PM-only: no Design frame yet. The spec names Outline / Border: use whichever the selected object offers.,new,
+TC-044,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic of two or more colours selected","1. Change the first swatch to a 「Default」 colour
+2. Change the second swatch to the same 「Default」 colour
+3. Change the second swatch to another colour","Step 2: two separate swatches still show, both in the same colour
+Step 3: only the regions of the second swatch change
+Step 3: the regions of the first swatch keep the colour from step 1",P2,R-052,PM-only: no Design frame yet.,new,
+TC-045,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account","For one free graphic from each category:
+1. Add the graphic
+2. Click its first swatch
+3. Click a 「Default」 colour","Every graphic shows at least one swatch
+Every graphic takes the new colour
+The graphics checked are recorded",P2,R-053,PM-only: no Design frame yet.,new,
+TC-046,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. The Graphic Colors Recently Used holds colours (TC-041)
+2. Photo Editor V2 open with a project, signed in with a Biz Pro account","1. Add another graphic and open 「Graphic Colors」 from one of its swatches
+2. Reload the page and open 「Graphic Colors」 on a graphic
+3. Open AI Product Post, add a graphic and open 「Graphic Colors」","The Recently Used shown at each step is recorded (assumed the same list each time: Q-8)
+An outcome other than the assumption is recorded as a Fail (question) for PM",P2,R-049,PM-only: no Design frame yet. Q-8.,new,
+TC-047,Graphic Color,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. Graphics A and B on the canvas
+3. 「Graphic Colors」 open on a swatch of graphic A",Click graphic B on the canvas,"Whether 「Graphic Colors」 closes, stays on graphic A or switches to graphic B is recorded
+Any outcome is recorded as a Fail (question: Q-7) for PM, not a pass",P3,"R-043, R-045",PM-only: no Design frame yet. Q-7.,new,
+TC-048,"Undo, layers, save and export","The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic just added, in its original colours, selected","1. Apply colour c1 to the first swatch
+2. Apply colour c2 to the first swatch
+3. Click Undo
+4. Click Undo
+5. Click Redo","Step 3: the first swatch's regions show c1
+Step 4: they show the original colour
+Step 5: they show c1 again",P1,R-054,PM-only: no Design frame yet.,new,
+TC-049,"Undo, layers, save and export","The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic on the canvas","1. Change a swatch of the graphic to a new colour
+2. Open the layer panel",The graphic's layer thumbnail shows the new colour,P2,R-055,PM-only: no Design frame yet.,new,
+TC-050,"Undo, layers, save and export","The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic on the canvas","1. Change a swatch of the graphic to a new colour
+2. Save the project
+3. Close the editor
+4. Open the project again from My Projects",The graphic shows the changed colour,P1,R-056,PM-only: no Design frame yet.,new,
+TC-051,"Undo, layers, save and export","The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A graphic on the canvas","1. Change a swatch of the graphic to a new colour
+2. Export the image with the default settings
+3. Open the downloaded file",The exported image shows the graphic in the changed colour,P1,R-057,PM-only: no Design frame yet.,new,
+TC-052,Paid graphics and plans,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Free account (no Biz Pro)
+2. The Free / Paid flag of the graphics read from the spec's demo API response",Open Elements › 「Graphics」 and a category that has both free and paid graphics,"Every paid graphic shows the Premium mark on its thumbnail
+No free graphic shows it",P1,"R-017, R-021",PM-only: no Design frame yet.,new,
+TC-053,Paid graphics and plans,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Free account (no Biz Pro)
+2. A Graphics category with a paid graphic open",Click a paid graphic,"The upgrade prompt shows, the same as for a paid sticker
+Nothing is added to the canvas",P1,R-018,PM-only: no Design frame yet. Do not buy anything from the prompt.,new,
+TC-054,Paid graphics and plans,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Free account (no Biz Pro)
+2. A Graphics category with a paid graphic open",Drag a paid graphic onto the canvas and release it,"The upgrade prompt shows, the same as for a paid sticker
+Nothing is added to the canvas",P1,R-019,PM-only: no Design frame yet. Do not buy anything from the prompt.,new,
+TC-055,Paid graphics and plans,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open, signed out
+2. The Free / Paid flag of the graphics read from the spec's demo API response",Open Elements › 「Graphics」 and a category that has both free and paid graphics,"Every paid graphic shows the Premium mark on its thumbnail
+No free graphic shows it",P2,R-017,PM-only: no Design frame yet.,new,
+TC-056,Paid graphics and plans,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open, signed out
+2. A Graphics category with a paid graphic open",Click a paid graphic,"Sign-in is asked first, the same as for a paid sticker
+Nothing is added to the canvas",P1,R-020,PM-only: no Design frame yet.,new,
+TC-057,Paid graphics and plans,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open, signed out
+2. A Graphics category with a paid graphic open",Drag a paid graphic onto the canvas and release it,"Sign-in is asked first, the same as for a paid sticker
+Nothing is added to the canvas",P2,R-020,PM-only: no Design frame yet.,new,
+TC-058,Paid graphics and plans,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Biz Pro account
+2. A Graphics category with a paid graphic open","1. Look at the paid graphics' thumbnails
+2. Click a paid graphic","Step 1: no paid graphic shows the Premium mark
+Step 2: the graphic is added at the centre of the canvas, selected",P1,"R-021, R-017",PM-only: no Design frame yet.,new,
+TC-059,Paid graphics and plans,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open, signed out
+2. A Graphics category open","1. Click a free graphic
+2. Drag another free graphic onto the canvas","Whether each graphic is added or sign-in is asked is recorded
+Any outcome is recorded as a Fail (question: Q-5) for PM, not a pass",P2,R-017,PM-only: no Design frame yet. Q-5.,new,
+TC-060,Paid graphics and plans,"The test site runs a build with this feature (confirmed by QA), and:
+1. Photo Editor V2 open with a project, signed in with a Free account (no Biz Pro)
+2. A Graphics category open",Click a free graphic,"No upgrade prompt shows
+The graphic is added at the centre of the canvas, selected",P1,"R-017, R-028",PM-only: no Design frame yet.,new,
+TC-061,Entry: AI Product Post,"The test site runs a build with this feature (confirmed by QA), and:
+1. AI Product Post open with a design in its editor, signed in with a Biz Pro account","1. Click 「Elements」
+2. Click 「Graphics」
+3. Click a free graphic in a category
+4. Click the graphic's first swatch of 「Graphic Color」
+5. Click a 「Default」 colour
+6. Click 「X」 on 「Graphic Colors」","Step 1: the tabs read 「Stickers」, 「Graphics」 and 「Shapes」
+Step 3: the graphic is added at the centre of the canvas, selected
+Step 4: 「Graphic Colors」 opens
+Step 5: the swatch's regions take the colour
+Step 6: the left side returns to the Graphics category",P2,"R-001, R-003, R-028, R-040, R-044, R-046",PM-only: no Design frame yet. UI pass of a second entry (pass 12).,new,
+TC-062,Entry: AI Product Post,"The test site runs a build with this feature (confirmed by QA), and:
+1. AI Product Post open with a design in its editor, signed in with a Biz Pro account","1. Open Elements › 「Shapes」
+2. Click 「Color Board」
+3. Click 「Basic Shapes」","Step 1: sub-tabs 「Basic Shapes」 and 「Color Board」 show
+Step 2: the Color Board content shows
+Step 3: the Basic Shapes content shows",P2,"R-001, R-005",PM-only: no Design frame yet. UI pass of a second entry (pass 12).,new,
+TC-063,Entry: Design from Scratch,"The test site runs a build with this feature (confirmed by QA), and:
+1. Design from Scratch (Marketplace Design) open with a design in its editor, signed in with a Biz Pro account","1. Click 「Elements」
+2. Click 「Graphics」
+3. Click a free graphic in a category
+4. Click the graphic's first swatch of 「Graphic Color」
+5. Click a 「Default」 colour
+6. Click 「X」 on 「Graphic Colors」","Step 1: the tabs read 「Stickers」, 「Graphics」 and 「Shapes」
+Step 3: the graphic is added at the centre of the canvas, selected
+Step 4: 「Graphic Colors」 opens
+Step 5: the swatch's regions take the colour
+Step 6: the left side returns to the Graphics category",P2,"R-001, R-003, R-028, R-040, R-044, R-046",PM-only: no Design frame yet. UI pass of a third entry (pass 12).,new,
+TC-064,Entry: Design from Scratch,"The test site runs a build with this feature (confirmed by QA), and:
+1. Design from Scratch (Marketplace Design) open with a design in its editor, signed in with a Biz Pro account","1. Open Elements › 「Shapes」
+2. Click 「Color Board」
+3. Click 「Basic Shapes」","Step 1: sub-tabs 「Basic Shapes」 and 「Color Board」 show
+Step 2: the Color Board content shows
+Step 3: the Basic Shapes content shows",P2,"R-001, R-005",PM-only: no Design frame yet. UI pass of a third entry (pass 12).,new,

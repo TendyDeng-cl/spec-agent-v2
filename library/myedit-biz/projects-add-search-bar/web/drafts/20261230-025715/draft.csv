@@ -1,0 +1,274 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Rename,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A, English UI
+2. The Launcher is open",Click 「Projects」 in the Launcher sidebar,"The sidebar label reads 「Projects」, not 「My Projects」
+The page title reads 「Projects」, not 「My Projects」
+No 「My Projects」 text is shown anywhere on the page",P1,"R-001, R-002, R-008",PM-only: no Design frame read (Design pending). Record the build version (Q-13).,new,
+TC-002,Rename,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects is open",Look at the tabs and the controls above the cards,"Four tabs are shown: 「Image」, 「Video」, 「Advisor」, 「Marketing Video」
+The sorting control and the project cards are shown as before the rename",P2,R-003,PM-only: no Design frame read (Design pending).,new,
+TC-003,Rename,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A, English UI
+2. 「QA Sunset Poster」 open in the Photo Editor",Look at the Projects panel entry in the editor's left rail,"The left rail entry reads 「Projects」, not 「My Projects」
+The label is not broken in the middle of a word",P2,"R-004, R-009",PM-only: no Design frame read (Design pending). Other languages are not part of this draft (REQ-002).,new,
+TC-004,Rename,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A, English UI
+2. 「QA Sunset Clip」 open in the Video Editor",Look at the Projects panel entry in the editor's left rail,"The left rail entry reads 「Projects」, not 「My Projects」
+The label is not broken in the middle of a word",P2,"R-004, R-009",PM-only: no Design frame read (Design pending). Other languages are not part of this draft (REQ-002).,new,
+TC-005,Rename,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. AI Marketing Video open",Leave AI Marketing Video so that its leave dialog opens,"The link in the leave dialog that read 「My Projects」 reads 「Projects」
+Record how the dialog was opened and its full text (Q-9)",P2,R-005,PM-only: no Design frame read (Design pending). Q-9: how the dialog opens is not stated.,new,
+TC-006,Rename,"The test site runs a build with this feature (confirmed by QA)
+Signed in as account A",Open the user menu from the account avatar,The user menu entry that read 「My Projects」 reads 「Projects」,P2,R-006,PM-only: no Design frame read (Design pending).,new,
+TC-007,Rename,"The test site runs a build with this feature (confirmed by QA)
+Signed in as account A",Look for 「My Projects」 on every page this table visits (Launcher pages and their menus and dialogs),"No 「My Projects」 text remains
+Each place still showing it is recorded with a screenshot (Q-10)",P3,R-007,PM-only: no Design frame read (Design pending). Q-10: the spec does not list every place.,new,
+TC-008,Page search: opening the field,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open (the tab has projects)",Look at the controls beside the sorting control,"A search icon sits next to the sorting control and the 「Create New」 / 「New Project」 button
+The button's label is recorded (Q-3)",P1,R-010,PM-only: no Design frame read (Design pending). Q-3: the spec calls the button both New Project and Create New.,new,
+TC-009,Page search: opening the field,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open","1. Click the search icon
+2. Type 「QA」 on the keyboard without clicking the field","Step 1: a search field opens with the placeholder 「Search projects」
+Step 2: 「QA」 appears in the field (the cursor was already in it)",P1,"R-011, R-012",PM-only: no Design frame read (Design pending).,new,
+TC-010,Page search: opening the field,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account C (no projects in any tab)
+2. Projects open","1. Open the Image tab
+2. Open the Video tab
+3. Open the Advisor tab
+4. Open the Marketing Video tab","Steps 1–4: whether the search icon shows on each empty tab is recorded (Q-4)
+Any outcome is recorded as a Fail (question) for PM, not a pass",P3,R-010,PM-only: no Design frame read (Design pending). Q-4: spec silent on empty tabs.,new,
+TC-011,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, search field open and empty","Type 「Sunset」 one letter at a time, without pressing Enter","While typing, the cards narrow with each letter
+After the last letter only 「QA Sunset Poster」 is shown
+「qa sunrise banner」, 「QAPoster」 and 「Gamma Card」 are hidden",P1,R-013,PM-only: no Design frame read (Design pending).,new,
+TC-012,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, search field open and empty","1. Type 「SUNSET」
+2. Clear the text with the keyboard
+3. Type 「sunset」","Step 1: 「QA Sunset Poster」 is shown
+Step 3: 「QA Sunset Poster」 is shown",P1,R-014,PM-only: no Design frame read (Design pending).,new,
+TC-013,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, search field open and empty",Type 「unse」,「QA Sunset Poster」 is shown (the text from the middle of its name matches),P1,R-015,PM-only: no Design frame read (Design pending).,new,
+TC-014,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Video open, search field open and empty",Type 「Sunset」,"Only 「QA Sunset Clip」 is shown
+「Intro Video」 is hidden
+No Image, Advisor or Marketing Video project appears",P1,R-013,PM-only: no Design frame read (Design pending).,new,
+TC-015,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Advisor open, search field open and empty",Type 「Sunset」,The Advisor card of the product 「QA Sunset Lamp」 is shown (matched by its product name),P1,"R-013, R-016",PM-only: no Design frame read (Design pending).,new,
+TC-016,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Advisor open, search field open and empty",Type 「Moonlight」 (a word only in the description of 「QA Sunset Lamp」),"「No results found.」 and 「Please try a different search.」 are shown (the description is not matched)
+What is shown is recorded (Q-11)",P2,R-016,PM-only: no Design frame read (Design pending). Q-11: whether the description is matched is not stated.,new,
+TC-017,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open
+3. The sort set to an order other than the default (the order used is recorded)","1. Note the order of the 「QA」 projects in the full list
+2. Open the search field
+3. Type 「QA」","Step 3: the matching cards keep the selected sort, in the same order as in step 1",P2,R-017,PM-only: no Design frame read (Design pending).,new,
+TC-018,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open in browser tab 1","1. Open 「Gamma Card」 in the Photo Editor
+2. Rename the project to 「Delta Card」 in the editor
+3. Return to browser tab 1 without reloading
+4. Open the search field
+5. Type 「Delta」
+6. Clear the text with the keyboard
+7. Type 「Gamma」","Step 5: 「Delta Card」 is shown
+Step 7: no card is shown for the old name (「No results found.」)",P2,R-018,PM-only: no Design frame read (Design pending). Q-6: whether the list refreshes without a reload. Restore the name 「Gamma Card」 after the row.,new,
+TC-019,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, search field open and empty",Type 「QA 」 (with one trailing space),"「QA Sunset Poster」 and 「qa sunrise banner」 are shown
+「QAPoster」 is hidden (the trailing space is matched, not removed)
+The field still shows the trailing space",P2,R-019,PM-only: no Design frame read (Design pending).,new,
+TC-020,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, search field open and empty",Type 「 Poster」 (with one leading space),"「QA Sunset Poster」 is shown
+「QAPoster」 is hidden (the leading space is matched, not removed)",P2,R-019,PM-only: no Design frame read (Design pending).,new,
+TC-021,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, search field open and empty",Type one space only,"Only projects whose names contain a space are shown (「QA Sunset Poster」, 「qa sunrise banner」, 「Gamma Card」)
+「QAPoster」 is hidden",P2,R-020,PM-only: no Design frame read (Design pending).,new,
+TC-022,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, the search field holds one space only (as after TC-021)","1. Click an empty area of the page outside the field
+2. Press Esc","Step 1: the field stays open with the space in it and the list stays filtered
+Step 2: nothing changes: the field stays open, the space stays and the list stays filtered",P2,"R-021, R-031, R-032",PM-only: no Design frame read (Design pending).,new,
+TC-024,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open and not scrolled
+3. 「QA Deep Item」 is not shown until the list is scrolled (checked by the tester, Q-14)","1. Open the search field without scrolling
+2. Type 「Deep」","Step 2: a loading state shows until the results arrive (its look is recorded, Q-8)
+Step 2: 「QA Deep Item」 is shown without scrolling
+Step 2: no stretch of the wait is longer than 5 s with no animation or 10 s with an animation",P1,"R-022, R-023, R-025",PM-only: no Design frame read (Design pending). Evidence: screen recording of the wait.,new,
+TC-025,Page search: filtering,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open
+3. More 「QA Bulk」 projects exist than are shown before scrolling (Q-14)","1. Open the search field
+2. Type 「QA Bulk」
+3. Scroll to the end of the results","Step 3: more 「QA Bulk」 results load while scrolling
+Step 3: every result shown contains 「QA Bulk」",P2,R-024,PM-only: no Design frame read (Design pending).,new,
+TC-027,Page search: Marketing Video tags,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Marketing Video open with the tag 「All」 selected","1. Open the search field
+2. Type 「Sunset」","Step 2: 「QA Sunset Promo」 and 「QA Sunset Showcase」 are shown
+Step 2: no other card is shown",P1,"R-013, R-026",PM-only: no Design frame read (Design pending).,new,
+TC-028,Page search: Marketing Video tags,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Marketing Video open with the tag 「Promotion Video」 selected","1. Open the search field
+2. Type 「Sunset」","Step 2: only 「QA Sunset Promo」 is shown
+Step 2: 「QA Sunset Showcase」 is hidden",P1,R-026,PM-only: no Design frame read (Design pending).,new,
+TC-029,Page search: Marketing Video tags,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Marketing Video open with the tag 「Showcase Video」 selected","1. Open the search field
+2. Type 「Sunset」","Step 2: only 「QA Sunset Showcase」 is shown
+Step 2: 「QA Sunset Promo」 is hidden",P1,R-026,PM-only: no Design frame read (Design pending).,new,
+TC-030,Page search: Marketing Video tags,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. A Marketing Video task is still generating and its card shows in Projects › Marketing Video (its name is noted)","1. Open the search field
+2. Type part of the generating task's name","Step 2: the generating task's card is shown, matched by its name like other projects",P2,R-027,PM-only: no Design frame read (Design pending). Starting a generation spends credits: start it only with QA's go-ahead.,new,
+TC-031,Page search and global search,"The test site runs a build with this feature (confirmed by QA)
+1. The build also has the sidebar Search of B01 (Q-12)
+2. Signed in as account A
+3. A Marketing Video task is still generating (as in TC-030; its name is noted)","1. Open the sidebar Search
+2. Type the generating task's name
+3. Close the sidebar Search
+4. Open the page search field in Projects › Marketing Video
+5. Type the same name","Step 2: the Projects group of the sidebar Search does not list the generating task
+Step 5: the page search shows the generating task's card",P2,"R-046, R-027",PM-only: no Design frame read (Design pending). Blocked until B01 is in the build (Q-12).,new,
+TC-032,Page search: no results,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, search field open and empty",Type 「zzqx」,"「No results found.」 is shown with the hint 「Please try a different search.」
+The message does not repeat 「zzqx」
+The 「Create New」 / 「New Project」 button is still shown and can be clicked (its label is recorded, Q-3)",P1,"R-039, R-040, R-041",PM-only: no Design frame read (Design pending).,new,
+TC-033,Page search: no results,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Marketing Video open with the tag 「All」 selected","1. Open the search field
+2. Type 「zzqx」","Step 2: 「No results found.」 and 「Please try a different search.」 are shown, not the tag's own empty page",P2,R-042,PM-only: no Design frame read (Design pending).,new,
+TC-034,Page search: no results,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Marketing Video open with the tag 「Promotion Video」 selected","1. Open the search field
+2. Type 「zzqx」","Step 2: 「No results found.」 and 「Please try a different search.」 are shown, not the tag's own empty page",P2,R-042,PM-only: no Design frame read (Design pending).,new,
+TC-035,Page search: no results,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Marketing Video open with the tag 「Showcase Video」 selected","1. Open the search field
+2. Type 「zzqx」","Step 2: 「No results found.」 and 「Please try a different search.」 are shown, not the tag's own empty page",P2,R-042,PM-only: no Design frame read (Design pending).,new,
+TC-036,Page search: no results,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account B (Marketing Video projects of Promotion Video only)
+2. Projects › Marketing Video open, search field collapsed","1. Select the tag 「Showcase Video」
+2. Open the search field
+3. Type 「QA」","Step 1: the tag's own empty page is shown (no search text), not 「No results found.」
+Step 3: 「No results found.」 and 「Please try a different search.」 are shown in place of the tag's empty page",P2,"R-043, R-042",PM-only: no Design frame read (Design pending). The tag's empty page text is not stated in the spec: recorded.,new,
+TC-037,Page search: closing and clearing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, 「Sunset」 typed in the search field",Click × in the search field,"The text is cleared
+The field collapses back to the search icon
+The full list of Image projects is shown again",P1,R-028,PM-only: no Design frame read (Design pending).,new,
+TC-038,Page search: closing and clearing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, search field open and empty (nothing typed)",Click an empty area of the page outside the field,The field collapses back to the search icon,P2,R-029,PM-only: no Design frame read (Design pending).,new,
+TC-039,Page search: closing and clearing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, search field open and empty (nothing typed)",Press Esc,The field collapses back to the search icon,P2,R-030,PM-only: no Design frame read (Design pending).,new,
+TC-040,Page search: closing and clearing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, 「Sunset」 typed in the search field",Click an empty area of the page outside the field,"The field stays open with 「Sunset」 in it
+The list stays filtered to 「QA Sunset Poster」",P1,R-031,PM-only: no Design frame read (Design pending).,new,
+TC-041,Page search: closing and clearing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, 「Sunset」 typed in the search field",Press Esc,"Nothing changes: the text 「Sunset」 is not cleared
+The field stays open
+The list stays filtered to 「QA Sunset Poster」",P1,R-032,PM-only: no Design frame read (Design pending).,new,
+TC-042,Page search: closing and clearing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, 「Sunset」 typed in the search field","1. Delete every letter with Backspace
+2. Click an empty area of the page outside the field","Step 1: the field stays open and empty
+Step 1: the full list of Image projects is shown
+Step 2: the field collapses back to the search icon",P2,"R-033, R-034",PM-only: no Design frame read (Design pending).,new,
+TC-043,Page search: closing and clearing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, search field open and empty (nothing typed)",Look for × in the field and click it if shown,"Whether × shows on an empty field, and what clicking it does, is recorded (Q-16)
+Any outcome is recorded as a Fail (question) for PM, not a pass",P3,R-028,PM-only: no Design frame read (Design pending). Q-16: spec silent.,new,
+TC-044,"Page search: tabs, pages and reload","The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, 「Sunset」 typed in the search field","1. Click the Video tab
+2. Click the Advisor tab
+3. Click the Marketing Video tab (tag 「All」)","Steps 1–3: the field stays open and still shows 「Sunset」
+Step 1: only 「QA Sunset Clip」 is shown
+Step 2: only the card of 「QA Sunset Lamp」 is shown
+Step 3: only 「QA Sunset Promo」 and 「QA Sunset Showcase」 are shown",P1,R-035,PM-only: no Design frame read (Design pending).,new,
+TC-045,"Page search: tabs, pages and reload","The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, 「Sunset」 typed in the search field","1. Click 「Home」 in the Launcher sidebar
+2. Click 「Projects」 in the Launcher sidebar","Step 2: the search field is open and shows 「Sunset」
+Step 2: the list is still filtered to 「QA Sunset Poster」",P2,R-036,PM-only: no Design frame read (Design pending).,new,
+TC-046,"Page search: tabs, pages and reload","The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, 「Sunset」 typed in the search field","1. Click 「Creations」 in the Launcher sidebar
+2. Click 「Projects」 in the Launcher sidebar","Step 2: the search field is open and shows 「Sunset」
+Step 2: the list is still filtered to 「QA Sunset Poster」",P2,R-036,PM-only: no Design frame read (Design pending).,new,
+TC-047,"Page search: tabs, pages and reload","The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, 「Sunset」 typed in the search field","1. Go to a MyEdit Business page outside the Launcher in the same browser tab (the page used is recorded, Q-7)
+2. Return to Projects","Step 2: the search field is collapsed to the icon
+Step 2: the full list of Image projects is shown",P2,R-037,PM-only: no Design frame read (Design pending). Q-7: which pages count is not stated.,new,
+TC-048,"Page search: tabs, pages and reload","The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open, 「Sunset」 typed in the search field",Reload the page in Chrome,"Projects opens with the search field collapsed to the icon
+The full list of Image projects is shown",P2,R-038,PM-only: no Design frame read (Design pending).,new,
+TC-049,Page search and global search,"The test site runs a build with this feature (confirmed by QA)
+1. The build also has the sidebar Search of B01 (Q-12)
+2. Signed in as account A
+3. Projects › Image open, 「Sunset」 typed in the page search field","1. Open the sidebar Search
+2. Type 「Sunset Clip」 in the sidebar Search
+3. Close the sidebar Search","Step 1: the sidebar Search field is empty (it does not show 「Sunset」)
+Step 2: the sidebar Search lists the Video project 「QA Sunset Clip」 (it searches all of MyEdit Business, not only the Image tab)
+Step 3: the page search field still shows 「Sunset」 and the Image list is still filtered to 「QA Sunset Poster」",P2,"R-044, R-045",PM-only: no Design frame read (Design pending). Blocked until B01 is in the build (Q-12).,new,
+TC-050,Create New,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open (the tab has projects)","1. Click 「Start new design」 in the Launcher sidebar and note the popup
+2. Close the popup
+3. Click 「Create New」 on the Image tab","Step 3: 「Create New」 is shown on the Image tab
+Step 3: the same choose-a-size popup as in step 1 opens",P1,"R-047, R-048",PM-only: no Design frame read (Design pending).,new,
+TC-051,Create New,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Video open (the tab has projects)",Click 「Create New」 on the Video tab,"「Create New」 is shown on the Video tab
+A new browser tab opens with an empty Video Editor",P1,"R-047, R-049",PM-only: no Design frame read (Design pending).,new,
+TC-052,Create New,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Advisor open (the tab has projects)",Click 「Create New」 on the Advisor tab,"「Create New」 is shown on the Advisor tab
+AI Marketing Advisor opens to add a new product",P2,"R-047, R-050",PM-only: no Design frame read (Design pending).,new,
+TC-053,Create New,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Marketing Video open (the tab has projects)",Click 「Create New」 on the Marketing Video tab,"「Create New」 is shown on the Marketing Video tab
+A new browser tab opens with the AI Marketing Video mode-select page",P2,"R-047, R-051",PM-only: no Design frame read (Design pending).,new,
+TC-054,Create New,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account C (no projects in any tab)
+2. Projects open","1. Open the Image tab
+2. Open the Video tab
+3. Open the Advisor tab
+4. Open the Marketing Video tab","Steps 1–4: the empty page with 「Start New Project」 is shown
+Steps 1–4: no 「Create New」 is shown",P2,R-052,PM-only: no Design frame read (Design pending).,new,
+TC-055,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open",Resize the Chrome window to 1199 px wide,"Today's small-screen mask is shown over Projects
+The search icon and the cards cannot be used under it",P2,R-053,PM-only: no Design frame read (Design pending). The mask text is not stated in this spec: recorded.,new,
+TC-056,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open",Resize the Chrome window to 1201 px wide,"No small-screen mask is shown
+The search icon can be clicked and opens the field",P2,R-053,PM-only: no Design frame read (Design pending).,new,
+TC-057,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects › Image open",Resize the Chrome window to exactly 1200 px wide,"Whether the small-screen mask shows is recorded (Q-5)
+Any outcome is recorded as a Fail (question) for PM, not a pass",P3,R-053,PM-only: no Design frame read (Design pending). Q-5: 「below 1200 px」 leaves 1200 px open.,new,
+TC-058,Small screens,"The test site runs a build with this feature (confirmed by QA)
+Signed in as account A",Open Projects in Chrome device emulation as a phone (the device is recorded),Today's small-screen mask is shown over Projects,P3,R-054,PM-only: no Design frame read (Design pending). Q-15: emulation stands in for a phone.,new,
+TC-059,Small screens,"The test site runs a build with this feature (confirmed by QA)
+Signed in as account A",Open Projects in Chrome device emulation as a tablet (the device is recorded),Today's small-screen mask is shown over Projects,P3,R-054,PM-only: no Design frame read (Design pending). Q-15: emulation stands in for a tablet.,new,

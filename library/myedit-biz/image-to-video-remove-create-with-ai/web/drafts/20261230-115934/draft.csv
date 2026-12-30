@@ -1,0 +1,86 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Image to Video › Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with a MyEdit Biz test account
+4. Image to Video open on the Custom tab, photo slot empty",Look at the photo slot and the area around it,"The slot shows 「Import a Photo」
+There is no 「Create Image with AI」 button
+There is no 「Create with AI」 button or any other button that makes the photo with AI",P1,"R-001, R-002","Q-1: the spec says 「Create Image with AI」, its title 'Create with AI'; both labels are checked.",new,
+TC-002,Image to Video › Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with a MyEdit Biz test account
+4. Image to Video open on the Custom tab, photo slot empty
+5. An ordinary PNG photo on the computer (for example 1024 × 1024)","1. Click 「Import a Photo」
+2. Choose the PNG photo","Step 1: the computer's file picker opens
+Step 2: the chosen photo shows in the photo slot",P1,R-003,The kept way to add a photo must still work after the removal.,new,
+TC-003,Image to Video › Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with a MyEdit Biz test account
+4. Image to Video open on the Custom tab, photo slot empty",Hover and read every control in and beside the photo slot,"No control leads to AI Image Generator
+No control leads to another tool to make the photo
+The only way to add a photo is 「Import a Photo」",P2,R-004,,new,
+TC-004,Image to Video › Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with a MyEdit Biz test account
+4. Image to Video open on the Custom tab with a photo in the slot (TC-002)","1. Hover the photo in the slot
+2. Click each control the slot shows, once
+3. Close what each control opens","Steps 1–2: no control reads 「Create Image with AI」 or 「Create with AI」
+Steps 1–2: no control opens a dialog that makes images with AI
+Step 2: record the label of each control and what it opens",P2,R-005,"Q-3: the spec does not say what a filled slot offers. The labels are recorded, not judged.",new,
+TC-005,Specify last frame,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with a MyEdit Biz test account
+4. Image to Video open on the Custom tab with a model that has 「Specify last frame」
+5. An ordinary PNG photo on the computer","1. Turn 「Specify last frame」 on
+2. Look at the first and last frame slots
+3. Click 「Import a Photo」 in the last frame slot and choose the PNG photo","Step 2: both slots show 「Import a Photo」
+Step 2: neither slot shows 「Create Image with AI」
+Step 3: the chosen photo shows in the last frame slot",P2,"R-006, R-007",Unchanged by the spec: these slots never had the button.,new,
+TC-006,Product Video,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with a MyEdit Biz test account
+4. Product Video open on the Custom tab, photo slot empty","1. Look at the photo slot
+2. Hover and read every control in and beside the photo slot","Step 1: the slot shows 「Import a Photo」
+Step 1: there is no 「Create Image with AI」 or 「Create with AI」 button
+Step 2: no control leads to AI Image Generator or another tool to make the photo",P1,"R-008, R-009",Q-2: the spec names Product Video without a tab. Same dialog as Image to Video (PM 2026-12-01).,new,
+TC-007,Product Video,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with a MyEdit Biz test account
+4. Product Video open on the Custom tab, photo slot empty
+5. An ordinary PNG photo on the computer","1. Click 「Import a Photo」
+2. Choose the PNG photo","Step 1: the computer's file picker opens
+Step 2: the chosen photo shows in the photo slot",P2,R-010,,new,
+TC-008,Templates tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with a MyEdit Biz test account
+4. Product Video open on the Templates tab with a template selected",Look at the photo slot,"The slot shows 「Import a Photo」
+There is no 「Create Image with AI」 button",P2,R-011,Unchanged by the spec (Q-2).,new,
+TC-009,Templates tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with a MyEdit Biz test account
+4. Image to Video open","1. Open the Templates tab and look at the photo slot
+2. Open the Custom tab and look at the photo slot","Step 1: the slot shows 「Import a Photo」 and no 「Create Image with AI」
+Step 2: the slot shows 「Import a Photo」 and no 「Create Image with AI」",P2,R-012,Unchanged by the spec. Step 2 checks that switching tabs does not bring the button back.,new,
+TC-010,Other entries to the Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with a MyEdit Biz test account","1. Open Image to Video Template from the site's tool menu
+2. Open the Custom tab
+3. Look at the photo slot","Step 1: record the tool the entry opens and its address
+Step 3: the slot shows 「Import a Photo」 and no 「Create Image with AI」",P2,R-013,Q-4: this entry is from the Knowledge Center's code-derived rules (not confirmed by PM).,new,
+TC-011,Other entries to the Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with a MyEdit Biz test account","1. Open AI Model Lab and open Image to Video from it
+2. Look at the Custom tab's photo slot","Step 1: record the path taken
+Step 2: the slot shows 「Import a Photo」 and no 「Create Image with AI」",P3,R-013,"Q-4: this entry is from the Knowledge Center's code-derived rules (not confirmed by PM). When the site has no such path, record it as not reached.",new,
+TC-012,Look,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with a MyEdit Biz test account
+4. A screenshot of the Image to Video Custom tab photo slot taken on demo before the build with this feature (QA keeps it with the run)
+5. Image to Video open on the Custom tab, photo slot empty",Compare the photo slot with the earlier screenshot,"「Import a Photo」 keeps the colours and icon of the earlier screenshot
+The only difference is the missing AI button",P3,R-014,The baseline can be taken now: the current demo build still has the button.,new,
+TC-013,Image to Video › Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (https://business-demo.myedit.online, en), Chrome 1440 × 900
+3. Signed in with the MyEdit Biz test account that, on a build before this feature, made an image with the slot's AI button (note when it was made)
+4. Image to Video open on the Custom tab, photo slot empty","1. Look for that image where the account's generated images are listed
+2. Click 「Import a Photo」 and look for the image there","Step 1: record whether the image is still listed
+Step 2: record whether it can be put in the photo slot
+The spec does not say: any outcome is recorded as a Fail (question) for PM, not a pass",P3,R-001,Q-5. Needs an image made before the build changes (the current demo build still has the button). Costs credits on demo.,new,

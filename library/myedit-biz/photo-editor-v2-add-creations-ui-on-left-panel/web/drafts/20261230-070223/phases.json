@@ -1,0 +1,56 @@
+{
+  "draft": "20261230-070223",
+  "current": [],
+  "needs": {
+    "TC-021": [
+      "second-chrome-profile (account A signed in by the user)"
+    ],
+    "TC-041": [
+      "account-without-image-creations (role E)"
+    ],
+    "TC-042": [
+      "account-without-image-creations (role E)"
+    ],
+    "TC-053": [
+      "failed-generation"
+    ],
+    "TC-054": [
+      "account-with-upgrade-creations (role W)"
+    ],
+    "TC-055": [
+      "account-with-upgrade-creations (role W)"
+    ],
+    "TC-056": [
+      "account-with-upgrade-creations (role W)"
+    ],
+    "TC-057": [
+      "account-with-upgrade-creations (role W)"
+    ],
+    "TC-058": [
+      "account-with-upgrade-creations (role W)"
+    ],
+    "TC-059": [
+      "account-with-upgrade-creations (role W)"
+    ],
+    "TC-060": [
+      "account-with-upgrade-creations (role W)"
+    ],
+    "TC-061": [
+      "account-with-upgrade-creations (role W)"
+    ],
+    "TC-062": [
+      "account-with-upgrade-creations (role W)"
+    ],
+    "TC-063": [
+      "account-with-upgrade-creations (role W)"
+    ],
+    "TC-064": [
+      "manual-purchase"
+    ]
+  },
+  "unavailable": {
+    "failed-generation": "No known way to make an AI Image Generator generation fail on demo (Q-13).",
+    "manual-purchase": "No test purchase on MyEdit Biz demo is known; a person upgrades by hand and the agent records the result. The agent never pays."
+  },
+  "phases": []
+}

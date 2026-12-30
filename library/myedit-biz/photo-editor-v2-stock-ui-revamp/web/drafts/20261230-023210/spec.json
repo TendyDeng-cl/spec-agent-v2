@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/photo-editor-v2-stock-ui-revamp",
+  "platform": "web",
+  "title": "Photo Editor V2: 'Stock' UI Revamp",
+  "draft": "20261230-023210",
+  "created_at": "2026-12-29T18:32:10.624Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-photo-editor-v2-stock-ui-revamp-20261230-5f2b225.md",
+      "sha256": "255dca8fd049d388a1fe8be653675f2fe6e9413af5689b7204ca162838afa892",
+      "bytes": 4157
+    }
+  ],
+  "spec_set_sha256": "15cdde9e2bbccb86dcc0cd1d5f5f7b3355e802e08cf450a44bfe086278771696"
+}

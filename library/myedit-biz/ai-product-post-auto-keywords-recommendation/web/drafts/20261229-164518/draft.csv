@@ -1,0 +1,361 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Trigger,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. 「Describe your product / service / topic」 is empty and no recommendation has been made in this session",Look at the area below 「Add keywords or key messages about your product」,"No recommendation row is shown
+No keyword tags are shown",P2,R-005,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-002,Trigger,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. 「Choose a template language」 set to English
+5. Both Product Information fields empty, no recommendation yet","1. Type a topic in 「Describe your product / service / topic」 (e.g. Handmade ceramic coffee mug)
+2. Click a blank area of the page","After a moment, a row of 5 keyword tags appears in the Product Information area, below 「Add keywords or key messages about your product」
+Each tag reads 「+ 」 followed by a keyword (「+ {keyword}」)
+The keywords are in English",P1,"R-001, R-006, R-016, R-026",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-003,Errors and loading,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. Both Product Information fields empty, no recommendation yet","1. Start a screen recording
+2. Type a topic in 「Describe your product / service / topic」
+3. Click a blank area of the page
+4. Watch the Product Information area until the tags appear","Steps 3–4: a loading state is shown until the tags appear
+Steps 3–4: the wait is no longer than 10 s with an animation, or 5 s with no animation
+Record where the loading state shows and what it looks like (Q-2)",P2,"R-036, R-046","PM-only: Design Figma not read in this run (Q-2, Q-3).
+Evidence: screen recording from the click to the tags.",new,
+TC-004,Trigger,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown for topic T, none clicked
+5. The tags and their order noted","1. Click inside 「Describe your product / service / topic」 without changing its text
+2. Click a blank area of the page","No loading state appears
+The row shows the same 5 tags in the same order",P2,R-008,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-005,Trigger,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown for topic T
+5. The tags noted","1. Change the topic in 「Describe your product / service / topic」 to a different product (e.g. Organic green tea gift box)
+2. Click a blank area of the page","A loading state is shown, then a new set of tags replaces the previous recommendation
+The row again holds 5 tags, each reading 「+ {keyword}」
+Record whether any keyword of the replaced set repeats (Q-11)",P1,"R-007, R-016",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-006,Trigger,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1280 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown whose tags do not all fit on one line (use a long topic, or a narrower window above 1200 px)",Look at the recommendation row,"The tags that do not fit continue on the next line
+No tag is cut off, overlapped or pushed outside the Product Information area",P3,R-017,"PM-only: Design Figma not read in this run (Q-3).
+Windows of 1200 px or less are covered by the product's small-screen mask; stay above 1200 px.",new,
+TC-007,Keyword tags,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown
+5. 「Add keywords or key messages about your product」 is empty
+6. Its character count noted",Click the first tag,"The keywords field holds that tag's keyword, without the leading 「+ 」
+The clicked tag is no longer in the row
+4 tags remain
+The keywords field's character count goes up by the keyword's length",P1,"R-018, R-020, R-021",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-008,Keyword tags,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown
+5. 「Add keywords or key messages about your product」 holds typed text (e.g. eco-friendly)
+6. Its character count noted",Click one tag,"The keyword is appended at the end of the field after 「, 」 (e.g. 「eco-friendly, {keyword}」)
+The text typed before is unchanged
+The character count goes up by the length of 「, 」 plus the keyword
+The clicked tag is no longer in the row",P1,"R-019, R-020, R-021",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-009,Keyword tags,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown
+5. 「Add keywords or key messages about your product」 is empty","1. Click the first tag
+2. Click the next tag
+3. Click the next tag
+4. Click the next tag
+5. Click the last tag","Steps 1–4: each clicked tag leaves the row
+Step 5: the recommendation row is hidden
+The keywords field holds the five keywords in click order, joined by 「, 」",P2,"R-019, R-021, R-022",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-010,Keyword tags,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row is shown and one tag has been clicked into 「Add keywords or key messages about your product」","1. Click in the keywords field after the added keyword and type more text
+2. Delete part of the added keyword with Backspace","Steps 1–2: the field takes the typing and the deletion as a normal text field
+Steps 1–2: the character count follows the edits
+Steps 1–2: the row keeps the same remaining tags (only the topic field triggers a recommendation)",P2,R-023,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-011,Keyword tags,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row was shown and 2 of its tags clicked into 「Add keywords or key messages about your product」
+5. The 3 remaining tags noted",Click the clear button of the keywords field,"The keywords field is empty
+The row still shows the same 3 tags
+The 2 clicked tags do not come back",P2,R-024,"PM-only: Design Figma not read in this run (Q-3).
+Clear button from the approved spec Support ""Clear All"" action in prompt field (MB-446).",new,
+TC-012,Keyword tags,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row was shown and 2 of its tags clicked into 「Add keywords or key messages about your product」
+5. The 3 remaining tags noted","1. Select all text in the keywords field
+2. Press Delete","The keywords field is empty
+The row still shows the same 3 tags
+The 2 clicked tags do not come back",P2,R-025,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-013,Topic cleared,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown for topic T
+5. The tags noted","1. Select all text in 「Describe your product / service / topic」
+2. Press Delete
+3. Click a blank area of the page","Steps 2–3: the row stays visible with the same 5 tags
+Steps 2–3: no loading state appears",P2,R-009,"PM-only: Design Figma not read in this run (Q-3).
+The RD answer #5a724e318f55 (2026-12-13) said the row hides; PM changed the spec to keep it on 2026-12-14 (newer), so the row expects it kept.",new,
+TC-014,Topic cleared,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown for topic T
+5. The tags noted","1. Click the clear button of 「Describe your product / service / topic」
+2. Click a blank area of the page","Steps 1–2: the topic field is empty
+Steps 1–2: the row stays visible with the same 5 tags
+Steps 1–2: no loading state appears",P2,R-010,"PM-only: Design Figma not read in this run (Q-3).
+Clear button from MB-446. PM 2026-12-14 replaced the RD answer #5a724e318f55 (hide) with keep.",new,
+TC-015,Topic cleared,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. The topic field was emptied after a recommendation and the row still shows its kept tags (TC-013 or TC-014 end state)
+5. The kept tags noted","1. Type a new topic in 「Describe your product / service / topic」
+2. Click a blank area of the page","A loading state is shown, then a new set of 5 tags replaces the kept tags",P2,R-011,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-016,Language,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open",Open the 「Choose a template language」 menu,"The menu lists three languages: English, Traditional Chinese and Japanese",P3,R-029,"PM-only: Design Figma not read in this run (Q-3).
+The spec names them English, 繁體中文, 日文 (currently); record the labels shown.",new,
+TC-017,Language,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown for topic T in English",Change 「Choose a template language」 to Traditional Chinese (no click on the topic field),"A loading state is shown, then a new set of 5 tags for topic T replaces the English ones
+The new tags are in Traditional Chinese",P2,R-030,"PM-only: Design Figma not read in this run (Q-3).
+Spec ruling from RD answer #a4b2edad6c77, folded into the spec.",new,
+TC-018,Language,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. 「Choose a template language」 set to Traditional Chinese
+5. Both Product Information fields empty, no recommendation yet","1. Type a topic in 「Describe your product / service / topic」
+2. Click a blank area of the page","5 tags appear below the keywords field
+The keywords are in Traditional Chinese",P2,R-026,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-019,Language,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. 「Choose a template language」 set to Japanese
+5. Both Product Information fields empty, no recommendation yet","1. Type a topic in 「Describe your product / service / topic」
+2. Click a blank area of the page","5 tags appear below the keywords field
+The keywords are in Japanese",P2,R-026,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-020,Language,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown for topic T in Traditional Chinese",Change 「Choose a template language」 to Japanese,"A loading state is shown, then a new set of 5 tags for topic T replaces the previous ones
+The new tags are in Japanese
+The topic field was not clicked",P2,R-030,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-021,Language,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. 「Choose a template language」 set to English
+5. A recommendation row is shown and one tag has been clicked into the keywords field
+6. The keywords field's text noted",Change 「Choose a template language」 to Japanese,"The keywords field's text is exactly as before, in English (not changed or translated)
+The row is regenerated with 5 Japanese tags",P2,"R-030, R-032",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-022,Language,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. 「Choose a template language」 set to English
+5. A recommendation row is shown
+6. The topic field emptied (the row keeps its English tags)
+7. The kept tags noted",Change 「Choose a template language」 to Traditional Chinese,"No loading state appears
+The row keeps the same tags, in English",P2,R-031,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-023,Character limit,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown
+5. 「Add keywords or key messages about your product」 holds exactly 149 typed characters",Click one tag,"An error dialog appears
+The keywords field still holds the same 149 characters (the keyword is not added)
+The clicked tag stays in the row",P2,R-038,"PM-only: Design Figma not read in this run (Q-3).
+With 149 characters any tag passes 150, whether or not 「, 」 counts (Q-9).",new,
+TC-024,Character limit,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. The error dialog from TC-023 is open",Read the dialog,"The title reads 「Character Limit Exceeded」
+The description reads 「Adding this keyword would exceed the 150-character limit. Please shorten your keywords and try again.」
+The button reads 「Got it」",P3,"R-039, R-040, R-041",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-025,Character limit,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. The error dialog from TC-023 is open",Click 「Got it」,"The dialog closes
+The keywords field still holds the same 149 characters
+The tag is still in the row",P2,R-041,"PM-only: Design Figma not read in this run (Q-3).
+Q-4: the spec does not say what 「Got it」 does; the row asserts the assumption.",new,
+TC-026,Character limit,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown
+5. One tag picked and its keyword's characters counted (n)
+6. 「Add keywords or key messages about your product」 holds exactly 148 − n typed characters",Click the picked tag,"No error dialog appears
+The keyword is added after 「, 」 and the field holds exactly 150 characters
+Every remaining tag in the row becomes disabled",P2,"R-045, R-042","PM-only: Design Figma not read in this run (Q-3).
+Q-9: assumes 「, 」 counts toward 150 (148 − n + 2 + n = 150).",new,
+TC-027,Character limit,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. A recommendation row of 5 tags is shown
+5. 150 characters typed by hand into 「Add keywords or key messages about your product」",Click each tag in the row,"Every tag is shown disabled
+Clicking a tag does nothing: no keyword is added, no error dialog appears and the tag stays
+The keywords field shows the same at-limit display it shows without this feature (existing behavior)",P2,"R-042, R-044",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-028,Character limit,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. The keywords field holds 150 characters and the row's tags are disabled (TC-027 end state)",Hover over each disabled tag for 2 s,No tooltip appears on any tag,P3,R-043,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-029,Character limit,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. The keywords field holds 150 characters and the row's tags are disabled (TC-027 end state)","1. Delete text from the keywords field until it holds 100 characters
+2. Click one tag","Step 1: the tags are no longer shown disabled
+Step 2: the keyword is added after 「, 」 and the tag leaves the row",P2,R-047,"PM-only: Design Figma not read in this run (Q-3).
+Q-5: the spec does not say the tags come back once the field is under 150; the row asserts the assumption.",new,
+TC-030,Errors and loading,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. Both Product Information fields empty, no recommendation yet
+5. The recommendation request blocked in Chrome DevTools › Network request blocking (request named by RD, Q-8)","1. Type a topic in 「Describe your product / service / topic」
+2. Click a blank area of the page","No recommendation row is shown
+No error message, dialog or toast appears
+The Product Information fields can still be used",P2,R-037,"PM-only: Design Figma not read in this run (Q-3).
+Parked until RD names the recommendation request (Q-8). Unblock the request after the row.",new,
+TC-031,Credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Standard tab open
+4. Both Product Information fields empty
+5. The credit balance noted (device-web.ts credits)","1. Type a topic and click a blank area
+2. Wait for the 5 tags
+3. Change the topic and click a blank area
+4. Wait for the new tags
+5. Read the credit balance again","Step 5: the credit balance is the same as before step 1",P1,R-033,"PM-only: Design Figma not read in this run (Q-3).
+MyEdit and MyEdit Biz share credits: do not run another generation on the account during this row.",new,
+TC-032,Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded
+4. Standard tab open, 「Choose a template language」 set to English
+5. A recommendation row of 5 tags is shown for topic T and one tag clicked into the keywords field
+6. The two fields and the 4 remaining tags noted",Open the Custom tab,"The two Product Information fields hold the same text as on Standard
+Below 「Add keywords or key messages about your product」 the row shows the same 4 tags, in English",P1,"R-002, R-027, R-034",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-033,Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded
+4. Custom tab open with a recommendation row shown (TC-032 end state)","1. Click one tag on the Custom tab
+2. Open the Standard tab","Step 1: the keyword is added after 「, 」 and the tag leaves the row
+Step 2: the Standard keywords field holds the same text, with the keyword
+Step 2: the Standard row shows the same tags as Custom, without the clicked one",P2,"R-018, R-034",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-034,Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded
+4. Custom tab open with a recommendation row shown for topic T
+5. The tags noted","1. Change the topic on the Custom tab to a different product
+2. Click a blank area of the page
+3. Open the Standard tab","Step 2: a loading state is shown, then a new set of 5 tags replaces the previous ones on Custom
+Step 3: the Standard tab shows the same new 5 tags",P2,"R-006, R-007, R-034",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-035,Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Custom tab open
+4. 「Choose a template language」 set to Traditional Chinese
+5. Both Product Information fields empty, no recommendation yet","1. Type a topic in 「Describe your product / service / topic」
+2. Click a blank area of the page","5 tags appear below the keywords field
+The keywords are in Traditional Chinese",P2,R-027,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-036,Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Custom tab open
+4. 「Choose a template language」 set to Japanese
+5. Both Product Information fields empty, no recommendation yet","1. Type a topic in 「Describe your product / service / topic」
+2. Click a blank area of the page","5 tags appear below the keywords field
+The keywords are in Japanese",P2,R-027,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-037,Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Custom tab open
+4. A recommendation row was shown for topic T
+5. Both Product Information fields emptied (the row keeps its tags)
+6. The kept tags noted","1. In Explore Popular Ideas, hover over an idea
+2. Click 「Try prompt」","Step 2: the idea's name and style description fill the two Product Information fields, with no confirmation (the fields were empty)
+Step 2: without any click on the topic field, a loading state is shown, then a new set of 5 tags for the brought-in topic replaces the kept tags",P2,R-012,"PM-only: Design Figma not read in this run (Q-3).
+Q-10: Try prompt rows run where Explore Popular Ideas exists (Custom, Generate Image).",new,
+TC-038,Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Custom tab open
+4. Both fields hold typed text different from any idea, and a recommendation row is shown for it
+5. The tags noted","1. In Explore Popular Ideas, hover over an idea and click 「Try prompt」
+2. In the replace confirmation, click the confirm button","Step 1: the replace confirmation appears
+Step 1: the fields and the row are unchanged
+Step 2: the idea's name and style description replace the fields' text
+Step 2: a new set of 5 tags for the brought-in topic replaces the previous ones, with no click on the topic field",P2,R-013,"PM-only: Design Figma not read in this run (Q-3).
+Never tick the confirmation's 「Don't show again」 (one-way: later rows need the confirmation).",new,
+TC-039,Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Custom tab open
+4. Both fields hold typed text different from any idea, and a recommendation row is shown for it
+5. The fields and the tags noted","1. In Explore Popular Ideas, hover over an idea and click 「Try prompt」
+2. In the replace confirmation, click the cancel button","Step 2: the confirmation closes
+Step 2: the fields keep their text
+Step 2: the row keeps the same tags, with no loading state",P2,R-014,"PM-only: Design Figma not read in this run (Q-3).
+Never tick 「Don't show again」.",new,
+TC-040,Custom tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post › Upload Image opened, a product image uploaded, Custom tab open
+4. The row was recommended from idea I, brought in by Try prompt
+5. No tag clicked and the fields not edited since
+6. The tags noted","In Explore Popular Ideas, hover over the same idea I and click 「Try prompt」","No loading state appears
+The row shows the same 5 tags",P2,R-015,"PM-only: Design Figma not read in this run (Q-3).
+If a replace confirmation appears, confirm it (never tick 「Don't show again」) and record that it appeared.",new,
+TC-041,Generate Image,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Marketing › AI Product Post opened, 「Create with AI」 chosen on the entry page (Generate Image)
+4. 「Choose a template language」 set to English
+5. Both Product Information fields empty, no recommendation yet","1. Type a topic in 「Describe your product / service / topic」
+2. Click a blank area of the page","A row of 5 tags, each reading 「+ {keyword}」, appears below 「Add keywords or key messages about your product」 and above 「Describe your background image (optional)」
+The keywords are in English",P1,"R-003, R-006, R-016, R-028",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-042,Generate Image,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Generate Image open (「Create with AI」) with a recommendation row shown
+4. The keywords field holds typed text",Click one tag,"The keyword is appended after 「, 」 in the keywords field
+The character count goes up by the length of 「, 」 plus the keyword
+The tag leaves the row
+「Describe your background image (optional)」 is unchanged",P2,"R-018, R-019, R-020, R-021",PM-only: Design Figma not read in this run (Q-3).,new,
+TC-043,Generate Image,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Generate Image open (「Create with AI」) with a recommendation row shown for topic T
+4. The tags noted","1. Change the topic to a different product
+2. Click a blank area of the page","A loading state is shown, then a new set of 5 tags replaces the previous ones",P2,R-007,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-044,Generate Image,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Generate Image open (「Create with AI」)
+4. 「Choose a template language」 set to Traditional Chinese
+5. Both Product Information fields empty, no recommendation yet","1. Type a topic in 「Describe your product / service / topic」
+2. Click a blank area of the page","5 tags appear below the keywords field
+The keywords are in Traditional Chinese",P2,R-028,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-045,Generate Image,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Generate Image open (「Create with AI」)
+4. 「Choose a template language」 set to Japanese
+5. Both Product Information fields empty, no recommendation yet","1. Type a topic in 「Describe your product / service / topic」
+2. Click a blank area of the page","5 tags appear below the keywords field
+The keywords are in Japanese",P3,R-028,PM-only: Design Figma not read in this run (Q-3).,new,
+TC-046,Generate Image,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Generate Image open (「Create with AI」), both Product Information fields empty, no recommendation yet","1. In Explore Popular Ideas, hover over an idea
+2. Click 「Try prompt」","Step 2: the idea's name and style description fill the two Product Information fields
+Step 2: without any click on the topic field, a loading state is shown, then 5 tags for the brought-in topic appear",P2,R-012,"PM-only: Design Figma not read in this run (Q-3).
+Q-10. Never tick 「Don't show again」 if a confirmation appears.",new,
+TC-047,Generate Image,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Generate Image open (「Create with AI」) with a recommendation row shown for topic G
+4. The tags noted
+5. In another tab, Upload Image › Standard open with a product image uploaded","1. In the Upload Image tab, type a different topic and click a blank area
+2. Wait for its tags
+3. Go back to the Generate Image tab without reloading it","Step 3: the Generate Image row still shows the tags for topic G
+Step 3: the Generate Image fields are unchanged",P3,"R-003, R-028","PM-only: Design Figma not read in this run (Q-3).
+Q-6: the spec does not say whether Generate Image shares the row with Upload Image; the row asserts the assumption (separate).",new,
+TC-048,Generate Image,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo, Chrome 1440 × 900, signed in with a MyEdit Biz test account
+3. Generate Image open (「Create with AI」) with a recommendation row shown for topic G and one tag clicked
+4. The fields and the remaining tags noted","1. Click the back control at the top left to return to the entry page
+2. Click 「Create with AI」 again","Record whether the row shows the same remaining tags, a new set or no row
+Record whether a loading state appears
+Any outcome is recorded as Fail (question) for PM (Q-7), not a pass",P3,R-006,"PM-only: Design Figma not read in this run (Q-3).
+Q-7: the spec is silent on leaving and returning.",new,

@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/video-tools-auto-resize-reference-images",
+  "platform": "web",
+  "title": "Video Tools: Auto-resize reference images",
+  "draft": "20261230-120724",
+  "created_at": "2026-12-30T04:07:24.996Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-video-tools-auto-resize-reference-images-20261230-19f3145.md",
+      "sha256": "84e9e811319237d96a79ec2d7269653824f86b5657e2d49a50e1a58268c1b6f9",
+      "bytes": 11046
+    }
+  ],
+  "spec_set_sha256": "776d7d09b940355225a1ca574ebd58d9fb7a0b3bb551bb69bcb6df7b8f2aaaeb"
+}

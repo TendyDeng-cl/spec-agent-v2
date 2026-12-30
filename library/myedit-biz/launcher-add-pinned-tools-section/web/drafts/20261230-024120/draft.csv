@@ -1,0 +1,455 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Layout: Home and category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Account A has at least one pinned tool","1. Open the Launcher Home
+2. Scroll down to the end of the page","From top to bottom: the Agent prompt box, the design sizes, the banner row, 「Pinned Tools」, 「Popular Tools」
+No other Popular Tools or Shortcuts row is on Home
+The page scrolls down
+Neither section scrolls sideways or shows arrows",P1,"R-004, R-005, R-006","PM-only: no Design frame yet (Biz Design pending).
+Section titles as the spec names them (Q-12).",new,
+TC-002,Layout: Home and category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Account A has no pinned tool",Open the Launcher Home,"No Pinned Tools section is shown
+Popular Tools sits right below the banner row",P1,"R-030, R-004",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-003,Layout: Home and category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Account A has at least one pinned tool
+4. A baseline screenshot of today's Shortcuts cards (web/fixtures.md)","1. Open the Launcher Home
+2. Compare the cards of both sections with the baseline","Cards in Pinned Tools and in Popular Tools have the same card style as today's Shortcuts cards
+The word 「Shortcuts」 appears nowhere on Home",P3,R-002,"PM-only: no Design frame yet (Biz Design pending).
+The final style is the UI designer's (Q-1): re-check when the Design arrives.",new,
+TC-004,Layout: Home and category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Account A has pinned one tool on each of Product, Marketing, AI Image and AI Video","1. Open the Product page
+2. Open the Marketing page
+3. Open the AI Image page
+4. Open the AI Video page","Each page shows its tools in a single row
+No page has a separate Pinned section
+On each page the pinned tool is at the front of the row",P2,"R-001, R-013",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-005,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Product page open, no Product tool pinned","1. Look at an unpinned tool card without hovering it
+2. Hover the card
+3. Move the pointer off the card","Step 1: the card shows no pin button
+Step 2: a pin button appears at the top right of the card's thumbnail
+Step 3: the pin button is gone",P1,"R-007, R-008",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-006,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Marketing page open, no Marketing tool pinned","1. Look at an unpinned tool card without hovering it
+2. Hover the card
+3. Move the pointer off the card","Step 1: the card shows no pin button
+Step 2: a pin button appears at the top right of the card's thumbnail
+Step 3: the pin button is gone",P2,"R-007, R-008",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-007,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. AI Image page open, no AI Image tool pinned","1. Look at an unpinned tool card without hovering it
+2. Hover the card
+3. Move the pointer off the card","Step 1: the card shows no pin button
+Step 2: a pin button appears at the top right of the card's thumbnail
+Step 3: the pin button is gone",P2,"R-007, R-008",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-008,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. AI Video page open, no AI Video tool pinned","1. Look at an unpinned tool card without hovering it
+2. Hover the card
+3. Move the pointer off the card","Step 1: the card shows no pin button
+Step 2: a pin button appears at the top right of the card's thumbnail
+Step 3: the pin button is gone",P2,"R-007, R-008",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-009,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Product page open, no Product tool pinned","1. Hover an unpinned tool card
+2. Hover its pin button and wait 2 seconds",No tooltip appears over the unpinned pin,P3,R-011,PM-only: no Design frame yet (Biz Design pending).,new,
+TC-010,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Product page open, no Product tool pinned
+4. Today's Product row order recorded (web/fixtures.md)","1. Hover a Product tool card that is not first in the row
+2. Click its pin button","The toast 「Tool pinned. You can find all pinned tools on Home.」 appears
+The pin is filled
+The card moves to the front of the Product row
+The other cards follow in today's order
+The page stays on Product and the tool does not open",P1,"R-012, R-013, R-009","PM-only: no Design frame yet (Biz Design pending).
+Assumes the pin click only pins (Q-8).",new,
+TC-011,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. One Product tool pinned (TC-010)","1. Move the pointer off every card
+2. Reload the Product page","Step 1: the pinned card shows a filled pin without being hovered
+Step 2: after the reload the pinned card still shows the filled pin without being hovered",P2,"R-009, R-018",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-012,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. One Product tool pinned (TC-010)",Hover the filled pin of the pinned Product card,The tooltip 「Unpin」 appears,P2,R-010,PM-only: no Design frame yet (Biz Design pending).,new,
+TC-013,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. AI Image page open, no AI Image tool pinned
+4. Today's AI Image row order recorded (web/fixtures.md)","1. Pin the third tool of the row (X)
+2. Pin the last tool of the row (Y)
+3. Pin the second tool of the original order (Z)","After step 3 the row starts Z, Y, X
+The other AI Image tools follow in today's order
+Each step shows the toast 「Tool pinned. You can find all pinned tools on Home.」",P1,R-013,"PM-only: no Design frame yet (Biz Design pending).
+Positions refer to today's order; record the tool names.",new,
+TC-014,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. No Marketing or AI Video tool pinned
+4. Today's row order of every category recorded (web/fixtures.md)","1. On Marketing, pin a tool that is not first in the row
+2. On AI Video, pin a tool that is not first in the row
+3. Open Product and AI Image","Step 1: the Marketing tool moves to the front of the Marketing row
+Step 2: the AI Video tool moves to the front of the AI Video row
+Step 3: the Product and AI Image rows are unchanged by these pins",P2,R-013,PM-only: no Design frame yet (Biz Design pending).,new,
+TC-015,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. One Product tool pinned (TC-010) and shown on Home Pinned Tools
+4. Today's Product row order recorded (web/fixtures.md)","1. On the Product page, click the filled pin of the pinned card
+2. Open the Launcher Home","Step 1: the toast 「Tool unpinned.」 appears
+Step 1: the toast has no Undo button
+Step 1: the card goes back to its usual place in the Product row
+Step 1: the card shows the pin only while hovered
+Step 2: the tool is no longer in Pinned Tools",P1,"R-014, R-015, R-016",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-016,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. A Product tool just unpinned (TC-015)","1. Hover the card just unpinned
+2. Click its pin button
+3. Open the Launcher Home","Step 2: the toast 「Tool pinned. You can find all pinned tools on Home.」 appears
+Step 2: the pin is filled and the card is at the front of the Product row
+Step 3: the tool is first in Pinned Tools",P2,"R-017, R-031",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-017,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. A tool that is listed in more than one category, not pinned (Q-3)","1. Pin the tool on the first category page that lists it
+2. Open each other category page that lists it","On every category page that lists the tool, its card shows a filled pin
+On every such page the card is at the front of the row",P2,R-020,"PM-only: no Design frame yet (Biz Design pending).
+No such tool is known (Q-3): Blocked when the build has none.",new,
+TC-018,Pinning on category pages,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Account A has no pinned tool","1. Pin every tool on Product
+2. Pin every tool on Marketing
+3. Pin every tool on AI Image
+4. Pin every tool on AI Video
+5. Open the Launcher Home and scroll through Pinned Tools","Every pin click shows the toast 「Tool pinned. You can find all pinned tools on Home.」 and no limit message
+Every card on the four category pages shows a filled pin
+Step 5: Pinned Tools lists every pinned tool (count equals the tools pinned), the last one pinned first",P2,"R-019, R-032, R-031","PM-only: no Design frame yet (Biz Design pending).
+Record the count. Unpin all afterwards so later rows start clean.",new,
+TC-019,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Account A has no pinned tool","1. On Product, pin one tool
+2. Open the Launcher Home","The section 「Pinned Tools」 appears between the banner row and Popular Tools
+It holds the one pinned tool",P1,"R-030, R-031, R-004","PM-only: no Design frame yet (Biz Design pending).
+Section title as the spec names it (Q-12).",new,
+TC-020,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Account A has no pinned tool","1. Pin tool P on Product
+2. Pin tool M on Marketing
+3. Pin tool V on AI Video
+4. Pin tool I on AI Image
+5. Open the Launcher Home","Pinned Tools lists I, V, M, P in that order (most recently pinned first)",P1,R-031,PM-only: no Design frame yet (Biz Design pending).,new,
+TC-021,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Account A has pinned more tools than fit in two rows of Pinned Tools at 1440 px","1. Open the Launcher Home
+2. Scroll through Pinned Tools","The cards fill each row and wrap to the next
+Pinned Tools shows three or more rows
+Every pinned tool is shown, with no row limit and nothing hidden behind a more control",P1,R-032,"PM-only: no Design frame yet (Biz Design pending).
+The spec replaces the Figma limit of 2 rows. Record the cards per row and the count.",new,
+TC-022,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Account A has pinned more tools than fit in two rows at 1440 px","1. Open the Launcher Home and count the Pinned Tools cards per row
+2. Resize the window to 1920 px wide and count again
+3. Resize the window to 1280 px wide and count again","The number of cards per row changes with the window width (more at 1920 px, fewer at 1280 px)
+At each width every pinned tool is still shown, wrapped onto further rows",P2,"R-033, R-032","PM-only: no Design frame yet (Biz Design pending).
+Record the counts per width.",new,
+TC-023,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)","1. Open the Launcher Home and look at Popular Tools
+2. Resize the window to 1920 px wide
+3. Resize the window to 1280 px wide","At every width Popular Tools shows at most 2 rows of tool cards",P2,R-034,"PM-only: no Design frame yet (Biz Design pending).
+Record the tools listed (defined per release; not judged, Q-15).",new,
+TC-024,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. A tool that Popular Tools lists, not pinned","1. Pin that tool on its category page
+2. Open the Launcher Home","The tool is listed in Pinned Tools
+The tool is still listed in Popular Tools",P1,R-035,PM-only: no Design frame yet (Biz Design pending).,new,
+TC-025,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. At least one pinned tool, Home open","1. Hover a card in Pinned Tools
+2. Hover its pin","Step 1: the card shows its pin, filled
+Step 2: the tooltip 「Unpin」 appears",P2,"R-036, R-010, R-009",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-026,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Home open, a Popular Tools card whose tool is not pinned","1. Look at the card without hovering it
+2. Hover the card
+3. Hover its pin
+4. Move the pointer off the card","Step 1: no pin button is shown
+Step 2: the card shows its pin
+Step 3: no tooltip appears
+Step 4: the pin is gone",P2,"R-036, R-008, R-011",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-027,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. At least one pinned tool, Home open
+4. A Popular Tools card whose tool is not pinned","1. Hover the Popular Tools card
+2. Click its pin","The tool is added to the front of Pinned Tools
+The toast 「Tool pinned. You can find all pinned tools on Home.」 appears
+The tool stays in Popular Tools",P1,"R-038, R-035","PM-only: no Design frame yet (Biz Design pending).
+The toast on Home is an assumption (Q-6).",new,
+TC-028,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. At least two pinned tools, Home open
+4. Today's row order of the unpinned tool's category recorded (web/fixtures.md)","1. In Pinned Tools, click the filled pin of a card
+2. Open that tool's category page","Step 1: the card leaves Pinned Tools right away
+Step 1: the toast 「Tool unpinned.」 appears, with no Undo button
+Step 2: the tool is back at its usual place in its category row, unpinned",P1,"R-037, R-014",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-029,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. A pinned tool that Popular Tools also lists (TC-024), Home open","1. Look at its card in Popular Tools without hovering it
+2. Click the filled pin on that Popular Tools card","Step 1: the Popular Tools card shows a filled pin
+Step 2: the tool leaves Pinned Tools
+Step 2: the toast 「Tool unpinned.」 appears, with no Undo button
+Step 2: the tool stays in Popular Tools, unpinned",P2,"R-009, R-037, R-035","PM-only: no Design frame yet (Biz Design pending).
+Both steps are assumptions (Q-7).",new,
+TC-030,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. A pinned tool, Home open","1. Click the card (not its pin) in Pinned Tools
+2. Note where the tool opens
+3. Go back to the Launcher and click the same tool's card on its category page","Step 1: the tool opens
+The tool opens the same way from Pinned Tools as from its category card (same tab or new tab, same page)",P1,R-039,PM-only: no Design frame yet (Biz Design pending).,new,
+TC-031,Home: Pinned Tools and Popular Tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Home open","1. Click a card (not its pin) in Popular Tools
+2. Note where the tool opens
+3. Go back to the Launcher and click the same tool's card on its category page",The tool opens the same way from Popular Tools as from its category card (same tab or new tab and the same page),P2,R-039,PM-only: no Design frame yet (Biz Design pending).,new,
+TC-032,Saved per account,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Account A has pinned three tools in two categories (order recorded)","1. Reload the Launcher Home
+2. Sign out
+3. Sign in again as account A
+4. Open Home and each category page with pins","After the reload and after signing in again, Pinned Tools lists the same tools in the same order
+On each category page the same tools are pinned, at the front, in the same order",P1,R-018,PM-only: no Design frame yet (Biz Design pending).,new,
+TC-033,Saved per account,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Account A has pinned tools (TC-032)
+3. Account B has no pinned tool, on its own Chrome profile (web/fixtures.md)","1. As account B, open the Launcher Home and the category pages
+2. As account B, pin one tool
+3. As account A, reload the Launcher Home","Step 1: account B sees no Pinned Tools section and every category row in today's order
+Step 3: account A's Pinned Tools does not list the tool account B pinned",P1,R-018,PM-only: no Design frame yet (Biz Design pending).,new,
+TC-034,Save failures,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Product page open, no Product tool pinned
+4. DevTools open on the Network panel","1. Set the network to Offline (or block the pin save request)
+2. Hover a Product card that is not first and click its pin
+3. Set the network back to online and open Home","Step 2: the toast 「No connection available. Check your network and then try again.」 appears
+Step 2: the toast 「Tool pinned. You can find all pinned tools on Home.」 does not appear
+Step 2: the pin goes back to unpinned and the card is at its usual place in the row
+Step 3: the tool is not in Pinned Tools",P2,R-023,"PM-only: no Design frame yet (Biz Design pending).
+Network failure fixture (web/fixtures.md).",new,
+TC-035,Save failures,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Two Product tools pinned (order recorded), Product page open
+4. DevTools open on the Network panel","1. Set the network to Offline (or block the unpin save request)
+2. Click the filled pin of the second pinned card
+3. Set the network back to online and open Home","Step 2: the toast 「No connection available. Check your network and then try again.」 appears
+Step 2: the toast 「Tool unpinned.」 does not appear
+Step 2: the pin is filled again and the card is back in its pinned place at the front of the row
+Step 3: the tool is still in Pinned Tools in its place",P2,R-023,"PM-only: no Design frame yet (Biz Design pending).
+Network failure fixture (web/fixtures.md).",new,
+TC-036,Save failures,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. At least one pinned tool, Home open (Pinned Tools order recorded)
+4. A Popular Tools card whose tool is not pinned
+5. DevTools open on the Network panel","1. Set the network to Offline (or block the pin save request)
+2. Click the pin of the Popular Tools card
+3. Set the network back to online and reload Home","Step 2: the toast 「No connection available. Check your network and then try again.」 appears
+Step 2: no 「Tool pinned. You can find all pinned tools on Home.」 toast appears
+Step 2: the pin goes back to unpinned and Pinned Tools is as it was
+Step 3: the tool is not in Pinned Tools",P2,R-023,"PM-only: no Design frame yet (Biz Design pending).
+Network failure fixture (web/fixtures.md).",new,
+TC-037,Save failures,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. At least three pinned tools, Home open (Pinned Tools order recorded)
+4. DevTools open on the Network panel","1. Set the network to Offline (or block the unpin save request)
+2. In Pinned Tools, click the filled pin of the middle card
+3. Set the network back to online and reload Home","Step 2: the toast 「No connection available. Check your network and then try again.」 appears
+Step 2: the toast 「Tool unpinned.」 does not appear
+Step 2: the card is back in Pinned Tools in its earlier place, with a filled pin
+Step 3: Pinned Tools shows the recorded order",P2,R-023,"PM-only: no Design frame yet (Biz Design pending).
+Network failure fixture (web/fixtures.md).",new,
+TC-038,Save failures,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Product page open, no Product tool pinned
+4. The pin save request answered with a server error (DevTools response override or an RD route, Q-14)","1. Hover a Product card that is not first
+2. Click its pin","The toast 「No connection available. Check your network and then try again.」 appears
+The toast 「Tool pinned. You can find all pinned tools on Home.」 does not appear
+The pin goes back to unpinned and the card is at its usual place",P3,R-023,"PM-only: no Design frame yet (Biz Design pending).
+Parked until a server-error route is known (Q-14).",new,
+TC-039,Save failures,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Product page open, no Product tool pinned
+4. DevTools throttling with a high latency so the save is still pending after a click (web/fixtures.md)","1. Click the pin of a Product card that is not first
+2. At once, click another tool's card that opens in the same tab
+3. Wait in the tool for 10 seconds
+4. Remove the throttling and go back to the Launcher","Steps 2–3: no pin toast and no error toast appears
+Step 4: the tool is pinned (filled pin, front of the Product row)
+Step 4: the tool is in Home Pinned Tools",P2,R-024,"PM-only: no Design frame yet (Biz Design pending).
+How to leave while saving and whether the tool opens in the same tab (Q-10). Evidence: screen recording.",new,
+TC-040,Save failures,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Product page open, no Product tool pinned
+4. DevTools throttling with a high latency so the save is still pending after a click (web/fixtures.md)","1. Click the pin of a Product card that is not first
+2. At once, click another tool's card that opens in the same tab
+3. Set the network to Offline so the pending save fails
+4. Wait in the tool for 10 seconds
+5. Set the network back to online and go back to the Launcher","Steps 2–4: no pin toast and no error toast appears
+Step 5: the tool is not pinned and its card is at its usual place
+Step 5: the tool is not in Home Pinned Tools",P3,R-024,"PM-only: no Design frame yet (Biz Design pending).
+Failure after leaving (Q-10). Evidence: screen recording.",new,
+TC-041,Loading pins,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Two Product tools pinned that are not first in today's order
+4. Screen recording on","1. Open the Product page from another Launcher page
+2. Reload the Product page","No placeholder cards appear at any moment
+Once the row shows its pins, the pinned tools are at the front
+The pins appear within about 0.25 seconds of the row",P2,R-025,"PM-only: no Design frame yet (Biz Design pending).
+Evidence: screen recording. Whether the row first shows today's order and then reorders is recorded, not judged (Q-4).",new,
+TC-042,Loading pins,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. At least one pinned tool
+4. Screen recording on","1. Open the Launcher Home from another Launcher page
+2. Reload Home","No placeholder cards or empty Pinned Tools section appear first
+Pinned Tools appears with its cards once the pins have loaded",P2,R-025,"PM-only: no Design frame yet (Biz Design pending).
+Evidence: screen recording (Q-4).",new,
+TC-043,Loading pins,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. One Product tool pinned that is not first in today's order
+4. DevTools request blocking on the pins-load request (web/fixtures.md)","1. Open the Product page
+2. Hover several cards, the pinned one included","Step 1: the pinned tool stays at its usual place in today's order
+Step 2: no pin button appears on any card
+No message or toast appears",P2,R-026,"PM-only: no Design frame yet (Biz Design pending).
+Load-failure fixture (web/fixtures.md).",new,
+TC-044,Loading pins,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. At least one pinned tool
+4. DevTools request blocking on the pins-load request (web/fixtures.md)","1. Open the Launcher Home
+2. Hover several Popular Tools cards","Step 1: no Pinned Tools section is shown
+Step 2: no pin button appears on any card
+No message or toast appears",P2,R-026,"PM-only: no Design frame yet (Biz Design pending).
+Load-failure fixture (web/fixtures.md).",new,
+TC-045,Loading pins,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Pins failed to load on the Product page (TC-043)","1. Remove the request blocking
+2. Open the Marketing page
+3. Go back to the Product page
+4. Repeat from step 1 with the block on, switching to another browser tab and back instead of steps 2–3","Step 3: the pins load: the pinned tool is at the front with a filled pin and the pin button shows on hover
+Step 4: record whether switching browser tabs also loads the pins",P2,R-027,"PM-only: no Design frame yet (Biz Design pending).
+Which tabs the spec means (Q-5): step 4 is recorded, not judged.",new,
+TC-046,Leaving and sessions,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Product page open
+4. DevTools throttling with a high latency (web/fixtures.md)","1. Click the pin of an unpinned card
+2. At once, press F5 to reload","No browser 「Leave site?」 prompt appears
+The page reloads",P3,R-028,"PM-only: no Design frame yet (Biz Design pending).
+Record whether the pin was saved after the reload (spec does not say).",new,
+TC-047,Leaving and sessions,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Product page open in its own tab, with another tab open
+4. DevTools throttling with a high latency (web/fixtures.md)","1. Click the pin of an unpinned card
+2. At once, close the tab with Ctrl+W","No browser 「Leave site?」 prompt appears
+The tab closes",P3,R-028,PM-only: no Design frame yet (Biz Design pending).,new,
+TC-048,Leaving and sessions,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Launcher Home open in tab 1 with at least one pinned tool","1. In tab 2 of the same profile, sign out and sign in as account B
+2. Go back to tab 1","The page in tab 1 is masked
+The site's session-expired popup appears
+Nothing pin-specific happens (no pin toast, no change to the pins shown)",P3,R-029,"PM-only: no Design frame yet (Biz Design pending).
+Site-wide behaviour: the popup text is not given by the spec and is recorded, not judged.",new,
+TC-049,Leaving and sessions,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. Launcher Home open in tab 1 and in tab 2","1. In tab 1, pin a tool from Popular Tools
+2. Look at Pinned Tools in tab 2 without reloading
+3. Reload tab 2","Step 2: record whether tab 2 shows the new pin (any outcome is recorded as a Fail (question) for PM, Q-13)
+Step 3: tab 2's Pinned Tools lists the new pin first",P3,R-018,"PM-only: no Design frame yet (Biz Design pending).
+Spec silent on a second open tab (Q-13).",new,
+TC-050,Small screens,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome
+2. Signed in as account A (web/fixtures.md)
+3. At least one pinned tool","1. Set the window width to 1199 px
+2. Open the Launcher Home
+3. Open the Product page","Home and Product are covered by today's small-screen mask
+No pin button can be reached",P2,R-003,"PM-only: no Design frame yet (Biz Design pending).
+The mask text is not given by this spec: recorded, not judged.",new,
+TC-051,Small screens,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome
+2. Signed in as account A (web/fixtures.md)
+3. At least one pinned tool","1. Set the window width to exactly 1200 px
+2. Open the Launcher Home",No small-screen mask is shown and Pinned Tools is usable,P3,R-003,"PM-only: no Design frame yet (Biz Design pending).
+The spec says below 1200 px, the KC code-derived rule says 1200 px or less (Q-2): a mask here is recorded for PM.",new,
+TC-052,Small screens,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome
+2. Signed in as account A (web/fixtures.md)
+3. At least one pinned tool","1. Set the window width to 1201 px
+2. Open the Launcher Home
+3. Open the Product page and hover a card","No small-screen mask is shown
+Pinned Tools and Popular Tools are shown
+Step 3: the pin button appears on hover",P2,"R-003, R-007",PM-only: no Design frame yet (Biz Design pending).,new,
+TC-053,Guests,"The test site runs a build with this feature (confirmed by QA), with:
+1. The build also carries Launcher Guest Access MB-470 (Q-11)
+2. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+3. Signed out (guest profile, web/fixtures.md)","1. Open the Launcher Home and hover several Popular Tools cards
+2. Open Product, Marketing, AI Image and AI Video and hover several cards on each","Step 1: no Pinned Tools section is shown
+Step 1: no pin button appears on any card
+Step 2: no pin button appears on any card",P2,R-040,"PM-only: no Design frame yet (Biz Design pending).
+Waits for a build with MB-470 (Q-11).",new,
+TC-054,Taken-down tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. A pinned tool that has been taken down or moved while its category page still lists the card (RD route, Q-9)","1. Open the category page that lists the card
+2. Click the card (not its pin)","Step 1: the card is still pinned (filled pin, front of the row)
+Step 2: the card works the way that card works today",P3,R-021,"PM-only: no Design frame yet (Biz Design pending).
+Parked until RD gives a route (Q-9).",new,
+TC-055,Taken-down tools,"The test site runs a build with this feature (confirmed by QA), with:
+1. MyEdit Biz demo, English, desktop Chrome 1440 × 900
+2. Signed in as account A (web/fixtures.md)
+3. A pinned tool that has since been removed from its category page (RD route, Q-9)","1. Open the category page the tool was on
+2. Open the Launcher Home","Step 1: the tool is not in the category row
+Step 2: the tool is not in Pinned Tools
+No action by the user was needed",P2,R-022,"PM-only: no Design frame yet (Biz Design pending).
+Parked until RD gives a route (Q-9).",new,

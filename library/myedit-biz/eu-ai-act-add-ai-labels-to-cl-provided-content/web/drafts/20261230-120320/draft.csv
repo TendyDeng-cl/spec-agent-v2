@@ -1,0 +1,159 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Launcher,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account",Open the Launcher Home page,"An 「AI」 label sits immediately to the right of the MyEdit Business logo at the top of the left menu
+A screenshot of the logo and the label is kept for the design check (no look is asserted)","P1","R-001, R-004, R-003","PM-only: no Design frame yet (Design pending). Q-3: the look follows the UI design, which is not delivered; record it, do not judge it.",new,New table from spec 3da0cf7
+TC-002,Launcher,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account
+3. Launcher Home page open, the mouse away from the logo",Move the mouse onto the 「AI」 label,"A tooltip appears
+The tooltip reads 「Some images and videos on this site are created or enhanced with AI.」",P1,"R-011, R-012","PM-only: no Design frame yet (Design pending). The text must match word for word, including the final period.",new,New table from spec 3da0cf7
+TC-003,Launcher,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account
+3. Launcher Home page open with the 「AI」 tooltip shown by hovering the label",Move the mouse off the 「AI」 label to an empty area of the page,The tooltip closes,P2,R-013,PM-only: no Design frame yet (Design pending).,new,New table from spec 3da0cf7
+TC-004,Launcher,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account
+3. Launcher Home page open in a single tab",Click the 「AI」 label,"The address in the address bar does not change
+No new tab or window opens
+No other page or dialog opens",P2,R-009,"PM-only: no Design frame yet (Design pending). The logo next to the label may be a link; the click on the label must not reach it.",new,New table from spec 3da0cf7
+TC-005,Launcher,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account
+3. Launcher Home page freshly loaded, nothing focused, the mouse away from the logo",Press Tab repeatedly until the focus reaches the 「AI」 label,"The focus reaches the 「AI」 label
+While it has the focus, the tooltip shows 「Some images and videos on this site are created or enhanced with AI.」",P2,"R-015, R-011",PM-only: no Design frame yet (Design pending). Record how many Tab presses it takes.,new,New table from spec 3da0cf7
+TC-006,Launcher,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account
+3. Launcher Home page open with the 「AI」 tooltip shown by Tab focus (as in TC-005), the mouse away from the logo",Press Esc,The tooltip closes,P2,R-016,PM-only: no Design frame yet (Design pending).,new,New table from spec 3da0cf7
+TC-007,Launcher,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account
+3. Launcher Home page open","1. Open the Launcher page Start with AI
+2. Open Agent
+3. Open Product
+4. Open Marketing
+5. Open AI Image
+6. Open AI Video
+7. Open Projects
+8. Open Creations
+9. Open Uploads
+10. Open Home again","Steps 1–10: on every page the 「AI」 label sits immediately to the right of the logo at the top of the left menu
+Steps 1–10: the label stays in the same place on screen as on Home (compare the screenshots)",P2,"R-002, R-003, R-004","PM-only: no Design frame yet (Design pending). Launcher page list from the Launcher: Add Global Search spec (Knowledge Center); open any Launcher page the build has that is not listed too.",new,New table from spec 3da0cf7
+TC-008,Launcher,"The test site runs a build with this feature (confirmed by QA), and:
+1. The build also has Launcher: Add Global Search (a search bar at the top of the left menu)
+2. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+3. Signed in to a MyEdit Business test account","1. Open the Launcher Home page
+2. Move the mouse onto the 「AI」 label","Step 1: the search bar is at the top of the left menu
+Step 1: the 「AI」 label sits immediately to the right of the logo and is not covered by the search bar
+Step 2: the tooltip reads 「Some images and videos on this site are created or enhanced with AI.」",P2,"R-005, R-004, R-011, R-012","PM-only: no Design frame yet (Design pending). Q-2: the revamped left-menu design is not delivered; the row asserts the assumption (label right of the logo, not covered).",new,New table from spec 3da0cf7
+TC-009,Tool rooms,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account","1. From the Launcher, open the first tool listed under Product
+2. Move the mouse onto the 「AI」 label
+3. Move the mouse off the label
+4. Repeat steps 1–3 for every other tool listed under Product, Marketing, AI Image and AI Video","Step 1: on every tool page an 「AI」 label sits immediately to the right of the MyEdit Business logo
+Step 2: the tooltip reads 「Some images and videos on this site are created or enhanced with AI.」
+Step 3: the tooltip closes",P1,"R-001, R-002, R-003, R-011, R-012, R-013","PM-only: no Design frame yet (Design pending). Every tool, never a sample: list the tools the build's Launcher menus show and record each one's result. A tool opened in a new tab counts too.",new,New table from spec 3da0cf7
+TC-010,Tool rooms,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account
+3. A tool page open from the Launcher (any tool) in a single tab, freshly loaded, the mouse away from the logo","1. Click the 「AI」 label
+2. Press Tab repeatedly until the focus reaches the 「AI」 label
+3. Press Esc","Step 1: the address does not change, no new tab or window opens and no other page or dialog opens
+Step 2: the tooltip shows 「Some images and videos on this site are created or enhanced with AI.」
+Step 3: the tooltip closes",P2,"R-009, R-015, R-016, R-011",PM-only: no Design frame yet (Design pending). Record which tool was used.,new,New table from spec 3da0cf7
+TC-011,Tool rooms,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account
+3. A tool page open that shows CyberLink-provided examples or templates","1. Look at the tool's examples or templates
+2. Look at any banner the Launcher shows","Steps 1–2: no example, template or banner carries an AI label of its own
+Steps 1–2: the shared 「AI」 label beside the logo is shown",P3,"R-019, R-001","PM-only: no Design frame yet (Design pending). The spec's Goal: one shared label, not a label image by image.",new,New table from spec 3da0cf7
+TC-012,Editors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account","1. Open the Photo Editor with any image project
+2. Move the mouse onto the 「AI」 label
+3. Move the mouse off the label","Step 1: an 「AI」 label sits immediately to the right of the MyEdit Business logo
+Step 2: the tooltip reads 「Some images and videos on this site are created or enhanced with AI.」
+Step 3: the tooltip closes",P1,"R-001, R-002, R-003, R-011, R-012, R-013","PM-only: no Design frame yet (Design pending). Editor name from the Knowledge Center (the spec says 「editor」); if the editor shows no MyEdit Business logo, record it and the row is a Fail (question).",new,New table from spec 3da0cf7
+TC-013,Editors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account
+3. Photo Editor open with an image project in a single tab, freshly loaded, the mouse away from the logo","1. Click the 「AI」 label
+2. Press Tab repeatedly until the focus reaches the 「AI」 label
+3. Press Esc","Step 1: the address does not change, no new tab or window opens and no other page or dialog opens
+Step 2: the tooltip shows 「Some images and videos on this site are created or enhanced with AI.」
+Step 3: the tooltip closes",P2,"R-009, R-015, R-016, R-011",PM-only: no Design frame yet (Design pending).,new,New table from spec 3da0cf7
+TC-014,Editors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account","1. Open the Video Editor with any video project
+2. Move the mouse onto the 「AI」 label
+3. Move the mouse off the label","Step 1: an 「AI」 label sits immediately to the right of the MyEdit Business logo
+Step 2: the tooltip reads 「Some images and videos on this site are created or enhanced with AI.」
+Step 3: the tooltip closes",P1,"R-001, R-002, R-003, R-011, R-012, R-013","PM-only: no Design frame yet (Design pending). Editor name from the Knowledge Center (the spec says 「editor」); if the editor shows no MyEdit Business logo, record it and the row is a Fail (question).",new,New table from spec 3da0cf7
+TC-015,Editors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account
+3. Video Editor open with a video project in a single tab, freshly loaded, the mouse away from the logo","1. Click the 「AI」 label
+2. Press Tab repeatedly until the focus reaches the 「AI」 label
+3. Press Esc","Step 1: the address does not change, no new tab or window opens and no other page or dialog opens
+Step 2: the tooltip shows 「Some images and videos on this site are created or enhanced with AI.」
+Step 3: the tooltip closes",P2,"R-009, R-015, R-016, R-011",PM-only: no Design frame yet (Design pending).,new,New table from spec 3da0cf7
+TC-016,Official site and SEO pages,"The test site runs a build with this feature (confirmed by QA), and:
+1. The same build shows the 「AI」 label on the Launcher (TC-001)
+2. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online","1. Open the MyEdit Business official homepage on the test site
+2. Move the mouse onto the 「AI」 label
+3. Move the mouse off the label","Step 1: an 「AI」 label sits immediately to the right of the MyEdit Business logo
+Step 2: the tooltip reads 「Some images and videos on this site are created or enhanced with AI.」
+Step 3: the tooltip closes",P1,"R-001, R-003, R-007, R-011, R-012, R-013","PM-only: no Design frame yet (Design pending). Q-1: the SEO Team has not confirmed the same release; a missing label here is a Fail (question) for the SEO Team.",new,New table from spec 3da0cf7
+TC-017,Official site and SEO pages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. The official homepage open in a single tab, freshly loaded, the mouse away from the logo","1. Click the 「AI」 label
+2. Press Tab repeatedly until the focus reaches the 「AI」 label
+3. Press Esc","Step 1: the address does not change, no new tab or window opens and no other page or dialog opens
+Step 2: the tooltip shows 「Some images and videos on this site are created or enhanced with AI.」
+Step 3: the tooltip closes",P2,"R-009, R-015, R-016, R-011, R-007","PM-only: no Design frame yet (Design pending). Q-1 (SEO Team pages).",new,New table from spec 3da0cf7
+TC-018,Official site and SEO pages,"The test site runs a build with this feature (confirmed by QA), and:
+1. The same build shows the 「AI」 label on the Launcher (TC-001)
+2. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online","1. Open the first SEO page reached from the official site's menus
+2. Move the mouse onto the 「AI」 label
+3. Move the mouse off the label
+4. Repeat steps 1–3 for every other SEO page the official site's menus list","Step 1: on every SEO page an 「AI」 label sits immediately to the right of the MyEdit Business logo
+Step 2: the tooltip reads 「Some images and videos on this site are created or enhanced with AI.」
+Step 3: the tooltip closes",P1,"R-001, R-002, R-003, R-007, R-011, R-012, R-013","PM-only: no Design frame yet (Design pending). Q-1: the SEO Team has not confirmed the same release; a missing label here is a Fail (question) for the SEO Team. Record the list of SEO pages opened.",new,New table from spec 3da0cf7
+TC-019,Official site and SEO pages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. An SEO page open in a single tab, freshly loaded, the mouse away from the logo","1. Click the 「AI」 label
+2. Press Tab repeatedly until the focus reaches the 「AI」 label
+3. Press Esc","Step 1: the address does not change, no new tab or window opens and no other page or dialog opens
+Step 2: the tooltip shows 「Some images and videos on this site are created or enhanced with AI.」
+Step 3: the tooltip closes",P2,"R-009, R-015, R-016, R-011, R-007","PM-only: no Design frame yet (Design pending). Q-1 (SEO Team pages). Record which SEO page was used.",new,New table from spec 3da0cf7
+TC-020,Official site and SEO pages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online","1. Open the MyEdit Business pricing page
+2. Move the mouse onto the 「AI」 label
+3. Move the mouse off the label","Step 1: an 「AI」 label sits immediately to the right of the MyEdit Business logo
+Step 2: the tooltip reads 「Some images and videos on this site are created or enhanced with AI.」
+Step 3: the tooltip closes",P2,"R-001, R-003, R-011, R-012, R-013","PM-only: no Design frame yet (Design pending). Q-6: the spec names the pricing page only for phones; on a computer it is a place with the logo, so the label is assumed. A missing label is a Fail (question) for PM.",new,New table from spec 3da0cf7
+TC-021,Official site and SEO pages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. The pricing page open in a single tab, freshly loaded, the mouse away from the logo","1. Click the 「AI」 label
+2. Press Tab repeatedly until the focus reaches the 「AI」 label
+3. Press Esc","Step 1: the address does not change, no new tab or window opens and no other page or dialog opens
+Step 2: the tooltip shows 「Some images and videos on this site are created or enhanced with AI.」
+Step 3: the tooltip closes",P2,"R-009, R-015, R-016, R-011",PM-only: no Design frame yet (Design pending). Q-6 (desktop pricing page).,new,New table from spec 3da0cf7
+TC-022,Across the site,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account
+3. Launcher Home page open","1. Open a tool from the Launcher
+2. Open the Photo Editor
+3. Open the official homepage
+4. Open an SEO page
+5. Return to the Launcher Home page","Steps 1–5: after every page switch the 「AI」 label is still immediately to the right of the MyEdit Business logo
+Steps 1–5: the label never disappears or moves away from the logo during the switch",P2,"R-002, R-003",PM-only: no Design frame yet (Design pending). Evidence: screenshot after each step.,new,New table from spec 3da0cf7
+TC-023,Across the site,"The test site runs a build with this feature (confirmed by QA), and:
+1. Desktop Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in to a MyEdit Business test account
+3. A VPN or proxy that can place the browser in an EU country and in a country outside the EU","1. With the browser in an EU country, open the Launcher Home page and move the mouse onto the 「AI」 label
+2. With the browser in a country outside the EU, open the Launcher Home page and move the mouse onto the 「AI」 label","Steps 1–2: the 「AI」 label sits immediately to the right of the MyEdit Business logo
+Steps 1–2: the tooltip reads 「Some images and videos on this site are created or enhanced with AI.」",P2,"R-008, R-001, R-011","PM-only: no Design frame yet (Design pending). needs: region fixture (VPN or proxy); Blocked as test-data until QA has one. Record the two locations used.",new,New table from spec 3da0cf7

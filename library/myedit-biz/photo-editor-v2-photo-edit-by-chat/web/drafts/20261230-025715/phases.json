@@ -1,0 +1,21 @@
+{
+  "draft": "20261230-025715",
+  "current": [],
+  "needs": {
+    "TC-040": ["inappropriate-result-trigger"],
+    "TC-041": ["network-fault"],
+    "TC-042": ["low-credit-account"],
+    "TC-044": ["server-block-trigger"],
+    "TC-045": ["storage-full-account"],
+    "TC-046": ["biz-free-account-with-credits"]
+  },
+  "unavailable": {
+    "inappropriate-result-trigger": "No known description that returns an inappropriate result on demand; RD to give one (Q-9).",
+    "server-block-trigger": "No known description the server blocks on demand; RD to give one (Q-9).",
+    "network-fault": "The run tools cannot cut the network mid-generation; by hand with Chrome DevTools Offline only, with the user's go-ahead.",
+    "low-credit-account": "No Biz account with fewer credits than one generation is named yet (fixtures.md).",
+    "storage-full-account": "No Biz account with full cloud storage and credits is named yet (fixtures.md).",
+    "biz-free-account-with-credits": "No Biz Free account with credits is named yet (fixtures.md)."
+  },
+  "phases": []
+}

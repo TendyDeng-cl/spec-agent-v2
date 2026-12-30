@@ -1,0 +1,951 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Entry and panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S imported in the order IMG-W, IMG-T, IMG-S",Look at the Batch Editor left menu,"「Resize」 is below 「Crop/Rotate」 and above 「Text」
+「Position」 is greyed and shows 「Coming soon」
+「Stickers」 is greyed, at the bottom of the menu, and shows 「Coming soon」",P3,"R-001, R-002","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-002,Entry and panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes (IMG-W 2000 × 1000 JPG, IMG-T 1000 × 2000 PNG, IMG-S 3000 × 3000 JPG)",Click 「Resize」 in the left menu,"The Resize panel opens with the tabs 「By Pixels」 and 「By Percentage」, on 「By Pixels」
+「Original」 shows a check mark
+The cards show 2000 × 1000, 1000 × 2000 and 3000 × 3000
+W and H both show the placeholder 「Original」 and the unit 「px」
+The ratio lock is on",P1,"R-003, R-004, R-029, R-037, R-040","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-003,Entry and panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open on 「By Pixels」",Scroll the option list from the top to the bottom,"The groups come in the order Aspect Ratio, Social Media, Marketplace, each under its own header
+The headers scroll together with the options as one list
+Record whether each option shows its output size beside its name (Q-2)
+Record a screenshot of the whole panel for the Design check (Q-1)",P2,R-006,"PM-only: no Design frame yet (Design pending, due 2026-12-31). Q-1, Q-2: recorded, not judged.",new,New table
+TC-004,Entry and panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open on 「By Pixels」",Read the options under Aspect Ratio from the top,"The options read 「1:1」, 「5:4」, 「4:5」, 「16:9」, 「9:16」, 「4:3」, 「3:4」, 「3:2」, 「2:3」, 「A4 (21×29.7)」, 「B5 (18.2×25.7)」 in this order",P2,R-007,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-005,Entry and panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open on 「By Pixels」 with no change made","1. Read the options under Social Media from the top
+2. Click 「Crop/Rotate」 in the left menu
+3. Compare the Crop/Rotate panel's Social Media icons with the icons read in step 1","Step 1: the options are grouped by platform in the order Instagram, Facebook, YouTube, LinkedIn, each as the platform icon and a short name
+Step 1: Instagram icon: 「Post」, 「Post (4:5)」, 「Story」
+Step 1: Facebook icon: 「Post」, 「Cover」
+Step 1: YouTube icon: 「Thumbnail」
+Step 1: LinkedIn icon: 「Post」
+Step 3: each platform's icon is the one Crop/Rotate shows for that platform",P2,"R-008, R-010","PM-only: no Design frame yet (Design pending, due 2026-12-31). Q-13: options Crop/Rotate lacks keep their platform's icon; record any difference.",new,New table
+TC-006,Entry and panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open on 「By Pixels」 with no change made","1. Read the options under Marketplace from the top
+2. Click 「Crop/Rotate」 in the left menu
+3. Compare the Crop/Rotate panel's Marketplace icons with the icons read in step 1","Step 1: each option shows a platform icon and its name
+Step 1: the options read 「Shopify Square」, 「Shopify Landscape」, 「Shopify Portrait」, 「Amazon」, 「eBay」, 「Rakuten」, 「Yahoo」, 「Mercari」, 「Poshmark」, 「Shopee」, 「TikTok Shop」, 「Lazada」, 「Depop」, 「Facebook Marketplace」, 「Etsy」, 「Vinted」 in this order
+Step 3: every icon Crop/Rotate also has is the same
+Step 3: record the icon of 「Facebook Marketplace」, which Crop/Rotate does not list (Q-13)",P2,"R-009, R-010","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-007,Entry and panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open on 「By Pixels」 with 「Original」 selected","1. Click 「1:1」
+2. Click 「16:9」","Step 1: 「1:1」 shows a check mark and 「Original」 does not
+Step 2: only 「16:9」 shows a check mark",P2,R-005,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-008,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「1:1」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「1:1」 shows a check mark
+Step 1: every card shows its current size → 6000 × 6000
+Step 1: W shows 6000 and H shows 6000
+Step 4: every card shows 6000 × 6000",P1,"R-007, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31). TC-008 – TC-041 run one after another on the same three images: an option's output size does not depend on the input.",new,New table
+TC-009,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「5:4」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「5:4」 shows a check mark
+Step 1: every card shows its current size → 6000 × 4800
+Step 1: W shows 6000 and H shows 4800
+Step 4: every card shows 6000 × 4800",P2,"R-007, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-010,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「4:5」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「4:5」 shows a check mark
+Step 1: every card shows its current size → 4800 × 6000
+Step 1: W shows 4800 and H shows 6000
+Step 4: every card shows 4800 × 6000",P2,"R-007, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-011,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「16:9」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「16:9」 shows a check mark
+Step 1: every card shows its current size → 6000 × 3375
+Step 1: W shows 6000 and H shows 3375
+Step 4: every card shows 6000 × 3375",P2,"R-007, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-012,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「9:16」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「9:16」 shows a check mark
+Step 1: every card shows its current size → 3375 × 6000
+Step 1: W shows 3375 and H shows 6000
+Step 4: every card shows 3375 × 6000",P2,"R-007, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-013,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「4:3」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「4:3」 shows a check mark
+Step 1: every card shows its current size → 6000 × 4500
+Step 1: W shows 6000 and H shows 4500
+Step 4: every card shows 6000 × 4500",P2,"R-007, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-014,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「3:4」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「3:4」 shows a check mark
+Step 1: every card shows its current size → 4500 × 6000
+Step 1: W shows 4500 and H shows 6000
+Step 4: every card shows 4500 × 6000",P2,"R-007, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-015,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「3:2」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「3:2」 shows a check mark
+Step 1: every card shows its current size → 6000 × 4000
+Step 1: W shows 6000 and H shows 4000
+Step 4: every card shows 6000 × 4000",P2,"R-007, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-016,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「2:3」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「2:3」 shows a check mark
+Step 1: every card shows its current size → 4000 × 6000
+Step 1: W shows 4000 and H shows 6000
+Step 4: every card shows 4000 × 6000",P2,"R-007, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-017,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「A4 (21×29.7)」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「A4 (21×29.7)」 shows a check mark
+Step 1: every card shows its current size → 4242 × 6000
+Step 1: W shows 4242 and H shows 6000
+Step 4: every card shows 4242 × 6000",P2,"R-007, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-018,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「B5 (18.2×25.7)」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「B5 (18.2×25.7)」 shows a check mark
+Step 1: every card shows its current size → 4249 × 6000
+Step 1: W shows 4249 and H shows 6000
+Step 4: every card shows 4249 × 6000",P2,"R-007, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-019,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Post」 with the Instagram icon under Social Media
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: Instagram 「Post」 shows a check mark
+Step 1: every card shows its current size → 1080 × 1080
+Step 1: W shows 1080 and H shows 1080
+Step 4: every card shows 1080 × 1080",P2,"R-008, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-020,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Post (4:5)」 with the Instagram icon under Social Media
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: Instagram 「Post (4:5)」 shows a check mark
+Step 1: every card shows its current size → 1080 × 1350
+Step 1: W shows 1080 and H shows 1350
+Step 4: every card shows 1080 × 1350",P2,"R-008, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-021,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Story」 with the Instagram icon under Social Media
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: Instagram 「Story」 shows a check mark
+Step 1: every card shows its current size → 1080 × 1920
+Step 1: W shows 1080 and H shows 1920
+Step 4: every card shows 1080 × 1920",P2,"R-008, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-022,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Post」 with the Facebook icon under Social Media
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: Facebook 「Post」 shows a check mark
+Step 1: every card shows its current size → 1200 × 628
+Step 1: W shows 1200 and H shows 628
+Step 4: every card shows 1200 × 628",P2,"R-008, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-023,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Cover」 with the Facebook icon under Social Media
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: Facebook 「Cover」 shows a check mark
+Step 1: every card shows its current size → 851 × 315
+Step 1: W shows 851 and H shows 315
+Step 4: every card shows 851 × 315",P2,"R-008, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-024,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Thumbnail」 with the YouTube icon under Social Media
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: YouTube 「Thumbnail」 shows a check mark
+Step 1: every card shows its current size → 1280 × 720
+Step 1: W shows 1280 and H shows 720
+Step 4: every card shows 1280 × 720",P2,"R-008, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-025,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Post」 with the LinkedIn icon under Social Media
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: LinkedIn 「Post」 shows a check mark
+Step 1: every card shows its current size → 1200 × 1200
+Step 1: W shows 1200 and H shows 1200
+Step 4: every card shows 1200 × 1200",P2,"R-008, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-026,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Shopify Square」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Shopify Square」 shows a check mark
+Step 1: every card shows its current size → 2048 × 2048
+Step 1: W shows 2048 and H shows 2048
+Step 4: every card shows 2048 × 2048",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-027,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Shopify Landscape」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Shopify Landscape」 shows a check mark
+Step 1: every card shows its current size → 2000 × 1800
+Step 1: W shows 2000 and H shows 1800
+Step 4: every card shows 2000 × 1800",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-028,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Shopify Portrait」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Shopify Portrait」 shows a check mark
+Step 1: every card shows its current size → 1600 × 2000
+Step 1: W shows 1600 and H shows 2000
+Step 4: every card shows 1600 × 2000",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-029,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Amazon」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Amazon」 shows a check mark
+Step 1: every card shows its current size → 2000 × 2000
+Step 1: W shows 2000 and H shows 2000
+Step 4: every card shows 2000 × 2000",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-030,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「eBay」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「eBay」 shows a check mark
+Step 1: every card shows its current size → 1600 × 1600
+Step 1: W shows 1600 and H shows 1600
+Step 4: every card shows 1600 × 1600",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-031,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Rakuten」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Rakuten」 shows a check mark
+Step 1: every card shows its current size → 1600 × 1600
+Step 1: W shows 1600 and H shows 1600
+Step 4: every card shows 1600 × 1600",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31). Runs after TC-030 (same size): the card's 「→」 line is read from 1600 × 1600.",new,New table
+TC-032,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Yahoo」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Yahoo」 shows a check mark
+Step 1: every card shows its current size → 1600 × 1600
+Step 1: W shows 1600 and H shows 1600
+Step 4: every card shows 1600 × 1600",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-033,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Mercari」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Mercari」 shows a check mark
+Step 1: every card shows its current size → 1080 × 1080
+Step 1: W shows 1080 and H shows 1080
+Step 4: every card shows 1080 × 1080",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-034,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Poshmark」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Poshmark」 shows a check mark
+Step 1: every card shows its current size → 1080 × 1080
+Step 1: W shows 1080 and H shows 1080
+Step 4: every card shows 1080 × 1080",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-035,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Shopee」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Shopee」 shows a check mark
+Step 1: every card shows its current size → 1080 × 1080
+Step 1: W shows 1080 and H shows 1080
+Step 4: every card shows 1080 × 1080",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-036,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「TikTok Shop」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「TikTok Shop」 shows a check mark
+Step 1: every card shows its current size → 1600 × 1600
+Step 1: W shows 1600 and H shows 1600
+Step 4: every card shows 1600 × 1600",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-037,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Lazada」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Lazada」 shows a check mark
+Step 1: every card shows its current size → 1080 × 1080
+Step 1: W shows 1080 and H shows 1080
+Step 4: every card shows 1080 × 1080",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-038,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Depop」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Depop」 shows a check mark
+Step 1: every card shows its current size → 1280 × 1280
+Step 1: W shows 1280 and H shows 1280
+Step 4: every card shows 1280 × 1280",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-039,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Facebook Marketplace」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Facebook Marketplace」 shows a check mark
+Step 1: every card shows its current size → 1200 × 1200
+Step 1: W shows 1200 and H shows 1200
+Step 4: every card shows 1200 × 1200",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-040,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Etsy」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Etsy」 shows a check mark
+Step 1: every card shows its current size → 2700 × 2025
+Step 1: W shows 2700 and H shows 2025
+Step 4: every card shows 2700 × 2025",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-041,Size options — apply each option,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S (each image at whatever size the previous row left)
+4. Resize panel open on 「By Pixels」","1. Click 「Vinted」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu","Step 1: 「Vinted」 shows a check mark
+Step 1: every card shows its current size → 800 × 600
+Step 1: W shows 800 and H shows 600
+Step 4: every card shows 800 × 600",P2,"R-009, R-013, R-014, R-017, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-042,"Size options — fit, margin and format","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S just imported at its original sizes (IMG-W 2000 × 1000 JPG, IMG-T 1000 × 2000 PNG, IMG-S 3000 × 3000 JPG)
+4. Resize panel open on 「By Pixels」","1. Click 「Amazon」 under Marketplace
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu
+5. Click the IMG-W card
+6. Click 「Download」 in the Preview popup
+7. Close the Preview popup
+8. Click the IMG-T card
+9. Click 「Download」 in the Preview popup","Step 1: the cards show 2000 × 1000 → 2000 × 2000, 1000 × 2000 → 2000 × 2000 and 3000 × 3000 → 2000 × 2000
+Step 6: the IMG-W file is a PNG of 2000 × 2000 with the whole photo centred and a transparent margin above and below, not cropped or stretched
+Step 9: the IMG-T file is a PNG of 2000 × 2000 with the whole photo centred and a transparent margin left and right, not cropped or stretched",P1,"R-014, R-015, R-063, R-066","PM-only: no Design frame yet (Design pending, due 2026-12-31). Evidence: open each file in a viewer that shows transparency as a checkerboard.",new,New table
+TC-043,"Size options — fit, margin and format","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S just imported at its original sizes
+4. Resize panel open on 「By Pixels」","1. Click 「1:1」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Click 「Resize」 in the left menu
+5. Click the IMG-S card
+6. Click 「Download」 in the Preview popup","Step 1: no prompt about enlarging the images appears
+Step 1: the IMG-S card shows 3000 × 3000 → 6000 × 6000
+Step 6: the IMG-S file is a JPG of 6000 × 6000 with no margin",P2,"R-016, R-063","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-044,Recently Used,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open, Recently Used showing at least one record (as TC-008 – TC-043 leave it)",Click 「Clear」 beside 「Recently Used」,"No confirmation dialog appears
+Every record disappears
+The 「Recently Used」 header and 「Clear」 are hidden",P2,"R-025, R-027","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-045,Recently Used,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open with no Recently Used records (TC-044)","1. Click 「Original」
+2. Type 1000 in W
+3. Click outside the W and H fields","Step 3: 「Custom」 shows a check mark
+Steps 1–3: Recently Used stays hidden",P3,"R-021, R-025","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-046,Recently Used,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open with no Recently Used records",Click 「16:9」 under Aspect Ratio,"With no 「Apply」, Recently Used appears below 「Custom」 and above Aspect Ratio
+Its header reads 「Recently Used」 with 「Clear」 on the right
+It lists 「16:9」",P2,"R-020, R-022","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-047,Recently Used,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open, Recently Used listing only 「16:9」 (TC-046)","1. Click 「Amazon」 under Marketplace
+2. Click 「Story」 with the Instagram icon under Social Media
+3. Click 「Etsy」 under Marketplace","Step 2: the records read 「Story」, 「Amazon」, 「16:9」 from the top
+Step 3: the records read 「Etsy」, 「Story」, 「Amazon」 from the top
+Step 3: 「16:9」 is no longer listed",P2,R-023,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-048,Recently Used,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open, Recently Used reading 「Etsy」, 「Story」, 「Amazon」 (TC-047)",Click 「Amazon」 under Marketplace,"The records read 「Amazon」, 「Etsy」, 「Story」 from the top
+「Amazon」 is listed only once",P2,R-024,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-049,Recently Used,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open, Recently Used reading 「Amazon」, 「Etsy」, 「Story」 (TC-048)",Click the 「Story」 record in Recently Used,"Every card shows its current size → 1080 × 1920
+W shows 1080 and H shows 1920
+The records still read 「Amazon」, 「Etsy」, 「Story」 from the top
+「Story」 under Social Media also shows a check mark",P2,"R-017, R-026","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-050,Recently Used,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open with 「Story」 selected and Recently Used reading 「Amazon」, 「Etsy」, 「Story」 (TC-049)","1. Click 「Crop/Rotate」 in the left menu
+2. Click 「Discard」 in 「Discard Resize Edits?」
+3. Click 「Resize」 in the left menu
+4. Reload the page
+5. If the reload emptied the Batch Editor, import image set S again
+6. Click 「Resize」 in the left menu","Step 1: 「Discard Resize Edits?」 appears
+Step 2: the Crop/Rotate panel opens
+Step 3: 「Original」 shows a check mark and Recently Used still reads 「Amazon」, 「Etsy」, 「Story」
+Step 6: Recently Used still reads 「Amazon」, 「Etsy」, 「Story」",P2,"R-028, R-081, R-084","PM-only: no Design frame yet (Design pending, due 2026-12-31). Q-11: same account and browser only. Record whether step 5 was needed (the spec does not say whether the batch survives a reload).",new,New table
+TC-051,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes (IMG-W 2000 × 1000 JPG, IMG-T 1000 × 2000 PNG, IMG-S 3000 × 3000 JPG)
+4. Resize panel open on 「By Pixels」 with 「Original」 selected and the lock on","1. Click into W
+2. Type 1","Step 1: W has no value and the placeholder 「Original」 is still visible
+Step 2: the placeholder is gone and W shows 1",P3,R-036,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-052,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open on 「By Pixels」 with 「Original」 selected and the lock on","1. Click into W
+2. Type 1000
+3. Click outside the W and H fields","Step 2: the cards still show 2000 × 1000, 1000 × 2000 and 3000 × 3000
+Step 3: 「Custom」 shows a check mark
+Step 3: H shows the placeholder 「Auto」
+Step 3: the cards show 2000 × 1000 → 1000 × 500, 1000 × 2000 → 1000 × 2000 and 3000 × 3000 → 1000 × 1000",P1,"R-031, R-038, R-039","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-053,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open on 「By Pixels」 with 「Original」 selected and the lock on","1. Click into W
+2. Type 1000
+3. Press Tab
+4. Click outside the W and H fields","Step 3: the focus is in H and the cards still show 2000 × 1000, 1000 × 2000 and 3000 × 3000
+Step 4: the cards show 2000 × 1000 → 1000 × 500, 1000 × 2000 → 1000 × 2000 and 3000 × 3000 → 1000 × 1000",P2,R-039,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-054,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open on 「By Pixels」 with 「Original」 selected and the lock on","1. Click into W
+2. Type 1000
+3. Press Tab
+4. Type 500 in H
+5. Click outside the W and H fields","Step 5: W is empty and shows 「Auto」
+Step 5: H shows 500
+Step 5: the cards show 2000 × 1000 → 1000 × 500, 1000 × 2000 → 250 × 500 and 3000 × 3000 → 500 × 500",P2,R-033,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-055,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open with 「Custom」 W 1000, H 「Auto」 and the lock on (TC-052)",Click the lock to turn it off,"The lock is off
+H still shows 「Auto」
+The cards still show 2000 × 1000 → 1000 × 500, 1000 × 2000 → 1000 × 2000 and 3000 × 3000 → 1000 × 1000",P2,R-041,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-056,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open on 「By Pixels」 with 「Original」 selected and the lock off","1. Click into H
+2. Type 400
+3. Click outside the W and H fields","Step 3: W shows the placeholder 「Auto」 and H shows 400
+Step 3: the cards show 2000 × 1000 → 800 × 400, 1000 × 2000 → 200 × 400 and 3000 × 3000 → 400 × 400",P2,R-031,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-057,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open on 「By Pixels」 with 「Original」 selected and the lock off","1. Type 1200 in W
+2. Press Tab
+3. Type 600 in H
+4. Click outside the W and H fields
+5. Click the IMG-T card
+6. Click 「Download」 in the Preview popup
+7. Close the Preview popup
+8. Click the IMG-W card
+9. Click 「Download」 in the Preview popup","Step 4: W shows 1200 and H shows 600
+Step 4: every card shows its original size → 1200 × 600
+Step 6: the IMG-T file is a PNG of 1200 × 600 with the whole photo centred and a transparent margin left and right
+Step 9: the IMG-W file, already 2:1, is a JPG of 1200 × 600 with no margin",P2,"R-015, R-034, R-063, R-068","PM-only: no Design frame yet (Design pending, due 2026-12-31). Q-16: the JPG in step 9 is the assumption (no margin, so the original format).",new,New table
+TC-058,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open with 「Custom」 W 1200 and H 600 and the lock off (TC-057)","1. Change H to 700
+2. Click outside the W and H fields
+3. Click the lock to turn it on","Step 3: the lock is on
+Step 3: H shows 700 and W is empty with 「Auto」
+Step 3: the cards show 2000 × 1000 → 1400 × 700, 1000 × 2000 → 350 × 700 and 3000 × 3000 → 700 × 700",P2,R-042,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-059,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open on 「By Pixels」 with 「Original」 selected and the lock on","1. Type 1080 in W
+2. Click outside the W and H fields
+3. Click 「⇄」
+4. Click the lock to turn it off
+5. Type 1200 in W
+6. Press Tab
+7. Type 600 in H
+8. Click outside the W and H fields
+9. Click 「⇄」","Step 3: W shows 「Auto」 and H shows 1080
+Step 3: the cards show 2000 × 1000 → 2160 × 1080, 1000 × 2000 → 540 × 1080 and 3000 × 3000 → 1080 × 1080
+Step 9: W shows 600 and H shows 1200
+Step 9: every card shows its original size → 600 × 1200",P2,R-044,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-060,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open with 「Custom」 W 1200 and H 600 and the lock off","1. Delete the value in W
+2. Click outside the W and H fields","Step 2: W shows 「Auto」 and H shows 600
+Step 2: the cards show 2000 × 1000 → 1200 × 600, 1000 × 2000 → 300 × 600 and 3000 × 3000 → 600 × 600",P2,R-045,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-061,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open with 「Custom」 W 1200 and H 600 and the lock off","1. Delete the value in W
+2. Delete the value in H
+3. Click outside the W and H fields","Step 3: 「Original」 shows a check mark
+Step 3: W and H both show 「Original」
+Step 3: the cards show 2000 × 1000, 1000 × 2000 and 3000 × 3000",P2,"R-029, R-046","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-062,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open on 「By Pixels」 with 「Original」 selected and the lock on","1. Click 「16:9」 under Aspect Ratio
+2. Change W to 3000
+3. Click outside the W and H fields","Step 1: W shows 6000 and H shows 3375
+Step 3: 「Custom」 shows a check mark and 「16:9」 does not
+Step 3: W shows 3000
+Step 3: record what H shows",P2,"R-017, R-038","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-063,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open with 「Custom」 W 1000 and H 「Auto」 (TC-052)",Click 「Original」,"「Original」 shows a check mark
+W and H are empty and show 「Original」
+The cards show 2000 × 1000, 1000 × 2000 and 3000 × 3000",P2,"R-029, R-043","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-064,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with IMG-SAME (three 3000 × 3000 JPGs) only",Click 「Resize」 in the left menu,"W and H show the placeholder 「Original」, not 3000
+The cards show 3000 × 3000",P3,R-030,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-065,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open on 「By Pixels」 with 「Original」 selected","1. Click into W
+2. Type 12.5
+3. Type abc
+4. Type a minus sign","Steps 2–4: W never shows a decimal point, a letter or a minus sign
+Steps 2–4: W holds digits only",P3,R-047,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-066,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open on 「By Pixels」 with 「Original」 selected and the lock on","1. Type 15 in W
+2. Click outside the W and H fields
+3. Replace W with 8193
+4. Click outside the W and H fields
+5. Replace W with 16
+6. Click outside the W and H fields
+7. Replace W with 8192
+8. Click outside the W and H fields","Step 2: W shows 16
+Step 4: W shows 8192
+Step 6: W shows 16
+Step 8: W shows 8192
+Record whether each value changes while typing or when the focus leaves (Q-5)",P2,R-048,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-067,Custom W/H,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open on 「By Pixels」 with 「Original」 selected and the lock on","1. Type 15 in H
+2. Click outside the W and H fields
+3. Replace H with 8193
+4. Click outside the W and H fields","Step 2: H shows 16
+Step 4: H shows 8192",P2,R-048,"PM-only: no Design frame yet (Design pending, due 2026-12-31). Twin of TC-066 for H.",new,New table
+TC-068,By Percentage,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set P at its original sizes (IMG-972 972 × 1000 JPG, IMG-ODD 1001 × 999 JPG, IMG-T 1000 × 2000 PNG)
+4. Resize panel open on 「By Pixels」",Click the 「By Percentage」 tab,"The tab shows a slider and a number input in %
+The input shows 100
+The slider handle is in the middle
+Record what the cards show at 100% (Q-14)",P2,"R-049, R-050, R-054","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-069,By Percentage,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set P at its original sizes
+4. Resize panel open on 「By Percentage」 at 100%","1. Replace the % value with 50
+2. Click outside the % input","Step 2: the cards show 972 × 1000 → 486 × 500, 1001 × 999 → 501 × 500 and 1000 × 2000 → 500 × 1000
+Step 2: the slider handle moves to 50%",P1,"R-052, R-053, R-054","PM-only: no Design frame yet (Design pending, due 2026-12-31). 1001 × 999 at 50% is 500.5 × 499.5, rounded half up.",new,New table
+TC-070,By Percentage,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set P at its original sizes
+4. Resize panel open on 「By Percentage」 at 100%","1. Drag the slider handle to the left end
+2. Drag the slider handle to the right end","Step 1: the % input shows 1
+Step 2: the % input shows 200
+Step 2: the cards show 972 × 1000 → 1944 × 2000, 1001 × 999 → 2002 × 1998 and 1000 × 2000 → 2000 × 4000",P2,"R-049, R-051","PM-only: no Design frame yet (Design pending, due 2026-12-31). At 1% every image of set P would leave 16–8192 px: its card is recorded under TC-080 (Q-4).",new,New table
+TC-071,By Percentage,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set P
+4. Resize panel open on 「By Percentage」","1. Replace the % value with 0
+2. Click outside the % input
+3. Replace the % value with 201
+4. Click outside the % input
+5. Replace the % value with 12.5","Step 2: the input shows 1
+Step 4: the input shows 200
+Step 5: the input never shows a decimal point
+Record whether each value changes while typing or when the focus leaves (Q-5)",P2,R-051,"PM-only: no Design frame yet (Design pending, due 2026-12-31). The ends 1 and 200 themselves are reached in TC-070.",new,New table
+TC-072,By Percentage,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set P at its original sizes
+4. Resize panel open on 「By Percentage」","1. Replace the % value with 200
+2. Click outside the % input","No dialog about image quality appears
+The IMG-972 card shows 972 × 1000 → 1944 × 2000",P3,R-055,"PM-only: no Design frame yet (Design pending, due 2026-12-31). Q-3: no dialog is the assumption.",new,New table
+TC-073,By Percentage,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set P at its original sizes
+4. Resize panel open on 「By Percentage」","1. Replace the % value with 50
+2. Click outside the % input
+3. Click 「Apply」
+4. Wait until the Processing dialog closes
+5. Click 「Resize」 in the left menu
+6. Click the IMG-ODD card
+7. Click 「Download」 in the Preview popup
+8. Close the Preview popup
+9. Click the IMG-T card
+10. Click 「Download」 in the Preview popup","Step 5: the cards show 486 × 500, 501 × 500 and 500 × 1000
+Step 7: the IMG-ODD file is a JPG of 501 × 500
+Step 10: the IMG-T file is a PNG of 500 × 1000",P1,"R-052, R-053, R-059, R-063","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-074,By Percentage,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with IMG-WEBP (1200 × 800 WebP) only
+4. Resize panel open on 「By Percentage」","1. Replace the % value with 50
+2. Click outside the % input
+3. Click 「Apply」
+4. Wait until the Processing dialog closes
+5. Click 「Resize」 in the left menu
+6. Click the IMG-WEBP card
+7. Click 「Download」 in the Preview popup","Step 7: the file is 600 × 400
+Step 7: the file is a WebP
+Record the file format if it is not WebP (Q-10)",P3,R-063,"PM-only: no Design frame yet (Design pending, due 2026-12-31). Q-10: WebP is the assumption; another format is recorded as a question, not a bug.",new,New table
+TC-075,Tabs,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open on 「By Pixels」 with 「Original」 selected","1. Click 「1:1」 under Aspect Ratio
+2. Click the 「By Percentage」 tab
+3. Replace the % value with 50
+4. Click outside the % input
+5. Click the 「By Pixels」 tab
+6. Click the 「By Percentage」 tab","Step 4: the cards show 2000 × 1000 → 1000 × 500, 1000 × 2000 → 500 × 1000 and 3000 × 3000 → 1500 × 1500, scaled from the original sizes and not from 6000 × 6000
+Step 5: 「1:1」 still shows a check mark and every card shows its original size → 6000 × 6000
+Step 6: the % input still shows 50",P1,"R-056, R-057, R-058","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-076,Tabs,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open on 「By Percentage」 at 50%, with 「1:1」 selected on 「By Pixels」 (TC-075)","1. Click 「Apply」
+2. Wait until the Processing dialog closes
+3. Click 「Resize」 in the left menu","Step 3: the cards show 1000 × 500, 500 × 1000 and 1500 × 1500",P1,"R-058, R-059","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-077,Out of range after scaling,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open on 「By Pixels」 with 「Original」 selected and the lock on","1. Type 16 in W
+2. Click outside the W and H fields
+3. Look at the IMG-W card
+4. Click 「Apply」
+5. Wait until the Processing dialog closes
+6. Click 「Resize」 in the left menu","Step 3: record what the IMG-W card shows, and any warning (Q-4)
+Step 6: the IMG-W card shows 2000 × 1000 (its 16 × 8 is out of range, so it is skipped)
+Step 6: the IMG-T card shows 16 × 32
+Step 6: the IMG-S card shows 16 × 16",P2,R-064,"PM-only: no Design frame yet (Design pending, due 2026-12-31). Also record any message after Apply (Q-4).",new,New table
+TC-078,Out of range after scaling,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with IMG-TALL (1000 × 4000 JPG) and IMG-W (2000 × 1000 JPG)
+4. Resize panel open on 「By Pixels」 with 「Original」 selected and the lock on","1. Type 8192 in W
+2. Click outside the W and H fields
+3. Look at the IMG-TALL card
+4. Click 「Apply」
+5. Wait until the Processing dialog closes
+6. Click 「Resize」 in the left menu","Step 3: record what the IMG-TALL card shows, and any warning (Q-4)
+Step 6: the IMG-TALL card shows 1000 × 4000 (its 8192 × 32768 is out of range, so it is skipped)
+Step 6: the IMG-W card shows 8192 × 4096",P2,R-064,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-079,Out of range after scaling,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with IMG-BIG (5000 × 4000 JPG) and IMG-W (2000 × 1000 JPG)
+4. Resize panel open on 「By Percentage」","1. Replace the % value with 200
+2. Click outside the % input
+3. Look at the IMG-BIG card
+4. Click 「Apply」
+5. Wait until the Processing dialog closes
+6. Click 「Resize」 in the left menu","Step 3: record what the IMG-BIG card shows, and any warning (Q-4)
+Step 6: the IMG-BIG card shows 5000 × 4000 (its 10000 × 8000 is out of range, so it is skipped)
+Step 6: the IMG-W card shows 4000 × 2000",P2,R-064,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-080,Out of range after scaling,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with IMG-K (1000 × 1000 JPG) and IMG-S (3000 × 3000 JPG)
+4. Resize panel open on 「By Percentage」","1. Replace the % value with 1
+2. Click outside the % input
+3. Look at the IMG-K card
+4. Click 「Apply」
+5. Wait until the Processing dialog closes
+6. Click 「Resize」 in the left menu","Step 3: record what the IMG-K card shows, and any warning (Q-4)
+Step 6: the IMG-K card shows 1000 × 1000 (its 10 × 10 is out of range, so it is skipped)
+Step 6: the IMG-S card shows 30 × 30",P2,"R-051, R-064","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-081,Preview popup,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open on 「By Pixels」","1. Click 「16:9」 under Aspect Ratio
+2. Click the IMG-W card","Step 2: the Preview popup opens on IMG-W at the new size
+Step 2: the resolution info shows 2000 × 1000 on line 1
+Step 2: the resolution info shows 6000 × 3375 on line 2",P2,"R-066, R-067","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-082,Preview popup,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open with 「16:9」 selected and not applied
+5. Preview popup open on IMG-W (TC-081)",Click 「Download」 in the Preview popup,"The file is a PNG of 6000 × 3375
+The whole photo is centred with a transparent margin above and below",P2,"R-015, R-068","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-083,Preview popup,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open with 「16:9」 selected and not applied
+5. Preview popup open on IMG-W",Click 「Open in Editor」 in the Preview popup,"「Open in Editor」 is shown in the popup
+The editor opens with the image at 6000 × 3375",P2,"R-069, R-087","PM-only: no Design frame yet (Design pending, due 2026-12-31). Record where the size is read in the editor.",new,New table
+TC-084,Preview popup,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open
+5. Preview popup open on IMG-T","1. Click delete in the Preview popup
+2. Click 「Cancel」
+3. Click delete in the Preview popup
+4. Click 「Delete」","Step 1: the dialog 「Delete Image?」 appears with 「Cancel」 and 「Delete」
+Step 2: the dialog closes and IMG-T is still in the batch
+Step 4: IMG-T is removed and two images remain",P2,R-076,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-085,Preview popup,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open","1. Click 「Remove All」
+2. Click 「Cancel」
+3. Click 「Remove All」
+4. Click 「Delete」","Step 1: the dialog 「Delete All Images?」 appears with 「Cancel」 and 「Delete」
+Step 2: every image is still in the batch
+Step 4: no image remains
+Step 4: record what the Resize panel does (Q-15)",P3,R-077,"PM-only: no Design frame yet (Design pending, due 2026-12-31). Run last in its session: it empties the batch.",new,New table
+TC-086,Add More and import limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open with 「1:1」 selected and not applied","1. Click 「Import Images」
+2. Choose IMG-972","Step 2: the new card shows 972 × 1000 → 6000 × 6000 at once
+Step 2: 「1:1」 still shows a check mark and the panel stays open
+Step 2: every other card still shows its original size → 6000 × 6000 (nothing applied yet)",P2,R-070,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-087,Add More and import limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open with 「1:1」 selected and not applied","1. Click 「Import Images」
+2. Choose IMG-300, IMG-16384, IMG-GIF, IMG-BMP, IMG-WEBP and IMG-25MB together","Step 2: all six images are added with no error dialog
+Step 2: each new card shows its size → 6000 × 6000",P2,"R-071, R-072, R-073, R-074","PM-only: no Design frame yet (Design pending, due 2026-12-31). Both ends of the accepted range: 300 px, 16384 px, 25 MB.",new,New table
+TC-088,Add More and import limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open with 「1:1」 selected and not applied","1. Click 「Import Images」
+2. Choose IMG-972, IMG-299 and IMG-16385 together
+3. Click 「Got it」","Step 2: the dialog 「Some Images Couldn't Be Uploaded」 appears and lists the format, size and resolution limits
+Step 3: the dialog closes
+Step 3: only IMG-972 is added and its card shows 972 × 1000 → 6000 × 6000",P2,"R-073, R-079","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-089,Add More and import limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel open with 「1:1」 selected and not applied","1. Click 「Import Images」
+2. Choose IMG-TIFF and IMG-26MB together
+3. Click 「Got it」","Step 2: the dialog 「No Images Could Be Uploaded」 appears and lists the format, size and resolution limits
+Step 3: the dialog closes and no card is added",P2,"R-072, R-074, R-080","PM-only: no Design frame yet (Design pending, due 2026-12-31). If the file picker hides the TIFF, switch it to all files.",new,New table
+TC-090,Add More and import limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S only (3 images)
+4. Resize panel open with 「1:1」 selected and not applied","1. Click 「Import Images」
+2. Choose the 148 extra JPGs together
+3. Click 「Got it」","Step 2: the dialog 「Upload Limit Reached」 appears with 「Got it」
+Step 3: the batch holds 150 images and one of the 148 is not added
+Step 3: every new card shows its size → 6000 × 6000",P2,"R-075, R-078","PM-only: no Design frame yet (Design pending, due 2026-12-31). Leaves 150 images for TC-092 and TC-093.",new,New table
+TC-091,Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open with 「16:9」 selected","1. Click 「Apply」
+2. Look for a Cancel button while the Processing dialog shows
+3. Wait until the Processing dialog closes","Step 1: a Processing dialog appears
+Step 2: the dialog has no Cancel
+Step 3: the panel closes and the Batch Editor's Default page shows
+No wait is longer than 5 s with nothing moving, or 10 s with only an animation (Rule 2)
+Record the dialog's text and any progress it shows (Q-8)",P1,"R-059, R-060, R-061","PM-only: no Design frame yet (Design pending, due 2026-12-31). Evidence: screen recording of the whole wait.",new,New table
+TC-092,Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with 150 images (TC-090)
+4. Resize panel open with 「1:1」 selected","1. Click 「Apply」
+2. Press Esc while the Processing dialog shows
+3. Click 「Crop/Rotate」 in the left menu
+4. Click 「Cancel」 of the panel
+5. Click the panel close button
+6. Press the browser's Back button","Steps 2–5: the Processing dialog stays and nothing behind it responds
+Step 6: record what browser Back does (Q-6)",P2,R-060,"PM-only: no Design frame yet (Design pending, due 2026-12-31). Steps 2–6 must happen while the dialog shows: 150 images give the longest processing.",new,New table
+TC-093,Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with 150 images (TC-090, sizes left by TC-092)
+4. Resize panel open with 「16:9」 selected","1. Click 「Apply」
+2. Wait until the Processing dialog closes
+3. Click 「Resize」 in the left menu","No wait is longer than 5 s with nothing moving, or 10 s with only an animation (Rule 2)
+Record the total time from 「Apply」 to the Default page
+Step 3: every card shows 6000 × 3375",P2,"R-059, R-061","PM-only: no Design frame yet (Design pending, due 2026-12-31). Evidence: screen recording of the whole wait.",new,New table
+TC-094,Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes","1. Click 「Resize」 in the left menu
+2. Click the 「By Percentage」 tab
+3. Replace the % value with 50
+4. Click outside the % input
+5. Click the 「By Pixels」 tab
+6. Click 「16:9」 under Aspect Ratio
+7. Click 「Apply」
+8. Wait until the Processing dialog closes
+9. Click 「Resize」 in the left menu
+10. Click the 「By Percentage」 tab","Step 9: the panel is on 「By Pixels」 with 「Original」 checked
+Step 9: W and H show 「Original」 and the lock is on
+Step 9: every card shows 6000 × 3375
+Step 10: the % input shows 100",P1,"R-059, R-062","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-095,Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Credit balance read and noted (device-web.ts credits)
+4. Batch Editor open with image set S
+5. Resize panel open on 「By Pixels」","1. Click 「1:1」 under Aspect Ratio
+2. Click 「Apply」
+3. Wait until the Processing dialog closes
+4. Read the credit balance again","Step 4: the credit balance is unchanged",P1,R-065,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-096,Leave without Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S","1. Click 「Resize」 in the left menu
+2. Click 「Cancel」 of the panel","Step 2: the panel closes with no dialog",P2,R-083,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-097,Leave without Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S","1. Click 「Resize」 in the left menu
+2. Click the panel close button","Step 2: the panel closes with no dialog",P2,R-083,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-098,Leave without Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S","1. Click 「Resize」 in the left menu
+2. Click 「Crop/Rotate」 in the left menu","Step 2: the Crop/Rotate panel opens with no dialog",P2,R-083,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-099,Leave without Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S","1. Click 「Resize」 in the left menu
+2. Click the site logo in the page header","Step 2: the page the logo links to opens with no dialog",P2,R-083,"PM-only: no Design frame yet (Design pending, due 2026-12-31). Q-6: the logo is the assumed way to leave; also record browser Back once.",new,New table
+TC-100,Leave without Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel just opened, nothing changed yet","1. Click 「1:1」 under Aspect Ratio
+2. Click 「Cancel」 of the panel
+3. Click 「Cancel」 in the dialog","Step 2: the dialog 「Discard Resize Edits?」 appears
+Step 2: it reads 「If you leave without applying, your images won't be resized.」
+Step 2: it has 「Cancel」 and 「Discard」
+Step 3: the dialog closes and the panel stays open with 「1:1」 checked and the cards showing → 6000 × 6000",P1,"R-081, R-082","PM-only: no Design frame yet (Design pending, due 2026-12-31). Q-7: step 3 is the assumption.",new,New table
+TC-101,Leave without Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel open with 「1:1」 selected and not applied (TC-100)","1. Click 「Cancel」 of the panel
+2. Click 「Discard」 in 「Discard Resize Edits?」
+3. Click 「Resize」 in the left menu","Step 2: the panel closes
+Step 3: 「Original」 shows a check mark, W and H show 「Original」 and the lock is on
+Step 3: the cards show 2000 × 1000, 1000 × 2000 and 3000 × 3000 (no image was resized)",P1,"R-081, R-082, R-084","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-102,Leave without Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel just opened","1. Click 「16:9」 under Aspect Ratio
+2. Click the panel close button
+3. Click 「Discard」","Step 2: 「Discard Resize Edits?」 appears
+Step 3: the panel closes and the images keep 2000 × 1000, 1000 × 2000 and 3000 × 3000",P2,"R-081, R-082","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-103,Leave without Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S at its original sizes
+4. Resize panel just opened","1. Click the 「By Percentage」 tab
+2. Replace the % value with 50
+3. Click outside the % input
+4. Click 「Crop/Rotate」 in the left menu
+5. Click 「Discard」","Step 4: 「Discard Resize Edits?」 appears
+Step 5: the Crop/Rotate panel opens and the images keep their original sizes",P2,"R-081, R-082","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-104,Leave without Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel just opened","1. Type 1000 in W
+2. Click outside the W and H fields
+3. Click the site logo in the page header
+4. Click 「Discard」","Step 3: 「Discard Resize Edits?」 appears
+Step 4: the page the logo links to opens",P2,"R-081, R-082","PM-only: no Design frame yet (Design pending, due 2026-12-31). Q-6: also record what browser Back and a reload do after a change.",new,New table
+TC-105,Leave without Apply,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Pro account
+3. Batch Editor open with image set S
+4. Resize panel just opened","1. Click 「1:1」 under Aspect Ratio
+2. Click 「Original」
+3. Click 「Cancel」 of the panel","Step 3: 「Discard Resize Edits?」 appears",P3,R-081,"PM-only: no Design frame yet (Design pending, due 2026-12-31). Q-12: the dialog is the assumption; if the panel closes with no dialog, record it as a question.",new,New table
+TC-106,Plans,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Free account
+3. Batch Editor open with image set S imported in the order IMG-W, IMG-T, IMG-S","1. Click 「Resize」 in the left menu
+2. Click 「1:1」 under Aspect Ratio","Step 2: the first card (IMG-W) shows normally
+Step 2: the IMG-T and IMG-S cards are locked and blurred
+Record what the locked cards show beside the image (Q-9)",P2,R-086,"PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-107,Plans,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Free account
+3. Batch Editor open with image set S imported in the order IMG-W, IMG-T, IMG-S","1. Click 「Resize」 in the left menu
+2. Click 「1:1」 under Aspect Ratio
+3. Click the IMG-W card
+4. Click 「Download」 in the Preview popup","Step 3: the Preview popup opens with no 「Open in Editor」
+Step 4: the file is 6000 × 6000 and carries a watermark",P1,"R-068, R-085, R-087","PM-only: no Design frame yet (Design pending, due 2026-12-31)",new,New table
+TC-108,Plans,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online with a Free account
+3. Batch Editor open with image set S imported in the order IMG-W, IMG-T, IMG-S","1. Click 「Resize」 in the left menu
+2. Click 「1:1」 under Aspect Ratio
+3. Click 「Apply」
+4. Wait until the Processing dialog closes
+5. Click 「Resize」 in the left menu","Step 3: 「Apply」 can be pressed
+Step 5: the IMG-W card shows 6000 × 6000
+Step 5: record the sizes and look of the locked cards (Q-9)",P2,"R-085, R-086","PM-only: no Design frame yet (Design pending, due 2026-12-31). Q-9: whether a Free user may Apply is the assumption.",new,New table

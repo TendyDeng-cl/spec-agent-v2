@@ -1,0 +1,325 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R (6 or more image files across Uploads and Creations)
+3. Background Removal tool page open",Look below the import area,"A row titled 「Recent」 is shown below the import area
+It holds exactly 5 thumbnails, all of them account R's own image files
+Both Uploads and Creations are among them, mixed in one row
+No thumbnail is labelled 「Sample」",P1,"R-001, R-012, R-027",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Compare the thumbnails with account R's Uploads and Creations pages.,new,
+TC-002,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. Five image files F1 – F5 of account R last used in that order (F5 last), recorded at setup
+4. Background Removal tool page open",Look at the order of the Recent thumbnails,"From left to right the row reads F5, F4, F3, F2, F1 (newest used first)",P1,R-013,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-003,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. Recent on Background Removal reads F5, F4, F3, F2, F1 (TC-002)
+4. A new image G on the computer that account R has never added","1. On the Background Removal tool page, add image G from the device through the import area
+2. Open the Background Removal tool page again","G is the first thumbnail in Recent
+F5, F4, F3, F2 follow it
+F1 is no longer in the row (5 files at most)",P1,"R-014, R-012",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-004,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. An image-generating tool chosen by QA (one whose result is an image Creation) open in tab A
+4. Background Removal tool page open in tab B","1. In tab A, start a generation
+2. While it is still generating, reload tab B
+3. Look at Recent in tab B","The creation being generated is not in Recent
+Recent shows the same files as before the generation started",P2,R-021,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Costs the tool's credits once (shared with TC-005).,new,
+TC-005,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. The generation of TC-004 still running in tab A","1. Wait until the generation in tab A finishes
+2. Reload the Background Removal tool page in tab B
+3. Look at Recent","The new creation is the first thumbnail in Recent
+The other files follow in last-used order",P1,"R-015, R-023",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-006,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. Account R has a creation whose generation failed, made after the newest file in Recent
+4. Background Removal tool page open",Look at Recent,"The failed creation is not in Recent
+Recent shows only finished files",P2,R-022,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Needs a failed generation (failure fixture): parked until QA has a way to make one fail.,new,
+TC-007,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. File F3 is in Recent but not first
+4. A second image tool with an import area chosen by QA, its tool page open","1. In the second tool's Recent, click F3
+2. Open the Background Removal tool page","F3 is the first thumbnail in Background Removal's Recent
+The other files keep their last-used order behind it",P1,"R-016, R-031",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-008,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. Image file F2 is in Recent but not first
+4. A Photo Editor project open","1. Add F2 to the Photo Editor project from its Uploads or Creations panel
+2. Open the Background Removal tool page","F2 is the first thumbnail in Recent",P2,R-017,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-009,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Account R's Recent order noted after TC-008
+3. A second Chrome profile signed in to account R by the user
+4. A third Chrome profile signed in to account W by the user","1. In the second profile, open the Background Removal tool page
+2. In the third profile, open the Background Removal tool page","Step 1: Recent shows the same files in the same order as in the first profile
+Step 2: Recent shows only account W's own files, none of account R's",P2,R-018,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). The agent never signs in: the user signs in each profile.,new,
+TC-010,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. The file account R used last is a video
+4. Background Removal tool page open",Look at Recent,"Recent shows image files only
+The video used last is not in the row",P1,R-019,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: image-only tool.,new,
+TC-011,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. The file account R used last is an image
+4. A tool that accepts only video (chosen by QA from the B10 10.4 tool list) open on its tool page",Look at Recent,"Recent shows account R's videos only
+The image used last is not in the row",P2,R-019,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: video-only tool.,new,
+TC-012,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. Among account R's 5 most recently used files are both images and videos
+4. Agent open",Look for Recent where Agent takes a file,"Recent shows images and videos mixed in one row, in last-used order
+Record where Agent shows Recent, or that it shows none (Q-9)",P2,R-020,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Q-9: no Recent in Agent is recorded as a Fail (question) for PM.,new,
+TC-013,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. An Upload U is in Recent on the Background Removal tool page, open in tab A
+4. Launcher › Uploads open in tab B","1. In tab B, delete U
+2. Look at Recent in tab A without reloading
+3. Reload tab A","Step 3: U is not in Recent
+Step 3: the next file by last-used order fills the row
+Step 2: record whether U had already left the row (Q-3)",P1,R-024,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: an Upload deleted. Deletes one of account R's files: run after the other account R rows.,new,
+TC-014,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. A Creation C is in Recent","1. Delete C from Launcher › Creations
+2. Open the Background Removal tool page","C is not in Recent",P2,R-024,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: a Creation deleted. Run after the other account R rows.,new,
+TC-015,Recent on the tool page,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. Background Removal tool page open",Look at each Recent thumbnail,"No thumbnail shows a tool tag (the name of the tool that made or used it)
+No thumbnail of account R's files carries a label",P3,R-025,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). The 「Sample」 label is checked in TC-019.,new,
+TC-016,"No files, signed out and samples","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account E (no Uploads or Creations)
+3. Background Removal tool page open",Look below the import area,"No 「Recent」 row is shown
+「Try with an example」 is shown with the tool's samples",P1,R-004,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Account E rows TC-016 – TC-024 run in this order.,new,
+TC-017,"No files, signed out and samples","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account E (no Uploads or Creations)
+3. Image Resizer tool page open (a tool without samples)",Look below the import area,"No 「Recent」 row is shown
+No 「Try with an example」 is shown
+Nothing else is added below the import area",P2,R-005,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-018,"No files, signed out and samples","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Not signed in (a profile signed out of MyEdit Biz)
+3. Background Removal tool page open",Look below the import area,"No 「Recent」 row is shown
+Only 「Try with an example」 with the tool's samples is shown",P1,R-006,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-019,"No files, signed out and samples","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account E
+3. Account E has exactly 1 image file (added from the device after TC-017)
+4. Background Removal tool page open",Look at Recent,"A 「Recent」 row is shown with 4 thumbnails
+The first is account E's file
+The next 3 are samples, each labelled 「Sample」
+Record which samples are shown and in what order (Q-7)",P1,"R-026, R-027, R-025",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: 1 file + 3 samples.,new,
+TC-020,"No files, signed out and samples","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account E
+3. Account E has exactly 2 image files
+4. Background Removal tool page open",Look at Recent,"The row holds account E's 2 files first
+3 samples labelled 「Sample」 follow them",P2,R-027,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: 2 files + 3 samples.,new,
+TC-021,"No files, signed out and samples","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account E
+3. Account E has exactly 2 image files
+4. Image Resizer tool page open (a tool without samples)",Look at Recent,"The row holds account E's 2 files only
+No thumbnail is labelled 「Sample」 and no empty slot is filled",P2,R-028,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-022,"No files, signed out and samples","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account E
+3. Account E has exactly 3 image files
+4. Background Removal tool page open",Look at Recent,"The row holds account E's 3 files first
+2 samples labelled 「Sample」 follow them",P2,R-027,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: 3 files + 2 samples.,new,
+TC-023,"No files, signed out and samples","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account E
+3. Account E has exactly 4 image files
+4. Background Removal tool page open",Look at Recent,"The row holds account E's 4 files first
+1 sample labelled 「Sample」 follows them",P2,"R-026, R-027",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: 4 files + 1 sample (the spec's fill rule; not among its listed examples).,new,
+TC-024,"No files, signed out and samples","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account E
+3. Account E has exactly 5 image files
+4. Background Removal tool page open",Look at Recent,"The row holds account E's 5 files
+No sample is shown",P2,R-027,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: 5 files + 0 samples.,new,
+TC-025,Tools with several import areas,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. AI Replace tool page open",Look below the tool page's import area,"A 「Recent」 row is shown below this main import area",P2,R-007,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: AI Replace.,new,
+TC-026,Tools with several import areas,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. AI Replace open with an image loaded (past its main import area)",Look at every other import area inside the tool,"None of them shows a 「Recent」 row
+Each offers 「Choose from Cloud」 to pick a file from the cloud",P2,R-008,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: AI Replace other import area. Record which import areas the tool has.,new,
+TC-027,Tools with several import areas,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. Image to Video tool page open",Look below the tool page's import area,"A 「Recent」 row is shown below this main import area",P2,R-007,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: Image to Video.,new,
+TC-028,Tools with several import areas,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. Image to Video open past its tool page",Look at the start frame and end frame import areas inside the tool,"Neither shows a 「Recent」 row
+Each offers 「Choose from Cloud」",P2,R-008,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: Image to Video start and end frames.,new,
+TC-029,Tools with several import areas,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. AI Try On tool page open",Look at each upload box on the first screen,"No 「Recent」 row is shown under any box
+Each box offers 「Choose from Cloud」
+Record which buttons each box has (Q-10)",P2,R-009,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: AI Try On.,new,
+TC-030,Tools with several import areas,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. AI Virtual Model tool page open",Look at each upload box on the first screen,"No 「Recent」 row is shown under any box
+Each box offers 「Choose from Cloud」
+Record which buttons each box has (Q-10)",P2,R-009,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: AI Virtual Model.,new,
+TC-031,Tools with several import areas,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. Product Video tool page open",Look at each upload box on the first screen,"No 「Recent」 row is shown under any box
+Each box offers 「Choose from Cloud」
+Record which buttons each box has (Q-10)",P2,R-009,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: Product Video.,new,
+TC-032,Clicking Recent files and samples,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. An Upload U2 is in Recent on the Background Removal tool page
+4. The same image file is on the computer
+5. What the tool shows after adding that file from the device was recorded at setup",Click U2 in Recent,"U2 is loaded into Background Removal
+The tool goes to the same next step it shows after adding the same file from the device
+No extra dialog or message appears that the device upload does not show",P1,R-029,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: an Upload.,new,
+TC-033,Clicking Recent files and samples,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. A finished Creation C2 (no upgrade needed) is in Recent on the Background Removal tool page",Click C2 in Recent,"C2 is loaded into Background Removal
+The tool goes to the same next step as for a file added from the device",P1,R-029,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: a Creation.,new,
+TC-034,Clicking Recent files and samples,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. A file X of an accepted type that the tool rejects when added from the device (its size, resolution or length past the tool's limit) is in Recent
+4. The message the tool shows for X added from the device was recorded at setup",Click X in Recent,"X is not loaded into the tool
+The same message appears as when X is added from the device",P2,"R-030, R-029",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). QA picks the tool and file. Q-11: whether X should be listed at all.,new,
+TC-035,Clicking Recent files and samples,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account E holding 1 to 4 image files
+3. Background Removal tool page open
+4. What clicking the same sample under 「Try with an example」 does was recorded at setup (TC-016)",Click a thumbnail labelled 「Sample」 in Recent,"The sample opens in the tool the same way as clicking it under 「Try with an example」",P2,R-032,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-036,Clicking Recent files and samples,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account W
+3. Creation P needs an upgrade on account W's plan and is among its 5 most recently used image files
+4. Background Removal tool page open",Look at Recent,"P is shown in Recent in its last-used place
+Record whether P carries a premium icon (Q-8)",P2,"R-033, R-025",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-037,Clicking Recent files and samples,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account W
+3. Creation P (needs an upgrade) is in Recent on the Background Removal tool page",Click P in Recent,"The window 「Upgrade to use this creation」 opens
+P is not loaded into the tool",P1,R-034,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Do not upgrade or buy anything.,new,
+TC-038,Clicking Recent files and samples,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account W
+3. 「Upgrade to use this creation」 open after clicking P in Recent (TC-037)",Close the upgrade window with its close button,"The window closes
+The tool page stays at its import area with nothing loaded (Q-6)",P2,R-034,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Do not press the upgrade button.,new,
+TC-039,"Row layout, See all and window width","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. Background Removal tool page open",Look at the left and right ends of the Recent row,"The 「Recent」 title starts in line with the left edge of the first thumbnail
+「See all」 ends in line with the right edge of the last thumbnail",P3,R-035,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Q-1: compare with the Design when it arrives.,new,
+TC-040,"Row layout, See all and window width","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R (images and videos in its cloud)
+3. Background Removal tool page open",Click 「See all」 on the Recent row,"The 「Choose from Cloud」 popup opens
+It lists image files only, with no video",P1,"R-036, R-037",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). The popup's own controls belong to the B10 table.,new,
+TC-041,"Row layout, See all and window width","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. Image file F4 is in Recent but not first
+4. 「Choose from Cloud」 open from 「See all」 on the Background Removal tool page","1. Select F4 in the popup and use it in the tool
+2. Open the Background Removal tool page again","F4 is the first thumbnail in Recent",P2,R-039,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-042,"Row layout, See all and window width","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account E holding 2 image files (2 files + 3 samples)
+3. Background Removal tool page open","1. Narrow the window step by step from 1440 px to 1200 px wide
+2. At each step, look at the Recent row","The row always stays on one line
+Samples disappear first, from the end of the row
+No file disappears while a sample is still shown
+Record the widths at which each thumbnail goes (Q-5)",P3,R-038,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Evidence: screenshots at each width.,new,
+TC-043,"Row layout, See all and window width","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome
+2. Signed in with account R
+3. Background Removal tool page open",Resize the browser window to 1199 px wide,"Today's small-screen mask covers the page
+The import area and the Recent row cannot be used",P2,R-010,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: 1199 px. Q-4.,new,
+TC-044,"Row layout, See all and window width","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome
+2. Signed in with account R
+3. Background Removal tool page open",Resize the browser window to 1200 px wide,"No small-screen mask is shown
+The import area and the 「Recent」 row are shown and can be used",P2,R-010,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Variant: 1200 px. Q-4: a mask here is recorded for PM.,new,
+TC-045,"Row layout, See all and window width","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome with DevTools device emulation set to a phone
+2. Signed in with account R",Open the Background Removal tool page,"Today's small-screen mask covers the page
+No Recent row is shown",P3,R-011,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). A real phone or tablet may be used instead of emulation.,new,
+TC-046,Entry › Launcher file-select popup,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. Launcher open",Open Background Removal from the Launcher,"The file-select popup opens
+A 「Recent」 row is shown below its two buttons
+It holds account R's 5 most recently used image files",P1,"R-002, R-012",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Controls checklist: Recent file (TC-048); sample (TC-049); See all (TC-050); upgrade creation (TC-051); close (TC-052).,new,
+TC-047,Entry › Launcher file-select popup,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account E holding exactly 2 image files (run with TC-020)
+3. Launcher open",Open Background Removal from the Launcher,"The file-select popup's Recent row holds account E's 2 files first
+3 samples labelled 「Sample」 follow them",P2,"R-002, R-027",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). The spec's example 11.1-b.,new,
+TC-048,Entry › Launcher file-select popup,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. The Background Removal file-select popup open from the Launcher",Click a file in the popup's Recent row,"The file is loaded into Background Removal
+The tool goes to the same next step as for the same file added through the popup's upload button",P1,"R-029, R-031",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-049,Entry › Launcher file-select popup,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account E holding 1 to 4 image files
+3. The Background Removal file-select popup open from the Launcher",Click a thumbnail labelled 「Sample」 in the popup's Recent row,"The sample opens in the tool the same way as clicking it under 「Try with an example」 in this popup",P2,R-032,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-050,Entry › Launcher file-select popup,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. The Background Removal file-select popup open from the Launcher",Click 「See all」 on the popup's Recent row,"The 「Choose from Cloud」 popup opens
+It lists image files only",P2,"R-036, R-037",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-051,Entry › Launcher file-select popup,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account W
+3. The Background Removal file-select popup open from the Launcher, with creation P (needs an upgrade) in its Recent row","1. Click P in the popup's Recent row
+2. Close the upgrade window","Step 1: the window 「Upgrade to use this creation」 opens
+Step 1: P is not loaded into the tool
+Step 2: record where the user is left (Q-6)",P2,R-034,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Do not upgrade or buy anything.,new,
+TC-052,Entry › Launcher file-select popup,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. The Background Removal file-select popup open from the Launcher",Close the popup without choosing a file,"The popup closes
+No file is loaded
+Record the page the user is left on",P3,R-002,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Exit of the entry (pass 12).,new,
+TC-053,Entry › Empty editor state,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. A new, empty Video Editor project open",Look below the empty editor's import area,"A 「Recent」 row is shown
+It holds only media types the Video Editor accepts, in last-used order
+Record the types shown (Q-2)",P2,"R-003, R-019",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Q-2: no Recent here is recorded as a Fail (question) for PM.,new,
+TC-054,Entry › Empty editor state,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. A new, empty Photo Editor project open",Look below the empty editor's import area,"A 「Recent」 row is shown
+It holds only media types the Photo Editor accepts, in last-used order",P2,R-003,PM-only: no Design frame yet (B11 Design pending; due 2027-01-05). Q-2: no Recent here is recorded as a Fail (question) for PM.,new,
+TC-055,Entry › Empty editor state,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. A new, empty Video Editor project with the Recent row shown (TC-053)",Click a file in the Recent row,"The file is added to the project the same way as the same file added through the editor's import area from the device",P2,"R-029, R-031",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,
+TC-056,Entry › Empty editor state,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in with account R
+3. A new, empty Video Editor project with the Recent row shown",Click 「See all」 on the Recent row,"The 「Choose from Cloud」 popup opens
+It lists only the media types the Video Editor accepts",P3,"R-036, R-037",PM-only: no Design frame yet (B11 Design pending; due 2027-01-05).,new,

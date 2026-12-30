@@ -1,0 +1,13 @@
+{
+  "feature": "myedit-biz/image-to-video-remove-create-with-ai",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-30T03:59:34.012Z",
+  "spec_set_sha256": "d5bee681e657eca888917cf3ee57ecc32fb34ec77bb81d9672b2bb7fa105fa13",
+  "files": [
+    {
+      "name": "kc-image-to-video-remove-create-with-ai-20261230-e89817c.md",
+      "sha256": "779cdc25943b1322b35c7bfe192adbee0bdc276bdcdd00685a2ede08dc9d7e4d",
+      "bytes": 1783
+    }
+  ]
+}

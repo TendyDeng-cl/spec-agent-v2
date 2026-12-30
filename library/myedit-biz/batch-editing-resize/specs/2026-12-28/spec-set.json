@@ -1,0 +1,13 @@
+{
+  "feature": "myedit-biz/batch-editing-resize",
+  "folder": "2026-12-28",
+  "received_at": "2026-12-28T13:07:20.352Z",
+  "spec_set_sha256": "be38f11f7fffc411d17c5f906e11aa5e207f879a73eb06f28c1f1104ad71a490",
+  "files": [
+    {
+      "name": "kc-batch-editing-resize-20261228-2ff9d59.md",
+      "sha256": "eef6f35968f8e1f1c4877f90cb7478ab17f29fd5c70329054e3215ac592783a7",
+      "bytes": 14815
+    }
+  ]
+}

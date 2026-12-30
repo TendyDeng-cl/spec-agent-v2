@@ -1,0 +1,13 @@
+{
+  "feature": "myedit-biz/launcher-guest-access",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T22:27:09.233Z",
+  "spec_set_sha256": "d2e54a1c7da27d300ebd3d9496c6466538a7c1572300d4d492fa004e754b7486",
+  "files": [
+    {
+      "name": "kc-launcher-guest-access-20261230-c6bc9f2.md",
+      "sha256": "ad138bd50468ea246577caf00e331970eab2b0a193cbfe830c3d5f7def60df7e",
+      "bytes": 6022
+    }
+  ]
+}

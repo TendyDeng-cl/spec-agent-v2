@@ -1,0 +1,888 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A (fixtures.md)
+3. Launcher Home open",Read every entry of the sidebar's Cloud section,"The Cloud section lists 「Projects」, 「Creations」 and 「Uploads」
+No entry reads My Projects, My Generated Assets or My Uploads",P1,"R-001, R-009",PM-only: no Design frame yet.,new,
+TC-002,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Launcher Home open","1. Open the account menu
+2. Read its items","The item that read My Generated Assets reads 「Creations」
+No item reads My Generated Assets, My Uploads or My Library",P2,"R-002, R-009","PM-only: no Design frame yet.
+Record the whole item list (Q-3).",new,
+TC-003,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Launcher Home open",Click 「Creations」 in the sidebar,"The Creations page opens
+The 「Image」 tab is selected",P1,R-003,PM-only: no Design frame yet.,new,
+TC-004,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations page open on 「Image」",Read the address bar,"The address ends in /en/creations/image
+Record the full address (Q-1)",P2,R-004,"PM-only: no Design frame yet.
+Spec gives https://business.myedit.online/en/creations/image (production).",new,
+TC-005,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations page open on 「Image」","1. Click the 「Video」 tab
+2. Read the address bar","The 「Video」 tab is selected
+The address ends in /en/creations/video",P2,R-004,PM-only: no Design frame yet. Q-1.,new,
+TC-006,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900
+2. Signed in as A
+3. Site language set to a language other than English (record which)","1. Click 「Creations」 in the sidebar
+2. Read the address bar","The language part of the address is the chosen site language's code instead of /en/
+The rest of the path is /creations/image",P3,R-005,PM-only: no Design frame yet.,new,
+TC-007,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","Open the demo site's old address /en/assets/image in the address bar","The page redirects to Creations with the 「Image」 tab selected
+The address ends in /en/creations/image",P2,R-006,"PM-only: no Design frame yet.
+Redirect is marked ""proposed in Figma"" (Q-2).",new,
+TC-008,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","Open the demo site's old address /en/assets/video in the address bar","The page redirects to Creations with the 「Video」 tab selected
+The address ends in /en/creations/video",P2,R-006,PM-only: no Design frame yet. Q-2.,new,
+TC-009,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Business Agent open","1. Ask the Agent for an image result (record the prompt)
+2. Wait for the result
+3. Read the Agent's reply about where it was saved","The reply reads 「Saved to {creations_link}.」 with the link text pointing to Creations
+No folder and no My Generated Assets is named",P2,"R-007, R-033","PM-only: no Design frame yet.
+Record the whole reply (Q-3: another KC spec still says My Generated Assets).",new,
+TC-010,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Business Agent open with a task running","Leave the Agent the way that opens its leave dialog (record which control)","The leave dialog says 「Creations」 where it said My Generated Assets
+No text in it reads My Generated Assets",P3,R-008,"PM-only: no Design frame yet.
+Record the whole dialog text (Q-3).",new,
+TC-011,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Read the sidebar, the account menu and both Creations tabs
+2. Open a saved result's preview from Creations
+3. Read the result area of one image tool after a generation","No text reads My Generated Assets, My Library or My Uploads
+Where a text names the places, it uses exactly 「Creations」 and 「Uploads」",P3,"R-009, R-010","PM-only: no Design frame yet.
+Full string list is in Figma 4.11, not read (Q-3); record any text found with the old names.",new,
+TC-012,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image filtered to a tool tag other than All","1. Open AI Image Generator and generate one image
+2. Click the tool's link to its saved result (the one that opened My Generated Assets before)","Creations opens on the 「Image」 tab with 「All」 selected
+The new result is listed first
+Record whether it opened in the same tab or a new tab",P2,R-011,"PM-only: no Design frame yet.
+Which links: Q-4.",new,
+TC-013,"Entry, sidebar and wording","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Open Text to Video and wait until a result has finished
+2. Click the tool's link to its saved result (the one that opened My Generated Assets before)","Creations opens on the 「Video」 tab with 「All」 selected
+The new result is listed first
+Record whether it opened in the same tab or a new tab",P2,R-011,PM-only: no Design frame yet. Q-4.,new,
+TC-014,"Tabs, grid and cards","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations page open on 「Image」","1. Read the tabs
+2. Scroll the 「Image」 grid
+3. Click 「Video」 and scroll its grid","There are exactly two tabs, 「Image」 and 「Video」, and no Audio tab
+Each tab shows its creations from different tools in one grid, with no tool folders, folder notes or folder empty states
+Neither tab has a Create New button",P1,"R-014, R-015, R-016",PM-only: no Design frame yet.,new,
+TC-015,"Tabs, grid and cards","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image open",Look at the cards,"Every thumbnail is square
+Each card shows its creation name and its tool tag on the thumbnail",P2,"R-017, R-019",PM-only: no Design frame yet.,new,
+TC-016,"Tabs, grid and cards","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Video open",Look at the cards,"Every thumbnail is 16:9 and shows the video's duration
+Each card shows its creation name and its tool tag on the thumbnail",P2,"R-018, R-019",PM-only: no Design frame yet.,new,
+TC-017,"Tabs, grid and cards","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image open with a creation of the tool with the longest name (e.g. AI Product Background)","1. Look at the tool tag on that card's thumbnail
+2. Hover the tag","If the name does not fit, it is cut with …
+Step 2: the full tool name shows on hover
+Record whether any English tag is cut",P3,R-020,PM-only: no Design frame yet.,new,
+TC-018,"Tabs, grid and cards","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A (more than one screen of Image creations)
+3. Creations › Image open",Scroll to the bottom of the grid,"A loading indicator shows at the bottom of the list
+More creations load and the grid grows",P2,R-021,PM-only: no Design frame yet.,new,
+TC-019,Loading,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A, Creations not opened in this browser session
+3. Chrome DevTools network throttling set to Slow 3G","1. Start a screen recording
+2. Click 「Creations」 in the sidebar
+3. Wait until the cards show","Tabs, sort and the search icon show as normal from the start
+「All」 shows right away with a small spinning icon where its count goes
+After 「All」, 5 text-less tag placeholders with a breathing effect show
+More is not shown while the placeholders show
+Then the real tags show, each with the same loading icon where its count goes
+At that point 「All」 still shows its loading icon and no temporary numbers are shown
+At that point More shows its number
+Skeleton cards show until the results load",P2,"R-022, R-023, R-024, R-025, R-026","PM-only: no Design frame yet.
+Evidence: screen recording of the whole load.",new,
+TC-020,Loading,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image loaded, 「Video」 not opened yet
+4. DevTools network throttling set to Slow 3G","1. Start a screen recording
+2. Click 「Video」
+3. After it has loaded, click 「Image」","Step 2: the Video tab shows the loading state (All spinner, tag placeholders, skeleton cards)
+Step 3: the Image tab shows its cards without the loading state again",P3,"R-022, R-026","PM-only: no Design frame yet.
+Evidence: screen recording.",new,
+TC-021,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as E (no creations)",Click 「Creations」 in the sidebar,"The Image tab shows one line 「You don't have any image creations yet」 and the button 「Explore Product Tools」
+There is no second line of text
+The tag row, sort and page search are hidden",P2,"R-027, R-029",PM-only: no Design frame yet.,new,
+TC-022,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as E (no creations)
+3. Creations › Image open",Click 「Video」,"The Video tab shows one line 「You don't have any video creations yet」 and the button 「Explore AI Video Tools」
+There is no second line of text
+The tag row, sort and page search are hidden",P2,"R-028, R-029",PM-only: no Design frame yet.,new,
+TC-023,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as E
+3. Creations › Image open (empty)",Click 「Explore Product Tools」,"Home opens scrolled to the Product category
+Record the category it scrolls to (Q-6)",P2,R-030,PM-only: no Design frame yet.,new,
+TC-024,Empty states,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as E
+3. Creations › Video open (empty)",Click 「Explore AI Video Tools」,"Home opens scrolled to the AI Video category
+Record the category it scrolls to (Q-6)",P2,R-031,PM-only: no Design frame yet.,new,
+TC-025,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Business Agent open, no file attached","1. Ask the Agent to make a design with AI Design Studio (record the prompt and the submit time)
+2. When it is done, open Creations › Image","A new card is listed with the tag 「AI Design Studio」
+Its name is 「AI Design Studio_YYMMDD_HHMM」 with the submit date and time",P1,"R-032, R-033, R-108",PM-only: no Design frame yet.,new,
+TC-026,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Run AI Extender on one image (record the file name and the submit time)
+2. When it is done, open Creations › Image","A new card is listed with the tag 「AI Extender」
+Its name is the file name without extension followed by _YYMMDD_HHMM",P2,"R-032, R-098",PM-only: no Design frame yet.,new,
+TC-027,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Run AI Image Generator with a prompt only, one result (record the submit time)
+2. When it is done, open Creations › Image","A new card is listed with the tag 「AI Image Generator」
+Its name is 「AI Image Generator_YYMMDD_HHMM」 with the submit date and time",P1,"R-032, R-103",PM-only: no Design frame yet.,new,
+TC-028,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. File serum_bottle.jpg (fixtures.md)","1. Run AI Product Background on serum_bottle.jpg, one result (record the submit time)
+2. When it is done, open Creations › Image","A new card is listed with the tag 「AI Product Background」
+Its name is 「serum_bottle_YYMMDD_HHMM」 with the submit date and time",P1,"R-032, R-098",PM-only: no Design frame yet.,new,
+TC-029,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Run the generative (credit) version of AI Removal on one image
+2. When it is done, open Creations › Image and read the tag row and More","A new card is listed with the tag 「AI Removal」
+AI Removal has a single tag (no second, generative tag in the row or in More)",P2,"R-032, R-037",PM-only: no Design frame yet.,new,
+TC-030,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Run AI Replace on one image
+2. When it is done, open Creations › Image",A new card is listed with the tag 「AI Replace」,P2,R-032,PM-only: no Design frame yet.,new,
+TC-031,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. File dress.jpg","1. Open AI Try On
+2. Choose a preset model
+3. Add dress.jpg
+4. Generate one result (record the submit time)
+5. When it is done, open Creations › Image","A new card is listed with the tag 「AI Try On」
+Its name is 「dress_YYMMDD_HHMM」 (the preset model does not name it)",P2,"R-032, R-100",PM-only: no Design frame yet.,new,
+TC-032,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Run AI Virtual Model on one image
+2. When it is done, open Creations › Image",A new card is listed with the tag 「AI Virtual Model」,P2,R-032,PM-only: no Design frame yet.,new,
+TC-033,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Run Flat Lay on one image
+2. When it is done, open Creations › Image",A new card is listed with the tag 「Flat Lay」,P2,R-032,PM-only: no Design frame yet.,new,
+TC-034,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Run Ghost Mannequin on one image
+2. When it is done, open Creations › Image",A new card is listed with the tag 「Ghost Mannequin」,P2,R-032,PM-only: no Design frame yet.,new,
+TC-035,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Run the generative (credit) version of Image Enhancer on one image
+2. When it is done, open Creations › Image and read the tag row and More","A new card is listed with the tag 「Image Enhancer」
+Image Enhancer has a single tag (no second, generative tag in the row or in More)",P2,"R-032, R-037",PM-only: no Design frame yet.,new,
+TC-036,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Business Agent open","1. Attach serum_bottle.jpg and ask the Agent to edit it with Photo Edit by Chat (record the submit time)
+2. When it is done, open Creations › Image","A new card is listed with the tag 「Photo Edit by Chat」
+Its name is 「serum_bottle_YYMMDD_HHMM」 (the first attached file)",P2,"R-032, R-033, R-108",PM-only: no Design frame yet.,new,
+TC-037,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Open Product Beautifier and pick one of its samples (no upload)
+2. Generate one result (record the submit time)
+3. When it is done, open Creations › Image","A new card is listed with the tag 「Product Beautifier」
+Its name is 「Product Beautifier_YYMMDD_HHMM」",P2,"R-032, R-104",PM-only: no Design frame yet.,new,
+TC-038,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations sort is 「Created (New-Old)」","1. Open Text to Video, enter a prompt and start the generation
+2. Look at the page that opens
+3. Wait until the result finishes","Step 2: Creations › Video opens with 「All」 selected and the generating card listed first
+Step 3: the result is its own card (not grouped) with the tag 「Text to Video」",P1,"R-034, R-038",PM-only: no Design frame yet. Which tools open Creations: Q-13.,new,
+TC-039,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Files start_frame.jpg and end_frame.jpg","1. Open Image to Video, add start_frame.jpg as the start frame and end_frame.jpg as the end frame
+2. Start the generation (record the submit time)
+3. Look at the page that opens
+4. Wait until the result finishes","Step 3: Creations › Video opens with 「All」 selected and the generating card listed first
+Step 4: the result is its own card with the tag 「Image to Video」
+Step 4: its name is 「start_frame_YYMMDD_HHMM」",P1,"R-034, R-038, R-102",PM-only: no Design frame yet. Q-13.,new,
+TC-040,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Open Video Edit by Chat with one video and start an edit
+2. Look at the page that opens
+3. Wait until the result finishes","Step 2: Creations › Video opens with 「All」 selected and the generating card listed first
+Step 3: the result is its own card with the tag 「Video Edit by Chat」",P2,"R-034, R-038",PM-only: no Design frame yet. Q-13.,new,
+TC-041,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Open Video Enhancer with one video and start the enhancement
+2. Look at the page that opens
+3. Wait until the result finishes","Step 2: Creations › Video opens with 「All」 selected and the generating card listed first
+Step 3: the result is its own card with the tag 「Video Enhancer」, not inside a folder",P2,"R-034, R-038","PM-only: no Design frame yet.
+Video Enhancer is new in v2.1 (MB-519) and had no folder (Q-13).",new,
+TC-042,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Create and save a Photo Editor project (record its name)
+2. Open Creations › Image and search for the name","The project is not listed in Creations (it is under Projects)",P3,R-035,PM-only: no Design frame yet.,new,
+TC-043,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Create and save a Video Editor project (record its name)
+2. Open Creations › Video and search for the name","The project is not listed in Creations (it is under Projects)",P3,R-035,PM-only: no Design frame yet.,new,
+TC-044,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Make a result with AI Marketing Advisor (record its name)
+2. Open both Creations tabs and search for the name","The result is not listed in Creations (it is under Projects)",P3,R-035,PM-only: no Design frame yet.,new,
+TC-045,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Make a video with AI Marketing Video (record its name)
+2. Open Creations › Video and search for the name","The video is not listed in Creations (it is under Projects)",P3,R-035,PM-only: no Design frame yet.,new,
+TC-046,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Image tab card count noted","1. Run Batch Editor on two images
+2. Open Creations › Image","No new card is listed and the All count is unchanged",P3,R-036,PM-only: no Design frame yet.,new,
+TC-047,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Image tab All count noted","1. Run the version of Image Enhancer that uses no credits on one image
+2. Open Creations › Image","No new card is listed and the All count is unchanged",P2,R-037,PM-only: no Design frame yet.,new,
+TC-048,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Image tab All count noted","1. Run the version of AI Removal that uses no credits on one image
+2. Open Creations › Image","No new card is listed and the All count is unchanged",P2,R-037,PM-only: no Design frame yet.,new,
+TC-049,What is saved to Creations,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Make one result each with Ironing, Product Fixer, Product Shot List, Product Video and AI Video Generator, where the site offers them
+2. Open both Creations tabs","Record for each tool whether its result is listed, in which tab and with which tag
+Any outcome is recorded as a Fail (question) for PM (Q-14), not a pass",P3,"R-032, R-034","PM-only: no Design frame yet.
+These tools are not on the spec's lists (Q-14).",new,
+TC-050,"Generating, failed and expiring","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A with at least one pinned Video creation","1. Start a Text to Video generation
+2. Open Creations › Video while it runs","The generating card is listed right after the pinned row, at the start of the unpinned list
+It shows a remaining-time text (for example 「4 minutes remaining...」)
+It shows no spinning icon",P1,R-039,PM-only: no Design frame yet.,new,
+TC-051,"Generating, failed and expiring","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. A Text to Video generation running, Creations › Video open","1. Click the generating card
+2. Hover it","Step 1: nothing opens
+Step 2: no checkbox and no pin show on it",P2,R-040,PM-only: no Design frame yet.,new,
+TC-052,"Generating, failed and expiring","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. File serum_bottle.jpg","1. Start Image to Video with serum_bottle.jpg as the start frame (record the submit time)
+2. Read the generating card's name in Creations › Video
+3. Wait until it finishes and read the name again","Step 2: the name is 「serum_bottle_YYMMDD_HHMM」 with the submit date and time
+Step 3: the name is unchanged",P1,"R-096, R-102",PM-only: no Design frame yet.,new,
+TC-053,"Generating, failed and expiring","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. A way to make a generation fail (fixtures.md)","1. Start a video generation that fails (record its name on the generating card)
+2. Open Creations › Video after it has failed","The card shows 「Failed」 only, without 「Click to see details」
+Its name is the same as on the generating card",P2,"R-041, R-097",PM-only: no Design frame yet. Needs the failure fixture.,new,
+TC-054,"Generating, failed and expiring","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. A failed card in Creations › Video","1. Click the failed card
+2. Confirm the dialog","Step 1: today's error dialog opens
+Step 2: the tool of that task opens to try again",P2,R-042,PM-only: no Design frame yet. Needs the failure fixture.,new,
+TC-055,"Generating, failed and expiring","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. A failed card in Creations › Video","1. Hover the failed card
+2. Click the trash icon","Step 1: a trash icon shows at the card's top right
+Step 2: the card is deleted right away, with no confirmation",P2,R-043,PM-only: no Design frame yet. Needs the failure fixture.,new,
+TC-056,"Generating, failed and expiring","The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as S (cloud storage full, a long-task result in its 24-hour countdown)","1. Open Creations › Video
+2. Click the result in its countdown","Step 1: the card shows today's 24-hour countdown
+Step 2: today's storage-full dialog opens
+Record the card's look (Q-7)",P2,R-044,"PM-only: no Design frame yet.
+Single-card redesign pending (Q-7). Needs fixture S.",new,
+TC-057,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A, no pinned Image creations
+3. Creations › Image open","1. Hover the third card and click the pin
+2. Hover the fifth card and click the pin","Both creations are listed first, in the pinned row
+The other creations start on a new row below a thin divider
+No 「Pinned」 label is shown",P1,R-045,PM-only: no Design frame yet.,new,
+TC-058,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image with a pinned AI Product Background creation",Click the 「AI Product Background」 tag,The pinned AI Product Background creation is still listed first,P2,R-046,PM-only: no Design frame yet.,new,
+TC-059,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image with two pinned creations whose names share text with unpinned ones (e.g. serum_bottle)",Search for 「serum」,The pinned matches are listed first,P2,R-046,PM-only: no Design frame yet.,new,
+TC-060,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A in a Chrome profile that never changed the Creations sort
+3. Creations › Image open",Open the sort menu,"It offers 「Created (New-Old)」, 「Created (Old-New)」, 「Alphabetical (A-Z)」 and 「Alphabetical (Z-A)」 in this order
+「Created (New-Old)」 is selected",P2,R-047,PM-only: no Design frame yet.,new,
+TC-061,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image with two pinned creations of different dates",Choose 「Created (New-Old)」,"Pinned creations are ordered newest first among themselves
+Unpinned creations are ordered newest first below the divider",P2,R-048,PM-only: no Design frame yet.,new,
+TC-062,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image with two pinned creations of different dates",Choose 「Created (Old-New)」,"Pinned creations are ordered oldest first among themselves
+Unpinned creations are ordered oldest first below the divider",P2,R-048,PM-only: no Design frame yet.,new,
+TC-063,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image with two pinned creations of different names",Choose 「Alphabetical (A-Z)」,"Pinned creations are ordered A to Z among themselves
+Unpinned creations are ordered A to Z below the divider",P2,R-048,PM-only: no Design frame yet.,new,
+TC-064,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image with two pinned creations of different names",Choose 「Alphabetical (Z-A)」,"Pinned creations are ordered Z to A among themselves
+Unpinned creations are ordered Z to A below the divider",P2,R-048,PM-only: no Design frame yet.,new,
+TC-065,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image open","1. Choose 「Alphabetical (A-Z)」
+2. Reload the page
+3. Close the tab, open the site again and open Creations","Steps 2–3: the sort is still 「Alphabetical (A-Z)」",P2,R-049,PM-only: no Design frame yet.,new,
+TC-066,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image open","1. Choose 「Created (Old-New)」
+2. Click 「Video」",The Video tab is also sorted 「Created (Old-New)」,P2,R-050,PM-only: no Design frame yet.,new,
+TC-067,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A in the first Chrome profile with sort 「Alphabetical (Z-A)」
+3. A second Chrome profile that never opened Creations (fixtures.md)","1. In the second profile, sign in as A
+2. Open Creations",The sort is the default 「Created (New-Old)」,P3,R-051,PM-only: no Design frame yet.,new,
+TC-068,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. First Chrome profile, sort set to 「Alphabetical (Z-A)」 as A
+3. Account B (fixtures.md)","1. Sign out and sign in as B in the same profile
+2. Open Creations",The sort is 「Alphabetical (Z-A)」,P3,R-051,PM-only: no Design frame yet.,new,
+TC-069,Pin and sort,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image with one pinned creation","1. Reload the page
+2. Hover the pinned card and click its pin","Step 1: the creation is still pinned
+Step 2: the creation is unpinned and moves back among the other creations
+Record how unpinning is offered (Q-8)",P3,R-045,PM-only: no Design frame yet. Unpinning and pin persistence are not stated (Q-8).,new,
+TC-070,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A, tag row never customized
+3. Creations › Image open",Read the tag row,"It reads 「All (count)」, then tool tags, then 「More (n)」
+The tags fill one row, from the tools with the newest results
+The tools that did not fit are listed in More",P1,"R-052, R-053",PM-only: no Design frame yet.,new,
+TC-071,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A, tag row never customized, first row not full
+3. A tool with no Image results yet in A (record which)","1. Note the order of the tags
+2. Generate one result with that tool
+3. Open Creations › Image","The tool's tag joins at the end of the row
+The tags that were there keep their positions",P2,R-054,PM-only: no Design frame yet. Before any tag is added or removed (one-way state).,new,
+TC-072,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Video tab All and Text to Video counts noted","1. Start a Text to Video generation
+2. Read the counts while it is generating
+3. Read them again when it has finished","Step 2: 「All」 and 「Text to Video」 keep the noted counts
+Step 3: both counts are one higher",P1,R-055,PM-only: no Design frame yet.,new,
+TC-073,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Image tab All and AI Image Generator counts noted","1. Start an AI Image Generator generation
+2. Open Creations › Image while it runs and read the counts","If a generating card shows, 「All」 and 「AI Image Generator」 keep the noted counts
+Record whether a generating card shows in the Image tab (Q-17)",P2,R-055,PM-only: no Design frame yet. Q-17.,new,
+TC-074,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. All count and the failing tool's count noted","1. Make one generation fail (fixtures.md)
+2. Read the counts in its tab","「All」 and the tool's tag keep the noted counts",P2,R-055,PM-only: no Design frame yet. Needs the failure fixture.,new,
+TC-075,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A with no Video Edit by Chat results","1. Start a Video Edit by Chat task
+2. Read the tag row and More while it is generating
+3. Read them again when it has finished","Step 2: 「Video Edit by Chat」 shows its tag without a number
+Step 3: it shows 1",P2,R-056,PM-only: no Design frame yet.,new,
+TC-076,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Text to Video in the tag row","1. Start a Text to Video generation
+2. Click the 「Text to Video」 tag while it is generating",The grid shows the generating card with the Text to Video creations,P2,R-057,PM-only: no Design frame yet.,new,
+TC-077,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A with no Image to Video results","1. Start an Image to Video generation
+2. Open More and pick 「Image to Video」 while it is generating","The tool is offered in More (or the row) right after submitting
+The grid shows its generating card",P2,R-057,PM-only: no Design frame yet.,new,
+TC-078,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image with tools in More","1. Read 「More (n)」
+2. Open More","n equals the number of tools listed in More, not the sum of their creations
+More lists every tool with results not in the row, sorted by tool name A–Z, each with its count",P2,"R-058, R-059",PM-only: no Design frame yet.,new,
+TC-079,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. More open with Ghost Mannequin listed","1. Type 「ghost」 in More's search field
+2. Clear it and type 「MANNE」","Each step: the list is filtered as typed and shows 「Ghost Mannequin」",P2,R-060,PM-only: no Design frame yet.,new,
+TC-080,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. More open",Type 「zzqx」 in More's search field,The list shows 「No results found.」,P3,R-061,PM-only: no Design frame yet.,new,
+TC-081,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image open","1. Click the 「AI Image Generator」 tag
+2. Click 「All」","Step 1: the grid shows only AI Image Generator creations
+Step 2: the grid shows every Image creation again",P1,R-062,PM-only: no Design frame yet.,new,
+TC-082,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image with the 「AI Image Generator」 tag selected","1. Click Projects in the sidebar
+2. Click 「Creations」 in the sidebar",「All」 is selected,P2,R-063,PM-only: no Design frame yet.,new,
+TC-083,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. All and AI Extender counts noted","1. Open the More menu of an AI Extender card and choose 「Delete」
+2. Confirm if today's flow asks","The card is removed from the grid
+「All」 and 「AI Extender」 drop by one right away",P2,"R-064, R-085",PM-only: no Design frame yet.,new,
+TC-084,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. A tool in the tag row with exactly one Image result (record which)",Delete that result,The tool's tag is removed from the row,P2,R-065,PM-only: no Design frame yet.,new,
+TC-085,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A, tag row never customized
+3. Creations › Image open","1. Hover an automatic tag (record which)
+2. Click its ×
+3. Reload the page","Step 1: × shows on the tag
+Step 2: the tag leaves the row and the tool is listed in More
+Step 3: the tag has not come back",P2,R-066,"PM-only: no Design frame yet.
+One-way: customizes A's row; run after every row that needs the automatic row.",new,
+TC-086,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image open with tools in More","1. Note the order of the tags
+2. Open More and pick a tool","Its tag is added at the end of the row, right before 「More (n)」
+The other tags keep their positions",P1,R-067,PM-only: no Design frame yet. Customizes the row.,new,
+TC-087,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A with a customized tag row (TC-086)","1. Note the tag row
+2. Make a new result with a tool already in the row
+3. Reload Creations › Image",The tag row is the same list in the same order,P2,R-068,PM-only: no Design frame yet.,new,
+TC-088,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. A customized tag row on A (TC-086)
+3. A second Chrome profile (fixtures.md)","1. In the second profile, sign in as A
+2. Open Creations › Image",The tag row is the same list in the same order as in the first profile,P2,R-068,PM-only: no Design frame yet.,new,
+TC-089,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A with a customized row
+3. At least 6 tools in More","Add tools from More one by one until 6 have been added (record the count after each add)","Every added tag stays in the row
+There is no limit at 5
+Tags that don't fit wrap onto the next row
+No tag moves into More
+「More (n)」 follows the last tag",P2,R-069,PM-only: no Design frame yet. The Figma limit of 5 is replaced.,new,
+TC-090,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A with a customized row",Add every tool left in More,"Record what 「More (n)」 shows (「More (0)」, disabled or hidden)
+Any outcome is recorded as a Fail (question) for PM (Q-10), not a pass",P3,R-058,PM-only: no Design frame yet. Q-10.,new,
+TC-091,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A with a customized row
+3. A tool with no Image results in A (record which)
+4. All count noted","1. Make one result with that tool
+2. Open Creations › Image","The tool's tag does not join the row
+The tool is listed in More
+The new result shows first in the grid
+「All」 is one higher",P2,R-070,PM-only: no Design frame yet.,new,
+TC-092,Tool tags,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1280 × 900, demo site in English
+2. Signed in as A with a customized row of more tags than fit one row
+3. Creations › Image open",Read the tag row,"The tags wrap onto further rows
+No tag moves into More",P3,R-071,PM-only: no Design frame yet.,new,
+TC-093,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image open",Click the search icon next to the sort,A field expands with the placeholder 「Search creations」,P2,R-072,PM-only: no Design frame yet.,new,
+TC-094,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image with 「All」 selected
+4. Tag counts noted",Type 「serum_bottle」 in the search field,"Only creations whose name contains 「serum_bottle」 are listed
+The tag counts are unchanged",P1,"R-073, R-075",PM-only: no Design frame yet.,new,
+TC-095,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A with serum_bottle creations from AI Product Background and Photo Edit by Chat
+3. Creations › Image open","1. Click the 「AI Product Background」 tag
+2. Search for 「serum_bottle」",Only AI Product Background creations whose name contains 「serum_bottle」 are listed,P2,R-073,PM-only: no Design frame yet.,new,
+TC-096,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. A generating card and a failed card in Creations › Video (names recorded)","1. Search for the generating card's name
+2. Search for the failed card's name","Step 1: the generating card is listed
+Step 2: the failed card is listed",P2,R-074,PM-only: no Design frame yet. Needs the failure fixture.,new,
+TC-097,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A with an old creation that is not loaded until scrolling (record its name)
+3. Creations › Image open, not scrolled","1. Search for that creation's name
+2. With a common search text (e.g. 「_26」) scroll to the bottom","Step 1: skeleton cards show, then the old creation is listed
+Step 2: more results load while scrolling",P2,R-076,PM-only: no Design frame yet.,new,
+TC-098,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image with 「serum」 in the search field",Click × in the field,"The text is cleared
+The field collapses back to the search icon
+Every creation is listed again",P2,R-077,PM-only: no Design frame yet.,new,
+TC-099,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image open",Search for 「zzqx」,"「No results found.」 shows with the hint 「Please try a different search.」
+The search text is not repeated in the message",P3,R-078,PM-only: no Design frame yet.,new,
+TC-100,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A with serum_bottle creations in both tabs
+3. Creations › Image with 「serum_bottle」 in the search field",Click 「Video」,"The search field still holds 「serum_bottle」
+The Video tab lists only creations whose name contains it",P2,R-079,PM-only: no Design frame yet.,new,
+TC-101,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A with a creation named serum_bottle_…
+3. Creations › Image open","1. Search for 「SERUM」
+2. Search for 「bottle」",Each step: the serum_bottle creations are listed,P3,R-073,PM-only: no Design frame yet. Matching rule assumed from More (Q-9).,new,
+TC-102,Card actions,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image open",Hover a finished card,"A checkbox shows at the top left
+More and the pin show at the top right, More to the left of the pin",P2,R-080,PM-only: no Design frame yet.,new,
+TC-103,Card actions,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image open",Open a card's More menu,"It offers 「Rename」, 「Download」, 「Delete」 and 「Open in Editor」",P1,R-081,PM-only: no Design frame yet. Final UI by the designer (order not stated).,new,
+TC-104,Card actions,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Video open",Open a card's More menu,"It offers 「Rename」, 「Download」, 「Delete」 and 「Open in Editor」",P1,R-081,PM-only: no Design frame yet.,new,
+TC-105,Card actions,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image open","1. Open a card's More menu and choose 「Rename」
+2. Enter 「renamed_check」 and confirm",The card's name reads 「renamed_check」,P2,R-082,PM-only: no Design frame yet.,new,
+TC-106,Card actions,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image with the card 「serum_bottle_YYMMDD_HHMM」",Choose 「Download」 in that card's More menu,The downloaded file is named myedit_business_serum_bottle_YYMMDD_HHMM with its image extension,P1,R-083,PM-only: no Design frame yet.,new,
+TC-107,Card actions,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Video with the card 「start_frame_YYMMDD_HHMM」 (TC-039)",Choose 「Download」 in that card's More menu,The downloaded file is named myedit_business_start_frame_YYMMDD_HHMM with its video extension,P1,R-083,PM-only: no Design frame yet.,new,
+TC-108,Card actions,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Image open",Choose 「Open in Editor」 in a card's More menu,"An editor opens with that creation loaded
+Record which editor and whether it opens in a new tab (Q-18)",P2,R-084,PM-only: no Design frame yet. Details in B06 (Q-18).,new,
+TC-109,Card actions,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Creations › Video open",Choose 「Open in Editor」 in a card's More menu,"An editor opens with that video loaded
+Record which editor and whether it opens in a new tab (Q-18)",P2,R-084,PM-only: no Design frame yet. Q-18.,new,
+TC-110,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U (a creation that needs an upgrade, fixtures.md)",Open Creations on the tab holding that creation,"Its card shows a small premium icon on the thumbnail
+Cards that need no upgrade show no such icon",P1,R-086,PM-only: no Design frame yet. Which creations: Q-16. Placement and style by the designer.,new,
+TC-111,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U
+3. Creations open on the card with the premium icon",Click the card,"The upgrade dialog opens instead of the preview
+Title 「Upgrade to use this creation」
+Body 「This creation has a watermark on your current plan. Upgrade to use it without a watermark and unlock all premium features.」
+Button 「Upgrade now」",P1,"R-087, R-088",PM-only: no Design frame yet.,new,
+TC-112,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U
+3. Creations open on the card with the premium icon",Choose 「Open in Editor」 in the card's More menu,The upgrade dialog 「Upgrade to use this creation」 opens and no editor opens,P1,R-089,PM-only: no Design frame yet.,new,
+TC-113,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U
+3. Creations open on the card with the premium icon",Choose 「Download」 in the card's More menu,The upgrade dialog 「Upgrade to use this creation」 opens and nothing is downloaded,P1,R-089,PM-only: no Design frame yet.,new,
+TC-114,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U
+3. The upgrade dialog open from a card",Close the dialog,"The dialog closes
+The Creations page is still shown",P2,R-090,PM-only: no Design frame yet.,new,
+TC-115,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U
+3. The upgrade dialog open from a card",Click 「Upgrade now」,"Today's subscription window opens
+Do not buy",P1,R-091,PM-only: no Design frame yet. Never buy a plan.,new,
+TC-116,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U
+3. Creations open on the card with the premium icon","1. Choose 「Rename」 in its More menu, enter 「upgrade_card」 and confirm
+2. Hover the card and click the pin","Step 1: the card is renamed 「upgrade_card」 without the upgrade dialog
+Step 2: the card moves to the pinned row without the upgrade dialog",P2,R-092,PM-only: no Design frame yet.,new,
+TC-117,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U
+3. Creations open on the tab with the premium-icon card and other cards","1. Hover the premium-icon card
+2. Tick another card's checkbox
+3. Click Select All
+4. Clear the selection and press Ctrl+A","Step 1: its checkbox shows
+Step 2: select mode starts and the premium-icon card shows its checkbox
+Step 3: the premium-icon card is selected
+Step 4: the premium-icon card is selected",P2,R-093,"PM-only: no Design frame yet.
+Select mode itself is B12; ⌘+A is the Mac key, not run on this Windows machine.",new,
+TC-118,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U with two cards that need an upgrade and one that does not","1. Select the three cards
+2. Delete them with the select-mode Delete",The three cards are deleted,P2,R-093,"PM-only: no Design frame yet.
+Destructive: run after every other row using U's cards.",new,
+TC-119,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U with a card that needs an upgrade",Choose 「Delete」 in that card's More menu and confirm if asked,The card is deleted without the upgrade dialog,P2,R-092,PM-only: no Design frame yet. Destructive: run last for U.,new,
+TC-120,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U after upgrading the plan (user's go-ahead for a purchase route)","1. Open Creations on the creation that needed an upgrade
+2. Click it
+3. Download it from its More menu","Step 1: the premium icon is gone
+Step 2: the preview opens
+Step 3: the file downloads",P2,R-094,PM-only: no Design frame yet. Parked: needs a plan purchase route (never buy without the user).,new,
+TC-121,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. File serum_bottle.jpg","1. Note the clock
+2. Start Image to Video with serum_bottle.jpg as the start frame
+3. Note the clock when the result finishes (a later minute)
+4. Read the creation's name","The name's YYMMDD_HHMM is the date and time of step 2 (submit), not of step 3",P1,R-095,PM-only: no Design frame yet.,new,
+TC-122,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. An upload renamed to 「cloud_pick」 in Uploads (original file name different)","1. Open AI Replace and pick 「cloud_pick」 with Choose from Cloud
+2. Generate one result (record the submit time)","The creation is named 「cloud_pick_YYMMDD_HHMM」",P2,R-099,PM-only: no Design frame yet.,new,
+TC-123,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. A creation renamed to 「recent_pick」 shown under Recent in a tool's import area","1. Open AI Extender and pick 「recent_pick」 from Recent
+2. Generate one result (record the submit time)","The creation is named 「recent_pick_YYMMDD_HHMM」",P2,R-099,PM-only: no Design frame yet. Recent comes from another v2.1 spec.,new,
+TC-124,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. File ref_image.jpg","1. Open AI Image Generator, add ref_image.jpg as a reference image and enter a prompt
+2. Generate one result (record the submit time)","The creation is named 「ref_image_YYMMDD_HHMM」 (the reference image counts as a source)",P2,R-101,PM-only: no Design frame yet.,new,
+TC-125,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Open a tool that offers templates (e.g. Image to Video) and start a task from a template only, no upload
+2. Read the creation's name","The name is the tool's English name followed by _YYMMDD_HHMM (the template is not a source)
+Record which tool was used",P3,R-101,PM-only: no Design frame yet.,new,
+TC-126,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900
+2. Signed in as A
+3. Site language set to a language other than English (record which)","1. Run AI Image Generator with a prompt only, one result (record the submit time)
+2. Read the creation's name","The name is 「AI Image Generator_YYMMDD_HHMM」 in English",P3,R-105,PM-only: no Design frame yet.,new,
+TC-127,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. File serum_bottle.jpg","1. Run a tool that gives several results in one run (e.g. AI Product Background with 2 results) on serum_bottle.jpg
+2. Read the names in result order","The results are named 「serum_bottle_YYMMDD_HHMM-1」, 「serum_bottle_YYMMDD_HHMM-2」 … in result order",P2,R-106,PM-only: no Design frame yet. Record the tool and result count used.,new,
+TC-128,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. File serum_bottle.jpg","1. Run AI Replace on serum_bottle.jpg, one result
+2. In the same minute, run it again on serum_bottle.jpg, one result
+3. Read both names","The first is 「serum_bottle_YYMMDD_HHMM」
+The second is 「serum_bottle_YYMMDD_HHMM-1」",P3,R-107,PM-only: no Design frame yet. Format assumed (Q-11).,new,
+TC-129,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. A creation made from the upload 「cloud_pick」 (TC-122)","1. Rename the upload in Uploads to 「cloud_pick_renamed」
+2. Read the creation's name in Creations",The creation is still named 「cloud_pick_YYMMDD_HHMM」,P2,R-109,PM-only: no Design frame yet.,new,
+TC-130,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. A creation made from an upload (record both names)","1. Delete the upload in Uploads
+2. Read the creation's name in Creations",The creation's name is unchanged,P2,R-109,PM-only: no Design frame yet.,new,
+TC-131,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A with creations made before this build (names recorded before the build was installed)",Open both Creations tabs and read those creations' names,Every older creation keeps its recorded name,P2,R-110,PM-only: no Design frame yet. Record the names before the feature build reaches demo.,new,
+TC-132,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. An image file whose name without extension is 116 characters (fixtures.md)","1. Run AI Replace on it, one result
+2. Read the creation's name","The name is the whole 116-character file name followed by _YYMMDD_HHMM, 128 characters in total",P3,R-111,PM-only: no Design frame yet. 116 + 12 = 128: the longest name that is not shortened.,new,
+TC-133,Creation names,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. An image file whose name without extension is 140 characters (fixtures.md)","1. Run AI Replace on it, one result
+2. Read the creation's name","The name is 128 characters long
+It ends with _YYMMDD_HHMM and starts with the start of the file name",P3,R-111,PM-only: no Design frame yet. How the source is shortened is assumed (Q-12).,new,
+TC-134,Long-task emails,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A, sort 「Created (New-Old)」
+3. Access to A's mailbox (fixtures.md)","1. Finish a Text to Video task that sends a long-task email
+2. Read the email
+3. Click its link","Step 2: the email does not show My Generated Assets
+Step 3: Creations › Video opens (address ends in /creations/video) with 「All」 selected and the new result first",P2,"R-112, R-115",PM-only: no Design frame yet. Needs mailbox access.,new,
+TC-135,Long-task emails,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A, sort set to 「Alphabetical (A-Z)」
+3. A long-task email in A's mailbox",Click the email's link,"Creations › Video opens with 「All」 selected
+The cards are sorted 「Alphabetical (A-Z)」",P3,R-113,PM-only: no Design frame yet. Needs mailbox access.,new,
+TC-136,Long-task emails,"The test site runs a build with this feature (confirmed by QA)
+1. A failed Product Video task on A (failure fixture)
+2. Access to A's mailbox",Read the failure email,"Its text reads: 「This may be due to an unsupported image format, content that violates our policy, or temporary server issues.」, a line break, then 「To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}」 with the feature name filled in
+There is no space inside the quotes before Creations
+It does not show My Generated Assets",P3,"R-114, R-115",PM-only: no Design frame yet. EDM team template (not AP RD work).,new,
+TC-137,Long-task emails,"The test site runs a build with this feature (confirmed by QA)
+1. A failed Video Edit by Chat task on A (failure fixture)
+2. Access to A's mailbox",Read the failure email,"Its text reads: 「This may be due to an unsupported video format, content that violates our policy, or temporary server issues. To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}」 with the feature name filled in, on one line as today
+It does not show My Generated Assets",P3,"R-114, R-115",PM-only: no Design frame yet. EDM team template.,new,
+TC-138,Long-task emails,"The test site runs a build with this feature (confirmed by QA)
+1. A failed AI Video Generator task on A (failure fixture)
+2. Access to A's mailbox",Read the failure email,"Its text reads: 「This may be due to an unsupported image format, content that violates our policy, or temporary server issues.」, a line break, then 「To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}」 with the feature name filled in
+There is no space inside the quotes before Creations
+It does not show My Generated Assets",P3,"R-114, R-115",PM-only: no Design frame yet. EDM team template. Tool name vs the Video tab list: Q-14.,new,
+TC-139,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome window 1199 px wide, demo site in English
+2. Signed in as A",Open Creations,The small-screen mask covers the page,P2,R-117,PM-only: no Design frame yet. The mask text is today's (not stated in this spec).,new,
+TC-140,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome window 1200 px wide, demo site in English
+2. Signed in as A",Open Creations,"The Creations page shows with no mask
+Record the result (Q-15: today's mask covers 1200 px too)",P3,R-117,PM-only: no Design frame yet. Q-15.,new,
+TC-141,Editor panels,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Photo Editor open with its Creations panel showing a creation of the tool with the longest name","1. Look at the tool tag
+2. Hover it","If the name does not fit, it is cut with …
+Step 2: the full tool name shows on hover",P3,R-118,PM-only: no Design frame yet. The panel itself is another v2.1 spec.,new,
+TC-142,Editor panels,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Video Editor open with its Creations panel showing a creation of the tool with the longest name","1. Look at the tool tag
+2. Hover it","If the name does not fit, it is cut with …
+Step 2: the full tool name shows on hover",P3,R-118,PM-only: no Design frame yet. The panel itself is another v2.1 spec.,new,
+TC-143,Editor panels,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Photo Editor open with its Creations panel","1. Change the panel's sort to 「Alphabetical (A-Z)」
+2. Reload the editor and open the panel again","The panel's sort is still 「Alphabetical (A-Z)」",P3,R-119,PM-only: no Design frame yet.,new,
+TC-144,Editor panels,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Video Editor open with its Creations panel","1. Change the panel's sort to 「Alphabetical (A-Z)」
+2. Reload the editor and open the panel again","The panel's sort is still 「Alphabetical (A-Z)」",P3,R-119,PM-only: no Design frame yet.,new,
+TC-145,Editor panels,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U
+3. Photo Editor open with its Creations panel showing the creation that needs an upgrade",Click that creation in the panel,"The dialog 「Upgrade to use this creation」 opens with the body and 「Upgrade now」 of TC-111",P2,R-120,PM-only: no Design frame yet.,new,
+TC-146,Editor panels,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as U
+3. Video Editor open with its Creations panel showing a video that needs an upgrade",Click that creation in the panel,"The dialog 「Upgrade to use this creation」 opens with the body and 「Upgrade now」 of TC-111",P2,R-120,PM-only: no Design frame yet.,new,
+TC-147,Entry › Account menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. Launcher Home open","1. Open the account menu
+2. Click 「Creations」
+3. Click 「Video」
+4. Click 「Image」
+5. Choose another sort
+6. Open search and type 「serum」
+7. Clear the search with ×
+8. Click a tool tag
+9. Click 「All」
+10. Open More
+11. Open a card's More menu
+12. Close the card's More menu","Step 2: the Creations page opens on the 「Image」 tab
+Steps 3–12: each control responds as on the sidebar entry
+Steps 3–12: no error or empty page shows",P2,R-002,"PM-only: no Design frame yet.
+UI pass (pass 12): controls of TC-014, TC-060, TC-093, TC-098, TC-081, TC-078, TC-103. Landing tab not stated for this entry: asserts the sidebar's.",new,
+TC-148,Entry › Creations address,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Type the demo address with /en/creations/video in a new tab
+2. Click 「Image」
+3. Click 「Video」
+4. Open search and type 「start」
+5. Clear the search with ×
+6. Click a tool tag
+7. Click 「All」
+8. Open a card's More menu
+9. Close the card's More menu","Step 1: Creations opens on the 「Video」 tab
+Steps 2–9: each control responds as on the sidebar entry",P3,R-004,PM-only: no Design frame yet. UI pass (pass 12). Q-1.,new,
+TC-149,Entry › Old assets link,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Open the demo address with /en/assets/video
+2. Click 「Image」
+3. Click a tool tag
+4. Click 「All」
+5. Open search and type 「serum」
+6. Clear the search with ×","Step 1: Creations › Video opens
+Steps 2–6: each control responds as on the sidebar entry",P3,R-006,PM-only: no Design frame yet. UI pass (pass 12). Q-2.,new,
+TC-150,Entry › Agent reply link,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. An Agent reply 「Saved to {creations_link}.」 (TC-009)","1. Click the link in the reply
+2. Click 「Video」
+3. Click 「Image」
+4. Open a card's More menu
+5. Close the card's More menu","Step 1: Creations opens on the 「Image」 tab with 「All」 selected and the new result first
+Step 1: record whether it opened in the same tab or a new tab
+Steps 2–5: each control responds as on the sidebar entry",P3,R-007,PM-only: no Design frame yet. UI pass (pass 12).,new,
+TC-151,Entry › Tool result link,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. A finished AI Product Background result in the tool","1. Click the tool's link to its saved result
+2. Click a tool tag
+3. Click 「All」
+4. Open search and type 「serum」
+5. Clear the search with ×","Step 1: Creations › Image opens with 「All」 selected and the new result first
+Steps 2–5: each control responds as on the sidebar entry",P3,R-011,PM-only: no Design frame yet. UI pass (pass 12). Q-4.,new,
+TC-152,Entry › Long task start,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A","1. Start a Video Enhancer task
+2. On the Creations page that opens, click 「Image」
+3. Click 「Video」
+4. Hover the generating card
+5. Hover a finished card
+6. Open the finished card's More menu","Step 1: Creations › Video opens with 「All」 and the generating card first
+Steps 2–6: each control responds as on the sidebar entry
+Step 4: the generating card shows no checkbox or pin",P3,R-038,PM-only: no Design frame yet. UI pass (pass 12). Q-13.,new,
+TC-153,Entry › Email link,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome 1440 × 900, demo site in English
+2. Signed in as A
+3. A long-task email in A's mailbox","1. Click the email's link
+2. Click 「Image」
+3. Click 「Video」
+4. Open search and type 「start」
+5. Clear the search with ×","Step 1: Creations › Video opens with 「All」 selected
+Steps 2–5: each control responds as on the sidebar entry",P3,R-112,PM-only: no Design frame yet. UI pass (pass 12). Needs mailbox access.,new,

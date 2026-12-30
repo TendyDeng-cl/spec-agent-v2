@@ -1,0 +1,409 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,AI Video Generator › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash, the default), no reference image placed
+4. Chrome DevTools › Network open
+5. F1 (12000 × 9000 JPG, corner markers) on the computer",Click the reference area's drop zone and choose F1,"The image is added to the reference area (its thumbnail appears) and is not blocked
+No dialog, toast, banner or text appears about the image being shrunk
+DevTools › Network, right after choosing the file and before 「Generate」: the image file sent for this reference is a JPEG of 6000 × 4500 px",P1,"R-001, R-006, R-007, R-008, R-010","6000 px = Seedance 2.6's current long-edge limit (derived-ai-video-generator-settings, code-derived: Q-1). Evidence: DevTools request with the file's type and pixel size (Q-13).",new,
+TC-002,AI Video Generator › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed
+4. Chrome DevTools › Network open",Drag F1 from the computer and drop it on the reference area's drop zone,"The image is added to the reference area and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the image file sent is a JPEG of 6000 × 4500 px",P2,"R-002, R-007, R-008",,new,
+TC-003,AI Video Generator › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash)
+4. One small image (F17) already placed, so the add button shows
+5. Chrome DevTools › Network open",Click the reference area's add button and choose F1,"F1 is added next to F17 and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the image file sent for F1 is a JPEG of 6000 × 4500 px",P2,"R-003, R-007, R-008",,new,
+TC-004,AI Video Generator › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash)
+4. One small image (F17) already placed
+5. Chrome DevTools › Network open","1. Click 「View All」
+2. Add F1 in the View All window","F1 is added in View All and in the reference area, and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the image file sent for F1 is a JPEG of 6000 × 4500 px",P2,"R-004, R-007, R-008",,new,
+TC-005,AI Video Generator › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed
+4. Chrome DevTools › Network open","1. Click in the description field
+2. Type @
+3. Click the file cell (上傳格) of the @ menu
+4. Choose F1","F1 is added to the reference area and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the image file sent for F1 is a JPEG of 6000 × 4500 px",P2,"R-005, R-007, R-008",,new,
+TC-006,AI Video Generator › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed
+4. Chrome DevTools › Network open","1. Open the enlarged description editor
+2. Type @
+3. Click the file cell of the @ menu
+4. Choose F1","Assumption (Q-2): F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the image file sent for F1 is a JPEG of 6000 × 4500 px",P3,"R-034, R-007",Q-2: the spec's scope does not name the enlarged editor's @ menu. A block or an unshrunk file is recorded as Fail (question) for PM.,new,
+TC-007,AI Video Generator › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash)
+4. One small image (F17) already placed
+5. Chrome DevTools › Network open","1. Use Replace on F17's thumbnail
+2. Choose F1","Assumption (Q-2): F1 replaces F17 and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the image file sent for F1 is a JPEG of 6000 × 4500 px",P3,"R-034, R-007",Q-2: the spec's scope does not name Replace. A block or an unshrunk file is recorded as Fail (question) for PM.,new,
+TC-008,AI Video Generator › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed
+4. Chrome DevTools › Network open","1. Click the reference area's drop zone and choose F1
+2. Click 「View All」 and look at F1","All four corner markers of F1 are visible: nothing is cropped
+DevTools › Network: the file sent is 6000 × 4500 px, the original 4 : 3 ratio",P1,R-006,Corner markers: web/fixtures.md.,new,
+TC-009,AI Video Generator › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash)
+4. F1 placed as in TC-001
+5. Enough credits for one generation
+6. Chrome DevTools › Network open","1. Type a description that refers to @image1
+2. Click 「Generate」","The generation starts with no error about the image
+DevTools › Network: the reference image sent with the generation is a JPEG of 6000 × 4500 px, not the 12000 × 9000 original",P1,R-009,Spends credits: the price shown is recorded (the spec states none).,new,
+TC-010,AI Video Generator › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F2 (6000 × 4500 PNG),"F2 is added and is not blocked
+DevTools › Network: the file sent is the original PNG, 6000 × 4500 px (not shrunk, not converted to JPG)",P2,R-011,Long edge equal to the limit is not over it.,new,
+TC-011,AI Video Generator › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F3 (6001 × 4501 PNG),"F3 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px (4500.25 rounded, within 1 px: Q-5)",P2,"R-007, R-006",1 px over the limit.,new,
+TC-012,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: HappyWan, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 8000 × 6000 px",P2,R-007,HappyWan limit 8000 px (code-derived: Q-1).,new,
+TC-013,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Kling O3, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px",P2,R-007,Kling O3 limit 6000 px (code-derived: Q-1).,new,
+TC-014,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Vidu Q3, Mode Turbo, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px",P2,R-007,Vidu Q3 takes reference images only in Turbo. Limit 6000 px (code-derived: Q-1).,new,
+TC-015,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: PixVerse V7, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+Assumption (Q-3): DevTools › Network shows a JPEG of 6000 × 4500 px",P2,R-007,Q-3: no side limit is stated for PixVerse V7. Another size is recorded as Fail (question) for PM.,new,
+TC-016,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: PixVerse V6, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px",P2,R-007,PixVerse V6 limit 6000 px (code-derived: Q-1).,new,
+TC-017,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Happy Horse 1.1, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px",P2,R-007,Happy Horse 1.1 limit 6000 px (code-derived: Q-1).,new,
+TC-018,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Gemini Omni 1.2, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+Assumption (Q-3): DevTools › Network shows a JPEG of 6000 × 4500 px",P2,R-007,Q-3: no side limit is stated for Gemini Omni 1.2. Another size is recorded as Fail (question) for PM.,new,
+TC-019,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Vidu Q4, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px",P2,R-007,Vidu Q4 limit 6000 px (code-derived: Q-1).,new,
+TC-020,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Kling 4.0, Mode Flash, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px",P2,R-007,Kling 4.0 Flash limit 6000 px (code-derived: Q-1).,new,
+TC-021,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Kling 4.0, Mode Professional, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+DevTools › Network: the file sent is the original JPEG, 12000 × 9000 px (not shrunk)",P2,"R-007, R-012",Kling 4.0 Professional has no upper side limit (code-derived: Q-1).,new,
+TC-022,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.0, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px",P2,R-007,Seedance 2.0 limit 6000 px (code-derived: Q-1).,new,
+TC-023,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: MiniMax H3, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 5760 × 4320 px",P2,R-007,MiniMax H3 limit 5760 px (code-derived: Q-1).,new,
+TC-024,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6, Mode Pro, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px",P2,R-007,Seedance 2.6 limit 6000 px (code-derived: Q-1). Flash is TC-001.,new,
+TC-025,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: FLUX 3.1 Video, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+DevTools › Network: the file sent is the original JPEG, 12000 × 9000 px (not shrunk)",P2,"R-007, R-012",FLUX 3.1 Video has no resolution limit (code-derived: Q-1).,new,
+TC-026,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.5, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px",P2,R-007,Seedance 2.5 limit 6000 px (code-derived: Q-1).,new,
+TC-027,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Wan 2.7, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px",P2,R-007,Wan 2.7 limit 6000 px (code-derived: Q-1).,new,
+TC-028,AI Video Generator › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Wan 3.0, no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px",P2,R-007,Wan 3.0 limit 6000 px (code-derived: Q-1).,new,
+TC-029,"AI Video Generator › Cap, short edge and aspect","1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F4 (16384 × 9216 JPG),"F4 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 3375 px",P2,"R-013, R-007",16384 px is the highest long edge accepted (#5cbce1a4525d).,new,
+TC-030,"AI Video Generator › Cap, short edge and aspect","1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F5 (16385 × 9217 JPG),"F5 is not added to the reference area
+DevTools › Network: no file is sent for F5
+Assumption (Q-4): the existing resolution error appears with no new text (record its title and text)",P2,R-014,Q-4: the spec does not name the message. A different message is recorded as Fail (question) for PM.,new,
+TC-031,"AI Video Generator › Cap, short edge and aspect","1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F6 (15000 × 6000 JPG),"F6 is added and is not blocked
+DevTools › Network: the file sent is a JPEG of 6000 × 2400 px (still 2.5 : 1)",P2,"R-016, R-006",2.5 : 1 is the edge of Seedance 2.6's aspect range (code-derived: Q-1).,new,
+TC-032,"AI Video Generator › Cap, short edge and aspect","1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F7 (9000 × 3000 JPG),"F7 is not added to the reference area
+The existing aspect-ratio error appears (the same one as before this feature, no new text)",P2,R-016,3 : 1 is outside Seedance 2.6's 1:2.5 – 2.5:1 (code-derived: Q-1).,new,
+TC-033,"AI Video Generator › Cap, short edge and aspect","1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed",Click the reference area's drop zone and choose F8 (16000 × 500 JPG),"F8 is not added to the reference area
+Assumption (Q-6): one existing error appears, resolution or aspect (record its title and text)",P3,R-015,"Q-6: after shrinking to 6000 px the short edge would be 187.5 px, below the minimum, and the ratio 32 : 1 is outside the range too.",new,
+TC-034,AI Video Generator › File size,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F9 (8000 × 6000 PNG over 10 MB),"F9 is added with no file-too-large error
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 6000 × 4500 px and under 10 MB",P1,"R-017, R-010, R-007",Size limit 10 MB for Seedance 2.6 (code-derived: Q-1) and may change (Q-8). #b86bd0ff5212.,new,
+TC-035,AI Video Generator › File size,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed",Click the reference area's drop zone and choose F10 (12000 × 9000 noise PNG),"F10 is not added to the reference area
+The existing file-too-large error appears (the same one as before this feature, no new text)",P3,R-018,"The spec calls this case rare. If F10's 6000 px JPG comes out under 10 MB the row is Blocked (test-data), not a Fail.",new,
+TC-036,AI Video Generator › File size,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), no reference image placed
+4. Chrome DevTools › Network open",Click the reference area's drop zone and choose F11 (5000 × 4000 PNG of 15 MB),"F11 is not added to the reference area
+The existing file-too-large error appears (no new text)
+DevTools › Network: no JPEG version of F11 is sent",P2,"R-019, R-011",Not over the 6000 px limit: judged on the original file. Q-8.,new,
+TC-037,AI Video Generator › Model switch,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: HappyWan, F1 placed (sent as 8000 × 6000, TC-012)
+4. A description that refers to @image1 typed",Switch the model to Seedance 2.6,"No error appears for F1 in the reference area
+「Generate」 can be clicked",P1,"R-020, R-021","#fe4f9a31d651: re-shrunk before Generate submits, no error at the switch.",new,
+TC-038,AI Video Generator › Model switch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The state TC-037 leaves: Seedance 2.6 after HappyWan, F1 placed
+3. Enough credits for one generation
+4. Chrome DevTools › Network open",Click 「Generate」,"The generation starts with no error about the image
+DevTools › Network: the reference image sent with the generation is a JPEG of 6000 × 4500 px",P1,R-020,Spends credits: the price shown is recorded (the spec states none).,new,
+TC-039,AI Video Generator › Model switch,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6 (Flash), F1 placed (6000 × 4500, TC-001)
+4. A description that refers to @image1 typed
+5. Enough credits for one generation
+6. Chrome DevTools › Network open","1. Switch the model to MiniMax H3
+2. Click 「Generate」","Step 1: no error appears for F1 and 「Generate」 can be clicked
+Step 2: DevTools › Network shows the reference image sent with the generation as a JPEG of 5760 × 4320 px",P2,"R-020, R-021",MiniMax H3 limit 5760 px (code-derived: Q-1). Spends credits.,new,
+TC-040,AI Video Generator › Model switch,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: HappyWan, F12 (7000 × 5000 PNG, 15–18 MB) placed and not shrunk
+4. A description that refers to @image1 typed",Switch the model to Seedance 2.6,"No file-size error appears for F12 after the switch
+「Generate」 can be clicked",P2,R-021,"F12 will be shrunk to 6000 px for Seedance 2.6, so it is judged on the re-shrunk file, not the 15–18 MB original (#b86bd0ff5212). Limits: Q-1, Q-8.",new,
+TC-041,AI Video Generator › Model switch,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: HappyWan, F11 (5000 × 4000 PNG, 15 MB) placed
+4. A description that refers to @image1 typed",Switch the model to Seedance 2.6,"An error shows for F11
+「Generate」 cannot be clicked",P2,R-022,"F11 is not over 6000 px, so it is not shrunk again and its 15 MB is over Seedance 2.6's 10 MB (code-derived: Q-1, Q-8).",new,
+TC-042,AI Video Generator › Model switch,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.5, F13 (3000 × 2000 WebP) placed
+4. A description that refers to @image1 typed",Switch the model to Kling 4.0 with Mode Flash,"Assumption (Q-10): F13 is not converted and shows the existing format error
+「Generate」 cannot be clicked",P3,"R-011, R-019","Q-10 (KC #2506af4dfd5a, open): Kling 4.0 takes JPG, JPEG and PNG only (code-derived). A conversion to JPG is recorded as Fail (question) for PM.",new,
+TC-043,AI Video Generator › Not included,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. Model: Kling 4.0, Mode Professional, no reference media placed",Click the reference area's drop zone and choose F18 (5120 × 2880 MP4),"F18 is not shrunk: it is checked as before this feature
+F18 is not added and the existing video resolution error appears (no new text)",P3,R-023,Kling 4.0 videos: long edge at most 4553 px today (code-derived: Q-1).,new,
+TC-044,AI Video Generator › Not included,"1. The test site runs a build with this feature (confirmed by QA)
+2. AI Video Generator open on demo, signed in, upload privacy consent already agreed
+3. The Inspiration tab shows an example that brings reference images",Click that example (confirm the replacement if asked),"The example's reference images are placed with no resolution error
+「Generate」 can be clicked",P3,R-025,The spec: example media are not resolution-checked.,new,
+TC-045,Video Edit by Chat › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: HappyWan (the default), no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F1,"F1 is added to the reference image strip and is not blocked
+No dialog, toast, banner or text appears about the image being shrunk
+All four corner markers show in F1's thumbnail: nothing is cropped
+DevTools › Network, right after choosing the file: the file sent is a JPEG of 8000 × 6000 px",P1,"R-026, R-028, R-029, R-006, R-010",HappyWan limit 8000 px in VEbC (code-derived: Q-1). Q-13.,new,
+TC-046,Video Edit by Chat › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: HappyWan, no reference image placed
+4. Chrome DevTools › Network open",Drag F1 from the computer and drop it on the reference image strip,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 8000 × 6000 px",P2,"R-026, R-028, R-029",,new,
+TC-047,Video Edit by Chat › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: HappyWan, no reference image placed
+4. Chrome DevTools › Network open","1. Click in the prompt
+2. Type @
+3. Click the file cell of the @ menu
+4. Choose F1","F1 is added to the reference image strip and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 8000 × 6000 px",P2,"R-027, R-028, R-029",,new,
+TC-048,Video Edit by Chat › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: HappyWan, source video F19 placed, F1 placed as in TC-045
+4. Enough credits for one generation
+5. Chrome DevTools › Network open","1. Type a prompt that refers to @image1
+2. Click 「Generate」","The generation starts with no error about the image
+DevTools › Network: the reference image sent with the generation is a JPEG of 8000 × 6000 px, not the 12000 × 9000 original",P1,R-030,Spends credits: the price shown is recorded (the spec states none).,new,
+TC-049,Video Edit by Chat › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Wan 3.0, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F14 (4000 × 3000 PNG),"F14 is added and is not blocked
+DevTools › Network: the file sent is the original PNG, 4000 × 3000 px (not shrunk, not converted)",P2,R-011,Wan 3.0 limit 4000 px in VEbC (code-derived: Q-1).,new,
+TC-050,Video Edit by Chat › Ways in,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Wan 3.0, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F15 (4001 × 3001 PNG),"F15 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 4000 × 3000 px (3000.25 rounded, within 1 px: Q-5)",P2,"R-028, R-006",1 px over the limit.,new,
+TC-051,Video Edit by Chat › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Gemini Omni 1.1, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 4000 × 3000 px",P2,R-028,Gemini Omni 1.1 limit 4000 px in VEbC (code-derived: Q-1).,new,
+TC-052,Video Edit by Chat › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Wan 3.0, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 4000 × 3000 px",P2,R-028,Wan 3.0 limit 4000 px in VEbC (code-derived: Q-1).,new,
+TC-053,Video Edit by Chat › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.6, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 4000 × 3000 px",P2,R-028,Seedance 2.6 limit 4000 px in VEbC (code-derived: Q-1).,new,
+TC-054,Video Edit by Chat › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.5, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 4000 × 3000 px",P2,R-028,Seedance 2.5 limit 4000 px in VEbC (code-derived: Q-1).,new,
+TC-055,Video Edit by Chat › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Seedance 2.0, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 4000 × 3000 px",P2,R-028,Seedance 2.0 limit 4000 px in VEbC (code-derived: Q-1).,new,
+TC-056,Video Edit by Chat › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: FLUX 3.1 Video, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F1,"F1 is added and is not blocked
+DevTools › Network: the file sent is the original JPEG, 12000 × 9000 px (not shrunk)",P2,"R-028, R-012",FLUX 3.1 Video has no size limit in pixels in VEbC (code-derived: Q-1).,new,
+TC-057,Video Edit by Chat › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: HappyHorse 1.0, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 4000 × 3000 px",P2,R-028,HappyHorse 1.0 limit 4000 px in VEbC (code-derived: Q-1).,new,
+TC-058,Video Edit by Chat › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Kling O3, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 4000 × 3000 px",P2,R-028,Kling O3 limit 4000 px in VEbC (code-derived: Q-1).,new,
+TC-059,Video Edit by Chat › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Wan 2.7, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 4000 × 3000 px",P2,R-028,Wan 2.7 limit 4000 px in VEbC (code-derived: Q-1).,new,
+TC-060,Video Edit by Chat › Per-model limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: PixVerse V6, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F1,"F1 is added and is not blocked
+No message appears about the image being shrunk
+DevTools › Network: the file sent is a JPEG of 4000 × 3000 px",P2,R-028,PixVerse V6 limit 4000 px in VEbC (code-derived: Q-1).,new,
+TC-061,"Video Edit by Chat › Cap, aspect and file size","1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Wan 3.0, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F4 (16384 × 9216 JPG),"F4 is added and is not blocked
+DevTools › Network: the file sent is a JPEG of 4000 × 2250 px",P2,"R-013, R-028",16384 px is the highest long edge accepted (#5cbce1a4525d).,new,
+TC-062,"Video Edit by Chat › Cap, aspect and file size","1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Wan 3.0, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F5 (16385 × 9217 JPG),"F5 is not added to the reference image strip
+DevTools › Network: no file is sent for F5
+Assumption (Q-4): the existing resolution error appears with no new text (record its title and text)",P2,R-014,Q-4: the spec does not name the message.,new,
+TC-063,"Video Edit by Chat › Cap, aspect and file size","1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Wan 3.0, no reference image placed",Click the reference image strip and choose F7 (9000 × 3000 JPG),"F7 is not added to the reference image strip
+The existing aspect-ratio error appears (no new text)",P2,R-016,3 : 1 is outside Wan 3.0's 1:2.5 – 2.5:1 in VEbC (code-derived: Q-1).,new,
+TC-064,"Video Edit by Chat › Cap, aspect and file size","1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Wan 3.0, no reference image placed
+4. Chrome DevTools › Network open",Click the reference image strip and choose F9 (8000 × 6000 PNG over 10 MB),"F9 is added with no file-too-large error
+DevTools › Network: the file sent is a JPEG of 4000 × 3000 px and under 10 MB",P2,"R-017, R-031, R-028",#b86bd0ff5212. Q-8.,new,
+TC-065,"Video Edit by Chat › Cap, aspect and file size","1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Wan 3.0, no reference image placed",Click the reference image strip and choose F16 (3000 × 2000 PNG of 15 MB),"F16 is not added to the reference image strip
+The existing file-too-large error appears (no new text)",P2,"R-019, R-031",Not over 4000 px: judged on the original against the spec's 10 MB. Q-8.,new,
+TC-066,"Video Edit by Chat › Cap, aspect and file size","1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: FLUX 3.1 Video, no reference image placed",Click the reference image strip and choose F16 (3000 × 2000 PNG of 15 MB),"Assumption (Q-7): F16 is not added
+The existing file-too-large error appears (no new text)",P3,R-031,"Q-7: the spec says 10 MB on every VEbC model, the derived rules give FLUX 3.1 Video 20 MB. Acceptance is recorded as Fail (question) for PM.",new,
+TC-067,Video Edit by Chat › Model switch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: Wan 3.0, F17 (2000 × 1500 JPG, about 2 MB) placed","1. Switch the model to Seedance 2.6
+2. Switch the model to FLUX 3.1 Video","Steps 1–2: no file-size error appears for F17
+Steps 1–2: F17 stays in the reference image strip",P3,R-031,"#b86bd0ff5212: 10 MB on every model, so a switch does not change the size judgement.",new,
+TC-068,Video Edit by Chat › Model switch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: HappyWan, F1 placed (sent as 8000 × 6000, TC-045)
+4. Source video F19 placed and a prompt typed",Switch the model to Wan 3.0,"Assumption (Q-9): a warning shows under the input for F1
+Assumption (Q-9): 「Generate」 cannot be clicked
+If 「Generate」 can be clicked instead, record the image size sent at Generate (no credits spent unless the user agrees)",P3,"R-032, R-028",Q-9: the spec gives the re-shrink after a switch for AIVG only. Any other outcome is recorded as Fail (question) for PM.,new,
+TC-069,Video Edit by Chat › Not included,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. Model: HappyWan, no source video placed",Add F18 (5120 × 2880 MP4) as the source video,"F18 is not shrunk: it is checked as before this feature
+F18 is not taken and the existing video resolution error appears (no new text)",P3,R-024,HappyWan source video: long side at most 4096 px today (code-derived: Q-1).,new,
+TC-070,Video Edit by Chat › Not included,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Edit by Chat open on demo, signed in, upload privacy consent already agreed
+3. The Inspiration idea wall shows an example that brings reference images",Apply that example from the idea wall (confirm the replacement if asked),"The example's reference images are placed with no resolution error
+No warning about the images shows under the input",P3,R-025,The spec: example media are not resolution-checked.,new,

@@ -1,0 +1,575 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Import area,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Background Removal tool page open, no file added yet",Look at the import area,"Two stacked buttons are shown: 「Upload from device」 and 「Choose from Cloud」
+「Upload from device」 is the primary button",P1,R-001,PM-only: no Design frame yet (Design pending; Mini; due 2027-01-05).,new,
+TC-002,Import area,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Background Removal tool page open, no file added yet
+4. A JPG image on the computer","1. Click 「Upload from device」
+2. Pick the JPG image in the file picker","Step 1: the device file picker opens
+Step 2: the image goes into Background Removal the same way an upload does today",P1,R-002,PM-only: no Design frame yet.,new,
+TC-003,Import area,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Background Removal tool page open, no file added yet",Click 「Choose from Cloud」,"The 「Choose from Cloud」 popup opens
+It offers files from 「Uploads」 and 「Creations」",P1,"R-003, R-009",PM-only: no Design frame yet.,new,
+TC-004,Import area,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Background Removal tool page open, no file added yet
+4. A JPG image on the computer",Drag the JPG image from the computer and drop it on the import area,The image goes into Background Removal the same way an upload does,P2,R-004,PM-only: no Design frame yet.,new,
+TC-005,Import area,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Launcher open",Click the Background Removal tool card on the Launcher,"Today's Launcher file-select popup opens on the Launcher
+It shows two buttons: 「Upload from device」 and 「Choose from Cloud」
+It shows the Recent row",P1,"R-005, R-006",PM-only: no Design frame yet. Recent row content follows B11 and is not judged here.,new,
+TC-006,Import area,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Launcher file-select popup of Background Removal open (from its tool card)","1. Click 「Choose from Cloud」
+2. Select one image on 「Uploads」
+3. Click 「Use photo」","Step 1: the 「Choose from Cloud」 popup opens
+Step 3: Background Removal opens with the image, the same way an upload from the Launcher file-select popup does",P1,"R-005, R-043",PM-only: no Design frame yet. Entry point: Launcher file-select popup (pass 12).,new,
+TC-007,Import area,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Launcher file-select popup of Background Removal open (from its tool card)
+4. A JPG image on the computer","1. Click 「Upload from device」
+2. Pick the JPG image in the file picker","Step 1: the device file picker opens
+Step 2: Background Removal opens with the image, the same way an upload from the Launcher file-select popup does today",P2,"R-005, R-002",PM-only: no Design frame yet. Entry point: Launcher file-select popup (pass 12).,new,
+TC-008,Import area,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Background Removal tool page open",Resize the browser window to 1199 px wide,Today's small-screen mask is shown over the tool page,P2,R-007,PM-only: no Design frame yet. Q-2. The mask's text is not stated by this spec; it is the mask the site shows today.,new,
+TC-009,Import area,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Background Removal tool page open",Resize the browser window to 1201 px wide,"No small-screen mask is shown
+The import area with 「Upload from device」 and 「Choose from Cloud」 is shown",P2,"R-007, R-001",PM-only: no Design frame yet. Q-2.,new,
+TC-010,Import area,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Background Removal tool page open",Resize the browser window to exactly 1200 px wide,"Record whether the small-screen mask is shown
+Any outcome is recorded as a Fail (question) for PM until Q-2 is answered",P3,R-007,PM-only: no Design frame yet. Q-2: spec 「below 1200 px」 vs code-derived rule 「1200 px or less」.,new,
+TC-011,Import area,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out
+3. Background Removal SEO page open","1. Look at the import area
+2. Click 「Choose from Cloud」 if it is shown","Record whether 「Choose from Cloud」 is shown and what clicking it does
+Any outcome is recorded as a Fail (question) for PM until Q-3 is answered",P2,R-008,PM-only: no Design frame yet. Q-3.,new,
+TC-012,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A in a browser where the popup has never been opened (new Chrome profile)
+3. Background Removal tool page open",Click 「Choose from Cloud」,"The popup title is 「Choose from Cloud」
+「Uploads」 and 「Creations」 are on the left, 「Uploads」 first
+Search and sort are at the top with the file grid below
+「Uploads」 is the side open (Q-4 assumption)
+The file grid shows within 5 s, or within 10 s while a loading animation runs",P2,"R-009, R-010, R-011, R-066",PM-only: no Design frame yet. Q-4.,new,
+TC-013,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Background Removal tool page open","1. Click 「Choose from Cloud」
+2. Look at 「Uploads」
+3. Click 「Creations」","Steps 2–3: only image files are listed
+Steps 2–3: no media tabs are shown",P1,"R-012, R-060",PM-only: no Design frame yet. 10.4: Background Removal is Image only (no tabs).,new,
+TC-014,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Video Auto Reframe tool page open","1. Click 「Choose from Cloud」 (or open it from the tool's import menu)
+2. Look at 「Uploads」
+3. Click 「Creations」","Steps 2–3: only video files are listed
+Steps 2–3: no media tabs are shown",P1,"R-012, R-060",PM-only: no Design frame yet. 10.4: Video Auto Reframe is Video only (no tabs). Q-1.,new,
+TC-015,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Video Generator open","1. Open 「Choose from Cloud」 from the reference media import
+2. Click the 「Image」 tab
+3. Click the 「Video」 tab","Step 1: the tabs 「Image」 and 「Video」 are shown, 「Image」 first (Q-13 assumption)
+Step 2: only image files are listed
+Step 3: only video files are listed",P1,"R-012, R-060",PM-only: no Design frame yet. 10.4: AI Video Generator (reference media) has Image | Video tabs. Q-1. Q-13.,new,
+TC-016,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A in a browser where no sort was chosen before
+3. 「Choose from Cloud」 popup open from Background Removal on 「Uploads」",Open the sort list,"The list holds, in this order: 「Uploaded (New-Old)」, 「Uploaded (Old-New)」, 「Alphabetical (A-Z)」, 「Alphabetical (Z-A)」
+「Uploaded (New-Old)」 is the one selected",P2,R-013,PM-only: no Design frame yet.,new,
+TC-017,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Background Removal on 「Uploads」
+4. Upload dates and names of A's image uploads noted from the Uploads page","1. Choose 「Uploaded (New-Old)」
+2. Choose 「Uploaded (Old-New)」
+3. Choose 「Alphabetical (A-Z)」
+4. Choose 「Alphabetical (Z-A)」","Step 1: unpinned files run from the newest upload to the oldest
+Step 2: unpinned files run from the oldest upload to the newest
+Step 3: unpinned files run by name from A to Z
+Step 4: unpinned files run by name from Z to A",P2,R-015,PM-only: no Design frame yet.,new,
+TC-018,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A in a browser where no sort was chosen before
+3. 「Choose from Cloud」 popup open from Background Removal on 「Creations」",Open the sort list,"The list holds, in this order: 「Created (New-Old)」, 「Created (Old-New)」, 「Alphabetical (A-Z)」, 「Alphabetical (Z-A)」
+「Created (New-Old)」 is the one selected",P2,R-014,PM-only: no Design frame yet.,new,
+TC-019,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Background Removal on 「Creations」
+4. Creation dates and names of A's image creations noted from the Creations page","1. Choose 「Created (New-Old)」
+2. Choose 「Created (Old-New)」
+3. Choose 「Alphabetical (A-Z)」
+4. Choose 「Alphabetical (Z-A)」","Step 1: unpinned files run from the newest creation to the oldest
+Step 2: unpinned files run from the oldest creation to the newest
+Step 3: unpinned files run by name from A to Z
+Step 4: unpinned files run by name from Z to A",P2,R-015,PM-only: no Design frame yet.,new,
+TC-020,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A (at least two pinned image files on each side)
+3. 「Choose from Cloud」 popup open from Background Removal","1. On 「Uploads」, choose each sort option in turn
+2. Click 「Creations」
+3. Choose each sort option in turn","Steps 1–3: under every sort option the pinned files come first, ahead of the sorted files",P2,R-016,PM-only: no Design frame yet. Pins follow B05 / B04.,new,
+TC-021,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A (several Creations tags)
+3. Creations page tag row noted
+4. 「Choose from Cloud」 popup open from Background Removal",Click 「Creations」,"The tag row shows 「All」, then the tags in the row, then 「More」
+The tags are the same as on the Creations page",P2,"R-017, R-018",PM-only: no Design frame yet. Tag row as B04 4.5.,new,
+TC-022,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Background Removal on 「Creations」","1. Add a tag to the row the way the Creations page adds one (B04 4.5)
+2. Close the popup
+3. Open the Creations page","Step 1: the tag shows in the popup's tag row
+Step 3: the same tag shows in the Creations page's tag row",P2,R-018,PM-only: no Design frame yet.,new,
+TC-023,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Background Removal on 「Creations」","1. Click the × of one tag in the row
+2. Close the popup
+3. Open the Creations page","Step 1: every tag in the row has an ×
+Step 1: the tag leaves the popup's tag row
+Step 3: the tag is no longer in the Creations page's tag row",P2,"R-019, R-021",PM-only: no Design frame yet.,new,
+TC-024,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A with more Creations tags than fit on one row of the popup
+3. 「Choose from Cloud」 popup open from Background Removal",Click 「Creations」,"The tags that don't fit wrap onto the next row (two or more rows)
+No tag is moved into 「More」
+Every tag has an ×",P3,"R-020, R-021",PM-only: no Design frame yet.,new,
+TC-025,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Background Removal","1. Hover over a thumbnail on 「Uploads」
+2. Click 「Creations」
+3. Hover over a thumbnail","Steps 1 and 3: no More and no pin appear on the thumbnail
+The popup offers no way to pin, download or delete a file",P2,R-022,PM-only: no Design frame yet.,new,
+TC-026,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Video Generator open","1. Open 「Choose from Cloud」 from the reference media import
+2. Click 「Creations」
+3. Click the 「Video」 tab
+4. Close the popup
+5. Reload the page
+6. Open 「Choose from Cloud」 again","Step 6: the popup opens on 「Creations」 with the 「Video」 tab",P2,R-023,PM-only: no Design frame yet.,new,
+TC-027,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Background Removal tool page open","1. Click 「Choose from Cloud」
+2. Choose 「Alphabetical (Z-A)」 on 「Uploads」
+3. Close the popup
+4. Reload the page
+5. Click 「Choose from Cloud」","Step 5: the sort shows 「Alphabetical (Z-A)」",P2,R-024,PM-only: no Design frame yet.,new,
+TC-028,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-026 and TC-027 done in Chrome
+3. Signed in as account A in a second browser (Microsoft Edge) where the popup has never been opened
+4. Background Removal tool page open in that browser",Click 「Choose from Cloud」,"The popup does not open on the side, tab or sort chosen in Chrome
+The sort shows the default 「Uploaded (New-Old)」",P3,"R-023, R-024",PM-only: no Design frame yet. Memory is per browser. Q-4 for the side shown.,new,
+TC-029,Choose from Cloud popup: layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. TC-026 done (Creations / Video remembered)
+4. Background Removal tool page open","1. Click 「Choose from Cloud」
+2. Note the side, the media shown and the sort","The popup opens on 「Creations」 (Q-5 assumption: memory shared by every tool)
+Only image files are listed (the remembered Video tab is ignored in an image-only tool)
+Record what is shown
+A difference from these assumptions is recorded as a Fail (question) for PM",P3,"R-023, R-012",PM-only: no Design frame yet. Q-5.,new,
+TC-030,Choose from Cloud popup: storage,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Launcher sidebar storage read (used / total)
+4. 「Choose from Cloud」 popup open from Background Removal",Look at the bottom of the left side,"Below 「Uploads」 and 「Creations」 the popup shows 「Storage」, the used / total amounts and a progress bar
+The amounts match the Launcher sidebar",P2,R-025,PM-only: no Design frame yet.,new,
+TC-031,Choose from Cloud popup: storage,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Background Removal","1. Hover over the storage block
+2. Click the storage block","Steps 1–2: nothing happens (no tooltip, no page, no dialog)
+The popup shows no upgrade card",P2,R-027,PM-only: no Design frame yet.,new,
+TC-032,Choose from Cloud popup: storage,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account C (storage over capacity)
+3. 「Choose from Cloud」 popup open from Background Removal",Look at the storage block,"The progress bar is in the error color
+Record the color and the used / total amounts shown",P2,R-026,PM-only: no Design frame yet. Q-14.,new,
+TC-033,Choose from Cloud popup: storage,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account B (no Uploads, storage with room)
+3. 「Choose from Cloud」 popup open from Background Removal on 「Uploads」
+4. Storage block's used amount noted
+5. A JPG image on the computer","1. Click 「Upload」 in the empty state
+2. Pick the JPG image in the file picker
+3. Wait for the upload to finish","Step 1: the device file picker opens
+Step 3: the storage block's used amount grows by the new file
+Step 3: the new image shows in the Uploads grid (Q-10 assumption)",P2,"R-028, R-035",PM-only: no Design frame yet. Q-10. Order: run after TC-038 – TC-042 (it leaves a file in account B's Uploads).,new,
+TC-034,Choose from Cloud popup: storage,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account C (storage full, no image Uploads)
+3. 「Choose from Cloud」 popup open from Background Removal on 「Uploads」
+4. A JPG image on the computer","1. Click 「Upload」 in the empty state
+2. Pick the JPG image if the file picker opens","Today's storage-full dialog for C's plan appears
+No file is added to Uploads (Q-10 assumption)
+Record at which step the dialog appears",P2,R-029,PM-only: no Design frame yet. Q-10. The dialog's text is today's (not stated by this spec).,new,
+TC-035,Choose from Cloud popup: search and empty states,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Background Removal","1. Look at the search field on 「Uploads」
+2. Click 「Creations」","Step 1: the placeholder reads 「Search uploads」
+Step 2: the placeholder reads 「Search creations」",P3,R-030,PM-only: no Design frame yet.,new,
+TC-036,Choose from Cloud popup: search and empty states,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Background Removal on 「Uploads」
+4. The name of one image upload noted","1. Type part of the noted name in the search field
+2. Click 「Creations」","Step 1: only uploads whose name matches are listed
+Step 2: the Creations side is not filtered by the Uploads search",P2,R-031,PM-only: no Design frame yet. Record whether the search text stays in the field after switching sides (spec silent).,new,
+TC-037,Choose from Cloud popup: search and empty states,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Background Removal on 「Uploads」",Type zzqxnomatch in the search field,"「No results found.」 is shown with the hint 「Please try a different search.」
+The search text zzqxnomatch is not repeated in the message",P2,R-032,PM-only: no Design frame yet.,new,
+TC-038,Choose from Cloud popup: search and empty states,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account B (no Uploads, no Creations)
+3. Background Removal tool page open",Click 「Choose from Cloud」,"「Uploads」 shows 「You don't have any image uploads yet」
+An 「Upload」 button is shown",P2,"R-033, R-035",PM-only: no Design frame yet.,new,
+TC-039,Choose from Cloud popup: search and empty states,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account B (no Uploads, no Creations)
+3. Video Auto Reframe tool page open",Open 「Choose from Cloud」,"「Uploads」 shows 「You don't have any video uploads yet」
+An 「Upload」 button is shown",P2,"R-034, R-035",PM-only: no Design frame yet.,new,
+TC-040,Choose from Cloud popup: search and empty states,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account B (no Uploads, no Creations)
+3. 「Choose from Cloud」 popup open from Background Removal",Click 「Creations」,"「You don't have any image creations yet」 is shown
+An 「Explore」 button is shown",P2,R-036,PM-only: no Design frame yet.,new,
+TC-041,Choose from Cloud popup: search and empty states,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account B (no Uploads, no Creations)
+3. 「Choose from Cloud」 popup open from Video Auto Reframe",Click 「Creations」,"「You don't have any video creations yet」 is shown (Q-9 assumption)
+An 「Explore」 button is shown
+Record the exact text",P3,R-036,PM-only: no Design frame yet. Q-9: the spec gives only the image text.,new,
+TC-042,Choose from Cloud popup: search and empty states,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account B (no Uploads, no Creations)
+3. 「Choose from Cloud」 popup open from Background Removal on 「Creations」",Click 「Explore」,"The Launcher opens in a new tab
+The tool page with the popup stays in the first tab",P2,R-037,PM-only: no Design frame yet.,new,
+TC-043,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Background Removal","1. Look at the popup's buttons with nothing selected
+2. Click one image","Step 1: 「Cancel」 and 「Use photo」 are shown
+Step 1: 「Use photo」 is disabled
+Step 2: 「Use photo」 is enabled",P1,"R-038, R-039",PM-only: no Design frame yet. Background Removal is taken as a single-select tool (Q-7).,new,
+TC-044,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Background Removal, one image selected","1. Click 「Cancel」
+2. Open the popup again
+3. Press Esc
+4. Open the popup again
+5. Click outside the popup","Step 1: the popup closes and no file goes into the tool (Q-6 assumption)
+Steps 3 and 5: record whether the popup closes and whether an X is drawn",P2,R-038,PM-only: no Design frame yet. Q-6.,new,
+TC-045,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Video Auto Reframe","1. Look at the popup's buttons with nothing selected
+2. Click one video","Step 1: 「Cancel」 and 「Use video」 are shown
+Step 1: 「Use video」 is disabled
+Step 2: 「Use video」 is enabled",P1,"R-038, R-039",PM-only: no Design frame yet.,new,
+TC-046,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. A copy of one of A's image uploads on the computer
+4. Background Removal tool page open","1. Click 「Choose from Cloud」
+2. Select that image on 「Uploads」
+3. Click 「Use photo」
+4. In a second tab of Background Removal, upload the same image with 「Upload from device」","Step 3: the popup closes and Background Removal shows the image
+Steps 3–4: both tabs show the same next step for the image (the tool treats it exactly as an upload)",P1,R-043,PM-only: no Design frame yet.,new,
+TC-047,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Background Removal tool page open","1. Click 「Choose from Cloud」
+2. Click 「Creations」
+3. Select one image creation (not watermarked)
+4. Click 「Use photo」","The popup closes
+Background Removal shows the creation the same way it shows an uploaded image",P1,R-043,PM-only: no Design frame yet.,new,
+TC-048,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. An image in A's Uploads that breaks one of Background Removal's limits (QA picks the limit and notes the error an upload of that file gets today)
+4. 「Choose from Cloud」 popup open from Background Removal","1. Find the image in the grid
+2. Select it
+3. Click 「Use photo」","Step 1: the image is shown and not disabled
+Step 2: it can be selected
+Step 3: Background Removal shows its existing error for that file, the same one the upload got",P2,R-044,PM-only: no Design frame yet. Needs a fixture file over a limit of the tool.,new,
+TC-049,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. A large video on the computer","1. In tab 1, start uploading the large video on the Launcher Uploads page
+2. While it uploads, in tab 2 open 「Choose from Cloud」 from Video Auto Reframe
+3. Look at 「Uploads」","Step 3: the video still uploading is not shown in the popup",P3,R-046,PM-only: no Design frame yet. Record whether it appears after the upload finishes and the popup is reopened.,new,
+TC-050,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. The build also has B11's Recent row (Q-12)
+4. An image that is not first in Recent noted
+5. Background Removal tool page open","1. Click 「Choose from Cloud」
+2. Select the noted image
+3. Click 「Use photo」
+4. Open the Background Removal tool page again","Step 4: the noted image shows first in the Recent row (its last-used time was updated, Q-12 assumption)",P2,R-045,PM-only: no Design frame yet. Q-12. Hidden clause: last-used time seen only through B11 Recent.,new,
+TC-051,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A","1. In tab 1, start an image generation in AI Image Generator
+2. While it generates, in tab 2 open 「Choose from Cloud」 from Background Removal
+3. Click 「Creations」","Step 3: the creation still being generated is not shown",P3,R-047,PM-only: no Design frame yet. Uses credits for one generation.,new,
+TC-052,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account D (a watermarked image creation that needs an upgrade)
+3. 「Choose from Cloud」 popup open from Background Removal on 「Creations」",Click the creation that needs an upgrade,"It is selected like any other file
+「Use photo」 becomes enabled",P1,R-048,PM-only: no Design frame yet. Which creations need an upgrade: B04 definition.,new,
+TC-053,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account D
+3. 「Choose from Cloud」 popup open from Background Removal on 「Creations」, the creation that needs an upgrade selected",Click 「Use photo」,"The 「Upgrade to use this creation」 window opens (the same window as B04 / B07)
+The creation does not go into Background Removal",P1,R-049,PM-only: no Design frame yet. The window's body and buttons follow B04.,new,
+TC-054,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account D (also has images that need no upgrade)
+3. TC-053 done, the 「Upgrade to use this creation」 window open","1. Close the window
+2. Open Agent's + menu and click 「Choose from Cloud」
+3. Select one image that needs no upgrade and the creation that needs an upgrade
+4. Click 「Use photos」","Step 1: the popup is back with the creation still selected (Q-11 assumption)
+Step 4: the 「Upgrade to use this creation」 window opens and no file goes into Agent (Q-11 assumption)
+Record what happens at each step",P2,R-049,PM-only: no Design frame yet. Q-11.,new,
+TC-055,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Agent open with no attachment
+4. 「Choose from Cloud」 popup open from Agent's + menu on the 「Image」 tab","1. Click image 1
+2. Click image 2
+3. Click image 3
+4. Click image 2 again","Steps 1–3: the images show the numbers 1, 2 and 3 in the order clicked
+Step 4: record the numbers shown after the deselect (Q-7)",P1,R-040,PM-only: no Design frame yet. Q-7.,new,
+TC-056,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A with more images than Agent's attachment limit
+3. Agent open with one attachment already added
+4. 「Choose from Cloud」 popup open from Agent's + menu","1. Select images until the selection reaches Agent's remaining slots
+2. Click one more image","Step 1: files can be selected up to the remaining slots (the limit minus the attachment already added)
+Step 2: the extra image is not selected
+Step 2: record what the popup shows (Q-7)",P2,"R-041, R-057",PM-only: no Design frame yet. Q-7: Agent's attachment limit is not stated; QA reads it from the build.,new,
+TC-057,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Agent's + menu on the 「Image」 tab","1. Select one image
+2. Select a second image","Step 1: the button reads 「Use photo」, with no number
+Step 2: the button reads 「Use photos」, with no number",P2,R-042,PM-only: no Design frame yet. Q-8 (images only in Agent).,new,
+TC-058,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Agent's + menu on the 「Video」 tab","1. Select one video
+2. Select a second video","Step 1: the button reads 「Use video」, with no number
+Step 2: the button reads 「Use videos」, with no number",P2,R-042,PM-only: no Design frame yet. Q-8 (videos only in Agent).,new,
+TC-059,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Agent's + menu on the 「Image」 tab","1. Select one image
+2. Click the 「Video」 tab
+3. Select one video","Step 3: the button reads 「Use files」, with no number
+Record the label after step 1 (Q-8)",P2,R-042,PM-only: no Design frame yet. Q-8. Record also whether the image stays selected when the tab changes.,new,
+TC-060,Choose from Cloud popup: selecting and using files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. 「Choose from Cloud」 popup open from Agent's + menu, two images selected",Click 「Use photos」,"The popup closes
+Both images are attached in Agent's chat box the same way two uploaded images are",P1,R-043,PM-only: no Design frame yet.,new,
+TC-061,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Product Video open on its first screen","1. Look at each upload box
+2. Click 「Choose from Cloud」 in the first box","Step 1: every box shows both 「Upload from device」 and 「Choose from Cloud」
+Step 2: the popup shows only that box's media type (image only, no tabs)",P1,"R-050, R-051, R-060",PM-only: no Design frame yet. 10.4: Product Video is Image only.,new,
+TC-062,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Try On open on its first screen","1. Look at each upload box
+2. Click 「Choose from Cloud」 in each box in turn","Step 1: every box shows both 「Upload from device」 and 「Choose from Cloud」
+Step 2: each box's popup shows only that box's media type (image only, no tabs)",P1,"R-050, R-051, R-060",PM-only: no Design frame yet. 10.4: AI Try On is Image only.,new,
+TC-063,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Virtual Model open on its first screen","1. Look at each upload box
+2. Click 「Choose from Cloud」 in each box in turn","Step 1: every box shows both 「Upload from device」 and 「Choose from Cloud」
+Step 2: each box's popup shows only that box's media type (image only, no tabs)",P1,"R-050, R-051, R-060",PM-only: no Design frame yet. 10.4: AI Virtual Model is Image only.,new,
+TC-064,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Image Generator open, no reference image","1. Click the Reference image entry
+2. Click 「Choose from Cloud」","Step 1: a menu opens with 「Upload from device」 (「From your computer」) and 「Choose from Cloud」 (「Your uploads and creations」)
+Step 2: the 「Choose from Cloud」 popup opens with image files only and no media tabs",P1,"R-052, R-053, R-063, R-060",PM-only: no Design frame yet. Q-15.,new,
+TC-065,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Image to Video open","1. Click the start frame's add area
+2. Click 「Choose from Cloud」
+3. Select an image and click 「Use photo」
+4. Click the end frame's add area
+5. Click 「Choose from Cloud」","Steps 1 and 4: a menu opens with 「Upload from device」 (「From your computer」) and 「Choose from Cloud」 (「Your uploads and creations」)
+Steps 2 and 5: the popup shows image files only, with no media tabs
+Step 3: the image becomes the start frame",P2,"R-052, R-053, R-060",PM-only: no Design frame yet. 10.4: Image to Video (start / end frame) is Image only.,new,
+TC-066,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Video Edit by Chat open with a source video","1. Click the + tile of the chat box
+2. Click 「Choose from Cloud」","Step 1: a menu opens with 「Upload from device」 (「From your computer」) and 「Choose from Cloud」 (「Your uploads and creations」)
+Step 2: the 「Choose from Cloud」 popup opens",P2,"R-052, R-053",PM-only: no Design frame yet. Chat boxes are named by 10.3 as a dropdown example.,new,
+TC-067,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Image Generator open, no reference image
+4. A JPG image on the computer","1. Click the Reference image entry
+2. Click 「Upload from device」
+3. Pick the JPG image","Step 2: the device file picker opens
+Step 3: the image becomes the reference image the same way an upload does today",P1,R-053,PM-only: no Design frame yet.,new,
+TC-068,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Agent open","1. Click + in the chat box
+2. Click 「Choose from Cloud」","Step 1: the menu holds 「Choose from Cloud」
+Step 2: the popup shows only the tabs 「Image」 and 「Video」, 「Image」 first",P1,"R-054, R-056, R-060",PM-only: no Design frame yet. 10.4: Agent has Image | Video tabs.,new,
+TC-069,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Design Studio open","1. Click + in the chat box
+2. Click 「Choose from Cloud」","Step 1: the menu holds 「Choose from Cloud」
+Step 2: the popup shows image files only, with no media tabs",P1,"R-055, R-060",PM-only: no Design frame yet. 10.4: AI Design Studio is Image only.,new,
+TC-070,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Background Removal open with an image added (or another tool whose toolbar above the canvas has the Replace icon; record the tool)",Click the Replace icon (the first icon in the toolbar above the canvas),"The small menu opens with 「Upload from device」 (「From your computer」) and 「Choose from Cloud」 (「Your uploads and creations」)
+The file picker does not open right away",P1,R-058,PM-only: no Design frame yet. The spec names no tool for the Replace icon.,new,
+TC-071,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. The tool of TC-070 open with an image added","1. Click the Replace icon
+2. Click 「Choose from Cloud」
+3. Select a different image
+4. Click 「Use photo」","The new image replaces the current one
+The tool follows its existing replace rules (what it keeps or resets is the same as a replace by upload today)",P1,R-059,PM-only: no Design frame yet.,new,
+TC-072,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. The tool of TC-070 open with an image added
+4. A JPG image on the computer","1. Click the Replace icon
+2. Click 「Upload from device」
+3. Pick the JPG image","Step 2: the device file picker opens
+Step 3: the new image replaces the current one under the tool's existing replace rules",P2,"R-059, R-053",PM-only: no Design frame yet.,new,
+TC-073,Tools with little space,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. A project open in the Photo Editor with a background image and a Photo PiP","1. Select the background image
+2. Click Replace
+3. Close the menu
+4. Select the Photo PiP
+5. Click Replace","Steps 2 and 5: the dropdown menu opens with 「Upload from device」 and 「Choose from Cloud」",P2,R-065,PM-only: no Design frame yet.,new,
+TC-074,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. A project open in the Photo Editor",Add a file through the editor's own Uploads and Creations panels,"The editor uses its Uploads and Creations panels inside the editor
+The 「Choose from Cloud」 popup does not open",P2,R-064,PM-only: no Design frame yet.,new,
+TC-075,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Product Background open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-076,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Product Shadow open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-077,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Product Beautifier open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-078,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Ghost Mannequin open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-079,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Flat Lay open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-080,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Product Fixer open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-081,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Ironing open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-082,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Shot List open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-083,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Product Post open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-084,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Marketing Advisor open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-085,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Batch Editor open (it opens in a new tab)","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen. Q-7: record whether it is multi-select.,new,
+TC-086,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Replace open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-087,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Extender open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-088,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Removal open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-089,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Image Enhancer open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-090,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Image Upscaler open from its tool page","1. Open 「Choose from Cloud」 from the tool's import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Image only. Q-1: record the import UI seen.,new,
+TC-091,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Video Edit by Chat open with a source video","1. Open 「Choose from Cloud」 from the reference image import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only image files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Video Edit by Chat (reference image) is Image only. Q-1.,new,
+TC-092,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Video Edit by Chat tool page open, no source video","1. Open 「Choose from Cloud」 from the source video import
+2. Click 「Creations」","「Choose from Cloud」 is offered and opens the popup
+Only video files are listed on both sides
+No media tabs are shown",P2,R-060,PM-only: no Design frame yet. 10.4: Video Edit by Chat (source video) is Video only. Q-1.,new,
+TC-093,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Marketing Video open on Showcase Video","1. Open 「Choose from Cloud」 from the tool's import
+2. Click the 「Image」 tab
+3. Click the 「Video」 tab","Step 1: the tabs 「Image」 and 「Video」 are shown, 「Image」 first (Q-13 assumption)
+Step 2: only image files are listed
+Step 3: only video files are listed",P2,R-060,PM-only: no Design frame yet. 10.4: Image | Video tabs. Q-1. Q-13.,new,
+TC-094,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Marketing Video open on Promotion Video","1. Open 「Choose from Cloud」 from the tool's import
+2. Click the 「Image」 tab
+3. Click the 「Video」 tab","Step 1: the tabs 「Image」 and 「Video」 are shown, 「Image」 first (Q-13 assumption)
+Step 2: only image files are listed
+Step 3: only video files are listed",P2,R-060,PM-only: no Design frame yet. 10.4: Image | Video tabs. Q-1. Q-13.,new,
+TC-095,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Video Edit by Chat open with a source video","1. Click the Replace video import
+2. Click 「Choose from Cloud」","Step 1: the dropdown menu opens with 「Upload from device」 and 「Choose from Cloud」
+Step 2: the popup shows video files only, with no media tabs",P2,"R-061, R-060",PM-only: no Design frame yet.,new,
+TC-096,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Marketplace Design SEO page open","1. Click 「Upload your photo」
+2. Click 「Choose from Cloud」","Step 1: the dropdown menu opens with 「Upload from device」 and 「Choose from Cloud」
+Step 2: the popup shows image files only, with no media tabs",P2,"R-062, R-060",PM-only: no Design frame yet.,new,
+TC-097,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. AI Image Generator open",Open the tool's Reference image popup (where the tool has one; record how it opens),"The Reference image popup shows both buttons, 「Upload from device」 and 「Choose from Cloud」
+Record how this popup relates to the dropdown menu of TC-064 (Q-15)",P2,R-063,PM-only: no Design frame yet. Q-15.,new,
+TC-098,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. Launcher open","1. Click the Marketplace Design tool card
+2. In the Launcher file-select popup, click 「Upload your photo」
+3. Click 「Choose from Cloud」","Step 2: the dropdown menu opens with 「Upload from device」 and 「Choose from Cloud」
+Step 3: the popup shows image files only, with no media tabs",P2,"R-062, R-060",PM-only: no Design frame yet. Entry point: Launcher file-select popup.,new,
+TC-099,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. A project open in the Video Editor",Add a file through the editor's own Uploads and Creations panels,"The editor uses its Uploads and Creations panels inside the editor
+The 「Choose from Cloud」 popup does not open",P2,R-064,PM-only: no Design frame yet.,new,
+TC-100,Tool list,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in as account A
+3. A design open in the Marketplace Design editor",Add a file through the editor's own Uploads and Creations panels,"The editor uses its Uploads and Creations panels inside the editor
+The 「Choose from Cloud」 popup does not open",P2,R-064,PM-only: no Design frame yet.,new,

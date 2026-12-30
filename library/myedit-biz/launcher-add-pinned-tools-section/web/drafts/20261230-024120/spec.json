@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/launcher-add-pinned-tools-section",
+  "platform": "web",
+  "title": "Launcher: Add Pinned Tools Section",
+  "draft": "20261230-024120",
+  "created_at": "2026-12-29T18:41:20.574Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-launcher-add-pinned-tools-section-20261230-8791b17.md",
+      "sha256": "0c9ab5c98025b27c525fa3beb64816f3a817d54bebd53feca315c59644bf0e09",
+      "bytes": 7340
+    }
+  ],
+  "spec_set_sha256": "e50664dd4c03c8dc8a249cfbba24bb8123142f25df247fade07826a085235313"
+}

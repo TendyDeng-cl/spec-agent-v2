@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/launcher-creations-ui-revamp",
+  "platform": "web",
+  "title": "Launcher: 'Creations' UI Revamp",
+  "draft": "20261230-063830",
+  "created_at": "2026-12-29T22:38:30.168Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-launcher-creations-ui-revamp-20261230-d697616.md",
+      "sha256": "5721fce3f8aa175c0e7c47ceb70746b3f66887116d6a81655492123189f1f92a",
+      "bytes": 20797
+    }
+  ],
+  "spec_set_sha256": "2dc71b7ed6896b8279b40cb579896ed3099e50ca4af2ddabb07cfbb07f455655"
+}

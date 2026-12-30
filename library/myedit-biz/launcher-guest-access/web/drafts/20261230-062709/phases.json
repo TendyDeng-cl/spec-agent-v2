@@ -1,0 +1,26 @@
+{
+  "draft": "20261230-062709",
+  "note": "Every row waits for a build with this feature on https://business-demo.myedit.online, confirmed by QA (requirements.md, REQ-001). Phases are planned when that build arrives.",
+  "current": [],
+  "needs": {
+    "TC-013": ["phone-emulation"],
+    "TC-030": ["low-credit-account"],
+    "TC-031": ["low-credit-account"],
+    "TC-042": ["biz-pro-account"],
+    "TC-064": ["biz-pro-account"],
+    "TC-052": ["new-email-address"],
+    "TC-053": ["google-test-account"],
+    "TC-054": ["facebook-test-account"],
+    "TC-055": ["apple-test-account"],
+    "TC-058": ["session-expiry-trigger"]
+  },
+  "unavailable": {
+    "low-credit-account": "No MyEdit Biz test account with too few credits for one Agent send is set up for this feature yet.",
+    "new-email-address": "An Email sign-up needs an address never used for a CyberLink account, with its mailbox open to QA.",
+    "google-test-account": "No Google account cleared for testing is set up for this feature.",
+    "facebook-test-account": "No Facebook account cleared for testing is set up for this feature.",
+    "apple-test-account": "No Apple account cleared for testing is set up for this feature.",
+    "session-expiry-trigger": "No known way to make a session expire on demand (Q-5)."
+  },
+  "phases": []
+}

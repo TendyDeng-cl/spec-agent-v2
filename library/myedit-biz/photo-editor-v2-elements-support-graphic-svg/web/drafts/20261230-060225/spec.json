@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/photo-editor-v2-elements-support-graphic-svg",
+  "platform": "web",
+  "title": "Photo Editor V2: Elements support Graphic (SVG)",
+  "draft": "20261230-060225",
+  "created_at": "2026-12-29T22:02:25.719Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-photo-editor-v2-elements-support-graphic-svg-20261230-610189d.md",
+      "sha256": "a84b271c1015e5fbca5b234cbd179423c3cbcaabe1c8ae7012f7bdacb99116fe",
+      "bytes": 6616
+    }
+  ],
+  "spec_set_sha256": "f2b9687d724ec9dd3220029167b4acadaedd079222f93c028a74c1c6ecbaab30"
+}

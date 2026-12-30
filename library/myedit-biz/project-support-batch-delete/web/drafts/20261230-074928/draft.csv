@@ -1,0 +1,326 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Launcher › Cloud › Projects open on the Image tab with at least 3 projects
+3. No checkbox checked (not in select mode)",Hover over one project card,"That card shows a checkbox at its top left
+No bottom bar is shown",P2,R-001,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-002,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Launcher › Cloud › Projects open on the Image tab with at least 3 projects
+3. No checkbox checked (not in select mode)","1. Hover over a project card
+2. Check its checkbox","Step 2: select mode starts and every card on the tab shows its checkbox
+Step 2: the bottom bar appears",P1,"R-002, R-003, R-004",PM-only: no Design frame read (Figma not read in this run).,new,
+TC-003,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects page on the Image tab with at least 3 projects
+3. Select mode with one project checked",Look at the bottom bar,"It shows 「1 Selected」, 「Select All」, 「Delete」 and 「×」
+There is no Download on the bar
+「Delete」 is enabled",P1,"R-004, R-005, R-006",PM-only: no Design frame read (Figma not read in this run).,new,
+TC-004,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects page on the Image tab with at least 3 projects
+3. Select mode with one project checked","1. Check two more projects
+2. Uncheck one of them","Step 1: the bar shows 「3 Selected」
+Step 2: the bar shows 「2 Selected」",P2,R-007,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-005,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects page on the Image tab with at least 3 projects
+3. Select mode with one project checked",Uncheck the checked project,"The page stays in select mode: every card still shows its checkbox and the bottom bar stays
+The bar shows 「0 Selected」
+「Delete」 is disabled",P2,"R-016, R-006",PM-only: no Design frame read (Figma not read in this run).,new,
+TC-006,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects page on the Image tab with at least 3 projects
+3. Select mode with 「0 Selected」 (one project checked and unchecked again)",Check one project,"The bar shows 「1 Selected」
+「Delete」 becomes enabled",P2,"R-006, R-007",PM-only: no Design frame read (Figma not read in this run).,new,
+TC-007,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects page on the Image tab with at least 3 projects
+3. Select mode with two projects checked","1. Press Esc
+2. Click an empty part of the page (not a card, the tabs or the bar)","Steps 1–2: the page stays in select mode with the bottom bar shown",P3,R-015,"PM-only: no Design frame read (Figma not read in this run).
+Record the bar's count after each step.",new,
+TC-008,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects page on the Image tab with at least 3 projects
+3. Select mode with two projects checked",Click 「×」 on the bottom bar,"The page leaves select mode: the bottom bar disappears
+Cards show their checkbox only when hovered",P1,"R-015, R-001",PM-only: no Design frame read (Figma not read in this run).,new,
+TC-034,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects page on the Image tab with at least 3 projects
+3. Select mode with 「0 Selected」 (one project checked and unchecked again)",Click 「×」 on the bottom bar,The page leaves select mode: the bottom bar disappears,P3,R-015,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-009,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects page on the Image tab with at least 3 projects
+3. Select mode with one project checked","1. Click the body of an unchecked card (not its checkbox)
+2. Open the More menu of a card","Step 1: record whether the card becomes checked or the project opens
+Step 2: record whether the More menu opens and what it lists
+Any outcome is recorded as a Fail (question) for PM (Q-3)",P3,R-026,"PM-only: no Design frame read (Figma not read in this run).
+Q-3.",new,
+TC-010,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects page on the Video tab with at least 3 projects
+3. No checkbox checked","1. Hover over a project card
+2. Check its checkbox","Step 1: the card shows a checkbox at its top left
+Step 2: every card on the Video tab shows its checkbox
+Step 2: the bottom bar shows 「1 Selected」, 「Select All」, 「Delete」 and 「×」",P2,"R-003, R-001, R-002, R-004",PM-only: no Design frame read (Figma not read in this run).,new,
+TC-011,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects page on the Advisor tab with at least 3 projects
+3. No checkbox checked","1. Hover over a project card
+2. Check its checkbox","Step 1: the card shows a checkbox at its top left
+Step 2: every card on the Advisor tab shows its checkbox
+Step 2: the bottom bar shows 「1 Selected」, 「Select All」, 「Delete」 and 「×」",P2,"R-003, R-001, R-002, R-004",PM-only: no Design frame read (Figma not read in this run).,new,
+TC-012,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects page on the Marketing Video tab with at least 3 completed projects (none generating)
+3. No checkbox checked","1. Hover over a project card
+2. Check its checkbox","Step 1: the card shows a checkbox at its top left
+Step 2: every card on the Marketing Video tab shows its checkbox
+Step 2: the bottom bar shows 「1 Selected」, 「Select All」, 「Delete」 and 「×」",P2,"R-003, R-001, R-002, R-004",PM-only: no Design frame read (Figma not read in this run).,new,
+TC-013,Scope,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects in both the Image and the Video tab
+3. Image tab in select mode with two projects checked","1. Click the Video tab
+2. Click the Image tab","Step 1: no project on the Video tab is checked
+Step 2: no project on the Image tab is checked (the selection was cleared)",P2,R-008,"PM-only: no Design frame read (Figma not read in this run).
+Record whether either tab shows the bottom bar after each switch.",new,
+TC-014,Scope,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects page on the Image tab with at least 3 projects
+3. Select mode with two projects checked",Choose another option in the page's sort menu,"Record whether the two projects stay checked and whether the page stays in select mode
+Any outcome is recorded as a Fail (question) for PM (Q-4)",P3,R-008,"PM-only: no Design frame read (Figma not read in this run).
+Q-4.",new,
+TC-015,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Image tab with more projects than the first load shows (more cards load on scroll)
+3. Total N counted beforehand by scrolling to the end
+4. Page reloaded, so only the first load is shown
+5. Select mode with one project checked","1. Click 「Select All」
+2. Scroll to the end of the tab","Step 1: while the rest of the tab loads, the bar shows 「Selecting... {count} items」
+Step 1: when done, the bar shows 「N Selected」 with N = every project of the tab
+Step 2: every card, including those loaded by the scroll, is checked",P1,"R-009, R-011","PM-only: no Design frame read (Figma not read in this run).
+Evidence: screen recording of step 1 (「Selecting...」 may show only briefly).",new,
+TC-016,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Image tab with more projects than the first load shows (more cards load on scroll)
+3. Page reloaded, so only the first load is shown
+4. Select mode with one project checked","1. Click 「Select All」
+2. While the bar shows 「Selecting... {count} items」, look at 「Delete」","Record whether 「Delete」 is enabled during 「Selecting...」 (do not confirm a delete)
+Any outcome is recorded as a Fail (question) for PM (Q-9)",P3,R-011,"PM-only: no Design frame read (Figma not read in this run).
+Q-9. Evidence: screen recording.",new,
+TC-017,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900 on Windows, signed in
+2. Image tab with more projects than the first load shows, total N counted beforehand
+3. Page reloaded, so only the first load is shown
+4. Select mode with one project checked
+5. Focus on the page (an empty area clicked), not on an input",Press Ctrl+A,"While the rest of the tab loads, the bar shows 「Selecting... {count} items」
+When done, the bar shows 「N Selected」
+Scrolled to the end, every card is checked",P1,"R-010, R-011",PM-only: no Design frame read (Figma not read in this run).,new,
+TC-018,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900 on Windows, signed in
+2. Every project of the Image tab selected with Ctrl+A (as at the end of TC-017)
+3. Focus on the page, not on an input",Press Ctrl+A again,"The selection is cleared: no card is checked",P2,R-012,"PM-only: no Design frame read (Figma not read in this run).
+Record the bar's text and whether the page stays in select mode.",new,
+TC-019,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900 on Windows, signed in
+2. Projects page on the Image tab with at least 3 projects
+3. Not in select mode (no checkbox checked)
+4. Focus on the page, not on an input",Press Ctrl+A,"Record whether select mode starts and how many projects are selected
+Any outcome is recorded as a Fail (question) for PM (Q-1)",P3,R-010,"PM-only: no Design frame read (Figma not read in this run).
+Q-1.",new,
+TC-020,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Every project of the Image tab selected with 「Select All」 (the bar shows 「N Selected」)",Click 「Select All」 again,"Every project stays selected and the bar still shows 「N Selected」 (assumption, Q-12)
+Any other outcome is recorded as a Fail (question) for PM (Q-12)",P3,R-009,"PM-only: no Design frame read (Figma not read in this run).
+Q-12.",new,
+TC-021,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900 on macOS, signed in
+2. Image tab with more projects than the first load shows, total N counted beforehand
+3. Page reloaded, so only the first load is shown
+4. Select mode with one project checked
+5. Focus on the page, not on an input","1. Press ⌘+A
+2. Press ⌘+A again","Step 1: the bar shows 「Selecting... {count} items」 while the rest loads, then 「N Selected」
+Step 1: every card is checked
+Step 2: the selection is cleared and no card is checked",P2,"R-010, R-011, R-012","PM-only: no Design frame read (Figma not read in this run).
+Needs a Mac with Chrome: parked until one is available.",new,
+TC-022,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900 on Windows, signed in
+2. Image tab with text typed in the page search field that matches at least 3 projects
+3. Select mode with two of the filtered projects checked","1. Click in the page search field
+2. Press Ctrl+A","The text in the page search field is selected
+No other project becomes checked and the bar still shows 「2 Selected」",P2,R-013,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-023,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900 on Windows, signed in
+2. Image tab in select mode with two projects checked","1. Open the sidebar Search (B01)
+2. Type a word in it
+3. Press Ctrl+A with the cursor in the sidebar search field","Step 3: only the text in the sidebar search field is selected
+Step 3: no project becomes checked and the bar still shows 「2 Selected」",P2,R-014,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-024,Page search and tags,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Image tab with text in the page search field that matches M projects (fewer than the tab's total, M ≥ 2)
+3. Select mode with one filtered project checked",Click 「Select All」,"The bar shows 「M Selected」 (only the filtered projects)
+Every filtered card is checked",P1,R-018,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-025,Page search and tags,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900 on Windows, signed in
+2. Image tab with text in the page search field that matches M projects (fewer than the tab's total, M ≥ 2)
+3. Select mode with one filtered project checked
+4. Focus on the page, outside the search field",Press Ctrl+A,"The bar shows 「M Selected」 (only the filtered projects)
+Every filtered card is checked",P2,R-019,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-026,Page search and tags,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Image tab with text in the page search field that matches at least 2 projects
+3. Select mode with two filtered projects checked",Add one character to the search text,No project is checked (the selection was cleared),P2,R-020,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-027,Page search and tags,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Image tab with text in the page search field that matches at least 2 projects
+3. Select mode with two filtered projects checked",Clear the search field completely,No project is checked (the selection was cleared),P3,R-020,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-028,Page search and tags,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Marketing Video tab with projects under at least two tags
+3. A tag selected that lists K projects (fewer than the tab's total, K ≥ 2)
+4. Select mode with one project under that tag checked",Click 「Select All」,"The bar shows 「K Selected」 (only the projects under the selected tag)
+Every card under the tag is checked",P2,R-021,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-029,Page search and tags,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900 on Windows, signed in
+2. Marketing Video tab with projects under at least two tags
+3. A tag selected that lists K projects (fewer than the tab's total, K ≥ 2)
+4. Select mode with one project under that tag checked
+5. Focus on the page, not on an input",Press Ctrl+A,"The bar shows 「K Selected」 (only the projects under the selected tag)
+Every card under the tag is checked",P2,R-022,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-030,Page search and tags,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Marketing Video tab with projects under at least two tags
+3. A tag selected and two projects under it checked",Click another tag,No project is checked (the selection was cleared),P2,R-023,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-031,Projects that can't be selected,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Marketing Video tab with one Promotion Video task still generating and at least 2 other projects (C cards in total, the task included)
+3. No tag selected","1. Hover over the generating task's card and try to check it
+2. Check another project
+3. Click 「Select All」","Step 1: the generating task cannot be checked
+Step 3: the bar shows 「C−1 Selected」 (every card but the generating task)
+Step 3: the generating task stays unchecked",P2,R-024,"PM-only: no Design frame read (Figma not read in this run).
+Starting a Promotion Video spends credits: parked until the user agrees to generate one.",new,
+TC-032,Projects that can't be selected,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Projects in all four tabs","1. In each tab, check one project
+2. Hover over every card of the tab","Record every card other than a generating Promotion Video task that shows no checkbox or cannot be checked, with its tab and state (Q-8)
+Any such card is recorded as a Fail (question) for PM",P3,R-025,"PM-only: no Design frame read (Figma not read in this run).
+Q-8.",new,
+TC-033,Single actions and global search,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Not in select mode
+3. One throwaway project in each tab
+4. The current production MyEdit Biz site open in another Chrome profile for comparison","1. Open the More menu of the throwaway project
+2. Click its Delete
+3. Confirm each dialog that appears","Step 1: the More menu lists the same items as on production for that tab
+Steps 2–3: single delete shows the same dialog(s) in the same order and wording as on production (Q-13)
+Step 3: the project disappears from the list as on production",P2,R-026,"PM-only: no Design frame read (Figma not read in this run).
+Run it in each tab: Image, Video, Advisor, Marketing Video. Q-13.",new,
+TC-035,Single actions and global search,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Image tab in select mode with two projects checked","1. Open the sidebar Search (B01)
+2. Type a word that matches something
+3. Close the sidebar Search","Step 2: the sidebar Search shows its results as it does outside select mode
+Step 3: the Projects page is still in select mode with 「2 Selected」 (assumption, Q-10)",P2,R-027,"PM-only: no Design frame read (Figma not read in this run).
+Q-10.",new,
+TC-036,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Image tab in select mode with two throwaway projects checked",Click 「Delete」 on the bottom bar,"One dialog opens titled 「Permanently Delete」
+Body: 「After clicking 'Delete', you will permanently delete these projects and they can't be retrieved anymore.」
+Buttons: 「Cancel」 and 「Delete」
+The dialog shows no number of selected projects",P1,"R-028, R-029",PM-only: no Design frame read (Figma not read in this run).,new,
+TC-037,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Image tab in select mode with two throwaway projects checked
+3. The 「Permanently Delete」 dialog open","1. Click 「Cancel」
+2. Click 「Delete」 on the bar
+3. Press Esc
+4. Click 「Delete」 on the bar
+5. Click outside the dialog","Step 1: the dialog closes and both projects are still in the list
+Step 1: the page stays in select mode with 「2 Selected」 (assumption, Q-6)
+Steps 3 and 5: record whether the dialog closes
+Steps 3 and 5: both projects are still in the list",P2,R-030,"PM-only: no Design frame read (Figma not read in this run).
+Q-6.",new,
+TC-038,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. The Storage meter's value noted
+3. Image tab in select mode with two throwaway projects checked
+4. The 「Permanently Delete」 dialog open",Click 「Delete」 in the dialog,"No second confirmation dialog appears
+「Deleting...」 progress is shown while deleting",P1,"R-031, R-037","PM-only: no Design frame read (Figma not read in this run).
+Evidence: screen recording. TC-039 follows on the same deletion.",new,
+TC-039,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. The deletion of TC-038 under way (Storage meter value noted before it)",Wait for the delete to finish and look at the page,"Both projects are gone from the Image tab
+The Storage meter has updated from the value noted before
+The page has left select mode: the bottom bar is gone and no card is checked",P1,"R-032, R-033, R-034, R-017, R-003",PM-only: no Design frame read (Figma not read in this run).,new,
+TC-040,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Two projects deleted in TC-039",Reload the page,The two deleted projects are still gone from the Image tab,P2,R-032,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-041,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Image tab with at least 50 throwaway projects
+3. Chrome DevTools › Network open and recording","1. Check exactly 50 throwaway projects (the bar shows 「50 Selected」)
+2. Click 「Delete」 on the bar
+3. Click 「Delete」 in the dialog","Step 3: one delete request is sent, holding the 50 projects
+Step 3: all 50 projects disappear from the list",P2,"R-036, R-032","PM-only: no Design frame read (Figma not read in this run).
+Destructive: run near the end of the run on throwaway projects (e.g. made with Duplicate).",new,
+TC-042,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Image tab with at least 51 throwaway projects
+3. Chrome DevTools › Network open and recording","1. Check exactly 51 throwaway projects (the bar shows 「51 Selected」)
+2. Click 「Delete」 on the bar
+3. Click 「Delete」 in the dialog","Step 3: the projects are sent in two delete requests, one with 50 projects and one with 1
+Step 3: 「Deleting...」 progress shows, with no stretch over 5 s without animation and no wait over 10 s with animation
+Step 3: all 51 projects disappear from the list",P2,"R-036, R-037, R-038, R-032","PM-only: no Design frame read (Figma not read in this run).
+Destructive: run near the end of the run. Evidence: screen recording and the Network log.",new,
+TC-043,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Video tab in select mode with two throwaway projects checked","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog","Step 1: one dialog 「Permanently Delete」 opens with the same body and the buttons 「Cancel」 and 「Delete」 as in TC-036
+Step 2: no second dialog appears
+Step 2: both projects disappear, the page leaves select mode and the bottom bar disappears",P1,"R-003, R-028, R-031, R-032, R-034",PM-only: no Design frame read (Figma not read in this run).,new,
+TC-044,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Advisor tab in select mode with two throwaway projects checked","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog","Step 1: one dialog 「Permanently Delete」 opens with the same body and the buttons 「Cancel」 and 「Delete」 as in TC-036
+Step 2: no second dialog appears
+Step 2: both projects disappear, the page leaves select mode and the bottom bar disappears",P1,"R-003, R-028, R-031, R-032, R-034","PM-only: no Design frame read (Figma not read in this run).
+Today a single Advisor delete confirms twice (code-derived KC doc): bulk delete must confirm once.",new,
+TC-045,Bulk delete,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Marketing Video tab with a throwaway AI Marketing Video project and a throwaway completed Promotion Video project
+3. Select mode with both checked","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog","Step 1: one dialog 「Permanently Delete」 opens with the same body and the buttons 「Cancel」 and 「Delete」 as in TC-036
+Step 2: no second dialog appears
+Step 2: both projects disappear from the list
+Record what remains of the AI Marketing Video project anywhere else (Q-7)",P2,"R-003, R-028, R-031, R-032, R-035","PM-only: no Design frame read (Figma not read in this run).
+Q-7.",new,
+TC-046,Error handling,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome 1440 × 900, signed in
+2. Image tab in select mode with two throwaway projects checked
+3. Chrome DevTools › Network open","1. Click 「Delete」 on the bar
+2. Set DevTools › Network to Offline
+3. Click 「Delete」 in the dialog","Step 3: a general error dialog appears (record its text)
+Step 3: both projects stay in the list",P2,"R-039, R-040","PM-only: no Design frame read (Figma not read in this run).
+Record whether the page stays in select mode and the two stay checked (Q-5). Set Network back to No throttling afterwards.",new,
+TC-047,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome on desktop, signed in
+2. Chrome DevTools device toolbar set to Responsive 1199 × 900",Open the Projects page,"Today's small-screen mask covers the page, the same mask Launcher Home shows at this width",P2,R-041,"PM-only: no Design frame read (Figma not read in this run).
+Record the mask's text.",new,
+TC-048,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome on desktop, signed in
+2. Chrome DevTools device toolbar set to Responsive 1201 × 900",Open the Projects page,"No mask is shown
+Project cards can be checked",P2,R-041,PM-only: no Design frame read (Figma not read in this run).,new,
+TC-049,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome on desktop, signed in
+2. Chrome DevTools device toolbar set to Responsive 1200 × 900",Open the Projects page,"No mask is shown (assumption, Q-2)
+A mask is recorded as a Fail (question) for PM (Q-2)",P3,R-041,"PM-only: no Design frame read (Figma not read in this run).
+Q-2.",new,
+TC-050,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome, signed in
+2. Chrome DevTools device toolbar set to a phone preset (e.g. iPhone 14)",Open the Projects page,"Today's small-screen mask covers the page, the same mask Launcher Home shows on this preset",P3,R-042,"PM-only: no Design frame read (Figma not read in this run).
+Emulation: a real phone may be used when one is available. Record the mask's text.",new,
+TC-051,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (https://business-demo.myedit.online), Chrome, signed in
+2. Chrome DevTools device toolbar set to a tablet preset (e.g. iPad Air)",Open the Projects page,"Today's small-screen mask covers the page, the same mask Launcher Home shows on this preset",P3,R-042,"PM-only: no Design frame read (Figma not read in this run).
+Emulation: a real tablet may be used when one is available. Record the mask's text.",new,

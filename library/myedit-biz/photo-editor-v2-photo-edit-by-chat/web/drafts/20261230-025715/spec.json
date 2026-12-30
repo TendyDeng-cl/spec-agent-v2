@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/photo-editor-v2-photo-edit-by-chat",
+  "platform": "web",
+  "title": "Photo Editor V2: Photo edit by chat",
+  "draft": "20261230-025715",
+  "created_at": "2026-12-29T18:57:15.774Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-photo-editor-v2-photo-edit-by-chat-20261230-f6b7034.md",
+      "sha256": "b3fc7709edf516ef5b47704222d71b15491ab79abe120b83efbdaa73a23241fd",
+      "bytes": 9389
+    }
+  ],
+  "spec_set_sha256": "c22245c8f741612a1b7134d6c4493c58bab2a1717225632a7f5f3481ee4f9dd1"
+}

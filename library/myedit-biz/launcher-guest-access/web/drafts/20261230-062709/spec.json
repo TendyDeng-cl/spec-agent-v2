@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/launcher-guest-access",
+  "platform": "web",
+  "title": "Launcher: Guest access (view Launcher without login)",
+  "draft": "20261230-062709",
+  "created_at": "2026-12-29T22:27:09.235Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-launcher-guest-access-20261230-c6bc9f2.md",
+      "sha256": "ad138bd50468ea246577caf00e331970eab2b0a193cbfe830c3d5f7def60df7e",
+      "bytes": 6022
+    }
+  ],
+  "spec_set_sha256": "d2e54a1c7da27d300ebd3d9496c6466538a7c1572300d4d492fa004e754b7486"
+}
