@@ -37,7 +37,9 @@ every rebuild). For each Design screen of the source read, the route that reache
 - With a spec agent v2 table, a screen only the Design's arrows reach is a **gap**: the table has no row for a screen the
   Design draws. Report it; the analysis fixes it in the reading step or pass that missed it (`preferences/analysis.md` *What the repo
   is for*), never the design check.
-- A screen with none of these is `no-route`: ask the user how it is reached.
+- A screen with none of these is `no-route`: when a row does reach it (a frame the inventory does not list), name it
+  with `plan --route <screen id>=<TC-…>` (2026-12-24, `how: given`, kept on every rebuild); else ask the user how it is
+  reached.
 
 **What counts as a screen (user, 2026-11-19).** A phone frame (300–450 pt wide, 600 pt or taller),
 and a **partial screen**: a close-up of part of a phone (the settings panel with a tooltip open, 375 × 494), as wide
@@ -50,6 +52,11 @@ list is a missed screen, never skipped: `plan --as-screen <ids>`, and when a who
 `findScreens` (figma-source.ts). When `figma-source.ts`
 changes, every feature's `screens.json` is found again from its board files on the next command (no Figma call), and
 screens left without an image get theirs cut from the board images already on disk.
+**Landscape frames (2026-12-24).** A phone turned to landscape (640–960 pt wide, 360–450 pt tall: a phone's short side,
+so a 690 × 330 note is not one; and long pages as wide as it on that board, 360 pt or taller) is a screen flagged
+`landscape`; a capture taken with the phone turned the other way is refused. Only the flag gives a frame its side: a
+frame without it is upright, and a dialog or close-up (partial), often wider than tall, is taken from a phone held
+either way.
 **Dialogs, groups and lone boards (2026-11-19).** A dialog drawn beside the phones (named like the inventory's panels,
 100 pt or taller, with text; a 270 pt iOS alert) is a partial screen flagged `dialog` with `phone_w`
 (the board's phone width, else 375 pt): the check scales the capture by the phone and places the dialog across and
@@ -85,8 +92,11 @@ view (it opens by default until a run has captures):
 - **Needs your decision** (user, 2026-11-04): before the scope review every flagged or unroutable screen, after it
   only the screens new since, is red with a plain note saying what to decide, and neither button is pressed until the
   user picks one.
-- **Save** (served live) sends the choices to `node scripts/design.ts <product>/<feature> <platform> scope` and reloads; the
-  block ends with `reviewed` only once nothing is red. Opened as a file, the button copies the block for the chat
+- **Save** (served live) sends the choices to `node scripts/design.ts <product>/<feature> <platform> scope --strict` and reloads:
+  a line this table's plan cannot take fails the whole save with nothing written, and one only the twin platform's
+  plan lacks is named in a notice (2026-12-29); the
+  block ends with `reviewed` only once nothing is red. The button saves from any computer that has the page open and
+  on the hub (user, 2026-12-29). Opened as a file, the button copies the block for the chat
   instead, and the agent passes it to the same command (stdin or a file):
 
 ```
@@ -97,6 +107,6 @@ reviewed
 ```
 
   `both` applies it to every platform with a plan (the Design screens are the same). It writes the skip list, a
-  reason per screen or board (`skip_reasons`) and `scope_review` (date and the screen ids it covered) into plan.json;
+  reason per screen or board (`skip_reasons`) and `scope_review` (date, the screen ids it covered and `by`: `user` or the name a reader typed, `--by <name>`) into plan.json;
   every rebuild keeps them, and a screen added later shows as **new since the review** until the next one. `status`
   says whether the scope was reviewed and names the review as the next step until it is.

@@ -34,18 +34,24 @@
 // to the home, so a shared screen is decided once for both. The [UI] eBugs filed from its own runs stay its own
 // (run_ui from its table, user 2026-12-08), listed beside the home's design items.
 // --serve (default port 4493) rebuilds on every request; scripts/pages.ts serves it as /design/. POST apply/scope and
-// apply/decide take the block as text and run design.ts with it, from this computer only.
+// apply/decide take the block as text and run design.ts with it, from any computer that has the page open and on the
+// hub (user, 2026-12-29: 「save should be made to work on any computer like the pm question save, same for other
+// buttons」; until then from this computer only). A reader who is not at this computer is recorded under the name the
+// page sends (x-spec-agent-v2-by), never as the owner; on the hub pages.ts journals the files the save changed and the
+// working computers fetch them (lib/hub-saves.ts).
 import { spawnSync } from 'node:child_process';
 import { existsSync, openSync, readdirSync, readFileSync, readSync, closeSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { join, relative } from 'node:path';
 import { readRecords } from './lib/csv.ts';
-import { isLocal } from './lib/local.ts';
+import { atThisComputer, crossSite, writerName } from './lib/local.ts';
+import { inHubFolder } from './lib/hub.ts';
 import { thumbnail } from './lib/thumbs.ts';
+import { sendFile } from './lib/send-file.ts';
 import { designEbugs, uiFromRuns } from './lib/design-ebugs.ts';
 import { ROOT, arg, assertIds, readManifest, readTable, tableDir } from './lib/library.ts';
-import { activityPoints, localRunMessages, syncTokens } from './lib/run-ledger.ts';
+import { activityPoints, localKnown, localRunMessages, syncTokens } from './lib/run-ledger.ts';
 import { IDLE, W, activity, inAny, estimator, readCalibration, readSnaps, spanStats, weeklyRatio, weight, type Group } from './lib/usage-estimate.ts';
 import { addMsg, projectTranscripts, zero, type Msg } from './token-usage.ts';
 import { withShared } from './lib/page-shared.ts';
@@ -153,9 +159,9 @@ function usageData() {
   const cal = readCalibration(runsDir), { snaps, readings, seatAssumed } = readSnaps(runsDir);
   // the calibration's basis phase, counted the way Progress counts it (its run folder's ledger inside its active spans)
   const basisDir = cal && existsSync(runsDir) ? readdirSync(runsDir).find(d => phaseOf(d) === cal.basis && rowsOf(d)) : undefined;
-  const files = projectTranscripts(ROOT), local = localRunMessages(files, new Set([...dirs, ...(basisDir ? [basisDir] : [])]), feature);
+  const files = projectTranscripts(ROOT), local = localRunMessages(files, new Set([...dirs, ...(basisDir ? [basisDir] : [])]), feature, platform), known = localKnown(files);
   const inSpans = (sp: { a: number; b: number }[]) => { const has = inAny(sp); return (m: Msg & { whole?: boolean }) => !!m.whole || has(m.t); };
-  const ledger = (d: string, sp: { a: number; b: number }[]) => syncTokens(join(runsDir, d, 'tokens.jsonl'), (local.get(d) ?? []).filter(inSpans(sp)));
+  const ledger = (d: string, sp: { a: number; b: number }[]) => syncTokens(join(runsDir, d, 'tokens.jsonl'), (local.get(d) ?? []).filter(inSpans(sp)), { known, mine: local.get(d) ?? [] });
   let basisW = cal?.basisWeightedTokens ?? 0;
   if (cal && basisDir) { const sp = activity(join(runsDir, basisDir), rowsOf(basisDir)!, cal.basis).spans, u = zero(), inSp = inSpans(sp); for (const m of ledger(basisDir, sp)) if (inSp(m)) addMsg(u, m); basisW = weight(u) || basisW; }
   const rate = cal && basisW ? cal.fiveHourPct * (cal.seat ?? 1) / basisW : null, wr = weeklyRatio(cal, readings), est = estimator(rate, wr.weekRatio);
@@ -193,27 +199,40 @@ if (serve) {
   const files = (abs: string) => `files/${encodeURI(relative(ROOT, abs).split('\\').join('/'))}`;
   let fresh: { at: number; data: ReturnType<typeof buildData>; usage: ReturnType<typeof usageData> } | undefined;
   const current = () => fresh && Date.now() - fresh.at < 3000 ? fresh : (fresh = { at: Date.now(), data: buildData(files), usage: usageData() });
+  const onHub = inHubFolder();   // these are the hub's pages (its own folder on the hub computer)
   const server = createServer((req, res) => {
     try {
       const url = req.url ?? '/';
-      // save: whether this viewer's Save would be accepted; pages.ts turns it off for other computers on the network
-      const liveData = () => { const c = current(); return { ...c.data, usage: c.usage, live: true, save: isLocal(req.socket.remoteAddress) }; };
+      // Every reader of a served page can save (2026-12-29). `remote`: this reader is not at this computer; `hub`:
+      // these are the hub's pages; in both cases the page asks for a name. pages.ts adds the same two for a reader it
+      // passes on (and `hub_state`); these are for the page served alone (--lan).
+      const local = atThisComputer(req);
+      const liveData = () => { const c = current(); return { ...c.data, usage: c.usage, live: true, save: true, remote: !local, hub: onHub }; };
       if (url === '/' || url.startsWith('/?')) { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(page(liveData())); return; }
       // the same data alone, for the in-place update (scripts/pages.ts __check)
       if (url.startsWith('/data.json')) { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(liveData())); return; }
       const ap = url.match(/^\/apply\/(scope|decide)$/);
       if (ap && req.method === 'POST') {
-        const local = isLocal(req.socket.remoteAddress);
         const json = (code: number, o: unknown) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(o)); };
-        if (!local) { json(403, { error: 'Save works only on the computer running the page.' }); return; }
-        const chunks: Buffer[] = [];
-        req.on('data', c => chunks.push(c)).on('end', () => {
+        // not for a page of another site (2026-12-28; lib/local.ts › crossSite): the block is plain text, which any page can send
+        if (crossSite(req)) { json(403, { error: 'This request came from another site. Use the page itself.' }); return; }
+        // Who saves: the owner at this computer is 「user」, as always (no --by); anyone else is the name typed on the
+        // page (URI-encoded in the header, as pages.ts reads it for the journal), else who it plainly was not.
+        const typed = (() => { try { return decodeURIComponent(String(req.headers['x-spec-agent-v2-by'] ?? '')); } catch { return ''; } })();
+        const by = local && !onHub ? '' : writerName(typed, local, 'someone at the hub');
+        // a block is a few KB; pages.ts has its own limit, this one is for the page served alone
+        const chunks: Buffer[] = []; let size = 0;
+        req.on('data', c => { if ((size += c.length) > 4_000_000) { json(413, { error: 'This is too long to save at once.' }); req.destroy(); return; } chunks.push(c); }).on('end', () => {
+          if (size > 4_000_000) return;
           // a block sent from a feature a design home serves is the home's (its header names the feature shown)
           const block = Buffer.concat(chunks).toString('utf8').replace(/^(DESIGN (?:SCOPE|DECISIONS)) \S+/, (_, h) => `${h} ${src.feature}`);
           if (!block.startsWith(ap[1] === 'scope' ? 'DESIGN SCOPE ' : 'DESIGN DECISIONS ')) { json(400, { error: 'Not a design block.' }); return; }
-          const r = spawnSync(process.execPath, [join(import.meta.dirname, 'design.ts'), src.feature, platform, ap[1]], { input: block, encoding: 'utf8', cwd: ROOT });
-          console.log(`apply ${ap[1]}: ${(r.stdout + r.stderr).trim()}`);
-          json(r.status === 0 ? 200 : 500, r.status === 0 ? { out: r.stdout, warnings: r.stderr } : { error: (r.stderr || r.stdout).trim() });
+          const r = spawnSync(process.execPath, [join(import.meta.dirname, 'design.ts'), src.feature, platform, ap[1], '--strict', ...(by ? ['--by', by] : [])], { input: block, encoding: 'utf8', cwd: ROOT });
+          console.log(`apply ${ap[1]}${by ? ` (by ${by})` : ''}: ${(r.stdout + r.stderr).trim()}`);
+          // `skipped`: the lines design.ts left out of a save that went through (a screen the twin platform's plan
+          // lacks), for the page to show; a line of this table's own that cannot be applied fails the save (2026-12-29)
+          const skipped = (r.stderr ?? '').split('\n').filter(l => /^\s*skipped: /.test(l)).map(l => l.trim().replace(/^skipped: /, ''));
+          json(r.status === 0 ? 200 : 500, r.status === 0 ? { out: r.stdout, warnings: r.stderr, skipped, ...(by ? { by } : {}), ...(onHub ? { hub: true } : {}) } : { error: (r.stderr || r.stdout || 'design.ts did not run').trim() });
         });
         return;
       }
@@ -223,9 +242,9 @@ if (serve) {
       if (f) {
         const p = join(ROOT, decodeURIComponent(f[1]));
         if (/\.(png|webp)$/i.test(p) && relative(fdir, p).split(/[\\/]/)[0] !== '..' && existsSync(p)) {
-          const original = () => { res.writeHead(200, { 'content-type': /webp$/i.test(p) ? 'image/webp' : 'image/png', 'cache-control': 'max-age=300' }); res.end(readFileSync(p)); };
+          const original = () => sendFile(req, res, p, /webp$/i.test(p) ? 'image/webp' : 'image/png', 'max-age=300');
           // ?thumb: a small copy for the screen cards and for the moment before the full image arrives; the comparison is always the original
-          if (/[?&]thumb\b/.test(url)) thumbnail(p).then(t => { if (!t) return original(); res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'max-age=300' }); res.end(readFileSync(t)); }).catch(() => { if (!res.headersSent) original(); });
+          if (/[?&]thumb\b/.test(url)) thumbnail(p).then(t => { if (!t) return original(); sendFile(req, res, t, 'image/jpeg', 'max-age=300'); }).catch(() => { if (!res.headersSent) original(); });
           else original();
           return; }
       }
@@ -240,7 +259,7 @@ if (serve) {
     setTimeout(() => { try { current(); } catch {} }, 0);
     if (!lan) return;
     for (const ifs of Object.values(networkInterfaces())) for (const i of ifs ?? []) if (i.family === 'IPv4' && !i.internal) console.log(`  LAN: http://${i.address}:${port}/`);
-    console.log('  Warning: --lan has no auth; anyone on this network can read the page.');
+    console.log('  Warning: --lan has no auth; anyone on this network can read the page and save its decisions and scope.');
   });
   server.listen(port, host);
 } else {

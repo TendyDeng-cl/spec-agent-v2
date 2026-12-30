@@ -3,7 +3,8 @@
 // Compares HEAD with the base branch and exits 1 on a blocker: merge conflicts, files .gitignore keeps local, large
 // files, likely secrets, an approved table both sides changed, request IDs main already uses, folders outside the
 // library layout, .codex/skills edited without .claude/skills, cases.csv changed without a review-page Save, or a page
-// that breaks the shared component rules (scripts/page-lint.ts).
+// that breaks the shared component rules (scripts/page-lint.ts), or a run token ledger holding other sessions'
+// messages (scripts/token-ledger.ts).
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { PLATFORMS, PLATFORM_RE, arg, ROOT } from './lib/library.ts';
@@ -60,6 +61,8 @@ const SECRET = /(gh[pousr]_[A-Za-z0-9]{30,}|\bsk-[A-Za-z0-9_-]{30,}|AKIA[0-9A-Z]
 let file = '';
 for (const l of lines(git('diff', '-U0', mergeBase, 'HEAD'))) {
   if (l.startsWith('+++ ')) file = l.slice(6);
+  // the one key that is committed: the hub's push key, which the hub limits to sending files (lib/hub.ts › PUSH KEY)
+  else if (file === 'hub-key/push_ed25519') continue;
   else if (l.startsWith('+') && SECRET.test(l)) blockers.push(`Possible credential in ${file}: ${l.slice(1, 120).trim()}`);
 }
 
@@ -106,6 +109,9 @@ const uniq = (a: string[]) => [...new Set(a)];
 // every page held to the shared components (user, 2026-12-03; scripts/page-lint.ts)
 try { execFileSync(process.execPath, [join(ROOT, 'scripts', 'page-lint.ts')], { cwd: ROOT, encoding: 'utf8' }); }
 catch (e: any) { blockers.push(`Pages break the shared component rules (node scripts/page-lint.ts):\n    ${String(e.stderr ?? '').trim().split('\n').join('\n    ')}`); }
+// every run's token ledger holds only its own sessions (2026-12-14; scripts/token-ledger.ts)
+try { execFileSync(process.execPath, [join(ROOT, 'scripts', 'token-ledger.ts')], { cwd: ROOT, encoding: 'utf8' }); }
+catch (e: any) { blockers.push(`Run token ledgers hold other sessions' messages (node scripts/token-ledger.ts --apply, then commit them):\n    ${String(e.stdout ?? '').trim().split('\n').filter(l => l.startsWith('✗')).join('\n    ')}`); }
 for (const b of uniq(blockers)) console.log(`✗ ${b}`);
 for (const w of uniq(warnings)) console.log(`! ${w}`);
 console.log(blockers.length ? `\n${uniq(blockers).length} blocker(s): fix them before pushing.` : `\nReady to push (${changed.length} file(s) against ${base}).`);

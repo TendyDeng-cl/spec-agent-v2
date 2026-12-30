@@ -206,6 +206,17 @@ belongs to no skill.
   user gave the link to the album the team's AT tests use (「00PDRa_Testing_Material」 on AllenCW Chen's OneDrive) and
   said the scripts created must use it too; its list is `library/pdr/product.json` › `at.material`, and `at.ts check`
   refuses a media file the code names that is not in it, unless the line says `# TODO: add <file> to the AT material`.
+- **AT references per platform and framework (user, 2026-12-15).** The user pointed to PowerDirector's iOS AT
+  checkout (`AT_PDRi`, `BiaggiLi-cl/AT_PDRi` at `2de7025`) and PhotoDirector's Android AT repo
+  (`CyberLink-Team/qadm-phd-android` at `c84404a`) and asked for the skill references of both. Until then a platform
+  implied a shape (Android = Page Object + chained classes, iOS = the recorder suite); both new repos break that:
+  PowerDirector iOS is Page Object + chained classes laid out its own way (one file per feature under
+  `tests/new_sft_ios/`, locators as iOS predicates at the top of the file), PhotoDirector Android is the older
+  ATFramework scenario layout (one method per `[Verify]`, locators in `pages/locator/`). So the references are now
+  chosen by platform **and** framework (`code-pom-chain-ios.md`, `code-scenario-android.md`), each product has a
+  profile per platform, and `at.ts` writes, checks and exports all four shapes (the two new ones in
+  `scripts/lib/at-shapes.ts`, added the same day on the user's 「Yes, add both」); a framework on a platform it was
+  never read on has no shape, and `at.ts` refuses rather than write another suite's.
 - **AT results linked by themselves (user, 2026-12-04).** Video Enhance Android had been converted and run in the SFT
   suite (ReportPortal launch 「SFT」, folder `video_enhance`), but the Regression (AT) tab showed 「No Jenkins job
   linked」: a table was read only after someone linked it by hand. The user expected the Dashboard to pick the results
@@ -411,6 +422,63 @@ belongs to no skill.
 - **One section per context (user, 2026-10-27).** Every run works section by section (segment, phase wrap-up, board
   group); the user's chat only orchestrates, each section in a new subagent with a self-contained brief, else a
   cleared worker session, else a new chat the user opens (`run.md`, "Keep going without asking").
+- **A segment reads one brief (user, 2026-12-14).** The H1 2027 plan's first change, "a shorter briefing": every
+  step of a segment re-reads all its agent carries, and each agent read SKILL.md, run.md, its platform file, the
+  product profile, the whole knowledge brief and the whole run plan first (52k tokens at its first message, 121–164k
+  at its first phone command on `pdr/reel-creator-opus` Android R3). `scripts/segment-brief.ts` cuts one brief per
+  segment from those files (27–35k tokens for the same segments) and `scripts/run-compare.ts` compares the same
+  segments of two runs; the plan expects about 10 % less AI usage per run, to be confirmed on a phone
+  (`spec-agent-v2/references/run.md` › *What a segment does*).
+- **Known failures are carried forward (user, 2026-12-14).** The H1 2027 plan's second change, "do not re-run known
+  failures": in 13 repeat runs 19 of 100 cases failed the same way as the run before and took 29 % of the phone
+  time. `run-log.ts <run dir> carry` records such a case as a known failure, not run, while eCL shows every eBug
+  linked to it as not fixed (NewCreated, Assigned, BugNeedReview, Postpone); it runs again once a ticket moves on,
+  and every case runs on a release candidate. The trade-off the plan names: a carried case is not looked at until
+  then, so a change in how it fails is seen later. Back-test on 40 past repeat runs: 11 % of cases, 15 % of the
+  phone time, 12 % of the AI usage (`spec-agent-v2/references/run.md` › *Known failures carried forward*).
+- **Replay a row that passed (user, 2026-12-14).** The H1 2027 plan's third change, "replay instead of rerun": in
+  13 repeat runs 32 of 100 cases had passed the run before and took 36 % of the AI usage, the AI finding the same
+  way again. `scripts/replay.ts` turns the last run's recorded commands for such a row into a guarded `do` list;
+  the AI judges once, from this build's screenshots. The back-test gives a list to about 45 % of the passed cases
+  where the last run recorded its actions, fewer than the half the plan counts on replaying cleanly, so the 10 %
+  is to be confirmed on a phone (`spec-agent-v2/references/run.md` step 3, *Replay*).
+- **Replay follows the last run's flow (user, 2026-12-15).** Asked after R3 of `pdr/reel-creator-ai-transition`
+  Android used 9 of 36 lists: the lists of rows the last run did one after another are joined into flows, each press
+  is checked against the page it was made on (recorded in actions.jsonl from 2026-12-15) and the element it hit, and
+  a flow that stops is looked at by the AI and carried on with `do <flow> --from N` (`run.md` step 3, *Replay*).
+- **Use the wait (user, 2026-12-14).** The plan's fourth change: a generation segment waits about a third of its
+  time (17–20 of 55–60 min). Rows that need no generated result run during the wait (`phases.json` ›
+  `while_waiting`), where the product profile says the generation survives leaving its page
+  (`spec-agent-v2/references/run.md` step 9, *Use the wait*).
+- **A run is finished when the check passes (user, 2026-12-15).** On 2026-12-14 the same full run of
+  `pdr/reel-creator-ai-transition` Android was made twice on build 2612101, R3 by Claude and R4 by Codex, each
+  segment from the same brief. Both recorded all 108 cases, but R4's wrap-up differed: its run plan had no Segments
+  table and its Status stopped at 「R4-c complete. Next TC-083」, its `report.md` was prose with no carried-failures
+  table, no table of the fails by disposition and only counts for the Open questions, two of its Fails named no
+  step, and two wrap-up steps a permission refused (the full eBug dedupe, the look at the review page) were said
+  only in a sentence. The rules were in the brief; nothing checked them: `run-log.ts set` checked a result's shape
+  and no script looked at a finished run. Now `run-log.ts <run dir> finish` lists what a run lacks and a wrap-up is
+  not complete until it passes, `report-tables --write` generates the report's tables from the records so they
+  are the same whoever ran the run, and `wrapup <step> done|not-done|n/a` keeps the wrap-up steps in
+  `wrapup.json`. Runs started before 2026-12-15 are held to the content only (R3 passes, R4 fails on eight items).
+  (`spec-agent-v2/references/run.md` › *What a segment does*, `scripts/lib/run-finish.ts`).
+- **Observations have a category and an outcome (user, 2026-12-15).** Asked with the check above. `observations.md`
+  was free text in a different form in almost every run (bullets, tables, headings), so no report could list the
+  observations and nothing showed whether one had become an eBug, a knowledge entry or nothing. `run-log.ts <run
+  dir> observe` writes each one with a category (finding, knowledge, environment, tooling, spec) and later its
+  outcome (ebug, ticket, knowledge, table, fixed, none, each with which or why); the report carries the table and
+  `finish` fails on one without either. Older files are read by O-id and take a category when settled
+  (`spec-agent-v2/references/run.md` run step 5).
+- **Codex usage in the run folder (user, 2026-12-15).** Asked with the check above. R4's `tokens.jsonl` held 11
+  Claude lines and its Codex usage was a hand-made `usage.csv`, because the ledger was built from Claude Code
+  transcripts only. `scripts/lib/codex-usage.ts` reads Codex's session logs (one `token_usage_record` per
+  response), keeps the ledger's fields (cached input taken out of input) and writes `<run dir>/tokens-codex.jsonl`:
+  a second file, because the Progress page turns `tokens.jsonl` into a share of the Claude seat. A worker thread
+  belongs to the first run folder its tool calls name when it ran the run's commands; a session that only read a
+  run counts for none. Each message is weighed by its own model's price ratios; Codex's (cached input 0.1, output
+  8, scale 1 against Claude) are an assumption until the team sets the price of the model in use. The same change
+  made a run's plan the one whose `Run folder:` line names it: the newest plan naming R4 was the recheck's
+  (`spec-agent-v2/references/run.md` › *Time and token summary*).
 - **What never gets pushed (user, 2026-11-04).** Run `node scripts/pr-check.ts` before every push or PR and fix
   each blocker: no git-ignored files (no `add -f`), no credentials, no file over 5 MB, no whole exports from other
   tools, nothing under `library/` outside a feature or `knowledge/`, no hand-edited `cases.csv`. Rebase on
@@ -480,6 +548,12 @@ belongs to no skill.
   section headings 「Agentic runs: to do」「Regression (AT): to do」; internal names (`whats-next`, `summary.ts`) kept.
   Same day, user asked for the other changes proposed: remaining 「done next」 wording, and each step marked `now` (can
   start today) or `plan` with a `by` date, shown as 「Do now」 and 「Plan」 groups; the save check refuses a step without them.
+- **Version menu remembered per product, platform and tab (2026-12-28).** User: 「can the dashboard remember the
+  status of each product platform combination individually for each session connected? use cookie or something」, e.g.
+  PowerDirector Android set to 「Next 2 GMs」 while PowerDirector iOS keeps the default. Until then the browser held one
+  version choice for every product, and switching product cleared it. Kept in localStorage rather than a cookie: the
+  server has no use for it, and it was already where the tab was kept. Per tab as well (the agent's call): each tab
+  offers different choices, and a tab that does not offer the remembered one used to overwrite it with the default.
 - **Dashboard opens on the next GM; each product and platform is its own (2026-12-07).** User, on PowerDirector iOS:
   「why is it showing all the way to 17.1.0 when the next GM is 16.8.6?」, then: 「the default rule for the dashboard
   should be showing the past ones folded, and showing the "Next GM", then only showing the others when selected via
@@ -558,3 +632,333 @@ belongs to no skill.
   asking whether to restart the pages server on port 4386: "remember this in the repo, if it's a external server
   (one that I manually opened in terminal), I'll always restart it myself, just tell me I need to do so when a
   change requires it".
+- **The hub (2026-12-11).** User: an earlier session (on another computer, never pushed) had been about making one
+  computer with the repo "a hosting server for the entire project, so that every products' results and logs etc.
+  will be synced to one computer and the dashboard will be complete"; asked to design it here. Decided the same day:
+  this Mac mini is the hub "for now"; a computer marks itself as the hub locally (asked whether that was possible
+  "or does it have to be set when pushed to github"), and the hub's address is committed in the repo (chosen over
+  setting it on each computer). A first build had the hub only pull from GitHub; the user: "I was expecting at least
+  the logs, key images, and cases, results, design boards will be synced? last time I researched I was recommended
+  rsync ssh to sync the files, it shouldn't be using git to sync". Rebuilt so: `hub.ts push` (rsync over SSH, the
+  whole `library/` and `at/`, logs included), and the hub's data in its own folder outside any working checkout
+  (chosen over syncing into the checkout), where git keeps only the code current. Still to build: the state
+  folder's data (To do summaries and comments, crash readings, known bugs, AT and Skip marks) having the hub as its
+  one owner, and runs in progress.
+- **The hub while a run is going (2026-12-17).** User, after asking whether another computer's results and ongoing
+  runs reach this one periodically (they did not): "the hub should have an option to be ran with the hosting pages
+  script", "figure out when the file should be synced (every x amount of cases? every y amount of time?)", "what
+  should be synced (logs and results; images for the results and design page, full image or thumbnail; ebug content;
+  anything else?)", "check the hub and see if there's anything else that should be included"; then "Build it" on the
+  plan. Decided by the agent in that plan: events with a time floor rather than a case count; small copies first and
+  originals at checkpoints; the hub keeps every original (no limit yet); removed folders are moved aside, never
+  deleted. Found on the way: this Mac's hub setting was gone and its folder followed the old repository address.
+  Left to the user: Remote Login, starting the shared server, `--with-pages` and `autostart`.
+- **Saves from any computer and on the hub (2026-12-29).** User, the day the pages had been made to say why they
+  could not save on the hub and from another computer: "save should be made to work on any computer like the pm
+  question save, same for other buttons". Asked where a Save made on the hub should go (the hub's folder, or passed
+  on to a working computer): "save it on the hub, is it possible to send a https package back or something to the
+  related device to mark them saved?". Asked which of the buttons the hub refused should work there too (AT mark, Not
+  AT-capable, Confirm AT, Skip, Link job, a CS issue's version and category, the escaped bugs' tags, Design
+  decisions and scope): "All of them". Agreed with the user: the other protections stay (pages of another site, JSON
+  only, the passcode session, size limits); a write from another computer carries the name its reader typed and is
+  never silently the owner's; the hub saves at once in its own folder; since the hub cannot reach a working computer,
+  the working computers ask it, as they do for answers (same address from `hub.json`, plain http on the office
+  network, same passcode rule), apply a save whole or not at all, never over their own newer work (a conflict a
+  person can see and settles with `hub.ts saves take|keep`), and tell the hub, whose pages show which computers have
+  taken a save; a fetched save may write only the files that kind of save writes, inside `library/` and `at/`. This
+  reverses "the table's Save stays with the computer running the server" (2026-12-28), "table saves are refused
+  there" (the hub, 2026-12-11), "The hub saves nothing" for the library's marks (2026-12-28) and the `save_off`
+  reasons added earlier the same day. The agent's calls: one journal for every kind of write, made by comparing the
+  files before and after; marks merged one by one in files that hold many; a conflict's files left out of that
+  computer's pushes until it is settled. After three reviews the same day (work was being lost on the way back):
+  a taken save is checked again at every fetch (git puts old files back with new times); a table's AT mark and
+  its job link are one mark, not fields; a push that could not ask leaves tables and marks out (it went on
+  before); taking never puts an older save over a newer; a checkout that is behind is told so and cannot `keep`;
+  one page's Saves by different writers are different versions; a failed write on the hub is put back, not
+  journaled; a Design block names a run by name only; 「Link job」 from another computer takes only a Jenkins the
+  checkout already names, and the environment's Jenkins sign-in goes only there. Left open: computers fetching
+  from a hub that asks for a passcode (until then its pages say so, pushes to it go on, and the hub names and
+  restores a saved file a push replaced), the journal's English labels, and whether To do comments, step marks
+  and wishes (the state folder's own) should travel too.
+- **A file git wrote goes only over a copy git knows (2026-12-30).** Found by the agent on the hub computer, not
+  asked for by anyone: after a `git pull` of 7 commits in the working checkout, `node scripts/hub.ts push pdr --light`
+  would have replaced the hub's `library/pdr/summary.android.json` (written 10:48 UTC on 2026-12-29 by another
+  computer; git's copy was committed 09:52 UTC) and `library/pdr/knowledge/inbox.md` (8 entries on the hub that git
+  never had), because git gives a file it writes the time of the pull and `rsync -u` sends the newer file. That day
+  it was stopped by hand (the two local files' times set just before the hub's). The rule was then built in a
+  session of its own, which weighed 「use the commit's time instead of the file's」 against 「never send over a copy
+  git never had」 and took the second: the repo commits a day's files in one commit, so a commit's time is later
+  than much of the work it could replace. Measured before building, read only: a fresh checkout against the hub's
+  folder would have replaced 52 files there that were never committed (most of them `library/phd/` knowledge,
+  requests and one table, on the hub since 2026-12-23). Added without being asked, and said so: `--git-over-hub`
+  (a held file otherwise has no way through) and `POST /__copies` on the hub's pages (the push key reads no file).
+  User, on the report: "commit and push, then merge to main" (`scripts/PAGES.md` › *The hub*, `lib/hub.ts` › PULLED).
+- **The pages server restarts itself (2026-12-18).** User: "some parts of the pages can refresh without reloading
+  the entire page, some parts require reloading the entire page, and some parts require stopping and starting the
+  pages/hub again … is it possible to make it so that the page can refresh without reloading the entire page or
+  quitting and restarting again?" Found: the server held 32 files in memory, its watcher asked for a restart for 2 of
+  them and the hub restarted itself for 3, so the hub served a pulled `boards-page.tpl` with the old `lib/quality.ts`
+  the same afternoon. Phase 1 of the plan agreed that day (branch `pages-live-updates`): every start is supervised
+  and restarts for any file it imports. Phase 2, the same day: the Dashboard listens to the server's stamps (it only
+  refreshed on coming back to the tab, on its own buttons, or every 10 s during a run), the repo's `at/` folder and
+  the state folder's readings are watched (nothing watched them), the lists are built once for every viewer (130 ms
+  per view, each holding the server up), and a background redraw holds the row being read (taken from a second
+  agent's plan the user shared, with the rule that a run going quiet changes the page with no file changing; its
+  worker hot-swap, status light and per-dataset revisions were left out as more than this needs). Cutting repeated
+  file reads in `listBoards` was dropped: once the lists are kept it runs once per change, not per view. Phase 3
+  (2026-12-21): the AT pages update in place; a page is asked to reload only when its own script changed (before,
+  every scripts change and every server restart showed the Reload button), and does so by itself when its tab comes
+  back into view or after 30 s without input (the agent's recommendation, offered with "the button always" as the
+  other choice; the user went on to the phase without choosing). Phase 4 (2026-12-21): Cases takes new data in place while nothing
+  is unsaved, and a Save says what the page was built from. Found on the way: Save had no check at all (a page opened
+  on v3 wrote v5 from v3's rows after someone else's v4), edits kept in the browser were put back over a draft that
+  had changed on disk, and `templates/table.html` was watched by nothing. The refusal asks before dropping edits (a
+  native confirm, the agent's choice: no new control on the page). Phase 5 (2026-12-21): images streamed and
+  answered 304 (`lib/send-file.ts`; the Results page read each 0.7 to 1.4 MB PNG whole into memory and sent it again
+  every five minutes), pages compressed off the server's thread (6 ms for a Dashboard and 20 ms for a Progress page
+  during which nothing else was answered), 30 minutes of idle time on the hub. Shared CSS and script as cacheable
+  files was measured and dropped: about 11 KB of 129 KB.
+- **The hub's push key (2026-12-18).** User asked why a pushing computer must type the hub computer's password
+  (`ssh-copy-id`, once per computer) and whether it could go: the repo is only reached by authorized people, and they
+  wanted the fewest manual steps, "no putting in passcode or sending files manually", a key in the repo that works
+  for everyone being fine. Chosen over automatic enrolment through the hub's pages: one key pair committed in
+  `hub-key/`, which the hub installs limited to `scripts/hub-gate.ts` (rsync receiving into the hub folder's data,
+  in a sandbox on a Mac). This ends "no key is ever committed" for that one key, and `pr-check.ts` lets that file
+  through. Rule: `scripts/lib/hub.ts` › PUSH KEY; README › *The hub*.
+- **Escaped bugs by source and fix; hotfix marks; To do for everyone (2026-12-16).** User, as a list of notes on the
+  Dashboard (from a review of it): on the Crash page, 「Hotfix 版要標出來（不在 kanban 的就是 hotfix）」; per released
+  version, how many critical CS / VIP issues it had (「hotfix 修掉的，後續版本解掉的，這兩個可以分開列」; 「可以自動撈就
+  自動撈，不能就讓 user 自己上去填（像是 todo 的 comment）」), a summary of what escaped (from CS, from VIP, what QA saw
+  on the forum and reproduced; 「不只是 GM 後發的 bug」), and 「外漏原因、應涵蓋的測試表 這兩個下拉選單沒出現」; on To do,
+  「讓所有人都看得懂」, 「放的東西應該是什麼會擋 GM 需要先處理」, 「誰待辦應該要列是誰，e.g. Reel Creator - Ethan/Allen」;
+  and a bug: from Agentic runs to Crashes to Released versions the page could still show the crash page. Found: the
+  two menus were the last columns of a table wider than the window; eCL keeps the build a fix went into (「Close to
+  build」), so hotfix or later version is read, not typed; eCL has no field for the source, so CS and VIP come from
+  the project and title tags and a forum report is said on the page; the tabs shared one container and each kept
+  its own redraw key. Decided by the agent, to be confirmed: critical = S1 or S2; 「CS / VIP critical」 includes the
+  forum; a QA bug filed after the GM day but fixed in a build of that same version is not an escape; [VIP] and
+  [VVIP] title tags mean a VIP user's report.
+- **Owners from the eBug filing (2026-12-16).** User, asked for the names of the tables that showed only a team:
+  "use the ebug filing when running the case to mark them, update the process to include this information if it's
+  not there yet, alternatively before running new tests ask the user for the name". The filed batches already kept
+  each ticket's Creator, so nothing was added to the filing; the owner is read from it, and a run on a table with
+  nothing filed asks first.
+- **A run going now counts from zero (2026-12-17).** User: "on the dashboard, when a new run is started, the results
+  column should be cleared to be 0 0 0 and start going up in real time like the progress page". Before, the columns
+  kept every case's newest result from any run, so a new run changed them one case at a time and the page was read
+  again only when it came back into view. 2026-12-18, on a run whose Dashboard Fail (5) differed from Progress (13)
+  because eight failures had eBugs ruled not a bug: "match progress, update to follow the ebug rule at the end".
+- **A Fail follows its eBugs (2026-12-16).** User, on the Dashboard's Agentic tab: "when clicking the 'refresh ebug'
+  button, if a bug have been closed, the ebug number gets updated, but the case results didn't so the numbers gave the
+  appearance that there's little bugs with a lot of failures" (Christmas & New Year Sales Android showed Fail 88 beside
+  eBugs 2 / 13). Asked how to count a failed case whose eBugs are all closed, the user chose: Close counts as Pass;
+  NAB, Won't fix, Cancelled and Not reproducible leave Fail and are counted apart. Blocked cases were left as Blocked
+  (the agent's choice: nobody has seen them pass). **Changed 2026-12-17:** the ruled cases left Pass + Fail + Blocked
+  short of Cases (Reel Creator AI Transition 74 + 24 + 7 = 105 of 108, Christmas & New Year Sales 197 of 203), and the
+  user ruled "NAB should be pass, postpone and won't fix are fail": NAB, Cancelled, CreatorClose, Not reproducible and
+  the eBug review's not-a-bug rulings count as Pass; Won't fix, Postpone and External issue keep the case Fail. Asked about the other statuses eCL uses (37 in 2026), the
+  user ruled: NewFeature stays Fail, ProposeNAB stays Fail until eCL says NAB, Cancelled / CreatorClose and
+  NotReproducible (a failure recorded before the close) count as Pass.
+  Later the same day: "why are there still 'fail' cases that are not filed?", "I thought that I have asked for all
+  failed cases to be linked to a bug?" They were: the reader knew two of the six ways the batches name a case's eBug
+  (440 of 754 failed cases tied to an eBug, 626 once it read them all). A fix settles only a failure recorded before
+  eCL's CloseTime. Asked whether the eBug review's rulings should count too: "Yes, count rulings".
+- **Run-folder clean-ups run automatically (2026-12-17).** User, on finding the repo folder at 34 GB (one iOS run
+  held 16 pulls of the same app logs, each unzipped; `logs --apply` and `dedupe --apply` had never been run because
+  the rule left `--apply` to the user): "--apply should be ran automatically". The agent now applies both when a run
+  finishes, for that run's feature, skipping a feature with a run still being written.
+  Then: "add the cleanup as an enforced wrap-up step in run-log.ts finish". It is the step `storage`, asked of a run
+  started 2026-12-17 or later (the agent's choice, so the runs already finished keep passing); `finish` also fails
+  a `storage done` whose run folder still holds a restorable unzipped log copy.
+- **Not as expected = Fail (2026-12-17).** User, on two bugs held because RD asked to split off the part not fixed
+  (DRA262612P0164 / P0165, TR261216-0056): "if the results doesn't follow the expected result or any comments in the
+  bug, it's not fixed and should be a fail". Comments that change the expectation still replace that part of it (the
+  agent's reading, to keep the 2026-12-01 rule on RD's Solution); Hold stays for paths not checked.
+  Corrected the same day: the agent had read the rule as covering RD's request to split; RD objected on both bugs, and
+  the user said "do both, and modify the QR" (the PM ticket and the rule). A split RD asks for in the bug is now the
+  exception: OK with a Note, the separate ticket drafted in the same job.
+- **To do: AT run results go to the AT owner (2026-12-17).** User: "for the AT todo, if it's related to the code
+  running results (eg. video enhance have a lot of fails and skips), then it should go to the respective owner for
+  that product platform combination (pdra - Allen, pdri - Angol, phda phdi - Willy)". Until then every AT step
+  carried the table's owners (who filed its eBugs), so the failures of a build were listed under the person who
+  tested the table by hand. Kept per product in `product.json` › `at` › `results_owner`; `save` refuses an AT step
+  linking `at-results` under another name. The agent's reading: conversions, priorities and checklist steps with no
+  code keep the table's owners.
+
+- **AT results from an Allure report (user, 2026-12-18).** "this is the jenkins location of the phda results, figure
+  out how the AT tab should be wired in" (`http://192.168.17.37:8080/job/PHD_Android_SFT/`), then "Wire it in". The
+  job publishes only an Allure report (no ReportPortal launch, no JUnit), lists no Allure action, and its console's
+  pytest lines made the reader report 0 tests; five of the ten converted PhotoDirector Android tables are blocks
+  merged into a scenario file the team already had, so a sub-suite alone would have counted the team's tests as the
+  table's. The agent's reading: two lines (editor and GenAI), since their pass rates differ widely.
+- **CS tags with a ticket number (user, 2026-12-18).** "for anything regarding CS tag (CS/VIP), add regular
+  expression or add the \"[CS\" string (or both)", with four filed bugs titled 「PDR-A 17.0.0 - [AIFound][CS003194680]
+  …」: the Released versions tab matched only a bare [CS], so these were not counted as customer-service bugs. The
+  agent's reading: a letter after the tag's name ([CSV]) is another tag. The agent had widened [VIP] / [VVIP] the same
+  way; the user had it taken out the same day ("remove vip from CS section").
+- **VIP is not a source on Released versions (user, 2026-12-18).** "since VIP is no longer included in CS, the
+  released version should remove that as well": the VIP count, the 「CS / VIP critical」 column name (now 「CS
+  critical」), the VIP chip and the menu choice are gone. The agent's reading: a [VIP] / [VVIP] title is then read
+  like any other bug (a QA bug, escaped only when filed after the GM day and not fixed in that version), not
+  dropped and not counted as CS; an older 「vip」 mark is read as not said.
+- **Escaped is what users reported (user, 2026-12-22).** "figure out the escaped bug and after GM etc., are the numbers
+  correct, what does each thing mean, is there a better way to implement that". The sums followed the rules, but QA's own
+  bugs after the GM were 340 of 379 escapes on PowerDirector Android and 262 of 301 on iOS; 74 of 16.9.0's came from one
+  exploration batch filed on 12-04. Four old customer tickets filed again on 12-18 had counted against 17.0.0, two days
+  after its GM. The agent's reading: the user's list of 12-16 named CS and the forum as the sources, so QA's own bugs
+  are listed and not counted.
+- **Escaped is one number (user, 2026-12-22, later the same day).** Shown the split, the user answered 「count all, maybe
+  it should just be one number?」. Every bug found after the GM counts again and the 「QA after GM」 column is gone; the
+  version a customer's bug belongs to, the summaries and the explanations stay. Who found the bugs is a detail.
+- **To do: a named QA (user, 2026-12-22).** Asked who takes QA steps with no tester: PhotoDirector, both platforms,
+  「Willy」; PowerDirector 「for now leave them as QA, there is jira tickets that could be checked」. The Jira look-up gave
+  PM and RD names for the items that have a ticket. The two look-ups of `product.json` first shared one cache entry, so
+  the QA owner read as the AT results owner; table owners had the same fault between platforms.
+- **Spec-defined is S2, S4 is never filed (user, 2026-12-23).** 「讓AI不要發S4, S4的bug RD基本不看」; then, on
+  DRA262612P0259 (the shortest song length is 00:30, the PM board says 10 seconds; filed as S3), 「SPEC有明確定義要發S2」.
+  Until then S3 and S4 had one word each. How S3 is told from S4 is the agent's wording, not the user's.
+- **OS Language (user, 2026-12-23).** 「有需要填的時候(edit bug)填24Language, 沒有必要填的話 (自動api發bug) 就不填」. Replaces asking
+  the user each time (2026-11-06).
+- **Released page and Dashboard notes (user, 2026-12-23).** A pasted list: 「Released page: 外面的點了不會換version，要點進去才能換；
+  都改成只看CS issue當數字；Kpi definition (Google sheet？一個一個問？)；分版本的整進每個版本的tab；外面只放不分版本的top x issue」,
+  「Blocked 改成broken」, 「Github auto email notification to forked users」. Asked which, the user chose: the numbers
+  count escaped eBugs from customer service only (not forum, not QA after GM, not the weekly report's issue count);
+  the KPI thresholds come through a Google Sheet the agent drafts for the team to fill in; Broken on Regression (AT)
+  only (Allure's word), agentic results keep Blocked; fork owners are @mentioned on one issue, every weekday at 08:00 Taipei (「8am taiwan time every weekday」, the same day; first set to daily 09:00), by a
+  GitHub Action (`.github/workflows/fork-digest.yml`), no SMTP. The tab strip per version is the agent's reading of
+  the first, fourth and fifth notes.
+- **GAI section on the Dashboard (user, 2026-12-28).** 「for the dashboard, other than the four current product and
+  platform, there needs to be a new section for GAI, it should be the same layer as the products but it shouldn't need
+  any plaform, the basic column should be the following: Engine name / status / schedule / report link」. Built as a
+  choice of the product menu with no platform menu and no tabs. The agent's calls, not the user's: the list is a
+  committed file changed by a script (`library/gai/engines.json`, `scripts/gai.ts`), status and schedule are free
+  words, a status badge is tinted by what it says, and no engine was entered (none was named).
+  **Read from the team's sheet (user, the same day):** "here's a link to some current results, can you include this
+  into the workflow to update the GAI tab?", with a link to one tab of the team's workbook on the company's
+  SharePoint. The hand-kept file and its `set` / `remove` commands were replaced by a reading an agent takes from
+  that tab (`library/gai/source.json`, `scripts/gai.ts receive` / `save`, the `gai-engines` skill). The agent's
+  calls, not the user's: the status is the tab's Status columns, with 「Drop」 taken from the report cell when no
+  Status column says one; the row's date and the first line of its summary sit under the name; the engines are
+  listed newest first with a search box and a chip per status; the reading is kept on the pages computer and not
+  in git, because its report links are the team's share links, and the owners' names, the details and the benchmark
+  are not kept; and the tab was read through the signed-in browser pane, because the Microsoft 365 connector was
+  not connected yet. The first reading: 181 engines, 24 「Close」, 1 「Drop」, 156 with no status. The user then
+  added the connector ("I've also added a plugin to microsoft 365, if you can't access the link directly through
+  code you can try that"): tried the same day, it finds the workbook and reads the tab as rows of text, with no address for a linked
+  cell, so the browser route stays the one used (it keeps the report links).
+  **The saved copy and the refresh button (user, the same day).** The user asked whether the tab updates in real
+  time like the other sheets: "if so add the same refresh button next to the sheet link". It did not: the sheet
+  answers only a signed-in person, and the browser sign-in, in the user's words, "gets logged out easily".
+  OneDrive was installed, but a single shared file cannot be added as a shortcut (folders only). The Microsoft
+  365 connector in the user's other Claude app (Cowork) could save the original .xlsx into a local folder, and
+  that copy was verified to parse to the same reading as the browser route (190 engines, 168 with report links).
+  Offered the ways on, the user chose "Server watches folder": the pages server imports the saved file by itself
+  and the GAI tab has the refresh button (`lib/gai-file.ts`, `gai.ts file` / `import`, `/gai/refresh`). The
+  agent's calls, not the user's: a copy is imported only when it is newer than the reading shown; the copy's path
+  is kept per computer, outside git and the hub sync; and the button is labelled as reading the saved copy, not
+  the live sheet, because the tab is only as fresh as the last save.
+- **Wishlist tab on the Dashboard (user, 2026-12-28).** 「something new to add for the dashboard, next to the "CS
+  issue" tab put a tab like the comment section of the todo tab for people to put in wishlists for different
+  features」. Built as a sixth tab per product and platform. The agent's calls, not the user's: a wish names its
+  feature in free words (the product's tables offered as a list, empty = the whole product) and the list is filtered
+  by feature; the form sits above the list and the newest wish is first; wishes stay on the pages computer like the
+  To do comments (never in git, never pushed); no status, votes or editing. Later the same day: 「for the wishlist tab,
+  it should not only have feature, it should also have "general modification" or "dashboard improvement" etc.
+  putting these as separate sub tabs also works」. Built as a kind on each wish and the kinds as the chips above the
+  list. The agent's calls: a fourth kind 「Other」, and a dashboard improvement shown under every product and platform.
+- **To do is global (user, 2026-12-29).** 「for the todo tab, how feasible is it to make it a global thing and no longer
+  a per product/platform combination thing? provide a breakdown and a plan for changing it」. The breakdown found the
+  page already receives every product's and platform's summary (`allSummaries`) and only its rendering picked one, so
+  a global view is a change to `renderNext`; one merged summary was advised against: every run would rewrite
+  products it never looked at, one file would conflict between computers, it would be out of date whenever anything
+  anywhere moved, and it would undo 「each product and platform is its own」 (2026-12-07). The plan had five phases;
+  the user chose 「Build phase 1」: the global view over the summaries as they are. Not built: a list of what blocks
+  a GM across products with a filter by person (owner names are written several ways, 「Ethan」 / 「Ethan Hsu」, and
+  PowerDirector names no `qa_owner`), and an agent-written headline across products. Decided by the agent and open
+  to change: sections in the menus' order, the AT card and comments folded inside a section, one comment thread per
+  product and platform, the filter kept in the address and not remembered by the browser.
+- **To do: GM blockers across products, whose steps (user, 2026-12-29, 「Build phase 2」).** The second phase of the plan
+  above: a list of what blocks a GM across products ordered by GM date, with a filter by person. The summaries named
+  one person two ways (「Ethan」 on three tables, 「Ethan Hsu」 on one named by hand), so `library/people.json` got
+  `aliases` and the page, `save` and the facts go through it; only that pair was merged, because the repo already
+  reads the login ETHAN_HSU as 「Ethan」. The plan also said to name a `qa_owner` for PowerDirector: not done, since
+  the user had ruled on 2026-12-22 「for now leave them as QA, there is jira tickets that could be checked」; those
+  steps are listed under 「No one named yet」. Decided by the agent and open to change: the filter is a menu beside
+  Version and narrows the whole tab, not the list alone; the list follows the Version menu (the next GMs by
+  default); it shows a step without its why and its marks; the person chosen is kept in the address only.
+- **To do: the overview across products (user, 2026-12-29, 「continue to the next phase」).** The plan's last phase, set
+  down as optional (「only if the computed digest is not enough」); its phases 3 and 4, rules and checks, had been
+  done with each build, so this was the one left. One merged summary had been advised against, so the overview is not
+  one: it is a headline made of the saved summaries and of nothing else, in a file of its own, written after them.
+  Decided by the agent and open to change: it is out of date when a summary is saved again, not when figures move;
+  at a run's wrap-up it is written with the other summaries as they stand (their versions and listed steps, not
+  their headlines); it shows only with no filter; it takes no comments. The first one was left to be written with
+  the next refresh of the four summaries, all out of date that day.
+- **To do: one concise page, key points per combination (user, 2026-12-29, after the three phases above).** 「I guess I
+  wasn't clear enough? I meant that making a page that includes all products and platforms together, so they're all
+  on one page and is more concise and only include key points for each combination」. The agent had read 「global」 as
+  every product's and platform's full list on one tab, stacked as sections (phase 1), and built two more phases on
+  it without once showing a sketch of the page. Changed the same day: the page of every product and platform is a
+  grid of compact cards (headline, next GM, how many steps block it and who has them, the figures that are not zero,
+  one line for AT); the full list is one click away and unchanged; the cross-product list of GM blockers moved under
+  the cards and starts folded; the name in the top bar leads to this page. Kept from the phases: the menus as
+  filters, the by-person menu, one spelling per person, the overview across products. The skill now holds the
+  headline to about 45 words, since a card shows it. Lesson kept as a page rule: a page that gathers several
+  products shows key points, and its shape is agreed before it is built.
+- **To do is a section of its own, like GAI (user, 2026-12-29).** After keeping the concise page (「Yes, keep it」),
+  the user asked: 「would it be better to just remove todo tab from all the combinations and make it its own thing
+  like the GAI one?」. The agent's answer was yes: on the To do tab the two top menus were a filter (「All products」,
+  「All platforms」) and on every other tab they picked one product and platform, so changing tabs changed what the
+  menus showed; a section on the products' layer, as GAI is, ends that, makes To do the page the name leads to and
+  keeps one pattern. Named as its costs: one more click from a product's tabs to its list, no product or platform
+  filter, and new addresses. The user: 「Yes, build it」. Built the same day: To do is the first choice of the first
+  menu with no platform menu and no tab row; a product's row has five tabs and ends with a 「To do」 link to that
+  product's and platform's full list; a full list opens with the way back and its product and platform; addresses
+  from when it was a tab still open the same view. Decided by the agent and open to change: the link and its
+  one-word label, the larger name on a full list, no product filter on the page of every product, and that To do
+  chosen in the menu always opens that page.
+  **The checkout was 15 commits behind main, where the GAI section lives.** The To do work was committed locally,
+  replayed on the newest main in a scratch copy (conflicts in the Dashboard template, `pages.ts`, the four
+  summaries and five rule and doc files), tested there, and this checkout was then moved to it in one step, since
+  other sessions had uncommitted files here. Four ledgers of theirs had rows that main had also added to: their rows
+  went back after main's, and where main had taken the same number they were renumbered after main's last, with
+  every citation (README › *Bring your branch up to date with main*): AI Music Generator's REQ-008 and REQ-009 became
+  REQ-009 and REQ-010, Reel Creator Opus's REQ-056 to REQ-064 became REQ-057 to REQ-065, and the PowerDirector
+  knowledge inbox's I-419 to I-427 became I-421 to I-429. The PowerDirector Android summary was written again for
+  the 15 design eBugs the update brought in, then the overview.
+- **Roadmaps of the desktop and web products on the Dashboard (user, 2026-12-29).** 「for the dashboard for the other
+  features」, with three Kanban workbooks pasted and labelled 「PDR / PHD　PC」, 「MyEdit / BIz」 and 「Promeo PC」. Until
+  then only PowerDirector and PhotoDirector on iOS and Android had a roadmap; every other product and platform of
+  the menus was dimmed or showed customer support only. Built as: a product's roadmap may name several tabs
+  (`product.json` › `roadmap.sources`), each giving only its own platforms into the one `releases.json`; the reader
+  (`lib/roadmap.ts`) takes the four layouts those workbooks use beside the mobile one; a product or platform with a
+  roadmap and no table is offered in the menus and shows its versions and items; Promeo and MyEdit Biz are new
+  product folders holding only that setting. The two mobile tabs read byte for byte as before (checked against the
+  live sheets, old reader against new), and every new tab was checked row by row against a count made apart from
+  the reader.
+  The agent's calls, not the user's, each a line of `product.json` or of the reader to change: **Mac too**
+  (the PC workbook holds 「PDR Mac」, and PhotoDirector's one tab is 「PhD PC_Mac」), though the message said PC;
+  **MyEdit Web and MyEdit Biz under PC and Mac**, the same releases on both, since the repo has no web platform and
+  the product's support data already calls it 「web on PC and Mac」; **MyEdit Biz as a product of its own**, not a
+  platform of MyEdit Web (its own tab and version line); **not read**: MyEdit App Kanban (its 2027 rows repeat old
+  version numbers, so the next iOS release cannot be told from a past one) and Promeo's iOS and Android Kanbans (no
+  version on any row since 2025); **a dated row with no version number is left out with its items**, as on mobile,
+  which drops the server-side model and content updates of the desktop tabs and PowerDirector Mac's 「Dec.」 content
+  release (GM 2026-12-29); **an FCS date where the sheet has no GM date**, labelled FCS on the page (all of Promeo);
+  **two-part versions padded to three** (Promeo 「8.26」 shows as 8.26.0), as mobile versions always were, and a
+  four-part one kept as written; **no To do card** for a platform with a roadmap and no table (under way needs a
+  table or a draft, 2026-12-07).
+  **Built apart from the checkout.** The checkout had another session's uncommitted edits in the same Dashboard
+  files and was three commits behind main (the To do section), so this was built in a worktree on a branch cut from
+  main (`roadmap-other-products`), its servers and reads run with a scratch state folder so nothing was pushed to
+  the hub and the shared `roadmap-checked.json` was not touched. Main moved seven commits on while it was built
+  (the saves from any computer); the branch was moved onto it before hand-over, with two small conflicts.
+  **Two reviewers, apart from the builder, found what the builder had not:** a search on a platform with no table
+  looked only in the version shown; a product without the reader's platform changed the reader's choice for good
+  (PowerDirector opened on its PC roadmap after a visit to Promeo); a tab shared by two platforms could lose one
+  of them without a word. All three were fixed; the last two are pinned by tests, the search by driving the page's
+  own script over every view. A third pass, on the finished branch, found the platform choice lost again after a
+  reload or Back (the address now carries it), and four ways a sheet one edit away from today's would be misread
+  with no error (a dated row with no OS joining the release above once a broken head cell is mended; an item naming
+  a release with no date yet filed under the one above; a half-filled row ending a release; a stop word matching
+  the start of a title): each fixed with its test, the eight live tabs reading the same before and after.

@@ -18,7 +18,7 @@ import { projectTranscripts, transcriptRuns } from './token-usage.ts';
 
 type Call = { ts: string; id: string; kase: string; tools: { name: string; text: string }[]; kind: string; phone: number; nodeStarts: number; waits: number; record: boolean; image: '' | 'full' | 'look' };
 
-const PHONE_RE = /device(-android)?\.ts|\bdev\s+\S|\/tools\/|(?:^|[\s;])(?:\.|source)\s+tools\/|\bdo\s+"/;
+const PHONE_RE = /device(-android|-web)?\.ts|\bdev\s+\S|\/tools\/|(?:^|[\s;])(?:\.|source)\s+tools\/|\bdo\s+"/;
 export function phoneSteps(cmd: string) {
   // The `dev() { node scripts/device-<platform>.ts "$D" "$@"; }` preamble run.md asks for defines a shortcut, it starts nothing.
   cmd = cmd.replace(/\b\w+\s*\(\)\s*\{[^}]*device(?:-android)?\.ts[^}]*\}/g, '');

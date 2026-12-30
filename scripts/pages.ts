@@ -4,7 +4,7 @@
 // tab bar on top, so one command (and one address, also over the LAN) opens them all and they link to each other (a row
 // on Cases opens …/coverage/#case=TC-012; a case on Coverage opens …/cases/#TC-012). A draft's pages are under
 // /<product>/<feature>/<platform>/draft/<id>/<page>/.
-// Usage: node scripts/pages.ts [--lan [--passcode <code>]] [--port 4386] [--idle <minutes, default 10>]
+// Usage: node scripts/pages.ts [--lan [--passcode <code>]] [--port 4386] [--idle <minutes, default 10; 30 on the hub>]
 //        node scripts/pages.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] [--plan <RUN-PLAN.md>] [--plan-draft <id>] [--lan]
 //   With a feature it prints that table's address (and old /cases/-style links go there); the server is the same one.
 //   --draft       the draft to review (and to show on the coverage page); without it, the approved table
@@ -16,66 +16,135 @@
 // at most MAX_LIVE run at once, the least recently used stops first. What the pages leave on disk is cleared by
 // lib/housekeeping.ts at start and daily.
 // No restart needed after changes: a change under scripts/ stops the running pages (they start again from the new code
-// on the next request; a new run plan or draft is picked up then too) and offers open pages a Reload button; a change
+// on the next request; a new run plan or draft is picked up then too); an open page whose own script changed (its
+// template or the shared ones: pageCodes) shows the Reload button and reloads by itself once that disturbs nobody
+// (cbFresh: back in view, or 30 s with no input; Cases and Design keep the button), the others only read their data again; a change
 // under library/<product>/<feature>/ makes open pages ask whether what they show changed, and only then Progress, Results,
-// Coverage and Design redraw in place (keeping filters, open items and scroll) while Cases offers the Reload button
-// (unsaved review edits are never lost). Only a change to this file or lib/boards.ts needs Ctrl+C and a new start.
+// Coverage and Design redraw in place (keeping filters, open items and scroll); Cases does too while nothing on it is
+// unsaved (2026-12-21) and offers the Reload button otherwise (unsaved review edits are never lost). A change to this file or a lib file it imports starts this server again by
+// itself (user, 2026-12-18; lib/supervise.ts): the first process only keeps the server running, the server ends with
+// RESTART once no save or read is under way, and the next one takes over its port and run plans, so open
+// pages find it again within seconds and nobody signs in again. Only lib/supervise.ts itself needs Ctrl+C and a new start.
+// The Dashboard updates by itself too (user, 2026-12-18): it listens to the same stamps, asks /boards.json?v=<its
+// version> (nothing comes back while the list is the same) and redraws in place, the row being read staying where it
+// is; its lists are built once for every viewer and kept until a file they come from changes (boardsLists).
 // Shared look: scripts/page-shared.css.tpl and page-shared.js.tpl (palette, Taipei times, the usage strip).
 // Each page runs as its own server (review.ts, plan-page.ts --serve, results-page.ts --serve, coverage-page.ts --serve) on a loopback port,
 // and this one forwards to it, adding the tab bar. --lan binds this server to 0.0.0.0, the children stay on 127.0.0.1;
-// other computers enter the passcode first (lib/passcode.ts: printed at start, or --passcode). Review Save is only
-// accepted from this computer.
-import { spawn, type ChildProcess } from 'node:child_process';
+// other computers enter a passcode first only when one is set (--passcode <code>; lib/passcode.ts).
+// Every write a page makes is accepted from any computer that has the page open (user, 2026-12-29: 「save should be
+// made to work on any computer like the pm question save, same for other buttons」), on the hub too, where it is saved
+// in the hub's own folder at once and put in the journal the working computers fetch (lib/hub-saves.ts; `saved`,
+// below). What stays as it was: nothing for a page of another site (crossSite), JSON only where the page sends JSON,
+// the passcode session where one is set, the size limits. A write from another computer is recorded under the name
+// its reader typed, never the owner's (lib/local.ts › writerName). 「This computer」 (`here`) still decides what only
+// the owner may do: delete any To do comment or wish, hand over a run plan, skip the passcode.
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync, watch } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync, watch } from 'node:fs';
 import { createServer, request } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { join, relative, sep } from 'node:path';
-import { createGzip, gzipSync } from 'node:zlib';
+import { pipeline } from 'node:stream';
+import { createGzip, gzip } from 'node:zlib';
 import { filedBugs, hasDraft, listBoards, newestPlan, openDrafts } from './lib/boards.ts';
-import { addComment, allSummaries, askUpdate, deleteComment, markStep } from './lib/summary.ts';
+import { addComment, allSummaries, askUpdate, deleteComment, markStep, overviewView } from './lib/summary.ts';
+import { addWish, allWishes, deleteWish } from './lib/wishlist.ts';
 import { trPending } from './lib/tr-info.ts';
 import { housekeeping } from './lib/housekeeping.ts';
-import { LIBRARY, PLATFORMS, PLATFORM_RE, arg, platformName, twinPlatform, assertIds, canonicalId, atDir, readManifest, tableDir } from './lib/library.ts';
-import { isLocal } from './lib/local.ts';
+import { STATE_HOME } from './lib/legacy-names.ts';
+import { LIBRARY, ROOT, PLATFORMS, PLATFORM_RE, arg, platformName, twinPlatform, assertIds, canonicalId, atDir, readManifest, tableDir } from './lib/library.ts';
+import { REMOTE, atThisComputer, crossSite, sentAsJson, writerName } from './lib/local.ts';
+import { designSource } from './lib/design-home.ts';
+import { type Kind, type Meta, type Scope, fetchHubSaves, fetchedLines, journaled, noteAck, noteOwn, openSave, readJournal, savesHere, savesView, scopeOf } from './lib/hub-saves.ts';
 import { readRegression, setRegression } from './lib/regression.ts';
 import { setSkipped } from './lib/skipped.ts';
 import { readRecords } from './lib/csv.ts';
-import { atBugFigures, atLink as atLinkOf, atReading, refreshAt, refreshSuites, setAtSource, type AtResult, type AtTests } from './lib/at-results.ts';
+import { atBugFigures, atLink as atLinkOf, atReading, refreshAt, refreshSuites, setAtSource, trustedOrigin, type AtResult, type AtTests } from './lib/at-results.ts';
 import { className } from './lib/at-convert.ts';
 import { refreshBugs } from './lib/ebug-status.ts';
+import { linkedCodes } from './lib/closed-bugs.ts';
 import { crashView } from './lib/crash.ts';
 import { eclProduct, knownBugs, refreshKnownBugs, snapshotTargets, weekDue } from './lib/known-bugs.ts';
 import { token as eclToken } from './lib/ebug-status.ts';
-import { qualityStore, qualityView, refreshQuality, setTag } from './lib/quality.ts';
-import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
-import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
-import { withShared } from './lib/page-shared.ts';
+import { markHotfixes, qualityStore, qualityView, refreshQuality, setTag } from './lib/quality.ts';
+import { gaiView } from './lib/gai.ts';
+import { gaiFileFolder, gaiFileState, importGaiFile } from './lib/gai-file.ts';
+import { csPlatforms, csStatus, csView, feedbackStatus, feedbackView, refreshFeedback, refreshSuggestions, setCorrection } from './lib/cs.ts';
+import { errorsByPlatform, markChecked, roadmapChecked, roadmapConfig, roadmapSources, updateRoadmap } from './lib/roadmap.ts';
+import { autoLinkAll } from './lib/roadmap-links.ts';
+import { COOKIE, attempts, hasSession, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
+import { THEME_JS, withShared } from './lib/page-shared.ts';
 import { rulesData } from './lib/rules.ts';
 import { SEAT } from './lib/settings.ts';
+import { copiesAt, hubAddress, hubAnswers, hubFolder, hubPort, hubSetting, hubSsh, isOwnAddress, kickPush, recentRuns } from './lib/hub.ts';
+import { RESTART, SUPERVISED, carried, handOver, importClosure, standalone, supervise, supervised } from './lib/supervise.ts';
 
-const IDLE_MS = Number(arg('idle') ?? 10) * 60_000, MAX_LIVE = 12;
-const argv = process.argv.slice(2), lan = argv.includes('--lan');
+const MAX_LIVE = 12;
+// how long a page's process may take to start, and to send the next piece of an answer, before it counts as stuck
+const START_MS = 60_000, CHILD_MS = 120_000;
+// The hub (user, 2026-12-11; lib/hub.ts): `--hub`, on the computer that marked itself with `hub.ts on` and from the
+// hub's own folder (`hub.ts serve` starts it so), shares on the network (with the hub's passcode when one is set), takes the port of the
+// committed address and follows origin/main by itself. What its pages save is saved in the hub's folder and fetched by the
+// working computers (user, 2026-12-29; lib/hub-saves.ts). The hub keeps its own To do feedback.
+// A plain start on the same computer stays that checkout's own server, on the next port.
+// One start for both (user, 2026-12-17): `--hub` from a working checkout, or any start on a hub marked `--with-pages`,
+// keeps this checkout's own server and starts the hub's beside it (`hub.ts serve`, stopped with this one).
+const argv = process.argv.slice(2);
+const sameDir = (a: string, b: string) => { try { return realpathSync(a) === realpathSync(b); } catch { return a === b; } };
+const inHubFolder = sameDir(ROOT, hubFolder());
+const withHub = !inHubFolder && hubSetting().on && (argv.includes('--hub') || !!hubSetting().withPages);
+const hubMode = argv.includes('--hub') && inHubFolder ? hubSetting() : { on: false as const, passcode: undefined };
+if (argv.includes('--hub') && !hubSetting().on) { console.error('--hub: this computer is not marked as the hub (node scripts/hub.ts on).'); process.exit(2); }
+const lan = argv.includes('--lan') || hubMode.on;
+// a page's process stops after this long without a request: 10 minutes, and 30 on the hub (2026-12-21), where the
+// people looking come and go all day and each new start costs the next visitor about half a second
+const IDLE_MS = Number(arg('idle') ?? (hubMode.on ? 30 : 10)) * 60_000;
 const [cliFeature, cliPlatform] = argv.filter((a, i) => !a.startsWith('--') && !['--draft', '--plan', '--plan-draft', '--port', '--idle', '--passcode'].includes(argv[i - 1]));
 if (cliFeature) assertIds(cliFeature, cliPlatform);
 
 type Ref = { feature: string; platform: string; draft?: string };
 const script = (name: string) => join(import.meta.dirname, name);
+// Node keeps the stripped and compiled scripts between starts (2026-12-28: a page's process spent 30-80 ms of every
+// start on them again); entries follow the source's content, so a scripts change still takes effect at the next start.
+const NODE_ENV = { ...process.env, NODE_COMPILE_CACHE: process.env.NODE_COMPILE_CACHE ?? join(ROOT, 'node_modules', '.cache', 'spec-agent-v2-compile') };
 const base = (r: Ref) => `/${r.feature}/${r.platform}${r.draft ? `/draft/${r.draft}` : ''}`;
 // a run plan other than the newest, named on a command line
 const plans = new Map<string, { md?: string; draft?: string }>();
 const planOf = (r: Ref) => { const auto = newestPlan(r.feature, r.platform), o = plans.get(`${r.feature}|${r.platform}`); return { md: o?.md ?? auto.md, draft: o?.draft ?? auto.draft }; };
 if (cliFeature && (arg('plan') || arg('plan-draft'))) plans.set(`${cliFeature}|${cliPlatform}`, { md: arg('plan'), draft: arg('plan-draft') });
+// what the server before this one handed over when it ended for new code (lib/supervise.ts): a plan handed to it later wins
+type Carry = { port: number; plans: [string, { md?: string; draft?: string }][] };
+const carry = carried<Carry>();
+for (const [k, v] of carry.plans ?? []) plans.set(k, v);
 const cli: Ref | null = cliFeature ? { feature: cliFeature, platform: cliPlatform, draft: arg('draft') } : null;
 if (cli?.draft && !hasDraft(cli.feature, cli.platform, cli.draft)) throw new Error(`No draft ${cli.draft} for ${cli.feature} / ${cli.platform}.`);
 
-type Def = { id: string; path: string; label: string; zh: string; draft?: boolean; argv: (r: Ref) => string[] | null; why?: string };
+// The first process of a start only keeps the server running (lib/supervise.ts): it starts this script again as the
+// server, and again whenever that one ends for new code. The hub's pages started beside a checkout's (withHub) belong
+// to it, so they stay up while this checkout's server is replaced.
+if (!supervised() && !standalone()) {
+  let hub: ChildProcess | undefined;
+  supervise({ args: [script('pages.ts'), ...argv], env: { NODE_COMPILE_CACHE: NODE_ENV.NODE_COMPILE_CACHE },
+    // the hub's own server does the pulling: when it cannot start, pull here so a fix on main still arrives
+    onFail: hubMode.on ? () => { spawnSync(process.execPath, [script('hub.ts'), 'pull', '--quiet'], { stdio: 'inherit', timeout: 150_000 }); } : undefined,
+    onServing: withHub ? () => {
+      hub = spawn(process.execPath, [script('hub.ts'), 'serve'], { stdio: 'inherit', env: { ...process.env, [SUPERVISED]: '' } });
+      hub.on('exit', code => { hub = undefined; if (code) console.log(`Hub: its pages stopped (code ${code}); this checkout's pages go on. Start them again: node scripts/hub.ts serve`); });
+      hub.on('error', e => console.log(`Hub: its pages were not started (${e.message}).`));
+    } : undefined,
+    onEnd: () => { try { hub?.kill('SIGTERM'); } catch {} } });
+  await new Promise(() => {});
+}
+
+type Def = { id: string; path: string; label: string; zh: string; draft?: boolean; argv: (r: Ref) => string[] | null; why?: string; whyTx?: [string, string] };
 const withDraft = (r: Ref) => r.draft ? ['--draft', r.draft] : [];
 const defs: Def[] = [
   { id: 'review', path: 'cases', label: 'Cases', zh: '案例', draft: true, argv: r => [script('review.ts'), r.feature, r.platform, ...withDraft(r), '--port', '4487'] },
   { id: 'plan', path: 'progress', label: 'Progress', zh: '進度',
     argv: r => { const p = planOf(r); return p.md && p.draft ? [script('plan-page.ts'), r.feature, r.platform, p.draft, p.md, '--serve', '4490'] : null; },
-    why: `No run plan: needs a runs/RUN-PLAN-*.md and a draft with phases.json (or --plan and --plan-draft).` },
+    why: `No run plan: needs a runs/RUN-PLAN-*.md and a draft with phases.json (or --plan and --plan-draft).`,
+    whyTx: ['No run is planned for this table yet. Progress opens once a run plan is written.', '這個表格尚未規劃執行。寫好執行計畫後，即可開啟進度。'] },
   { id: 'results', path: 'results', label: 'Results', zh: '結果', argv: r => [script('results-page.ts'), r.feature, r.platform, '--serve', '4492'] },
   { id: 'coverage', path: 'coverage', label: 'Coverage', zh: '覆蓋率', draft: true, argv: r => [script('coverage-page.ts'), r.feature, r.platform, ...withDraft(r), '--serve', '4491'] },
   // the design check (figma skill, references/conformance.md): Figma screens against the app's captures
@@ -85,33 +154,44 @@ const defs: Def[] = [
 const reviewOf = (r: Ref) => r.draft ? ` · draft ${r.draft}` : ` · v${readManifest(r.feature, r.platform)?.version ?? '?'}`;
 
 // A running page. Pages that do not show a draft are the same process for a table and its drafts.
-type Child = { key: string; def: Def; ref: Ref; port?: number; proc?: ChildProcess; error?: string; starting?: Promise<void>; used: number };
+// writing: the requests it is answering that are not a GET (a Save, answers, Design's decisions); stale: its code changed
+// while one of those was under way, so it stops when that is answered (2026-12-29; staleStop, below)
+type Child = { key: string; def: Def; ref: Ref; port?: number; proc?: ChildProcess; error?: string; starting?: Promise<void>; used: number; busy: number; writing: number; stale?: boolean };
 const children = new Map<string, Child>();
 const childOf = (def: Def, ref: Ref) => {
   const key = `${def.id}|${ref.feature}|${ref.platform}|${def.draft ? ref.draft ?? '' : ''}`;
   let c = children.get(key);
-  if (!c) children.set(key, c = { key, def, ref: def.draft ? ref : { feature: ref.feature, platform: ref.platform }, used: 0 });
+  if (!c) children.set(key, c = { key, def, ref: def.draft ? ref : { feature: ref.feature, platform: ref.platform }, used: 0, busy: 0, writing: 0 });
   return c;
 };
 const live = () => [...children.values()].filter(c => c.proc);
-const stopChild = (c: Child) => { const p = c.proc; c.proc = undefined; c.port = undefined; p?.kill(); };
+// one build per page and stamp, shared by every open tab (check, below); a stopped page's go with it (2026-12-28: each
+// kept the page's whole last body for the life of the server)
+const checks = new Map<string, { stamp: number; job: Promise<{ v: string; body: string }> }>();
+const stopChild = (c: Child) => { const p = c.proc; c.proc = undefined; c.port = undefined; c.stale = false; checks.delete(`${c.key}|true`); checks.delete(`${c.key}|false`); p?.kill(); };
 
 // start a child and read its address from the line it prints (it takes the next free port when one is busy)
 function start(c: Child) {
   const args = c.def.argv(c.ref);
   c.error = undefined;
   if (!args) { c.error = c.def.why; return Promise.resolve(); }
+  // the least recently used stop first, but never one that is answering a request right now (2026-12-28: its reader's
+  // page broke off); when every page is answering, this one starts over the limit and the next start evens it out
   const others = live().sort((a, b) => a.used - b.used);
-  while (others.length >= MAX_LIVE) stopChild(others.shift()!);
-  return new Promise<void>(done => {
-    const proc = spawn(process.execPath, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+  for (let over = others.length - MAX_LIVE + 1, i = 0; over > 0 && i < others.length; i++) if (!others[i].busy) { stopChild(others[i]); over--; }
+  return new Promise<void>(settle => {
+    const proc = spawn(process.execPath, args, { stdio: ['ignore', 'pipe', 'pipe'], env: NODE_ENV });
     c.proc = proc;
     let err = '', out = '';
+    // a page that never prints its address (2026-12-28) would leave every visit to it waiting: stopped after START_MS
+    const startMs = c.def.id === 'coverage' ? 3 * START_MS : START_MS;   // Coverage builds its page before it listens
+    const late = setTimeout(() => { if (c.proc !== proc || c.port) return; c.proc = undefined; c.error = `${c.def.label} did not start within ${startMs / 1000} s.`; console.log(`[${c.key}] ${c.error}`); proc.kill(); done(); }, startMs);
+    const done = () => { clearTimeout(late); settle(); };
     // the address line can arrive split over two reads (Windows pipes): read it from what has come so far
     proc.stdout!.on('data', b => { if (c.port) return; out += b; const m = out.match(/http:\/\/127\.0\.0\.1:(\d+)\//); if (m && c.proc === proc) { c.port = +m[1]; out = ''; done(); } });
     proc.stderr!.on('data', b => { err += b; process.stderr.write(`[${c.key}] ${b}`); });
     // stopped on purpose (idle, code change) or replaced: nothing to report, the next request starts it again
-    proc.on('exit', code => { if (c.proc !== proc) { done(); return; } c.proc = undefined; const was = c.port; c.port = undefined; c.error = `${c.def.label} ${was ? 'stopped' : 'did not start'} (exit ${code}): ${err.trim().split('\n').slice(-3).join(' ')}`; done(); });
+    proc.on('exit', code => { if (c.proc !== proc) { done(); return; } c.proc = undefined; const was = c.port; c.port = undefined; c.error = `${c.def.label} ${was ? 'stopped' : 'did not start'} (exit ${code}): ${err.split('\n').map(l => l.trim()).find(l => /^(?:Uncaught )?\w*Error\b/.test(l)) ?? err.trim().split('\n').slice(-3).join(' ')}`; console.log(`[${c.key}] ${c.error}`); done(); });
   });
 }
 // a start stopped on purpose before it was up (a scripts change, the oldest of too many) leaves no port and no error:
@@ -122,10 +202,17 @@ const ensure = (c: Child) => { c.used = Date.now(); return c.port ? Promise.reso
 })().finally(() => { c.starting = undefined; }); };
 setInterval(() => { const now = Date.now(); for (const c of live()) if (now - c.used > IDLE_MS) { console.log(`idle: stopped ${c.key}`); stopChild(c); } }, Math.min(60_000, IDLE_MS / 2)).unref();
 const stop = () => { for (const c of live()) stopChild(c); };
+// A scripts change stops the running pages so they start again with the new code, but not one in the middle of a
+// write (2026-12-29: a Save that met a scripts change, an agent's edit or a pull, was cut after cases.csv and
+// manifest.json were written and before the Excel and HTML views were, and the page said 「Save failed」). That one is
+// marked and stops as soon as its write is answered (the request's close, in handle).
+const staleStop = () => { for (const c of live()) if (c.writing > 0) c.stale = true; else stopChild(c); };
 
+// (a run plan is handed over only with this header: a page of another site cannot make a browser send it, 2026-12-28)
+const HAND_OVER = 'x-spec-agent-v2-hand-over';
 // what answers on a port: nothing (null), a spec agent v2 server (its /__hub reply) or something else ({})
 const hubAt = (port: number, query = '') => new Promise<any>(ok => {
-  const r = request({ host: '127.0.0.1', port, path: `/__hub${query}`, timeout: 800 }, up => { let s = ''; up.on('data', x => s += x); up.on('end', () => { try { ok(JSON.parse(s)); } catch { ok({}); } }); });
+  const r = request({ host: '127.0.0.1', port, path: `/__hub${query}`, timeout: 800, headers: { [HAND_OVER]: '1' } }, up => { let s = ''; up.on('data', x => s += x); up.on('end', () => { try { ok(JSON.parse(s)); } catch { ok({}); } }); });
   r.on('error', () => ok(null)); r.on('timeout', () => { r.destroy(); ok({}); }); r.end();
 });
 const lanLines = (port: number) => Object.entries(networkInterfaces()).flatMap(([name, ifs]) => (ifs ?? [])
@@ -134,41 +221,58 @@ const lanLines = (port: number) => Object.entries(networkInterfaces()).flatMap((
   .filter(i => i.family === 'IPv4' && !i.internal && !i.address.startsWith('169.254.'))
   .map(i => `  LAN: http://${i.address}:${port}/`.padEnd(36) + ` (${name}, for computers on ${i.cidr ?? i.address})`));
 const FIRST_PORT = 4386, LAST_PORT = 4396;
-let port = Number(arg('port') ?? FIRST_PORT);
-if (!arg('port')) {
+let port = Number(arg('port') ?? carry.port ?? FIRST_PORT);
+if (!arg('port') && !carry.port) {
   const ports = Array.from({ length: LAST_PORT - FIRST_PORT + 1 }, (_, i) => FIRST_PORT + i);
   const seen = await Promise.all(ports.map(async p => ({ p, hub: await hubAt(p) })));
   // a server already running here takes over: it is told the run plan, and this start ends
-  const found = seen.find(x => (x.hub?.spec_agent_v2 || x.hub?.casebook) && (x.hub.lan || !lan));
+  const found = seen.find(x => (x.hub?.spec_agent_v2 || x.hub?.casebook) && (x.hub.lan || !lan) && !!x.hub.hub_computer === hubMode.on && (x.hub.root ?? ROOT) === ROOT);   // another checkout's server (the hub's folder) is not this one
   if (found) {
     if (cli && (arg('plan') || arg('plan-draft'))) await hubAt(found.p, `?${new URLSearchParams({ feature: cli.feature, platform: cli.platform, plan: arg('plan') ?? '', planDraft: arg('plan-draft') ?? '' })}`);
     console.log(`Spec Agent v2 pages are already running: http://127.0.0.1:${found.p}${cli ? `${base(cli)}/cases/` : '/'}`);
-    if (found.hub.lan) { for (const l of lanLines(found.p)) console.log(l); if (found.hub.passcode) console.log(`  Passcode for other computers: ${found.hub.passcode}`); }
-    if (arg('passcode') && arg('passcode') !== found.hub.passcode) console.log('  --passcode ignored: the running server keeps its own. Stop it and start again to change it.');
+    if (found.hub.lan) {
+      for (const l of lanLines(found.p)) console.log(l);
+      // Older servers included the value in their local reply. Never echo it.
+      console.log(found.hub.passcodeRequired || found.hub.passcode ? '  Other computers need a passcode.' : '  No passcode is set.');
+    }
+    if (arg('passcode')) console.log('  --passcode ignored. The running server keeps its existing settings.');
     process.exit(0);
   }
   // the first port nothing answers on: listening alone is not enough, macOS lets 127.0.0.1:<port> sit beside a --lan
   // server's 0.0.0.0:<port> and take this computer's requests from it
-  port = seen.find(x => !x.hub)?.p ?? port;
+  // a working checkout's server leaves the hub's port to the hub
+  port = seen.find(x => !x.hub && !(hubSetting().on && !hubMode.on && x.p === hubPort()))?.p ?? port;
+  // the hub listens where hub.json says, or the other computers' links to it break
+  const want = hubMode.on ? hubPort() ?? FIRST_PORT : port;
+  if (want !== port) { if (await hubAt(want)) console.log(`Hub: port ${want} of the committed address is taken by another program; listening on ${port} instead, so ${hubAddress()} will not reach these pages.`); else port = want; }
 }
 if (arg('passcode') && !lan) console.log('--passcode only applies with --lan: this server is for this computer alone.');
-const passcode = lan ? arg('passcode') ?? makePasscode() : null, session = passcode ? sessionOf(passcode) : '', tries = attempts();
+// No passcode unless one is chosen (user, 2026-12-22): --passcode <code>, or on the hub `hub.ts on --passcode <code>`.
+const passcode = lan ? arg('passcode') ?? (hubMode.on ? hubMode.passcode : undefined) ?? null : null, session = passcode ? sessionOf(passcode) : '', tries = attempts();
 const clean = () => { const { files, bytes } = housekeeping(); if (files) console.log(`Cleared ${files} old page files (${Math.round(bytes / 1e6)} MB).`); };
 clean(); setInterval(clean, 24 * 3_600_000).unref();
 // The Kanban roadmap is read again by itself (user, 2026-12-02): every product with product.json › roadmap, when its
 // last read here is 6 hours old (1 hour after a failed read), checked every 30 minutes; GM dates, items and features'
 // versions then follow the sheet without anyone running scripts/roadmap.ts. A change to the files reaches open pages
 // like any library change.
+// A product may be read from several tabs (user, 2026-12-29: the desktop and web products' Kanbans): a tab that cannot
+// be read is logged and kept per platform, the others are read; the read failed as a whole only when every tab did,
+// and one failed tab is enough for the 1-hour retry.
+const readRoadmap = async (p: string) => { const r = await updateRoadmap(p);
+  markChecked(p, r.failed ? r.errors.map(e => `${e.tab}: ${e.error}`).join('; ') : undefined, errorsByPlatform(r.errors));
+  for (const e of r.errors) console.log(`Roadmap ${p}: tab 「${e.tab}」 (${e.platforms.join(', ')}) not read (${e.error}); its releases stay as they were`);
+  return r; };
 let roadmapBusy = false;
 const roadmaps = async () => {
   if (roadmapBusy) return; roadmapBusy = true;
   try {
-    const seen = roadmapChecked(), products = (() => { try { return readdirSync(LIBRARY, { withFileTypes: true }).filter(d => d.isDirectory() && roadmapConfig(d.name)).map(d => d.name); } catch { return []; } })();
+    const seen = roadmapChecked(), products = (() => { try { return readdirSync(LIBRARY, { withFileTypes: true }).filter(d => d.isDirectory() && !/^zz/.test(d.name) && roadmapConfig(d.name)).map(d => d.name); } catch { return []; } })();   // (never a folder the tests make for themselves)
     for (const p of products) {
-      const last = seen[p], wait = last?.error ? 3_600_000 : 6 * 3_600_000;
+      const last = seen[p], wait = last?.error || Object.keys(last?.errors ?? {}).length ? 3_600_000 : 6 * 3_600_000;
       if (last && Date.now() - Date.parse(last.at) < wait) continue;
       try {
-        const r = await updateRoadmap(p); markChecked(p);
+        const r = await readRoadmap(p);
+        for (const l of autoLinkAll(p)) console.log(`Roadmap ${p}: ${l.feature} ${l.platform} linked to ${l.version}`);
         const moved = r.features.filter(f => f.to).map(f => `${f.feature} ${f.platform} → ${f.to}`);
         if (r.changed || r.features.length) console.log(`Roadmap ${p}: ${[r.changed ? 'releases updated' : '', ...r.added.map(x => `+ ${x}`), ...r.moved, ...moved].filter(Boolean).join('; ')}`);
       } catch (e) { markChecked(p, String((e as Error).message)); console.log(`Roadmap ${p}: not read (${(e as Error).message})`); }
@@ -176,23 +280,88 @@ const roadmaps = async () => {
   } finally { roadmapBusy = false; }
 };
 setTimeout(roadmaps, 5_000).unref(); setInterval(roadmaps, 30 * 60_000).unref();
+// The hub follows origin/main (lib/hub.ts › pullOnce: fast-forward only, never a merge or a discard), every 5 minutes,
+// in its own process so a slow fetch holds no page up. Pulled files reach open pages like any other change; only a
+// new pages.ts, lib/boards.ts or lib/hub.ts needs this server started again, and the log says so.
+let pulling = false;
+const followMain = () => {
+  if (pulling) return; pulling = true;
+  const p = spawn(process.execPath, [script('hub.ts'), 'pull', '--quiet'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let out = ''; p.stdout.on('data', x => out += x); p.stderr.on('data', x => out += x);
+  p.on('close', () => {
+    pulling = false; if (out.trim()) console.log(out.trim());
+    // its own code changed: it starts again by itself (restart, below); the watch on scripts/ sees the same files
+    if (/the pages server itself changed/.test(out) && supervised()) { restart('a pull changed the server\'s own code'); return; }
+    // then what the other computers removed or read (lib/hub.ts › tidy, mergeState)
+    const t = spawn(process.execPath, [script('hub.ts'), 'tidy', '--quiet'], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let said = ''; t.stdout.on('data', x => said += x); t.on('close', () => { if (said.trim()) console.log(said.trim()); }); t.on('error', () => {});
+  });
+  p.on('error', e => { pulling = false; console.log(`Hub: pull not run (${e.message})`); });
+};
+if (hubMode.on) { setTimeout(followMain, 15_000).unref(); setInterval(followMain, 5 * 60_000).unref(); }
+// A working checkout sends its files to the hub while its pages are open (user, 2026-12-17; lib/hub.ts › TIERS): every
+// 10 minutes the small files of each feature with a run that recorded something since, every hour the small files of
+// everything. Each push is its own process and a second one waits its turn; with no hub named nothing is asked.
+if (!hubMode.on && !inHubFolder && hubAddress() && (hubSetting().on || hubSsh())) {
+  const sendRunning = () => { for (const f of new Set(recentRuns(ROOT, ['library/'], 10 * 60_000).map(r => r.split('/').slice(1, 3).join('/')))) kickPush({ scope: f, tier: 'light', gapMs: 5 * 60_000 }); };
+  setInterval(sendRunning, 10 * 60_000).unref();
+  setTimeout(() => kickPush({ tier: 'light', gapMs: 50 * 60_000 }), 60_000).unref(); setInterval(() => kickPush({ tier: 'light', gapMs: 50 * 60_000 }), 60 * 60_000).unref();
+}
+// ... and takes what was saved on the hub's pages (user, 2026-12-29; lib/hub-saves.ts): asked 20 s after the start and
+// every 2 minutes, applied to this checkout whole or not at all; the library watch then tells the open pages. A push
+// asks too, before it sends (hub.ts push). A conflict is said once in the log and stays on the pages until settled.
+if (!hubMode.on && !inHubFolder && hubAddress()) {
+  let asking = false;
+  const takeSaves = async () => { if (asking) return; asking = true;
+    try { for (const l of fetchedLines(await fetchHubSaves())) console.log(`Hub: ${l}`); } catch (e) { console.log(`Hub: saves made on its pages were not fetched (${(e as Error).message})`); } finally { asking = false; } };
+  setTimeout(takeSaves, 20_000).unref(); setInterval(takeSaves, 2 * 60_000).unref();
+}
 // The Dashboard's reload button beside the Kanban link (user, 2026-12-03): read one product's sheet now, from any
 // computer that reached the page (the sheet is read without a sign-in); a second click joins the read under way.
-const roadmapReading = new Map<string, Promise<unknown>>();
+// The page names the platform it shows (2026-12-29): the answer is a failure when that platform's tab could not be
+// read (with no platform, any tab), with the list as the tabs that were read left it.
+const roadmapReading = new Map<string, ReturnType<typeof readRoadmap>>();
+// The GAI engines' saved copy of the workbook (user, 2026-12-28; lib/gai-file.ts): another app with the Microsoft 365
+// connector saves the original .xlsx into a folder of this computer, and this server imports it by itself: when the
+// file changes, every 5 minutes, and when a reader presses the refresh button beside the sheet link (any computer
+// that reached the page, the hub included: it reads this computer's own file and saves a reading, not the library).
+const gaiCopy = async (why: string) => { const r = await importGaiFile({ quietRepeat: true });
+  if (r.status === 'imported') console.log(`GAI engines: ${r.reading!.engines.length} engines from the saved copy (${why})`);
+  else if (r.status === 'failed' && why !== 'timer') console.log(`GAI engines: the saved copy was not read (${r.error})`); };
+setTimeout(() => gaiCopy('start'), 8_000).unref(); setInterval(() => gaiCopy('timer'), 5 * 60_000).unref();
+{ let watched = '', ino = 0, w: import('node:fs').FSWatcher | null = null, t: NodeJS.Timeout | undefined;
+  // the folder is watched, not the file: a copy saved over the old one is often a new file under the same name.
+  // One watcher at a time: closed when the setting names another folder or the folder went, made again when the
+  // folder was deleted and created anew (another inode under the same name)
+  const drop = () => { try { w?.close(); } catch {} w = null; watched = ''; ino = 0; };
+  const follow = () => { const d = gaiFileFolder(); let now = 0; try { now = d ? statSync(d).ino : 0; } catch {}
+    if (w && (d !== watched || now !== ino)) drop();
+    if (!d || w) return;
+    try { w = watch(d, () => { clearTimeout(t); t = setTimeout(() => gaiCopy('the file changed'), 3_000); }); w.on('error', drop); watched = d; ino = now; } catch { drop(); } };
+  follow(); setInterval(follow, 60_000).unref(); }
+async function reloadGai(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
+  const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
+  for await (const _ of req) { /* the request names nothing */ }
+  const r = await importGaiFile();
+  json(r.status === 'failed' ? 502 : 200, { ...boardsData(req), gaiRefreshed: { status: r.status, at: r.at ?? '' }, ...(r.status === 'failed' ? { error: r.error } : {}) });
+}
 async function reloadRoadmap(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 1024) break; }
   try {
-    const product = String(JSON.parse(raw).product ?? '');
+    const body = JSON.parse(raw), product = String(body.product ?? ''), platform = String(body.platform ?? '');
     if (!/^[a-z0-9-]+$/.test(product) || !roadmapConfig(product)) { json(400, { error: `No Kanban roadmap for ${product}` }); return; }
     let run = roadmapReading.get(product);
     if (!run) {
-      run = updateRoadmap(product).then(r => { markChecked(product); return r; }, e => { markChecked(product, String((e as Error).message)); throw e; })
+      run = readRoadmap(product).then(r => { autoLinkAll(product); return r; }, e => { markChecked(product, String((e as Error).message)); throw e; })
         .finally(() => roadmapReading.delete(product));
       roadmapReading.set(product, run);
     }
-    try { await run; } catch (e) { json(502, { ...boardsData(isLocal(req.socket.remoteAddress)), error: (e as Error).message }); return; }
-    json(200, boardsData(isLocal(req.socket.remoteAddress)));
+    // (a platform no tab gives is shown with the product's first tab, so it is answered like no platform)
+    const asked = roadmapSources(product).some(s => s.platforms.includes(platform)) ? platform : '';
+    let failed: string;
+    try { failed = (await run).errors.filter(e => !asked || e.platforms.includes(asked)).map(e => `${e.tab}: ${e.error}`).join('; '); } catch (e) { failed = (e as Error).message || 'not read'; }
+    json(failed ? 502 : 200, { ...boardsData(req), ...(failed ? { error: failed } : {}) });
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
@@ -201,11 +370,16 @@ async function reloadRoadmap(req: import('node:http').IncomingMessage, res: impo
 // over /__events (one open tab holds the connection and passes them on, so tabs do not use up the browser's six
 // connections to this address; where it cannot, e.g. over --lan, the tab bar polls /__stamp every 3 s); on a new stamp
 // it asks /<page>/__check whether its page changed (below) and redraws or offers Reload only if so.
+// The Dashboard listens too (user, 2026-12-18): `dash` moves with anything its lists are built from (the library, the
+// repo's at/ folder, and the readings kept in the state folder: eBug statuses, AT results, TR versions, To do
+// summaries), `crash` and `quality` with what its last two tabs fetch on their own.
 const started = Date.now(), touched = new Map<string, number>();
-let codeStamp = started;
+let codeStamp = started, dashStamp = started, crashStamp = started, qualityStamp = started;
 const stampOf = (feature: string) => touched.get(feature) ?? started;
 const listeners = new Set<import('node:http').ServerResponse>();
-const stamps = () => JSON.stringify({ code: codeStamp, stamps: Object.fromEntries(touched) });
+// `pages` says which page script each kind of page runs (pageCodes, below): a page reloads only when its own moved
+// (user, 2026-12-18), not for every scripts change or server restart, after which it only reads its data again.
+const stamps = () => JSON.stringify({ code: codeStamp, dash: dashStamp, crash: crashStamp, quality: qualityStamp, pages: pageCodes(), stamps: Object.fromEntries(touched) });
 const tell = () => { for (const r of listeners) r.write(`data: ${stamps()}\n\n`); };
 setInterval(() => { for (const r of listeners) r.write(': ping\n\n'); }, 30_000).unref();
 // Windows (user, 2026-11-09: pages needed a second visit, or backing out and entering again): fs.watch there also fires
@@ -227,23 +401,75 @@ const debounce = (ms: number, dir: string, f: (names: string[]) => void) => { le
     const real = n.filter(written(dir)).map(x => x.split(sep).join('/'));
     if (real.length) f(real);
   }, ms); }; };
+// This server's own code: the script and every lib file it imports are held in memory, so a change to one of them
+// needs a new process (user, 2026-12-18: the list said 2 files and the hub restarted for 3, of the 32 it holds).
+const ownFiles = new Set([...importClosure(script('pages.ts'))].map(f => relative(import.meta.dirname, f).split(sep).join('/')));
+// End for new code, to be started again by the supervisor, once nothing would be cut off: a Save or another change
+// being written (any request but a GET), a roadmap or eCL read, a pull. After 2 minutes it goes anyway.
+let writes = 0, restarting = false;
+const busyNow = () => writes > 0 || roadmapBusy || snapshotting || pulling;
+function restart(why: string) {
+  if (restarting) return; restarting = true;
+  console.log(`${why}: starting the pages server again with the new code${busyNow() ? ', once the save or read under way is done' : ''}.`);
+  const from = Date.now();
+  const go = () => { if (busyNow() && Date.now() - from < 120_000) { setTimeout(go, 500); return; } stop(); process.exit(RESTART); };
+  setTimeout(go, 300);   // a pull or a checkout writes its files one after the other
+}
 watch(import.meta.dirname, { recursive: true }, debounce(400, import.meta.dirname, names => {
-  if (names.every(n => /^(pages\.ts|lib\/boards\.ts)$/.test(n))) { console.log(`${names[0]} changed: Ctrl+C and start it again to use the new version.`); return; }
+  const mine = names.filter(n => ownFiles.has(n));
+  if (mine.length && !supervised()) { console.log(`${mine[0]} changed: Ctrl+C and start it again to use the new version.`); if (mine.length === names.length) return; }
   console.log(`scripts changed (${[...new Set(names)].slice(0, 3).join(', ')}): stopping the running pages, they start again when asked for`);
-  stop();
+  staleStop(); pageCodesKept = null;
   codeStamp = Date.now(); tell();
+  if (mine.length && supervised()) restart(`${mine.slice(0, 3).join(', ')} changed`);
 }));
 // One watch on the whole library, whichever tables are open. tokens.jsonl is topped up by the Progress page's own
 // builds: Progress re-checks every 10 s anyway, and counting it here would make every page re-check after each of them
 if (existsSync(LIBRARY)) watch(LIBRARY, { recursive: true }, debounce(1500, LIBRARY, names => {
-  const features = new Set(names.filter(n => !n.endsWith('tokens.jsonl') && !n.endsWith('.DS_Store')).map(n => n.split('/').slice(0, 2).join('/')).filter(f => f.includes('/') && !f.endsWith('/knowledge')));
+  const real = names.filter(n => !n.endsWith('tokens.jsonl') && !n.endsWith('.DS_Store'));
+  const features = new Set(real.map(n => n.split('/').slice(0, 2).join('/')).filter(f => f.includes('/') && !f.endsWith('/knowledge')));
   if (!features.size) return;
-  const now = Date.now();
+  const now = Date.now(); dashStamp = now;
+  // a product's own files (releases.json, the escaped bugs' tags, skipped.json) are read by the last two tabs as well
+  if (real.some(n => n.split('/').length === 2)) crashStamp = qualityStamp = now;
   for (const f of features) touched.set(f, now);
   // a new run plan or draft: Progress starts again from it when it is next asked for
   for (const c of live()) if (c.def.id === 'plan' && features.has(c.ref.feature) && c.def.argv(c.ref)?.join(' ') !== c.proc?.spawnargs.slice(1).join(' ')) { console.log(`run plan changed for ${c.ref.feature} / ${c.ref.platform}`); stopChild(c); }
   tell();
 }));
+// The Cases page's template is outside scripts/ (templates/table.html, read on every view): a change to it is new
+// page script for the open Cases pages, and was seen by nothing before 2026-12-21.
+const TEMPLATES = join(ROOT, 'templates');
+if (existsSync(TEMPLATES)) watch(TEMPLATES, { recursive: true }, debounce(400, TEMPLATES, () => { pageCodesKept = null; codeStamp = Date.now(); tell(); }));
+// The AT conversions (at/<platform>/<product>/<feature>/) and the readings kept on this computer were watched by
+// nothing (user, 2026-12-18): a new conversion, a Refresh's statuses, a summary an agent wrote or a crash reading
+// showed only after a reload. Of the state folder only the files the pages show count: it also holds logs and builds.
+const AT_ROOT = join(ROOT, 'at');
+if (existsSync(AT_ROOT)) watch(AT_ROOT, { recursive: true }, debounce(1500, AT_ROOT, names => {
+  const now = Date.now(); dashStamp = now;
+  for (const n of names) { const [, product, feature] = n.split('/'); if (product && feature) touched.set(`${product}/${feature}`, now); }
+  tell();
+}));
+// (hub-saves: the hub's journal and the computers' acknowledgements, and this checkout's own record of what it took
+// or could not: the pages show both, 2026-12-29)
+const STATE_SHOWN = /^(?:(ebug-status|at-results|tr-cache|roadmap-checked)\.json|(summary|wishlist|gai)\/|(crash|known-bugs)\/|(quality|cs)\/|(answers)\/|(hub-saves\/(?:index|acks)\.json$|hub-saves-taken\.json$))/;
+if (existsSync(STATE_HOME)) watch(STATE_HOME, { recursive: true }, (() => {
+  const seen = debounce(1500, STATE_HOME, names => {
+    const now = Date.now(); let any = false;
+    for (const n of names) { const m = STATE_SHOWN.exec(n); if (!m) continue; any = true;
+      // an answer saved on the hub's pages (lib/questions.ts): that table's Cases page and the Dashboard's counts
+      if (m[5]) { const f = n.slice('answers/'.length).replace(/\.json$/, ''); if (/^[a-z0-9-]+\/[a-z0-9-]+$/.test(f)) touched.set(f, now); dashStamp = now; }
+      // a save taken, acknowledged or in conflict: the tables it is about, and every list that shows marks
+      if (m[6]) { for (const f of savedFeatures()) touched.set(f, now); dashStamp = crashStamp = qualityStamp = now; }
+      if (m[1] || m[2]) dashStamp = now; if (m[3]) crashStamp = now; if (m[4]) qualityStamp = now;
+      if (m[1] === 'ebug-status') crashStamp = qualityStamp = now;
+      // the customer-support readings (lib/cs.ts) are on Released versions and say which platforms the Dashboard lists
+      if (m[4] === 'cs') dashStamp = now; }
+    if (any) tell();
+  });
+  // a log line or a pid file is not worth a look at the disk
+  return (ev: string, name: string | Buffer | null) => { if (name && STATE_SHOWN.test(String(name).split(sep).join('/'))) seen(ev, name); };
+})());
 process.on('exit', stop);
 for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.once(s, () => process.exit(0));
 
@@ -259,8 +485,12 @@ const tabName = (d: Def, r: Ref) => d.id === 'review' ? tx(`${d.label}${reviewOf
 const problem = (d: Def, r: Ref) => (d.id === 'plan' && !d.argv(r) ? d.why : undefined) ?? (({ proc, error }) => proc || error === d.why ? undefined : error)(childOf(d, r));
 // one tab of the bar: a link, or a greyed-out name when the page cannot open (data-cb-tab: the bar swaps it when that
 // changes; not data-t, which the pages use for their own translations)
-const tabHtml = (d: Def, r: Ref, current: string) => { const why = problem(d, r); return why
-  ? `<span class="off" data-cb-tab="${d.id}" title="${esc(why)}">${tabName(d, r)}</span>`
+// The reason is text of the bar, in both languages and plain words (2026-12-28: it was a hover title naming files and
+// script flags, which a keyboard or a phone never showed): the name takes focus, and the reason shows under it on
+// focus, hover and tap. The file-level detail and a failed start's error stay in the server's log.
+const FAILED: [string, string] = ['This page could not start. Reload to try again.', '此頁面無法啟動，請重新載入再試一次。'];
+const tabHtml = (d: Def, r: Ref, current: string) => { const why = problem(d, r), [en, zh] = why === d.why && d.whyTx ? d.whyTx : FAILED; return why
+  ? `<span class="off" data-cb-tab="${d.id}" role="link" aria-disabled="true" tabindex="0" aria-describedby="cb-why-${d.id}">${tabName(d, r)}<span class="cb-why" id="cb-why-${d.id}" role="tooltip">${tx(en, zh)}</span></span>`
   : `<a data-cb-tab="${d.id}" href="${base(r)}/${d.path}/"${d.id === current ? ' aria-current="page"' : ''}>${tabName(d, r)}</a>`; };
 // the same page on another platform's table: its draft of the same id if it has one, else the approved table, else its newest draft
 const otherPlatform = (r: Ref, path: string, p: string) => {
@@ -284,7 +514,12 @@ const barCss = `<style>
 .cb-tabs a,.cb-tabs span.off{padding:4px 12px;border-radius:var(--r-md, 6px);color:#c9d3dd;text-decoration:none}
 .cb-tabs a:hover{background:#2c3a4a;color:#fff}
 .cb-tabs a[aria-current="page"]{background:#3d6fd9;color:#fff}
-.cb-tabs span.off{opacity:.45;cursor:not-allowed}
+.cb-tabs span.off{position:relative;cursor:not-allowed}
+.cb-tabs span.off>[data-en]{opacity:.45}
+.cb-tabs span.off:focus-visible{outline:2px solid #8fb4ff;outline-offset:1px}
+.cb-tabs .cb-why{display:none;position:absolute;z-index:60;top:calc(100% + 4px);left:0;width:max-content;max-width:min(300px,80vw);padding:8px 12px;border-radius:var(--r-md, 6px);background:#fff;color:#1d2733;font-size:var(--fs-xs, 12px);font-weight:500;line-height:1.45;white-space:normal;box-shadow:0 4px 16px rgba(0,0,0,.28);cursor:default}
+.cb-tabs span.off:hover .cb-why,.cb-tabs span.off:focus .cb-why{display:block}
+@media (max-width:600px){.cb-tabs{position:relative}.cb-tabs span.off{position:static}.cb-tabs .cb-why{top:100%;left:12px;right:12px;width:auto;max-width:none}}
 .cb-tabs a.cb-new{box-shadow:inset 0 0 0 2px #e0a526;color:#fff}
 .cb-tabs .cb-note{margin-left:auto;font-size:var(--fs-xs, 12px);opacity:.7}
 .cb-tabs .cb-lang{display:inline-flex;border:1px solid #3a4a5c;border-radius:var(--r-md, 6px);overflow:hidden;margin-left:8px}
@@ -294,11 +529,68 @@ const barCss = `<style>
 .cb-tabs .cb-upd[hidden]{display:none}
 @media print{.cb-tabs{display:none}}
 </style>`;
+// Two pieces of page script the tab bar and the Dashboard share.
+// QUIET_JS: cbQuiet(f) runs f with every innerHTML write turned into a patch of only the nodes that differ, so a
+// redraw in the background keeps scroll, focus, selection, open menus and loaded images (SVG is drawn as before).
+// cbKeep(draw, rows) is a redraw nobody asked for (the files changed, a run recorded a result), which must not move
+// what is being read (user, 2026-12-18): draw runs inside cbQuiet, the first of `rows` in view is put back where it
+// was when rows came or went above it, and every <details> stays as the reader left it. Rows are known by their id,
+// else by the first link they hold, else by their text; where the rows scroll inside a box of their own (the Cases
+// table), that box is the one put back. An open hover menu is being chosen from: it waits for the choice.
+const QUIET_JS = `const cbQuiet=(()=>{const H=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML'),XH='http://www.w3.org/1999/xhtml';
+const same=(o,m)=>o.nodeType===m.nodeType&&(o.nodeType!==1||o.tagName===m.tagName&&o.id===m.id);
+const sync=(a,b)=>{let i=0;for(const m of [...b.childNodes]){const o=a.childNodes[i];
+  if(!o)a.appendChild(m);else if(same(o,m))patch(o,m);
+  else{const k=m.nodeType===1&&m.id?[...a.children].find(x=>x.id===m.id&&x.tagName===m.tagName):null;if(k){a.insertBefore(k,o);patch(k,m)}else a.insertBefore(m,o)}
+  i++}while(a.childNodes.length>i)a.lastChild.remove()};
+const patch=(o,m)=>{if(o.nodeType!==1){if(o.nodeValue!==m.nodeValue)o.nodeValue=m.nodeValue;return}
+  if(o.isEqualNode(m))return;
+  for(const x of m.attributes)if(o.getAttribute(x.name)!==x.value)o.setAttribute(x.name,x.value);
+  for(const x of [...o.attributes])if(!m.hasAttribute(x.name))o.removeAttribute(x.name);
+  const tg=o.tagName;if((tg==='INPUT'||tg==='TEXTAREA')&&o===document.activeElement)return;
+  if(tg==='INPUT'){if(o.type==='checkbox'||o.type==='radio')o.checked=m.hasAttribute('checked');else o.value=m.getAttribute('value')??'';return}
+  const tv=tg==='TEXTAREA'?m.textContent:'';sync(o,m);if(tg==='TEXTAREA')o.value=tv;
+  if(tg==='SELECT'){const k=[...o.options].findIndex(x=>x.hasAttribute('selected'));o.selectedIndex=k<0?0:k}};
+const morph=(el,h)=>{const t=document.createElement('template');H.set.call(t,h);sync(el,t.content)};
+return f=>{Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,get:H.get,set(h){if(this.isConnected&&this.namespaceURI===XH&&this.tagName!=='TEMPLATE')morph(this,String(h));else H.set.call(this,h)}});
+  try{return f()}finally{Object.defineProperty(Element.prototype,'innerHTML',H)}}})();
+const cbKeep=(draw,rows)=>{if(document.querySelector('.cb-hm')?.getClientRects().length){setTimeout(()=>cbKeep(draw,rows),2000);return}
+  const key=e=>e.id?'#'+e.id:e.dataset.k||e.dataset.st||e.querySelector('a[href]')?.getAttribute('href')||(/^(TR|LI|DETAILS)$/.test(e.tagName)?e.tagName+':'+(e.tagName==='DETAILS'?e.querySelector('summary>span')||e.querySelector('summary')||e:e).textContent.trim().slice(0,80):''),all=()=>[...document.querySelectorAll(rows)];
+  let box=all()[0]?.parentElement;for(;box&&box!==document.body&&box!==document.documentElement;box=box.parentElement){const o=getComputedStyle(box).overflowY;if((o==='auto'||o==='scroll')&&box.scrollTop>0)break}
+  if(box===document.body||box===document.documentElement)box=null;
+  const top=box?box.getBoundingClientRect().top:Math.max(0,document.querySelector('.cb-tabs')?.getBoundingClientRect().bottom??0),first=box||scrollY>0?all().find(e=>key(e)&&e.getBoundingClientRect().top>=top):null,k=first&&key(first),y=first?.getBoundingClientRect().top;
+  const open=new Map([...document.querySelectorAll('details')].map(d=>[key(d),d.open])),root=document.documentElement,was=root.style.overflowAnchor;root.style.overflowAnchor='none';
+  try{cbQuiet(draw);for(const d of document.querySelectorAll('details')){const o=open.get(key(d));if(key(d)&&o!==undefined&&d.open!==o)d.open=o}
+    const now=k&&(first.isConnected&&key(first)===k?first:all().find(e=>key(e)===k));if(now){const d=now.getBoundingClientRect().top-y;if(Math.abs(d)>=1){if(box)box.scrollTop+=d;else scrollBy(0,d)}}}
+  finally{root.style.overflowAnchor=was}};`;
+// LIVE_JS: cbLive(got) calls got with each set of stamps the server sends. One tab per browser holds /__events (a
+// Web Lock) and passes each one to the others (BroadcastChannel); the next tab takes over when it closes. Locks need
+// a secure context (localhost, not a LAN address): there, /__stamp is asked every 3 s instead.
+// The holder lets go when its tab is put to sleep (Edge's sleeping tabs on Windows), frozen or left for the back/forward
+// cache, so another open tab takes the connection over, and asks again when it is back (user, 2026-11-09: pages had
+// to be left and entered again). A tab put to sleep while still waiting for the lock leaves the queue too (abort), so
+// the lock never goes to a tab that cannot open the connection; freeze and resume are fired at document.
+// New page script (user, 2026-12-18): cbFresh(busy, show) gives the function to call when this page's own script
+// changed on the server. It calls show (the Reload button, where there is one) and reloads by itself once that
+// disturbs nobody: when the tab comes back into view, or after 30 s with no pointer, key or scroll, and never while
+// busy() says something is unsaved, text is being typed, or a dialog or menu is open. cbReload keeps the scroll
+// position across the reload (sessionStorage, read back once on the next load of the same address).
+const LIVE_JS = `const cbLive=got=>{if(navigator.locks&&window.BroadcastChannel){const bc=new BroadcastChannel('spec-agent-v2-stamps');bc.onmessage=e=>got(e.data);let es=null,free=null,wait=null;
+  const hold=()=>{if(free||wait)return;const ac=new AbortController();wait=ac;navigator.locks.request('spec-agent-v2-events',{signal:ac.signal},()=>new Promise(r=>{wait=null;free=()=>{free=null;es&&es.close();es=null;r()};es=new EventSource('/__events');es.onmessage=e=>{const s=JSON.parse(e.data);bc.postMessage(s);got(s)}})).catch(()=>{if(wait===ac)wait=null})};
+  const drop=()=>{if(wait){wait.abort();wait=null}free&&free()};
+  addEventListener('pagehide',drop);document.addEventListener('freeze',drop);addEventListener('pageshow',e=>{if(e.persisted)hold()});document.addEventListener('resume',hold);hold()}
+else setInterval(async()=>{let s;try{s=await(await fetch('/__stamp',{cache:'no-store'})).json()}catch(e){return}got(s)},3000)};
+const cbReload=()=>{try{sessionStorage.setItem('spec-agent-v2-scroll',JSON.stringify({p:location.pathname,y:scrollY,t:Date.now()}))}catch(e){}location.reload()};
+try{const k='spec-agent-v2-scroll',j=JSON.parse(sessionStorage.getItem(k)||'null');sessionStorage.removeItem(k);if(j&&j.p===location.pathname&&Date.now()-j.t<15000)addEventListener('load',()=>setTimeout(()=>scrollTo(0,j.y),60))}catch(e){}
+const cbFresh=(busy,show)=>{let act=Date.now(),due=0;for(const e of['pointerdown','pointermove','keydown','wheel','scroll','touchstart'])addEventListener(e,()=>{act=Date.now()},{passive:true,capture:true});
+  const typing=()=>{const a=document.activeElement;return!!a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!!a.value&&a.type!=='search'},held=()=>busy()||typing()||!!document.querySelector('dialog[open]')||!!document.querySelector('.cb-hm')?.getClientRects().length;
+  addEventListener('visibilitychange',()=>{if(due&&!document.hidden&&!held())cbReload()});
+  return()=>{if(due)return;due=1;show&&show();setInterval(()=>{if(!document.hidden&&Date.now()-act>30000&&!held())cbReload()},5000)}};`;
 const shareNote = () => lan ? tx('Shared on the network', '已在區域網路分享') : tx('This computer only', '僅限本機');
 // 「All features」 opens the Dashboard on this table's product and platform (user, 2026-12-01: from PDR iOS it went back
 // to the default PDR Android).
 // A converted table's agentic pages link to its AT pages (user, 2026-12-01: 「Agentic results」 on the AT pages led here with
-// no way back). Not a sixth tab: a link out, shown only once the table has a conversion (at/<platform>/<feature>/conversion.json).
+// no way back). Not a sixth tab: a link out, shown only once the table has a conversion (at/<platform>/<product>/<feature>/conversion.json).
 const atLink = (r: Ref) => existsSync(join(atDir(r.feature, r.platform), 'conversion.json'))
   ? `<span class="cb-sep"></span><a href="/${r.feature}/${r.platform}/at/" title="${esc('The AT pages of this table: checklist, coverage, AT results')}">${tx('AT checklist ↗', 'AT 清單 ↗')}</a>` : '';
 const tabBar = (r: Ref, current: string, version = '', gone = false) => {
@@ -319,133 +611,231 @@ show(l);
 // scripts change) shows the button too, and reloads a hidden tab other than Cases.
 // this table's place on the navigation page: Recent, and the tab it opens on
 try{const k='spec-agent-v2-seen',m=JSON.parse(localStorage.getItem(k)||'{}');m[${JSON.stringify(base(r))}]={path:${JSON.stringify(path)},at:Date.now()};localStorage.setItem(k,JSON.stringify(m))}catch(e){}
-const C=SPEC_AGENT_V2,u=n.querySelector('.cb-upd'),cur=${JSON.stringify(current)},F=${JSON.stringify(r.feature)};let d0=${stampOf(r.feature)},c0=${codeStamp},v=${JSON.stringify(version)},gone=${gone},busy=0,again=0,later=0,stale=0;u.onclick=()=>location.reload();
-const H=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML'),XH='http://www.w3.org/1999/xhtml';
-const same=(o,m)=>o.nodeType===m.nodeType&&(o.nodeType!==1||o.tagName===m.tagName&&o.id===m.id);
-const sync=(a,b)=>{let i=0;for(const m of [...b.childNodes]){const o=a.childNodes[i];
-  if(!o)a.appendChild(m);else if(same(o,m))patch(o,m);
-  else{const k=m.nodeType===1&&m.id?[...a.children].find(x=>x.id===m.id&&x.tagName===m.tagName):null;if(k){a.insertBefore(k,o);patch(k,m)}else a.insertBefore(m,o)}
-  i++}while(a.childNodes.length>i)a.lastChild.remove()};
-const patch=(o,m)=>{if(o.nodeType!==1){if(o.nodeValue!==m.nodeValue)o.nodeValue=m.nodeValue;return}
-  if(o.isEqualNode(m))return;
-  for(const x of m.attributes)if(o.getAttribute(x.name)!==x.value)o.setAttribute(x.name,x.value);
-  for(const x of [...o.attributes])if(!m.hasAttribute(x.name))o.removeAttribute(x.name);
-  const tg=o.tagName;if((tg==='INPUT'||tg==='TEXTAREA')&&o===document.activeElement)return;
-  if(tg==='INPUT'){if(o.type==='checkbox'||o.type==='radio')o.checked=m.hasAttribute('checked');else o.value=m.getAttribute('value')??'';return}
-  sync(o,m);if(tg==='TEXTAREA')o.value=m.textContent;
-  if(tg==='SELECT'){const k=[...o.options].findIndex(x=>x.hasAttribute('selected'));o.selectedIndex=k<0?0:k}};
-const morph=(el,h)=>{const t=document.createElement('template');H.set.call(t,h);sync(el,t.content)};
-C.quiet=f=>{Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,get:H.get,set(h){if(this.isConnected&&this.namespaceURI===XH&&this.tagName!=='TEMPLATE')morph(this,String(h));else H.set.call(this,h)}});
-  try{return f()}finally{Object.defineProperty(Element.prototype,'innerHTML',H)}};
+const C=SPEC_AGENT_V2,u=n.querySelector('.cb-upd'),cur=${JSON.stringify(current)},F=${JSON.stringify(r.feature)};let d0=${stampOf(r.feature)},c0=${codeStamp},p0=${JSON.stringify(pageCodes()[current] ?? '')},v=${JSON.stringify(version)},gone=${gone},busy=0,again=0,later=0;
+const H=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+${QUIET_JS}
+C.quiet=cbQuiet;C.keep=cbKeep;
+${LIVE_JS}
+u.onclick=()=>cbReload();
+// Cases and Design hold edits nobody saved yet: they keep the button, unless the page says it has none (C.busy)
+const fresh=cbFresh(()=>C.busy?!!C.busy():cur==='review'||cur==='design',()=>{u.hidden=false});
 // a hidden tab asks for nothing, so its page process can stop when idle; it catches up when it is shown
 C.check=async fresh=>{if(document.hidden){later=1;return}if(busy){again=1;return}busy=1;try{const r=await fetch('__check?v='+encodeURIComponent(v)+(C.onData?'&data=1':'')+(fresh?'&fresh=1':''),{cache:'no-store'});
-  if(r.status!==200)return;const j=await r.json();v=j.v;if(gone)return location.reload();if(C.onData)C.quiet(()=>C.onData(j.data));else u.hidden=false}catch(e){}finally{busy=0;if(again){again=0;C.check()}}};
+  if(r.status!==200)return;const j=await r.json();v=j.v;if(gone)return location.reload();if(C.onData){if(C.quiet(()=>C.onData(j.data))===false)u.hidden=false}else u.hidden=false}catch(e){}finally{busy=0;if(again){again=0;C.check()}}};
 // the tabs follow the files too: a run plan added (or removed) turns Progress into a link (or back) with no reload
 const tabs=async()=>{try{const r=await fetch('__tabs',{cache:'no-store'});if(!r.ok)return;const t=await r.json();
   for(const[id,h]of Object.entries(t)){const o=n.querySelector('[data-cb-tab="'+id+'"]');if(!o||o.outerHTML===h)continue;const x=document.createElement('template');H.set.call(x,h);const e=x.content.firstElementChild;e.querySelectorAll('[data-zh]').forEach(y=>y.textContent=y.dataset[C.lang]);
   // a page that just became available is outlined (like the Reload button), so the change is seen
-  if(o.tagName!=='A'&&e.tagName==='A'){e.classList.add('cb-new');e.title=C.lang==='zh'?'已可開啟':'Now available'}o.replaceWith(e)}}catch(e){}};
-const got=s=>{if(s.code>c0){if(document.hidden&&cur!=='review'){stale=1;return}u.hidden=false;return}
-  const d=s.stamps[F];if(d>d0){d0=d;C.check();tabs()}};
-addEventListener('visibilitychange',async()=>{if(document.hidden)return;if(stale)return location.reload();if(later){later=0;C.check()}try{got(await(await fetch('/__stamp',{cache:'no-store'})).json())}catch(e){}});
-// one tab per browser holds /__events (a Web Lock) and passes each stamp to the others (BroadcastChannel); the next
-// tab takes over when it closes. Locks need a secure context (localhost, not a LAN address): there, poll instead.
-// The holder lets go when its tab is put to sleep (Edge's sleeping tabs on Windows), frozen or left for the back/forward
-// cache, so another open tab takes the connection over, and asks again when it is back; a tab that comes back into view
-// also reads /__stamp once, for what it missed meanwhile (user, 2026-11-09: pages had to be left and entered again).
-// A tab put to sleep while still waiting for the lock leaves the queue too (abort), so the lock never goes to a tab
-// that cannot open the connection; freeze and resume are fired at document.
-if(navigator.locks&&window.BroadcastChannel){const bc=new BroadcastChannel('spec-agent-v2-stamps');bc.onmessage=e=>got(e.data);let es=null,free=null,wait=null;
-  const hold=()=>{if(free||wait)return;const ac=new AbortController();wait=ac;navigator.locks.request('spec-agent-v2-events',{signal:ac.signal},()=>new Promise(r=>{wait=null;free=()=>{free=null;es&&es.close();es=null;r()};es=new EventSource('/__events');es.onmessage=e=>{const s=JSON.parse(e.data);bc.postMessage(s);got(s)}})).catch(()=>{if(wait===ac)wait=null})};
-  const drop=()=>{if(wait){wait.abort();wait=null}free&&free()};
-  addEventListener('pagehide',drop);document.addEventListener('freeze',drop);addEventListener('pageshow',e=>{if(e.persisted)hold()});document.addEventListener('resume',hold);hold()}
-else setInterval(async()=>{let s;try{s=await(await fetch('/__stamp',{cache:'no-store'})).json()}catch(e){return}got(s)},3000);
+  if(o.tagName!=='A'&&e.tagName==='A'){e.classList.add('cb-new');e.title=C.lang==='zh'?'已可開啟':'Now available'}const f=document.activeElement===o;o.replaceWith(e);if(f&&e.tabIndex>=0)e.focus()}}catch(e){}};
+// this page's own script changed: reload (cbFresh). Other scripts changed or the server started again: only what the
+// page shows may differ, so ask
+const got=s=>{if(s.pages?s.pages[cur]!==p0:s.code>c0){fresh();return}
+  const d=s.stamps[F];if(s.code>c0||d>d0){c0=Math.max(c0,s.code);if(d>d0)d0=d;C.check();tabs()}};
+addEventListener('visibilitychange',async()=>{if(document.hidden)return;if(later){later=0;C.check()}try{got(await(await fetch('/__stamp',{cache:'no-store'})).json())}catch(e){}});
+// the stamps arrive over the connection one tab holds for all (LIVE_JS, above); a tab that comes back into view also
+// reads /__stamp once (the listener above), for what it missed meanwhile
+cbLive(got);
 n.querySelectorAll('.cb-lang button').forEach(x=>x.onclick=()=>{const v=x.dataset.l;if(v===SPEC_AGENT_V2.lang)return;SPEC_AGENT_V2.lang=v;try{localStorage.setItem('spec-agent-v2-lang',v)}catch(e){}show(v);dispatchEvent(new CustomEvent('spec-agent-v2-lang',{detail:v}))});})();</script>`;
 };
+// The script each kind of page runs, as a short hash: its template (Cases: templates/table.html), the
+// shared styles and script, and the pieces above. Read again after a change under scripts/.
+const CODE_FILES: Record<string, string[]> = { review: ['../templates/table.html'],
+  plan: ['plan-page.tpl'], results: ['results-page.tpl'], coverage: ['coverage-page.tpl'], design: ['design-page.tpl'], boards: ['boards-page.tpl'], at: ['at-page.tpl'] };
+const CODE_SHARED = ['page-shared.css.tpl', 'page-shared.js.tpl', 'hover-menu.js.tpl'];
+let pageCodesKept: Record<string, string> | null = null;
+function pageCodes() {
+  const text = (f: string) => { try { return readFileSync(script(f), 'utf8'); } catch { return ''; } };
+  return pageCodesKept ??= Object.fromEntries(Object.entries(CODE_FILES).map(([id, files]) =>
+    [id, createHash('sha1').update([...files, ...CODE_SHARED].map(text).join('\0') + THEME_JS + QUIET_JS + LIVE_JS + barCss + (id === 'boards' || id === 'at' ? '' : String(tabBar))).digest('hex').slice(0, 12)]));
+}
 // What a page shows, for __check: its data.json (pages that redraw in place) or its HTML (the others), less the build time
 const versionOf = (text: string) => createHash('sha1').update(text.replace(/"(built_at|generated)":"[^"]*"/g, '')).digest('hex').slice(0, 16);
+// A page stopped while its answer is on the way (a scripts change, the oldest of too many, a crash) ends the answer
+// with 'aborted' and 'close', never 'end', and one that hangs sends nothing at all (2026-12-28: either left the
+// request, and the shared check below, waiting for good). So an answer cut short is an error, and so is CHILD_MS
+// without a byte.
+const cutShort = (up: import('node:http').IncomingMessage, fail: (e: Error) => void) => { up.on('error', fail); up.on('close', () => { if (!up.complete) fail(new Error('the page stopped before its answer was complete')); }); };
 const fetchChild = (c: Child, path: string) => new Promise<{ status: number; body: string }>((ok, fail) => {
-  const r = request({ host: '127.0.0.1', port: c.port, path, headers: { 'x-spec-agent-v2-stamp': String(stampOf(c.ref.feature)) } }, up => {
-    const c: Buffer[] = []; up.on('data', x => c.push(x)); up.on('end', () => ok({ status: up.statusCode ?? 0, body: Buffer.concat(c).toString('utf8') }));
+  c.busy++;
+  const r = request({ host: '127.0.0.1', port: c.port, path, timeout: CHILD_MS, headers: { 'x-spec-agent-v2-stamp': String(stampOf(c.ref.feature)) } }, up => {
+    const parts: Buffer[] = []; up.on('data', x => parts.push(x)); up.on('end', () => ok({ status: up.statusCode ?? 0, body: Buffer.concat(parts).toString('utf8') }));
+    cutShort(up, fail);
   });
+  r.on('timeout', () => r.destroy(new Error(`${c.def.label} did not answer within ${CHILD_MS / 1000} s`)));
   r.on('error', fail); r.end();
-});
-// one build per page and stamp, shared by every open tab (fresh: Progress's 10 s re-check, for usage from transcripts)
-const checks = new Map<string, { stamp: number; job: Promise<{ v: string; body: string }> }>();
+}).finally(() => { c.busy--; });
+// (fresh: Progress's 10 s re-check, for usage from transcripts.) Only a data check keeps the body: the other is asked
+// for its version alone.
 const check = (c: Child, data: boolean, fresh: boolean) => {
   const key = `${c.key}|${data}`, was = checks.get(key), stamp = stampOf(c.ref.feature);
   if (!fresh && was?.stamp === stamp) return was.job;
   const job = ensure(c).then(() => { if (!c.port) throw new Error(c.error ?? `${c.def.label} is not running.`); return fetchChild(c, data ? '/data.json' : '/'); })
-    .then(r => { if (r.status !== 200) throw new Error(`${c.def.label}: ${r.status}`); return { v: versionOf(r.body), body: r.body }; });
-  checks.set(key, { stamp, job }); job.catch(() => checks.delete(key));
+    .then(r => { if (r.status !== 200) throw new Error(`${c.def.label}: ${r.status}`); return { v: versionOf(r.body), body: data ? r.body : '' }; });
+  checks.set(key, { stamp, job }); job.catch(() => { if (checks.get(key)?.job === job) checks.delete(key); });
   return job;
+};
+// What this server adds to a page's data (2026-12-29): whether these are the hub's pages, what was saved there and which
+// computers took it (or, on a working computer, the hub's saves it could not take), and whether the reader is on
+// another computer (pageExtra, below). The data is one JSON object and the same member names may stand deeper in it,
+// so nothing in it is looked for: the members are added as the object's last, and the last of a repeated name is the
+// one JSON.parse and an object literal keep. addJson: data.json and __check's data. addPage: the page, whose script
+// holds the data as the literal after 「const D=」 or 「let D =」 (templates/table.html, design-page.tpl); a page with no
+// such data (「Not available.」) is left as it is. (Until 2026-12-29 this turned Save off for the hub and for other
+// computers; every served page can save now, so nothing here says it cannot.)
+const addJson = (text: string, members: string, end = text.lastIndexOf('}')) => end < 0 || !members ? text
+  : `${text.slice(0, end)}${/\{\s*$/.test(text.slice(Math.max(0, end - 20), end)) ? '' : ','}${members}${text.slice(end)}`;
+const addPage = (html: string, members: string) => {
+  const m = /\b(?:const|let) D\s*=\s*\{/.exec(html);
+  if (!m) return html;
+  // the brace that closes the literal: braces inside its strings do not count
+  let depth = 0, str = false;
+  for (let i = m.index + m[0].length - 1; i < html.length; i++) {
+    const ch = html[i];
+    if (str) { if (ch === '\\') i++; else if (ch === '"') str = false; continue; }
+    if (ch === '"') str = true; else if (ch === '{') depth++; else if (ch === '}' && !--depth) return addJson(html, members, i);
+  }
+  return html;
 };
 const notAvailable = (c: Child, r: Ref) => `<!doctype html><meta charset="utf-8"><title>${esc(c.def.label)}</title><body style="margin:0;font:var(--fs-md, 15px) system-ui;background:#f4f5f7">${tabBar(r, c.def.id, '', true)}<p style="padding:24px;max-width:80ch">${esc(c.error ?? 'Not available.')}</p></body>`;
 // The navigation page. Its data is a few small files per table, read when it is asked for.
 // `local`: this computer may mark a table as in regression (AT) from the page (POST /regression)
 const refreshing = new Map<string, Promise<Awaited<ReturnType<typeof refreshBugs>>>>();
 const atRefreshing = new Map<string, Promise<Awaited<ReturnType<typeof refreshAt>>>>();
-const boardsData = (local = false) => { const products = listBoards(); return { products, summaries: allSummaries(products), local, refreshing: [...refreshing.keys()], atRefreshing: [...atRefreshing.keys()], trPending: trPending(), live: live().length, idleMinutes: IDLE_MS / 60_000 }; };
+// The lists are built once for everyone who asks (user, 2026-12-18: 125 ms of file reads on every view and every 10 s
+// look of every open Dashboard, holding all other requests up meanwhile) and kept until a file they are built from
+// changes (dashStamp). What no file announces has an age limit instead: a run going quiet and the day turning over,
+// 10 s while a run is going (the figures a run counts from zero are read again every 10 s), a minute otherwise.
+// While a change is being written from a page (a mark, a comment, a Refresh) nothing is kept: its answer is the new list.
+let boardsKept: { at: number; stamp: number; running: boolean; products: ReturnType<typeof listBoards>; summaries: ReturnType<typeof allSummaries>; overview: ReturnType<typeof overviewView>; wishes: ReturnType<typeof allWishes> } | null = null;
+const boardsLists = () => {
+  const now = Date.now(), k = boardsKept;
+  if (k && !writes && k.stamp === dashStamp && now - k.at < (k.running ? 10_000 : 60_000)) return k;
+  const stamp = dashStamp, products = listBoards();
+  const summaries = allSummaries(products);
+  return boardsKept = { at: now, stamp, products, summaries, overview: overviewView(summaries), wishes: allWishes(), running: products.some(pr => (pr.features as any[]).some(f => f.platforms.some((p: any) => p.last?.live))) };
+};
+// Who is asking, and what a write does on the hub (user, 2026-12-29).
+// `here`: the asker is at this computer (it may delete any To do comment or wish; lib/local.ts › atThisComputer).
+// Every mark kept in the library (AT, Not AT-capable, Confirm AT, Skip, Link job, a CS issue's version and category,
+// an escaped bug's tags) may be set by anyone who reached the page, on the hub too: until 2026-12-29 they were this
+// computer's alone and the hub refused them (「The hub saves nothing」).
+// `saved`: run a write; on the hub it is also put in the journal the working computers fetch (lib/hub-saves.ts), with
+// who made it. `who`: the name a write is recorded under (the one typed; never the owner's for another computer).
+type Asking = import('node:http').IncomingMessage;
+const here = (req: Asking) => atThisComputer(req);
+const who = (req: Asking, typed: unknown) => writerName(typed, here(req), hubMode.on ? 'someone at the hub' : 'Dashboard');
+// On a working computer the files written are noted as this checkout's own (noteOwn): a mark taken off here that a
+// hub save had set is this computer's later decision, not a file that went back.
+const saved = <R>(kind: Kind, meta: Meta, ids: Parameters<typeof scopeOf>[1], write: () => R | Promise<R>): Promise<R> =>
+  hubMode.on ? journaled(kind, meta, scopeOf(kind, ids), write) : Promise.resolve().then(write).then(r => { noteOwn(scopeOf(kind, ids).files ?? []); return r; });
+// What the pages show of it. On the hub: each recent save with the computers that took it, have not yet, or kept
+// their own (`saves`). On a working computer: the hub's saves this checkout could not take (`conflicts`), each with
+// its id for `hub.ts saves take|keep`. A table's pages get the entries about that table; the Dashboard all of them.
+// `closed`: this hub asks other computers for its passcode, so no working computer can read its journal: what is
+// saved here stays here until that is decided, and the page says so instead of 「not yet taken」.
+type HubState = { hub: boolean; closed?: true; saves?: ReturnType<typeof savesView>; conflicts?: Omit<ReturnType<typeof savesHere>['entries'][number], 'paths'>[] };
+const hubState = (of: { feature?: string; platform?: string; kinds?: Kind[]; limit?: number } = {}): HubState => hubMode.on
+  ? { hub: true, ...(passcode ? { closed: true as const } : {}), saves: savesView({ ...of, limit: of.limit ?? 3 }) }
+  : { hub: false, conflicts: savesHere().entries.filter(e => e.state === 'conflict' && (!of.kinds || of.kinds.includes(e.kind)) && (!of.feature || e.feature === of.feature) && (!of.platform || !e.platform || e.platform === of.platform || e.kind === 'design')).map(({ paths, ...e }) => e) };
+// the tables the journal (or this checkout's record of it) is about, for the stamps
+const savedFeatures = (): string[] => [...new Set((hubMode.on ? savesView({ limit: 40, days: 45 }) : savesHere().entries.slice(0, 40)).map(e => e.feature ?? '').filter(Boolean))];
+// `local`: the asker is at this computer. `edit`: the library's marks may be set from this page: always, now (kept
+// for the page script, which offers its buttons by it). `remote`: the asker is on another computer, so a write asks
+// for a name. `hub` / `saves`: hubState.
+// The page lists roadmap items only under versions still before their date, so the items of a release already past it
+// stay on the server (2026-12-29: the desktop and web roadmaps made the list three times its size).
+const forPage = (products: ReturnType<typeof listBoards>) => { const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
+  return products.map(pr => ({ ...pr, releases: (pr.releases as any[]).map(r => r.items && r.gm < today ? { ...r, items: undefined } : r) })); };
+const boardsData = (req: Asking) => { const { products: all, summaries, overview, wishes } = boardsLists(), products = forPage(all); return { products, gai: { ...gaiView(), file: gaiFileState() }, cs: csPlatforms(), summaries, overview, wishes, local: here(req), edit: true, remote: !here(req), hub: hubMode.on, saves: hubState({ limit: 30 }), refreshing: [...refreshing.keys()], atRefreshing: [...atRefreshing.keys()], trPending: trPending(), live: live().length, idleMinutes: IDLE_MS / 60_000 }; };
+// what the Dashboard starts from: the version of the list it was drawn with and the stamps of that moment
+const boardsJson = (req: Asking) => { const body = JSON.stringify(boardsData(req)); return { body, v: versionOf(body) }; };
 const loginPage = (next: string, error = '') => withShared(readFileSync(script('login-page.tpl'), 'utf8')).replace('__NEXT__', () => esc(next)).replace('__HIDE__', error ? '' : ' hidden').replace('__ERROR__', () => esc(error));
-const boardsPage = (local: boolean) => withShared(readFileSync(script('boards-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
-  .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(boardsData(local)).replace(/</g, '\\u003c'));
+const boardsPage = (req: Asking) => { const { body, v } = boardsJson(req);
+  return withShared(readFileSync(script('boards-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
+    .replace('/*__LIVE_JS__*/', () => `${QUIET_JS}\n${LIVE_JS}`).replace('__LIVE__', () => JSON.stringify({ v, code: codeStamp, page: pageCodes().boards, dash: dashStamp, crash: crashStamp, quality: qualityStamp }))
+    .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => body.replace(/</g, '\\u003c')); };
 // The Dashboard's AT buttons (user, 2026-11-25/27): mark a table as in the regression suite ('at'), as not AT-capable
-// ('na'), or take the mark off (null) (lib/regression.ts). From this computer only, like Save. (`on` is the older form.)
+// ('na'), or take the mark off (null) (lib/regression.ts). From any computer that reached the page, on the hub too
+// (user, 2026-12-29; `saved`). (`on` is the older form.)
 async function saveRegression(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
-  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can change a table\'s AT mark.' }); return; }
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
   try {
-    const body = JSON.parse(raw);
+    const body = JSON.parse(raw), feature = String(body.feature), platform = String(body.platform);
     const state = 'state' in body ? (body.state === 'at' || body.state === 'na' ? body.state : null) : body.on ? 'at' : null;
-    setRegression(String(body.feature), String(body.platform), state, { note: String(body.note ?? '').slice(0, 200) });
-    json(200, boardsData(true));
+    assertIds(feature, platform);
+    await saved('at-mark', { by: who(req, body.by), feature, platform, label: `AT mark of ${feature} ${platform}: ${state === 'at' ? 'in AT' : state === 'na' ? 'not AT-capable' : 'taken off'}` }, { feature },
+      () => setRegression(feature, platform, state, { note: String(body.note ?? '').slice(0, 200) }));
+    json(200, boardsData(req));
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
-// 「Skip」 on a roadmap item with no table (user, 2026-12-08): the feature gets no cases, it is tested and filed by
-// hand, and the To do summaries leave it out (lib/skipped.ts). From this computer only, like the AT mark.
+// 「Skip」 on a roadmap item with no table (user, 2026-12-08): the feature gets no cases, it is tested by hand and filed by
+// hand, and the To do summaries leave it out (lib/skipped.ts). From any computer, like the AT mark.
 async function saveSkipped(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
-  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can mark a roadmap item as skipped.' }); return; }
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
   try {
-    const body = JSON.parse(raw);
-    setSkipped(String(body.product ?? ''), String(body.platform ?? ''), String(body.title ?? ''), !!body.on, { note: String(body.note ?? '') });
-    json(200, boardsData(true));
+    const body = JSON.parse(raw), product = String(body.product ?? ''), platform = String(body.platform ?? ''), title = String(body.title ?? '');
+    if (!/^[a-z0-9-]+$/.test(product)) throw new Error(`No such product: ${product}`);
+    await saved('skip', { by: who(req, body.by), product, platform, label: `${body.on ? 'Skipped' : 'No longer skipped'} on ${product} ${platform}: ${title.slice(0, 80)}` }, { product },
+      () => setSkipped(product, platform, title, !!body.on, { note: String(body.note ?? '') }));
+    json(200, boardsData(req));
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
-// The 「To do」 tab (user, 2026-12-07): anyone who reached the page may comment under the summary, delete a
+// 「To do」 (user, 2026-12-07; a section of the Dashboard's first menu since 2026-12-29): anyone who reached the page may comment under the summary, delete a
 // comment of their own browser (this computer: any) and ask for a new summary; the summary itself is written by an
 // agent with scripts/summary.ts (lib/summary.ts).
 async function summaryPost(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, what: 'comment' | 'ask' | 'step') {
   const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 12_000) break; }
   try {
-    const body = JSON.parse(raw), product = String(body.product ?? ''), platform = String(body.platform ?? ''), local = isLocal(req.socket.remoteAddress);
+    const body = JSON.parse(raw), product = String(body.product ?? ''), platform = String(body.platform ?? ''), local = here(req);
     let extra = {};
     if (what === 'ask') askUpdate(product, platform, body.by);
     else if (what === 'step') markStep(product, platform, body.key, body.mark, body.by);
     else if (body.delete) { const { k, ...gone } = deleteComment(product, platform, String(body.delete), body.token, local); extra = { deleted: gone }; }
     else extra = { added: addComment(product, platform, body).id };
-    json(200, { ...boardsData(local), ...extra });
+    json(200, { ...boardsData(req), ...extra });
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
-// The Regression (AT) tab (user, 2026-11-27): 「Link job」 sets where a table's AT runs (at.json, this computer only, like
+// The 「Wishlist」 tab (user, 2026-12-28): anyone who reached the page may leave a wish for a feature and delete a wish
+// of their own browser (this computer: any), as with a To do comment; kept on this computer (lib/wishlist.ts).
+async function wishPost(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
+  const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
+  let raw = ''; for await (const c of req) { raw += c; if (raw.length > 12_000) break; }
+  try {
+    const body = JSON.parse(raw), product = String(body.product ?? ''), platform = String(body.platform ?? '');
+    let extra = {};
+    if (body.delete) { const { k, ...gone } = deleteWish(product, platform, String(body.delete), body.token, here(req)); extra = { deleted: gone }; }
+    else extra = { added: addWish(product, platform, body).id };
+    dashStamp = Date.now(); tell();   // the other open Dashboards read again, wherever the wishes are kept
+    json(200, { ...boardsData(req), ...extra });
+  } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
+}
+
+// The Regression (AT) tab (user, 2026-11-27): 「Link job」 sets where a table's AT runs (at.json, from any computer, like
 // the AT mark); 「Refresh AT」 reads the latest Jenkins builds and [AT] eBugs of the tables named (lib/at-results.ts), from
 // any computer that reached the page, with this computer's credentials; one read per group at a time.
 async function saveAtSource(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
-  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can link a table\'s Jenkins job.' }); return; }
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
   try {
     const body = JSON.parse(raw), feature = String(body.feature), platform = String(body.platform);
     // a URL is the table's own Jenkins job; a bare name is a folder of the product's suite launch
     const v = String(body.jenkins ?? '').trim();
-    setAtSource(feature, platform, !v ? null : /^https?:\/\//.test(v) ? { jenkins: v } : { folder: v.replace(/^tests[\\/]/, '').replace(/[\\/]+$/, '') });
+    // (the suite is the one whose last reading has a folder of that name: setAtSource)
+    assertIds(feature, platform);
+    // A job's address from a reader who is not at this computer, or on the hub, is one this checkout already names
+    // (a suite of product.json › at, or this computer's credentials; lib/at-results.ts › trustedOrigin), 2026-12-29:
+    // the link is read at once and at every Refresh AT, here and on every computer the save travels to, so any other
+    // address made this server ask a host of the reader's choosing.
+    if (/^https?:\/\//.test(v) && (hubMode.on || !here(req)) && !trustedOrigin('jenkins', v)) throw new Error('This address is not a Jenkins this product\'s suites or this computer\'s credentials name, so it is not linked from here. Link it on the computer that runs these pages: node scripts/regression.ts <feature> <platform> --jenkins <job URL>');
+    await saved('at-source', { by: who(req, body.by), feature, platform, label: `AT job of ${feature} ${platform}: ${v ? 'linked' : 'link removed'}` }, { feature },
+      () => setAtSource(feature, platform, !v ? null : /^https?:\/\//.test(v) ? { jenkins: v } : { folder: v.replace(/^tests[\\/]/, '').replace(/[\\/]+$/, '') }));
     if (v) await refreshAt([[feature, platform]]);
-    json(200, boardsData(true));
+    json(200, boardsData(req));
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 async function refreshAtResults(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
@@ -464,7 +854,7 @@ async function refreshAtResults(req: import('node:http').IncomingMessage, res: i
       atRefreshing.set(key, run);
     }
     const done = await run;
-    json(200, { ...boardsData(isLocal(req.socket.remoteAddress)), atRefreshed: done });
+    json(200, { ...boardsData(req), atRefreshed: done });
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
@@ -476,13 +866,15 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 20_000) break; }
   try {
     const tables: [string, string][] = (JSON.parse(raw).tables ?? []).slice(0, 60);
-    const codes = tables.flatMap(([f, p]) => { assertIds(f, p); return filedBugs(f, p).map(b => b.code); });
+    // the eBugs the tables filed, and the existing tickets their failed cases are linked to: a case's Fail is counted by
+    // what eCL says about its eBugs (lib/closed-bugs.ts), so both are read
+    const codes = tables.flatMap(([f, p]) => { assertIds(f, p); return [...filedBugs(f, p).map(b => b.code), ...linkedCodes(f, p)]; });
     // one read per group at a time: a second request for the same tables joins the one under way
     const key = JSON.stringify(tables.map(([f, p]) => [f, p]).sort());
     let run = refreshing.get(key);
     if (!run) { run = refreshBugs(codes).finally(() => refreshing.delete(key)); refreshing.set(key, run); }
     const done = await run;
-    json(done.error && !done.read ? 502 : 200, { ...boardsData(isLocal(req.socket.remoteAddress)), refreshed: done, ...(done.error && !done.read ? { error: done.error } : {}) });
+    json(done.error && !done.read ? 502 : 200, { ...boardsData(req), refreshed: done, ...(done.error && !done.read ? { error: done.error } : {}) });
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
@@ -490,20 +882,58 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
 // read from iDelphiva and saved (lib/crash.ts) and the product's open eBugs read from eCL (lib/known-bugs.ts), for
 // one product and platform. Fetched when the tab is opened, not with every view of the Dashboard (a product's known
 // bugs are a few hundred rows).
-const liveData = (product: string, platform: string, week = '') => ({ product, platform, crash: crashView(product, platform), ecl_product: eclProduct(product, platform), known: knownBugs(product, platform, week) });
+const liveData = (product: string, platform: string, week = '') => ({ product, platform, crash: markHotfixes(product, platform, crashView(product, platform)), ecl_product: eclProduct(product, platform), known: knownBugs(product, platform, week) });
 // The Dashboard's 「Released versions」 tab (user, 2026-12-11; lib/quality.ts): the versions' bugs before and after
 // their GM, the KPI lights and the open-bug trend, from every bug of the product read from eCL; read again with the
-// Monday snapshot, and once when the tab is first opened with nothing read. Why an escaped bug was missed is set
-// from this computer only, like the AT mark, and kept in the product's library folder.
-const qualityData = (product: string, platform: string) => qualityView(product, platform);
+// Monday snapshot, and once when the tab is first opened with nothing read. Why an escaped bug was missed is kept
+// in the product's library folder.
+// with it, what the customer-support weekly reports say (user, 2026-12-21; lib/cs.ts): readings an agent saved, and the
+// suggestion sheet, read again with the Monday snapshot.
+// Reader tags are accepted from anyone who reached the page, on the hub too (user, 2026-12-29; `can_set` stays in the
+// answer for the page script and is always true).
+// and the support team's feedback sheet (user, 2026-12-28; lib/cs.ts › feedbackView): the customers' tickets with QA's
+// check of each, under the released versions of the roadmap, counted from the oldest one's GM day.
+// Built once for everyone who asks, like the Dashboard's lists (2026-12-28: 35-80 ms of reading and counting on every
+// request, one after the other when `quality` moved and every open tab asked at once): kept per product and platform
+// until a stamp the tab is built from moves, a minute at most (a GM day passing), and never across a change made from
+// a page. `can_set` is added to each answer.
+const qualityKept = new Map<string, { at: number; key: string; body: string }>();
+const qualityData = (product: string, platform: string, req: Asking): string => {
+  const id = `${product}|${platform}`, key = `${qualityStamp}|${dashStamp}|${crashStamp}`, now = Date.now(), k = qualityKept.get(id);
+  let body = k && !writes && k.key === key && now - k.at < 60_000 ? k.body : '';
+  if (!body) { const q = qualityView(product, platform), gms = q.rows.filter(r => r.released).map(r => r.gm).sort();
+    body = JSON.stringify({ ...q, cs: csView(product, platform), feedback: feedbackView(product, platform, q.versions, { since: gms[0] }) });
+    qualityKept.set(id, { at: now, key, body }); }
+  return `${body.slice(0, -1)}${body.length > 2 ? ',' : ''}"can_set":true,"remote":${!here(req)}}`;
+};
 async function escapeTag(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
-  const json = (status: number, body: unknown) => sendText(req, res, status, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(body));
-  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can say why a bug was missed.' }); return; }
+  const send = (status: number, body: string) => sendText(req, res, status, { 'content-type': 'application/json', 'cache-control': 'no-store' }, body), json = (status: number, body: unknown) => send(status, JSON.stringify(body));
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
   try {
     const b = JSON.parse(raw), product = String(b.product ?? ''), platform = String(b.platform ?? '');
-    setTag(product, platform, String(b.code ?? ''), { reason: String(b.reason ?? ''), table: String(b.table ?? ''), by: 'Dashboard' });
-    json(200, qualityData(product, platform));
+    // only the fields the page sent change (why it was missed and its table, its source, where its fix went, the version it escaped)
+    const given = (k: string) => b[k] == null ? undefined : String(b[k]);
+    const code = String(b.code ?? '').trim(), by = who(req, b.by);
+    if (!/^[a-z0-9-]+$/.test(product) || !(PLATFORMS as readonly string[]).includes(platform)) throw new Error(`No such product or platform: ${product} ${platform}`);
+    await saved('escape', { by, product, platform, label: `Escaped bug ${code.slice(0, 40)} of ${product} ${platform}: what was said about it` }, { product, platform },
+      () => setTag(product, platform, code, { reason: given('reason'), table: given('table'), source: given('source'), fix: given('fix'), version: given('version'), by }));
+    qualityKept.clear(); send(200, qualityData(product, platform, req));
+  } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
+}
+
+// A person's correction of a customer-support issue (its version, its category; user, 2026-12-21): from any computer
+// (user, 2026-12-29), under the name typed, kept in the product's library folder like the escaped bugs' tags.
+async function csCorrect(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
+  const send = (status: number, body: string) => sendText(req, res, status, { 'content-type': 'application/json', 'cache-control': 'no-store' }, body), json = (status: number, body: unknown) => send(status, JSON.stringify(body));
+  let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
+  try {
+    const b = JSON.parse(raw), product = String(b.product ?? ''), platform = String(b.platform ?? ''), given = (k: string) => b[k] == null ? undefined : String(b[k]);
+    if (!(PLATFORMS as readonly string[]).includes(platform)) throw new Error('No such platform.');
+    if (!/^[a-z0-9-]+$/.test(product)) throw new Error(`No such product: ${product}`);
+    const by = who(req, b.by);
+    await saved('cs', { by, product, platform, label: `CS issue of ${product} (${String(b.report ?? '').slice(0, 40)}): ${[given('version') != null ? 'version' : '', given('category') != null ? 'category' : ''].filter(Boolean).join(' and ') || 'correction'}` }, { product },
+      () => setCorrection(product, String(b.report ?? ''), String(b.key ?? ''), { version: given('version'), category: given('category') }, by));
+    qualityKept.clear(); send(200, qualityData(product, platform, req));
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
@@ -516,12 +946,27 @@ async function weeklySnapshots() {
   try { for (const { product, platform } of snapshotTargets()) if (weekDue(product, platform)) { await refreshQuality(product, platform).catch(() => {}); const r = await refreshKnownBugs(product, platform); console.log(`eBug snapshot ${product} ${platform}: ${r.error ? `not read (${r.error})` : `${r.bugs.length} bugs, ${r.week}`}`); } }
   catch (e) { console.log(`eBug snapshot: ${(e as Error).message}`); } finally { snapshotting = false; }
 }
+// The suggestion sheets (user, 2026-12-21; shared by link, so no eCL sign-in is needed): each is read again once its
+// copy is a week old, checked every hour; a read that fails keeps the copy and is tried again the next hour.
+let sheetsReading = false;
+async function weeklySheets() {
+  if (sheetsReading) return; sheetsReading = true;
+  try { for (const x of csStatus()) if (x.kind === 'sheet' && x.due) await refreshSuggestions(x.product).then(p => console.log(`suggestion sheet ${x.product}: ${p.rows.length} requests`), e => console.log(`suggestion sheet ${x.product}: ${(e as Error).message}`));
+    // the feedback sheet gains tickets every day: read again once its copy is a day old (user, 2026-12-28)
+    for (const x of feedbackStatus()) if (x.due) await refreshFeedback(x.product).then(rows => console.log(`feedback sheet ${x.product}: ${rows.length} tickets`), e => console.log(`feedback sheet ${x.product}: ${(e as Error).message}`)); }
+  finally { sheetsReading = false; }
+}
+setTimeout(weeklySheets, 40_000).unref(); setInterval(weeklySheets, 60 * 60_000).unref();
 setTimeout(weeklySnapshots, 20_000).unref(); setInterval(weeklySnapshots, 10 * 60_000).unref();
 
 // The AT pages of a table (user, 2026-12-01): its converted checklist, how far it covers the chosen cases, and its
 // automated results (scripts/at-page.tpl). A page set of its own at /<feature>/<platform>/at/, apart from the agentic
-// Cases / Progress / Results / Coverage / Design; read from the table's at/<platform>/<feature>/ folder on every view, no process of its own.
-function atData(ref: Ref, local: boolean) {
+// Cases / Progress / Results / Coverage / Design; read from the table's at/<platform>/<product>/<feature>/ folder on every view, no process of its own.
+// (`local` here is whether the page's one mark, 「Confirm AT」, may be set: always, now, from any computer and on the
+// hub (user, 2026-12-29); `hub`: these are the hub's pages; `saves`: hubState for this table's marks; `remote`: the
+// asker is on another computer, so the page asks for a name (the data is made for each request, so it can say). A
+// mark from another computer is recorded as someone on another computer unless the page sends `by`.)
+function atData(ref: Ref, local: boolean, remote: boolean) {
   const dir = atDir(ref.feature, ref.platform), j = (f: string) => { try { return JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { return null; } };
   const m = readManifest(ref.feature, ref.platform), reading = atReading(ref.feature, ref.platform);
   const cases: Record<string, { section: string; priority: string; action: string }> = {};
@@ -529,19 +974,31 @@ function atData(ref: Ref, local: boolean) {
   return { feature: ref.feature, platform: ref.platform, title: m?.title ?? ref.feature.split('/')[1], table_version: m?.version ?? null, dir: `library/${ref.feature}/${ref.platform}/at`,
     flow: j('flow.json'), selection: j('selection.json'), conversion: j('conversion.json'), cases, at: readRegression(ref.feature)[ref.platform] ?? null,
     job: atLinkOf(ref.feature, ref.platform) ?? null, result: reading?.result ?? null, result_error: reading?.error ?? null,
-    tests: atTestsOf(j('flow.json'), reading?.tests, reading?.result), tests_error: reading?.tests_error ?? null, bugs: atBugFigures(reading?.bugs, reading?.result), local };
+    tests: atTestsOf(j('flow.json'), reading?.tests, reading?.result), tests_error: reading?.tests_error ?? null, bugs: atBugFigures(reading?.bugs, reading?.result), local, remote, hub: hubMode.on, saves: hubState({ feature: ref.feature, platform: ref.platform, kinds: ['at-mark', 'at-source'] }) };
 }
 // The latest launch's tests on the checklist (user, 2026-12-04): Test_<section>::test_NNN is step NNN of the section
 // whose title gives that class name (lib/at-convert.ts className); a test of no section (code not made by the
 // at-conversion skill) keeps k = -1 and its own names. Read only for the launch the result counts.
-function atTestsOf(flow: { classes?: { title: string }[] } | null, t: AtTests | undefined, r: AtResult | null | undefined) {
+// From an Allure report (user, 2026-12-18): a test's story is its scenario and its title the title of the step that
+// checks (one test per check; the action steps before it run inside it), so k and i come from those.
+function atTestsOf(flow: { classes?: { title: string; steps?: { title?: string }[] }[] } | null, t: AtTests | undefined, r: AtResult | null | undefined) {
+  if (t && r?.allure && t.launch === r.build) {
+    const cls = new Map((flow?.classes ?? []).map((c, k) => [c.title, k]));
+    return { allure: r.allure, items: t.items.map(x => { const k = cls.get(x.st ?? '') ?? -1, i = k >= 0 ? (flow!.classes![k].steps ?? []).findIndex(s => s.title && s.title === x.d) : -1;
+      return { ...x, c: x.c || x.st || '', k: i >= 0 ? k : -1, i }; }), logs_capped: !!t.logs_capped };
+  }
   if (!t || !r?.launch || t.launch !== r.launch.id) return null;
   const cls = new Map((flow?.classes ?? []).map((c, k) => [className(c.title), k]));
   return { launch: r.launch, items: t.items.map(x => { const k = cls.get(x.c) ?? -1, m = /^test_(\d+)$/.exec(x.n);
     return { ...x, k, i: k >= 0 && m ? Number(m[1]) - 1 : -1 }; }), logs_capped: !!t.logs_capped };
 }
-const atPage = (ref: Ref, local: boolean) => withShared(readFileSync(script('at-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
-  .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(atData(ref, local)).replace(/</g, '\\u003c'));
+// They update by themselves like the Dashboard (user, 2026-12-18): data.json?v=<the version the page has> answers
+// nothing while it is the same, and the page asks when the table's files or the AT readings moved.
+const atJson = (ref: Ref, local: boolean, remote: boolean) => { const body = JSON.stringify(atData(ref, local, remote)); return { body, v: versionOf(body) }; };
+const atPage = (ref: Ref, local: boolean, remote: boolean) => { const { body, v } = atJson(ref, local, remote);
+  return withShared(readFileSync(script('at-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
+    .replace('/*__LIVE_JS__*/', () => `${QUIET_JS}\n${LIVE_JS}`).replace('__LIVE__', () => JSON.stringify({ v, code: codeStamp, page: pageCodes().at, dash: dashStamp, stamp: stampOf(ref.feature) }))
+    .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => body.replace(/</g, '\\u003c')); };
 
 // The Settings page (user, 2026-11-17): this computer's settings (lib/settings.ts), linked only from the navigation
 // page's top bar so the table pages stay uncrowded. The seat is a fixed fact, not a setting (user, 2026-12-10: 6.25× only).
@@ -561,13 +1018,18 @@ const textType = (t: unknown) => /^(text\/(html|plain|css|javascript)|applicatio
 function sendText(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, status: number, headers: Record<string, any>, body: string) {
   const h = { ...headers }; delete h['content-length'];
   if (!gz(req) || body.length < 1024) { res.writeHead(status, h); res.end(body); return; }
-  res.writeHead(status, { ...h, 'content-encoding': 'gzip', vary: 'accept-encoding' }); res.end(gzipSync(body, { level: 6 }));
+  // compressed off the server's own thread (2026-12-21): a Dashboard took 6 ms and a Progress page 20 ms of it, during
+  // which no other request was answered
+  gzip(body, { level: 6 }, (e, out) => {
+    if (e) { res.writeHead(status, h); res.end(body); return; }
+    res.writeHead(status, { ...h, 'content-encoding': 'gzip', vary: 'accept-encoding' }); res.end(out);
+  });
 }
 const html200 = (res: import('node:http').ServerResponse, status: number) => res.writeHead(status, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
 const notFound = (req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, what: string) => sendText(req, res, 404, { 'content-type': 'text/html; charset=utf-8' },
   `<!doctype html><meta charset="utf-8"><title>Not found</title><body style="font:var(--fs-md, 15px) system-ui;padding:24px"><p>${esc(what)}</p><p><a href="/">All features</a></p></body>`);
 const BOARD = new RegExp(`^/([a-z0-9-]+/[a-z0-9-]+)/(${PLATFORM_RE})(?:/draft/([\\w.-]+))?(?:/([a-z]+)(/.*)?|/)?$`);
-// Other computers sign in with the passcode; everything but the sign-in itself waits behind it. Local requests skip it.
+// When a passcode is set, other computers sign in with it; everything but the sign-in itself waits behind it. Local requests skip it.
 async function signIn(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const who = String(req.socket.remoteAddress);
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 2048) break; }
@@ -579,34 +1041,63 @@ async function signIn(req: import('node:http').IncomingMessage, res: import('nod
 }
 // One failed request must not take the pages down for everyone: a file read mid-write ends in an error page
 const failed = (res: import('node:http').ServerResponse, e: any) => { console.error(e); if (!res.headersSent) res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' }); res.end(`Spec Agent v2 pages: ${e?.message ?? e}. Reload to try again.`); };
-const server = createServer((req, res) => { handle(req, res).catch(e => failed(res, e)); });
+const server = createServer((req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') { writes++; res.once('close', () => writes--); }   // restart waits for these
+  handle(req, res).catch(e => failed(res, e));
+});
+const hand = () => handOver({ port, plans: [...plans] } satisfies Carry);
+// A Save's body (a table, a Design block): its size limit, and how long it may take to arrive
+const SAVE_MAX = 24_000_000, SAVE_WAIT_MS = Number(process.env.SPEC_AGENT_V2_SAVE_WAIT_MS) || 20_000;
+const bodyOf = (req: import('node:http').IncomingMessage, max: number, ms: number) => new Promise<Buffer | 'long' | 'slow'>(done => {
+  const parts: Buffer[] = []; let size = 0;
+  const end = (v: Buffer | 'long' | 'slow') => { clearTimeout(late); req.off('data', take); done(v); };
+  const take = (c: Buffer) => { if ((size += c.length) > max) end('long'); else parts.push(c); };
+  const late = setTimeout(() => end('slow'), ms);
+  req.on('data', take); req.once('end', () => end(Buffer.concat(parts))); req.once('error', () => end('slow')); req.once('close', () => { if (!req.complete) end('slow'); });
+});
+// the Dashboard's own writes, each sent by its page as JSON (boards-page.tpl, at-page.tpl)
+const JSON_POSTS = new Set(['/__saves/ack', '/__copies', '/regression', '/skipped', '/ebugs/refresh', '/escapes/tag', '/cs/correct', '/roadmap/refresh', '/gai/refresh', '/summary/comment', '/summary/ask', '/summary/step', '/wishlist', '/at/source', '/at/refresh']);
 async function handle(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
-  const url = req.url ?? '/';
-  if (passcode && !isLocal(req.socket.remoteAddress)) {
+  const url = req.url ?? '/', write = req.method !== 'GET' && req.method !== 'HEAD';
+  const refuse = (status: number, error: string, more: object = {}) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store', ...(write ? { connection: 'close' } : {}) }); res.end(JSON.stringify({ error, ...more })); };
+  // Nothing is changed for a page of another site (2026-12-28; lib/local.ts › crossSite), and what the pages send as
+  // JSON is taken as JSON only, which such a page cannot send without the browser asking this server first.
+  if (write && crossSite(req)) { refuse(403, 'This request came from another site. Use the page itself.'); return; }
+  if (req.method === 'POST' && JSON_POSTS.has(url) && !sentAsJson(req)) { refuse(415, 'This is sent as JSON.'); return; }
+  if (passcode && !here(req)) {
     if (url === '/__login' && req.method === 'POST') { await signIn(req, res); return; }
     if (!hasSession(req.headers.cookie, session)) {
-      // a page gets the sign-in; what a page fetches in the background gets a plain refusal
+      // a page gets the sign-in; what a page fetches in the background gets a refusal it can read as it reads every
+      // other answer (2026-12-28: the plain text ended a button press in a parse error), and `signin` to offer it
       if (req.method === 'GET' && /\btext\/html\b/.test(String(req.headers.accept))) sendText(req, res, 401, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, loginPage(safeNext(url)));
-      else { res.writeHead(401, { 'content-type': 'text/plain' }); res.end('Passcode needed.'); }
+      else refuse(401, 'Your sign-in has ended. Reload this page and enter the passcode again.', { signin: true });
       return;
     }
   }
-  if (url === '/' || url.startsWith('/?')) { sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, boardsPage(isLocal(req.socket.remoteAddress))); return; }
-  if (url === '/boards.json') { sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(boardsData(isLocal(req.socket.remoteAddress)))); return; }
+  if (url === '/' || url.startsWith('/?')) { sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, boardsPage(req)); return; }
+  // ?v=<the version the page has>: nothing is sent when the list is still that one
+  if (url === '/boards.json' || url.startsWith('/boards.json?')) {
+    const { body, v } = boardsJson(req);
+    if (new URL(url, 'http://x').searchParams.get('v') === v) { res.writeHead(204, { 'cache-control': 'no-store' }); res.end(); return; }
+    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-spec-agent-v2-v': v }, body); return;
+  }
   if (url === '/regression' && req.method === 'POST') { await saveRegression(req, res); return; }
   if (url === '/skipped' && req.method === 'POST') { await saveSkipped(req, res); return; }
   if (url === '/ebugs/refresh' && req.method === 'POST') { await refreshEbugs(req, res); return; }
   if (url.startsWith('/quality.json')) { const u = new URL(url, 'http://x'), pr = u.searchParams.get('prod') ?? '', pl = u.searchParams.get('plat') ?? '';
     if (!/^[a-z0-9-]+$/.test(pr) || !(PLATFORMS as readonly string[]).includes(pl)) { sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify({ error: 'No such product or platform.' })); return; }
-    if (!qualityStore(pr, pl) && eclProduct(pr, pl) && eclToken()) await refreshQuality(pr, pl).catch(() => {});   // nothing read yet: read once now
-    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(qualityData(pr, pl))); return; }
+    if (!qualityStore(pr, pl) && eclProduct(pr, pl) && eclToken()) { await refreshQuality(pr, pl).catch(() => {}); qualityKept.delete(`${pr}|${pl}`); }   // nothing read yet: read once now
+    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, qualityData(pr, pl, req)); return; }
   if (url === '/escapes/tag' && req.method === 'POST') { await escapeTag(req, res); return; }
+  if (url === '/cs/correct' && req.method === 'POST') { await csCorrect(req, res); return; }
   if (url.startsWith('/live.json')) { const u = new URL(url, 'http://x'), pr = u.searchParams.get('prod') ?? '', pl = u.searchParams.get('plat') ?? '';
     sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(/^[a-z0-9-]+$/.test(pr) && (PLATFORMS as readonly string[]).includes(pl) ? (liveData(pr, pl, /^\d{4}W\d{2}$/.test(u.searchParams.get('week') ?? '') ? u.searchParams.get('week')! : '')) : { error: 'No such product or platform.' })); return; }
   if (url === '/roadmap/refresh' && req.method === 'POST') { await reloadRoadmap(req, res); return; }
+  if (url === '/gai/refresh' && req.method === 'POST') { await reloadGai(req, res); return; }
   if (url === '/summary/comment' && req.method === 'POST') { await summaryPost(req, res, 'comment'); return; }
   if (url === '/summary/ask' && req.method === 'POST') { await summaryPost(req, res, 'ask'); return; }
   if (url === '/summary/step' && req.method === 'POST') { await summaryPost(req, res, 'step'); return; }
+  if (url === '/wishlist' && req.method === 'POST') { await wishPost(req, res); return; }
   if (url === '/at/source' && req.method === 'POST') { await saveAtSource(req, res); return; }
   if (url === '/at/refresh' && req.method === 'POST') { await refreshAtResults(req, res); return; }
   if (url === '/__stamp') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(stamps()); return; }
@@ -617,13 +1108,44 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   // a second `pages.ts` asks whether this is a spec agent v2 server, and hands over the run plan it was given
   if (url.startsWith('/__hub')) {
     const q = new URL(url, 'http://x').searchParams, feature = q.get('feature'), platform = q.get('platform');
-    if (feature && platform && isLocal(req.socket.remoteAddress)) {
+    // only from another start of this script on this computer (HAND_OVER), never from a link or image on a page
+    if (feature && platform && here(req) && req.headers[HAND_OVER] && !crossSite(req)) {
       assertIds(feature, platform); plans.set(`${feature}|${platform}`, { md: q.get('plan') || undefined, draft: q.get('planDraft') || undefined });
       const c = children.get(`plan|${feature}|${platform}|`); if (c) stopChild(c);
+      hand();
     }
-    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ spec_agent_v2: true, lan, live: live().map(c => c.key), ...(passcode && isLocal(req.socket.remoteAddress) ? { passcode } : {}) })); return;
+    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ spec_agent_v2: true, lan, hub_computer: hubMode.on, ...(here(req) ? { root: ROOT, passcodeRequired: !!passcode } : {}), live: live().map(c => c.key) })); return;
   }
-  if (url === '/settings' || url === '/settings/') { if (url === '/settings') { res.writeHead(301, { location: '/settings/' }); res.end(); return; } sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, settingsPage(isLocal(req.socket.remoteAddress))); return; }
+  // the answers readers saved on the hub, for the working computers to take (lib/hub.ts fetchHubAnswers)
+  if (url === '/__answers' && req.method === 'GET') {
+    if (!hubMode.on) { res.writeHead(404, { 'content-type': 'application/json' }); res.end('{}'); return; }
+    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(hubAnswers())); return;
+  }
+  // what was saved on the hub's pages, for the working computers to take, and what each did with it (lib/hub-saves.ts;
+  // behind the passcode like every other route when one is set, as /__answers is)
+  if (url.startsWith('/__saves')) {
+    if (!hubMode.on) { res.writeHead(404, { 'content-type': 'application/json' }); res.end('{}'); return; }
+    if (req.method === 'GET' && /^\/__saves(\?|$)/.test(url)) { const q = new URL(url, 'http://x').searchParams, ids = q.get('ids')?.split(',').filter(i => /^[a-f0-9]{6,32}$/.test(i));
+      sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(readJournal(Number(q.get('after')) || 0, undefined, ids))); return; }
+    if (req.method === 'POST' && url === '/__saves/ack') {
+      let raw = '', over = false; for await (const c of req) { if (raw.length > 400_000) over = true; else raw += c; }
+      let ok = false; try { ok = !over && noteAck(JSON.parse(raw), undefined, String(req.socket.remoteAddress ?? '').replace(/^::ffff:/, '')); } catch { /* not JSON */ }
+      if (ok) for (const f of savedFeatures()) touched.set(f, Date.now());
+      res.writeHead(ok ? 200 : 400, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(ok ? { ok: true } : { error: 'Not an acknowledgement.' })); return;
+    }
+    refuse(404, 'Nothing here.'); return;
+  }
+  // what the hub holds of the files a pushing computer has only as git wrote them: each one's content as git names it,
+  // so that computer can tell an earlier committed version from work git never had (lib/hub.ts › PULLED). It reads,
+  // and changes nothing; behind the passcode like /__saves when one is set.
+  if (url === '/__copies' && req.method === 'POST') {
+    if (!hubMode.on) { res.writeHead(404, { 'content-type': 'application/json' }); res.end('{}'); return; }
+    let raw = '', over = false; for await (const c of req) { if (raw.length > 400_000) over = true; else raw += c; }
+    let paths: unknown; try { paths = over ? undefined : JSON.parse(raw)?.paths; } catch { /* not JSON */ }
+    if (!Array.isArray(paths)) { refuse(400, 'Not a list of files.'); return; }
+    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(copiesAt(ROOT, paths))); return;
+  }
+  if (url === '/settings' || url === '/settings/') { if (url === '/settings') { res.writeHead(301, { location: '/settings/' }); res.end(); return; } sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, settingsPage(here(req))); return; }
   if (url === '/settings/rules' || url === '/settings/rules/') { if (url === '/settings/rules') { res.writeHead(301, { location: '/settings/rules/' }); res.end(); return; } sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, rulesPage()); return; }
   if (url === '/favicon.ico') { res.writeHead(204); res.end(); return; }
   // old addresses, from before there was a table in the path (user, 2026-11-06); /review/ and /plan/ are older names
@@ -644,9 +1166,14 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
     res.writeHead(302, { location: `${base({ ...ref, draft })}/${m[4] ?? 'cases'}${m[5] ?? '/'}` }); res.end(); return;
   }
   if (m[4] === 'at' && !ref.draft) {
+    if (/^\/(?:coverage\/|results\/)?data\.json(?:\?|$)/.test(m[5] ?? '')) {
+      const { body, v } = atJson(ref, true, !here(req));
+      if (new URL(url, 'http://x').searchParams.get('v') === v) { res.writeHead(204, { 'cache-control': 'no-store' }); res.end(); return; }
+      sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-spec-agent-v2-v': v }, body); return;
+    }
     // the AT results view keeps its filter and search in the query (?show=F&q=…)
     if (!/^\/(|coverage\/|results\/)(\?[^#]*)?$/.test(m[5] ?? '')) { res.writeHead(302, { location: `${base(ref)}/at/` }); res.end(); return; }
-    sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, atPage(ref, isLocal(req.socket.remoteAddress))); return;
+    sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, atPage(ref, true, !here(req))); return;
   }
   const path = names[m[4]] ?? m[4];
   if (m[4] !== path) { res.writeHead(301, { location: `${base(ref)}/${path}${m[5] ?? '/'}` }); res.end(); return; }
@@ -656,45 +1183,109 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   if (!m[5]) { res.writeHead(301, { location: `${base(ref)}/${path}/` }); res.end(); return; }
   const c = childOf(def, ref);
   if (m[5].startsWith('/__tabs')) { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(Object.fromEntries(defs.map(d => [d.id, tabHtml(d, ref, def.id)])))); return; }
+  // What this server adds to the data of Cases and Design (addJson, addPage), in all three places a page gets its data
+  // from: the page, data.json and __check's data. `hub` and `hub_state` are the same for every reader and count in the
+  // version __check compares (a save taken by another computer redraws the line that says so); `remote` is the
+  // asker's own and does not. (Until 2026-12-29 this was where Save was turned off for the hub and other computers.)
+  const shared = def.id === 'review' || def.id === 'design' ? `"hub":${hubMode.on},"hub_state":${JSON.stringify(hubState({ feature: def.id === 'design' ? designSource(ref.feature, ref.platform).feature : ref.feature, platform: ref.platform, kinds: [def.id === 'review' ? 'table' : 'design'] })).replace(/</g, '\\u003c')}` : '';
+  const members = shared && `${shared},"remote":${!here(req)}`, mine = (text: string) => addJson(text, members), vOf = (v: string) => shared ? versionOf(v + shared) : v;
   if (m[5].startsWith('/__check')) {
     const q = new URL(url, 'http://x').searchParams, data = q.has('data');
     c.used = Date.now();
     check(c, data, q.has('fresh')).then(r => {
-      if (r.v === q.get('v')) { res.writeHead(204, { 'cache-control': 'no-store' }); res.end(); return; }
-      sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, `{"v":${JSON.stringify(r.v)}${data ? `,"data":${r.body}` : ''}}`);
+      const v = vOf(r.v);
+      if (v === q.get('v')) { res.writeHead(204, { 'cache-control': 'no-store' }); res.end(); return; }
+      sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, `{"v":${JSON.stringify(v)}${data ? `,"data":${mine(r.body)}` : ''}}`);
     }, e => { res.writeHead(502, { 'content-type': 'text/plain' }); res.end(String(e?.message ?? e)); });
     return;
   }
-  // the child sees every request as local, so the Save rule is enforced here
-  if (req.method !== 'GET' && !isLocal(req.socket.remoteAddress)) {
-    res.writeHead(403, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'Save works only on the computer running scripts/pages.ts.' })); return;
+  // The page's own server sees every request as loopback, so what depends on who asks is decided here. A write is
+  // accepted from any computer that has the page open (user, 2026-12-29; answers to Open questions since 2026-12-28),
+  // on the hub too; who is not at this computer is named to the page's server (REMOTE, below).
+  const answers = def.id === 'review' && req.method === 'POST' && m[5] === '/answers';
+  if (answers && !sentAsJson(req)) { res.writeHead(415, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'Answers are sent as JSON.' })); return; }
+  // refused here, before a long body is passed on (review.ts has the same limit for a body that names no length)
+  if (answers && Number(req.headers['content-length']) > 400_000) { res.writeHead(413, { 'content-type': 'application/json', connection: 'close' }); res.end(JSON.stringify({ error: 'These answers are too long to save at once.' })); return; }
+  // a table's Save is sent as JSON too (templates/table.html); Design's blocks are plain text by design
+  const tableSave = def.id === 'review' && req.method === 'POST' && m[5] === '/save', designSave = def.id === 'design' && req.method === 'POST' && /^\/apply\/(?:scope|decide)$/.test(m[5]);
+  if (tableSave && !sentAsJson(req)) { refuse(415, 'This is sent as JSON.'); return; }
+  // a Save is a whole table (a few hundred KB); nothing a page sends comes near this
+  if ((tableSave || designSave) && Number(req.headers['content-length']) > SAVE_MAX) { refuse(413, 'This is too long to save at once.'); return; }
+  // A Save's body is taken whole here before anything else (2026-12-29): counted as it arrives (one sent in chunks
+  // names no length, and any size was passed on), and within SAVE_WAIT_MS, so that on the hub the turn every write
+  // waits for (openSave, below) is held only while the page's server works, not while a slow body arrives (one
+  // request sending a byte now and then kept every other reader's Save and mark waiting for 5 minutes).
+  let sent: Buffer | null = null;
+  if (tableSave || designSave) {
+    const got = await bodyOf(req, SAVE_MAX, SAVE_WAIT_MS);
+    if (typeof got === 'string') { res.once('finish', () => req.destroy()); refuse(got === 'long' ? 413 : 408, got === 'long' ? 'This is too long to save at once.' : 'Nothing was saved: the request did not arrive whole. Save again.'); return; }
+    sent = got;
   }
   await ensure(c);
+  // a write to a page that is not running is refused as JSON with the reason (2026-12-29: it got the 「Not available」
+  // page with status 200, which Save read as a parse error, Save answers as 「HTTP 200」 and Design as 「OK」)
+  if (!c.port && write) { refuse(503, `Nothing was saved: ${c.error ?? `${def.label} is not running.`}`); return; }
+  // On the hub a table's Save and Design's decisions and scope are put in the journal the working computers fetch
+  // (lib/hub-saves.ts): the files they may touch are looked at now and again when the page's server has answered
+  // (`entry.close`, below), one such write at a time. Who saved: the name in the table's new manifest (review.ts), for
+  // Design the name its page sends in x-spec-agent-v2-by (URI-encoded), else who it plainly was not.
+  let entry: Awaited<ReturnType<typeof openSave>> | null = null;
+  if (hubMode.on && (tableSave || designSave)) {
+    const typed = (() => { try { return decodeURIComponent(String(req.headers['x-spec-agent-v2-by'] ?? '')); } catch { return ''; } })(), home = designSave ? designSource(ref.feature, ref.platform).feature : ref.feature;
+    const man = () => readManifest(ref.feature, ref.platform);
+    const meta: Meta = tableSave ? { by: () => man()?.approved_by || who(req, typed), feature: ref.feature, platform: ref.platform, label: () => `Cases of ${ref.feature} ${ref.platform}: saved as version ${man()?.version ?? '?'}` }
+      : { by: who(req, typed), feature: home, platform: ref.platform, label: `Design check of ${home} ${ref.platform}: ${m[5].endsWith('scope') ? 'scope' : 'decisions'}` };
+    const scope: Scope = tableSave ? scopeOf('table', { feature: ref.feature, platform: ref.platform, draft: ref.draft }) : scopeOf('design', { feature: ref.feature, also: [home] });
+    entry = await openSave(tableSave ? 'table' : 'design', meta, scope, { maxMs: CHILD_MS + 30_000 });
+  }
   if (!c.port) { html200(res, 200); res.end(notAvailable(c, ref)); return; }
+  // not stopped to make room while it answers (start), nor for new code while it writes (staleStop)
+  c.busy++; if (write) c.writing++;
+  res.once('close', () => { c.busy--; if (write && --c.writing <= 0 && c.stale) { console.log(`[${c.key}] its write is answered: stopped for the new code`); stopChild(c); } });
   // A page load (GET) that reaches a page process just as it is stopped (a scripts change, idle) is sent once more to
   // the restarted one instead of failing with 502 (Windows, user, 2026-11-09); a Save is never sent twice.
+  let answered: number | undefined;
   const forward = (again: boolean): void => {
-  const used = c.proc;
-  const fwd = request({ host: '127.0.0.1', port: c.port, path: m[5], method: req.method, headers: { ...req.headers, host: `127.0.0.1:${c.port}`, 'x-spec-agent-v2-stamp': String(stampOf(ref.feature)) } }, up => {
+  const used = c.proc; let over = false;
+  // the cross-site check is done (handle, above): the page's own server sees its loopback port as Host, so Origin stays here
+  // and a reader on another computer is named to it (lib/local.ts › REMOTE), never by the reader's own header alone
+  const { origin: _origin, [REMOTE]: _remote, ...all } = req.headers;
+  // a body taken whole above goes on with its length
+  const asked = sent ? { ...Object.fromEntries(Object.entries(all).filter(([k]) => k !== 'transfer-encoding')), 'content-length': String(sent.length) } : all;
+  const fwd = request({ host: '127.0.0.1', port: c.port, path: m[5], method: req.method, timeout: CHILD_MS, headers: { ...asked, ...(here(req) ? {} : { [REMOTE]: '1' }), host: `127.0.0.1:${c.port}`, 'x-spec-agent-v2-stamp': String(stampOf(ref.feature)) } }, up => {
+    answered = up.statusCode;
     const html = /text\/html/.test(String(up.headers['content-type']));
+    if (!html && members && up.statusCode === 200 && !up.headers['content-encoding'] && /json/.test(String(up.headers['content-type'])) && /^\/data\.json/.test(m[5])) {
+      const parts: Buffer[] = []; up.on('data', x => parts.push(x)); cutShort(up, broke);
+      up.on('end', () => { try { sendText(req, res, 200, up.headers, mine(Buffer.concat(parts).toString('utf8'))); } catch (e) { failed(res, e); } });
+      return;
+    }
     if (!html) {
-      if (!gz(req) || !textType(up.headers['content-type']) || up.headers['content-encoding']) { res.writeHead(up.statusCode ?? 502, up.headers); up.pipe(res); return; }
+      // pipeline, not pipe (2026-12-28): the reader's load ends with the page's when that is cut short, instead of waiting
+      if (!gz(req) || !textType(up.headers['content-type']) || up.headers['content-encoding']) { res.writeHead(up.statusCode ?? 502, up.headers); pipeline(up, res, () => {}); return; }
       const h = { ...up.headers, 'content-encoding': 'gzip', vary: 'accept-encoding' }; delete h['content-length'];
-      res.writeHead(up.statusCode ?? 502, h); up.pipe(createGzip()).pipe(res); return;
+      res.writeHead(up.statusCode ?? 502, h); pipeline(up, createGzip(), res, () => {}); return;
     }
     const chunks: Buffer[] = [];
-    up.on('data', x => chunks.push(x));
-    up.on('end', () => { try {
+    up.on('data', x => chunks.push(x)); cutShort(up, broke);
+    up.on('end', async () => { try {
       let body = Buffer.concat(chunks).toString('utf8');
-      const v = versionOf(body), bar = tabBar(ref, def.id, v);
+      // the version __check will compare with: of the page, or for Cases of its data (it takes data in place, and a
+      // page with unsaved edits must not be told the files changed when they did not)
+      let v = versionOf(body);
+      if (def.id === 'review' && up.statusCode === 200) { try { v = vOf((await check(c, true, false)).v); } catch { /* the page still opens */ } }
+      // what this server knows and the page's own does not (before the bar goes in, so only the page's own script is
+      // looked at for its data)
+      if (members) body = addPage(body, members);
+      const bar = tabBar(ref, def.id, v);
       // first thing in the body (the plan page is a fragment with no <body> tag: after its <style>)
       body = /<body[^>]*>/i.test(body) ? body.replace(/<body[^>]*>/i, b => b + bar) : body.replace('</style>', b => b + bar);
-      // a page opened from another computer cannot save: tell it so before it tries
-      if ((def.id === 'review' || def.id === 'design') && !isLocal(req.socket.remoteAddress)) body = body.replace('"save":true', '"save":false');
       sendText(req, res, up.statusCode ?? 200, up.headers, body);
     } catch (e) { failed(res, e); } });
   });
-  fwd.on('error', e => {
+  // the page's process could not be reached, stopped before its answer was whole, or sent nothing for CHILD_MS (once per try)
+  const broke = (e: Error) => {
+    if (over) return; over = true;
     // the page broke off after it began: nothing can be resent, so the browser sees a dropped load, not text tacked on
     if (res.headersSent) { res.destroy(); return; }
     // Resend a page load once. Stop the process first only when it is gone: it exited before that was seen, or nothing
@@ -707,20 +1298,48 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
       ensure(c).then(() => { if (c.port) forward(false); else { html200(res, 200); res.end(notAvailable(c, ref)); } }).catch(err => failed(res, err));
       return;
     }
+    // a write cut off is answered as JSON like every other refusal of one, and does not claim either outcome (2026-12-29)
+    if (write) { refuse(502, `${def.label} stopped before it answered (${e.message}). Reload the page to see whether the change was saved.`); return; }
     res.writeHead(502, { 'content-type': 'text/plain' }); res.end(`${def.label}: ${e.message}`);
-  });
-  if (req.method === 'GET' || req.method === 'HEAD') fwd.end(); else req.pipe(fwd);
+  };
+  fwd.on('error', broke);
+  // the page's server has answered (or will not): what its write changed goes into the hub's journal, and the pages
+  // that show who took it are told
+  // (a write the page's server refused or failed is not a save: its files are put back as they were, nothing is kept)
+  if (entry) fwd.on('close', () => { const e = entry!.close(answered === undefined || (answered >= 200 && answered < 300)); if (e) console.log(`Hub: saved here and kept for the working computers: ${e.label}${e.by ? ` (by ${e.by})` : ''}, ${e.files.length} file${e.files.length === 1 ? '' : 's'}`); });
+  // a page that hangs: the request is given up, and for a page load the process is stopped so the next try starts a new one
+  fwd.on('timeout', () => { if (req.method === 'GET' && c.proc === used && !res.headersSent) {   // not a page that had begun to answer: the reader's own connection may be the slow one
+    console.log(`[${c.key}] no answer for ${CHILD_MS / 1000} s: stopped`); stopChild(c); } fwd.destroy(new Error(`no answer for ${CHILD_MS / 1000} s`)); });
+  if (req.method === 'GET' || req.method === 'HEAD') fwd.end(); else if (sent) fwd.end(sent); else req.pipe(fwd);
   };
   forward(true);
 }
 const host = lan ? '0.0.0.0' : '127.0.0.1';
-server.on('error', (e: any) => { if (e.code === 'EADDRINUSE' && port < LAST_PORT) { port++; server.listen(port, host); } else throw e; });
+// a server taking over from the one before it keeps that port (open pages and the hub's address point at it): it
+// waits for the port instead of moving to the next one
+let rebinds = 0;
+server.on('error', (e: any) => {
+  if (e.code === 'EADDRINUSE' && carry.port && rebinds++ < 20) setTimeout(() => server.listen(port, host), 300);
+  else if (e.code === 'EADDRINUSE' && port < LAST_PORT) { port++; server.listen(port, host); } else throw e;
+});
 server.on('listening', () => {
+  hand();
+  if (carry.port) { console.log(`Spec Agent v2 pages are back with the new code: http://127.0.0.1:${port}/`); return; }
   console.log(`Spec Agent v2 pages: http://127.0.0.1:${port}/  — Ctrl+C to stop`);
   if (cli) console.log(`  ${cli.feature} / ${cli.platform}: http://127.0.0.1:${port}${base(cli)}/cases/`);
   if (!lan) return;
   for (const l of lanLines(port)) console.log(l);
-  console.log(`  Passcode for other computers: ${passcode}${arg('passcode') ? '' : '   (new at each start; --passcode <code> keeps one)'}`);
-  console.log('  This computer needs no passcode. The pages travel unencrypted on the network. Review Save is accepted from this computer only.');
+  if (hubMode.on) console.log(`  Hub: this computer hosts the pages for everyone${hubAddress() ? ` at ${hubAddress()}` : ''}${isOwnAddress(hubAddress()) && hubPort() === port ? '' : '   (hub.json does not name this address: node scripts/hub.ts)'}; it follows origin/main every 5 minutes.`);
+  console.log(passcode ? '  Other computers need a passcode. This computer needs none.'
+    : `  No passcode: anyone on the network with the address can open the pages (${hubMode.on ? 'node scripts/hub.ts on --passcode <code>' : '--passcode <code>'} asks for one).`);
+  console.log('  The pages travel unencrypted on the network. ' + (hubMode.on ? 'What is saved on these pages is saved in this folder; the working computers fetch it (node scripts/hub.ts shows which have).' : 'Anyone who can open a page can save on it: the table, Design\'s decisions, the Dashboard\'s marks.'));
 });
 server.listen(port, host);
+// the hub's own pages beside this checkout's (withHub above), for a server with no supervisor (SPEC_AGENT_V2_SUPERVISED=0;
+// otherwise the supervisor starts them, above): its lines follow in this terminal, and it stops with this server
+if (withHub && standalone()) {
+  const h = spawn(process.execPath, [script('hub.ts'), 'serve'], { stdio: 'inherit' });
+  process.on('exit', () => { try { h.kill('SIGTERM'); } catch {} });
+  h.on('exit', code => { if (code) console.log(`Hub: its pages stopped (code ${code}); this checkout's pages go on. Start them again: node scripts/hub.ts serve`); });
+  h.on('error', e => console.log(`Hub: its pages were not started (${e.message}).`));
+}

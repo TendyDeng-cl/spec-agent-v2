@@ -26,8 +26,8 @@ Step 2: the switch is still On",P1,"R-011, R-008",Q-2: tier gating not stated; t
 TC-007,Settings entry,Menu › Settings › 「Remove AIGC Watermark」 is On,"1. Close the app completely
 2. Open it again
 3. Open ☰ Menu › Settings",「Remove AIGC Watermark」 is still On,P2,R-010,
-TC-008,Settings entry,Fresh install of the build (not possible on the QA iPhone: recorded Blocked as test-data),"1. Open the app and get past the first-launch screens
-2. Open ☰ Menu › Settings",「Remove AIGC Watermark」 is Off,P1,R-009,Q-1. PowerDirector cannot be reinstalled on the QA iPhone (AGENTS.md): Blocked --as test-data.
+TC-008,Settings entry,"Fresh install of the build (uninstall and reinstall from TestFlight, logs pulled first)","1. Open the app and get past the first-launch screens
+2. Open ☰ Menu › Settings",「Remove AIGC Watermark」 is Off,P1,R-009,Q-1. Reinstall is allowed on the QA iPhone since 2026-12-15 (QA app resets).
 TC-009,Watermark artwork and placement,"1. Menu › Settings › 「Remove AIGC Watermark」 is Off
 2. A Text to Image result in portrait (9:16) in My Artwork","1. Open the result
 2. Tap 「Save」

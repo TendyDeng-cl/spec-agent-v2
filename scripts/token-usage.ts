@@ -9,6 +9,7 @@
 // restarts does not read every transcript again (a project's can pass 1 GB: about 6 s on the first Progress load).
 import { createHash } from 'node:crypto';
 import { adoptOldCache } from './lib/legacy-names.ts';
+import { workingText } from './lib/shell-reads.ts';
 import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -48,12 +49,43 @@ function flush() {
 const markDirty = (file: string) => { dirty.add(file); flushTimer ??= setTimeout(flush, 3000).unref(); };
 process.on('exit', () => { if (dirty.size) flush(); });
 // Run folder names (runs/<YYYY-MM-DD-name>/) a transcript mentions: plan-page.ts counts a session toward those runs.
-// Each is kept as `<product>/<feature>|<run>` when named under a feature's path, `|<run>` when named bare: two
-// features can run folders of the same name at the same time (2026-12-04: both Reel Creator runs were
-// 2026-12-04-r1-full, and each page counted the other run's session), so run-ledger.ts matches the feature too.
-const RUN_RE = /(?:library\/([a-z0-9-]+\/[a-z0-9-]+)\/(?:ios|android|pc|mac|web)\/runs\/)?\b(20\d\d-\d\d-\d\d-[A-Za-z0-9][A-Za-z0-9_-]*)/g;
-// Disk cache format: bump when what is kept changes (2: runs carry their feature), so old copies are read again.
-const CACHE_V = 2;
+// Retain the complete table path for both main sessions and worker briefs. Separate features or
+// platforms can have identically named run folders. A bare run has no path prefix.
+const RUN_RE = /(?:library\/([a-z0-9-]+\/[a-z0-9-]+\/(?:ios|android|pc|mac|web))\/runs\/)?\b(20\d\d-\d\d-\d\d-[A-Za-z0-9][A-Za-z0-9_-]*)/g;
+export const runMentions = (text: string) => text.matchAll(RUN_RE);
+// Only what the conversation itself says or does names a run (2026-12-14): its user's words and briefs, and its own
+// tool calls that act (not prose, not reads: toolWords below). Context the app attaches (the git status snapshot lists every untracked run folder), system
+// reminders and tool output (`git status`, `ls`, `ps`) do not: three sessions working on other features counted toward
+// a run they never touched, and the Progress page showed R3 of pdr/reel-creator-ai-transition at 37.2M weighted tokens
+// instead of its own 19.4M. An orchestrator that names its run only in a script's output still counts through the
+// segment briefs it wrote (run-ledger.ts localRunMessages).
+const REMINDER_RE = /<system-reminder>[\s\S]*?<\/system-reminder>/g;
+export function ownWords(o: any): string {
+  const c = o?.message?.content;
+  if (o?.type === 'user') {
+    if (typeof c === 'string') return c.replace(REMINDER_RE, '');
+    return Array.isArray(c) ? c.filter((b: any) => b?.type === 'text').map((b: any) => String(b.text ?? '').replace(REMINDER_RE, '')).join('\n') : '';
+  }
+  if (o?.type === 'assistant' && Array.isArray(c)) return c.map((b: any) => b?.type === 'tool_use' ? toolWords(b) : '').join('\n');
+  return '';
+}
+// Looking into a run is not working on it (2026-12-14): a session that checked a running Opus run's token ledger
+// (`ls`, `head` and a scratch script on its folder, and its findings in prose) counted toward that run, and each further
+// look would have added to it. So the session's prose names no run; a file read or search (Read, Grep, Glob) names none;
+// an edit or write names a run only through the file it writes; a shell command only through the parts that may act
+// (lib/shell-reads.ts workingText). Every other tool call (a segment's Agent brief, a device tool) names what it names.
+const READ_TOOLS = new Set(['Read', 'Grep', 'Glob', 'LS']);
+const WRITE_TOOLS = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
+function toolWords(b: any): string {
+  const name = String(b?.name ?? ''), input = b?.input ?? {};
+  if (READ_TOOLS.has(name)) return '';
+  if (WRITE_TOOLS.has(name)) return String(input.file_path ?? input.notebook_path ?? '');
+  if (name === 'Bash' && typeof input.command === 'string') return workingText(input.command);
+  return JSON.stringify(input);
+}
+// Disk cache format: bump when what is kept changes (2: runs carry their feature; 3–5: runs only from the conversation's
+// own words, ownWords; 6: exclude prose and read-only calls; 7: inline Python reads; 8: retain platform).
+const CACHE_V = 8;
 function readNew(file: string) {
   const st = statSync(file);
   let c = cache.get(file);
@@ -67,10 +99,11 @@ function readNew(file: string) {
     const all = Buffer.concat([c.rest, buf.subarray(0, got)]);
     const cut = all.lastIndexOf(0x0a) + 1;   // keep a half-written last line for next time
     const text = all.subarray(0, cut).toString('utf8');
-    for (const m of text.matchAll(RUN_RE)) c.runs.add(`${m[1] ?? ''}|${m[2]}`);
     for (const line of text.split('\n')) {
-      if (!line.includes('"usage"')) continue;
+      const names = RUN_RE.test(line); RUN_RE.lastIndex = 0;
+      if (!names && !line.includes('"usage"')) continue;
       let o: any; try { o = JSON.parse(line); } catch { continue; }
+      if (names) for (const [, path = '', run] of runMentions(ownWords(o))) c.runs.add(`${path}|${run}`);
       const m = o.message, ts: string = o.timestamp ?? '', u = m?.usage;
       if (!u || !m.id || !ts) continue;
       c.msgs.set(m.id, { id: m.id, t: Date.parse(ts), ts, model: m.model ?? '?', input: u.input_tokens ?? 0,
@@ -89,11 +122,24 @@ export function transcriptMessages(files: string[]): Msg[] {
   return [...byId.values()].sort((a, b) => a.t - b.t);
 }
 
-/** Run folder names (YYYY-MM-DD-…) the transcript mentions anywhere, each with the features whose path named it
- *  ('' for a bare mention). */
-export function transcriptRuns(file: string): Map<string, Set<string>> {
+/** Each run's explicit product/feature/platform paths, or '' for a bare mention. */
+export function transcriptRunPaths(file: string): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
   try { for (const k of readNew(file).runs) { const i = k.indexOf('|'); (out.get(k.slice(i + 1)) ?? out.set(k.slice(i + 1), new Set()).get(k.slice(i + 1))!).add(k.slice(0, i)); } } catch {}
+  return out;
+}
+
+/** Preserve the feature-only view. With a platform filter, explicit paths outrank a bare mention. */
+export function transcriptRuns(file: string, platform?: string): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  for (const [run, paths] of transcriptRunPaths(file)) {
+    const features = new Set<string>();
+    for (const path of paths) {
+      if (platform && (path ? !path.endsWith('/' + platform) : paths.size > 1)) continue;
+      features.add(path.slice(0, path.lastIndexOf('/')));
+    }
+    if (features.size) out.set(run, features);
+  }
   return out;
 }
 

@@ -2,9 +2,9 @@
   "pm-rules.png": {
     "board": "0:1/pm-rules",
     "group": "pm-a",
-    "hash": "f705e933",
+    "hash": "91ca3612",
     "overlay": "",
-    "captured_at": "2026-11-17T02:24:47.425Z",
+    "captured_at": "2026-12-29T03:35:58.502Z",
     "box": [
       -1700,
       -150,
@@ -54,8 +54,22 @@
   "aigc-watermark-settings.png": {
     "board": "3815:9037",
     "group": "d-aigc",
-    "hash": "e45b327e",
+    "hash": "6d8ff934",
     "overlay": "",
-    "captured_at": "2026-11-17T02:24:48.394Z"
+    "captured_at": "2026-12-29T03:35:58.240Z"
+  },
+  "dark.png": {
+    "board": "254:5592",
+    "group": null,
+    "hash": null,
+    "source_hash": "891775b3",
+    "captured_at": "2026-12-23T01:00:45.901Z"
+  },
+  "light.png": {
+    "board": "799:8467",
+    "group": null,
+    "hash": null,
+    "source_hash": "018274d8",
+    "captured_at": "2026-12-23T01:00:46.016Z"
   }
 }

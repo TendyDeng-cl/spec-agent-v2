@@ -29,7 +29,7 @@
 // --files (what --serve uses) links them as files/<path under the repo>, which the server sends.
 // Spec regions (boards.json) of a PDF the Figma inventory does not cover (PM, MX) are boards too, image only (rendered
 // by --render, capped at 3000 px), so a case whose requirement comes from the PM or MX spec still shows its board.
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { networkInterfaces, tmpdir } from 'node:os';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
@@ -37,6 +37,7 @@ import { dirname, join, relative } from 'node:path';
 import { ROOT, arg, assertIds, draftsDir, featureDir, readManifest, readTable, tableDir } from './lib/library.ts';
 import { zhCaseText } from './lib/zh.ts';
 import { thumbnail } from './lib/thumbs.ts';
+import { sendFile } from './lib/send-file.ts';
 import { LINK_STEP, linkBlocks } from './lib/links.ts';
 import { arrowRequirement, matchTaps, requirementRows, tcList, type MatchGroup, type TapMatch } from './lib/coverage.ts';
 import { withShared } from './lib/page-shared.ts';
@@ -45,31 +46,51 @@ import { toJpeg } from './lib/image.ts';
 const [feature, platform] = process.argv.slice(2);
 assertIds(feature, platform);
 if (process.argv.includes('--serve')) await serveMode();
-// Serve mode: build the static page in a child process (this script without --serve) when the copy is over 30 s old,
-// or at once when scripts/pages.ts says files changed (a new x-spec-agent-v2-stamp header).
+// Serve mode: build the static page in a child process (this script without --serve). Under scripts/pages.ts every
+// request carries x-spec-agent-v2-stamp, which changes when a file of the feature does: the built page is kept while
+// the stamp is the same, however old (2026-12-28; it was rebuilt after 30 s even with nothing changed). With no
+// header (--serve on its own) the copy is rebuilt when it is over 30 s old.
 async function serveMode(): Promise<never> {
   const argv = process.argv.slice(2), si = argv.indexOf('--serve');
   const portArg = /^\d+$/.test(argv[si + 1] ?? '') ? Number(argv[si + 1]) : 4391, lan = argv.includes('--lan');
   const child = [...argv.filter((a, i) => a !== '--serve' && a !== '--lan' && !(i === si + 1 && /^\d+$/.test(a)) && a !== '--render'), '--files'];
   const cache = join(tmpdir(), `coverage-${feature.replace('/', '-')}-${platform}-${process.pid}.html`);
-  let builtAt = 0, html = '', builtFor = '';
-  const build = (stamp = builtFor) => {
-    if (Date.now() - builtAt < 30_000 && html && stamp === builtFor) return html;
-    builtFor = stamp;
-    const r = spawnSync(process.execPath, [join(ROOT, 'scripts', 'coverage-page.ts'), ...child, '--out', cache], { encoding: 'utf8' });
-    if (r.status !== 0) throw new Error(r.stderr || r.stdout);
-    // the page lives in memory from here: the file goes, or every start leaves ~1 MB in the temp folder
-    builtAt = Date.now(); html = readFileSync(cache, 'utf8'); rmSync(cache, { force: true }); return html;
+  // 2026-12-28: the build child keeps its stripped TypeScript in Node's compile cache (entries follow the source's content)
+  const env = { ...process.env, NODE_COMPILE_CACHE: process.env.NODE_COMPILE_CACHE ?? join(ROOT, 'node_modules', '.cache', 'spec-agent-v2-compile') };
+  let builtAt = 0, began = 0, html = '', builtFor = '', job: Promise<string> | null = null, jobFor = '';
+  // One build at a time, shared by every request that wants the same stamp; the child runs beside this process
+  // (2026-12-28: not spawnSync), so board images and thumbnails are still served while a build runs.
+  const build = (stamp = builtFor): Promise<string> => {
+    // the build made at the start has no stamp: the first stamped request takes it over when its stamp (the time of
+    // the feature's last seen change) is older than that build's start, so the first open builds once, not twice
+    if (html && !builtFor && +stamp > 0 && +stamp < began) builtFor = stamp;
+    if (html && stamp === builtFor && (stamp || Date.now() - builtAt < 30_000)) return Promise.resolve(html);
+    if (job) return jobFor === stamp ? job : job.then(() => build(stamp), () => build(stamp));
+    const at = Date.now();
+    jobFor = stamp;
+    return job = new Promise<string>((done, fail) => {
+      const p = spawn(process.execPath, [join(ROOT, 'scripts', 'coverage-page.ts'), ...child, '--out', cache], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+      let said = '', err = '';
+      p.stdout.on('data', d => { said += d; }); p.stderr.on('data', d => { err += d; });
+      p.on('error', fail);
+      p.on('close', code => {
+        try {
+          if (code !== 0) throw new Error(err || said || `The Coverage build stopped (exit ${code}).`);
+          // the page lives in memory from here: the file goes, or every start leaves ~1 MB in the temp folder
+          html = readFileSync(cache, 'utf8'); rmSync(cache, { force: true }); began = at; builtAt = Date.now(); builtFor = stamp; done(html);
+        } catch (e) { fail(e); }
+      });
+    }).finally(() => { job = null; });
   };
   // a first build that fails ends here with its own message (the Coverage tab shows the last lines), not a stack trace
-  try { build(); } catch (e: any) { console.error(String(e?.message ?? e).trim()); process.exit(1); }
-  const server = createServer((req, res) => {
+  try { await build(); } catch (e: any) { console.error(String(e?.message ?? e).trim()); process.exit(1); }
+  const server = createServer(async (req, res) => {
     try {
-      if (req.url === '/' || req.url?.startsWith('/?')) { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(build(String(req.headers['x-spec-agent-v2-stamp'] ?? builtFor))); return; }
+      if (req.url === '/' || req.url?.startsWith('/?')) { const built = await build(String(req.headers['x-spec-agent-v2-stamp'] ?? builtFor)); res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(built); return; }
       // the page's data alone, for the in-place update (scripts/pages.ts __check): its `let D = …;` line (the
       // template's first), which JSON.stringify keeps on one line
       if (req.url?.startsWith('/data.json')) {
-        const page = build(String(req.headers['x-spec-agent-v2-stamp'] ?? builtFor)), at = page.indexOf('\nlet D = ') + 9;
+        const page = await build(String(req.headers['x-spec-agent-v2-stamp'] ?? builtFor)), at = page.indexOf('\nlet D = ') + 9;
         if (at < 9) throw new Error('No data line in the built page.');
         res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(page.slice(at, page.indexOf('\n', at)).replace(/;\s*$/, '')); return;
       }
@@ -79,11 +100,10 @@ async function serveMode(): Promise<never> {
         const p = join(ROOT, decodeURIComponent(f[1])), type = /\.png$/i.test(p) ? 'image/png' : /\.jpe?g$/i.test(p) ? 'image/jpeg' : '';
         if (type && relative(join(ROOT, 'library'), p).split(/[\\/]/)[0] !== '..' && existsSync(p)) {
           // revalidated on every load: a board is re-rendered (or a new Figma shot pulled) under the same name
-          const mod = new Date(Math.floor(statSync(p).mtimeMs / 1000) * 1000).toUTCString();
-          if (req.headers['if-modified-since'] === mod) { res.writeHead(304); res.end(); return; }
+          // (lib/send-file.ts: 304 when the browser's copy is still the file; the small copy is made from the board, so it is as new)
           // ?thumb: the small copy shown until the full board has arrived
-          if (/[?&]thumb\b/.test(req.url!)) { thumbnail(p).then(t => { res.writeHead(200, { 'content-type': t ? 'image/jpeg' : type, 'cache-control': 'no-cache', 'last-modified': mod }); res.end(readFileSync(t ?? p)); }).catch(() => { if (!res.headersSent) { res.writeHead(404); res.end(); } }); return; }
-          res.writeHead(200, { 'content-type': type, 'cache-control': 'no-cache', 'last-modified': mod }); res.end(readFileSync(p)); return; }
+          if (/[?&]thumb\b/.test(req.url!)) { thumbnail(p).then(t => sendFile(req, res, t ?? p, t ? 'image/jpeg' : type, 'no-cache')).catch(() => { if (!res.headersSent) { res.writeHead(404); res.end(); } }); return; }
+          sendFile(req, res, p, type, 'no-cache'); return; }
       }
       res.writeHead(404); res.end('Not found');
     } catch (e: any) { console.error(`${req.url}: ${e?.stack ?? e}`); if (res.headersSent) { res.destroy(); return; } res.writeHead(500, { 'content-type': 'text/plain' }); res.end(String(e?.message ?? e)); }
@@ -326,7 +346,10 @@ const groups = trace.map(e => {
     proof: hits.sort((a, b) => b.m.score - a.m.score).slice(0, 6).map(({ tap, m }, k) => tapView(tap, m, k < 3)), taps: hits.length, rects };
 });
 const groupName = new Map(groups.map(g => [g.group, `${g.name}${g.label ? ` ${g.label}` : ''}`]));
-const unmatchedView = unmatched.map(u => ({ ...tapView(u.tap), best: u.tie ? `tie: ${u.tie}` : u.best ? groupName.get(u.best) ?? u.best : '', best_group: u.best ?? '', best_score: u.score }));
+// The page lists the first UNMATCHED_SHOWN and counts the rest (2026-12-28: every one was sent, 3 MB of a 3.5 MB page
+// for 8,593 taps): `unmatched_total` is the count; the window size and time, which the list does not show, stay out.
+const UNMATCHED_SHOWN = 400;
+const unmatchedView = unmatched.slice(0, UNMATCHED_SHOWN).map(u => ({ ...tapView(u.tap), t: undefined, win: undefined, best: u.tie ? `tie: ${u.tie}` : u.best ? groupName.get(u.best) ?? u.best : '', best_group: u.best ?? '', best_score: u.score }));
 
 // Flow arrows: walked when a row of their requirement ran.
 const reqRows = requirementRows(rows, req);
@@ -482,7 +505,7 @@ const rowInfo = Object.fromEntries(rows.map(r => { const x = result.get(r.ID);
   return [r.ID, { action: r.Action, expected: r['Expected Result'], section: r.Section, refs: refsOf(r), zh: zh[r.ID], ...(x ?? { result: 'Not run' }), ...(x?.result === 'Blocked' ? { reason: blockReason(x) } : {}) }]; }));
 const data = {
   feature, platform, draft: draftId ?? null, title: manifest?.title ?? feature, version: draftId ? (manifest ? `${manifest.version} + draft ${draftId}` : `new table · draft ${draftId}`) : manifest!.version, spec_folder: specFolder, built_at: new Date().toISOString(),
-  runs: runNames, taps: taps.length, unmatched: unmatchedView, figma: Object.fromEntries(Object.entries<any>(inv.files).map(([k, f]) => [k, `https://www.figma.com/design/${k}/?node-id=`])),
+  runs: runNames, taps: taps.length, unmatched: unmatchedView, unmatched_total: unmatched.length, figma: Object.fromEntries(Object.entries<any>(inv.files).map(([k, f]) => [k, `https://www.figma.com/design/${k}/?node-id=`])),
   boards, screens: inv.screens.map((s: any) => ({ id: s.id, board: s.board, box: s.box, name: s.name, panel: !!s.panel, other: s.platform !== platform && s.platform !== 'any' })),
   groups, arrows, notes, rows: rowInfo, reqs,
 };

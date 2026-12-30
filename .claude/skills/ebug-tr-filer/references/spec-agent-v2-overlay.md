@@ -32,12 +32,16 @@ Both eBug skills read this file before drafting or filing. Rule numbers are cite
    generators) — shown as 「from <batch> — confirm」, never blank. In a user's decisions, "Same build" / "Same TR"
    means that previous batch's TR when the build matches: read the TR header (`ecl_query.py tr <TR>`) and confirm it
    still names the build the findings were verified on before filing; if not, stop and ask.
+   **The Creator is also the table's owner (user, 2026-12-16):** the Dashboard's To do names who owns a table from
+   the `creator` of each ticket in its `filed_bugcodes.json`, so `export-filing` must run for every batch, with the
+   Creator as read back. A login the team calls by another name than its first part gets a line in
+   `library/people.json` › `names` (`node scripts/summary.ts <product> <platform> owner <feature>` shows the result;
+   another spelling of the same person goes in its `aliases`).
 5. **No `[UX]` on spec agent v2 findings (RD, 2026-10-21 — in force until the user reverts it).** The spec agent v2 tests
    against the spec, so every finding is `[AIAgent]` (Functional) or `[AIAgent][UI]`, owner RD (text: RD when the spec states it and the app differs, PM when the spec's own text must change; a translation problem, i.e. the wording of a translated string, is PC-Doc, never PM (user, 2026-11-26); user, 2026-11-11, `ebug-draft-generator/references/owner.md` › Owner) —
    interaction and flow problems included; RD forwards one to PM when it wants a ruling. A plainly visible defect whose
-   exact expected wording is only a proposal or open question is filed, not held, and an open question the run
-   cannot settle (an undecided string, a proposal the app differs from) is filed to PM (BugBelong PM) for a
-   decision rather than held (user, 2026-11-11, spec-agent-v2 `ebugs.md` step 1). **A problem filed only to PM for a
+   exact expected wording is only a proposal or open question is filed. A clarification alone goes to Knowledge Center
+   as a `[PM]` question (2026-12-22, spec-agent-v2 `pm-questions.md`), with no eBug. **A problem filed only to PM for a
    decision that is a user-experience problem (how a flow feels or behaves, not wrong text or a broken function) is
    `[AIAgent][UX]`, BugBelong PM (user, 2026-11-11)**; its Expect Result proposes a solution (`Proposal: … (PM to
    confirm).`, user 2026-11-27), never only 「PM to decide whether …」: the drafts propose Type UX for it, and the reviewer's Type UX on
@@ -72,5 +76,9 @@ Both eBug skills read this file before drafting or filing. Rule numbers are cite
    Each entry has a `MUI: <translation|truncation> — <tags|all>` Note line and the sheet as Spec Link;
    `check_ebug_format.py --mui <mui.json>` enforces it. Owner: a missing, wrong or doubtful translation is BugBelong
    `PC-Doc`, never PM (user, 2026-11-26); truncation and layout stay RD.
+9. **Severity (user, 2026-12-23).** A departure from something the spec defines explicitly is S2. AI never files an
+   S4: it is listed in the drafts' Not raised table, never raised to S3 to get it filed. Definitions:
+   `ebug-draft-generator/references/owner.md` › *Severity*. `check_ebug_format.py` fails an S4, and warns on an S3
+   that carries a `Spec string:`; `--allow-s4 <key>` only for one the user named.
 
 Check the product profile for additional drafting, review and filing rules before applying this overlay.

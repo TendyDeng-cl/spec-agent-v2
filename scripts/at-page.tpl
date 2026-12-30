@@ -61,8 +61,9 @@ tr.link td { color: var(--muted) }
 .card a { color: var(--accent) }
 .card code { font: var(--fs-sm) var(--mono); overflow-wrap: anywhere }
 .empty { color: var(--muted); padding: 28px 0 }
-#confirm { font: inherit; font-weight: 650; border: 0; border-radius: var(--r-md); background: var(--accent); color: #fff; padding: 6px 14px; cursor: pointer; min-height: 32px }
-#confirm:disabled { opacity: .5; cursor: not-allowed }
+#confirm { font: inherit; font-weight: 650; border: 0; border-radius: var(--r-md); background: var(--accent); color: var(--on-accent, #fff); padding: 6px 14px; cursor: pointer; min-height: 32px }
+#confirm:disabled { opacity: .5; cursor: progress }
+/* the name a mark is recorded under, and what became of a save made on the hub (2026-12-29) */
 .card.wide { max-width: none; padding: 0; overflow: hidden }
 .block { margin: 0 0 22px }
 .block > h2 { font: 700 var(--fs-lg) var(--display); margin: 0 0 8px }
@@ -94,7 +95,7 @@ ul.bugs { margin: 0; padding-left: 1.2em } ul.bugs li { margin: 0 0 4px }
 </style>
 </head>
 <body>
-<nav class="cb-tabs" aria-label="Spec Agent v2"><a class="cb-home" href="/?tab=at" data-en="Regression (AT)" data-zh="回歸測試（AT）">Regression (AT)</a><b id="nav-name"></b><span class="cb-sep"></span><span id="nav-tabs"></span><span class="cb-note">__NOTE__</span><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
+<nav class="cb-tabs" aria-label="Spec Agent v2"><a class="cb-home" href="/?tab=at" data-en="Regression (AT)" data-zh="回歸測試（AT）">Regression (AT)</a><b id="nav-name"></b><span class="cb-sep"></span><span id="nav-tabs"></span><button type="button" class="cb-upd" id="signin" hidden data-en="Signed out · Sign in again" data-zh="已登出 · 重新登入">Signed out · Sign in again</button><span class="cb-note">__NOTE__</span><details class="cb-hub" id="hub" hidden><summary></summary><div></div></details><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
 <main>
 <div class="head"><h1 id="t"></h1><span id="state"></span><span id="act"></span></div>
 <p class="lead" id="lead"></p>
@@ -103,9 +104,20 @@ ul.bugs { margin: 0; padding-left: 1.2em } ul.bugs li { margin: 0 0 4px }
 </main>
 <script>
 /*__SHARED_JS__*/
+/*__LIVE_JS__*/
 let D = __DATA__;
+// live updates (user, 2026-12-18): the version of the data this page shows and the stamps of the moment it was built
+const LIVE0 = __LIVE__; let D_V = LIVE0.v;
 let L = 'en'; try { if (localStorage.getItem('spec-agent-v2-lang') === 'zh') L = 'zh'; } catch (e) {}
 const $ = id => document.getElementById(id), tx = (en, zh) => L === 'zh' ? zh : en, num = n => Number(n).toLocaleString('en-US');
+// a sign-in that ended (2026-12-29: the page stopped updating without a word): the top bar says so, as on the Dashboard
+cbSignin($('signin'), () => L);
+// 「Confirm AT」 may be pressed by anyone who reached the page, on the hub too (user, 2026-12-29: 「save should be made to
+// work on any computer like the pm question save, same for other buttons」; until then it was off, with the reason
+// beside it, on the hub and on every computer but the one running the pages). `D.hub`: these are the hub's pages, where
+// the mark is saved in the hub's folder and the working computers fetch it (`D.saves`, shown by cbHubBox in the top bar).
+// The mark is sent with the name set on Settings (`by`, cbBy; no field here since 2026-12-30). The server decides whose
+// write it is, and one with no name is recorded as someone on another computer or at the hub, never as the owner's.
 const ROOT = `/${D.feature}/${D.platform}`, PLAT = { ios: 'iOS', android: 'Android', pc: 'PC', mac: 'Mac', web: 'Web' }[D.platform] ?? D.platform;
 const TAB = ({ coverage: 'coverage', results: 'results' })[location.pathname.replace(/\/+$/, '').split('/').pop()] ?? 'checklist';
 let Q = '', ONLY = '';   // the Checklist's search, the Coverage filter
@@ -161,12 +173,16 @@ const STEPS = new Map();   // "k.i" → the test of that step
 const OTHER = new Map();   // class → tests of no checklist section (code not made by the at-conversion skill)
 (T?.items ?? []).forEach(t => t.k >= 0 && t.i >= 0 ? STEPS.set(`${t.k}.${t.i}`, t) : OTHER.set(t.c, [...(OTHER.get(t.c) ?? []), t]));
 OTHER.forEach(l => l.sort((a, b) => a.n.localeCompare(b.n, 'en', { numeric: true })));
-const stOf = (k, i) => STEPS.get(`${k}.${i}`)?.s ?? 'N';
+// A scenario suite (flow.scenario; user, 2026-12-18) has one test per check: a step with a title is a test, and the
+// action steps before it run inside that test, so they take its result and are not tests of their own.
+const TESTED = s => !flow.scenario || !!s.title;
+const testOf = (k, i) => { const st = flow.classes[k]?.steps ?? []; for (let j = i; j < st.length; j++) { if (j > i && !flow.scenario) break; const t = STEPS.get(`${k}.${j}`); if (t || TESTED(st[j])) return t; } };
+const stOf = (k, i) => testOf(k, i)?.s ?? 'N';
 const runs = t => t ? [...(t.h ?? '')].reverse().concat(t.s) : [];                  // oldest first, this launch last
 const flaky = t => { const r = runs(t); return r.includes('P') && r.includes('F'); };
 const agent = new Map(sel.cases.map(c => [c.id, c.result ?? '']));
 const AGENT_PASS = r => /^pass/i.test(r), AGENT_FAIL = r => /^fail/i.test(r);
-const rpLog = t => T?.launch?.url ? `${T.launch.url}/ui/#${encodeURIComponent(T.launch.project)}/launches/all/${T.launch.id}/${t.path.split('.').join('/')}/log` : '';
+const rpLog = t => T?.allure?.url ? `${T.allure.url}#suites/${encodeURIComponent(t.path)}/${encodeURIComponent(t.id)}` : T?.launch?.url ? `${T.launch.url}/ui/#${encodeURIComponent(T.launch.project)}/launches/all/${T.launch.id}/${t.path.split('.').join('/')}/log` : '';
 const bugLink = code => `<a class="cb-link" href="https://ecl.cyberlink.com/IF3/ebug/BPM/FormView/${encodeURIComponent(code)}" target="_blank" rel="noopener">${cbEsc(code)} ↗</a>`;
 function trend(t) {
   const r = runs(t); if (!r.length) return '';
@@ -179,7 +195,7 @@ function failures() {
   const out = [];
   flow.classes.forEach((c, k) => {
     let cur = null;
-    c.steps.forEach((s, i) => { const st = stOf(k, i);
+    c.steps.forEach((s, i) => { if (!TESTED(s)) return; const st = stOf(k, i);
       if (st === 'F') { cur = { k, i, s, t: STEPS.get(`${k}.${i}`), after: 0 }; out.push(cur); }
       else if (cur && (st === 'S' || st === 'B')) cur.after++; });
   });
@@ -203,7 +219,7 @@ function failCard(f) {
   const facts = [cases ? `<span>${tx('Cases', '案例')} ${cases}</span>` : '', ...(t.bugs ?? []).map(b => `<span>${tx('eBug', 'eBug')} ${bugLink(b)}</span>`),
     f.after ? `<span class="cb-warn">${tx(f.after === 1 ? '1 later step not reached' : `${num(f.after)} later steps not reached`, `之後 ${num(f.after)} 個步驟未執行到`)}</span>` : '',
     runs(t).length > 1 ? `<span>${trend(t)}${flaky(t) ? ` ${tx('flaky', '不穩定')}` : ''}</span>` : '',
-    log ? `<span><a class="cb-link" href="${cbEsc(log)}" target="_blank" rel="noopener">${tx('Log in ReportPortal', 'ReportPortal 記錄')} ↗</a></span>` : ''].filter(Boolean);
+    log ? `<span><a class="cb-link" href="${cbEsc(log)}" target="_blank" rel="noopener">${T?.allure ? tx('Test in Allure', 'Allure 中的測試') : tx('Log in ReportPortal', 'ReportPortal 記錄')} ↗</a></span>` : ''].filter(Boolean);
   return `<article class="fail ${f.kind}"><h3><span class="st rF">${ST().F}</span> <span class="kind" title="${cbEsc(K[1])}">${K[0]}</span> <span class="loc">${where}</span></h3>
     <p class="step">${step}</p>${t.msg ? `<pre class="msg">${cbEsc(t.msg)}</pre>` : `<p class="why">${tx('No assertion message read', '未讀到斷言訊息')}${T.logs_capped ? tx(' (only the first 60 failures are read)', '（只讀取前 60 個失敗）') : ''}.</p>`}
     <div class="cb-meta">${facts.join('')}</div></article>`;
@@ -231,7 +247,7 @@ function stepRows(rows) {
 const KEEP = { '': () => true, F: r => r.st === 'F', S: r => r.st === 'S' || r.st === 'B', N: r => r.st === 'N', flaky: r => flaky(r.t) };
 function everyStep() {
   const q = Q.trim().toLowerCase(), keep = KEEP[SHOW] ?? KEEP[''];
-  const all = [...flow.classes.map((c, k) => ({ title: c.title, rows: c.steps.map((s, i) => ({ s, i, t: STEPS.get(`${k}.${i}`), st: stOf(k, i) })) })),
+  const all = [...flow.classes.map((c, k) => ({ title: c.title, rows: c.steps.map((s, i) => ({ s, i, t: STEPS.get(`${k}.${i}`), st: stOf(k, i) })).filter(r => TESTED(r.s)) })),
     ...[...OTHER].map(([c, l]) => ({ title: c, rows: l.map(t => ({ t, st: t.s })) }))];
   const count = f => all.reduce((n, x) => n + x.rows.filter(f).length, 0), total = count(() => true);
   let shown = 0;
@@ -260,7 +276,7 @@ function bugsBlock() {
 }
 function results() {
   const r = D.result, code = C?.code;
-  const run = r ? `<p class="cb-meta runline">${r.launch ? `<span><a class="cb-link" href="${cbEsc(r.report)}" target="_blank" rel="noopener">${cbEsc(r.launch.name)}${r.folder ? ` › ${cbEsc(r.folder)}` : ''} ↗</a></span>` : r.report ? `<span><a class="cb-link" href="${cbEsc(r.report)}" target="_blank" rel="noopener">${tx('Report', '報告')} ↗</a></span>` : ''}<span><a class="cb-link" href="${cbEsc(r.build_url)}" target="_blank" rel="noopener">Jenkins #${cbEsc(r.build)}${r.status && r.status !== 'SUCCESS' ? ` · ${cbEsc(String(r.status).toLowerCase())}` : ''} ↗</a></span>${r.version ? `<span>${tx('on', '版本')} ${cbEsc(r.version)}</span>` : ''}${r.when ? `<span>${tx('ran', '執行於')} ${cbEsc(cbWhenZ(r.when, L))}</span>` : ''}</p>`
+  const run = r ? `<p class="cb-meta runline">${r.launch ? `<span><a class="cb-link" href="${cbEsc(r.report)}" target="_blank" rel="noopener">${cbEsc(r.launch.name)}${r.folder ? ` › ${cbEsc(r.folder)}` : ''} ↗</a></span>` : r.report ? `<span><a class="cb-link" href="${cbEsc(r.report)}" target="_blank" rel="noopener">${r.allure ? `Allure${r.allure.suite ? ` · ${cbEsc(r.allure.suite)}` : ''}${r.folder ? ` › ${cbEsc(r.folder)}` : ''}` : tx('Report', '報告')} ↗</a></span>` : ''}<span><a class="cb-link" href="${cbEsc(r.build_url)}" target="_blank" rel="noopener">Jenkins #${cbEsc(r.build)}${r.status && r.status !== 'SUCCESS' ? ` · ${cbEsc(String(r.status).toLowerCase())}` : ''} ↗</a></span>${r.version ? `<span>${tx('on', '版本')} ${cbEsc(r.version)}</span>` : ''}${r.when ? `<span>${tx('ran', '執行於')} ${cbEsc(cbWhenZ(r.when, L))}</span>` : ''}</p>`
     : `<p class="lead">${D.job ? (D.result_error ? `<span class="tag bad">${tx('Not read', '讀取失敗')}</span> ${cbEsc(D.result_error)}` : tx('The linked job has not been read yet: press 「Refresh AT」 on the Dashboard\'s Regression (AT) tab.', '尚未讀取連結的工作：請在 Dashboard 的「回歸測試（AT）」分頁按「更新 AT」。'))
       : tx('No Jenkins job or suite folder is linked to this table yet, so there are no automated results to show. Link it with 「Link AT results」 on the Dashboard\'s Regression (AT) tab once the tests run there.', '這份表格尚未連結 Jenkins 工作或套件資料夾，因此沒有自動化結果。測試在 Jenkins 執行後，請在 Dashboard 的「回歸測試（AT）」分頁按「連結 AT 結果」。')}</p>`;
   let body = '';
@@ -269,14 +285,14 @@ function results() {
     body = `<section class="block" aria-labelledby="h-fail"><h2 id="h-fail">${tx(`Failures (${F.length})`, `失敗（${F.length}）`)}</h2>
       ${F.length ? F.map(failCard).join('') : `<p class="why">${tx('No test failed in this launch.', '此次執行沒有失敗的測試。')}</p>`}</section>
       ${flow.classes.length ? caseCompare() : ''}${everyStep()}`;
-  } else if (r) body = `<p class="why">${D.tests_error ? `<span class="tag bad">${tx('Tests not read', '未讀取測試')}</span> ${cbEsc(D.tests_error)}` : r.launch ? tx('The tests of this launch have not been read yet: press 「Refresh AT」 on the Dashboard\'s Regression (AT) tab.', '尚未讀取此次執行的測試：請在 Dashboard 的「回歸測試（AT）」分頁按「更新 AT」。') : tx('Test by test results come from ReportPortal; this build was read from its console or report, so only the totals are known.', '逐項結果取自 ReportPortal；此建置取自主控台或報告，只有總數。')}</p>`;
+  } else if (r) body = `<p class="why">${D.tests_error ? `<span class="tag bad">${tx('Tests not read', '未讀取測試')}</span> ${cbEsc(D.tests_error)}` : r.launch || r.allure ? tx('The tests of this launch have not been read yet: press 「Refresh AT」 on the Dashboard\'s Regression (AT) tab.', '尚未讀取此次執行的測試：請在 Dashboard 的「回歸測試（AT）」分頁按「更新 AT」。') : tx('Test by test results come from ReportPortal; this build was read from its console or report, so only the totals are known.', '逐項結果取自 ReportPortal；此建置取自主控台或報告，只有總數。')}</p>`;
   const codeCard = code ? `<p class="cb-meta"><span>${tx(`${num(code.with_body)} of ${num(code.steps)} steps have code`, `${num(code.steps)} 個步驟中 ${num(code.with_body)} 個已有程式碼`)}</span>${code.todo ? `<span>${tx(`${code.todo} TODO to settle on a phone`, `${code.todo} 個 TODO 待在手機上確認`)}</span>` : ''}<span>${code.ok ? tx('Matches the checklist', '與清單一致') : `<b class="x">${tx('Does not match the checklist', '與清單不一致')}</b>`}</span><span>${tx('checked', '檢查於')} ${cbEsc(cbWhenZ(code.checked, L))}</span></p><p class="why">${tx('In', '位於')} <code>${cbEsc(D.dir)}/code/</code></p>`
     : `<p class="why">${tx('No code has been checked for this checklist yet (scripts/at.ts check).', '這份清單尚未檢查程式碼（scripts/at.ts check）。')}</p>`;
   return `${run}${body}${bugsBlock()}<section class="block" aria-labelledby="h-code"><h2 id="h-code">${tx('AT code', 'AT 程式碼')}</h2>${codeCard}</section>`;
 }
 function resultTiles() {
   const r = D.result; if (!r) return '';
-  const all = T ? [...flow.classes.flatMap((c, k) => c.steps.map((_, i) => ({ st: stOf(k, i), t: STEPS.get(`${k}.${i}`) }))), ...[...OTHER.values()].flat().map(t => ({ st: t.s, t }))] : null;
+  const all = T ? [...flow.classes.flatMap((c, k) => c.steps.map((s, i) => ({ s, st: stOf(k, i), t: STEPS.get(`${k}.${i}`) })).filter(r => TESTED(r.s))), ...[...OTHER.values()].flat().map(t => ({ st: t.s, t }))] : null;
   const c = f => all ? all.filter(f).length : null, fig = v => v == null ? '–' : num(v);
   const fail = all ? c(x => x.st === 'F') : r.fail, unreached = all ? c(x => x.st === 'S' || x.st === 'B') : r.skip, missing = all ? c(x => x.st === 'N') : null, fl = all ? c(x => flaky(x.t)) : null;
   return tile(tx('Tests', '測試數'), fig(all ? all.length : r.total), all && flow.classes.length ? tx('steps of the checklist', '清單步驟') : '')
@@ -290,6 +306,7 @@ function render() {
   document.querySelectorAll('.cb-tabs [data-zh]').forEach(e => e.textContent = e.dataset[L]);
   document.querySelectorAll('.cb-lang button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.l === L)));
   document.title = `${D.title} · ${PLAT} · AT`;
+  cbHubBox($('hub'), D.saves, L);
   $('nav-name').textContent = `${D.title} · ${PLAT}`;
   $('nav-tabs').innerHTML = [['coverage', `${ROOT}/at/coverage/`, tx('Coverage', '涵蓋範圍')], ['checklist', `${ROOT}/at/`, tx('Checklist', '清單')], ['results', `${ROOT}/at/results/`, tx('AT results', 'AT 結果')]]
     .map(([id, href, label]) => `<a href="${href}"${TAB === id ? ' aria-current="page"' : ''}>${label}</a>`).join('') + `<span class="cb-sep"></span><a href="${ROOT}/results/" title="${cbEsc(tx('The agentic pages of this table', '這份表格的 Agent 頁面'))}">${tx('Agentic results', 'Agent 結果')} ↗</a>`;
@@ -302,7 +319,7 @@ function render() {
   }
   const confirmed = D.at && D.at.state !== 'na';
   $('state').innerHTML = confirmed ? `<span class="tag ok">${tx(`In AT since ${D.at.since}`, `${D.at.since} 起納入 AT`)}</span>` : `<span class="tag wait">${tx('Waiting to be confirmed', '待確認')}</span>`;
-  $('act').innerHTML = confirmed ? '' : `<button type="button" id="confirm"${D.local ? '' : ' disabled'} title="${cbEsc(D.local ? tx('The checklist is accepted: the table leaves Agentic runs and stays under Regression (AT).', '清單已確認：表格會離開「Agent 執行」，留在「回歸測試（AT）」。') : tx('Only this computer can confirm.', '只有這台電腦可以確認。'))}">${tx('Confirm AT', '確認 AT')}</button>`;
+  $('act').innerHTML = confirmed ? '' : `<button type="button" id="confirm" title="${cbEsc(tx('The checklist is accepted: the table leaves Agentic runs and stays under Regression (AT).', '清單已確認：表格會離開「Agent 執行」，留在「回歸測試（AT）」。'))}">${tx('Confirm AT', '確認 AT')}</button>`;
   const stale = D.table_version != null && C.table_version != null && D.table_version !== C.table_version;
   $('lead').innerHTML = tx(`Converted ${cbEsc(C.made)} from table v${C.table_version}, priorities ${cbEsc(C.priorities.join(' + '))}, in the order of run ${cbEsc(C.order_from)}${C.failed === 'leave-out' ? '; cases that failed in the run are left out' : '; cases that failed in the run are included, asserted as the spec expects'}.`,
     `${cbEsc(C.made)} 由表格 v${C.table_version} 轉換，優先度 ${cbEsc(C.priorities.join(' + '))}，依執行 ${cbEsc(C.order_from)} 的順序${C.failed === 'leave-out' ? '；執行中失敗的案例未納入' : '；執行中失敗的案例已納入，依規格預期斷言'}。`)
@@ -325,12 +342,31 @@ function wire() {
   const v = $('show'); if (v) v.onchange = e => { SHOW = e.target.value; keepView(); render(); $('show').focus(); };
   const b = $('confirm'); if (b) b.onclick = async () => {
     b.disabled = true;
-    try { const r = await fetch('/regression', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ feature: D.feature, platform: D.platform, state: 'at', note: 'Checklist accepted (AT pages)' }) });
+    try { const r = await fetch('/regression', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ feature: D.feature, platform: D.platform, state: 'at', note: 'Checklist accepted (AT pages)', by: cbBy() }) });
       if (!r.ok) throw new Error((await r.json()).error ?? r.status); location.reload(); }
     catch (err) { b.disabled = false; alert(tx(`Not saved: ${err.message}`, `未儲存：${err.message}`)); }
   };
 }
 document.querySelectorAll('.cb-lang button').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('spec-agent-v2-lang', L); } catch (e) {} render(); });
+// The page follows its files (user, 2026-12-18): when the table's files or the AT readings moved it asks for its data
+// (nothing comes back while it is the same) and redraws in place, the row being read and every open section staying
+// as they are (cbKeep). A hidden tab asks for nothing and catches up when shown. Its own script changing reloads it
+// once that disturbs nobody (cbFresh); nothing on this page is typed and left unsaved.
+let REFRESHING = false, REFRESH_AGAIN = false;
+async function refresh() {
+  if (REFRESHING) { REFRESH_AGAIN = true; return; } REFRESHING = true;
+  try { const r = await fetch(`data.json?v=${encodeURIComponent(D_V)}`, { cache: 'no-store' }); if (r.status === 200) { D = await r.json(); D_V = r.headers.get('x-spec-agent-v2-v') ?? ''; cbKeep(render, '#view [id], #view tr, #view li, #view details, #tiles > *'); } } catch (e) {}
+  REFRESHING = false; if (REFRESH_AGAIN) { REFRESH_AGAIN = false; refresh(); }
+}
+const SEEN = { code: LIVE0.code, dash: LIVE0.dash, stamp: LIVE0.stamp }, fresh = cbFresh(() => false);
+function stamped(s) {
+  if (s.pages && s.pages.at !== LIVE0.page) { fresh(); return; }
+  if (document.hidden) return;
+  const d = s.stamps?.[D.feature] ?? 0;
+  if (s.code > SEEN.code || s.dash > SEEN.dash || d > SEEN.stamp) { SEEN.code = Math.max(SEEN.code, s.code); SEEN.dash = Math.max(SEEN.dash, s.dash); SEEN.stamp = Math.max(SEEN.stamp, d); refresh(); }
+}
+cbLive(stamped);
+addEventListener('visibilitychange', async () => { if (document.hidden) return; try { stamped(await (await fetch('/__stamp', { cache: 'no-store' })).json()); } catch (e) {} });
 render();
 </script>
 </body>

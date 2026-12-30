@@ -2,7 +2,10 @@
 // page lists as changed since.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { changesSince, checkSteps, fingerprint, stepKey, type Facts, type TableFacts } from '../lib/summary.ts';
+import { atResultsOwner, changesSince, checkOverview, checkSteps, fingerprint, overviewFingerprint, ownerNames, ownersOf, qaOwner, stepKey, summaryFacts, teamName, teamOwner, type Facts, type TableFacts } from '../lib/summary.ts';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { LIBRARY } from '../lib/library.ts';
 import { sameItem } from '../lib/skipped.ts';
 
 const table = (over: Partial<TableFacts> = {}): TableFacts => ({ feature: 'x/one', title: 'One', cases: 10, ran: 4, pass: 3, fail: 1, blocked: 0, not_run: 6, last_run: '2026-12-01', tested_on: '1.2.0', running: false,
@@ -59,6 +62,18 @@ test('every step is to do now, or to plan by a date (2026-12-08)', () => {
   assert.throws(() => checkSteps([{ ...d, when: 'now', by: '2026-12-14' }], 'v', f, '2026-12-08'), /no "by"/);
 });
 
+test('a saved step names who does it and says whether it blocks the GM (2026-12-16)', () => {
+  const f = new Set<string>(), d = { do: { en: 'Run it', zh: '執行' }, who: 'QA', when: 'now' };
+  // an older summary's steps still read; a draft being saved must say both
+  assert.equal(checkSteps([d], 'v', f, '2026-12-16')[0].owner, undefined);
+  assert.throws(() => checkSteps([d], 'v', f, '2026-12-16', 'version'), /"owner" is missing/);
+  assert.throws(() => checkSteps([{ ...d, owner: 'Ethan / Allen' }], 'v', f, '2026-12-16', 'version'), /"gm" is missing/);
+  assert.deepEqual((({ owner, gm }) => [owner, gm])(checkSteps([{ ...d, owner: 'Ethan / Allen', gm: true }], 'v', f, '2026-12-16', 'version')[0]), ['Ethan / Allen', true]);
+  // the AT side is not tied to a version
+  assert.throws(() => checkSteps([{ ...d, owner: 'Ethan', gm: false }], 'at', f, '2026-12-16', 'at'), /no "gm"/);
+  assert.equal(checkSteps([{ ...d, owner: 'Ethan' }], 'at', f, '2026-12-16', 'at')[0].owner, 'Ethan');
+});
+
 test('a roadmap item marked skipped is named as that, not as one fewer to cover', () => {
   const a = facts([table()]), b = facts([table()]);
   a.versions[0].uncovered_items = ['Small fix', 'Big feature']; b.versions[0].uncovered_items = ['Big feature']; b.versions[0].skipped_items = ['Small fix'];
@@ -72,4 +87,54 @@ test('a skip mark follows its item by title, also once the sheet lengthens it', 
   assert.ok(sameItem('Ultra Subscription Plan', 'Ultra Subscription Plan (Also support 雲控)'));
   assert.ok(!sameItem('Ultra Subscription Plan [Portrait]', 'Ultra Subscription Plan [Landscape]'));
   assert.ok(!sameItem('Fix', 'Fix GettyImage issue'));
+});
+
+test('who takes a step is read per platform and per field, whatever was read first (2026-12-22)', () => {
+  // the look-ups share one kept read per file: the first caller's answer must not become the next one's
+  for (const p of ['pdr', 'phd']) { const j = JSON.parse(readFileSync(join(LIBRARY, p, 'product.json'), 'utf8'));
+    for (const pl of ['android', 'ios']) assert.deepEqual([atResultsOwner(p, pl), qaOwner(p, pl)], [j.at?.results_owner?.[pl] ?? '', j.qa_owner?.[pl] ?? '']); }
+  const f = JSON.parse(readFileSync(join(LIBRARY, 'pdr/reel-creator/feature.json'), 'utf8')).owners;
+  assert.deepEqual(ownersOf('pdr/reel-creator', 'android'), f.android); assert.notDeepEqual(ownersOf('pdr/reel-creator', 'ios'), f.android);
+});
+
+test('a person has one spelling: another one in people.json › aliases reads as the name the team uses (2026-12-29)', () => {
+  const aliases: Record<string, string> = JSON.parse(readFileSync(join(LIBRARY, 'people.json'), 'utf8')).aliases ?? {};
+  assert.ok(Object.keys(aliases).length, 'people.json lists at least one alias');
+  for (const [other, name] of Object.entries(aliases)) {
+    assert.equal(teamName(other), name); assert.equal(teamName(other.toUpperCase()), name, 'whatever its case'); assert.equal(teamName(name), name);
+    // an owner of several people: each by the team's name, each once, in the order written
+    assert.deepEqual(ownerNames(`${other} / Someone Else，${name}`), [name, 'Someone Else']);
+    assert.equal(teamOwner(`Someone Else, ${other}`), `Someone Else / ${name}`);
+    // a draft being saved is written with it
+    const d = { do: { en: 'Run it', zh: '執行' }, who: 'QA', when: 'now', gm: true, owner: `${other} / Allen` };
+    assert.equal(checkSteps([d], 'v', new Set<string>(), '2026-12-29', 'version')[0].owner, `${name} / Allen`);
+  }
+  // a name the file does not list stays as written, and nothing is made of an empty one
+  assert.equal(teamName('  Nobody  Listed '), 'Nobody Listed'); assert.equal(teamName(''), ''); assert.deepEqual(ownerNames(' / '), []);
+});
+
+test('the overview across products stands on the summaries as saved, and its draft says which it read (2026-12-29)', () => {
+  const parts = [{ product: 'x', platform: 'android', written_at: '2026-12-28T10:00:00.000Z' }, { product: 'x', platform: 'ios', written_at: '2026-12-23T03:00:00.000Z' }];
+  const fp = overviewFingerprint(parts);
+  // out of date when one of them is saved again, when one is added, and when one loses its summary; not by the calendar
+  assert.equal(overviewFingerprint(parts.map(p => ({ ...p }))), fp);
+  assert.notEqual(overviewFingerprint([{ ...parts[0], written_at: '2026-12-29T02:00:00.000Z' }, parts[1]]), fp);
+  assert.notEqual(overviewFingerprint([...parts, { product: 'y', platform: 'ios', written_at: '2026-12-29T02:00:00.000Z' }]), fp);
+  assert.notEqual(overviewFingerprint([parts[0], { ...parts[1], written_at: '' }]), fp);
+  const headline = { en: 'Two GMs have something blocking them.', zh: '有兩個 GM 被擋住。' };
+  assert.deepEqual(checkOverview({ written_from: fp, headline }, fp), headline);
+  assert.throws(() => checkOverview({ headline }, fp), /needs "written_from"/);
+  assert.throws(() => checkOverview({ written_from: 'older', headline }, fp), /a summary was saved since/);
+  assert.throws(() => checkOverview({ written_from: fp, headline: { en: headline.en } }, fp), /needs both "en" and "zh"/);
+  assert.throws(() => checkOverview({ written_from: fp, headline: { ...headline, en: 'Fix the 06_01_02 tests.' } }, fp), /AT folder code/);
+});
+
+test('the reasons given for blocked cases never count more cases than are blocked (2026-12-29)', () => {
+  // a row taken out of a table once kept its old Blocked result among the reasons: 82 cases explained, 32 blocked
+  let tables = 0;
+  for (const p of ['pdr', 'phd']) for (const pl of ['ios', 'android']) for (const v of summaryFacts(p, pl)?.versions ?? []) for (const x of v.tables) {
+    tables++; const n = x.blocked_why.reduce((a, g) => a + g.n, 0);
+    assert.ok(n <= x.blocked, `${x.feature} on ${pl}: ${n} cases in the reasons, ${x.blocked} blocked`);
+  }
+  assert.ok(tables > 0, 'the library has tables under way to check');
 });

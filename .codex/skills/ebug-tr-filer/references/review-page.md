@@ -87,7 +87,10 @@ The context box is not optional polish: on 09-09 a reviewer's note re-framed "th
 existed only in the reviewer's head. Ask for it per finding, and **rewrite the body from what comes back** rather
 than filing your original wording.
 
-Persist the controls in `localStorage` (wrapped in try/catch) and give the page a **Copy decisions**
+Persist in `localStorage` (wrapped in try/catch) only what the reviewer changed, each with the proposal it was
+changed from, so a page built again shows its new proposals and names, per field, a choice the reviewer made on the
+old one (「Use my choice」 / 「Keep the new proposal」; 2026-12-29: the first render's values were kept and came back
+over a rebuilt page). Give the page a **Copy decisions**
 button (it copies with `document.execCommand("copy")` on the selected textarea first, then
 `navigator.clipboard.writeText`, and only then asks for Cmd+C, saying why: an app's preview pane refuses the
 Clipboard API, user 2026-11-11) that emits a markdown table of `# / Sev / Belong / Type / UX check / Action / Short Description / Note`, so
@@ -106,8 +109,8 @@ you do not have in a warning colour with the word *needed* — an unfilled TRCod
 the top, not discovered at filing time.
 
 **Calibration note, right under the tally.** State the Severity distribution from the most recent
-eBug export and what you concluded from it. The reviewer needs to see *why* nothing is proposed at
-Sev 4, and to overrule it if their pool differs.
+eBug export and what you concluded from it. Nothing is proposed at Sev 4: AI does not file S4 (user, 2026-12-23,
+overlay rule 9). The S4 findings are listed under Not raised, where the reviewer can ask for one.
 
 **One card per finding**, in this order:
 1. `F-x` id in the severity colour, title, and status chips (`CONFIRMED`, `Reproduced 3×`,

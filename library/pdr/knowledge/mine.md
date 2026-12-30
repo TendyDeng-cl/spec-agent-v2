@@ -26,7 +26,7 @@ chevron respond; the label and row centre do nothing (ISS-MP-26). Tap the balanc
 
 ## KP-032 My Artwork switches tab
 - kind: quirk · platform: ios · use: run · tags: mine, navigation
-- source: exploration KB mine-page.md (deep dive 2026-09-01, 16.8.0 build 188407, TestFlight, Developer Server, VIP); AIGC Watermark iOS run 2026-12-09-r2-full R2-m (inbox I-159: Home ☰ Menu › 「My Artwork」 does the same) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: exploration KB mine-page.md (deep dive 2026-09-01, 16.8.0 build 188407, TestFlight, Developer Server, VIP); AIGC Watermark iOS run 2026-12-09-r2-full R2-m (inbox I-159: Home ☰ Menu › 「My Artwork」 does the same); AIGC Watermark iOS run 2026-12-17-r3-full R3-m (Mine and Home ☰ Menu) · verified: 16.9.0 build 190163 (2026-12-18)
 
 Mine › 「My Artwork >」 does not push a page: it switches to the AI Magic tab with its 「AI Magic | My Artwork」 control
 on My Artwork, with no back control (ISS-MP-05). Return by tapping Mine. 「Demo Videos >」 does push a page with ‹.
@@ -91,7 +91,7 @@ in, the button goes straight to 「You Are All Set!」 with no sheet.
 
 ## KP-127 Two My Artwork pages on Android
 - kind: fact · platform: android · use: analysis, run, ebug · tags: my-artwork, navigation, layout
-- source: Recent Task Model Info Android run 2026-11-26-r1-full O-9 (inbox I-026); AIGC Watermark Android run 2026-11-26-e1-entries O-17; AIGC Watermark Android run 2026-12-01-r5-full O-32 (inbox I-052) · verified: 16.9.0 build 2611301 (2026-12-02)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full O-9 (inbox I-026); AIGC Watermark Android run 2026-11-26-e1-entries O-17; AIGC Watermark Android run 2026-12-01-r5-full O-32 (inbox I-052); AIGC Watermark Android run 2026-12-22-r9-full TC-368 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 ☰ › My Artwork switches to the AI Magic tab's My Artwork (46 px side gutter), like iOS (KP-032). Pro / Mine › 「My
 Artwork」 opens a separate page whose titles and tiles start at x = 0 with no side margin and its ‹ / title row at
@@ -99,7 +99,8 @@ y = 0. Not in a spec; compare with the Design's My Artwork board before filing.
 
 ## KP-160 No VIP Benefits page on Android Mine
 - kind: fact · platform: android · use: analysis, run · tags: mine, tier, vip, iap
-- source: Christmas & New Year Sales Android run 2026-11-23-r1r-recheck O-10 · verified: 16.9.0 build 2611201 (2026-11-23)
+- source: Christmas & New Year Sales Android run 2026-11-23-r1r-recheck O-10; AIGC Watermark Android run 2026-12-22-r9-full O-8, O-17 (inbox I-394) · verified: 16.9.0 build 2611201 (2026-11-23)
+- status: superseded by KP-307
 
 On a Pro account the VIP banner is the card at the top of Mine and tapping it opens nothing: there is no separate
 「VIP Benefits」 page. Pro also has no upgrade (IAP page) entry, so the IAP page and its banner can only be reached on
@@ -125,3 +126,20 @@ can only be checked after one of its tasks exists.
 
 A finished AI Anime Video or Cinematic Reel tile still read 「Processing...」 while its task list showed 「View」. Judge
 completion in the tool's task list.
+
+## KP-269 The credit ledger on Android opens from Mine's credit figure
+- kind: howto · platform: android · use: run · tags: mine, credits, ledger, navigation, automation
+- source: Reel Creator AI Transition Android run 2026-12-15-recheck-tc058 O-4 (SM-A5560; inbox I-245); AI Music Generator Android run 2026-12-22-r1-full R1-d (activity.log) · verified: 17.1.0 build 2612211 (2026-12-22)
+
+The ledger (KP-008) is Mine › the credit figure (`credit_point_textview`) › 「Details」 on My Credits; the 「Credits」
+label itself does not open it. The row under it on Mine (`account_entry_switcher`) opens the account page with
+「Delete Account」: tap Mine by id, never by position, and press Back at once if that page opens.
+
+## KP-307 Android has a 「VIP Benefits」 page, opened by a push link
+- kind: fact · platform: android · use: analysis, run · tags: mine, tier, vip, iap, push, deep-link
+- source: AIGC Watermark Android run 2026-12-22-r9-full O-8, O-17, TC-025, TC-077 (inbox I-394); supersedes KP-160 · verified: 17.0.0 build 2612161 (2026-12-22)
+
+The Stage push with link `pdr://click_vip_room` (KP-264) opens 「VIP Benefits」, a page of its own with ‹ and no tab bar
+that shows Mine's content on Pro: the Pro card, credits, My Artwork, Demo Videos, 「Your VIP Features」 and 「More VIP
+Benefits」. Back goes to the Launcher, not to the editor it was opened over. No in-app entry to it was found: on 2611201
+tapping the Pro card on Mine opened nothing, and Pro had no way to the IAP page (Free only); neither was rechecked.

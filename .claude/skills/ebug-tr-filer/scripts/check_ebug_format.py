@@ -28,6 +28,9 @@ alone on the next line; a URL on the Spec Link line itself is an error.
 [AIAgent][UX] (user, 2026-11-11): a user-experience problem filed to PM for a decision carries [UX] (BugBelong PM);
 spec-driven [UX] owned by anyone else is still an error.
 
+Severity (user, 2026-12-23): an S4 is an error (AI never files one; --allow-s4 <keys> for one the user named), and an
+S3 with a 'Spec string:' line is a warning (what the spec defines explicitly is S2).
+
 UX basis rule (RD, 2026-10-21): [UX] marks a finding with no spec and no in-product reference —
 it rests on another product's behaviour or on nothing, and PM decides. So a [UX] entry needs a
 'Basis: External — …' or 'Basis: None — …' Note line; a finding referenced to another feature of
@@ -39,7 +42,7 @@ An entry with a 'MUI: <translation|truncation> — <tags|all>' Note line is tagg
 is missing in every implemented language, else [AIAgent][<LANG>][<LANG>]… with the tags mui.json gives (read from
 the translation sheet or asked of the user, never invented); a truncation bug names exactly one language.
 """
-import argparse, json, os, re, sys
+import argparse, glob, json, os, re, sys
 
 SOURCE_TAGS = {"EDF", "AIFound", "AIAgent", "MXFound", "AMD", "OEM"}
 TYPE_TAGS = {"UI", "UX", "MX", "MUI"}
@@ -284,8 +287,44 @@ def check_proposal(key, expect, tags, belong, rep):
         rep.err(key, "[AIAgent][UX] PM decision has no 'Proposal:' Expect Result (user, 2026-11-27)", fix)
 
 
+def load_boards(start):
+    """Board titles and Figma nodes of the feature's spec sets: {(fileKey, node): {title, …}}. Looks in the parent folders
+    of bodies.json for specs/*/extracted/boards/*.md, so it is empty (no check) outside a feature folder and for PDF specs."""
+    boards, d = {}, os.path.dirname(os.path.abspath(start))
+    while not os.path.isdir(os.path.join(d, "specs")):
+        if os.path.dirname(d) == d:
+            return boards
+        d = os.path.dirname(d)
+    for f in glob.glob(os.path.join(d, "specs", "*", "extracted", "boards", "*.md")):
+        head = open(f, encoding="utf-8").read(2000)
+        title = re.search(r"^# (?:(?:Design|PM|MX) — )?(.+)$", head, re.M)
+        src = re.search(r"figma\.com/(?:design|file)/(\w+)\S* · board `[^`]*` · node (\d+:\d+) ·", head)
+        if title and src:
+            boards.setdefault((src.group(1), src.group(2)), set()).add(_board_name(title.group(1)))
+    return boards
+
+
+def _board_name(s):
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def check_board(key, link, boards, rep):
+    """The label's board and the URL's node must be the same board (2026-12-29: 31 filed links opened another one). Only a
+    URL that opens a whole board is judged; a frame or arrow node inside one is not."""
+    url = re.search(r"figma\.com/(?:design|file)/(\w+)\S*?node-id=(\d+)(?:-|:|%3A)(\d+)", link)
+    label = re.match(r"\s*(?:(?:Design|PM|MX)(?: Figma)?, )?(.+?) board\b", link)
+    if not url or not label:
+        return
+    fkey, node, name = url.group(1), f"{url.group(2)}:{url.group(3)}", _board_name(label.group(1))
+    opens = boards.get((fkey, node))
+    right = sorted(n for (k, n), t in boards.items() if k == fkey and name in t)
+    if opens and right and node not in right:
+        rep.err(key, f"Spec Link says {label.group(1)!r} but node {node} is the board {' / '.join(sorted(opens))!r}",
+                f"node-id={right[-1].replace(':', '-')} is the board the label names (the spec set's extracted/boards/)")
+
+
 def check_desc(key, desc, version, rep, files, upload_dir, tags=None, belong=None,
-               allow_agent_ux=False, videos_requested=False, no_link_ok=False):
+               allow_agent_ux=False, videos_requested=False, no_link_ok=False, boards=None):
     if not desc or not desc.strip():
         rep.err(key, "Description is empty")
         return
@@ -424,6 +463,7 @@ def check_desc(key, desc, version, rep, files, upload_dir, tags=None, belong=Non
             rep.err(key, f"Spec Link has neither a URL nor a PDF (or translation sheet) name: {l.strip()[:60]!r}")
         elif "figma.com" in l and "node-id=" not in l:
             rep.warn(key, "Figma Spec Link has no node-id")
+        check_board(key, l, boards or {}, rep)
     check_basis(key, tags, note, belong, rep, allow_agent_ux)
     check_mui(key, tags, note, rep)
     if "<Claude Reviewed>" not in note and "<GPT Reviewed>" not in note:
@@ -467,14 +507,17 @@ def check_desc(key, desc, version, rep, files, upload_dir, tags=None, belong=Non
                     "drop it (keep the recording locally), or re-run with --videos-requested once the user asked")
 
 
-def check_meta(key, e, rep):
+def check_meta(key, e, rep, allow_s4=False):
     sev = e.get("sev")
     if sev not in (1, 2, 3, 4, 5):
         rep.err(key, f"Severity {sev!r} is not 1-5")
     elif sev == 1:
         rep.warn(key, "Severity 1 is crash / data loss / flow-blocking only — confirm it clears that bar")
-    elif sev == 4:
-        rep.warn(key, "Severity 4 is very rare in this pool (1 of 175 in the Sept 2026 export)")
+    elif sev == 4 and not allow_s4:
+        rep.err(key, "Severity 4 is never filed by AI (user, 2026-12-23)",
+                "move it to the Not raised table; S2 if the spec states it; --allow-s4 only for one the user named")
+    elif sev == 3 and re.search(r"^Spec string:", e.get("desc") or "", re.M):
+        rep.warn(key, "Severity 3 with a 'Spec string:' — what the spec defines explicitly is Severity 2 (user, 2026-12-23)")
     belong = e.get("belong")
     if belong in BELONGS_OLD:
         rep.err(key, f"BugBelong {belong!r} matches no web-form option; use {BELONGS_OLD[belong]!r}")
@@ -589,6 +632,8 @@ def main():
                     help="the feature's mui.json: language tags MUI entries may carry (spec-agent-v2 references/mui.md)")
     ap.add_argument("--no-link-ok", default="", type=lambda v: {k for k in v.split(",") if k},
                     help="comma-separated keys the reviewer approved without a Spec Link (record it in decisions.md)")
+    ap.add_argument("--allow-s4", default="", type=lambda v: {k for k in v.split(",") if k},
+                    help="comma-separated keys of S4 findings the user named to be filed (record it in decisions.md)")
     a = ap.parse_args()
 
     if a.mui:
@@ -607,6 +652,7 @@ def main():
     if a.features:
         features = {l.strip() for l in open(a.features, encoding="utf-8") if l.strip()}
 
+    boards = load_boards(a.bodies)
     seen = {}
     myedit = a.product.startswith("MyEdit")
     for key, e in data.items():
@@ -621,8 +667,8 @@ def main():
         tags = check_short(key, short, a.product, a.version, rep, features)
         check_desc(key, e.get("desc", ""), a.version, rep, e.get("files"), a.upload_dir,
                    tags=tags, belong=e.get("belong"), allow_agent_ux=a.allow_agent_ux,
-                   videos_requested=a.videos_requested, no_link_ok=key in a.no_link_ok)
-        check_meta(key, e, rep)
+                   videos_requested=a.videos_requested, no_link_ok=key in a.no_link_ok, boards=boards)
+        check_meta(key, e, rep, allow_s4=key in a.allow_s4)
         norm = re.sub(r"\s+", " ", short.lower())
         if norm and norm in seen:
             rep.err(key, f"Short Description is identical to {seen[norm]}")

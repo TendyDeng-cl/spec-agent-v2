@@ -33,6 +33,13 @@ missed when the ticket was read: the spec set kept only the description. It sett
 AI content keeps a CyberLink manifest. New: R-066, Q-24, TC-334; changed: TC-154 (asserts the manifest) and the eight editor-entry exports
 (TC-270, TC-275, TC-280, TC-285, TC-290, TC-295, TC-300, TC-305, the export's Content Credentials step asserts it). Q-13 leaves the Open questions; the timeline assets stay parked under R-053.
 
+Draft 20261229-120000 [Req: REQ-077]: the visible watermark is back in iOS scope. PDRIOS-804 (v17.1.0 QA Testing, 2026-12-28) lists
+「Result video, image with AIGC Watermark (visible)」, its ticket PDRIOS-722 asks for the visible label and the Settings switch, and the user chose
+(2026-12-29) to bring back what REQ-060 took out of v10 and v11. Rows and requirements return under their own IDs in the v9 wording. The PM and
+Design Figma were checked the same day: PM unchanged, on the Design board only a layer name changed (no text, size or place). PDRIOS-722's
+comment of 2026-09-24 (RD Sean Kao, confirmed with PL) agrees with R-038: Voice Changer and Text to Speech get the label burned into the
+produced video, and the AI audio itself has no spoken prefix (R-055).
+
 ## Settings entry
 - R-001 [DS:d-aigc-settings] Menu › Settings has the row 「Remove AIGC Watermark」: the remove-AI icon, the text, an ⓘ right after the text and a switch at the right (no chevron).
 - R-002 [DS:d-aigc-settings; PM:pm-settings Essential User] For a free (Essential) user the row sits directly below 「Remove Watermark」 and above 「Preferences」.
@@ -115,7 +122,7 @@ AI content keeps a CyberLink manifest. New: R-066, Q-24, TC-334; changed: TC-154
 - R-058 [Req: REQ-011, REQ-021] In each of those languages no string of the feature is truncated, clipped or overlapping, and the Settings row's ⓘ and switch and the dialogs' checkbox and buttons keep their size and place; in the right-to-left languages (ARA, FAR, HEB) the text inside each label runs from the right but the layout is not mirrored (REQ-021, KP-151: RTL is not supported): the Settings row's ⓘ and switch and the dialogs' checkbox and buttons stay where they are in English.
 
 ## Open questions
-- Q-1 What is the switch's value on a fresh install, and is it kept across restarts? Both mockups draw 「Remove AIGC Watermark」 On; the dialogs say results 「will include an AIGC watermark」. Assumption: Off on a fresh install (results carry the watermark), kept after a restart. R-009, R-010. Rows: TC-008 (fresh install: Blocked on the QA iPhone, which cannot be reinstalled), TC-007 (restart).
+- Q-1 What is the switch's value on a fresh install, and is it kept across restarts? Both mockups draw 「Remove AIGC Watermark」 On; the dialogs say results 「will include an AIGC watermark」. Assumption: Off on a fresh install (results carry the watermark), kept after a restart. R-009, R-010. Rows: TC-008 (fresh install), TC-007 (restart).
 - Q-2 Is the switch free for every tier? The Essential (free) mockup draws it On next to the paid 「Remove Watermark」. Assumption: free for all tiers, no paywall. R-011. Rows: TC-006.
 - Q-3 The 12% rule names images (「img 短邊」). Assumption: a video's label is also 12% of the frame's short side, at the same top-left corner with no margin beyond the asset's own padding. R-016. Rows: TC-012, TC-013.
 - Q-4 The PM lists Save / Share only under Video; Image lists thumbnail, View and Full Editor. Assumption: image Save and Share follow the switch too (Global Rule, Jira 「consistently across export/share/save」). R-025, R-026. Rows: TC-047, TC-048, TC-050 – TC-053.
@@ -325,7 +332,7 @@ the result lands, watermark and Content Credentials on it) and every exit once. 
 - Cinematic Reel Creator · Editor › Photo toolbar › Effects › Cinematic Reel Creator · toolbar sheet (KP-107), Photo › Effects 「Cinematic Reel Creator (7/E)」 · both · Section 「Entry › Editor › Photo toolbar › Effects › Cinematic Reel Creator」, rows TC-192 – TC-196
 - Cinematic Reel Creator · Editor › PIP Photo toolbar › Effects › Cinematic Reel Creator · toolbar sheet (KP-107), PIP Photo › Effects 「Cinematic Reel Creator (7/E)」 · both · Section 「Entry › Editor › PIP Photo toolbar › Effects › Cinematic Reel Creator」, rows TC-197 – TC-201
 - Character Motion Swap · Launcher › AI Magic tab › Character Motion Swap; My Artwork (not in the toolbar sheet: no other entry known) · both · **primary**, rows TC-026 – TC-028, TC-105, TC-106 (existing)
-- Video Object Removal · Launcher › AI Magic tab › Video Object Removal; My Artwork (Android: not offered, KP-117) · both · **primary**, rows TC-029 – TC-031, TC-107 (existing)
+- Video Object Removal · Launcher › AI Magic tab › Video Object Removal; My Artwork (Android: not offered when last read on build 2611251) · both · **primary**, rows TC-029 – TC-031, TC-107 (existing)
 - Video Object Removal · Editor › Video toolbar › AI Remove · toolbar sheet (KP-107), Video toolbar first layer 「AI Remove (4/E IOS)」; KP-050 (iOS clip toolbar 「Object Removal」) · both · Section 「Entry › Editor › Video toolbar › AI Remove」, rows TC-202 – TC-206
 - Video Object Removal · Editor › PIP Video toolbar › AI Remove · toolbar sheet (KP-107), PIP Video toolbar first layer 「AI Remove (4/E IOS)」 · both · Section 「Entry › Editor › PIP Video toolbar › AI Remove」, rows TC-207 – TC-211
 - AI Storytelling · Launcher › AI Magic tab › AI Storytelling; its own history 「Generated Story」 on Android (KP-085) (not in the toolbar sheet: no other entry known) · both · **primary**, rows TC-032 – TC-034, TC-108 (existing)
@@ -402,4 +409,6 @@ the result lands, watermark and Content Credentials on it) and every exit once. 
 | REQ-012 (table: plan the MUI cases, 2026-11-25) | R-057, R-058 |
 | REQ-014 (table: every Open question still open gets an observing row, 2026-11-25) | R-030, R-046 (TC-126); R-042 (TC-082, TC-155); R-053 (TC-154); Q-8, Q-13, Q-14, Q-16, Q-19, Q-11, Q-17 |
 | REQ-015 (table: every entry point, full table from the primary entry and a UI pass from each other one, 2026-11-26) | R-059 – R-065; ### Entry points; TC-063, TC-066, TC-069, TC-072, TC-075 pinned to their primary entry |
+| REQ-060 (table: visible watermark, switch and dialogs left out of iOS) | superseded by REQ-077 |
+| REQ-077 (table: visible watermark back in iOS scope, PDRIOS-804) | R-001 – R-049, R-057, R-058 (the 104 restored and 152 changed rows) |
 | REQ-025 (table: PM ruling on PDRIOS-722, metadata in every feature, 2026-10-01; recorded 2026-12-07) | R-066 (TC-154, TC-270, TC-275, TC-280, TC-285, TC-290, TC-295, TC-300, TC-305); Q-24 (TC-334); Q-13 closed |

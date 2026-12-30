@@ -51,7 +51,7 @@ Saving a reading changes no table, run or eBug. It needs no go-ahead. Sending an
      reading (the page merges the days and weeks of every saved reading);
    - **the current release, the one before it and the other released versions of the roadmap, per day** from each
      one's launch for 31 days (`releases`, the current one first, then the one before, at most eight; the first two
-     are the chart, all of them give the Released versions tab its first 7 and 30 days): the current release is the newest version with a real share of sessions, the one before is
+     are the chart, all of them give the CS issues tab its first 7 and 30 days): the current release is the newest version with a real share of sessions, the one before is
      the version it replaced; a release's `launched` is the first day it reached the profile's user count (read
      further back when the earlier release began before the days read).
 5. **Save.** `node scripts/crash.ts <product> <platform> template` prints the draft's shape. Write the draft as a JSON
@@ -74,8 +74,8 @@ crashes on an old version does not read as the worst problem. A reading with no 
 shows, by its crash rate alone. There is no target line: the threshold is the team's to give (then it goes in the
 product's profile and on the page).
 
-The readings stay on the computer that serves the pages (`~/.spec-agent-v2/crash/`, never committed): what the
-connector returns is what the signed-in person may read. Nothing of them goes into a table, an eBug or the repo.
+The pages computer caches readings in `~/.spec-agent-v2/crash/`. Git excludes them. A remote push can
+copy the readings to the hub. Keep them out of case tables and eBugs. See [data sharing](../capabilities/references/data-and-sharing.md).
 
 ### Sources
 
@@ -136,16 +136,30 @@ s1_s2_rd, s3_s4, long_open): figures only, for the weeks no read here made a poi
 
 Reading only: nothing is written to a ticket, and no ticket is commented on, reopened or closed from here.
 
-## Released versions
+## CS issues
 
-The tab right of this one (`lib/quality.ts`, `node scripts/quality.ts <product> <platform>`) reads every bug of the
-product from eCL with the Monday snapshot and shows, per version of the roadmap: found before GM, escaped after it,
-customer-service tickets, hotfixes, DRE, the shares of S1+S2 and of agent-found bugs, crash-free users over the first
-7 and 30 days (from this skill's `releases`) and a light from the KPI thresholds (`product.json` › `<platform>` ›
-`kpi`; a team's thresholds are the team's to give, never guessed in).
+The tab to the right uses the Monday eCL snapshot (`lib/quality.ts`, `node scripts/quality.ts <product> <platform>`).
+**Compare releases** shows each version's CS eBugs with separate S1 and S2 counts and fix status. The default
+KPIs require zero S1 CS eBugs and allow a drop of up to 0.05 percentage points in D+7 crash-free users from
+the last complete reading for an earlier release on the same platform. A missing comparison stays pending.
+Select **Version / GM** for the release's KPI checks, fixes, DRE and crash-free
+users over the first 7 and 30 days (from this skill's `releases`). The team sets its own thresholds in
+`product.json` › `<platform>` › `kpi`. Never guess them.
 
 Why an escaped bug was missed is a judgement, kept in git: `node scripts/quality.ts <product> <platform> escapes`
 lists them, and `… tag <BugCode> <case|agent|scope> [--table <product>/<feature>] [--note "…"] --by "<who>"` records
 one (case: no case covered it; agent: a case covered it and the run missed it; scope: outside what the table tests).
 Before tagging, read the table's cases and the run that should have reached the bug; tag only what that reading
 settles, and leave the rest untagged.
+
+Where a bug came from and where its fix went are read from eCL (its project and title tags; its 「Close to build」).
+What eCL does not show is a person's to say, on the tab or with `… mark <BugCode> [--source <cs|forum|qa|none>]
+[--fix <hotfix|later|open>] [--version <x.y.z>] --by "<who>"` (`--version` adds a bug the list lacks to the version
+it escaped; `auto` / `none` take a word back). Mark only what a person told you or a ticket states; never infer a
+forum report or a fix version.
+
+The `cs-report` skill supplies the email totals in **CS summary**, linked issues under **CS reports** and
+other issues under **No version specified**.
+
+**Hotfix versions.** A version that is not on the Kanban roadmap is a hotfix of the Kanban version before it; both
+tabs mark it (`hotfixBase` in `lib/quality.ts`). Nothing in a reading says so: save the versions as they are.

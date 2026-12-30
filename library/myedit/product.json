@@ -1,5 +1,8 @@
 {
   "name": "MyEdit",
+  "aliases": [
+    "myedit-web"
+  ],
   "web": {
     "ecl_product": "MyEdit",
     "base_urls": {
@@ -27,6 +30,31 @@
       "design": "figma-design",
       "pm": "figma-pm",
       "mx": "figma-pm"
+    }
+  },
+  "roadmap": {
+    "_note": "The Kanban roadmap tab this product's releases and items are read from (user, 2026-12-29): scripts/roadmap.ts and the pages server read its CSV export (no sign-in; lib/roadmap.ts says how the tab is read). The tab has no OS column: a web product, so every release is listed under each of platforms (web on PC and Mac, and `web`, where this product's tables are). platforms here, on the roadmap itself, is what keeps a tab with no OS column off the other platforms. The MyEdit App Kanban tab of the same workbook (iOS, Android) is not read. The tab's release rows hold people's names beside effort sizes in the Features/Tasks cell: they are not items (no category) and nothing of them is kept.",
+    "sheet_id": "125YKSjlJHrdyP2rj_IJR3wzLOf0V6psiG8jwLnxZ_nQ",
+    "tab": "MyEdit Web Kanban",
+    "gid": "0",
+    "platforms": ["pc", "mac", "web"]
+  },
+  "cs": {
+    "_note": "Customer support on the Dashboard's Released versions tab (user, 2026-12-21). This block is its support report and suggestion sheet. The report counts every environment together (web on PC and Mac, the mobile apps), so it covers every platform and is shown as combined on each.",
+    "reports": [
+      {
+        "id": "desktop-weekly",
+        "subject": "PDR365, PHD365 & MyEdit Product Summary",
+        "platforms": ["pc", "mac", "android", "ios", "web"],
+        "scope": { "en": "all environments", "zh": "所有環境" },
+        "unit": "inquiries"
+      }
+    ],
+    "suggestions": {
+      "sheet_id": "1isB7e19sWB3rjwi3cdm3S5KaXG2eRCRmddRo53IG5xA",
+      "gid": "368169857",
+      "platforms": ["pc", "mac", "android", "ios", "web"],
+      "url": "https://docs.google.com/spreadsheets/d/1isB7e19sWB3rjwi3cdm3S5KaXG2eRCRmddRo53IG5xA/edit?gid=368169857"
     }
   }
 }

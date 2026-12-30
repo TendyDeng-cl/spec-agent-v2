@@ -8,7 +8,6 @@ import { createHash } from 'node:crypto';
 import { adoptOldCache } from './legacy-names.ts';
 import { existsSync, mkdirSync, statSync, utimesSync } from 'node:fs';
 import { join } from 'node:path';
-import { toJpeg } from './image.ts';
 
 export const THUMB_DIR = adoptOldCache(join(import.meta.dirname, '..', '..', 'node_modules', '.cache', 'spec-agent-v2-thumbs'));
 const dir = THUMB_DIR;
@@ -26,7 +25,8 @@ export function thumbnail(src: string): Promise<string | null> {
   const was = running.get(out); if (was) return was;
   const job = slot().then(() => new Promise<string | null>(ok => {
     try { mkdirSync(dir, { recursive: true }); } catch {}
-    if (process.platform !== 'darwin') { ok(toJpeg(src, out, { max: MAX, quality: 75 }) ? out : null); return; }
+    // loaded when first needed: the pages server also starts where mupdf is not installed
+    if (process.platform !== 'darwin') { import('./image.ts').then(({ toJpeg }) => ok(toJpeg(src, out, { max: MAX, quality: 75 }) ? out : null), () => ok(null)); return; }
     execFile('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '75', '-Z', String(MAX), src, '--out', out], { timeout: 20_000 },
       err => ok(!err && existsSync(out) ? out : null));
   })).finally(() => { done(); running.delete(out); });

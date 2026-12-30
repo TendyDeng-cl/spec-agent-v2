@@ -5,11 +5,13 @@
 //   library/<product>/profile/<skill>.<platform>.md   the same, for one platform only (at-conversion.ios.md)
 //   library/<product>/profile/at/<platform>/  the product's AT reference on a platform (scripts/at-reference.ts), not a profile text
 // The skills stay product-neutral (scripts/skill-lint.ts); `node scripts/profile.ts` prints what applies.
+import { GAI_DIR } from './gai.ts';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { LIBRARY, RESERVED } from './library.ts';
 
 export type PlatformSettings = {
+  kc_project?: string;       // Exact Knowledge Center project, never inferred from another platform.
   ecl_product?: string;
   short_prefix?: string;      // eBug Short Description prefix, e.g. PDR-A
   qr_prefix?: string;         // QA Report Test Result prefix (defaults to short_prefix)
@@ -23,7 +25,8 @@ export const profileDir = (product: string) => join(LIBRARY, product, 'profile')
 
 export function products(): string[] {
   if (!existsSync(LIBRARY)) return [];
-  return readdirSync(LIBRARY).filter(f => !f.startsWith('.') && !RESERVED.includes(f) && statSync(join(LIBRARY, f)).isDirectory()).sort();
+  // library/gai/ is the Dashboard's GAI section (lib/gai.ts): a list of engines, not a product with rules or tables
+  return readdirSync(LIBRARY).filter(f => !f.startsWith('.') && !RESERVED.includes(f) && f !== GAI_DIR && statSync(join(LIBRARY, f)).isDirectory()).sort();
 }
 
 export function productJson(product: string): ProductJson | null {

@@ -1,0 +1,104 @@
+{
+  "ds-main-flow.png": {
+    "board": "2897:14681",
+    "group": null,
+    "hash": "565f6abf",
+    "source_hash": "49b4b4ba",
+    "captured_at": "2026-12-24T06:36:06.713Z"
+  },
+  "ds-generator.png": {
+    "board": "2907:19955",
+    "group": null,
+    "hash": "7ab1b54a",
+    "source_hash": "a0758814",
+    "captured_at": "2026-12-24T06:36:07.002Z"
+  },
+  "ds-recent-task.png": {
+    "board": "2914:23123",
+    "group": null,
+    "hash": "a3f548fd",
+    "source_hash": "212c6b9d",
+    "captured_at": "2026-12-24T06:36:07.305Z"
+  },
+  "ds-other.png": {
+    "board": "2914:61700",
+    "group": null,
+    "hash": "71ae7623",
+    "source_hash": "657ddc8e",
+    "captured_at": "2026-12-24T06:36:07.585Z"
+  },
+  "ds-error.png": {
+    "board": "2971:6602",
+    "group": null,
+    "hash": "c0856fc4",
+    "source_hash": "ac5a29e7",
+    "captured_at": "2026-12-24T06:36:07.872Z"
+  },
+  "ds-land-generator.png": {
+    "board": "2985:54875",
+    "group": null,
+    "hash": "ae2395c0",
+    "source_hash": "43ec9e55",
+    "captured_at": "2026-12-24T06:36:08.372Z"
+  },
+  "ds-land-recent-task.png": {
+    "board": "2986:55851",
+    "group": null,
+    "hash": "3bd2d7c5",
+    "source_hash": "f2ac4add",
+    "captured_at": "2026-12-24T06:36:08.725Z"
+  },
+  "pm-entry.png": {
+    "board": "0:1/pm-entry",
+    "group": "pm-a",
+    "hash": "4ae2cdc3",
+    "overlay": "a9ef406c",
+    "captured_at": "2026-12-22T02:42:23.980Z",
+    "box": [
+      80,
+      4600,
+      1580,
+      4100
+    ]
+  },
+  "pm-notes.png": {
+    "board": "0:1/pm-notes",
+    "group": "pm-a",
+    "hash": "8c05e29a",
+    "overlay": "",
+    "captured_at": "2026-12-22T02:42:24.186Z"
+  },
+  "pm-form.png": {
+    "board": "0:1/pm-form",
+    "group": "pm-b",
+    "hash": "cf5e58aa",
+    "overlay": "96af9da1",
+    "captured_at": "2026-12-22T02:42:24.685Z",
+    "box": [
+      1660,
+      3700,
+      2950,
+      4800
+    ]
+  },
+  "pm-recent-task.png": {
+    "board": "0:1/pm-recent-task",
+    "group": "pm-c",
+    "hash": "ba85b7d2",
+    "overlay": "ded04178",
+    "captured_at": "2026-12-22T02:42:25.391Z",
+    "box": [
+      3883,
+      3700,
+      4317,
+      5750
+    ]
+  },
+  "pm-draft.png": {
+    "board": "0:1/pm-draft",
+    "group": "pm-d",
+    "hash": "3b1e1f61",
+    "overlay": "",
+    "captured_at": "2026-12-22T02:42:26.233Z"
+  }
+}

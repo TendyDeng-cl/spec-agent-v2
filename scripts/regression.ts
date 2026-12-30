@@ -2,7 +2,8 @@
 // (user, 2026-11-25/27); link the Jenkins job its AT runs in and read the job's latest results (user, 2026-11-27).
 // The Dashboard (scripts/pages.ts, first page) lists marked features under 「Regression (AT)」 with their Jenkins results;
 // every other table is waiting for its conversion, or marked 「Not AT-capable」. The same can be done on the Dashboard
-// itself (this computer only). The mark is library/<product>/<feature>/regression.json (lib/regression.ts), the job
+// itself, from any computer that has it open and on the hub (user, 2026-12-29; a mark saved on the hub is fetched by
+// the working computers, lib/hub-saves.ts). The mark is library/<product>/<feature>/regression.json (lib/regression.ts), the job
 // at.json beside it (lib/at-results.ts), both committed; credentials and readings stay in ~/.spec-agent-v2/.
 // Usage: node scripts/regression.ts                                   list every table and its state
 //        node scripts/regression.ts <product>/<feature> <ios|android|pc|mac|both> [--since YYYY-MM-DD] [--note "<where the AT lives>"]
@@ -28,7 +29,7 @@ const fail = (msg: string) => { console.error(msg); process.exit(1); };
 const describe = (f: string, p: string) => {
   const r = readRegression(f)[p], src = atLink(f, p), got = atReading(f, p)?.result;
   const mark = !r ? 'waiting for AT' : isAtMark(r) ? `in regression (AT) since ${r.since}` : `not AT-capable (since ${r.since})`;
-  const job = src ? ` · ${src.folder ? `suite folder ${src.folder}` : `Jenkins ${src.jenkins}`}${got ? ` #${got.build}: ${got.pass} pass, ${got.fail} fail, ${got.blocked ?? '–'} blocked, ${got.skip} skipped` : ''}` : '';
+  const job = src ? ` · ${src.folder ? `suite folder ${src.folder}` : `Jenkins ${src.jenkins}`}${got ? ` #${got.build}: ${got.pass} pass, ${got.fail} fail, ${got.blocked ?? '–'} broken, ${got.skip} skipped` : ''}` : '';
   return `${f} ${p}: ${mark}${r?.note ? ` — ${r.note}` : ''}${job}`;
 };
 
@@ -43,7 +44,7 @@ try {
       if (!readSuites(pr, pl).length) continue;
       const s = await refreshSuites(pr, pl); done.read += s.read; done.errors.push(...s.errors);
       for (const x of readSuites(pr, pl).map(y => suiteOf(pr, pl, y))) { const r = x.result;
-        console.log(`${pr} ${pl} ${x.name}: ${r ? `Jenkins #${r.build}${r.version ? ` on ${r.version}` : ''}: ${r.note ?? `${r.pass} pass, ${r.fail} fail, ${r.blocked ?? '–'} blocked, ${r.skip} skipped of ${r.total}`}` : 'not read'}`); }
+        console.log(`${pr} ${pl} ${x.name}: ${r ? `Jenkins #${r.build}${r.version ? ` on ${r.version}` : ''}: ${r.note ?? `${r.pass} pass, ${r.fail} fail, ${r.blocked ?? '–'} broken, ${r.skip} skipped of ${r.total}`}` : 'not read'}`); }
     }
     for (const e of done.errors) console.error(e);
     process.exit(done.errors.length && !done.read ? 1 : 0);

@@ -29,10 +29,14 @@ export const platformLabel = platformName;
 export const siblingPlatforms = (p: string) => p === 'web' ? ['web'] : DESKTOP.includes(p) ? DESKTOP : MOBILE;
 
 export type SpecFile = { name: string; sha256: string; bytes: number };
-export type HistoryEntry = { version: number; approved_at: string; spec_set_sha256: string; draft: string; cases: number; csv: string; requirements: string };
+export type HistoryEntry = { version: number; approved_at: string; approved_by?: string; spec_set_sha256: string; draft: string; cases: number; csv: string; requirements: string };
 export type Manifest = {
   feature: string; platform: string; title: string;
   version: number; approved_at: string; draft: string;
+  /** The hash of the draft's rows file at its Save, line ends folded to LF (review.ts, 2026-12-29); absent in older manifests and after a working copy's Save. */
+  draft_src?: string;
+  /** Who saved this version, when the Save came from another computer or was made on the hub (2026-12-29); absent for the owner's own Save. */
+  approved_by?: string;
   spec_folder?: string; spec_files: SpecFile[]; spec_set_sha256: string;
   cases: number; history: HistoryEntry[];
 };
@@ -82,9 +86,9 @@ export const productDir = (feature: string) => join(LIBRARY, productOf(feature))
 export const featureDir = (feature: string) => join(LIBRARY, canonicalId(feature));
 export const tableDir = (feature: string, platform: string) => join(LIBRARY, canonicalId(feature), platform);
 export const draftsDir = (feature: string, platform: string) => join(tableDir(feature, platform), 'drafts');
-/** A table's AT conversion (at-conversion skill, scripts/at.ts): at/<platform>/<feature>/ at the repo root, apart from
- *  the library (user, 2026-12-04). The product is not in the path; at.ts refuses a folder another product's feature holds. */
-export const atDir = (feature: string, platform: string) => join(ROOT, 'at', platform, feature.split('/').slice(1).join('/'));
+/** A table's AT conversion (at-conversion skill, scripts/at.ts): at/<platform>/<product>/<feature>/ at the repo root,
+ *  apart from the library (user, 2026-12-04; the product in the path, user, 2026-12-18). */
+export const atDir = (feature: string, platform: string) => join(ROOT, 'at', platform, productOf(feature), feature.split('/').slice(1).join('/'));
 
 export function sha256File(path: string): string {
   return createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -114,8 +118,8 @@ export function writeJson(path: string, data: unknown) {
 
 // Large generated lists (inventory, control trace, overrides): one record per line keeps the file small and its git
 // diffs line-sized; nested objects (e.g. inventory "files") stay on one line each.
-export function writeJsonRows(path: string, data: Record<string, unknown>) {
-  mkdirSync(dirname(path), { recursive: true });
+/** The text writeJsonRows writes (2026-12-29: lib/hub-saves.ts writes a file merged from a hub save in the same shape). */
+export function jsonRowsText(data: Record<string, unknown>): string {
   const keys = Object.keys(data).filter(k => data[k] !== undefined); // as JSON.stringify: undefined keys are left out
   const body = keys.map((k, i) => {
     const v = data[k], comma = i < keys.length - 1 ? ',' : '';
@@ -126,7 +130,11 @@ export function writeJsonRows(path: string, data: Record<string, unknown>) {
     }
     return `  ${JSON.stringify(k)}: ${JSON.stringify(v)}${comma}`;
   });
-  writeFileSync(path, `{\n${body.join('\n')}\n}\n`);
+  return `{\n${body.join('\n')}\n}\n`;
+}
+export function writeJsonRows(path: string, data: Record<string, unknown>) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, jsonRowsText(data));
 }
 
 export function readTable(path: string) {
@@ -146,4 +154,14 @@ export function stamp(d = new Date()): string {
 export function arg(name: string, argv = process.argv): string | undefined {
   const i = argv.indexOf(`--${name}`);
   return i >= 0 ? argv[i + 1] : undefined;
+}
+
+/** The run plan of a run folder: the RUN-PLAN*.md beside it whose `Run folder:` line names it, else the oldest that
+ *  names it. A later run's plan names the runs it follows (a recheck names the full run it rechecks), so the newest
+ *  plan that names a run is often another run's (2026-12-15: a brief or a check of R4 took the recheck's plan). */
+export function runPlanFile(runDir: string): string | undefined {
+  const dir = resolve(runDir), runs = dirname(dir), name = basename(dir), text = (f: string) => { try { return readFileSync(f, 'utf8'); } catch { return ''; } };
+  const plans = (existsSync(runs) ? readdirSync(runs) : []).filter(f => /^RUN-PLAN.*\.md$/.test(f)).sort().map(f => join(runs, f)).filter(f => text(f).includes(name));
+  const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return plans.find(f => new RegExp(`^Run folder:.*${esc}`, 'm').test(text(f))) ?? plans[0];
 }
