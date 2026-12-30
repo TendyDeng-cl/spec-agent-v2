@@ -1,6 +1,6 @@
 # Update plan — myedit/text-to-sound-effect-upgrade-to-elevenlabs / web: new table → draft 20261229-205355
 
-New table (no approved version). 79 rows from the Knowledge Center PM spec
+New table (no approved version). 77 rows from the Knowledge Center PM spec
 `myedit/features/text-to-sound-effect-upgrade-to-elevenlabs.md` (version 12d0448, ready_for_rd, updated 2026-12-16,
 ME-1844), drafted without human review (REQ-001). Every row waits for a demo build with the feature: none exists yet.
 Spec status is `ready_for_rd`, so no status warning applies.
@@ -16,7 +16,7 @@ Spec status is `ready_for_rd`, so no status warning applies.
 - The Light Mode, zoom and UI-language product rules (KP-052 zoom, KP-054, KP-055, KP-057, KP-061 – KP-063): not added — the spec does not say the page is Light Mode, the Design is pending (Q-2), and MUI is not part of this draft.
 - Figma (PC E-1 – E-9, Mobile MA-1 – MA-6): not read in this run by instruction, so there is no control inventory, arrows.json or figma-frames.json; the rows quote only the spec's text (Q-2).
 - Regression rows from tickets: none — `list_ebugs` was refused in this session (mcp-checkpoints.md).
-- Parked (need fixtures the run cannot make): TC-048, TC-049, TC-062 (failure fixture from RD); TC-043 – TC-045 (almost-full, full and full Studio Pro accounts, KP-067); TC-046, TC-047 (low and exact balances); TC-052 (Premium account with 50 generations that day, costly); TC-040 (39 results, costly).
+- Parked (need fixtures the run cannot make): TC-048, TC-049 (failure fixture from RD); TC-043 – TC-045 (almost-full, full and full Studio Pro accounts, KP-067); TC-046, TC-047 (low and exact balances); TC-052 (Premium account with 50 generations that day, costly); TC-040 (39 results, costly).
 
 ## Questions for PM
 - Q-1 rate per result and rounding · Q-3 length tolerance · Q-5 same-minute names and time zone · Q-6 slider delay · Q-7 results still generating on Discard / reload · Q-8 failed cards and the leave dialog · Q-9 reload resets settings? · Q-10 all-fail: cards or present failure flow. Q-2 (Design pending) for PM / Design, Q-4 (phone-layout width) for RD.

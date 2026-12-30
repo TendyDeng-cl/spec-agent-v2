@@ -13,7 +13,7 @@ Jira MB-500). The rows wait for the build: the test site has no build with this 
 - Selected Photo too large, Selected Photo file size: merge — one too-large and one file-size fixture each, built with Entire Canvas (TC-027, TC-028), since the Selected Photo image cannot be saved for the direct-upload comparison.
 
 ## PM-only rows
-- TC-001 – TC-031 (KC spec, board kc-spec): no Design frame yet (no MyEdit Biz Design; Design #c835ce2165a2, 2026-12-11).
+- TC-001 – TC-030 (KC spec, board kc-spec): no Design frame yet (no MyEdit Biz Design; Design #c835ce2165a2, 2026-12-11).
 
 ## Questions for PM
 - Q-2 – Q-9, Q-11, Q-12 (requirements.md › Open questions). Q-1 is for Design, Q-10 for QA.
