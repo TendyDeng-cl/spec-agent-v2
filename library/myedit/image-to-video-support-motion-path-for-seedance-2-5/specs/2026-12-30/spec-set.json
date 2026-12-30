@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/image-to-video-support-motion-path-for-seedance-2-5",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T17:02:36.065Z",
+  "spec_set_sha256": "016d71e4908a347832e191fb1e2b2f6c8c9e0a0cec1d01f0c4f0d442dd33c529",
+  "files": [
+    {
+      "name": "kc-image-to-video-support-motion-path-for-seedance-2-5-20261230-df83d0e.md",
+      "sha256": "22ddc961bb1ce783077f191b188266634adbb4fb082a8e072d0f67cb8919de25",
+      "bytes": 2743
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/video-editor-add-creations-ui-on-left-panel",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T13:02:09.300Z",
+  "spec_set_sha256": "a1203ea58e5eca93bc4f58cfbe4c0b383f860b38ea725079a032a12ed1844d18",
+  "files": [
+    {
+      "name": "kc-video-editor-add-creations-ui-on-left-panel-20261229-a3903ca.md",
+      "sha256": "e0bbf8a3470b6081a8a04cc6ff9e8e686a26ad913d4d1144766dc11c0d1be487",
+      "bytes": 7095
+    }
+  ]
+}

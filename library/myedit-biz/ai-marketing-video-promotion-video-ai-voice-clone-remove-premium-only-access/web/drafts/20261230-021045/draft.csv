@@ -1,0 +1,163 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Custom voices: create and manage (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://business-demo.myedit.online with a Free test account (no Biz Pro) that has enough credits
+2. AI Marketing Video › Promotion Video setup page open
+3. The account has fewer than 10 custom voices","1. Click the Voice profile's change button
+2. Open the Voice Clone tab
+3. Click 「Clone Voice」 (on an empty tab, the clone button shown there)","No plan limitation dialog appears
+The create-voice dialog opens",P1,"R-003, R-001","Before this change a Free account was stopped at the plan limitation here. Accept the upload privacy consent if it appears first (profile rule). PM-only: no Design frame (Design not needed).",new,New table
+TC-002,Custom voices: create and manage (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Free test account of TC-001
+2. The create-voice dialog is open (TC-001)
+3. A microphone is connected and Chrome allows it","1. Read the credit balance in the account menu
+2. Record the script for at least 15 seconds
+3. Stop the recording
+4. Click the generate button of the dialog
+5. Read the credit balance again","No plan limitation dialog appears
+No free trial is offered for the creation
+The new custom voice appears on the Voice Clone tab
+The credit balance is lower after the creation (credits charged as usual)
+The amount charged equals the Biz Pro charge for the same action in TC-014","P1","R-004, R-005, R-001","Q-1: the amount is not stated; record it (device-web.ts credits). Recording length and the generate button come from the linked current-behavior document (navigation only). PM-only: no Design frame (Design not needed).",new,New table
+TC-003,Custom voices: create and manage (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Free test account of TC-001
+2. Promotion Video setup page open
+3. The account has at least one custom voice (TC-002)","1. Click the Voice profile's change button
+2. Open the Voice Clone tab","No Premium mark is shown on the 「Clone Voice」 card
+No Premium mark is shown on the account's custom voice cards",P3,R-009,"Q-3: assumption that the Premium mark goes away with the lock; record what the cards show (screenshot). PM-only: no Design frame (Design not needed).",new,New table
+TC-004,Custom voices: create and manage (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Free test account of TC-001
+2. The voice dialog is open on the Voice Clone tab
+3. The account has at least one custom voice (TC-002)","1. Click the custom voice's name
+2. Type a new name
+3. Press Enter
+4. Close the voice dialog
+5. Open the voice dialog on the Voice Clone tab again","Step 3: no plan limitation dialog appears
+Step 3: the custom voice shows the new name
+Step 5: the custom voice still shows the new name",P2,R-006,"Before this change renaming needed Biz Pro. Clicking the name to edit it comes from the linked current-behavior document (navigation only). PM-only: no Design frame (Design not needed).",new,New table
+TC-005,Use a custom voice (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Free test account of TC-001
+2. Promotion Video setup page open
+3. The account has at least one custom voice (TC-002)","1. Click the Voice profile's change button
+2. Open the Voice Clone tab
+3. Click a custom voice card
+4. Click 「Select」","No plan limitation dialog appears
+The voice dialog closes
+The Voice profile shows the custom voice",P1,"R-010, R-002, R-001","Primary entry: the setup page. Before this change a signed-in Free account got the plan limitation dialog at 「Select」. PM-only: no Design frame (Design not needed).",new,New table
+TC-006,Use a custom voice (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Free test account of TC-001
+2. The custom voice is the Voice profile (TC-005)
+3. The fixed media, product name, topic and Video Settings of TC-015 are entered","1. Read the credit balance in the account menu
+2. Click the generate storyboard button
+3. Wait for the storyboard page to finish
+4. Play one scene
+5. Read the credit balance again","No plan limitation dialog appears
+The storyboard is generated
+The scene's voice-over is spoken in the custom voice
+The credits charged equal the Biz Pro charge for the same media and settings in TC-015",P1,R-011,"Q-1: the amount is not stated; record it. Use the same media set and settings as TC-015 so the two charges can be compared. PM-only: no Design frame (Design not needed).",new,New table
+TC-007,Use a custom voice (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Free test account of TC-001
+2. The storyboard page of a Promotion Video project is open, its Voice profile a preset voice
+3. The account has at least one custom voice (TC-002)","1. Open Output Settings › Voice-over › Voice profile
+2. Open the Voice Clone tab
+3. Click a custom voice card
+4. Start the voice-over regeneration with that voice
+5. Confirm the regeneration
+6. Play one scene","No plan limitation dialog appears
+The voice-over is regenerated
+Step 6: the scene's voice-over is spoken in the custom voice",P1,"R-012, R-002","Storyboard-page entry. Before this change a signed-in Free account got the plan limitation dialog here. PM-only: no Design frame (Design not needed).",new,New table
+TC-008,Use a custom voice (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Free test account of TC-001
+2. The storyboard page of a Promotion Video project is open, its Voice profile a custom voice","1. Edit one scene's subtitle
+2. Click the apply-and-regenerate button
+3. Confirm the regeneration
+4. Play the edited scene","No plan limitation dialog appears
+The voice-over is regenerated
+Step 4: the scene speaks the edited subtitle in the custom voice",P1,R-013,"Before this change a signed-in Free account got the plan limitation dialog here. PM-only: no Design frame (Design not needed).",new,New table
+TC-009,Use a custom voice (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Free test account of TC-001
+2. The storyboard page of a Promotion Video project is open, its Voice profile a custom voice
+3. One scene's subtitle is edited and not applied","1. Click the export button
+2. Choose 「Apply & Export」
+3. Play the exported video","No plan limitation dialog appears
+The voice-over is regenerated and the video is exported
+Step 3: the edited scene speaks the edited subtitle in the custom voice",P1,R-014,"Before this change a signed-in Free account got the plan limitation dialog at 「Apply & Export」. PM-only: no Design frame (Design not needed).",new,New table
+TC-010,Use a custom voice (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Free test account of TC-001
+2. A new Promotion Video project's storyboard page is open, generated with a custom voice as the Voice profile
+3. No voice-over regeneration has been made in this project yet","1. Read the credit balance in the account menu
+2. Edit one scene's subtitle and regenerate the voice-over
+3. Read the credit balance
+4. Repeat steps 2–3 three more times (four regenerations in all)","Regenerations 1–3: the credit balance does not change
+Regeneration 4: the credit balance goes down (credits charged as usual)
+No plan limitation dialog appears at any step",P1,R-015,"Q-1: record the amount of regeneration 4 and compare it with TC-016. PM-only: no Design frame (Design not needed).",new,New table
+TC-011,Custom voices: create and manage (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Free test account of TC-001
+2. The voice dialog is open on the Voice Clone tab
+3. The account has a custom voice that no later row needs","1. Open the custom voice's delete option
+2. Confirm the deletion","No plan limitation dialog appears
+The deleted voice is no longer on the Voice Clone tab",P2,R-007,"Before this change deleting needed Biz Pro. Runs after TC-005 – TC-010, which need a custom voice. PM-only: no Design frame (Design not needed).",new,New table
+TC-012,Custom voices: create and manage (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Free test account of TC-001
+2. The account has 10 custom voices
+3. The voice dialog is open on the Voice Clone tab","1. Click 「Clone Voice」
+2. If a create-voice dialog opens, record the script and click its generate button","An 11th custom voice is not created
+The Voice Clone tab still lists 10 custom voices
+The response is the same as for the Biz Pro account in TC-017",P2,R-008,"Q-4: the spec states the limit of 10 but no message; record what appears (screenshot). Fixture: 10 custom voices cost 10 creations of credits; park until the account has them. PM-only: no Design frame (Design not needed).",new,New table
+TC-013,Premium preset voices (Free),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Free test account of TC-001
+2. Promotion Video setup page open, its Voice profile a voice without the Premium mark","1. Click the Voice profile's change button
+2. Open the 「Voice Profiles」 tab
+3. Click a voice marked 「Premium」
+4. Click 「Select」","The Premium voice is not applied as the Voice profile
+The Voice profile still shows the voice chosen before",P2,R-016,"Unchanged by this spec: Premium preset voices stay Biz Pro only (PM 2026-11-27). Record the dialog that appears. PM-only: no Design frame (Design not needed).",new,New table
+TC-014,Biz Pro account (unchanged),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://business-demo.myedit.online with a Biz Pro test account that has enough credits
+2. AI Marketing Video › Promotion Video setup page open
+3. The account has fewer than 10 custom voices
+4. A microphone is connected and Chrome allows it","1. Read the credit balance in the account menu
+2. Open the voice dialog on the Voice Clone tab
+3. Click 「Clone Voice」
+4. Record the script for at least 15 seconds
+5. Click the generate button of the dialog
+6. Read the credit balance again","No plan limitation dialog appears
+No free trial is offered for the creation
+The new custom voice appears on the Voice Clone tab
+The amount charged equals the Free charge in TC-002",P2,"R-005, R-001","Q-1: the amount is not stated; record it. PM-only: no Design frame (Design not needed).",new,New table
+TC-015,Biz Pro account (unchanged),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Biz Pro test account of TC-014
+2. A custom voice is the Voice profile
+3. A fixed media set, product name, topic and Video Settings are entered (kept for TC-006)","1. Read the credit balance in the account menu
+2. Click the generate storyboard button
+3. Wait for the storyboard page to finish
+4. Play one scene
+5. Read the credit balance again","The storyboard is generated
+The scene's voice-over is spoken in the custom voice
+The credits charged equal the Free charge for the same media and settings in TC-006",P2,"R-011, R-001","Q-1: the amount is not stated; record it. PM-only: no Design frame (Design not needed).",new,New table
+TC-016,Biz Pro account (unchanged),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Biz Pro test account of TC-014
+2. A new Promotion Video project's storyboard page is open, generated with a custom voice as the Voice profile
+3. No voice-over regeneration has been made in this project yet","1. Read the credit balance in the account menu
+2. Edit one scene's subtitle and regenerate the voice-over
+3. Read the credit balance
+4. Repeat steps 2–3 three more times (four regenerations in all)","Regenerations 1–3: the credit balance does not change
+Regeneration 4: the credit balance goes down by the same amount as regeneration 4 in TC-010",P2,R-015,"Q-1: record the amount. PM-only: no Design frame (Design not needed).",new,New table
+TC-017,Biz Pro account (unchanged),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Biz Pro test account of TC-014
+2. The account has 10 custom voices
+3. The voice dialog is open on the Voice Clone tab","1. Click 「Clone Voice」
+2. If a create-voice dialog opens, record the script and click its generate button","An 11th custom voice is not created
+The Voice Clone tab still lists 10 custom voices
+The response is the same as for the Free account in TC-012",P3,R-008,"Q-4: record what appears (screenshot). Fixture: 10 custom voices on the Biz Pro account; park until it has them. PM-only: no Design frame (Design not needed).",new,New table
+TC-018,Biz Pro account (unchanged),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with the Biz Pro test account of TC-014
+2. Promotion Video setup page open, its Voice profile a voice without the Premium mark","1. Click the Voice profile's change button
+2. Open the 「Voice Profiles」 tab
+3. Click a voice marked 「Premium」
+4. Click 「Select」","No plan limitation dialog appears
+The Premium voice becomes the Voice profile",P2,R-016,"Unchanged by this spec: Premium preset voices stay usable on Biz Pro. PM-only: no Design frame (Design not needed).",new,New table
+TC-019,Signed out,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed out on https://business-demo.myedit.online
+2. AI Marketing Video › Promotion Video setup page open","1. Click the Voice profile's change button
+2. Open the Voice Clone tab
+3. Click 「Clone Voice」 (on an empty tab, the clone button shown there)","A sign-in prompt appears before any voice can be created
+No custom voice is created",P3,R-017,"Q-2: assumption that sign-in is still required (the spec removes only the Biz Pro gate). Record what appears. PM-only: no Design frame (Design not needed).",new,New table

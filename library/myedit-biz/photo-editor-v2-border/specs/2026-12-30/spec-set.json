@@ -1,0 +1,13 @@
+{
+  "feature": "myedit-biz/photo-editor-v2-border",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T19:13:15.400Z",
+  "spec_set_sha256": "32e0b8f7d63bdd7f3a4ce13ac19670032376eebecd981d770bb7300fc4256521",
+  "files": [
+    {
+      "name": "kc-photo-editor-v2-border-20261230-d049e62.md",
+      "sha256": "98dd6ffc853a96f707556e0e9508a6d16d4b4ff5b2c9dfca8a32deab5f8598c4",
+      "bytes": 7269
+    }
+  ]
+}

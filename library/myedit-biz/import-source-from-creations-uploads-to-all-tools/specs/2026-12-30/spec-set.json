@@ -1,0 +1,13 @@
+{
+  "feature": "myedit-biz/import-source-from-creations-uploads-to-all-tools",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T23:16:08.920Z",
+  "spec_set_sha256": "6ef3c2c84ce6169f45f3472c243b8791fd2ddb3be3237f172769ae2aabbec26b",
+  "files": [
+    {
+      "name": "kc-import-source-from-creations-uploads-to-all-tools-20261230-d349fe8.md",
+      "sha256": "b81d8f633c45a03fa019600077dfdb69ac81151ad3e04c565d9d9e6233449ef9",
+      "bytes": 9382
+    }
+  ]
+}

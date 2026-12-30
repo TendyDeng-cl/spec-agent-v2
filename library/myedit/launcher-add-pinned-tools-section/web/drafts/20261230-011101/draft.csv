@@ -1,0 +1,370 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Category page: pin button,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Account A has no pinned tools
+3. Launcher › Image Tools open","1. Move the pointer onto a tool card
+2. Move the pointer off the card","Step 1: a pin button appears at the top right of the card's thumbnail
+Step 2: the pin button disappears",P1,R-001,,new,
+TC-002,Category page: pin button,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Account A has no pinned tools
+3. Launcher › Image Tools open","1. Move the pointer onto a tool card
+2. Move the pointer onto its pin button and hold it there for 2 seconds
+3. Press and hold the mouse button on the pin button without releasing","Step 2: no tooltip appears
+Step 2: the pin button looks clearly different from its normal state (hover)
+Step 3: the pin button shows a pressed state",P3,"R-004, R-050",Release the mouse button off the card so nothing is pinned.,new,
+TC-003,Category page: pin button,"The test site runs a build with this feature (confirmed by QA)
+1. Signed out (Guest) in desktop Chrome at 1440 × 900
+2. Launcher › Image Tools open","1. Move the pointer onto several tool cards
+2. Open Video Tools and move the pointer onto several cards
+3. Open Audio Tools and move the pointer onto several cards
+4. Open Home and move the pointer onto the cards","No card shows a pin button on any of the four pages
+No Pinned section and no Pinned Tools section show",P1,"R-005, R-030",,new,
+TC-004,Pin and the Pinned section,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Account A has no pinned tools
+3. Launcher › Image Tools open","1. Move the pointer onto a tool card listed only under Image Tools (tool X)
+2. Click its pin button","The toast 「Tool pinned. You can find all pinned tools on Home.」 appears
+A Pinned section appears at the top of the page, above the first tool group, holding tool X's card
+Tool X's card stays in its original group and shows a filled pin
+Record the Pinned section's heading text (Q-7)",P1,"R-006, R-007, R-008, R-009",Heading text is recorded and not judged (Q-7).,new,
+TC-005,Pin and the Pinned section,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Account A has no pinned Video Tools
+3. Launcher › Video Tools open","1. Move the pointer onto a tool card listed only under Video Tools (tool Y)
+2. Click its pin button","The toast 「Tool pinned. You can find all pinned tools on Home.」 appears
+A Pinned section appears at the top of Video Tools, above the first tool group, holding tool Y's card
+Tool Y's card stays in its original group with a filled pin",P1,"R-006, R-007, R-008, R-009",,new,
+TC-006,Pin and the Pinned section,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Account A has no pinned Audio Tools
+3. Launcher › Audio Tools open","1. Move the pointer onto a tool card listed only under Audio Tools (tool Z)
+2. Click its pin button","The toast 「Tool pinned. You can find all pinned tools on Home.」 appears
+A Pinned section appears at the top of Audio Tools, above the first tool group, holding tool Z's card
+Tool Z's card stays in its original group with a filled pin",P1,"R-006, R-007, R-008, R-009",,new,
+TC-007,Pin and the Pinned section,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tools X (Image), Y (Video) and Z (Audio) pinned by TC-004 – TC-006
+3. Launcher › Image Tools open",1. Open Home,"Pinned Tools shows the cards of tools X, Y and Z
+Image Tools' Pinned section held only tool X, Video Tools' only Y and Audio Tools' only Z (TC-004 – TC-006)",P1,"R-006, R-008",,new,
+TC-008,Pin and the Pinned section,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tool X pinned
+3. Launcher › Image Tools open
+4. Pointer outside the page content",Look at tool X's card in the Pinned section and in its original group without moving the pointer,"Both cards show a filled pin
+The cards of tools that are not pinned show no pin button",P1,"R-002, R-001",,new,
+TC-009,Pin and the Pinned section,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tool X pinned
+3. Launcher › Image Tools open",Move the pointer onto the filled pin of tool X's card in the Pinned section,The tooltip 「Unpin」 appears,P2,R-003,,new,
+TC-010,Pin and the Pinned section,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tool X pinned
+3. Launcher › Image Tools open",Move the pointer onto the filled pin of tool X's card in its original group,The tooltip 「Unpin」 appears,P2,R-003,,new,
+TC-011,Pin and the Pinned section,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Account A has no pinned Image Tools
+3. Launcher › Image Tools open","1. Pin tool A
+2. Pin tool B
+3. Pin tool C","After step 3 the Pinned section lists C, B, A in that order (most recently pinned first)",P1,R-008,"A, B, C are three tools listed only under Image Tools.",new,
+TC-012,Pin and the Pinned section,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Image to Video (listed under two categories, the spec's example) not pinned
+3. Launcher › Image Tools open","1. Pin Image to Video on Image Tools
+2. Open the other category page that lists Image to Video","Step 1: Image to Video shows in Image Tools' Pinned section
+Step 2: Image to Video shows in that page's Pinned section
+Step 2: its card in that page's original group shows a filled pin",P2,"R-017, R-006, R-051",Read which second category lists Image to Video on the build and name it in the result.,new,
+TC-013,Pin and the Pinned section,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tool X pinned
+3. Launcher › Image Tools open",Compare tool X's card in the Pinned section with its card in the original group,"Both cards carry the same tool name
+Both cards carry the same thumbnail",P3,R-052,,new,
+TC-014,Pin and the Pinned section,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Launcher › Audio Tools open","1. Pin every tool card on Audio Tools that is not pinned yet
+2. Open Home","Step 1: every pin is accepted with the pin toast and no limit message
+Step 1: the Pinned section lists every Audio tool
+Step 2: Pinned Tools shows every pinned tool",P2,"R-016, R-032",Record the number of pinned tools. Use the category page with the fewest tools on the build if Audio Tools is not it.,new,
+TC-016,Unpin,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tools A, B and C pinned (TC-011)
+3. Launcher › Image Tools open",Click the filled pin of tool B's card in the Pinned section,"Tool B's card leaves the Pinned section at once
+The toast 「Tool unpinned.」 appears with no Undo button
+Tool B's card in its original group no longer shows a filled pin",P1,"R-010, R-012",,new,
+TC-017,Unpin,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tools A and C pinned
+3. Launcher › Image Tools open",Click the filled pin of tool C's card in its original group,"Tool C's card leaves the Pinned section at once
+The toast 「Tool unpinned.」 appears with no Undo button
+Tool C's card in its original group shows no pin until the pointer is on it",P1,"R-011, R-012",,new,
+TC-018,Unpin,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Image to Video pinned (TC-012)
+3. Launcher › Image Tools open","1. Unpin Image to Video in Image Tools' Pinned section
+2. Open the other category page that lists Image to Video
+3. Open Home","Step 2: Image to Video is not in that page's Pinned section and its card shows no filled pin
+Step 3: Image to Video is not in Pinned Tools",P1,"R-010, R-051",,new,
+TC-019,Unpin,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Only one Image tool pinned (tool A)
+3. Launcher › Image Tools open",Unpin tool A in the Pinned section,"The Pinned section is hidden
+The first tool group moves up to the top
+No count of pinned tools shows on the page",P2,R-014,,new,
+TC-020,Unpin,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tools A and C pinned, A pinned first
+3. Launcher › Image Tools open","1. Unpin tool A
+2. Pin tool A again from its original group",After step 2 the Pinned section lists A first and C second,P2,R-013,,new,
+TC-021,Saved with the account,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. At least three tools pinned
+3. The order of the Pinned section and of Home's Pinned Tools noted",1. Reload Launcher › Image Tools,"The same tools show in the Pinned section, in the same order
+Home's Pinned Tools shows the same tools in the same order",P1,R-015,,new,
+TC-022,Saved with the account,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. At least three tools pinned and their order noted","1. Sign out
+2. Sign in as account A again
+3. Open Home and Image Tools",Home's Pinned Tools and Image Tools' Pinned section show the same tools in the same order as before,P1,R-015,,new,
+TC-023,Saved with the account,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. At least three tools pinned and their order noted
+3. A second Chrome profile signed in to account A by the user","1. In the second profile open Home
+2. Open Image Tools",Both pages show the same pinned tools in the same order as in the first profile,P1,R-015,Needs the user to sign the second profile in to the same account (web-account.ts).,new,
+TC-025,Moved or delisted tools,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. AI Product Background (moved to MyEdit Business) still listed on its category page
+3. That category page open","1. Pin AI Product Background
+2. Reload the page
+3. Click its card in the Pinned section","Step 2: AI Product Background is still in the Pinned section with a filled pin
+Step 3: the same dialog opens as when its card in the original group is clicked",P2,"R-018, R-041",Click the original card first to see the dialog it opens today.,new,
+TC-026,Moved or delisted tools,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. AI Product Background pinned (TC-025)",1. Click AI Product Background in Home's Pinned Tools,The same dialog opens as when its card on its category page is clicked,P2,"R-018, R-038",,new,
+TC-027,Moved or delisted tools,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. A tool pinned and afterwards taken off its category page on the test site (RD, Q-5)","1. Open the category page that listed the tool
+2. Open Home","The tool is not in the Pinned section
+The tool is not in Home's Pinned Tools",P3,R-019,Parked: needs a way to delist a tool on the test site (Q-5).,new,
+TC-028,Home layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Account A has no pinned tools",1. Open Home,"Top to bottom: the Agent input box, the AI model list, Popular Tools
+No Pinned Tools section shows
+No 「Continue designing」 section shows",P1,"R-029, R-030, R-039",,new,
+TC-029,Home layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. At least one tool pinned",1. Open Home,"Top to bottom: the Agent input box, the AI model list, Pinned Tools, Popular Tools
+Record the Pinned Tools heading text (Q-7)",P1,"R-029, R-030",Heading text is recorded and not judged (Q-7).,new,
+TC-030,Home layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Account A has no pinned tools","1. Pin an Image tool
+2. Pin a Video tool
+3. Pin an Audio tool
+4. Open Home","Pinned Tools lists the Audio tool, the Video tool and the Image tool, in that order",P1,R-031,,new,
+TC-031,Home layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. More tools pinned than fit in two rows of Pinned Tools (TC-014)",1. Open Home and scroll through Pinned Tools,"Every pinned tool shows
+Cards wrap to a new row when a row is full, with more than two rows shown
+Pinned Tools has no horizontal scrolling",P1,R-032,,new,
+TC-032,Home layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome
+2. More tools pinned than fit in two rows (TC-014)
+3. Home open at 1440 × 900","1. Count the cards per row in Pinned Tools
+2. Resize the window to 1280 × 720
+3. Count the cards per row again","Step 3: the number of cards per row follows the narrower width
+Step 3: every pinned tool still shows, with no horizontal scrolling
+Step 3: Pinned Tools and Popular Tools stay reachable by scrolling",P2,"R-032, R-053",,new,
+TC-033,Home layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Home open",1. Look at Popular Tools at 1440 × 900 and at 1280 × 720,"Popular Tools shows at most 2 rows at both widths
+Popular Tools has no horizontal scrolling",P2,R-033,Which tools it lists is defined per version and is not checked.,new,
+TC-034,Home layout,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. A tool shown in Popular Tools pinned
+3. Home open",Look for the pinned tool in Pinned Tools and in Popular Tools,"The tool shows in Pinned Tools
+The tool still shows in Popular Tools",P2,R-034,,new,
+TC-035,Home: pin and unpin,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. At least one tool pinned
+3. A Popular Tools card whose tool is not pinned (tool P)
+4. Home open","1. Move the pointer onto tool P's card in Popular Tools
+2. Click its pin","Step 1: the card shows its pin
+Step 2: tool P's card is added at the front of Pinned Tools
+Step 2: the toast 「Tool pinned. You can find all pinned tools on Home.」 appears (assumption, Q-1)",P1,"R-035, R-037, R-007",Q-1: the spec does not name the toast for pinning on Home. Record any other toast as a Fail (question).,new,
+TC-036,Home: pin and unpin,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. At least one tool pinned
+3. Home open",Move the pointer onto the filled pin of a card in Pinned Tools,The tooltip 「Unpin」 appears,P2,"R-003, R-035",,new,
+TC-037,Home: pin and unpin,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tool X pinned
+3. Home open","1. Click the filled pin of tool X's card in Pinned Tools
+2. Open Image Tools","Step 1: tool X's card leaves Pinned Tools at once
+Step 1: the toast 「Tool unpinned.」 appears with no Undo button
+Step 2: tool X is not in the Pinned section and its card shows no filled pin",P1,"R-036, R-010",,new,
+TC-038,Home: pin and unpin,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. A tool shown in Popular Tools pinned (tool P)
+3. Home open","1. Look at tool P's card in Popular Tools
+2. Move the pointer onto its pin
+3. Click its pin","Step 1: the card shows a filled pin (assumption, Q-2)
+Step 2: the tooltip 「Unpin」 appears (assumption, Q-2)
+Step 3: tool P leaves Pinned Tools and stays in Popular Tools (assumption, Q-2)
+Step 3: the toast 「Tool unpinned.」 appears with no Undo button (assumption, Q-2)",P2,"R-040, R-051",Q-2: record what the card shows and does. Any other behaviour is a Fail (question) for PM.,new,
+TC-039,Home: pin and unpin,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tool X pinned
+3. On Image Tools the page tool X's card opens has been noted","1. Open Home
+2. Click tool X's card in Pinned Tools",The same page opens as from tool X's card on Image Tools,P1,"R-038, R-041",Also click tool X's card in Popular Tools when it is listed there and compare.,new,
+TC-040,Home: pin and unpin,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tool X pinned
+3. Launcher › Image Tools open",1. Click tool X's card in the Pinned section,The same page opens as from tool X's card in its original group,P1,R-041,,new,
+TC-041,Save failure,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Launcher › Image Tools open and fully loaded
+3. Tool D not pinned","1. Set DevTools › Network to Offline
+2. Click tool D's pin
+3. Set the network back to Online
+4. Click tool D's pin again","Step 2: tool D's pin goes back to not pinned and its card is not in the Pinned section
+Step 2: the toast 「No connection available. Check your network and then try again.」 appears
+Step 2: no 「Tool pinned. You can find all pinned tools on Home.」 toast appears
+Step 4: tool D is pinned with the pin toast",P2,"R-020, R-006",Q-4: the server-error case is not run until RD gives a way.,new,
+TC-042,Save failure,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tool D pinned
+3. Launcher › Image Tools open and fully loaded","1. Set DevTools › Network to Offline
+2. Click tool D's filled pin in the Pinned section
+3. Set the network back to Online
+4. Open Home","Step 2: tool D's card is back in the Pinned section with a filled pin
+Step 2: the toast 「No connection available. Check your network and then try again.」 appears
+Step 2: no 「Tool unpinned.」 toast appears
+Step 4: tool D is still in Pinned Tools",P2,R-021,,new,
+TC-043,Save failure,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. A Popular Tools card whose tool is not pinned (tool P)
+3. Home open and fully loaded","1. Set DevTools › Network to Offline
+2. Click tool P's pin in Popular Tools
+3. Set the network back to Online","Step 2: tool P is not added to Pinned Tools and its pin goes back to not pinned
+Step 2: the toast 「No connection available. Check your network and then try again.」 appears
+Step 2: no success toast appears",P2,R-022,,new,
+TC-044,Save failure,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Tool X pinned
+3. Home open and fully loaded","1. Set DevTools › Network to Offline
+2. Click the filled pin of tool X's card in Pinned Tools
+3. Set the network back to Online","Step 2: tool X's card is back in Pinned Tools with a filled pin
+Step 2: the toast 「No connection available. Check your network and then try again.」 appears
+Step 2: no 「Tool unpinned.」 toast appears",P2,R-022,,new,
+TC-046,Leaving before the save ends,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Launcher › Image Tools open and fully loaded
+3. Tool E not pinned
+4. DevTools › Network throttled to Slow 3G","1. Click tool E's pin
+2. At once click another tool's card to open its editing page
+3. Wait 30 seconds on the editing page
+4. Remove the throttling and go back to Launcher › Image Tools","Steps 2–3: no 「Tool pinned. You can find all pinned tools on Home.」 toast and no error toast appear on the editing page
+Step 4: tool E is in the Pinned section with a filled pin",P3,R-023,Evidence: screen recording of steps 1–3.,new,
+TC-047,Leaving before the save ends,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Launcher › Image Tools open and fully loaded
+3. Tool E not pinned
+4. The pin save request blocked in DevTools › Network request blocking, with Slow 3G throttling (Q-4)","1. Click tool E's pin
+2. At once click another tool's card to open its editing page
+3. Wait 30 seconds on the editing page
+4. Remove the blocking and throttling and go back to Launcher › Image Tools","Steps 2–3: no success toast and no 「No connection available. Check your network and then try again.」 toast appear on the editing page
+Step 4: tool E is not pinned and not in the Pinned section",P3,R-023,Needs the name of the save request from RD (Q-4). Evidence: screen recording of steps 1–3.,new,
+TC-048,Leaving before the save ends,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Launcher › Image Tools open and fully loaded
+3. DevTools › Network throttled to Slow 3G","1. Click the pin of a tool that is not pinned
+2. At once reload the page (F5)","No browser 「Leave site?」 prompt appears
+The page reloads",P3,R-027,Record whether the tool is pinned after the reload (either state is allowed by the spec).,new,
+TC-049,Leaving before the save ends,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Launcher › Image Tools open in a second tab, fully loaded
+3. DevTools › Network throttled to Slow 3G in that tab","1. Click the pin of a tool that is not pinned
+2. At once close the tab (Ctrl+W)","No browser 「Leave site?」 prompt appears
+The tab closes",P3,R-027,,new,
+TC-050,Loading the pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. At least one Image tool pinned
+3. DevTools › Network throttled to Slow 3G",1. Open Launcher › Image Tools and watch the top of the page while it loads,"No placeholder shows where the Pinned section will be
+The Pinned section appears once the pins are read
+The first tool group moves down when the Pinned section appears",P3,R-024,Evidence: screen recording of the whole load.,new,
+TC-051,Loading the pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. At least one tool pinned
+3. DevTools › Network throttled to Slow 3G",1. Open Home and watch the area under the AI model list while it loads,"No placeholder shows where Pinned Tools will be
+Pinned Tools appears once the pins are read
+Popular Tools moves down when Pinned Tools appears",P3,R-024,Evidence: screen recording of the whole load.,new,
+TC-052,Loading the pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. At least one Image tool pinned
+3. The pin read request blocked in DevTools › Network request blocking (Q-4)","1. Open Launcher › Image Tools
+2. Move the pointer onto several tool cards","Step 1: no Pinned section shows
+Step 1: no message or toast about the pins shows
+Step 2: no card shows a pin button",P3,R-025,Needs the name of the read request from RD (Q-4).,new,
+TC-053,Loading the pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. At least one tool pinned
+3. The pin read request blocked in DevTools › Network request blocking (Q-4)","1. Open Home
+2. Move the pointer onto the Popular Tools cards","Step 1: no Pinned Tools section shows
+Step 1: no message or toast about the pins shows
+Step 2: no card shows a pin",P3,R-025,Needs the name of the read request from RD (Q-4).,new,
+TC-054,Loading the pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. At least one Image tool pinned
+3. Image Tools opened with the pin read blocked (TC-052)","1. Remove the request blocking
+2. Switch to another browser tab and back
+3. Open Video Tools
+4. Open Image Tools again","Step 2: record whether the Pinned section appears (Q-3)
+Step 4: the Pinned section appears with the pinned tools (assumption, Q-3)",P3,R-026,Q-3: whether 分頁 means a browser tab or a Launcher page. Record both outcomes.,new,
+TC-055,Leaving before the save ends,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in desktop Chrome at 1440 × 900
+2. Launcher › Image Tools open in tab 1
+3. My Library open in tab 2 of the same profile","1. In tab 2 sign out and sign in as test account B
+2. Go back to tab 1","Tab 1 is covered by the site's mask with the session-expired popup
+It behaves the same as the site does with My Library open in both tabs (compare once)
+No pin-specific message shows",P3,R-028,Needs a second test account signed in by the user. Compare with My Library open in both tabs.,new,
+TC-056,Mobile web,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in Chrome device emulation at 375 × 812 with touch (Q-6)
+2. One Image tool pinned
+3. Launcher › Image Tools open",Look at the tool cards without touching them,"Every tool card shows its pin
+Cards that are not pinned show a hollow pin
+The pinned tool's cards show a filled pin
+The Pinned section sits at the top of the 2-column card grid",P2,"R-042, R-046",,new,
+TC-057,Mobile web,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in Chrome device emulation at 375 × 812 with touch (Q-6)
+2. Launcher › Image Tools open",1. Tap the hollow pin of a tool card that is not pinned,"The pin turns filled
+The toast 「Tool pinned. You can find all pinned tools on Home.」 appears
+The tool shows first in the Pinned section at the top of the grid",P2,"R-042, R-044, R-046",,new,
+TC-058,Mobile web,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in Chrome device emulation at 375 × 812 with touch (Q-6)
+2. Tool X pinned
+3. Launcher › Image Tools open","1. Touch and hold tool X's filled pin for 2 seconds without lifting, and slide off the card
+2. Tap tool X's filled pin","Step 1: no 「Unpin」 tooltip appears
+Step 2: tool X leaves the Pinned section and its pin turns hollow
+Step 2: the toast 「Tool unpinned.」 appears with no Undo button",P2,"R-042, R-043, R-044",,new,
+TC-059,Mobile web,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in Chrome device emulation at 375 × 812 with touch (Q-6)
+2. No Image tool pinned
+3. Launcher › Image Tools open","1. Tap the pin of tool A
+2. Tap the pin of tool B",The Pinned section lists B first and A second,P2,R-046,,new,
+TC-060,Mobile web,"The test site runs a build with this feature (confirmed by QA)
+1. Signed out (Guest) in Chrome device emulation at 375 × 812 with touch (Q-6)
+2. Launcher › Image Tools open","1. Look at the tool cards
+2. Open Home","No card shows a pin on Image Tools
+No card shows a pin on Home",P2,R-045,,new,
+TC-061,Mobile web,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in Chrome device emulation at 375 × 812 with touch (Q-6)
+2. More than four tools pinned",1. Open Home and scroll through it,"Pinned Tools and Popular Tools use a 2-column card grid
+Pinned Tools shows every pinned tool
+Popular Tools shows at most 2 rows (4 tools)
+Every card shows its pin",P2,R-047,,new,
+TC-062,Mobile web,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as test account A in Chrome device emulation at 375 × 812 with touch (Q-6)
+2. Launcher › Image Tools open and fully loaded","1. Set DevTools › Network to Offline
+2. Tap the hollow pin of a tool card
+3. Set the network back to Online","Step 2: the pin goes back to hollow and the tool is not in the Pinned section
+Step 2: the toast 「No connection available. Check your network and then try again.」 appears
+Step 2: no success toast appears",P3,R-048,,new,

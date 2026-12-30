@@ -1,0 +1,220 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Where Recent shows,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has at least one image in Uploads and at least one image in Creations
+2. Desktop Chrome at 1440 × 900","Open the Image Enhancer SEO page","A row titled 「Recent」 appears below the import area
+The row shows image files of this account from Uploads and Creations",P1,R-001,"Image Enhancer is an image-only tool in S10 10.4. Compare the row with the account's Uploads and Creations pages.",new,New table (REQ-001)
+TC-007,Where Recent shows,"The test site runs a build with this feature (confirmed by QA)
+Same account as TC-001","Open the Image Enhancer SEO page and look under the import area","Only the 「Recent」 row shows under the import area
+No separate 「Try with an example」 row shows",P2,"R-001, R-004","Q-8: the spec does not say outright that 「Try with an example」 is replaced when Recent shows. Assumption: it is. Any other outcome is recorded as Fail (question) for PM, not a pass.",new,New table (REQ-001)
+TC-002,Where Recent shows,"The test site runs a build with this feature (confirmed by QA)
+Same account as TC-001","1. Open the Launcher
+2. Click the Image Enhancer tool card","The empty tool page opens with no file added
+A 「Recent」 row appears below its import area with the same files as on the SEO page (TC-001)",P1,R-002,Empty tool page = the tool page before a file is added (S10 10.1).,new,New table (REQ-001)
+TC-003,Where Recent shows,"The test site runs a build with this feature (confirmed by QA)
+Same account as TC-001","Open the Photo Editor with no file added","A 「Recent」 row appears below the import area of the empty editor
+It shows image files of this account",P2,R-003,"Q-1: the spec does not name the editors with an ""empty editor state"". Assumption: the Photo Editor. Record what each editor shows; an editor without the row is a Fail (question) for PM until answered.",new,New table (REQ-001)
+TC-004,Where Recent shows,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has no files in Uploads and none in Creations","Open the Image Enhancer SEO page","No 「Recent」 row appears
+「Try with an example」 shows with 3 samples, as it does today",P1,R-004,Fixture: an account with an empty MyEdit Cloud (a new test account).,new,New table (REQ-001)
+TC-005,Where Recent shows,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account whose Uploads and Creations hold only videos and audio, no images","Open the Image Enhancer SEO page","No 「Recent」 row appears
+「Try with an example」 shows with 3 samples, as it does today",P2,"R-004, R-015",Files of types the tool does not accept do not count.,new,New table (REQ-001)
+TC-006,Where Recent shows,"The test site runs a build with this feature (confirmed by QA)
+Signed out (guest)","Open the Image Enhancer SEO page","No 「Recent」 row appears
+「Try with an example」 shows",P1,R-005,,new,New table (REQ-001)
+TC-008,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has 6 or more images in Uploads and Creations together","Open the Image Enhancer SEO page","「Recent」 shows exactly 5 files
+No thumbnail carries a 「Sample」 label",P1,"R-008, R-028",Boundary above 5 files.,new,New table (REQ-001)
+TC-009,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account whose 5 most recently used images include at least one Upload and at least one Creation","Open the Image Enhancer SEO page","The Upload and the Creation both show in the one 「Recent」 row
+They are not split into separate rows or groups",P1,R-009,,new,New table (REQ-001)
+TC-010,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has images in Uploads
+2. Images A, B and C were uploaded in this order, one after another, after every other use of the account's images","Open the Image Enhancer SEO page","「Recent」 starts with C, then B, then A, from left to right (newest first)",P1,"R-010, R-012",Record the upload times in the run log.,new,New table (REQ-001)
+TC-011,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has images in Uploads and Creations","1. Generate a new image in another image tool and wait until it finishes
+2. Open the Image Enhancer SEO page","The new creation is the first file in 「Recent」",P1,"R-011, R-020",Any image tool that saves its result to Creations. Credits may be spent: use a cheap or free image tool.,new,New table (REQ-001)
+TC-012,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has images in Uploads and Creations","1. Upload a new image file to the account's Uploads
+2. Open the Image Enhancer SEO page","The new upload is the first file in 「Recent」",P1,R-012,,new,New table (REQ-001)
+TC-013,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has 6 or more images
+2. Image X is in Uploads or Creations but not in the Image Enhancer 「Recent」 row","1. Open another image tool
+2. Click 「Choose from MyEdit」
+3. Select image X and use it
+4. Open the Image Enhancer SEO page","Image X is the first file in 「Recent」",P1,"R-013, R-044",Use in another tool and use through the Choose from MyEdit popup both count as use.,new,New table (REQ-001)
+TC-014,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has 6 or more images
+2. Image Y is not in the Image Enhancer 「Recent」 row","1. Open the Photo Editor
+2. Add image Y from its Uploads or Creations panel
+3. Open the Image Enhancer SEO page","Image Y is the first file in 「Recent」",P2,R-013,Use in an editor counts as use.,new,New table (REQ-001)
+TC-015,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has 6 or more images
+2. The 「Recent」 order on the Image Enhancer SEO page was noted","1. Reload the page
+2. Open the same SEO page in a second Chrome profile signed in with the same account","Step 1: the 「Recent」 order is the same as noted
+Step 2: the 「Recent」 order is the same as noted",P2,R-014,One Chrome profile per account (web-account.ts): sign the same account into a spare profile.,new,New table (REQ-001)
+TC-016,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+1. Test account 1 and test account 2 each have images
+2. Account 2 has used none of account 1's files","1. Open the Image Enhancer SEO page signed in as account 1
+2. Switch to account 2
+3. Open the same SEO page","Step 3: 「Recent」 shows only account 2's files, in account 2's own last-used order",P2,R-014,Switch accounts with device-web.ts account (never sign out and in).,new,New table (REQ-001)
+TC-017,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account whose most recently used files are a video and an audio file, with older images","Open the Image Enhancer SEO page","「Recent」 shows only images
+No video or audio file shows",P1,R-015,,new,New table (REQ-001)
+TC-018,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account whose recently used files include an image, a video and an audio file","Open the Agent page and look under its import area","「Recent」 shows the image, the video and the audio file mixed in one row
+They are in last-used order, newest first",P1,"R-016, R-010",Agent accepts several types (spec and S10 10.4).,new,New table (REQ-001)
+TC-019,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Same account as TC-018","Open the AI Video Generator SEO page","「Recent」 shows images and videos mixed in one row
+No audio file shows",P2,"R-016, R-015",AI Video Generator accepts Image and Video (S10 10.4).,new,New table (REQ-001)
+TC-020,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account whose most recently used audio file is a Podcast Studio recording","Open the Vocal Remover SEO page","The recording shows in 「Recent」",P2,R-017,Vocal Remover is an audio-only tool (S10 10.4).,new,New table (REQ-001)
+TC-021,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has images","1. Start generating an image in another image tool
+2. While it is still generating, open the Image Enhancer SEO page in a new tab
+3. Wait until the generation finishes
+4. Reload the Image Enhancer SEO page","Step 2: the creation being generated does not show in 「Recent」
+Step 4: the finished creation is the first file in 「Recent」",P1,"R-018, R-020",Credits may be spent: use a cheap or free image tool.,new,New table (REQ-001)
+TC-022,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has a failed image creation","Open the Image Enhancer SEO page","The failed creation does not show in 「Recent」",P2,R-019,Parked: needs a failed-generation fixture the run cannot force (record Blocked as test-data until one exists).,new,New table (REQ-001)
+TC-058,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has images","1. Start uploading a large image file to the account's Uploads
+2. While it is still uploading, open the Image Enhancer SEO page in a new tab","The file still uploading does not show in 「Recent」",P3,R-018,"Q-10: the spec names only generating and failed creations; S10 leaves uploading files out of the popup. Assumption: left out. Any other outcome is recorded as Fail (question) for PM.",new,New table (REQ-001)
+TC-023,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has 6 or more images
+2. The Image Enhancer SEO page is open in one tab, showing image D in 「Recent」","1. In a second tab, delete image D from the account's Uploads or Creations
+2. Return to the first tab without reloading
+3. Reload the first tab","Step 2: record whether image D is still shown
+Step 3: image D is gone from 「Recent」 and the next most recently used image fills the row",P1,R-021,"Q-2: ""right away"" is not defined for a page already open. Step 2 is recorded for PM, not judged.",new,New table (REQ-001)
+TC-024,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has exactly 2 images (one Upload, one Creation)","Open the Image Enhancer SEO page and look at every thumbnail in 「Recent」","The two files show no tool tag and no label
+Only the sample thumbnails carry the 「Sample」 label",P3,"R-022, R-023",,new,New table (REQ-001)
+TC-035,What Recent contains,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account whose most recent image is a photo with an EXIF orientation other than upright","1. Open the Image Enhancer SEO page
+2. Click that photo in 「Recent」","Step 1: the thumbnail in 「Recent」 is upright
+Step 2: the photo loads into the tool upright",P2,R-045,KP-069: prepare an upright reference first and compare content orientation.,new,New table (REQ-001)
+TC-025,Samples fill open slots,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has exactly 1 image in Uploads and Creations together","Open the Image Enhancer SEO page","「Recent」 shows the 1 file, then 3 samples after it
+Each sample carries the 「Sample」 label",P1,"R-024, R-025, R-026",,new,New table (REQ-001)
+TC-026,Samples fill open slots,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has exactly 2 images","Open the Image Enhancer SEO page","「Recent」 shows the 2 files, then 3 samples after them
+Each sample carries the 「Sample」 label",P2,"R-024, R-025",2 files + 3 samples follows from R-024 and R-025 (5 slots).,new,New table (REQ-001)
+TC-027,Samples fill open slots,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has exactly 3 images","Open the Image Enhancer SEO page","「Recent」 shows the 3 files, then 2 samples after them
+Each sample carries the 「Sample」 label",P1,"R-024, R-027",,new,New table (REQ-001)
+TC-028,Samples fill open slots,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has exactly 4 images","Open the Image Enhancer SEO page","「Recent」 shows the 4 files, then 1 sample after them
+The sample carries the 「Sample」 label
+Record which sample it is",P2,"R-024, R-025","Q-3: which samples fill the slots is not stated. Assumption: the first of today's 「Try with an example」 samples. Record the sample for PM.",new,New table (REQ-001)
+TC-029,Samples fill open slots,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has exactly 5 images","Open the Image Enhancer SEO page","「Recent」 shows the 5 files and no sample",P1,"R-028, R-024",,new,New table (REQ-001)
+TC-030,Clicking a Recent file or sample,"The test site runs a build with this feature (confirmed by QA)
+Same account as TC-001","1. Open the Image Enhancer SEO page
+2. Click the first file in 「Recent」","The clicked image loads into Image Enhancer
+The tool goes to the same next step as after uploading that image from the device
+The loaded image is the one whose thumbnail was clicked",P1,R-029,Compare with uploading the same file from the device in a separate pass.,new,New table (REQ-001)
+TC-031,Clicking a Recent file or sample,"The test site runs a build with this feature (confirmed by QA)
+Same account as TC-001","1. Open the Image Enhancer empty tool page from the Launcher tool card
+2. Click a file in 「Recent」","The clicked image loads into Image Enhancer, with the same next step as an upload",P1,R-029,,new,New table (REQ-001)
+TC-032,Clicking a Recent file or sample,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account whose most recent video breaks one of Video Enhancer's upload limits
+2. Uploading that same video from the device in Video Enhancer shows an error (noted beforehand)","1. Open the Video Enhancer SEO page
+2. Click that video in 「Recent」","The same error as for the device upload shows
+The video is not loaded and nothing stays processing",P2,R-030,Any limit the tool already enforces (for example resolution). The error text is the tool's existing one; compare it with the device upload.,new,New table (REQ-001)
+TC-033,Clicking a Recent file or sample,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has 6 or more images","1. Open the Image Enhancer SEO page
+2. Click the third file in 「Recent」
+3. Open the Image Enhancer SEO page again","Step 3: the clicked file is the first file in 「Recent」",P1,R-031,,new,New table (REQ-001)
+TC-034,Clicking a Recent file or sample,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has exactly 1 image
+2. What clicking a 「Try with an example」 sample does today was noted as a guest","1. Open the Image Enhancer SEO page
+2. Click a 「Sample」 thumbnail in 「Recent」","The sample behaves the same as the same sample in 「Try with an example」 today",P2,R-032,,new,New table (REQ-001)
+TC-036,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account whose plan leaves a watermark on one of its recent image creations","Open the Image Enhancer SEO page","The watermarked creation shows in 「Recent」",P1,R-033,"Fixture: a Free account with a watermarked creation (S07 definition: a watermark the current plan cannot remove).",new,New table (REQ-001)
+TC-037,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+Same account as TC-036","1. Open the Image Enhancer SEO page
+2. Click the watermarked creation in 「Recent」","The 「Upgrade to use this creation」 window opens
+The creation is not loaded into the tool",P1,R-034,"Expected by S07 (not this spec): body 「This creation has a watermark on your current plan. Upgrade to use it without a watermark and unlock all premium features.」 and 「Upgrade now」. Do not upgrade: no purchase.",new,New table (REQ-001)
+TC-038,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+The 「Upgrade to use this creation」 window is open from TC-037","1. Close the window
+2. Reload the SEO page","Step 1: the same SEO page shows, with nothing loaded and 「Recent」 unchanged
+Step 2: the watermarked creation keeps its place in 「Recent」",P2,"R-034, R-031","Q-4 (where closing lands) and Q-5 (whether the click updates last used) are open. Assumptions as written. Any other outcome is a Fail (question) for PM.",new,New table (REQ-001)
+TC-039,Layout and See all,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has 6 or more images","Open the Image Enhancer SEO page","The 「Recent」 title lines up with the first thumbnail
+「See all」 lines up with the last thumbnail",P3,R-035,The Design was not read: judge the alignment of the edges only.,new,New table (REQ-001)
+TC-040,Layout and See all,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has exactly 1 image","Open the Image Enhancer SEO page","The 「Recent」 title lines up with the first thumbnail (the file)
+「See all」 lines up with the last thumbnail (a sample)",P3,R-035,,new,New table (REQ-001)
+TC-041,Layout and See all,"The test site runs a build with this feature (confirmed by QA)
+Same account as TC-001","1. Open the Image Enhancer SEO page
+2. Click 「See all」","The 「Choose from MyEdit」 popup opens
+It has Uploads and Creations",P1,R-036,,new,New table (REQ-001)
+TC-042,Layout and See all,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has images, videos and audio files","1. Open the Image Enhancer SEO page
+2. Click 「See all」","The popup shows only images, on both the Uploads and the Creations side
+No video or audio file shows",P1,R-037,S10: a single-type tool's popup has no media tabs.,new,New table (REQ-001)
+TC-043,Layout and See all,"The test site runs a build with this feature (confirmed by QA)
+Same account as TC-042","1. Open the Agent page
+2. Click 「See all」 under its 「Recent」 row","The popup shows images, videos and audio files",P2,R-037,S10: the Agent popup has Image | Video | Audio tabs.,new,New table (REQ-001)
+TC-044,Layout and See all,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has 6 or more images
+2. Image Z is not in the 「Recent」 row","1. Open the Image Enhancer SEO page
+2. Click 「See all」
+3. Select image Z and use it
+4. Open the Image Enhancer SEO page again","Step 3: image Z loads into Image Enhancer as an upload would
+Step 4: image Z is the first file in 「Recent」",P2,"R-044, R-036",,new,New table (REQ-001)
+TC-045,Layout and See all,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has exactly 2 images (2 files + 3 samples)","1. Open the Image Enhancer SEO page at 1440 px wide
+2. Narrow the Chrome window step by step until only one thumbnail is left","Samples disappear before any file
+After all samples are gone, files disappear
+The row stays on one line at every width
+Record the window width at which each thumbnail drops",P2,R-038,"Q-6: the drop widths are a Design decision not read here. Only the order is judged.",new,New table (REQ-001)
+TC-047,Tools with several import areas,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has images and videos","1. Open the Character Motion Swap SEO page
+2. Add a file to the main import area
+3. Look at the tool's other import area","Step 1: 「Recent」 shows under the main import area
+Step 1: record which media types it holds
+Step 3: the other import area offers only 「Choose from MyEdit」 with no 「Recent」 row",P1,"R-006, R-007, R-015","Q-9: whether Recent holds only the main area's type is open. Assumption: only the main area's type (character photo).",new,New table (REQ-001)
+TC-048,Tools with several import areas,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has images","1. Open the AI Replace SEO page
+2. Add a file to the main import area
+3. Look at every other import area inside the tool","Step 1: 「Recent」 shows under the main import area
+Step 3: every other import area offers only 「Choose from MyEdit」 with no 「Recent」 row",P2,"R-006, R-007",,new,New table (REQ-001)
+TC-049,Tools with several import areas,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has images","1. Open the Image to Video SEO page
+2. Add a start frame through the main import area
+3. Look at the end frame import area","Step 1: 「Recent」 shows under the main import area
+Step 3: the end frame import area offers only 「Choose from MyEdit」 with no 「Recent」 row",P2,"R-006, R-007",,new,New table (REQ-001)
+TC-050,Tool sweep by media type,"The test site runs a build with this feature (confirmed by QA)
+Signed in with a test account that has images, videos and audio files","1. Open the SEO page of each image-only tool listed in Notes
+2. Look under its import area","Every tool shows a 「Recent」 row under its import area
+Each row holds only images",P2,"R-046, R-001, R-015","Image-only tools (S10 10.4): Photo Edit by Chat, Create from Scratch, AI Image Generator, AI Photoshoot, AI Collage, AI Image Fusion, Image to Video, AI Photo Slideshow, AI Cinematic Shorts, Image Enhancer, Image Upscaler, Reflection Removal, Deblur, Denoise, AI Replace, AI Removal, AI Extender, AI Art, AI Face Swap, AI Headshot, AI Hairstyle, AI Try On, Pet Try On, AI Sketch, Cartoonize Effect, Background Removal, AI Shadow, AI People Background, Crop/Rotate/Flip, Resize Image, Convert to JPG, Convert to PNG, AI Music Generator. Q-7: tool scope. Record each tool separately.",new,New table (REQ-001)
+TC-051,Tool sweep by media type,"The test site runs a build with this feature (confirmed by QA)
+Same account as TC-050","1. Open the SEO page of each video-only tool listed in Notes
+2. Look under its import area","Every tool shows a 「Recent」 row under its import area
+Each row holds only videos",P2,"R-046, R-015","Video-only tools (S10 10.4): Video Edit by Chat, Video to Anime, AI Sound for Video, Video Enhancer, Video Restoration, Video Auto Reframe, Video Trimmer, Video Merger. Q-7. Record each tool separately.",new,New table (REQ-001)
+TC-052,Tool sweep by media type,"The test site runs a build with this feature (confirmed by QA)
+Same account as TC-050","1. Open the SEO page of each audio-only tool listed in Notes
+2. Look under its import area","Every tool shows a 「Recent」 row under its import area
+Each row holds only audio files",P2,"R-046, R-015","Audio-only tools (S10 10.4): Speech to Text, Audio Denoise, Speech Enhancement, Voice Cleaner, Wind Remover, Noise Gate, Voice Changer, Vocal Remover, Vocal Isolator, Pitch Changer, Audio Trimmer, BPM Finder, Audio Merger. Q-7. Record each tool separately.",new,New table (REQ-001)
+TC-053,Tool sweep by media type,"The test site runs a build with this feature (confirmed by QA)
+Same account as TC-050","1. Open the SEO page of each Image and Video tool listed in Notes
+2. Look under its import area","Every tool shows a 「Recent」 row under its import area
+Each row holds images and videos mixed, and no audio",P2,"R-046, R-016","Image | Video tools (S10 10.4): AI Video Generator, AI Video Storytelling. Q-7.",new,New table (REQ-001)
+TC-054,Mobile,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has 6 or more images
+2. Chrome window 375 px wide (mobile layout)","Open the Image Enhancer SEO page","「Recent」 sits under the 「Choose a file」 and 「Choose from MyEdit」 buttons
+The row is on one line",P2,R-039,"Q-11: a narrow desktop Chrome window stands in for a phone browser.",new,New table (REQ-001)
+TC-055,Mobile,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has exactly 2 images
+2. Chrome window 375 px wide","Open the Image Enhancer SEO page","The 2 files come first
+Samples are dropped before files when space runs out
+The row is on one line
+Record how many thumbnails show",P2,"R-040, R-041","Q-6: the spec's example is 4 thumbnails at 375 px, but the Design decides. Record the count for Design, do not judge it.",new,New table (REQ-001)
+TC-056,Mobile,"The test site runs a build with this feature (confirmed by QA)
+Same as TC-054","1. Open the Image Enhancer SEO page
+2. Click 「See all」","「Choose from MyEdit」 opens full screen",P2,R-042,,new,New table (REQ-001)
+TC-057,Mobile,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has no files in Uploads and none in Creations
+2. Chrome window 375 px wide","Open the Image Enhancer SEO page","No 「Recent」 row appears
+The page is today's mobile page",P2,R-043,Compare with today's mobile page (a screenshot from the current build before the feature build).,new,New table (REQ-001)

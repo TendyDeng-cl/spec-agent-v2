@@ -1,0 +1,724 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Search field,"The test site runs a build with this feature (confirmed by QA)
+1. Windows PC, Chrome, 1440 × 900
+2. Signed in as account A","1. Open the Launcher Home
+2. Open Start with AI from the sidebar
+3. Open Agent from the sidebar
+4. Open Product from the sidebar
+5. Open Marketing from the sidebar
+6. Open AI Image from the sidebar
+7. Open AI Video from the sidebar
+8. Open Projects from the sidebar
+9. Open Creations from the sidebar
+10. Open Uploads from the sidebar","Steps 1–10: a Search field sits at the top of the sidebar on each of the 10 pages
+Steps 1–10: the Search field is in the sidebar, not in the header",P1,"R-001",,new,New table
+TC-002,Search field,"The test site runs a build with this feature (confirmed by QA)
+1. Windows PC, Chrome
+2. Signed in as account A
+3. Launcher Home open",Look at the Search field at the top of the sidebar,"The Search field shows the shortcut hint 「Ctrl K」",P3,"R-002",,new,New table
+TC-003,Search field,"The test site runs a build with this feature (confirmed by QA)
+1. Mac, Chrome
+2. Signed in as account A
+3. Launcher Home open",Look at the Search field at the top of the sidebar,"The Search field shows the shortcut hint 「⌘K」",P3,"R-002",Needs a Mac with Chrome,new,New table
+TC-004,Search field,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Launcher Home open","1. Click the Photo Editor tool card and open its tool page with any image
+2. Return to the Launcher
+3. Open the project 「QA Type Video」 from Projects (it opens in Video Editor)","Step 1: the Photo Editor tool page has no Search field
+Step 3: the Video Editor has no Search field",P2,"R-003",,new,New table
+TC-005,Search field,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Launcher Home open
+3. The production Launcher (https://business.myedit.online) open in another tab for comparison","1. Open each top menu: Product, Marketing, AI Image, AI Video
+2. Compare each menu with the same menu on the production Launcher","The top menus Product, Marketing, AI Image and AI Video are shown and list the same items as on production
+No search is added to the header or the top menus",P3,"R-004",Production is the build without the feature,new,New table
+TC-006,Search window,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Launcher Home open",Click the Search field in the sidebar,"A search window opens centered over the page (not a dropdown under the field)
+The cursor is in the window's input
+The empty input shows the placeholder 「Search tools and your files」",P1,"R-005, R-007",,new,New table
+TC-007,Search window,"The test site runs a build with this feature (confirmed by QA)
+1. Windows PC, Chrome
+2. Signed in as account A
+3. Launcher Home open, no window open","1. On Home press Ctrl+K and close the window with Esc
+2. Repeat on Start with AI
+3. Repeat on Agent
+4. Repeat on Product
+5. Repeat on Marketing
+6. Repeat on AI Image
+7. Repeat on AI Video
+8. Repeat on Projects
+9. Repeat on Creations
+10. Repeat on Uploads","Steps 1–10: Ctrl+K opens the centered search window on each page
+Steps 1–10: the cursor is in the input each time",P1,"R-006, R-001",,new,New table
+TC-008,Search window,"The test site runs a build with this feature (confirmed by QA)
+1. Mac, Chrome
+2. Signed in as account A
+3. Launcher Home open, no window open","1. Press ⌘K
+2. Press Esc
+3. Open Projects from the sidebar
+4. Press ⌘K","Step 1: the centered search window opens with the cursor in the input
+Step 4: the search window opens on Projects with the cursor in the input",P2,"R-006",Needs a Mac with Chrome,new,New table
+TC-009,Search window,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home, input empty",Press Esc,"The search window closes
+Home is shown as before",P1,"R-008",,new,New table
+TC-010,Search window,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home, input empty",Click on the page outside the window,"The search window closes",P1,"R-009",,new,New table
+TC-011,Search window,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「QA Type Image」
+2. Click the project 「QA Type Image」 in the Projects group
+3. Switch back to the Launcher tab","Step 3: the search window is closed on the Launcher tab",P1,"R-010",,new,New table
+TC-012,Search window,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Look at the empty window
+2. Type 「photo」 and look at the window with results","Steps 1–2: the window shows no Esc hint and no Esc or close button",P3,"R-011",Figma not read: only the absence of an Esc hint or button is checked (Q-1),new,New table
+TC-013,Search window,"The test site runs a build with this feature (confirmed by QA)
+1. Windows PC, Chrome
+2. Signed in as account A
+3. Search window open from Home with 「photo」 typed",Press Ctrl+K,"Record what happens: the window stays open, closes, or the text is selected
+Any outcome is recorded as Fail (question) for PM, not a pass (Q-6)",P3,"R-006",Q-6,new,New table
+TC-014,Search window,"The test site runs a build with this feature (confirmed by QA)
+1. Windows PC, Chrome
+2. Signed in as account A","1. On the Agent page click in the Agent input box and press Ctrl+K
+2. Close any window that opened with Esc
+3. On the Projects page click in the Projects page search and press Ctrl+K","Steps 1 and 3: record whether the global search window opens or the key goes to the focused box
+Any outcome is recorded as Fail (question) for PM, not a pass (Q-6)",P3,"R-006",Q-6,new,New table
+TC-015,Text after closing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「background」
+2. Press Esc
+3. Click the Search field","Step 3: the input shows 「background」
+Step 3: the same results as in step 1 are shown",P2,"R-012",,new,New table
+TC-016,Text after closing,"The test site runs a build with this feature (confirmed by QA)
+1. Windows PC, Chrome
+2. Signed in as account A
+3. Search window open from Home","1. Type 「flat lay」
+2. Click on the page outside the window
+3. Press Ctrl+K","Step 2: the window closes
+Step 3: the input shows 「flat lay」
+Step 3: the same results as in step 1 are shown",P2,"R-012, R-009",,new,New table
+TC-017,Text after closing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「qa type image」
+2. Click the project 「QA Type Image」
+3. Switch back to the Launcher tab
+4. Click the Search field","Step 4: the input is empty
+Step 4: Recent searches lists 「qa type image」",P2,"R-013, R-020",,new,New table
+TC-018,Text after closing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「ironing」
+2. Press Esc
+3. Open Projects from the sidebar
+4. Click the Search field","Step 4: the input is empty",P2,"R-014",,new,New table
+TC-019,Text after closing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「ironing」
+2. Reload the page with the window open
+3. Click the Search field","Step 3: the input is empty",P2,"R-015",,new,New table
+TC-020,Text after closing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Projects page open
+3. 「QA Search」 typed in the Projects page search, the list filtered to it","1. Click the Search field in the sidebar
+2. Type 「QA Type Video」
+3. Press Esc
+4. Open Home from the sidebar
+5. Open Projects from the sidebar","Step 2: the window lists the project 「QA Type Video」 although the page is filtered to 「QA Search」
+Step 3: the Projects page list is still filtered to 「QA Search」 and its page search still shows 「QA Search」
+Step 5: the Projects page search still shows 「QA Search」",P2,"R-016, R-097",,new,New table
+TC-021,Text after closing,"The test site runs a build with this feature (confirmed by QA)
+1. Windows PC, Chrome
+2. Signed in as account A
+3. Projects page in select mode with no project selected
+4. Search window open with 「qa search」 typed and the cursor in the input",Press Ctrl+A,"Only the text 「qa search」 in the input is selected
+No project on the Projects page becomes selected",P2,"R-017",,new,New table
+TC-022,Text after closing,"The test site runs a build with this feature (confirmed by QA)
+1. Mac, Chrome
+2. Signed in as account A
+3. Projects page in select mode with no project selected
+4. Search window open with 「qa search」 typed and the cursor in the input",Press ⌘+A,"Only the text 「qa search」 in the input is selected
+No project on the Projects page becomes selected",P3,"R-017",Needs a Mac with Chrome,new,New table
+TC-023,Recent searches,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account B (no search selected yet)
+2. Launcher Home open",Click the Search field,"No Recent searches section is shown",P2,"R-022",Run before any row selects a result as account B,new,New table
+TC-024,Recent searches,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account B (no search selected yet)
+2. Launcher Home open","1. Click the Search field
+2. Type 「ironing」
+3. Press Esc
+4. Click the Search field
+5. Clear the input","Step 5: still no Recent searches section is shown (typing without selecting a result saves nothing)",P2,"R-020, R-022",,new,New table
+TC-025,Recent searches,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Launcher Home open","1. Search 「ironing」 and select the result Ironing
+2. Return to the Launcher Home
+3. Search 「flat lay」 and select the result Flat Lay
+4. Return to the Launcher Home
+5. Search 「photo editor」 and select the result Photo Editor
+6. Return to the Launcher Home
+7. Search 「qa search」 and select the project 「QA Search 4」
+8. Switch back to the Launcher tab and click the Search field","Step 8: Recent searches lists 3 searches, newest first: 「qa search」, 「photo editor」, 「flat lay」
+Step 8: 「ironing」 is no longer listed",P2,"R-018, R-020",,new,New table
+TC-026,Recent searches,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. TC-025 done (Recent searches lists 「qa search」, 「photo editor」, 「flat lay」)
+3. Search window open, input empty",Click 「flat lay」 in Recent searches,"The input shows 「flat lay」
+The results for 「flat lay」 are shown, with Flat Lay in the Tools group",P2,"R-021",,new,New table
+TC-027,Recent searches,"The test site runs a build with this feature (confirmed by QA)
+1. TC-025 done as account A
+2. Account B has selected no search","1. Sign out and sign in as account B
+2. Click the Search field
+3. Sign out and sign in as account A
+4. Click the Search field","Step 2: no Recent searches section is shown (account A's searches are not shown)
+Step 4: Recent searches lists 「qa search」, 「photo editor」, 「flat lay」 again",P2,"R-019",,new,New table
+TC-028,Recent searches,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recent searches lists 「qa search」, 「photo editor」, 「flat lay」","1. Search 「flat lay」 and select the result Flat Lay
+2. Return to the Launcher Home and click the Search field","Step 2: 「flat lay」 is listed first
+Step 2: record whether 「flat lay」 appears once or twice and which searches remain
+A duplicate entry is recorded as Fail (question) for PM (Q-12)",P3,"R-018",Q-12,new,New table
+TC-029,Recommended for you,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Account A's pinned tools and the Home Popular Tools list noted from Home",Click the Search field,"Recommended for you shows 3 tools
+The 3 tools are different (Q-4)
+Each one is a pinned tool or a Home Popular Tools tool
+Each one shows its category, one of 「Product」, 「Marketing」, 「AI Image」, 「AI Video」",P2,"R-023, R-025",Q-4,new,New table
+TC-030,Recommended for you,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Account A's pinned tools and the Home Popular Tools list noted from Home","1. Open the search window and note the 3 Recommended for you tools
+2. Close it with Esc
+3. Repeat steps 1–2 five more times","Every tool shown comes from the pinned tools or the Home Popular Tools list
+The set of 3 tools is not the same in all 6 openings",P2,"R-024, R-023",A pick at random: draw several times (analysis pass 4),new,New table
+TC-031,Recommended for you,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account B (no pinned tools)
+2. The Home Popular Tools list noted from Home","1. Open the search window and note the 3 Recommended for you tools
+2. Close it with Esc
+3. Repeat steps 1–2 four more times","Every tool shown is in the Home Popular Tools list
+Each opening shows 3 tools (Q-4)",P3,"R-023",Q-4,new,New table
+TC-032,Recommended for you,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recent searches is not empty
+3. Search window open, input empty","1. Note the sections shown
+2. Type 「photo」","Step 1: Recent searches and Recommended for you are shown
+Step 2: record whether Recent searches and Recommended for you stay shown next to the results (Q-5)",P3,"R-022, R-023",Q-5,new,New table
+TC-033,Matching,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「b」
+2. Type 「a」
+3. Type 「c」
+4. Type 「k」","Steps 1–4: the results change after each letter without pressing Enter
+Steps 1–4: the results appear with no wait longer than 5 s (no animation) or 10 s (with an animation)",P1,"R-026, R-101",Wait thresholds: coverage rule 2,new,New table
+TC-034,Matching,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「BACKGROUND REMOVAL」 and note the results
+2. Clear the input and type 「background removal」","Step 1: Background Removal is the first result in the Tools group
+Step 2: the results are the same as in step 1",P2,"R-027, R-038",,new,New table
+TC-035,Matching,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home
+4. The AI Image menu order of Background Removal and AI Removal noted from the menu",Type 「remov」,"The Tools group lists Background Removal and AI Removal first, in their AI Image menu order (both names contain the text)
+The third tool is Ironing (keyword 「remove wrinkles」, Product before AI Image)",P2,"R-028, R-038",,new,New table
+TC-036,Matching,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「remove bg」
+2. Clear the input and type 「white background」","Step 1: Background Removal is listed in the Tools group
+Step 2: AI Product Background is listed in the Tools group",P1,"R-029, R-050",,new,New table
+TC-037,Matching,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home",Type 「type ima」,"The Projects group lists the project 「QA Type Image」",P1,"R-030, R-028",,new,New table
+TC-038,Matching,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. One finished creation's name noted from the Creations page
+3. Search window open from Home","1. Type part of the noted creation's name
+2. Clear the input and type 「upload 3」","Step 1: the Creations group lists that creation
+Step 2: the Uploads group lists 「QA Upload 3」",P2,"R-030",,new,New table
+TC-039,Matching,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home",Type 「QA Advisor Product」,"The Projects group lists account A's AI Marketing Advisor project for that product, with the detail line 「Advisor」",P2,"R-030, R-041",Q-15,new,New table
+TC-040,Matching,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home",Type 「put my product on a beach」,"AI Product Background is not listed
+The window shows 「No results found.」",P2,"R-031, R-047",Meaning-based search is not in this version,new,New table
+TC-041,Result groups,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. At least one finished creation name contains the letter a (checked on the Creations page)
+3. Search window open from Home",Type 「a」,"The groups appear in this order: Tools, Agent, Projects, Creations, Uploads
+The Agent group sits right after Tools
+No group shows more than 3 results",P1,"R-034, R-035, R-039",,new,New table
+TC-042,Result groups,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home",Type 「qa search」,"The Projects group shows 3 results, newest first: 「QA Search 4」, 「QA Search 3」, 「QA Search 2」
+「QA Search 1」 is not shown",P2,"R-035",Q-14,new,New table
+TC-043,Result groups,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home",Type 「qa upload」,"The Uploads group shows 3 results, newest first: 「QA Upload 4」, 「QA Upload 3」, 「QA Upload 2」",P2,"R-035",Q-14,new,New table
+TC-044,Result groups,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. The 4 creations sharing one text noted with the order they were made
+3. Search window open from Home",Type the shared text,"The Creations group shows 3 results: the 3 newest of the 4, newest first",P2,"R-035",Q-14,new,New table
+TC-045,Result groups,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home",Type 「QA Type Video」,"Only the Projects group is shown, listing 「QA Type Video」
+The Tools, Agent, Creations and Uploads groups are hidden",P2,"R-036",,new,New table
+TC-046,Result groups,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home",Type 「a」 and look over the whole window,"No 「See all results」 link or button is shown",P3,"R-037",,new,New table
+TC-047,Result groups,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home",Type 「agent」,"The Agent group lists one result, the Business Agent
+No Agent skills are listed
+Record the Agent result's detail line (Q-10)",P2,"R-039, R-052",Q-10,new,New table
+TC-048,Result groups,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「ai design studio」
+2. Clear the input and type 「photo editor」
+3. Clear the input and type 「a」","Step 1: AI Design Studio shows a thumbnail, its name and one detail line 「Marketing」
+Step 2: Photo Editor shows a thumbnail, its name and one detail line 「AI Image」
+Step 3: every tool's detail line is one of 「Product」, 「Marketing」, 「AI Image」, 「AI Video」, never 「Design Studio」",P2,"R-040, R-025",,new,New table
+TC-049,Result groups,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「QA Type Image」
+2. Clear the input and type 「QA Type Video」
+3. Clear the input and type 「QA Type Marketing Video」
+4. Clear the input and type 「QA Advisor Product」","Step 1: the project's detail line is 「Image」
+Step 2: the project's detail line is 「Video」
+Step 3: the project's detail line is 「Marketing Video」
+Step 4: the Advisor project's detail line is 「Advisor」
+Steps 1–4: each project shows a thumbnail and no last-edited time",P2,"R-041, R-040",,new,New table
+TC-050,Result groups,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. The name of a finished Background Removal creation noted from the Creations page
+3. Search window open from Home",Type the noted creation's name,"The creation shows a thumbnail, its name and the detail line 「Made with Background Removal」
+No date is shown",P2,"R-042, R-040",,new,New table
+TC-051,Result groups,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「QA Upload 1」
+2. Clear the input and type 「QA Upload Video」
+3. Clear the input and type 「QA Upload Audio」","Step 1: the upload's detail line names an image upload (spec: 「Image / Video / Audio upload」)
+Step 2: the upload's detail line names a video upload
+Step 3: the upload's detail line names an audio upload
+Steps 1–3: record the exact detail text and that no date is shown (Q-2)",P2,"R-043, R-040",Q-2,new,New table
+TC-054,Tools order,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. The AI Image menu order of Batch Editor and AI Extender noted from the menu
+4. Search window open from Home",Type 「background」,"The Tools group lists, in order: Background Removal (name starts with the text), AI Product Background (name contains the text), then whichever of Batch Editor and AI Extender comes first in the AI Image menu (keyword match only)",P2,"R-038",Starts-with beats the Product-before-AI Image menu order,new,New table
+TC-055,Tools order,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home",Type 「ai marketing post」,"The Tools group lists AI Marketing Post first (exact name match) and AI Design Studio after it (keyword match only)",P2,"R-038, R-051",,new,New table
+TC-056,Tools order,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home",Type 「change background」,"The Tools group lists AI Product Background first and Background Removal second (both keyword only, Product before AI Image)",P2,"R-038, R-051",,new,New table
+TC-057,Tools order,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home",Type 「shadow」,"The Tools group lists Product Shadow first (name contains the text) and Batch Editor after it (keyword 「batch add shadow」)",P2,"R-038, R-083",,new,New table
+TC-058,Recent results and finished items,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. The 2 latest finished Background Removal creations noted from the Creations page
+3. Search window open from Home",Type 「background removal」,"Background Removal is the first tool
+「Recent results from Background Removal」 is shown with 2 creations, the 2 latest made with Background Removal
+Record where the block sits in the window (Q-9)",P2,"R-044",Q-9,new,New table
+TC-059,Recent results and finished items,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A (no creation made with Ironing)
+2. Search window open from Home",Type 「ironing」,"Ironing is listed in the Tools group
+No 「Recent results from」 block is shown",P2,"R-044",,new,New table
+TC-060,Recent results and finished items,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home",Type 「background」,"「Recent results from Background Removal」 is shown (Background Removal is the first tool)
+No 「Recent results from AI Product Background」 block is shown",P2,"R-044, R-038",,new,New table
+TC-061,Recent results and finished items,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. A Background Removal creation still generating, its name noted (start one just before the row)","1. Open the search window and type the generating creation's name
+2. Clear the input and type 「background removal」","Step 1: the generating creation is not listed in the Creations group
+Step 2: the generating creation is not one of the creations in 「Recent results from Background Removal」",P2,"R-045",Costs credits. The failed-creation half needs a failed creation fixture: run it when one exists,new,New table
+TC-062,Recent results and finished items,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. An AI Marketing Video task still generating, its name noted (start one just before the row)","1. Open the search window and type the task's name
+2. Press Esc
+3. Open Projects and type the task's name in the Projects page search","Step 1: the task is not listed in the Projects group
+Step 3: the Projects page search lists the task",P2,"R-046",Costs credits,new,New table
+TC-064,No results,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「zzqv0000」
+2. Press Esc","Step 1: the window shows 「No results found.」 with the hint 「Please try a different search.」
+Step 1: the message does not repeat 「zzqv0000」
+Step 1: Recommended for you is shown below the message
+Step 2: the window closes",P2,"R-047, R-008",,new,New table
+TC-065,Keyboard,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「qa search」
+2. Press ↓
+3. Press ↑
+4. Press ↓
+5. Press Enter","Step 1: the first result 「QA Search 4」 is highlighted
+Step 2: the highlight moves to 「QA Search 3」
+Step 3: the highlight moves back to 「QA Search 4」
+Step 5: 「QA Search 3」 opens in Photo Editor in a new tab and the window closes",P1,"R-048, R-089",,new,New table
+TC-066,Keyboard,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home",Type 「photo」 and look at the window's footer,"The footer shows 「↑↓ to navigate  ↵ to open」",P3,"R-049",,new,New table
+TC-067,Keyboard,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「a」
+2. Press ↑
+3. Press ↓ until the last result and press ↓ once more","Step 2: record whether the highlight stays on the first result or wraps to the last
+Step 3: record whether the highlight moves across groups and what the extra ↓ does (Q-13)",P3,"R-048",Q-13,new,New table
+TC-068,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「product shots」
+2. Clear the input and type 「shot list」
+3. Clear the input and type 「product photo set」","Steps 1–3: AI Shot List is listed in the Tools group with the detail line 「Product」",P2,"R-053",Keywords from the spec table (Q-11),new,New table
+TC-069,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「retouch product」
+2. Clear the input and type 「enhance product photo」","Steps 1–2: Product Beautifier is listed in the Tools group with the detail line 「Product」",P3,"R-054",,new,New table
+TC-070,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「fix product」
+2. Clear the input and type 「repair product photo」","Steps 1–2: Product Fixer is listed in the Tools group with the detail line 「Product」",P3,"R-055",,new,New table
+TC-071,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「white background」
+2. Clear the input and type 「change background」
+3. Clear the input and type 「product background」
+4. Clear the input and type 「replace background」","Steps 1–4: AI Product Background is listed in the Tools group with the detail line 「Product」",P2,"R-056",,new,New table
+TC-072,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「social post」
+2. Clear the input and type 「product post」","Steps 1–2: AI Product Post is listed in the Tools group with the detail line 「Product」",P3,"R-057",,new,New table
+TC-073,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「animate product」
+2. Clear the input and type 「product animation」","Steps 1–2: Product Video is listed in the Tools group with the detail line 「Product」",P3,"R-058",,new,New table
+TC-074,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「ai model」
+2. Clear the input and type 「model photo」
+3. Clear the input and type 「on model」
+4. Clear the input and type 「fashion model」","Steps 1–4: AI Virtual Model is listed in the Tools group with the detail line 「Product」",P3,"R-059",,new,New table
+TC-075,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「virtual try on」
+2. Clear the input and type 「outfit」
+3. Clear the input and type 「clothes」","Steps 1–3: AI Try On is listed in the Tools group with the detail line 「Product」",P3,"R-060",,new,New table
+TC-076,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「invisible mannequin」
+2. Clear the input and type 「hollow man」
+3. Clear the input and type 「apparel photo」","Steps 1–3: Ghost Mannequin is listed in the Tools group with the detail line 「Product」",P3,"R-061",,new,New table
+TC-077,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「flatlay」
+2. Clear the input and type 「top view」
+3. Clear the input and type 「overhead」","Steps 1–3: Flat Lay is listed in the Tools group with the detail line 「Product」",P3,"R-062",,new,New table
+TC-078,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「wrinkle」
+2. Clear the input and type 「remove wrinkles」","Steps 1–2: Ironing is listed in the Tools group with the detail line 「Product」",P3,"R-063",,new,New table
+TC-079,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「design」
+2. Clear the input and type 「poster」
+3. Clear the input and type 「banner」
+4. Clear the input and type 「flyer」
+5. Clear the input and type 「ai marketing post」
+6. Clear the input and type 「web banner」
+7. Clear the input and type 「profile pic」
+8. Clear the input and type 「event invitation」
+9. Clear the input and type 「invitation」","Steps 1–9: AI Design Studio is listed in the Tools group with the detail line 「Marketing」",P3,"R-064",,new,New table
+TC-080,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. The Marketing menu order of AI Marketing Post and AI Marketing Video noted from the menu
+4. Search window open from Home","1. Type 「social media post」
+2. Clear the input and type 「instagram post」
+3. Clear the input and type 「ad」","Steps 1–2: AI Marketing Post is listed in the Tools group with the detail line 「Marketing」
+Step 3: the Tools group lists Product Shadow and AI Marketing Advisor (names contain 「ad」), then whichever of AI Marketing Post and AI Marketing Video comes first in the Marketing menu (keyword match)",P3,"R-065, R-051",With up to 3 tools shown AI Marketing Post appears for 「ad」 only if it comes before AI Marketing Video in the Marketing menu,new,New table
+TC-081,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「promo video」
+2. Clear the input and type 「ad video」
+3. Clear the input and type 「showcase video」
+4. Clear the input and type 「promotion video」","Steps 1–4: AI Marketing Video is listed in the Tools group with the detail line 「Marketing」",P3,"R-066",,new,New table
+TC-082,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「marketing strategy」
+2. Clear the input and type 「marketing ideas」","Steps 1–2: AI Marketing Advisor is listed in the Tools group with the detail line 「Marketing」",P3,"R-067",,new,New table
+TC-083,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「blank canvas」
+2. Clear the input and type 「design」","Steps 1–2: Marketplace Design is listed in the Tools group with the detail line 「Marketing」",P3,"R-068",,new,New table
+TC-084,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「edit photo」
+2. Clear the input and type 「image editor」","Steps 1–2: Photo Editor is listed in the Tools group with the detail line 「AI Image」",P3,"R-069",,new,New table
+TC-085,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「bulk edit」
+2. Clear the input and type 「batch resize」
+3. Clear the input and type 「multiple photos」
+4. Clear the input and type 「batch enhance」
+5. Clear the input and type 「batch upscale」
+6. Clear the input and type 「batch add text」
+7. Clear the input and type 「batch add shadow」
+8. Clear the input and type 「batch remove background」
+9. Clear the input and type 「batch replace background」","Steps 1–9: Batch Editor is listed in the Tools group with the detail line 「AI Image」",P3,"R-070",,new,New table
+TC-086,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「text to image」
+2. Clear the input and type 「generate image」
+3. Clear the input and type 「create image」","Steps 1–3: AI Image Generator is listed in the Tools group with the detail line 「AI Image」",P3,"R-071",,new,New table
+TC-087,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「replace object」
+2. Clear the input and type 「swap object」","Steps 1–2: AI Replace is listed in the Tools group with the detail line 「AI Image」",P3,"R-072",,new,New table
+TC-088,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「expand image」
+2. Clear the input and type 「extend background」
+3. Clear the input and type 「outpaint」
+4. Clear the input and type 「uncrop」","Steps 1–4: AI Extender is listed in the Tools group with the detail line 「AI Image」",P3,"R-073",,new,New table
+TC-089,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「remove object」
+2. Clear the input and type 「erase」
+3. Clear the input and type 「eraser」
+4. Clear the input and type 「remove person」","Steps 1–4: AI Removal is listed in the Tools group with the detail line 「AI Image」",P3,"R-074",,new,New table
+TC-090,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「sharpen」
+2. Clear the input and type 「improve quality」
+3. Clear the input and type 「enhance photo」
+4. Clear the input and type 「low quality」","Steps 1–4: Image Enhancer is listed in the Tools group with the detail line 「AI Image」",P3,"R-075",,new,New table
+TC-091,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「upscale」
+2. Clear the input and type 「increase resolution」
+3. Clear the input and type 「enlarge image」
+4. Clear the input and type 「4k」","Steps 1–4: Image Upscaler is listed in the Tools group with the detail line 「AI Image」",P3,"R-076",,new,New table
+TC-092,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「remove bg」
+2. Clear the input and type 「remove background」
+3. Clear the input and type 「cutout」
+4. Clear the input and type 「transparent background」
+5. Clear the input and type 「change background」","Steps 1–5: Background Removal is listed in the Tools group with the detail line 「AI Image」",P2,"R-077",,new,New table
+TC-093,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home",Type 「edit video」,"Video Editor is listed in the Tools group with the detail line 「AI Video」",P3,"R-078",,new,New table
+TC-094,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「text to video」
+2. Clear the input and type 「generate video」","Steps 1–2: AI Video Generator is listed in the Tools group with the detail line 「AI Video」",P3,"R-079",,new,New table
+TC-095,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「animate photo」
+2. Clear the input and type 「photo to video」","Steps 1–2: Image to Video is listed in the Tools group with the detail line 「AI Video」",P3,"R-080",,new,New table
+TC-096,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home",Type 「edit video with prompt」,"Video Edit by Chat is listed in the Tools group with the detail line 「AI Video」",P3,"R-081",,new,New table
+TC-097,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「vertical video」
+2. Clear the input and type 「aspect ratio」
+3. Clear the input and type 「resize video」","Steps 1–3: Video Auto Reframe is listed in the Tools group with the detail line 「AI Video」",P3,"R-082",,new,New table
+TC-098,English keywords,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. English UI
+3. Search window open from Home","1. Type 「bg」
+2. Clear the input and type 「REMOVE BG」","Step 1: Background Removal is listed in the Tools group (part of the keyword 「remove bg」)
+Step 2: Background Removal is listed in the Tools group (case-insensitive)",P2,"R-050, R-027",,new,New table
+TC-100,Languages,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. The site's languages noted from its language menu
+3. For each language: the Launcher name of Background Removal noted from the AI Image menu in that language","For each language other than English:
+1. Switch the site to that language
+2. Open the search window and type that language's name of Background Removal
+3. Clear the input and type 「remove bg」
+4. Clear the input and type 「Background Removal」","Step 2: Background Removal is listed in the Tools group
+Step 3: Background Removal is not listed through the keyword (keywords exist only in the English UI), unless its name in that language contains the text
+Step 4: record whether the English name matches (Q-3)",P2,"R-033",Q-3. One run per language the site offers,new,New table
+TC-101,Selecting a result,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. A tool whose Launcher card opens the file-select popup, found by clicking the cards on the Launcher (its name noted)
+3. Search window open from Home","1. Type the noted tool's name
+2. Click the tool in the Tools group","The window closes
+The same file-select popup opens on the Launcher as when its tool card is clicked",P1,"R-085, R-010",Q-16,new,New table
+TC-102,Selecting a result,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. A tool whose Launcher card opens its own Launcher page, found by clicking the cards on the Launcher (its name noted)
+3. Search window open from Home","1. Type the noted tool's name
+2. Click the tool in the Tools group","The tool's own Launcher page opens, the same as when its tool card is clicked",P2,"R-086",Q-16,new,New table
+TC-103,Selecting a result,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「batch editor」
+2. Click Batch Editor in the Tools group","Batch Editor opens in a new tab
+The Launcher tab stays open",P2,"R-087",,new,New table
+TC-104,Selecting a result,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「agent」
+2. Click the Business Agent in the Agent group","The Business Agent page opens in the same tab",P2,"R-088",,new,New table
+TC-105,Selecting a result,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「QA Type Image」
+2. Click the project","The project opens in Photo Editor in a new tab
+The Launcher tab still shows Home as it was",P1,"R-089",,new,New table
+TC-106,Selecting a result,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Projects","1. Type 「QA Type Video」
+2. Click the project","The project opens in Video Editor in a new tab
+The Launcher tab still shows Projects as it was",P2,"R-090",,new,New table
+TC-107,Selecting a result,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「QA Advisor Product」
+2. Click the Advisor project","AI Marketing Advisor results for 「QA Advisor Product」 open in a new tab
+The Launcher tab still shows Home as it was",P2,"R-091",,new,New table
+TC-108,Selecting a result,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「QA Type Marketing Video」
+2. Click the project","The project opens in its editor in a new tab
+The Launcher tab still shows Home as it was",P2,"R-092",,new,New table
+TC-109,Selecting a result,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. On the Creations page: a tag filter set, text typed in the page search, and a media tab selected that is not the target creation's
+3. A finished creation's name and media tab noted (the target)
+4. Launcher Home open","1. Open the search window and type the target creation's name
+2. Click the creation in the Creations group","The Creations page opens in the same tab
+The target creation's media tab is selected
+The tag filter is cleared and the page search is empty
+The page is scrolled to the creation and its preview is open",P1,"R-093",,new,New table
+TC-110,Selecting a result,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. On the Uploads page: text typed in the page search and a media tab selected that is not audio
+3. Launcher Home open","1. Open the search window and type 「QA Upload Audio」
+2. Click the upload in the Uploads group","The Uploads page opens in the same tab
+The audio file's media tab is selected
+The page search is empty
+The page is scrolled to 「QA Upload Audio」 and its preview is open",P1,"R-094",,new,New table
+TC-112,Edge cases,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Account B holds the project 「QA Other Account Only」
+3. Search window open from Home",Type 「QA Other Account Only」,"No project is listed
+The window shows 「No results found.」",P1,"R-095",,new,New table
+TC-113,Edge cases,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Search window open from Home","1. Type 「QA Long Name」
+2. Hover over the project's name","Step 1: the name is cut with an ellipsis
+Step 2: the full name is shown",P3,"R-096",,new,New table
+TC-114,Edge cases,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Creations page open with text typed in its page search, the list filtered","1. Open the search window and type 「QA Type Image」
+2. Press Esc","Step 1: the Projects group lists 「QA Type Image」 (global search covers everything)
+Step 2: the Creations page list is still filtered by its own page search text",P2,"R-097",,new,New table
+TC-115,Edge cases,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Uploads page open with 「QA Upload 1」 typed in its page search, the list filtered","1. Open the search window and type 「QA Type Image」
+2. Press Esc","Step 1: the Projects group lists 「QA Type Image」
+Step 2: the Uploads page list is still filtered to 「QA Upload 1」",P3,"R-097",,new,New table
+TC-116,Agent leave dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Agent page with a conversation that has at least one sent message","1. Open the search window and type 「QA Upload 1」
+2. Clear the input and type part of a finished creation's name
+3. Click the creation in the Creations group
+4. Click 「Cancel」","Step 3: the dialog 「Do you want to leave the room?」 appears with 「Cancel」 and 「Leave」
+Step 4: the user stays on the Agent page and the conversation is still shown",P2,"R-098",Sending an Agent message costs credits,new,New table
+TC-117,Agent leave dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Agent page with a conversation that has at least one sent message","1. Open the search window and type part of a finished creation's name
+2. Click the creation in the Creations group
+3. Click 「Leave」","Step 2: the dialog 「Do you want to leave the room?」 appears
+Step 3: the Creations page opens on the creation's media tab with its preview open",P2,"R-098, R-093",Sending an Agent message costs credits,new,New table
+TC-118,Agent leave dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Agent page with no sent message and 「test」 typed in the Agent input box, not sent","1. Open the search window and type 「QA Upload 2」
+2. Click the upload in the Uploads group
+3. Click 「Leave」","Step 2: the dialog 「Do you want to leave the room?」 appears with 「Cancel」 and 「Leave」
+Step 3: the Uploads page opens with the preview of 「QA Upload 2」 open",P2,"R-098, R-094",,new,New table
+TC-119,Agent leave dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Agent page with no sent message and 「test」 typed in the Agent input box, not sent","1. Open the search window and type 「QA Upload 2」
+2. Click the upload in the Uploads group
+3. Click 「Cancel」","Step 2: the dialog 「Do you want to leave the room?」 appears
+Step 3: the user stays on the Agent page",P3,"R-098",The spec does not say whether the unsent text is kept: record it,new,New table
+TC-120,Agent leave dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Agent page with no sent message and an empty input box","1. Open the search window and type 「QA Upload 2」
+2. Click the upload in the Uploads group","No leave dialog appears (Q-7)
+The Uploads page opens with the preview of 「QA Upload 2」 open",P3,"R-098",Q-7,new,New table
+TC-121,Agent leave dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Agent page with a conversation that has at least one sent message","1. Open the search window and type 「flat lay」
+2. Click Flat Lay in the Tools group","Record whether the leave dialog appears before the tool opens and what opens
+Any outcome is recorded as Fail (question) for PM, not a pass (Q-8)",P3,"R-085",Q-8. Sending an Agent message costs credits,new,New table
+TC-122,Guests,"The test site runs a build with this feature (confirmed by QA)
+1. Launcher Guest Access (MB-470) is live on the test site
+2. Windows PC, Chrome
+3. Signed out, Launcher Home open","1. Click the Search field
+2. Press Esc
+3. Press Ctrl+K","Step 1: the search window opens with the cursor in the input
+Step 3: the search window opens with the cursor in the input",P2,"R-099",Waits for Launcher Guest Access (MB-470),new,New table
+TC-123,Guests,"The test site runs a build with this feature (confirmed by QA)
+1. Launcher Guest Access (MB-470) is live on the test site
+2. Signed out, search window open from Home","1. Look at the empty window
+2. Type 「a」","Step 1: no Recent searches section is shown
+Step 1: Recommended for you is shown
+Step 2: only the Tools and Agent groups are shown
+Step 2: no Projects, Creations or Uploads group is shown",P2,"R-099",Waits for Launcher Guest Access (MB-470),new,New table
+TC-124,Guests,"The test site runs a build with this feature (confirmed by QA)
+1. Launcher Guest Access (MB-470) is live on the test site
+2. Signed out
+3. The Home Popular Tools list noted from Home","1. Open the search window and note the Recommended for you tools
+2. Close it with Esc
+3. Repeat steps 1–2 four more times","Every Recommended for you tool is in the Home Popular Tools list",P3,"R-099",Waits for Launcher Guest Access (MB-470),new,New table
+TC-125,Guests,"The test site runs a build with this feature (confirmed by QA)
+1. Launcher Guest Access (MB-470) is live on the test site
+2. Signed out
+3. What clicking the Flat Lay tool card does for a guest noted from the Launcher","1. Open the search window and type 「flat lay」
+2. Click Flat Lay in the Tools group","The same happens as when a guest clicks the Flat Lay tool card (the Launcher Guest Access rules)",P3,"R-099",Waits for Launcher Guest Access (MB-470),new,New table
+TC-126,Small screen,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Launcher Home open","1. Set the Chrome viewport to 1199 px wide
+2. Set the Chrome viewport to 1200 px wide","Step 1: today's small-screen mask is shown over the Launcher
+Step 2: the Launcher is shown with the Search field at the top of the sidebar",P2,"R-100",Viewport width set with Chrome DevTools,new,New table
+TC-127,Small screen,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Launcher Home open","1. Turn on Chrome DevTools device mode with a phone preset
+2. Change the preset to a tablet","Steps 1–2: today's small-screen mask is shown",P3,"R-100",Device emulation in Chrome; real phones and tablets are not part of this web table,new,New table

@@ -1,0 +1,350 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Typing and edge wrap,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas","1. Add a new horizontal text element and place its centre at the canvas centre
+2. Type a short word (about 5 characters) one character at a time
+3. Click outside the text box","Step 2: the box widens with each character
+Step 2: the text stays on one line
+Step 3: the box keeps the width of the typed text",P1,R-001,"Measure positions and widths in canvas pixels (screenshot with the canvas zoom noted).",new,
+TC-002,Typing and edge wrap,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A short horizontal text box (one line) at the canvas centre","1. Double-click the text to edit it and put the cursor at the end
+2. Press Enter
+3. Type a short word","A new line starts after Enter
+The typed word appears on the second line
+No other line break appears",P2,R-002,,new,
+TC-003,Typing and edge wrap,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A short centre-aligned horizontal text box (one line), its centre at x = 817","1. Edit the text and keep typing characters one at a time until the text needs a second line
+2. Take a screenshot","The box grows on both sides from its centre until its right side touches the canvas right edge (x = 1080)
+The box stops growing at about 526 wide (2 × (1080 − 817))
+The extra characters wrap to a second line
+The whole text stays inside the canvas",P1,"R-003, R-005, R-008","Spec example (最大寬度). Measure positions and widths in canvas pixels (screenshot with the canvas zoom noted).",new,
+TC-004,Typing and edge wrap,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-003 text box, wrapped onto two lines at about 526 wide","Keep typing until the text fills a fourth line","The box width stays at about 526
+A new line is added each time a line is full
+The right side stays on the canvas right edge and the text stays inside the canvas",P1,R-006,"Measure positions and widths in canvas pixels (screenshot with the canvas zoom noted).",new,
+TC-005,Typing and edge wrap,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A short horizontal text box (one line), its centre at x = 817, y = 540","1. Note the box's top and bottom
+2. Type until the text wraps onto a second line
+3. Note the box's top and bottom again","Step 3: the box has grown at the top and at the bottom by the same amount
+Step 3: the box's vertical centre is still y = 540",P2,R-007,"Differs from Canva on purpose (PM 2026-12-01). Measure positions in canvas pixels (screenshot with the canvas zoom noted).",new,
+TC-006,Typing and edge wrap,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-004 text box, wrapped at the right edge onto several lines","Delete characters with Backspace until the text fits on one line","The box goes back to one line
+The box narrows with each further deleted character (it is still Auto width, not Fixed width)",P1,"R-004, R-015",,new,
+TC-007,Typing and edge wrap,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-006 text box, back on one line","1. Click outside the box
+2. Drag the box so its centre is at x = 300
+3. Edit the text and type until it wraps","The box grows on both sides until its left side touches the canvas left edge (x = 0)
+The box stops at about 600 wide (2 × 300) and the extra characters wrap
+The max width of TC-003 (about 526) no longer applies",P2,"R-005, R-016","Measure positions and widths in canvas pixels (screenshot with the canvas zoom noted).",new,
+TC-008,Typing and edge wrap,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A short left-aligned horizontal text box (one line), its left side at x = 600","Type until the text needs a second line","The box grows to the right only
+When its right side touches the canvas right edge the extra characters wrap
+The text stays inside the canvas and the box stays Auto width",P2,R-008,,new,
+TC-009,Typing and edge wrap,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A short right-aligned horizontal text box (one line), its right side at x = 480","Type until the text needs a second line","The box grows to the left only
+When its left side touches the canvas left edge the extra characters wrap
+The text stays inside the canvas and the box stays Auto width",P2,R-008,,new,
+TC-010,Typing and edge wrap,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A short centre-aligned horizontal text box (one line), its centre at x = 817
+4. A long sentence (about 150 characters, no line breaks) copied to the clipboard","1. Edit the text and paste the sentence at the end with Ctrl+V
+2. Delete characters with Backspace until the text fits on one line","Step 1: the box stops at about 526 wide (right side on the canvas right edge) and the pasted text wraps onto several lines
+Step 1: the whole text stays inside the canvas
+Step 2: the box goes back to one line and narrows with each further deleted character (still Auto width)",P1,"R-009, R-004","Measure positions and widths in canvas pixels (screenshot with the canvas zoom noted).",new,
+TC-011,Moving and styles,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box about 400 wide at the canvas centre, not being edited","Drag the box to the right until about half of it is past the canvas right edge","The text does not wrap: it stays on one line at the same width
+Part of the text is outside the canvas",P2,R-010,,new,
+TC-012,Moving and styles,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-011 text box, half past the right edge","1. Drag the box completely off the canvas and release it
+2. Drag it back onto the canvas","Step 1: the text element is not deleted
+Step 2: the text is back with the same words, one line and the same width",P2,R-011,"Differs from Canva on purpose (PM 2026-11-30).",new,
+TC-013,Moving and styles,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box about 800 wide at the canvas centre, never wrapped","Raise the font size until the box is wider than the canvas","The text does not wrap: it stays on one line
+The box is wider than the canvas",P2,R-012,,new,
+TC-014,Moving and styles,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box about 1000 wide at the canvas centre, never wrapped","Change the font to a wider font so the box becomes wider than the canvas","The text does not wrap: it stays on one line
+The box is wider than the canvas",P3,R-012,,new,
+TC-015,Moving and styles,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box just under 1080 wide at the canvas centre, never wrapped","Turn on Bold so the box becomes wider than the canvas","The text does not wrap: it stays on one line
+The box is wider than the canvas",P3,R-012,,new,
+TC-016,Moving and styles,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box about 900 wide at the canvas centre, never wrapped","1. Raise Letter Spacing until the box is wider than the canvas
+2. Undo it
+3. Raise Line Spacing","Step 1: the text does not wrap: it stays on one line, wider than the canvas
+Step 3: the text does not wrap: it stays on one line",P3,R-012,"Q-6: the spec says 「Spacing」; both spacing settings are checked.",new,
+TC-017,Moving and styles,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box just under 1080 wide at the canvas centre, never wrapped","Turn on Bullet Points so the box becomes wider than the canvas","The text does not wrap: it stays on one line
+The box is wider than the canvas",P3,R-012,,new,
+TC-018,Moving and styles,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-004 text box, wrapped at the right edge onto four lines at about 526 wide","Raise the font size by a few steps","Record the box width, the line count and whether the box goes past the canvas edge
+Any outcome is recorded as a Fail (question) for PM under Q-5, not a pass",P3,R-052,"Q-5: the spec does not say what wrapped text does on a style change.",new,
+TC-019,Box at or past the edge,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line centre-aligned horizontal text box about 300 wide, dragged so about 100 of it is past the canvas right edge","Edit the text and type until it wraps","The box grows until it is about 864 wide (1080 − 2 × 108) and the extra characters wrap
+The part of the box past the right edge stays outside the canvas: the box is not pulled back in",P1,"R-013, R-014","Spec example (最大寬度). Measure positions and widths in canvas pixels (screenshot with the canvas zoom noted).",new,
+TC-020,Box at or past the edge,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line centre-aligned horizontal text box with a font size about twice that of TC-019, dragged so part of it is past the canvas left edge","Edit the text and type until it wraps","The box stops at about 864 wide, the same as TC-019 (position and font size make no difference)
+The part past the left edge stays outside the canvas",P2,"R-013, R-014","Measure positions and widths in canvas pixels (screenshot with the canvas zoom noted).",new,
+TC-021,Box at or past the edge,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1920 × 1080 canvas
+3. A one-line horizontal text box, part of it past the canvas right edge","Edit the text and type until it wraps","The box stops at about 1704 wide (1920 − 2 × 108) and the extra characters wrap
+The part past the edge stays outside the canvas",P2,"R-013, R-014","Spec example (最大寬度).",new,
+TC-022,Box at or past the edge,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1920 canvas
+3. A one-column text box with 「Direction」 set to Vertical, part of it past the canvas bottom edge","Edit the text and type until it wraps","The box stops at about 1704 tall (1920 − 2 × 108) and the extra characters go to the next column
+The part past the edge stays outside the canvas",P2,"R-013, R-014, R-018","Spec example (最大寬度).",new,
+TC-023,Box at or past the edge,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box about 300 wide whose right side is exactly on the canvas right edge (not past it)","Edit the text and type until it wraps","The box stops at about 864 wide (the fixed formula for a box touching the edge) and the extra characters wrap
+Any other width is recorded as a Fail (question) for PM under Q-3",P2,R-013,"Q-3: the code-derived KC page says a box only touching the edge keeps the width at which it touched the edge.",new,
+TC-024,Vertical text,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A short text box with 「Direction」 set to Vertical (one column), its centre at y = 817, not rotated","Edit the text and type until it needs a second column","The box grows up and down from its centre until its bottom touches the canvas bottom edge (y = 1080), at about 526 tall
+The extra characters go to the next column
+The whole text stays inside the canvas and the box is still Auto width (not Fixed width: unrotated vertical text is not rotated)",P1,"R-018, R-005, R-028","Measure positions in canvas pixels (screenshot with the canvas zoom noted).",new,
+TC-025,Vertical text,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A short vertical text box (one column), its centre at x = 540, y = 817","1. Note the box's left and right
+2. Type until the text goes to a second column
+3. Note the box's left and right again","Step 3: the box has grown on the left and on the right by the same amount
+Step 3: the box's horizontal centre is still x = 540",P2,R-019,"Differs from Canva on purpose (PM 2026-12-01).",new,
+TC-026,Vertical text,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-024 vertical text box, wrapped onto two columns","Delete characters with Backspace until the text fits in one column","The box goes back to one column
+The box gets shorter with each further deleted character (still Auto width)",P2,R-015,,new,
+TC-027,Fixed width,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box about 600 wide at the canvas centre","Drag the box's right side handle to the left until the box is about 300 wide","The box becomes about 300 wide at once (Fixed width at the dragged width)
+The text rewraps onto more lines to fit the new width",P1,"R-021, R-023","Q-1: assumes the build shows side handles on text.",new,
+TC-028,Fixed width,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box about 600 wide at the canvas centre","1. Drag the box's left side handle to the right until the box is about 400 wide
+2. Type a few more words at the end","Step 1: the box becomes about 400 wide at once and the text rewraps to fit
+Step 2: the box stays about 400 wide (Fixed width) and the new words wrap to further lines",P2,"R-021, R-023","Q-1: assumes the build shows side handles on text.",new,
+TC-029,Fixed width,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-027 box, Fixed width about 300 wide","Type about 100 more characters at the end","The width stays about 300
+Text longer than the width wraps to the next line
+The box only gets taller",P1,R-025,Q-1.,new,
+TC-030,Fixed width,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-029 box, Fixed width about 300 wide over several lines","Delete characters with Backspace until only one short word is left","The width stays about 300 (it does not go back to Auto width)
+The height shrinks as the line count drops",P2,R-029,Q-1.,new,
+TC-031,Fixed width,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box about 600 wide at the canvas centre","1. Drag the right side handle to the left until the box is narrower than one character
+2. Keep dragging it further left","Step 1: the text rewraps while the box is still wider than one character
+Step 2: the box keeps getting narrower but the text layout no longer changes",P3,R-024,"Q-1. Same as Canva (demo confirmed by PM 2026-09-21).",new,
+TC-032,Fixed width,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box about 300 wide at the canvas centre, Auto width","1. Rotate the box to about 30° with the rotate handle
+2. Edit the text and type about 50 more characters","Step 2: the box stays about 300 wide (it turned Fixed width when editing started)
+Step 2: the new characters wrap to further lines and the box only gets taller",P1,R-026,,new,
+TC-033,Fixed width,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-032 box, rotated about 30° and Fixed width about 300 wide","1. Rotate the box back to 0°
+2. Type about 50 more characters","Step 2: the box stays about 300 wide (still Fixed width)
+Step 2: the new characters wrap to further lines",P2,R-027,,new,
+TC-034,Fixed width,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A short vertical text box (one column) about 300 tall at the canvas centre, Auto width","1. Rotate the box to about 30° with the rotate handle
+2. Edit the text and type about 50 more characters","Step 2: the box stays about 300 long (it turned Fixed width when editing started)
+Step 2: the new characters go to further columns",P2,R-028,,new,
+TC-035,Direction switch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box about 400 wide at the canvas centre, Auto width","1. Set 「Direction」 to Vertical
+2. Type a few more characters","Step 1: the box turns around its centre: it is about 400 tall, one column, with the same centre
+Step 2: the column gets longer (still Auto width)",P1,"R-031, R-032, R-033",,new,
+TC-036,Direction switch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A centre-aligned horizontal text box with its centre at x = 950 (max width about 260), typed until it wrapped into 3 lines at the right edge","1. Set 「Direction」 to Vertical
+2. Set 「Direction」 back to Horizontal","Step 1: the text is one column, not wrapped
+Step 2: the text is one line again, not wrapped
+Step 2: the box has moved left so its right side is exactly on the canvas right edge
+Step 2: the box is still Auto width",P1,"R-033, R-035, R-038","Spec example (直書／橫書切換). Measure positions in canvas pixels (screenshot with the canvas zoom noted).",new,
+TC-041,Direction switch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-036 box after step 2: one line, right side on the canvas right edge","Edit the text and type until it wraps","The box grows until it is about 864 wide (box touching the edge: 1080 − 2 × 108) and the extra characters wrap
+Before this typing the switch had not wrapped the text",P2,"R-037, R-013","Q-3: the box only touches the edge, so the spec's fixed formula is assumed.",new,
+TC-037,Direction switch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box about 848 wide, top at 960 and bottom at 1033, centred horizontally","Set 「Direction」 to Vertical","The box is about 848 tall, one column
+The box is moved up so it spans about 232 to 1080: its bottom is exactly on the canvas bottom edge
+The text is not wrapped by the bottom edge",P2,R-035,"Spec example (直書／橫書切換): centred turn gives 572–1420, then moved up.",new,
+TC-038,Direction switch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A horizontal text box made Fixed width about 1000 wide by a side handle drag, several lines","1. Set 「Direction」 to Vertical
+2. Type a few more words","Step 1: the box is about 1000 tall (its length is kept)
+Step 2: the box stays about 1000 tall (still Fixed width) and the new words go to further columns",P2,"R-032, R-034","Spec example. Q-1 (side handle).",new,
+TC-039,Direction switch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A horizontal text box made Fixed width about 1300 wide by a side handle drag","Set 「Direction」 to Vertical","The box is still Fixed width, about 1300 tall
+The box's top is on the canvas top edge
+About 220 of the box is past the canvas bottom edge (its length is not shortened)",P2,"R-036, R-032","Spec example (直書／橫書切換). Q-1 (side handle).",new,
+TC-040,Direction switch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-039 box: vertical, Fixed width about 1300 tall","Set 「Direction」 back to Horizontal","The box is Fixed width, about 1300 wide
+The box's left side is on the canvas left edge
+About 220 of the box is past the canvas right edge",P3,R-036,,new,
+TC-042,Direction switch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A one-line horizontal text box, Auto width, made wider than the canvas by raising the font size (TC-013)","Set 「Direction」 to Vertical","The text is one column, not wrapped
+The box's top is on the canvas top edge and the excess is past the bottom edge
+A wrapped column (about 864 long) is recorded as a Fail (question) for PM under Q-4",P2,"R-033, R-036","Q-4: the code-derived KC page says such a line is rewrapped at the fixed max width.",new,
+TC-043,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-027 box, made Fixed width about 300 wide by a right side handle drag (nothing done after the drag)","1. Press Undo once
+2. Type a few more characters","Step 1: the box is back to one line about 600 wide, as before the drag
+Step 2: the box widens with the text (Auto width again)",P1,"R-040, R-039",Q-1.,new,
+TC-044,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. A horizontal text box wrapped into 3 lines at the right edge (as TC-036), position and line breaks noted","1. Set 「Direction」 to Vertical
+2. Press Undo once","Step 2: the box is horizontal again with the original 3 lines, the same line breaks and the same width
+Step 2: the box is at its original position (not pushed)",P1,"R-041, R-039",Spec example (Undo／Redo).,new,
+TC-045,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-044 box after the Undo, with the screenshot of the vertical state taken before the Undo","Press Redo once","The box is vertical again, one column, at exactly the position and length it had after the switch",P2,"R-042, R-039",,new,
+TC-046,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. The TC-010 setup before the paste: a one-line box, centre at x = 817, a long sentence on the clipboard","1. Paste the sentence at the end of the text with Ctrl+V
+2. Press Undo until the pasted text is gone
+3. Press Redo until it is back","Step 2: the box is one line again at its width and position from before the paste
+Step 3: the box is about 526 wide with the same line breaks and line count as after step 1",P2,R-039,,new,
+TC-047,Project,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. Photo Editor V2 open with a 1080 × 1080 canvas
+3. Three text boxes, each with a screenshot noted: one wrapped at the right edge (Auto width), one Fixed width about 300 wide (TC-027), one vertical wrapped at the bottom edge (TC-024)","1. Leave the editor so the project is saved
+2. Reopen the project","Each of the three boxes shows the same line breaks, line or column count, width and position as before",P1,R-043,Q-1 (Fixed width box).,new,
+TC-048,Auto Line Break off,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. The Auto Line Break setting turned off (the way RD gives, Q-2)
+3. Photo Editor V2 open with a 1080 × 1080 canvas
+4. A one-line horizontal text box about 600 wide at the canvas centre","1. Drag the right side handle to the left until the box is about 300 wide
+2. Type a few more characters","Step 1: the text is scaled horizontally (narrower characters), not rewrapped
+Step 2: the box widens with the text (it did not turn Fixed width)",P2,R-044,"Q-1, Q-2: waits for a way to turn the setting off.",new,
+TC-049,Auto Line Break off,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. The Auto Line Break setting turned off (the way RD gives, Q-2)
+3. Photo Editor V2 open with a 1080 × 1080 canvas
+4. Two one-line horizontal text boxes: one rotated about 30° at the canvas centre, one with its centre at x = 817","1. Edit the rotated box and type about 50 characters
+2. Edit the other box and type until it would pass the right edge","Step 1: the rotated box widens with the text on one line (no wrap, not Fixed width)
+Step 2: the box keeps growing past the canvas right edge on one line (no wrap)",P2,R-045,Q-2.,new,
+TC-050,Auto Line Break off,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. The Auto Line Break setting turned off (the way RD gives, Q-2)
+3. Photo Editor V2 open with a 1080 × 1080 canvas
+4. A one-line horizontal text box about 848 wide, top at 960 and bottom at 1033 (as TC-037)","Set 「Direction」 to Vertical","The box is not pushed back inside: part of it is past the canvas bottom edge",P2,R-046,Q-2.,new,
+TC-051,Auto Line Break off,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. A project with a Fixed width box about 300 wide, made with the setting on
+3. In the same project, a box wrapped at the right edge, made with the setting on
+4. Screenshots of both boxes taken
+5. After those boxes were made, the Auto Line Break setting turned off (the way RD gives, Q-2)
+6. Photo Editor V2 open on that project","1. Double-click each box to enter editing
+2. Click outside without changing the text","Both boxes keep their width, line breaks and position",P2,R-047,Q-2.,new,
+TC-052,Auto Line Break off,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. The TC-051 boxes, setting still off","1. Edit the Fixed width box and type one character
+2. Edit the wrapped box and type one character","Step 1: the box becomes normal Auto width around its centre: one line, as wide as its text
+Step 2: the box becomes normal Auto width around its centre: one line, as wide as its text",P2,R-047,Q-2.,new,
+TC-053,Auto Line Break off,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. The TC-052 boxes after step 2, setting still off","1. Press Undo once
+2. Press Redo once","Step 1: the wrapped box is back to its wrapped lines, width and position from before the typing
+Step 2: it is again one line around its centre, as after TC-052 step 2",P3,R-048,Q-2.,new,
+TC-054,Entry › AI Product Post,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. An AI Product Post result open in its editor","1. Add a horizontal text element and drag it so its centre is near the right part of the canvas
+2. Type until the text wraps
+3. Paste a long sentence at the end
+4. Delete characters until the text fits on one line","Step 2: the box stops growing when its right side touches the canvas right edge and the extra characters wrap
+Step 3: the pasted text wraps at the same width
+Step 4: the box goes back to one line and narrows with the text",P2,"R-049, R-003, R-009, R-015","UI pass (pass 12): checklist = the primary rows' controls (requirements.md › Controls).",new,
+TC-055,Entry › AI Product Post,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. An AI Product Post result open in its editor with a one-line text box about 600 wide at the canvas centre","1. Drag the right side handle to the left until the box is about 300 wide
+2. Set 「Direction」 to Vertical
+3. Press Undo once
+4. Press Undo once more","Step 1: the box becomes about 300 wide and the text rewraps
+Step 2: the box is about 300 tall (Fixed width kept)
+Step 3: the box is horizontal again, about 300 wide, at its earlier position
+Step 4: the box is one line about 600 wide (Auto width)",P2,"R-049, R-021, R-034, R-040","UI pass (pass 12). Q-1 (side handle).",new,
+TC-056,Entry › Design from Scratch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. A Design from Scratch (Marketplace Design) design open in its editor","1. Add a horizontal text element and drag it so its centre is near the right part of the canvas
+2. Type until the text wraps
+3. Paste a long sentence at the end
+4. Delete characters until the text fits on one line","Step 2: the box stops growing when its right side touches the canvas right edge and the extra characters wrap
+Step 3: the pasted text wraps at the same width
+Step 4: the box goes back to one line and narrows with the text",P2,"R-050, R-003, R-009, R-015","UI pass (pass 12): checklist = the primary rows' controls (requirements.md › Controls).",new,
+TC-057,Entry › Design from Scratch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://business-demo.myedit.online in desktop Chrome (1440 × 900)
+2. A Design from Scratch (Marketplace Design) design open in its editor with a one-line text box about 600 wide at the canvas centre","1. Drag the right side handle to the left until the box is about 300 wide
+2. Set 「Direction」 to Vertical
+3. Press Undo once
+4. Press Undo once more","Step 1: the box becomes about 300 wide and the text rewraps
+Step 2: the box is about 300 tall (Fixed width kept)
+Step 3: the box is horizontal again, about 300 wide, at its earlier position
+Step 4: the box is one line about 600 wide (Auto width)",P2,"R-050, R-021, R-034, R-040","UI pass (pass 12). Q-1 (side handle).",new,

@@ -1,0 +1,310 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Rail,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A (fixtures.md)
+3. A project open in the Photo Editor",Look at the left rail,"One rail item reads 「Stock」
+No rail item reads 「Photo Stock」",P1,R-001,PM-only: no Design frame yet (Design pending).,new,
+TC-002,Rail,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A (fixtures.md)
+3. A project open in the Photo Editor",Read the rail items from top to bottom,"The order is Uploads, Creations, AI Generate, Text, Brand Kit, Elements, Stock, Background
+Projects sits at the bottom of the rail",P2,R-002,"PM-only: no Design frame yet (Design pending).
+Uploads and Creations have their own revamp specs; this row checks only the order and records each item's words.",new,
+TC-003,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A (fixtures.md)
+3. A project open in the Photo Editor
+4. Account A has added at least 4 different stock photos in this browser (TC-011)",Click 「Stock」 in the rail,"The Stock panel opens
+Top: 「Recently used」 with the 3 most recently added photos, newest first, and a 「See all」 link
+Below it: the stock photo library under its title, with a second 「See all」 link beside the title",P1,"R-003, R-004, R-023","PM-only: no Design frame yet (Design pending).
+Q-1: labels as the spec words them; record the casing shown.
+Q-2: record the library title's words.",new,
+TC-004,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A (fixtures.md)
+3. The Stock panel is open in the Photo Editor",Scroll the Stock panel from top to bottom,No search field is shown anywhere in the panel,P2,R-005,PM-only: no Design frame yet (Design pending).,new,
+TC-005,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A (fixtures.md)
+3. The Stock panel is open in the Photo Editor
+4. A screenshot of the panel's library thumbnails is taken first",Click 「See all」 beside the stock library title,"A page opens that shows only the stock library (no 「Recently used」 on it)
+Its thumbnails are larger than the library thumbnails in the panel screenshot
+A back arrow is shown",P1,"R-006, R-007","PM-only: no Design frame yet: the Design does not draw this entry and page yet (PM confirmed 2026-12-22).
+Q-1, Q-2: record the labels and the title.",new,
+TC-006,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A (fixtures.md)
+3. The library page (library 「See all」) is open in the Photo Editor",Click the back arrow,"The Stock panel shows again, with 「Recently used」 and the library as before",P2,R-008,PM-only: no Design frame yet (Design pending).,new,
+TC-007,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A (fixtures.md)
+3. The library page (library 「See all」) is open in the Photo Editor","1. Click a non-premium photo that is not in 「Recently used」
+2. Click the back arrow","Step 1: the photo is added to the canvas
+Step 2: the photo is first in 「Recently used」",P2,R-010,PM-only: no Design frame yet (Design pending).,new,
+TC-008,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account B, which has never added a stock photo in this Chrome profile (fixtures.md)
+3. A project open in the Photo Editor",Click 「Stock」 in the rail,"No 「Recently used」 section is shown
+The stock library is shown with one 「See all」 link beside its title, and no other 「See all」",P1,"R-019, R-024",PM-only: no Design frame yet (Design pending).,new,
+TC-009,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account B, Recently used hidden (TC-008)
+3. The Stock panel is open in the Photo Editor",Click a non-premium photo in the stock library,"The photo is added to the canvas
+「Recently used」 appears at the top of the panel with that photo and a 「See all」 link
+The panel now has two 「See all」 links",P1,"R-010, R-023",PM-only: no Design frame yet (Design pending).,new,
+TC-010,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A (fixtures.md)
+3. The Stock panel is open in the Photo Editor",Drag a non-premium library photo that is not in 「Recently used」 onto an empty area of the canvas,"The photo is added to the canvas
+The photo is first in 「Recently used」",P2,R-010,PM-only: no Design frame yet (Design pending).,new,
+TC-047,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A (fixtures.md)
+3. The Stock panel is open in the Photo Editor
+4. The canvas holds a photo layer","1. Drag a non-premium library photo that is not in 「Recently used」 onto the photo layer
+2. Drag another one onto the background","Steps 1–2: each dropped photo goes onto the canvas
+Steps 1–2: each dropped photo is then first in 「Recently used」",P3,R-010,"PM-only: no Design frame yet (Design pending).
+Q-11: assumes a replace counts as an add; record what the canvas does with each drop.",new,
+TC-011,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account B with Recently used hidden (TC-008)
+3. The Stock panel is open in the Photo Editor","1. Click library photo P1
+2. Click library photo P2
+3. Click library photo P3
+4. Click library photo P4
+5. Click 「See all」 beside 「Recently used」","Step 4: 「Recently used」 shows P4, P3, P2 in that order, and not P1
+Step 5: the page lists P4, P3, P2, P1 in that order",P1,"R-004, R-010, R-021",PM-only: no Design frame yet (Design pending). Use four non-premium photos.,new,
+TC-012,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account B after TC-011 (Recently used: P4, P3, P2, P1)
+3. The Stock panel is open in the Photo Editor","1. Click P1 in the stock library
+2. Click 「See all」 beside 「Recently used」","Step 1: 「Recently used」 shows P1, P4, P3
+Step 2: the page lists P1, P4, P3, P2, with P1 once",P1,R-011,PM-only: no Design frame yet (Design pending).,new,
+TC-013,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account B after TC-012 (Recently used: P1, P4, P3, P2)
+3. The Stock panel is open in the Photo Editor",Click the third photo (P3) in 「Recently used」,"P3 is added to the canvas
+「Recently used」 shows P3, P1, P4",P2,R-011,PM-only: no Design frame yet (Design pending).,new,
+TC-014,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account B after TC-013
+3. A second Photo Editor project (not the one used so far) is open","1. Click 「Stock」 in the rail
+2. Click a non-premium library photo P5 not yet in the list
+3. Reopen the first project and click 「Stock」","Step 1: 「Recently used」 shows the same photos in the same order as in the first project
+Step 3: P5 is first in 「Recently used」",P2,R-012,PM-only: no Design frame yet (Design pending).,new,
+TC-015,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A
+3. Account A's Recently used holds exactly 49 different photos, the first one added noted as F (fixture built by adding photos)
+4. The Stock panel is open in the Photo Editor","1. Click a non-premium library photo not in the list
+2. Click 「See all」 beside 「Recently used」",Step 2: the page lists 50 photos with the one just added first and F last,P2,R-013,PM-only: no Design frame yet (Design pending). Count the thumbnails on the page.,new,
+TC-016,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A after TC-015 (50 photos, F last)
+3. The Stock panel is open in the Photo Editor","1. Click a non-premium library photo not in the list
+2. Click 「See all」 beside 「Recently used」","Step 2: the page lists 50 photos with the one just added first
+Step 2: F is no longer listed",P2,R-013,"PM-only: no Design frame yet (Design pending).
+Q-3: assumes the oldest leaves; record which photo left.",new,
+TC-017,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A with at least 4 photos in Recently used (order noted)
+3. The Stock panel is open in the Photo Editor","1. Reload the page
+2. Click 「Stock」 in the rail
+3. Click 「See all」 beside 「Recently used」","Step 2: 「Recently used」 shows the same 3 photos in the same order as before the reload
+Step 3: the page lists the same photos in the same order",P1,R-014,PM-only: no Design frame yet (Design pending).,new,
+TC-018,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A with at least 4 photos in Recently used (order noted)","1. Close every Chrome window of this profile
+2. Start Chrome again with the same profile and port
+3. Open a project in the Photo Editor
+4. Click 「Stock」 in the rail","Step 4: 「Recently used」 shows the same photos in the same order as before Chrome was closed",P2,R-014,PM-only: no Design frame yet (Design pending).,new,
+TC-019,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Account A signed in, with photos in Recently used (noted)
+3. Account B has never added a stock photo in this Chrome profile (fixtures.md)","1. Sign out
+2. Sign in as account B in the same Chrome profile
+3. Open a project in the Photo Editor
+4. Click 「Stock」 in the rail","Step 4: none of account A's photos is shown
+Step 4: no 「Recently used」 section is shown",P1,R-015,"PM-only: no Design frame yet (Design pending).
+Signing in is done by QA (the agent never types a password).",new,
+TC-020,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account B after TC-019, Stock panel open in the Photo Editor","1. Click a non-premium library photo P6 that account A has not added
+2. Sign out and sign in as account A
+3. Open a project in the Photo Editor and click 「Stock」","Step 1: P6 is first in account B's 「Recently used」
+Step 3: account A's 「Recently used」 shows the same photos in the same order as noted in TC-019, without P6",P1,R-015,"PM-only: no Design frame yet (Design pending).
+Signing in is done by QA.",new,
+TC-021,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Account A has photos in Recently used in its usual Chrome profile (noted)
+3. Account A is signed in in a second Chrome profile where it has never added a stock photo (fixtures.md)","1. In the second profile, open a project in the Photo Editor
+2. Click 「Stock」 in the rail","Step 2: none of the photos from the first profile is shown
+Step 2: no 「Recently used」 section is shown",P2,R-017,PM-only: no Design frame yet (Design pending).,new,
+TC-022,Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A with photos in Recently used
+3. Run last among account A's rows in this profile (it empties the list)","1. Clear the browsing data of business-demo.myedit.online in Chrome (cookies and site data)
+2. Sign in again as account A
+3. Open a project in the Photo Editor and click 「Stock」",Step 3: no 「Recently used」 section is shown,P2,R-016,"PM-only: no Design frame yet (Design pending).
+One-way: the list cannot be restored; run after every row that needs account A's list. Signing in is done by QA.",new,
+TC-023,See all (Recently used),"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A with at least 5 photos in Recently used (order noted)
+3. The Stock panel is open in the Photo Editor",Click 「See all」 beside 「Recently used」,"A page opens listing every recently used photo (all of them, not only 3), newest first, in the noted order
+A back arrow is shown",P1,R-021,PM-only: no Design frame yet (Design pending).,new,
+TC-024,See all (Recently used),"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A
+3. The Recently used 「See all」 page is open in the Photo Editor",Click the back arrow,"The Stock panel shows again, with 「Recently used」 and the library",P2,R-022,PM-only: no Design frame yet (Design pending).,new,
+TC-025,See all (Recently used),"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A with at least 5 photos in Recently used
+3. The Recently used 「See all」 page is open in the Photo Editor","1. Click the last photo on the page
+2. Click the back arrow","Step 1: the photo is added to the canvas
+Step 2: that photo is first in 「Recently used」",P3,R-011,PM-only: no Design frame yet (Design pending). Record whether the See all page reorders while open.,new,
+TC-026,See all (Recently used),"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A with photos in Recently used
+3. A project open in the Photo Editor","1. Open the Recently used 「See all」 page
+2. Click 「Text」 in the rail
+3. Click 「Stock」 in the rail
+4. Open the library 「See all」 page
+5. Click 「Elements」 in the rail
+6. Click 「Stock」 in the rail","Steps 3 and 6: record whether Stock shows the See all page that was open or the panel
+Any outcome is recorded as Fail (question) for PM (Q-10)",P3,"R-008, R-022","PM-only: no Design frame yet (Design pending).
+Q-10: the spec does not say; this row only records.",new,
+TC-027,Shared with the Video Editor,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A
+3. The Video Editor Stock revamp (B16) is on the site (fixtures.md)
+4. The Stock panel is open in the Photo Editor","1. Click a non-premium library photo P7 not yet in 「Recently used」
+2. Open a Video Editor project in the same Chrome profile
+3. Open Stock › Image","Step 3: P7 is first in the Image tab's Recently used
+Step 3: the other photos follow in the Photo Editor's order",P1,R-018,"PM-only: no Design frame yet (Design pending).
+Q-8: Blocked (test-data) until B16 is deployed. Labels in the Video Editor belong to B16 and are recorded only.",new,
+TC-028,Shared with the Video Editor,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A
+3. The Video Editor Stock revamp (B16) is on the site (fixtures.md)
+4. A Video Editor project open with Stock › Image shown","1. Add a stock image P8 that is not in the Photo Editor's 「Recently used」 to the Video Editor project
+2. Open a Photo Editor project in the same Chrome profile
+3. Click 「Stock」 in the rail",Step 3: P8 is first in 「Recently used」,P1,R-018,"PM-only: no Design frame yet (Design pending).
+Q-8: Blocked (test-data) until B16 is deployed.",new,
+TC-029,Shared with the Video Editor,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. The Video Editor Stock revamp (B16) is on the site
+3. Account A added P7 and P8 (TC-027, TC-028)
+4. Account B has never added P7 or P8 in this Chrome profile","1. Sign out and sign in as account B
+2. Open a Video Editor project and open Stock › Image",Step 2: neither P7 nor P8 is in the Image tab's Recently used,P2,"R-015, R-018","PM-only: no Design frame yet (Design pending).
+Q-8: Blocked (test-data) until B16 is deployed. Signing in is done by QA.",new,
+TC-030,Premium stock,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A (without Biz Pro)
+3. Baseline screenshot of today's Premium mark in the old Photo Stock panel (fixtures.md)
+4. The Stock panel is open in the Photo Editor",Look at the premium photos in the stock library,"Each premium photo carries the Premium mark
+The mark looks the same as in the baseline screenshot",P2,R-025,"PM-only: no Design frame yet (Design pending).
+Q-6: the mark is today's; no text or look is given by the spec.",new,
+TC-031,Premium stock,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A (without Biz Pro)
+3. Baseline screenshot of today's Premium mark (fixtures.md)
+4. The library page (library 「See all」) is open in the Photo Editor",Look at the premium photos on the page,"Each premium photo carries the Premium mark
+The mark looks the same as in the baseline screenshot",P2,R-025,"PM-only: no Design frame yet (Design pending).
+Q-6: assumes the mark shows on this page too.",new,
+TC-032,Premium stock,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A (without Biz Pro)
+3. Baseline screenshot of today's upgrade prompt from the old Photo Stock panel (fixtures.md)
+4. The Stock panel is open in the Photo Editor",Click a premium photo in the stock library,"The upgrade prompt opens
+Its title, text and buttons match the baseline screenshot",P1,R-026,"PM-only: no Design frame yet (Design pending).
+Q-6: record whether the photo goes onto the canvas and into 「Recently used」. Never complete a purchase.",new,
+TC-033,Premium stock,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as the Biz Pro account (fixtures.md)
+3. The Stock panel is open in the Photo Editor","1. Look at the premium photos that carry the mark for account A (TC-030)
+2. Click one of them","Step 1: none of them carries the Premium mark
+Step 2: no upgrade prompt opens
+Step 2: the photo is added to the canvas and is first in 「Recently used」",P1,"R-027, R-010",PM-only: no Design frame yet (Design pending).,new,
+TC-034,AI Product Post editor,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A
+3. A design open in the AI Product Post editor",Look at the left rail,"One rail item reads 「Stock」
+No rail item reads 「Photo Stock」",P1,R-028,PM-only: no Design frame yet (Design pending).,new,
+TC-035,AI Product Post editor,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A with photos in the Photo Editor's Recently used (order noted)
+3. A design open in the AI Product Post editor, in the same Chrome profile",Click 「Stock」 in the rail,"「Recently used」 shows the same 3 photos in the same order as the Photo Editor
+The stock library follows, with a 「See all」 link beside its title and one beside 「Recently used」
+No search field is shown",P1,"R-030, R-003, R-005",PM-only: no Design frame yet (Design pending).,new,
+TC-036,AI Product Post editor,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A
+3. The Stock panel is open in the AI Product Post editor","1. Click a non-premium library photo P9 not yet in 「Recently used」
+2. Open a Photo Editor project in the same Chrome profile
+3. Click 「Stock」 in the rail","Step 1: P9 is added to the design and is first in 「Recently used」
+Step 3: P9 is first in 「Recently used」",P1,"R-030, R-010",PM-only: no Design frame yet (Design pending).,new,
+TC-037,AI Product Post editor,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A with at least 4 photos in Recently used
+3. The Stock panel is open in the AI Product Post editor","1. Click 「See all」 beside the stock library title
+2. Click the back arrow
+3. Click 「See all」 beside 「Recently used」
+4. Click the back arrow","Step 1: a page with only the stock library, thumbnails larger than in the panel, and a back arrow
+Step 2: the Stock panel shows again
+Step 3: a page listing every recently used photo, newest first, with a back arrow
+Step 4: the Stock panel shows again",P2,"R-006, R-007, R-008, R-021, R-022",PM-only: no Design frame yet (Design pending).,new,
+TC-038,Design from Scratch editor,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A
+3. A design open in the Design from Scratch editor",Look at the left rail,"One rail item reads 「Stock」
+No rail item reads 「Photo Stock」",P1,R-029,PM-only: no Design frame yet (Design pending).,new,
+TC-039,Design from Scratch editor,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A with photos in the Photo Editor's Recently used (order noted)
+3. A design open in the Design from Scratch editor, in the same Chrome profile",Click 「Stock」 in the rail,"「Recently used」 shows the same 3 photos in the same order as the Photo Editor
+The stock library follows, with a 「See all」 link beside its title and one beside 「Recently used」
+No search field is shown",P1,"R-030, R-003, R-005",PM-only: no Design frame yet (Design pending).,new,
+TC-040,Design from Scratch editor,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A
+3. The Stock panel is open in the Design from Scratch editor","1. Click a non-premium library photo P10 not yet in 「Recently used」
+2. Open a design in the AI Product Post editor in the same Chrome profile
+3. Click 「Stock」 in the rail","Step 1: P10 is added to the design and is first in 「Recently used」
+Step 3: P10 is first in 「Recently used」",P1,"R-030, R-010",PM-only: no Design frame yet (Design pending).,new,
+TC-041,Design from Scratch editor,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed in as account A with at least 4 photos in Recently used
+3. The Stock panel is open in the Design from Scratch editor","1. Click 「See all」 beside the stock library title
+2. Click the back arrow
+3. Click 「See all」 beside 「Recently used」
+4. Click the back arrow","Step 1: a page with only the stock library, thumbnails larger than in the panel, and a back arrow
+Step 2: the Stock panel shows again
+Step 3: a page listing every recently used photo, newest first, with a back arrow
+Step 4: the Stock panel shows again",P2,"R-006, R-007, R-008, R-021, R-022",PM-only: no Design frame yet (Design pending).,new,
+TC-042,Today's list replaced,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Before the feature build was deployed, account A added stock photos in the old Photo Stock panel in this Chrome profile, and they were noted (fixtures.md › Old-build list)
+3. Signed in as account A","1. Open a project in the Photo Editor
+2. Click 「Stock」 in the rail
+3. Open 「See all」 beside 「Recently used」 if it is shown","Steps 2–3: record whether 「Recently used」 is shown and which of the noted photos it holds
+Any outcome is recorded as Fail (question) for PM (Q-4)",P2,R-031,"PM-only: no Design frame yet (Design pending).
+Q-4: needs the old-build list prepared before deployment; Blocked (test-data) otherwise.",new,
+TC-044,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome
+2. Signed in as account A
+3. A project open in the Photo Editor",Resize the Chrome window to 1199 px wide (check with DevTools),"The small-screen mask covers the editor
+The Stock panel cannot be used under it",P2,R-033,"PM-only: no Design frame yet (Design pending).
+Q-5: record the mask's words; the spec gives none.",new,
+TC-045,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome
+2. Signed in as account A
+3. The Photo Editor shows the small-screen mask at 1199 px (TC-044)","1. Resize the Chrome window to 1200 px wide (check with DevTools)
+2. Click 「Stock」 in the rail","Step 1: no small-screen mask is shown
+Step 2: the Stock panel opens",P2,R-033,"PM-only: no Design frame yet (Design pending).
+Q-5: the spec says 「below 1200 px」.",new,
+TC-046,Sign-in,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), desktop Chrome 1440 × 900
+2. Signed out in this Chrome profile
+3. The Photo Editor address used by TC-001 was noted while signed in",Open the noted Photo Editor address,"Sign-in is asked for
+No editor with a Stock panel opens without signing in",P3,R-035,"PM-only: no Design frame yet (Design pending).
+Q-7: record the page shown.",new,

@@ -1,0 +1,882 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+"TC-001","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations in the Image, Video and Audio tabs
+3. Any Launcher page open at 1440 × 900","Read the desktop sidebar from top to bottom","The sidebar shows Home, Explore, Agent, then Image Tools, Video Tools, Audio Tools, then Projects, Creations, Uploads, then the storage block, in these groups and this order
+No sidebar item reads 「My Library」","P1","R-001","","new",""
+"TC-002","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations in the Image, Video and Audio tabs
+3. Home page open","Click 「Creations」 in the sidebar","The Creations page opens on the Image tab
+The address ends in /cloud/creations/image (with the site's locale segment)","P1","R-002, R-106","","new",""
+"TC-003","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations in the Image, Video and Audio tabs
+3. The Video Tools page open","Click 「Creations」 in the sidebar","The Creations page opens on the Video tab","P2","R-003","","new",""
+"TC-004","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations in the Image, Video and Audio tabs
+3. The Audio Tools page open","Click 「Creations」 in the sidebar","The Creations page opens on the Audio tab","P2","R-004","","new",""
+"TC-005","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations from three or more tools
+3. Creations › Image open","Read the grid and hover two cards of different tools","Results of different tools sit together in one grid
+No tool folder, folder card, folder tooltip or folder subtitle appears
+Every card has a square thumbnail","P1","R-005, R-006, R-114","","new",""
+"TC-006","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has video creations from two or more tools, one of them 1:00 or longer
+3. Creations › Video open","Read the grid","Videos of different tools sit together in one grid with no folders
+Every card has a 16:9 thumbnail with the video's length
+No length shows xx:60 (a 60-second video reads 01:00 or as the site formats one minute)","P1","R-005, R-007, R-145","","new",""
+"TC-007","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has audio creations from two or more tools
+3. Creations › Audio open","Read one Audio card","Audio results of different tools sit together with no folders
+The card shows its name, its tool, its date, a play control and 「Download」","P1","R-005, R-008","","new",""
+"TC-008","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has two or more audio creations
+3. Creations › Audio open","1. Click play on the first Audio card
+2. Click play on the second Audio card
+3. Click the Image tab","Step 2: the first card stops playing and only the second plays
+Step 3: no audio keeps playing","P3","R-144","Product rule KP-029 (playback stops when the user moves on).","new",""
+"TC-009","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations in the Image tab
+3. Creations › Image open","1. Read the name and the tool tag of the first card
+2. Click the card","Step 1: the card shows a name and a tool tag on its thumbnail
+Step 2: the preview that opens shows the same result as the thumbnail, under the same name, made with the tool the tag names","P2","R-009, R-138","Product rule KP-034.","new",""
+"TC-010","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a creation from a tool whose name is too long for the card's tool tag
+3. Creations open on that creation's tab","1. Read the card's tool tag
+2. Hover the tool tag","Step 1: the tool name is cut with 「…」
+Step 2: the full tool name shows","P3","R-010","The tool is picked at run time from the site (the spec names none).","new",""
+"TC-011","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a creation from a tool whose name is too long for a tool tag
+3. Photo Editor open with its Creations panel","1. Find that creation in the panel
+2. Hover its tool tag","Step 1: the tool name on the tag is cut with 「…」
+Step 2: the full tool name shows","P3","R-011","Photo Editor's panel comes with its own spec; the tag rule is stated here.","new",""
+"TC-012","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a creation from a tool whose name is too long for a tool tag
+3. Video Editor open with its Creations panel","1. Find that creation in the panel
+2. Hover its tool tag","Step 1: the tool name on the tag is cut with 「…」
+Step 2: the full tool name shows","P3","R-011","Video Editor's panel comes with its own spec; the tag rule is stated here.","new",""
+"TC-013","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose My Library folders (each folder's results by name and count) were recorded on the test site before the build with this feature was deployed","Open Creations and read the Image, Video and Audio tabs, searching for each recorded result by name","Every recorded result appears in the tab of its media type
+The total per tab equals the recorded results of that media type","P1","R-012","Record the My Library list on demo now, before the build arrives.","new",""
+"TC-014","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a Photo Editor export made on this build","1. Open Creations › Image
+2. Search the export's name
+3. Open Projects","Step 2: the export is not in Creations
+Step 3: the export is in Projects","P2","R-013","","new",""
+"TC-015","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a Video Editor export made on this build","1. Open Creations › Video
+2. Search the export's name
+3. Open Projects","Step 2: the export is not in Creations
+Step 3: the export is in Projects","P2","R-013","","new",""
+"TC-016","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a Podcast Studio export made on this build","1. Open Creations › Audio
+2. Search the export's name
+3. Open Projects","Step 2: the export is not in Creations
+Step 3: the export is in Projects","P2","R-013","","new",""
+"TC-017","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an AI Video Storytelling export made on this build","1. Open Creations › Video
+2. Search the export's name
+3. Open Projects","Step 2: the export is not in Creations
+Step 3: the export is in Projects","P2","R-013","","new",""
+"TC-018","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a finished AI Avatar batch of two or more images","Open Creations › Image and find the batch's images","Every image of the batch is its own card
+No group or folder card holds the batch","P2","R-014","","new",""
+"TC-019","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a finished Image to Video task with two or more videos","Open Creations › Video and find the task's videos","Every video of the task is its own card
+No group or folder card holds them","P2","R-014","","new",""
+"TC-020","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a finished AI Video Generator task with two or more videos","Open Creations › Video and find the task's videos","Every video of the task is its own card
+No group or folder card holds them","P2","R-014","","new",""
+"TC-021","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has more image creations than one screen loads
+3. Creations › Image open","Scroll to the bottom of the grid","A loading indicator shows at the bottom of the list while more cards load
+More cards are added below the earlier ones, with no card repeated","P2","R-015","","new",""
+"TC-022","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Home page open","Read the bottom navigation","The bottom navigation shows Home, Create, Agent, Explore, Cloud in this order
+No item reads 「My Library」","P2","R-016","","new",""
+"TC-023","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Home page open","1. Tap 「Cloud」
+2. Tap 「Creations」","Step 1: a small menu with Creations and Uploads opens
+Step 2: the Creations page opens and Cloud stays highlighted in the bottom navigation","P2","R-017, R-139","","new",""
+"TC-024","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Home page open","1. Tap 「Cloud」
+2. Tap 「Uploads」","The Uploads page opens and Cloud stays highlighted in the bottom navigation","P3","R-017","","new",""
+"TC-025","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out (Guest)
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Home page open","Read the bottom navigation","Cloud is not shown","P2","R-018","","new",""
+"TC-026","Entry and tabs","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has four or more creations in each of the Image, Video and Audio tabs
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Creations open","1. Read the Image grid
+2. Tap the Video tab
+3. Tap the Audio tab","Step 1: the Image grid has 3 columns
+Step 2: the Video grid has 2 columns
+Step 3: Audio shows one card per row","P2","R-019","","new",""
+"TC-027","Generating and failed cards","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has one pinned creation in the Video tab
+3. An Image to Video task submitted a moment ago and still generating","Open Creations › Video and read the top of the grid","The generating card sits right after the pinned row, before every other card
+It shows 「{time} minutes remaining...」 with a number in place of {time}
+No spinner turns on it","P1","R-020, R-021","Any long task of the tab works; Image to Video is named because the spec lists it.","new",""
+"TC-028","Generating and failed cards","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a generating card in Creations
+3. Creations open on that card's tab","1. Hover the generating card
+2. Click the generating card","Step 1: no checkbox and no pin show on it
+Step 2: nothing opens","P1","R-022","","new",""
+"TC-029","Generating and failed cards","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. A task submitted from one source file, with the submit time written down","1. Open Creations on the task's tab while it generates and read the card's name
+2. Wait until the task ends
+3. Reload the page and read the card","Step 1: the generating card already shows the name {source}_{YYMMDD}_{HHMM} with the submit time
+Step 3: the card is a completed card (or a failed card) with the same name
+Step 3: the card no longer shows as generating","P1","R-095, R-137","Product rules KP-008, KP-032.","new",""
+"TC-030","Generating and failed cards","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a failed creation
+3. Creations open on that creation's tab","Read the failed card","The card shows only 「Failed」
+「Click to see details」 does not show","P1","R-023","needs: failed-creation (an account that already holds a failed result).","new",""
+"TC-031","Generating and failed cards","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a failed creation made by a tool (not by Agent)
+3. Creations open on that creation's tab","1. Click the failed card
+2. Confirm the retry in the dialog","Step 1: the existing failure dialog opens and asks whether to retry
+Step 2: the tool's page opens","P1","R-024","needs: failed-creation.","new",""
+"TC-032","Generating and failed cards","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a failed creation made by an Agent skill (e.g. Story to Video, Animated Chart or AI Transition)
+3. Creations open on that creation's tab","1. Click the failed card
+2. Confirm the retry in the dialog","Step 1: the existing failure dialog opens
+Step 2: Agent opens in the same browser tab with the original skill selected","P2","R-025","needs: failed-agent-creation. KC #f5d6ea7a67c8.","new",""
+"TC-033","Generating and failed cards","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a failed creation
+3. Creations open on that creation's tab","1. Hover the failed card
+2. Click the trash icon
+3. Reload the page","Step 1: a trash icon shows at the card's top right
+Step 2: the card is deleted at once with no confirmation dialog
+Step 3: the card is still gone","P2","R-026","needs: failed-creation. Run after TC-030, TC-031 and TC-088 (it deletes their fixture).","new",""
+"TC-034","Generating and failed cards","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a failed creation
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Creations open on that creation's tab","Read the failed card without touching it","The trash icon shows on the failed card","P3","R-027","needs: failed-creation.","new",""
+"TC-035","Generating and failed cards","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose cloud storage is full and that has results that will expire (plan and used / total storage recorded)
+3. Creations open","Read an expiring card","The expiring card shows the countdown and the lock as the current release's My Library does
+The countdown and lock sit on that single card","P2","R-028","needs: storage-full-account (KP-067: Blocked without it, never fill the account). The card's redrawn look is Design's (Q-7).","new",""
+"TC-036","Empty states","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has no image creations","Open Creations › Image","The tab shows 「You don’t have any image creations yet」 and one blue button 「Explore Image Tools」
+Nothing else shows in the tab
+The tag row, the sort and the search icon are hidden","P2","R-029, R-032","needs: empty-account (a new test account, or one with no creations).","new",""
+"TC-037","Empty states","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has no image creations
+3. Creations › Image open","Click 「Explore Image Tools」","The image tool category opens","P2","R-029","needs: empty-account.","new",""
+"TC-038","Empty states","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has no video creations
+3. Creations › Video open","1. Read the tab
+2. Click 「Explore Video Tools」","Step 1: the tab shows only 「You don’t have any video creations yet」 and one blue button 「Explore Video Tools」
+Step 1: the tag row, the sort and the search icon are hidden
+Step 2: the video tool category opens","P2","R-030, R-032","needs: empty-account.","new",""
+"TC-039","Empty states","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has no audio creations
+3. Creations › Audio open","1. Read the tab
+2. Click 「Explore Audio Tools」","Step 1: the tab shows only 「You don’t have any audio creations yet」 and one blue button 「Explore Audio Tools」
+Step 1: the tag row, the sort and the search icon are hidden
+Step 2: the audio tool category opens","P2","R-031, R-032","needs: empty-account.","new",""
+"TC-040","Empty states","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has no image creations
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Creations › Image open","Read the tab","The tab shows only 「You don’t have any image creations yet」 and the blue button 「Explore Image Tools」
+The tag line, the sort and the search icon are hidden","P3","R-033","needs: empty-account.","new",""
+"TC-041","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has six or more image creations and none pinned
+3. Creations › Image open","1. Hover the third card
+2. Click its pin","Step 1: a pin shows on the card
+Step 2: the card moves to the first place in a row of its own
+Step 2: the other cards start on the next row, with a thin divider between
+Step 2: no 「Pinned」 text shows","P1","R-034","","new",""
+"TC-042","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has more image creations than two rows hold
+3. Creations › Image open","Pin cards one by one until the pinned cards fill more than one row","The pinned cards take two rows of their own
+The unpinned cards start on the row after them, below the thin divider","P2","R-034","","new",""
+"TC-043","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has two pinned image creations
+3. Creations › Image open","Reload the page","The same two cards are still pinned in their own row above the divider","P2","R-136","Product rules KP-031, KP-068.","new",""
+"TC-044","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has two creations of one tool in the Image tab, one of them pinned, and a pinned creation of another tool
+3. Creations › Image open","Select the first tool's tag","Only that tool's cards show
+Its pinned card comes first, above the divider","P2","R-035","","new",""
+"TC-045","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has two image creations whose names share a word, one of them pinned
+3. Creations › Image open","1. Click the search icon
+2. Type the shared word","The two matching cards show
+The pinned one comes first, above the divider","P2","R-035","","new",""
+"TC-046","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has one pinned image creation
+3. Creations › Image open with the sort Created (New-Old)","1. Hover the pinned card
+2. Click its pin","The card is no longer pinned and returns to its place by creation time
+The pinned row and divider are gone","P2","R-034","Assumption Q-10: the pin toggles; any other way to unpin is recorded as a Fail (question).","new",""
+"TC-179","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations made at different times
+3. The browser has no sort saved for Creations (a fresh Chrome profile)
+4. Creations › Image open","Open the sort menu","The options read Created (New-Old), Created (Old-New), Alphabetical (A-Z), Alphabetical (Z-A) in this order
+Created (New-Old) is selected
+The grid shows the newest creation first","P1","R-037","","new",""
+"TC-047","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has two pinned and four unpinned image creations made at different times
+3. Creations › Image open","Choose Created (Old-New) in the sort menu","The pinned cards are ordered oldest first among themselves
+The unpinned cards are ordered oldest first among themselves, below the divider","P2","R-037, R-038","","new",""
+"TC-048","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has two pinned and four unpinned image creations with names starting with different letters
+3. Creations › Image open","Choose Alphabetical (A-Z) in the sort menu","The pinned cards are ordered A to Z among themselves
+The unpinned cards are ordered A to Z among themselves, below the divider","P2","R-037, R-038","","new",""
+"TC-049","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has two pinned and four unpinned image creations with names starting with different letters
+3. Creations › Image open","Choose Alphabetical (Z-A) in the sort menu","The pinned cards are ordered Z to A among themselves
+The unpinned cards are ordered Z to A among themselves, below the divider","P2","R-037, R-038","","new",""
+"TC-050","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations in the Image, Video and Audio tabs
+3. Creations › Image open","1. Choose Alphabetical (A-Z) in the sort menu
+2. Click the Video tab
+3. Click the Audio tab
+4. Open the Home page
+5. Open Creations again
+6. Reload the page","Steps 2–3: each tab shows Alphabetical (A-Z) selected and its cards A to Z
+Steps 5–6: Alphabetical (A-Z) is still selected","P2","R-039","","new",""
+"TC-051","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations
+3. Alphabetical (A-Z) chosen in Creations in this Chrome profile
+4. A second Chrome profile that has never opened Creations, signed in to the same account","Open Creations › Image in the second profile","The sort shows Created (New-Old), the default, not Alphabetical (A-Z)","P3","R-039","The sort is kept in the browser, not the account.","new",""
+"TC-052","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations
+3. Creations page sort set to Alphabetical (A-Z)
+4. Photo Editor open with its Creations panel","1. Read the panel's sort
+2. Choose Created (Old-New) in the panel
+3. Reload Photo Editor and open the panel again
+4. Open the Creations page","Step 3: the panel still shows Created (Old-New)
+Steps 1 and 4: record whether the panel and the Creations page share one choice (Q-4)","P3","R-040","Q-4: whether the panel shares the page's choice is recorded for PM, not judged.","new",""
+"TC-053","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations
+3. Creations page sort set to Alphabetical (A-Z)
+4. Video Editor open with its Creations panel","1. Read the panel's sort
+2. Choose Created (Old-New) in the panel
+3. Reload Video Editor and open the panel again
+4. Open the Creations page","Step 3: the panel still shows Created (Old-New)
+Steps 1 and 4: record whether the panel and the Creations page share one choice (Q-4)","P3","R-040","Q-4: whether the panel shares the page's choice is recorded for PM, not judged.","new",""
+"TC-054","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has four or more image creations and none pinned
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Creations › Image open","Tap the pin of the third card","The card moves to the first place in a row of its own
+The other cards start on the next row, with a thin divider between and no 「Pinned」 text","P3","R-036","","new",""
+"TC-055","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Creations › Image open with the sort Created (New-Old)","1. Tap the sort control
+2. Tap Alphabetical (A-Z)
+3. Tap the sort control again","Step 1: a bottom sheet opens with the four sort options and Created (New-Old) ticked
+Step 2: the cards are ordered A to Z
+Step 3: Alphabetical (A-Z) is ticked","P2","R-041","","new",""
+"TC-056","Pin and sort","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations from more tools than the tag row holds
+3. Creations › Image open","1. Open the sort menu
+2. Click More (n)
+3. Click the sort control again","Step 1: the sort menu opens beside its control, does not cover it, and shows all four options
+Step 2: the sort menu closes and More opens beside its control, showing every tool or scrolling to it
+Step 3: More closes, only the sort menu is open, and the selected option looks selected","P3","R-142, R-141","Product rules KP-050, KP-051, KP-056, KP-058.","new",""
+"TC-057","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations from more tools than one row of tags holds
+3. Creations › Image open","1. Read the tag row from left to right
+2. Click More (n) and count the tools listed","Step 1: the row reads All (count), the tool tags, More (n), with More (n) right after the last tag
+Step 2: n equals the number of tools in More, not the number of their creations","P1","R-042, R-045","KC #aaceb49bb5c8.","new",""
+"TC-058","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a known number of completed image creations, one failed image creation and one image task still generating
+3. Creations › Image open","Read All's count and the count of the generating task's tool tag","All's count equals the completed image creations only
+The tool tag's count equals that tool's completed creations only
+The generating and the failed card are in the grid under All but not counted","P1","R-047","KC #28c27bb397e6. needs: failed-creation.","new",""
+"TC-059","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a known number of completed video creations and one video task still generating
+3. Creations › Video open","Read All's count and the count of the generating task's tool tag","All's count equals the completed video creations only
+The tool tag's count equals that tool's completed creations only
+The generating card is in the grid under All but not counted","P2","R-047","KC #28c27bb397e6.","new",""
+"TC-060","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a known number of completed audio creations and one audio task still generating
+3. Creations › Audio open","Read All's count and the count of the generating task's tool tag","All's count equals the completed audio creations only
+The tool tag's count equals that tool's completed creations only
+The generating card is in the grid under All but not counted","P2","R-047","KC #28c27bb397e6.","new",""
+"TC-061","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. A task submitted a moment ago with a tool that has no other creation in its tab, still generating","1. Open Creations on the task's tab
+2. Find the tool's tag on the row or in More
+3. Select that tag","Step 2: the tool's tag is there and shows no number (no 「(0)」)
+Step 3: the grid shows the generating card","P1","R-046, R-048","KC #28c27bb397e6.","new",""
+"TC-062","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a failed creation of a tool with no completed creation in that tab","1. Open Creations on that tab
+2. Find the tool's tag on the row or in More
+3. Select that tag","Step 2: the tool's tag is there and shows no number
+Step 3: the grid shows the failed card","P2","R-046, R-048","needs: failed-creation.","new",""
+"TC-063","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has two completed creations of one tool and a task of the same tool still generating
+3. Creations open on that tab","Read the tool's tag","The tag shows 2, the completed creations only","P2","R-048","","new",""
+"TC-064","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has never added or removed a tag, with image creations from more tools than one row holds
+3. Creations › Image open","Read the tag row and More","The row holds one full row of tool tags, taken from the tab's latest results
+The other tools are in More","P2","R-049","Write down the row's order for TC-065 and TC-066.","new",""
+"TC-065","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has never added or removed a tag, whose Image tag row is not full yet (order written down)
+3. A new image creation made with a tool that had no image creation before","Open Creations › Image and read the tag row","The new tool's tag is added at the end of the row
+The tags already on the row keep their places","P2","R-050","","new",""
+"TC-066","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has never added or removed a tag, whose Image tag row is full (order written down)
+3. A new image creation made with a tool that had no image creation before","Open Creations › Image and read the tag row and More","The row is unchanged
+The new tool is in More","P3","R-050","","new",""
+"TC-067","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations from more tools than the tag row holds
+3. Creations › Image open, row order and More (n) written down","1. Click More (n)
+2. Choose a tool","The tool's tag is added at the end of the row, right before More
+The other tags keep their places
+More (n) goes down by 1","P1","R-051, R-045","","new",""
+"TC-068","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations from more tools than two rows of tags hold
+3. Creations › Image open","Add tools from More one by one until the row wraps twice","The tags wrap onto a second and a third row
+Every added tag stays on the rows and none is pushed into More
+More (n) follows the last tag","P2","R-044, R-051","","new",""
+"TC-069","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose Image tag row has been customized (a tag added or removed), All's count written down
+3. A new image creation made with a tool that is neither on the row nor in More","Open Creations › Image and read the tag row, More, All and the grid","The row is exactly as the user left it
+The new tool is only in More
+The new card comes first after the pinned row
+All's count is 1 higher","P2","R-052","","new",""
+"TC-070","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose Image tag row has been customized (order written down)
+3. A second Chrome profile signed in to the same account","1. Reload Creations › Image
+2. Open Creations › Image in the second profile","Steps 1–2: the row shows the same tags in the same order","P2","R-043, R-052, R-136","Product rules KP-031, KP-068.","new",""
+"TC-071","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has never added or removed a tag
+3. Creations › Image open","1. Hover a system-placed tag
+2. Click its ×
+3. Make a new creation with that tool
+4. Reload Creations › Image","Step 1: × shows on the tag
+Step 2: the tag leaves the row and is listed in More
+Step 4: the tag is still not on the row","P1","R-053","","new",""
+"TC-072","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose Image tag row holds a tool with only one image creation
+3. Creations › Image open","Delete that creation","The tool's tag is removed from the row","P2","R-054","","new",""
+"TC-073","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations from more tools than the tag row holds
+3. Creations › Image open","Click More (n)","More lists only tools that have results and are not on the row
+They are ordered A to Z by tool name
+Each shows its count","P2","R-055","","new",""
+"TC-074","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations from more tools than the tag row holds
+3. More open on Creations › Image","1. Type part of one tool's name in lower case in More's search box
+2. Clear the box with Backspace","Step 1: More narrows to the tools whose names contain the typed part, whatever the case, as each letter is typed
+Step 2: every tool in More shows again","P2","R-056","","new",""
+"TC-075","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations from more tools than the tag row holds
+3. More open on Creations › Image","Type zzzz in More's search box","More shows 「No results found.」","P3","R-056","","new",""
+"TC-076","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations from three or more tools
+3. Creations › Image open","1. Hover a tool tag
+2. Click the tool tag
+3. Click 「All」","Step 1: the hover state shows
+Step 2: the tag looks selected and the grid shows only that tool's cards
+Step 3: All looks selected and every card shows again","P1","R-057, R-141","Product rules KP-050, KP-056.","new",""
+"TC-077","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations from three or more tools
+3. Creations › Image open with a tool tag selected","1. Open the Home page
+2. Open Creations again
+3. Select a tool tag
+4. Reload the page","Step 2: All is selected
+Step 4: All is selected","P2","R-057","","new",""
+"TC-078","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose Image tag row holds more tags than fit at 1280 px
+3. Creations › Image open at 1440 × 900 with a tag selected, Alphabetical (A-Z) chosen and a search text typed","1. Resize the window to 1280 × 720
+2. Set the browser zoom to 150 %
+3. Restore 100 % and 1440 × 900","Steps 1–2: the tags wrap onto more rows and none moves into More
+Steps 1–2: the tabs, tag rows, sort, search and cards stay reachable, by scrolling if needed
+Step 3: the selected tag, Alphabetical (A-Z) and the search text are unchanged","P2","R-058, R-143","Product rules KP-028, KP-052, KP-053.","new",""
+"TC-079","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose Image tag row holds more tags than one phone-width line
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Creations › Image open","Swipe the tag line sideways","The tags are one line that scrolls sideways with no wrap
+A 「+」 stays fixed at the right end
+Every tag shows × without hovering","P2","R-059","","new",""
+"TC-080","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations from tools not on the tag line
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Creations › Image open","1. Tap 「+」
+2. Type part of a tool name in the sheet's search
+3. Tap that tool","Step 1: a bottom sheet opens with a search and the other tools A to Z, each with its count
+Step 2: the list narrows to the matching tools
+Step 3: the tool's tag is added at the end of the line and is selected, and the grid shows its cards","P2","R-060","","new",""
+"TC-081","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations from tools not on the tag line
+3. A desktop Chrome profile at 1440 × 900 and a second profile held at 375 × 812, both signed in to the account","1. Add a tool with 「+」 in the mobile layout
+2. Reload Creations › Image in the desktop profile","Step 2: the desktop row holds the same tags in the same order, the added one last","P2","R-061, R-043","","new",""
+"TC-082","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has AI Removal results made both with and without generative AI
+3. Creations › Image open","1. Find 「AI Removal」 and 「Generative AI Removal」 on the row or in More
+2. Select each in turn and count the cards
+3. Read each card's tool tag","Step 1: the two are separate tags, each with its own count
+Step 2: each count equals the completed cards its filter shows
+Step 3: the cards' tool tags read 「AI Removal」 or 「Generative AI Removal」 to match","P2","R-062","KC #c14db96dc4f1.","new",""
+"TC-083","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has Image Enhancer results made both with and without generative AI
+3. Creations › Image open","1. Find 「Image Enhancer」 and 「Generative AI Enhance」 on the row or in More
+2. Select each in turn and count the cards
+3. Read each card's tool tag","Step 1: the two are separate tags, each with its own count
+Step 2: each count equals the completed cards its filter shows
+Step 3: the cards' tool tags read 「Image Enhancer」 or 「Generative AI Enhance」 to match","P2","R-062","KC #c14db96dc4f1.","new",""
+"TC-084","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an Image to Video Motion Path video and an AI Video Generator video made with reference material
+3. Creations › Video open","1. Read the Motion Path video's card tag
+2. Select Image to Video and count its cards
+3. Select AI Video Generator and count its cards","Step 1: the card tag reads Image to Video
+Step 2: the Motion Path video is under Image to Video and the tag's count equals the completed cards shown
+Step 3: the AI Video Generator count equals the completed cards shown, without the Motion Path video","P2","R-063","KC #e8a6bb719c67.","new",""
+"TC-085","Tool tags","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations of one tool in both the Image and the Video tab, that tool on neither row
+3. Video tag row written down","1. Add that tool from More in the Image tab
+2. Open the Video tab","Step 2: the Video row is unchanged (assumption Q-2: one tag list per tab)
+Any other outcome is recorded as a Fail (question) for PM","P3","R-148, R-043","Q-2.","new",""
+"TC-086","In-page search","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations
+3. Creations › Image open","Click the search icon beside the sort","A search field opens with the placeholder 「Search creations」","P1","R-064","","new",""
+"TC-087","In-page search","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations of two tools whose names share a word
+3. Creations › Image open with the search field open","1. Type the shared word one letter at a time
+2. Select one of the two tools' tags","Step 1: the grid narrows to matching names as each letter is typed, with no Enter needed
+Step 2: only that tool's matching cards show","P1","R-065","","new",""
+"TC-088","In-page search","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a failed image creation
+3. An image task submitted a moment ago, still generating, its name read from the card","1. Search the generating card's name
+2. Search the failed card's name","Step 1: the generating card is found
+Step 2: the failed card is found","P2","R-066","needs: failed-creation.","new",""
+"TC-089","In-page search","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations from three or more tools
+3. Creations › Image open, All and tag counts written down","Search a word that matches only some cards","All and every tag keep their counts","P2","R-067","","new",""
+"TC-090","In-page search","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account with more image creations than three screens load, one of them with a unique name near the end of the list
+3. Creations › Image opened and not scrolled","1. Search the unique name
+2. Search a word that matches more cards than one screen loads
+3. Scroll to the bottom","Step 1: skeleton cards show until the result arrives, and the creation is found
+Step 3: more matching cards load on scrolling, with the bottom loading indicator","P1","R-068, R-069","KC #7d471a2f70ff.","new",""
+"TC-091","In-page search","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations
+3. Creations › Image open with a search text that narrows the grid","Click × in the search field","The text is cleared and the field closes
+Every card of the tab shows again","P2","R-070","","new",""
+"TC-092","In-page search","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations
+3. Creations › Image open with the search field open","Type qqqqzz","The page shows 「No results found.」 and 「Please try a different search.」
+The typed text is not repeated in the message","P2","R-071","","new",""
+"TC-093","In-page search","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image and video creations sharing a word in their names
+3. Creations › Image open","1. Search the shared word
+2. Click the Video tab
+3. Click the Audio tab","Step 2: the search field keeps the word and the Video grid shows only matching names
+Step 3: the field still holds the word and Audio is filtered by it","P2","R-073","","new",""
+"TC-094","In-page search","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Creations › Image open","1. Tap the search icon
+2. Type a word that matches some cards
+3. Tap ×","Step 1: the title bar is replaced by the search field
+Step 2: the grid is filtered
+Step 3: the text is cleared, the field closes, and the title bar is back","P3","R-072","","new",""
+"TC-095","Card actions","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations
+3. Creations › Image open","Hover a completed card","A checkbox shows at the card's top left
+More and pin show at its top right, More to the left of pin","P1","R-074","","new",""
+"TC-096","Card actions","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations
+3. The current release's My Library More menu items for an image result written down (before the build is deployed)
+4. Creations › Image open","1. Hover a completed card
+2. Click More
+3. Press each item once, closing any dialog it opens with its own cancel or close","Step 2: the menu holds the same items in the same order as the written-down My Library menu
+Step 3: each item does what it did in My Library","P2","R-075","Assumption Q-12. Record today's menu on demo now. Open in Editor is spec S06's; here it is only pressed.","new",""
+"TC-097","Card actions","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Creations › Image open","Read a completed card without touching it","The card shows a checkbox, ⋯ and pin, in the desktop order
+No 「Select」 text button shows on the page","P2","R-076","","new",""
+"TC-098","Card actions","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations
+3. The current release's mobile My Library More items for an image result written down (before the build is deployed)
+4. Chrome window held at 375 × 812 (mobile layout)
+5. Creations › Image open","Tap ⋯ on a completed card","A bottom sheet opens with the same items as the written-down mobile More","P3","R-077","Assumption Q-12.","new",""
+"TC-099","Loading","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations from more tools than one tag row holds
+3. Chrome DevTools network throttling set to Slow 3G
+4. Screen recording running","Open Creations for the first time in this session","The tabs, the sort and the search icon show from the start
+All shows at once with a spinner where its count goes until the number shows
+Five tag placeholders without text, with a breathing effect, follow All and are replaced by the real tags
+More shows only once it has loaded
+Skeleton cards show until the cards load","P2","R-078, R-079, R-080, R-082","Evidence: screen recording of the whole load. Placeholder colour and animation are Design's and not judged.","new",""
+"TC-100","Loading","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations from more tools than one tag row holds
+3. Chrome DevTools network throttling set to Slow 3G
+4. Screen recording running","Open Creations for the first time in this session and watch the moment the real tags appear","If the tags show before their counts: each tag shows a spinner where its count goes, as All does
+No temporary number shows on any tag before its real count
+More shows its number","P3","R-081","Evidence: screen recording. If tags and counts always arrive together, record it (the state cannot be forced).","new",""
+"TC-101","Loading","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations in the Image and Video tabs
+3. Chrome DevTools network throttling set to Slow 3G
+4. Creations › Image loaded in this session, Video not opened yet","Click the Video tab","The Video tab shows the loading state (All with a spinner, tag placeholders, skeleton cards) until its data loads
+The tabs, the sort and the search icon stay shown","P3","R-078","","new",""
+"TC-102","Loading","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations from more tools than one tag line holds
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Chrome DevTools network throttling set to Slow 3G","Open Creations for the first time in this session","All with a spinner, tag placeholders and skeleton cards show as on desktop
+「+」 shows only once loaded","P3","R-082","","new",""
+"TC-103","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account on a plan where some of its results carry a watermark that only an upgrade removes (the ones the current My Library would not preview or download), and some do not
+3. Creations open on that result's tab","Read the cards","Each watermark-upgrade result carries a small premium icon on its thumbnail
+Results that need no upgrade carry no premium icon","P1","R-083, R-084","The icon's final place is Design's.","new",""
+"TC-104","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an upgrade-needed creation
+3. Creations open on its tab","Click the upgrade-needed card","No preview opens
+A window opens with the title 「Upgrade to use this creation」
+Its text reads 「This creation has a watermark on your current plan. Upgrade to use it without a watermark and unlock all premium features.」
+It has the button 「Upgrade now」
+「My Library actions are limited with you current plan」 does not show","P1","R-085, R-089","Product rule KP-041.","new",""
+"TC-105","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an upgrade-needed creation
+3. The upgrade window open from its card","Close the window","The window closes and the Creations page stays open on the same tab","P2","R-090","","new",""
+"TC-106","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an upgrade-needed creation
+3. The upgrade window open from its card","Click 「Upgrade now」","The subscription window opens as it does from today's upgrade prompts
+Nothing is bought (close it without paying)","P1","R-089","","new",""
+"TC-107","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an upgrade-needed creation
+3. Creations open on its tab","1. Hover the card
+2. Click More
+3. Click 「Open in Editor」","The upgrade window 「Upgrade to use this creation」 opens
+No editor opens","P1","R-086","","new",""
+"TC-108","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an upgrade-needed creation
+3. Creations open on its tab","1. Hover the card
+2. Click More
+3. Click 「Download」","The upgrade window 「Upgrade to use this creation」 opens
+Nothing is downloaded","P1","R-086","","new",""
+"TC-109","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an upgrade-needed creation
+3. Creations open on its tab","1. Hover the card
+2. Click More
+3. Click Rename
+4. Type a new name and confirm","The card shows the new name
+No upgrade window opens","P2","R-087","","new",""
+"TC-110","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an upgrade-needed creation
+3. Creations open on its tab","1. Hover the card
+2. Click its pin","The card moves to the pinned row
+No upgrade window opens","P2","R-087","","new",""
+"TC-111","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an upgrade-needed creation it may lose
+3. Creations open on its tab","1. Hover the card
+2. Click More
+3. Click Delete and confirm as the menu asks","The card is deleted
+No upgrade window opens","P2","R-087","Destructive: run after the other upgrade-needed rows on this card.","new",""
+"TC-112","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has upgrade-needed and normal creations in one tab
+3. Creations open on that tab","1. Hover an upgrade-needed card
+2. Tick its checkbox
+3. Click 「Select All」","Step 1: the card shows a checkbox like the other cards
+Step 3: every card is selected, the upgrade-needed ones included","P2","R-088","KC #dcb1720871de. Assumption Q-11: 「Select All」 appears once a checkbox is ticked.","new",""
+"TC-113","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has upgrade-needed and normal creations in one tab
+3. Creations open on that tab with one normal card ticked","Press Ctrl+A","Every card is selected, the upgrade-needed ones included","P2","R-088","Windows: Ctrl+A (⌘+A is the Mac key, not run here).","new",""
+"TC-114","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an upgrade-needed and a normal creation it may lose in one tab
+3. Creations open on that tab","1. Tick the two cards
+2. Delete the selection in a batch, confirming as asked","Both cards are deleted
+No upgrade window opens","P2","R-088","Destructive. Batch download with an upgrade-needed card is spec S12's (not in this spec set).","new",""
+"TC-115","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that had an upgrade-needed creation and has since been upgraded to a plan without the watermark","1. Open Creations on that creation's tab
+2. Click the card
+3. Download it from More","Step 1: the premium icon is gone
+Step 2: the preview opens
+Step 3: the file downloads","P2","R-091","needs: plan-upgrade (a purchase or a plan change only the user can approve).","new",""
+"TC-116","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an upgrade-needed creation
+3. Photo Editor open with its Creations panel","Click the upgrade-needed creation in the panel","The window 「Upgrade to use this creation」 opens with the same text and 「Upgrade now」 as on the Creations page","P2","R-092","","new",""
+"TC-117","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an upgrade-needed video creation
+3. Video Editor open with its Creations panel","Click the upgrade-needed creation in the panel","The window 「Upgrade to use this creation」 opens with the same text and 「Upgrade now」 as on the Creations page","P2","R-092","","new",""
+"TC-118","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an upgrade-needed creation and a normal one in one tab
+3. Chrome window held at 375 × 812 (mobile layout)
+4. Creations open on that tab","1. Read the upgrade-needed card
+2. Tap the card
+3. Close the window
+4. Tick its checkbox and the normal card's checkbox","Step 1: the card carries the premium icon and a checkbox
+Step 2: the window 「Upgrade to use this creation」 opens
+Step 4: both cards are selected","P2","R-093","KC #dcb1720871de.","new",""
+"TC-119","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account without Creator Pro or Studio Pro that has used fewer than 3 free Image Enhancer downloads
+3. An Image Enhancer (Classic) result in Creations › Image","1. Read its card
+2. Click the card
+3. Download it from More","Step 1: no premium icon
+Step 2: the preview opens
+Step 3: the file downloads","P2","R-094","One-way state: uses a free download. Run before TC-120.","new",""
+"TC-120","Upgrade-needed creations","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account without Creator Pro or Studio Pro that has used its 3 free Image Enhancer downloads
+3. An Image Enhancer (Classic) result in Creations › Image","1. Read its card
+2. Click the card","Step 1: the card carries the premium icon
+Step 2: the window 「Upgrade to use this creation」 opens and no preview","P2","R-094","Uses up the account's free downloads (one-way): run last in the segment.","new",""
+"TC-121","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. An image file named selfie_beach.jpg","1. Start an image tool with selfie_beach.jpg as its only source
+2. Write down the browser's local date and time when submitting
+3. Open Creations on the result's tab while it generates","The generating card is named selfie_beach_{YYMMDD}_{HHMM}, with the submit date and time","P1","R-095, R-100","Assumption Q-3: local time of the browser.","new",""
+"TC-122","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an image creation renamed to my_pick
+3. A tool that offers Choose from MyEdit","1. Pick my_pick with Choose from MyEdit as the only source
+2. Submit the task","The new creation is named my_pick_{YYMMDD}_{HHMM}, with the submit date and time","P2","R-101","","new",""
+"TC-123","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an uploaded image renamed to my_upload
+3. A tool that offers Recent","1. Pick my_upload from Recent as the only source
+2. Submit the task","The new creation is named my_upload_{YYMMDD}_{HHMM}, with the submit date and time","P3","R-101","","new",""
+"TC-124","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. A tool that takes two or more source files
+4. Images beach_01.jpg and beach_02.jpg","1. Add beach_01.jpg to the first upload slot
+2. Add beach_02.jpg to the second slot
+3. Submit the task","The new creation is named beach_01_{YYMMDD}_{HHMM}","P2","R-102","","new",""
+"TC-125","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. A tool that takes a reference or style image beside a sample, default model or template
+4. An image named ref_style.jpg","1. Choose a sample, default model or template
+2. Add ref_style.jpg as the reference or style image
+3. Submit the task","The new creation is named ref_style_{YYMMDD}_{HHMM}","P3","R-102","","new",""
+"TC-126","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. A tool that offers samples","1. Start the tool with a sample only, no file of the user's
+2. Submit the task","The new creation is named {Tool name}_{YYMMDD}_{HHMM} with the tool's English name
+It does not start with MyEdit_","P2","R-102, R-103","","new",""
+"TC-127","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. A tool that offers templates","1. Start the tool with a template only, no file of the user's
+2. Submit the task","The new creation is named {Tool name}_{YYMMDD}_{HHMM} with the tool's English name","P3","R-102, R-103","","new",""
+"TC-128","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account","1. Open AI Image Generator
+2. Type a prompt and generate without any file","The new creation is named AI Image Generator_{YYMMDD}_{HHMM}
+It is not named MyEdit_YYMMDD_HHMM","P1","R-103","","new",""
+"TC-129","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. A tool that makes several results in one task
+4. An image named family_trip.jpg","1. Start the tool with family_trip.jpg as the source
+2. Submit a task that makes two or more results","The results are named family_trip_{YYMMDD}_{HHMM}-1, family_trip_{YYMMDD}_{HHMM}-2 and so on","P2","R-104","","new",""
+"TC-130","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. An image named clash.jpg","1. Submit a task with clash.jpg as the source
+2. Submit a second task with clash.jpg within the same minute
+3. Read both names","The second creation takes the next free number (clash_{YYMMDD}_{HHMM}-1 or the next one free), so no two creations share a name","P3","R-104","","new",""
+"TC-131","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Images agent_a.jpg and agent_b.jpg","1. Open Agent
+2. Attach agent_a.jpg first and agent_b.jpg second
+3. Ask Agent for an image result","The new creation is named agent_a_{YYMMDD}_{HHMM}","P2","R-105","","new",""
+"TC-132","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account","1. Open Agent
+2. Ask for an image with no file attached","The new creation is named {Tool name}_{YYMMDD}_{HHMM} with the name of the tool Agent used","P2","R-105","","new",""
+"TC-133","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. An image whose file name without extension is 130 characters long","Submit a task with that image as the only source","The new creation's name is at most 128 characters
+The source part is shortened and _{YYMMDD}_{HHMM} is complete","P2","R-098","","new",""
+"TC-134","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has a creation made from a picked creation (TC-122) or an uploaded file, its name written down","1. Rename the source
+2. Reload Creations
+3. Delete the source
+4. Reload Creations","Steps 2 and 4: the creation's name is unchanged","P3","R-096","","new",""
+"TC-135","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose My Library result names were recorded before the build with this feature was deployed","Search five recorded results by their recorded names in Creations","Each is found under exactly its recorded name","P2","R-097","Uses the same record as TC-013.","new",""
+"TC-136","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an image creation
+3. Creations › Image open","1. Rename the creation through More
+2. Reload the page","The creation shows the new name after the reload","P2","R-099","","new",""
+"TC-137","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. A task submitted that will fail, its generating card's name written down","Open Creations after the task failed","The failed card keeps the name the generating card showed","P3","R-095","needs: failure-fixture (no way to make a task fail on demand is known).","new",""
+"TC-138","Creation names","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has an image creation made on this build (not upgrade-needed)
+3. Creations › Image open","Download the creation from More","Record the downloaded file's name and extension beside the creation's name (Q-9)
+Any outcome is recorded as a Fail (question) for PM until the file name is specified","P3","R-146","Product rule KP-070.","new",""
+"TC-139","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations
+3. Creations › Image open","1. Click the Video tab
+2. Click the Audio tab","Step 1: the address ends in /cloud/creations/video
+Step 2: the address ends in /cloud/creations/audio
+No address contains /cloud/library/","P1","R-106","","new",""
+"TC-140","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations
+3. The site language set to one other than English","Open Creations from the sidebar","The address is …/cloud/creations/image with that language's locale segment","P3","R-106","Only the address is checked (no MUI).","new",""
+"TC-141","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations
+3. An old /cloud/library/… link of an image tool's folder, copied from the site before the build","Open the old link","The Creations Image tab opens","P2","R-107","Assumption Q-6. Copy the old links on demo now.","new",""
+"TC-142","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has video creations
+3. An old /cloud/library/… link of a video tool's folder, copied from the site before the build","Open the old link","The Creations Video tab opens","P2","R-107","Assumption Q-6.","new",""
+"TC-143","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has audio creations
+3. An old /cloud/library/… link of an audio tool's folder, copied from the site before the build","Open the old link","The Creations Audio tab opens","P2","R-107","Assumption Q-6.","new",""
+"TC-144","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has uploaded images
+3. The old Uploaded Images folder link, copied from the site before the build","Open the old link","The Uploads page opens on its image tab","P2","R-108","","new",""
+"TC-145","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has uploaded videos
+3. The old Uploaded Videos folder link, copied from the site before the build","Open the old link","The Uploads page opens on its video tab","P2","R-108","","new",""
+"TC-146","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has uploaded audio
+3. The old Uploaded Audio folder link, copied from the site before the build","Open the old link","The Uploads page opens on its audio tab","P2","R-108","","new",""
+"TC-147","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has Podcast Recordings
+3. The old Podcast Recordings folder link, copied from the site before the build","Open the old link","The Uploads page opens
+Record which tab it lands on (Q-5): any landing is recorded as a Fail (question) for PM","P2","R-108","Q-5.","new",""
+"TC-148","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations in every tab","Read each of the Image, Video and Audio tabs, its tag row, More and every card's More menu","No 「Create New」 appears anywhere in Creations","P2","R-109","","new",""
+"TC-149","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has video creations
+3. Creations › Video left on a tool tag and Alphabetical (A-Z)","1. Open Image to Video
+2. Start a task","The page moves to Creations › Video with All selected
+The new generating card is first after the pinned row","P1","R-111","Image to Video opens its My Library folder today; check the current release first.","new",""
+"TC-150","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations","1. Open AI Avatar
+2. Start a batch","The page moves to Creations › Image with All selected
+The new generating cards are first after the pinned row","P2","R-111","AI Avatar is named as a long task by the spec; confirm it opens its My Library folder today.","new",""
+"TC-151","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. An image long task finished and its email received","1. Read the email
+2. Click its link","Step 1: the email says Creations and never 「My Library」
+Step 2: …/cloud/creations/image opens with All selected and the new result first","P2","R-110, R-112","needs: mailbox. Server email template (EDM team).","new",""
+"TC-152","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. A video long task finished and its email received","Click the email's link","…/cloud/creations/video opens with All selected and the new result first","P2","R-110","needs: mailbox.","new",""
+"TC-153","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. Alphabetical (A-Z) chosen on Creations in this browser
+4. An image long task finished and its email received","Click the email's link in this browser","…/cloud/creations/image opens with All selected and the cards in Alphabetical (A-Z)","P3","R-110","needs: mailbox.","new",""
+"TC-154","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations
+3. Site language English","Read the sidebar, the avatar menu, the Creations page, the Uploads page and the result page of one image tool and one video tool","No text reads 「My Library」
+The results page is named 「Creations」, never 「My Creations」","P1","R-113","The full list of changed texts (Figma 4.11) is not read (Q-1).","new",""
+"TC-155","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. A tool page whose link opened its My Library folder in the current release (the link and whether it opened the same or a new browser tab written down before the build)","Click that link","The Creations tab of the result's media type opens with All selected
+It opens in the same or a new browser tab as written down","P2","R-115","Record such a link on demo now.","new",""
+"TC-156","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations","1. Open the avatar menu
+2. Click 「Creations」","Step 1: the menu has 「Creations」 and no 「My Library」 or Uploads item
+Step 2: the Creations page opens","P1","R-116, R-139","","new",""
+"TC-157","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations","Read the browser tab title on /cloud/creations/image, /video and /audio","Each title is readable and names the page
+None shows a string key, 「undefined」 or another page's title","P3","R-147","Product rule KP-074.","new",""
+"TC-158","URLs and links","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out (Guest)","Open …/cloud/creations/image directly","No Creations list shows (a sign-in prompt or a redirect is expected)
+Record what shows (Q-8): any other outcome is a Fail (question)","P3","R-140","Product rule KP-046.","new",""
+"TC-159","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. A Character Motion Swap task failed and its email received","Read the email's failure text","It reads 「This may be due to an unsupported image or video format, content that violates our policy, or temporary server issues. To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}」 with the feature's name in place of {{.FeatureName}}
+「My Library」 does not appear","P3","R-119, R-118","needs: mailbox, failure-fixture. Server email (EDM team).","new",""
+"TC-160","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. A Video to Anime task failed and its email received","Read the email's failure text","It reads 「This may be due to an unsupported video format, content that violates our policy, or temporary server issues. To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}」 with the feature's name in place of {{.FeatureName}}
+「My Library」 does not appear","P3","R-120, R-118","needs: mailbox, failure-fixture.","new",""
+"TC-161","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. An Image to Video task failed and its email received","Read the email's failure text","It reads 「This may be due to an unsupported image format, content that violates our policy, or temporary server issues.」, a line break, and 「To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}」 with the feature's name in place of {{.FeatureName}}
+「My Library」 does not appear","P3","R-121, R-118","needs: mailbox, failure-fixture.","new",""
+"TC-162","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. A Video Edit by Chat task failed and its email received","Read the email's failure text","It reads 「This may be due to an unsupported video format, content that violates our policy, or temporary server issues. To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}」 with the feature's name in place of {{.FeatureName}}
+「My Library」 does not appear","P3","R-122, R-118","needs: mailbox, failure-fixture.","new",""
+"TC-163","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. An AI Cinematic Shorts task failed and its email received","Read the email's failure text","It reads 「This may be due to an unsupported image format, content that violates our policy, or temporary server issues.」, a line break, and 「To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}」 with the feature's name in place of {{.FeatureName}}
+「My Library」 does not appear","P3","R-123, R-118","needs: mailbox, failure-fixture.","new",""
+"TC-164","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. An AI Transition task failed and its email received","Read the email's failure text","It reads 「This may be due to an unsupported image format, content that violates our policy, or temporary server issues. To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}.」 with the feature's name in place of {{.FeatureName}}
+「My Library」 does not appear","P3","R-124, R-118","needs: mailbox, failure-fixture.","new",""
+"TC-165","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. An AI Multi-Angle task failed and its email received","Read the email's failure text","It reads 「This may be due to an unsupported image format, content that violates our policy, or temporary server issues. To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}.」 with the feature's name in place of {{.FeatureName}}
+「My Library」 does not appear","P3","R-125, R-118","needs: mailbox, failure-fixture.","new",""
+"TC-166","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. An AI Effect task failed and its email received","Read the email's failure text","It reads 「This may be due to an unsupported image format, content that violates our policy, or temporary server issues. To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}.」 with the feature's name in place of {{.FeatureName}}
+「My Library」 does not appear","P3","R-126, R-118","needs: mailbox, failure-fixture.","new",""
+"TC-167","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. A Video Restoration task failed and its email received","Read the email's failure text","It reads 「This may be due to content that violates our policy, or temporary server issues. To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}.」 with the feature's name in place of {{.FeatureName}}
+「My Library」 does not appear","P3","R-127, R-118","needs: mailbox, failure-fixture.","new",""
+"TC-168","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. A Video Enhancer task failed and its email received","Read the email's failure text","It reads 「This may be due to content that violates our policy, or temporary server issues. To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}.」 with the feature's name in place of {{.FeatureName}}
+「My Library」 does not appear","P3","R-128, R-118","needs: mailbox, failure-fixture.","new",""
+"TC-169","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. A Creative Reel task failed and its email received","Read the email's failure text","It reads 「This may be due to an unsupported image format, content that violates our policy, or temporary server issues. To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}.」 with the feature's name in place of {{.FeatureName}}
+「My Library」 does not appear","P3","R-129, R-118","needs: mailbox, failure-fixture.","new",""
+"TC-170","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. An Animated Chart task failed and its email received","Read the email's failure text","It reads 「This may be due to an unsupported or unreadable CSV file, no data found for your topic, content that violates our policy, or temporary server issues. To view more details, click the profile icon in the upper-right corner of the top navigation bar, select ""Creations"", and navigate to {{.FeatureName}}.」 with the feature's name in place of {{.FeatureName}}
+「My Library」 does not appear","P3","R-130, R-118","needs: mailbox, failure-fixture.","new",""
+"TC-171","Long-task emails","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose mailbox QA can read
+3. Every long-task email (success or failure) the account received during this run kept","Search the kept emails for 「My Library」","No email contains 「My Library」","P3","R-118","needs: mailbox. Covers templates not listed in the spec (kc-13 #4).","new",""
+"TC-172","Edge cases","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a free-plan test account that has a result needing no upgrade
+3. The same result's download (limit message, watermark) recorded on the current release before the build","Download the result from its card in Creations","The download limit and watermark are the same as recorded on the current release","P3","R-134","The 24-hour retention is not timed here; it is unchanged by this spec.","new",""
+"TC-173","Edge cases","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has two image creations of one tool
+3. Browser tab A on Creations › Image
+4. Browser tab B on Creations › Image with one of those creations open in its preview","1. In tab A delete the creation tab B previews
+2. Read tab A's counts
+3. Look at tab B
+4. Refresh tab B","Step 2: All and the tool's count are 1 lower at once
+Step 3: tab B's preview may stay open
+Step 4: tab B's preview is closed","P2","R-135","","new",""
+"TC-174","Entry › Avatar menu","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations from three or more tools in each tab
+3. Home page open","1. Open the avatar menu
+2. Click 「Creations」
+3. Click a tool tag
+4. Open the sort menu and choose Alphabetical (A-Z)
+5. Open the search and type one letter
+6. Hover a card and click its pin
+7. Click the Video tab","Step 2: Creations opens on the Image tab with All selected
+Steps 3–6: the tag filters, the sort reorders, the search filters and the card is pinned, with no error or empty page
+Step 7: the Video tab opens with the search text kept","P2","R-116, R-139","UI pass of this entry (pass 12): each control once, checklist from the primary rows.","new",""
+"TC-175","Entry › Long task started","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has video creations
+3. An Image to Video task just started, the page moved to Creations › Video (TC-149)","1. Click a tool tag
+2. Click 「All」
+3. Open the sort menu and choose Created (New-Old)
+4. Open the search and type the generating card's name
+5. Close the search with ×","Steps 1–5: each control responds as on the primary entry, with no error or empty page
+Step 4: the generating card is found","P2","R-111, R-066","UI pass of this entry (pass 12).","new",""
+"TC-176","Entry › Old My Library link","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has image creations
+3. An old /cloud/library/… image tool folder link copied before the build","1. Open the old link
+2. Read the address
+3. Click a tool tag
+4. Click the Audio tab","Step 2: the address is …/cloud/creations/image
+Steps 3–4: the tag filters and the Audio tab opens, with no error","P3","R-107, R-106","UI pass of this entry (pass 12). Assumption Q-6.","new",""
+"TC-177","Entry › Mobile Cloud menu","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has creations from three or more tools in each tab
+3. Chrome window held at 375 × 812 (mobile layout)","1. Tap 「Cloud」
+2. Tap 「Creations」
+3. Tap a tag
+4. Tap the sort control and choose Alphabetical (A-Z)
+5. Tap the search icon and type one letter
+6. Tap × in the search
+7. Tap the Video tab","Step 2: Creations opens on the Image tab with All selected and Cloud highlighted
+Steps 3–7: each control responds as the mobile rows say, with no error or empty page","P3","R-017, R-139","UI pass of this entry (pass 12).","new",""
+"TC-178","Entry › Video Tools page","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has video creations from two or more tools
+3. The Video Tools page open","1. Click 「Creations」 in the sidebar
+2. Click a tool tag
+3. Open the sort menu and choose Created (Old-New)
+4. Open the search and type one letter
+5. Click the Image tab","Step 1: Creations opens on the Video tab with All selected
+Steps 2–4: the tag filters, the sort reorders and the search filters, with no error
+Step 5: the Image tab opens with the search text kept","P3","R-003, R-073","UI pass of this entry (pass 12).","new",""

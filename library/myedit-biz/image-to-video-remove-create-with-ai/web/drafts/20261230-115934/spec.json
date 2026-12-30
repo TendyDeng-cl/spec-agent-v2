@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/image-to-video-remove-create-with-ai",
+  "platform": "web",
+  "title": "Image to Video: Remove 'Create with AI'",
+  "draft": "20261230-115934",
+  "created_at": "2026-12-30T03:59:34.052Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-image-to-video-remove-create-with-ai-20261230-e89817c.md",
+      "sha256": "779cdc25943b1322b35c7bfe192adbee0bdc276bdcdd00685a2ede08dc9d7e4d",
+      "bytes": 1783
+    }
+  ],
+  "spec_set_sha256": "d5bee681e657eca888917cf3ee57ecc32fb34ec77bb81d9672b2bb7fa105fa13"
+}

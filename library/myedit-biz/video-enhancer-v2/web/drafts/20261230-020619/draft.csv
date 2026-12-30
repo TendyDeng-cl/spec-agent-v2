@@ -1,0 +1,2063 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Entry,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on the test site with a Biz Pro test account
+2. Chrome at 1440 × 900","1. Open the navigation bar's AI Video category
+2. Find Video Enhancer","Video Enhancer is listed in the AI Video category
+It carries the 「New」 label, not 「Enhanced」
+Its position in the category is recorded (Q-3)",P2,"R-001, R-002","Q-3: the order follows MB-442, not in the spec set. Q-4: where the label shows.",new,
+TC-002,Entry,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. Chrome at 1440 × 900",Click Video Enhancer in the navigation bar's AI Video category,"The in-room import page opens with 「Choose a file」, a drop area and example videos under 「Try with an example」
+Mode, Enhance Style, Output Resolution, Frame Rate and Enhance are disabled
+No credits are shown",P1,"R-006, R-007",Primary entry.,new,
+TC-003,Entry,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page with no video",Read the text of the import area,"The lines read, in this order, 「Supported file formats: MP4, MOV」, 「Maximum file duration: 8 min」, 「Maximum file size: 10 GB」
+No resolution limit is shown",P3,"R-008, R-052",,new,
+TC-004,Entry,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. The tool page address recorded in TC-002","1. Open a new tab
+2. Open the tool page address directly","Step 2: the in-room import page opens, as in TC-002
+Step 2: the address is recorded (Q-6)",P2,R-006,Q-6: the tool URL is not in the spec.,new,
+TC-005,Entry,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)","1. Set the Chrome window (DevTools responsive mode) to 1200 px wide
+2. Look at the page",Step 2: the whole page is covered by the site's small-screen mask,P2,R-009,The mask's look and text are the site-wide ones (not in this spec).,new,
+TC-006,Entry,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)","1. Set the Chrome window (DevTools responsive mode) to 1201 px wide
+2. Look at the page","Step 2: no small-screen mask shows
+Step 2: the room can be used",P2,R-009,,new,
+TC-007,Import and upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page
+3. DevTools network throttling on, so the transfer takes several seconds","1. Click 「Choose a file」
+2. Pick a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. While the transfer runs, try each setting and Enhance","Step 3: every setting in the left panel is disabled
+Step 3: Enhance is disabled
+The transfer shows a visible state all the time (no more than 5 s without animation or 10 s with one without progress)",P1,R-010,,new,
+TC-008,Import and upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-007 done",Read the settings panel when the transfer completes,"The panel title is 「Video Enhancer Settings」
+It holds four settings: Mode, Enhance Style, Output Resolution, Frame Rate
+Mode is Standard
+Enhance Style is HD
+Output Resolution is 1080P
+Frame Rate is Same as source
+Enhance is enabled and shows a credit quote
+None of the old settings (Video Denoise, Lighting Adjustment, Frame Interpolation, Video Upscaler) appears",P1,"R-011, R-053, R-054, R-055, R-056, R-058, R-062","Q-14: the spec says three settings in one place. Q-15: old code-derived settings.",new,
+TC-009,Import and upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page","1. Drag a 10 s MOV (H.264, 1280 × 720, 30 fps) onto the import area
+2. Drop it","Step 2: the video enters the room
+Step 2: the settings become available",P1,"R-006, R-040",,new,
+TC-010,Import and upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page",Click the first example video under 「Try with an example」,"The example video loads into the room
+The settings become available",P2,R-006,,new,
+TC-011,Import and upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page",Choose a 10 s MP4 encoded in HEVC (H.265) at 1280 × 720 and 30 fps,"The video enters the room
+No error dialog shows",P2,R-046,,new,
+TC-012,Import and upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page","Choose a 5 min MP4 of about 1 GB (H.264, 1920 × 1080, 30 fps)","The video enters the room
+No error dialog shows (the 900 MB video-tool default does not apply)",P2,R-051,Q-15: the old code-derived limits (1843 MB / 3 min / 1080p) must not apply either.,new,
+TC-013,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)",Hover the tooltip of Mode,The tooltip reads 「Standard: Balanced enhancement. Works well for most videos. Professional: Stronger restoration for older or badly compressed footage. Takes much longer to process. Supports videos up to 2:30.」,P3,R-063,,new,
+TC-014,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)",Hover the tooltip of Enhance Style,"The tooltip reads 「HD: A crisper, more detailed picture. Best when footage looks soft or blurry. Natural: A gentler result that stays true to the original. Best when footage already looks good.」",P3,R-063,,new,
+TC-015,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)",Hover the tooltip of Output Resolution,The tooltip reads 「Resolution adjustment is supported up to 4K. Options lower than or equal to the original resolution are unavailable.」,P3,R-063,,new,
+TC-016,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)",Hover the tooltip of Frame Rate,The tooltip reads 「Frame rate adjustment is supported up to 120 fps.」,P3,R-063,,new,
+TC-017,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)",Open Output Resolution,"Original, 720P, 1080P and 4K are all enabled
+1080P is selected",P2,"R-056, R-057",Source 480p.,new,
+TC-018,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 1280 × 720, 30 fps)",Open Output Resolution,"720P is disabled
+Original, 1080P and 4K are enabled
+1080P is selected",P2,"R-056, R-057",Source 720p.,new,
+TC-019,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 1920 × 1080, 30 fps)",Open Output Resolution,"720P and 1080P are disabled
+Original and 4K are enabled
+4K is selected",P2,"R-056, R-057",Source 1080p.,new,
+TC-020,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 2560 × 1440, 30 fps)",Open Output Resolution,"720P and 1080P are disabled
+Original and 4K are enabled
+4K is selected",P2,"R-056, R-057",Source 1440p.,new,
+TC-021,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 960 × 540, 30 fps)",Open Output Resolution,"Original, 720P, 1080P and 4K are enabled (assumption, Q-22)
+1080P is selected
+Any other state is recorded as a Fail (question) for PM",P3,R-057,Q-22: the rule names 480p / 720p / 1080p / 1440p sources only.,new,
+TC-022,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 1 fps)",Open Frame Rate,"Same as source is the only option
+It is selected",P2,"R-058, R-061",Lowest end of the below-8 band.,new,
+TC-023,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 7 fps)",Open Frame Rate,"Same as source is the only option
+It is selected",P2,"R-058, R-061",Top of the below-8 band.,new,
+TC-024,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 7.5 fps)",Open Frame Rate,"The options are Same as source and 「16 fps」 (7.5 rounds to 8)
+Same as source is selected",P2,"R-058, R-060",Rounding to the nearest whole number (12.5 → 26 in the spec shows .5 rounds up).,new,
+TC-025,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 8 fps)",Open Frame Rate,"The options are Same as source and 「16 fps」
+Same as source is selected",P2,"R-058, R-060",Lowest end of the 8–24 band.,new,
+TC-026,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 12.5 fps)",Open Frame Rate,"The options are Same as source and 「26 fps」
+Same as source is selected",P2,"R-058, R-060",,new,
+TC-027,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 15 fps)",Open Frame Rate,"The options are Same as source and 「30 fps」
+Same as source is selected",P2,"R-058, R-060",,new,
+TC-028,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 23.976 fps)",Open Frame Rate,"The options are Same as source and 「48 fps」
+Same as source is selected",P2,"R-058, R-060",,new,
+TC-029,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)",Open Frame Rate,"The options are Same as source and 「48 fps」
+Same as source is selected",P2,"R-058, R-060",Top of the 8–24 band.,new,
+TC-030,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24.5 fps)",Open Frame Rate,"The options are Same as source and 50 fps only (24.5 rounds to 25)
+No 2× option of 「48 fps」 or 「50 fps」 from the 8–24 rule shows
+Same as source is selected",P2,"R-058, R-059",Edge between the 8–24 and 25+ bands.,new,
+TC-031,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 25 fps)",Open Frame Rate,"The options are Same as source and 50 fps only
+Same as source is selected",P2,"R-058, R-059",Lowest end of the 25+ band.,new,
+TC-032,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)",Open Frame Rate,"The options are Same as source, 50 fps and 60 fps
+100 fps and 120 fps are not offered
+Same as source is selected",P1,"R-058, R-059",Spec example 30 → 50 / 60.,new,
+TC-033,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 50 fps)",Open Frame Rate,"The options are Same as source, 60 fps and 100 fps
+50 fps and 120 fps are not offered
+Same as source is selected",P2,"R-058, R-059",,new,
+TC-034,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)",Open Frame Rate,"The options are Same as source, 100 fps and 120 fps
+50 fps and 60 fps are not offered
+Same as source is selected",P1,"R-058, R-059",Spec example 60 → 100 / 120.,new,
+TC-035,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 119.88 fps)",Open Frame Rate,"Same as source is the only option (119.88 rounds to 120)
+It is selected",P2,"R-058, R-059",,new,
+TC-036,Output settings,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page","1. Choose a 10 s MP4 (H.264, 854 × 480, exactly 120 fps)
+2. Open Frame Rate","Step 1: the video enters the room with no error dialog
+Step 2: Same as source is the only option",P2,"R-044, R-058, R-059",Highest end of the whole range.,new,
+TC-037,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 30 s MP4 (H.264, 854 × 480, 30 fps), default settings","1. Read the line under Enhance
+2. Hover ⓘ","Step 1: the line reads 「Enhance 30 seconds ({credits} credits/sec)」, {credits} being the Standard · 1080p · 30-fps-and-below rate (recorded, Q-1)
+Step 2: the tooltip reads 「Total credits depend on video duration and selected mode, resolution, and frame rate.」",P1,"R-064, R-068, R-069",Q-1: rate table not in the spec set.,new,
+TC-038,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 30.2 s MP4 (H.264, 854 × 480, 30 fps), default settings",Read the line under Enhance,"The line reads 「Enhance 31 seconds ({credits} credits/sec)」 (30.2 s rounded up, no tolerance)
+{credits} is the same as in TC-037",P1,"R-064, R-068",,new,
+TC-039,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 90 s MP4 (H.264, 854 × 480, 30 fps), default settings",Read the line under Enhance,"The line reads 「Enhance 90 seconds ({credits} credits/sec)」
+{credits} is the same as in TC-037",P2,"R-064, R-068",Middle length.,new,
+TC-040,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with an 8:00 MP4 (H.264, 854 × 480, 30 fps), default settings",Read the line under Enhance,"The line reads 「Enhance 480 seconds ({credits} credits/sec)」
+{credits} is the same as in TC-037",P2,"R-064, R-068",Standard's own limit.,new,
+TC-041,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 2:30 MP4 (H.264, 854 × 480, 30 fps), default settings","1. Set Mode to Professional
+2. Read the line under Enhance","Step 2: the line reads 「Enhance 150 seconds ({credits} credits/sec)」 with the Professional · 1080p · 30-fps-and-below rate (recorded, Q-1)
+Step 2: Enhance is enabled",P2,"R-064, R-068",Professional's own limit.,new,
+TC-042,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 30 s MP4 (H.264, 854 × 480, 30 fps), default settings","1. Set Enhance Style to Natural
+2. Read the line under Enhance
+3. Set Enhance Style to HD
+4. Read the line under Enhance","Steps 2 and 4: {credits} is the same as with HD in TC-037
+Steps 2 and 4: the seconds stay 「30」",P1,R-065,Both directions of the switch.,new,
+TC-043,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 30 s MP4 (H.264, 854 × 480, 30 fps), default settings","1. Set Mode to Professional
+2. Read the line under Enhance
+3. Set Mode to Standard
+4. Read the line under Enhance","Step 2: {credits} changes to the Professional rate (recorded, Q-1)
+Step 4: {credits} is back to the Standard rate of TC-037",P1,"R-064, R-065",Both directions.,new,
+TC-044,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 30 s MP4 (H.264, 854 × 480, 30 fps), default settings","1. Set Output Resolution to 4K
+2. Read the line under Enhance
+3. Set Output Resolution to 1080P
+4. Read the line under Enhance","Step 2: {credits} changes to the 4K rate (recorded, Q-1)
+Step 4: {credits} is back to the 1080p rate of TC-037",P1,"R-064, R-065",Both directions.,new,
+TC-045,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 30 s MP4 (H.264, 854 × 480, 30 fps), default settings","1. Set Frame Rate to 60 fps
+2. Read the line under Enhance
+3. Set Frame Rate to Same as source
+4. Read the line under Enhance","Step 2: {credits} changes to the 60-fps-and-below rate (recorded, Q-1)
+Step 4: {credits} is back to the rate of TC-037",P1,"R-064, R-065, R-067",Both directions.,new,
+TC-046,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A 30 s MP4 (H.264, 854 × 480, 30 fps) and a 30 s MP4 (H.264, 1920 × 1080, 30 fps)","1. Import the 480p video and set Output Resolution to Original
+2. Read the line under Enhance
+3. Set Output Resolution to 720P, 1080P and 4K in turn, reading the line each time
+4. Replace Video with the 1080p video and set Output Resolution to Original
+5. Read the line under Enhance","Step 5: {credits} equals the 1080P rate read in step 3
+Step 2: the Original rate of the 480p source is recorded
+Step 2: any value is a Fail (question) for PM until Q-2 is answered",P2,"R-066, R-064",Q-2: band of a 480p source (and of a 1440p one) not stated.,new,
+TC-047,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 30 s MP4 (H.264, 854 × 480, 15 fps), default settings","1. Read the line under Enhance
+2. Set Frame Rate to 「30 fps」
+3. Read the line under Enhance",Step 3: {credits} is the same as in step 1 (the 2× of 8–15 fps costs the same as Same as source),P1,R-067,,new,
+TC-048,Credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A 30 s MP4 (H.264, 854 × 480, 24 fps) and the rate of 60 fps on a 30 fps source read in TC-045","1. Import the 24 fps video
+2. Set Frame Rate to 「48 fps」
+3. Read the line under Enhance",Step 3: {credits} equals the 60-fps-and-below rate read in TC-045,P1,R-067,The 2× of 16–24 fps takes the 60-fps-and-below band.,new,
+TC-049,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps), default settings
+3. Balance and credit ledger read",Click 「Enhance」,"A generating card appears in Recent Gen
+Recent Gen shows 「The generated videos can be found in Creations」 under its list
+「Creations」 in that text is a link",P1,"R-011, R-012",Q-25: Creations needs MB-478 in the same build.,new,
+TC-050,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-049 generating",Play the preview,"The preview shows the original video and plays
+The result does not replace the preview",P2,R-014,,new,
+TC-051,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-049 generating",Click 「Creations」 in the Recent Gen text,"Creations › Video opens with All selected
+The generating job is listed as its own card with the Video Enhancer tool tag
+There is no Video Enhancer folder",P1,"R-012, R-013",Whether it opens in the same tab is recorded. Q-25.,new,
+TC-052,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-049 generating, the room open",Wait in the room until the generation completes,"Recent Gen selects the just-completed result card automatically
+Enhance is disabled for the same video and settings",P1,"R-015, R-018",,new,
+TC-053,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-052 done","1. Click the result card in Recent Gen
+2. Play the comparison","Step 1: a window shows the original and the result side by side, labelled Original and Result
+Step 1: 「Open in Editor」 is at the bottom right of the window
+Step 2: one set of playback controls plays both videos together",P1,"R-016, R-017",,new,
+TC-054,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-052 done, balance and ledger read before TC-049",Read the balance and the credit ledger,"The balance dropped by 10 × the rate shown in the line under Enhance
+The ledger shows one Video Enhancer charge of that amount",P1,R-070,,new,
+TC-055,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-052 done","1. Set Enhance Style to Natural
+2. Click 「Enhance」 and wait for the result
+3. Open Creations › Video","Step 3: the two results are two separate cards
+Step 3: each card carries the Video Enhancer tool tag",P2,"R-013, R-018",,new,
+TC-056,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-052 done, Enhance disabled",Set Frame Rate to 60 fps,Enhance becomes enabled,P1,R-018,Settings change.,new,
+TC-057,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A completed result in the room, Enhance disabled","1. Click Replace Video
+2. Pick another 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Finish the Trim Video dialog if it opens","Step 2: MyEdit Biz's Trim Video dialog is the dialog used
+Step 3: the new video is in the preview
+Step 3: Enhance is enabled",P1,"R-018, R-019",,new,
+TC-058,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A completed result of a 10 s video in the room, Enhance disabled","1. Click Trim Video
+2. Drag the end handle inward by 2 s
+3. Click 「Trim」","Step 1: MyEdit Biz's Trim Video dialog opens
+Step 3: the clip is 8 s long
+Step 3: Enhance is enabled
+Step 3: the line under Enhance reads 「Enhance 8 seconds ({credits} credits/sec)」",P1,"R-018, R-019, R-068",,new,
+TC-059,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A video and settings that RD confirms will make the generation fail
+3. Balance and ledger read",Click 「Enhance」 and wait until the job fails,"Creations › Video lists a failed card with the Video Enhancer tag
+What Recent Gen shows is recorded (Q-7)
+The balance after the failure is recorded (refund unstated, Q-7)
+Any outcome beyond the failed card is a Fail (question) for PM until Q-7 is answered",P2,R-013,Parked: needs a failure fixture from RD. Q-7.,new,
+TC-060,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 2:30 MP4 (H.264, 854 × 480, 30 fps), Mode Professional","1. Click 「Enhance」
+2. Click X
+3. Click 「Leave」
+4. Open Video Enhancer again from the navigation bar
+5. Open Creations › Video","Step 3: the in-room import page shows
+Step 5: the job is listed with the Video Enhancer tag
+Step 4: whether Recent Gen lists the running or finished job is recorded (Q-8)",P2,"R-013, R-021, R-023",Q-8.,new,
+TC-061,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 2:30 MP4 (H.264, 1920 × 1080, 60 fps), Mode Professional, Output Resolution 4K, Frame Rate 120 fps","1. Click 「Enhance」
+2. Watch the room until the result arrives","Step 2: the job shows a visible generating state the whole time
+Step 2: no span longer than 5 s without animation or 10 s with animation passes with no visible state
+Step 2: the total time to the result is recorded (Q-18)",P2,R-011,Longest wait (Rule 2). Q-18.,new,
+TC-062,Leave room,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps), nothing generating",Click X at the top right of the room title bar,"The room does not close
+The dialog title is 「Do you want to leave the room?」
+The body is 「If you have generated any results, they have been saved. You can view or download them in Creations, but further edits will not be possible.」
+「Creations」 in the body is a link
+The buttons are 「Cancel」 and 「Leave」",P2,"R-020, R-022",Q-25.,new,
+TC-063,Leave room,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-062 dialog open",Click 「Leave」,"The in-room import page shows with no video
+The settings and Enhance are disabled",P2,"R-023, R-006, R-007",,new,
+TC-064,Leave room,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-062 dialog open, Enhance Style set to Natural before opening it",Click 「Cancel」,"The dialog closes
+The room shows the same video with Enhance Style Natural",P2,R-024,,new,
+TC-065,Leave room,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-062 dialog open",Click the dialog's X,"The dialog closes
+The room shows the same video and settings",P3,R-024,,new,
+TC-066,Leave room,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-062 dialog open",Click outside the dialog,"The dialog closes
+The room shows the same video and settings",P3,R-024,,new,
+TC-067,Leave room,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a generation running",Click X at the top right of the room title bar,"The dialog title is 「Do you want to leave the room?」
+The body is 「Your videos are still generating. You’ll receive an e-mail once they’re ready, and you can find them in Creations.」
+「Creations」 in the body is a link
+The buttons are 「Cancel」 and 「Leave」",P2,"R-020, R-021",Q-25.,new,
+TC-068,Leave room,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-067 dialog open","1. Click 「Cancel」
+2. Wait for the generation","Step 1: the room stays with the generating card in Recent Gen
+Step 2: the generation completes in the room",P2,R-024,,new,
+TC-069,Leave room,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-067 dialog open","1. Click 「Leave」
+2. Open Creations › Video after the job's time has passed","Step 1: the in-room import page shows
+Step 2: the job's result is listed as a completed card with the Video Enhancer tag",P1,"R-021, R-023, R-013",,new,
+TC-070,Leave room,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. The leave dialog of TC-062 open (and, in a second pass, that of TC-067)",Click 「Creations」 in the dialog body,"Creations › Video opens (assumption, Q-10)
+Whether it opens in a new tab and whether the room was left is recorded
+Any other target is a Fail (question) for PM",P3,"R-021, R-022",Q-10.,new,
+TC-071,Leave room,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A completed result in the room","1. Click X
+2. Click 「Cancel」
+3. Click X again
+4. Click 「Leave」","Step 1: the dialog with 「If you have generated any results, they have been saved. You can view or download them in Creations, but further edits will not be possible.」 shows
+Step 2: the room stays with the result in Recent Gen
+Step 4: the in-room import page shows",P2,"R-022, R-023, R-024",,new,
+TC-072,Leave room,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. DevTools network throttling on","1. Open the in-room import page with no video
+2. Click X (if the page has one)
+3. Click 「Cancel」
+4. Choose a 10 s MP4
+5. Click X while the transfer runs
+6. Click 「Cancel」
+7. Click X
+8. Click 「Leave」","Steps 2 and 5: the 「If you have generated any results…」 dialog shows (assumption, Q-23)
+Step 6: the transfer keeps going
+Step 8: the import page shows
+Whether step 2 has an X, and whether Leave cancels the transfer, is recorded (Q-23)",P3,"R-020, R-022",Q-23.,new,
+TC-073,Leave room,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. One pass per stage: import page, transfer running, video loaded, generating, completed","1. Press the browser's Back button
+2. Come back to the room and reload the page","For each stage, what Back and reload do (leave dialog, browser prompt, nothing) is recorded (Q-9)
+A generating job is still listed in Creations › Video afterwards
+Any loss of a running job is a Fail",P2,R-020,Q-9.,new,
+TC-074,Insufficient credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance is below the quote
+2. In the room with a 2:30 MP4 (H.264, 854 × 480, 60 fps), Mode Professional, Output Resolution 4K, Frame Rate 120 fps, so the quote exceeds the balance
+3. Balance and ledger read","1. Read Enhance
+2. Click 「Enhance」","Step 1: Enhance shows its quote and is enabled
+Step 2: the buy-credits dialog opens with credit packs only, 200 credits preselected with 「Best Value」 and a 「Buy Now」 button
+Step 2: no job starts and no card appears in Recent Gen or Creations
+Step 2: the balance and ledger are unchanged",P1,"R-025, R-026, R-027",Low balance from the account's own spending; never buy.,new,
+TC-075,Insufficient credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Free test account whose balance is below the quote
+2. In the room with a 2:30 MP4 (H.264, 854 × 480, 60 fps), Mode Professional, Output Resolution 4K, Frame Rate 120 fps
+3. Balance and ledger read","1. Read Enhance
+2. Click 「Enhance」","Step 1: Enhance shows its quote and is enabled
+Step 2: the subscription dialog opens with Biz Pro yearly and monthly and a 「Subscribe Now」 button
+Step 2: no job starts and the balance and ledger are unchanged",P1,"R-025, R-026, R-028",,new,
+TC-076,Insufficient credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance is below the quote
+2. TC-074 dialog open",Close the purchase dialog without buying,"The room shows the same video
+Mode, Enhance Style, Output Resolution and Frame Rate are as set before
+No job starts on its own
+Enhance is enabled for another click",P1,"R-026, R-029",,new,
+TC-077,Insufficient credits,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance is below the quote
+2. The user's go-ahead for a purchase
+3. TC-074 dialog open","1. Buy the preselected credit pack
+2. Close the purchase dialog
+3. Click 「Enhance」","Step 2: the room shows the same video and settings and no job starts on its own
+Step 3: the job starts",P2,R-029,Parked: needs a purchase. Never buy without the user's go-ahead.,new,
+TC-078,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page, Mode Standard",Choose an MP4 of exactly 8:00 (H.264 854 × 480 30 fps),"The video enters the room without the Trim Video dialog
+Enhance is enabled",P1,R-030,Exact limit.,new,
+TC-079,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page, Mode Standard",Choose an 8:01 MP4 (H.264 854 × 480 30 fps),"The Trim Video dialog opens before the video enters the room
+The selection is at most 8:00
+The bottom-left hint reads 「Standard mode supports videos up to 8 minutes long. Please trim your video to continue.」",P1,"R-031, R-038",Just over the limit.,new,
+TC-080,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-079 dialog open with a selection of exactly 8:00 from 00:00",Drag the right (end) handle outward,"The handle does not move past the 8:00 selection
+Start Time and End Time still give an 8:00 selection",P2,R-036,Evidence: screen recording of the whole drag.,new,
+TC-081,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-079 dialog open with a selection of exactly 8:00 ending at 08:01",Drag the left (start) handle outward,"The handle does not move past the 8:00 selection
+Start Time and End Time still give an 8:00 selection",P2,R-036,Evidence: screen recording of the whole drag. Twin of TC-080.,new,
+TC-082,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. The Trim Video dialog open on a 9:00 MP4 (H.264 854 × 480 30 fps)","1. Drag the selection so it runs from 00:30.0 to 08:30.0
+2. Click 「Trim」","Step 2: the video enters the room 8:00 long
+Step 2: Enhance is enabled
+Step 2: the line under Enhance reads 「Enhance 480 seconds ({credits} credits/sec)」",P1,"R-031, R-068",Start after 00:00.,new,
+TC-083,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-079 dialog open on the in-room import page",Click 「Cancel」,"The dialog closes and the video is not imported (assumption, Q-24)
+The page that shows is recorded
+Any other outcome is a Fail (question) for PM",P3,R-031,Q-24.,new,
+TC-084,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. The Trim Video dialog made unusable in the way RD gives (e.g. the service paused)",Choose an 8:01 MP4 on the in-room import page,"The dialog title is 「Video Too Long」
+The body is 「This video exceeds the 8-minute length limit. Please choose a shorter video.」
+The button is 「Got it」
+After 「Got it」 the video is not in the room",P3,"R-032, R-048",Parked until RD gives a way (Q-20).,new,
+TC-085,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 2:31 MP4 (H.264 854 × 480 30 fps), Mode Standard",Set Mode to Professional,"Professional is selected
+Enhance is disabled
+「Professional mode supports videos up to 2:30.」 shows under Mode
+Its colour is recorded (Q-5)",P1,"R-033, R-034",Q-5: colour per the MyEdit Biz design (not provided).,new,
+TC-086,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with an MP4 of exactly 2:30 (H.264 854 × 480 30 fps), Mode Standard",Set Mode to Professional,"No 2:30 hint shows
+Enhance is enabled",P1,R-033,Exact limit.,new,
+TC-087,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-085 done (Professional, hint shown)","1. Set Mode to Standard
+2. Set Mode to Professional","Step 1: the hint disappears and Enhance is enabled
+Step 2: the hint shows again and Enhance is disabled",P1,R-034,,new,
+TC-088,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-085 done (Professional, a 2:31 video, hint shown)","1. Click Trim Video
+2. Drag the end handle inward until the selection is 2:20
+3. Click 「Trim」","Step 1: the selection is at most 2:30
+Step 1: the bottom-left hint reads 「Professional mode supports videos up to 2:30 long. Please trim your video to continue.」
+Step 3: the 2:30 hint under Mode disappears
+Step 3: Enhance is enabled",P1,"R-034, R-036, R-038",,new,
+TC-089,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 1:00 MP4, Mode Professional","1. Click Replace Video
+2. Pick a 3:00 MP4 (H.264 854 × 480 30 fps)
+3. Click 「Trim」 with the offered selection","Step 2: the Trim Video dialog opens with a selection of at most 2:30
+Step 2: the bottom-left hint reads 「Professional mode supports videos up to 2:30 long. Please trim your video to continue.」
+Step 3: the new video replaces the old one
+Step 3: no 2:30 hint shows under Mode and Enhance is enabled",P1,"R-035, R-038",,new,
+TC-090,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 1:00 MP4, Mode Professional","1. Click Replace Video
+2. Pick a 3:00 MP4
+3. Click 「Cancel」 in the Trim Video dialog","Step 3: the video is not replaced
+Step 3: the 1:00 video stays in the room with its settings",P2,R-035,,new,
+TC-091,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-085 done (Professional, a 2:31 video, hint shown)","1. Click Replace Video
+2. Pick a 1:00 MP4 (H.264 854 × 480 30 fps)","Step 2: the video is replaced
+Step 2: the 2:30 hint disappears and Enhance is enabled",P2,R-034,Recheck after Replace Video.,new,
+TC-092,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. The Trim Video dialog of TC-089 open on the 3:00 video","1. Type 00:20.0 in Start Time
+2. Type 03:00.0 in End Time
+3. Move focus out of End Time","Step 3: End Time is limited to 02:50.0 (Start Time + 2:30)",P2,R-037,,new,
+TC-093,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. The Trim Video dialog open on a 9:00 MP4 in Standard","1. Type 00:30.0 in Start Time
+2. Type 09:00.0 in End Time
+3. Move focus out of End Time","Step 3: End Time is limited to 08:30.0 (assumption, Q-12)
+Any other value is recorded as a Fail (question) for PM",P3,R-036,Q-12: the spec states the clamp for Professional only.,new,
+TC-094,Length limits and Trim Video,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 1:00 MP4 (H.264 854 × 480 30 fps), Mode Standard","1. Click Trim Video
+2. Click 「Cancel」
+3. Set Mode to Professional
+4. Click Trim Video","Step 1: no bottom-left length hint shows
+Step 4: no bottom-left length hint shows",P3,R-038,Source under both limits.,new,
+TC-095,Import errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page","1. Choose a 10 s WebM video
+2. Click 「Got it」
+3. Choose a 10 s MP4 (H.264 854 × 480 30 fps)","Step 1: the dialog title is 「Unsupported File Format」
+Step 1: the body is 「Only MP4 and MOV formats are supported. Please choose another video.」
+Step 1: the button is 「Got it」
+Step 2: the WebM video is not in the room
+Step 3: the MP4 enters the room",P2,"R-040, R-048, R-049",,new,
+TC-096,Import errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page",Choose a 10.1 GB MP4 (H.264),"The dialog title is 「File Size Too Large」
+The body is 「This video exceeds the 10 GB file size limit. Please choose a smaller video.」
+After 「Got it」 the video is not in the room",P2,"R-041, R-048, R-049",Fixture over 10 GB.,new,
+TC-097,Import errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page","Choose a 10 s MP4 (H.264, 3840 × 2160, 30 fps)","The dialog title is 「Video Resolution Not Supported」
+The body is 「This video exceeds the supported resolution limit (1440p). Please choose another video.」
+After 「Got it」 the video is not in the room",P2,"R-042, R-048, R-049, R-052",,new,
+TC-098,Import errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page","Choose a 10 s MP4 (H.264, 2560 × 1440, 30 fps)","The video enters the room
+No error dialog shows",P2,R-042,Exact limit.,new,
+TC-099,Import errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page","Choose a 10 s portrait MP4 (H.264, 1440 × 2560, 30 fps)","The video enters the room (assumption, Q-21)
+A 「Video Resolution Not Supported」 dialog instead is recorded as a Fail (question) for PM",P3,R-042,Q-21: which side the 1440p limit measures.,new,
+TC-100,Import errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page","Choose a 10 s MP4 (H.264, 226 × 127, 30 fps)","The dialog title is 「Video Resolution Not Supported」
+The body is 「This video is below the minimum supported resolution (shorter side of 128 px). Please choose another video.」
+After 「Got it」 the video is not in the room",P2,"R-043, R-048, R-049",,new,
+TC-101,Import errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page","Choose a 10 s MP4 (H.264, 228 × 128, 30 fps)","The video enters the room
+No error dialog shows",P2,R-043,Exact lower limit.,new,
+TC-102,Import errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page","Choose a 10 s MP4 (H.264, 854 × 480, 120.5 fps)","The dialog title is 「Video Frame Rate Not Supported」
+The body is 「This video exceeds the supported frame rate limit (120 fps). Please choose another video.」
+After 「Got it」 the video is not in the room (no automatic frame-rate reduction)",P2,"R-044, R-048, R-049",Actual fps compared without rounding.,new,
+TC-103,Import errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page",Choose a 10 s MP4 whose frame rate cannot be read,"The dialog title is 「Unable to Use This Video」
+The body is 「This video cannot be enhanced because it is missing required information, such as the frame rate. Try uploading a different video.」
+After 「Got it」 the video is not in the room",P2,"R-045, R-048, R-049",Fixture: a stream with no frame-rate information (from RD if QA cannot make one).,new,
+TC-104,Import errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page","Choose a 10 s MP4 encoded in AV1 (854 × 480, 30 fps)","The dialog title is 「Unsupported Format」
+The body is 「This video contains an unsupported video codec. Please choose another video.」
+After 「Got it」 the video is not in the room",P2,"R-046, R-048, R-049",,new,
+TC-105,Import errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page",Choose a 10 s MP4 whose audio codec RD names as unsupported,"The dialog title is 「Audio Codec Not Supported」
+The button is 「Got it」
+The body text is recorded (Q-11)
+After 「Got it」 the video is not in the room",P3,"R-047, R-048, R-049",Q-11: body text and codec list not in the spec.,new,
+TC-106,Import errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the in-room import page",Choose a 10 s MP4 whose audio format RD names as unsupported,"The dialog title is 「Audio Format Not Supported」
+The button is 「Got it」
+The body text is recorded (Q-11)
+After 「Got it」 the video is not in the room",P3,"R-047, R-048, R-049",Q-11.,new,
+TC-107,Open in Editor and Video Editor,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. The comparison window of a completed result open",Click 「Open in Editor」,"A new browser tab opens the Video Editor with a new project holding this result
+No watermark or upgrade dialog shows
+The Video Enhancer tab stays open",P1,"R-017, R-073, R-074",,new,
+TC-108,Open in Editor and Video Editor,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Free test account with credits
+2. The comparison window of a completed result open",Click 「Open in Editor」,"A new browser tab opens the Video Editor with a new project holding this result
+No watermark or upgrade dialog shows",P1,"R-073, R-074",,new,
+TC-109,Open in Editor and Video Editor,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. The Uploads page read before TC-107",Open Uploads after TC-107,No new item for the result appears in Uploads,P2,R-074,,new,
+TC-110,Open in Editor and Video Editor,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A completed 60 fps result (e.g. TC-204) in its comparison window","1. Click 「Open in Editor」
+2. Watch the Video Editor tab","Step 2: a toast reads 「This 60 fps video will export at 30 fps. Your original is unchanged.」
+Step 2: it uses the Video Editor's existing toast style and place
+Step 2: it disappears after 3 seconds
+Video Enhancer showed no such notice before",P2,"R-076, R-079",Evidence: screen recording from the click.,new,
+TC-111,Open in Editor and Video Editor,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-110 project open","1. Export the project
+2. Read the exported file's frame rate",Step 2: the file is 30 fps,P2,R-075,,new,
+TC-112,Open in Editor and Video Editor,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. TC-110 project open, toast already shown","1. Select another clip
+2. Select the 60 fps clip again","Steps 1–2: the toast does not show again",P3,R-078,,new,
+TC-113,Open in Editor and Video Editor,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A new Video Editor project open","Import a 50 fps MP4 and a 120 fps MP4 together, in one pick","One toast reads 「Videos above 30 fps will export at 30 fps. Your originals are unchanged.」
+No separate toast per video shows",P3,"R-077, R-079",,new,
+TC-114,Open in Editor and Video Editor,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A new Video Editor project open",Import one 120 fps MP4 directly,A toast reads 「This 120 fps video will export at 30 fps. Your original is unchanged.」,P3,"R-076, R-079",Direct import path.,new,
+TC-115,Open in Editor and Video Editor,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A new Video Editor project open",Import one 30 fps MP4,No frame-rate toast shows,P3,R-076,Boundary: only above 30 fps.,new,
+TC-116,E-mails,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose mailbox QA can read
+2. A generation completed (TC-052)","1. Open the success e-mail
+2. Click 「Access Your Video Enhancer」","Step 1: the title reads 「Your Video Enhancer result is ready!」
+Step 1: the body reads 「Your Video Enhancer has been generated successfully. Click the button below to view the results and start using your video.」
+Step 2: Creations › Video opens on All with the new result first
+Step 2: the link address is recorded (Q-16)",P2,R-080,Q-16: the spec gives the production address.,new,
+TC-117,E-mails,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose mailbox QA can read
+2. A failed generation (TC-059)","1. Open the failure e-mail
+2. Click 「Creations」 in its last sentence","Step 1: the reason reads only 「content that violates our policy, or temporary server issues」 with no format reason
+Step 1: the last sentence is 「To view more details, go to Creations.」
+Step 1: no 「My Generated Assets」 appears
+Step 2: Creations › Video opens",P2,R-081,Parked with TC-059 (failure fixture). Q-7.,new,
+TC-118,Pricing page and plans,The test site runs a build with this feature (confirmed by QA),Open the pricing page and find Video Enhancer,"The tool is named 「Video Enhancer」
+Free shows 「Paid with Credits」
+Biz Pro shows a check mark",P2,R-071,,new,
+TC-119,Pricing page and plans,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Free test account
+2. In the room with a 10 s MP4 (H.264 854 × 480 30 fps)",Read Enhance and the line under it,"No 「Enjoy 1 Free Trial」 shows
+Enhance shows the normal credit quote",P1,R-072,No trial quota at launch.,new,
+TC-120,Pricing page and plans,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. In the room with a 10 s MP4 (H.264 854 × 480 30 fps)",Read Enhance and the line under it,"No 「Enjoy 1 Free Trial」 shows
+Enhance shows the normal credit quote",P2,R-072,,new,
+TC-121,Entry › Launcher,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. Chrome at 1440 × 900","1. Open the Launcher's AI Video category
+2. Click Video Enhancer
+3. Choose a 10 s MP4 (H.264 854 × 480 30 fps)
+4. Choose a non-default value once in Mode, Enhance Style, Output Resolution and Frame Rate
+5. Hover each setting's tooltip
+6. Click 「Enhance」 and wait for the result
+7. Click X
+8. Click 「Leave」","Step 1: Video Enhancer is listed with the 「New」 label
+Step 2: the in-room import page opens, as from the navigation bar
+Step 3: the defaults are those of TC-008
+Steps 4–5: each control responds with no error
+Step 6: a result card with the Video Enhancer tag appears in Recent Gen
+Step 8: the in-room import page shows",P2,"R-001, R-002, R-006, R-011, R-020, R-062",UI pass (pass 12). Checklist: the controls of TC-008 and TC-013 – TC-016.,new,
+TC-122,Entry › SEO entry page,The test site runs a build with this feature (confirmed by QA),"1. Open the Video Enhancer SEO entry page
+2. Read the import box","Step 2: it lists 「Supported file formats: MP4, MOV」 and 「Maximum file size: 10 GB」
+Step 2: it shows no duration line
+Step 1: the page address is recorded (Q-6)",P2,R-003,Q-6.,new,
+TC-123,Entry › SEO entry page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the Video Enhancer SEO entry page","1. Click 「Choose a file」
+2. Pick a 10 s MP4 (H.264 854 × 480 30 fps)
+3. Choose a non-default value once in each setting
+4. Click 「Enhance」 and wait for the result
+5. Click X
+6. Click 「Leave」","Step 2: the tool page opens with the video in the room
+Step 2: the four settings and their defaults are those of TC-008
+Step 3: each control responds with no error
+Step 4: a result card with the Video Enhancer tag appears in Recent Gen
+Step 6: the in-room import page shows",P1,"R-005, R-062, R-011",UI pass (pass 12). Q-14.,new,
+TC-124,Entry › SEO entry page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the Video Enhancer SEO entry page",Click the first example video,The tool page opens with that example in the room,P2,R-005,,new,
+TC-125,Entry › SEO entry page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the Video Enhancer SEO entry page",Drop a 10 s MOV (H.264 1280 × 720 30 fps) on the import box,The tool page opens with the video in the room,P2,R-005,,new,
+TC-126,Entry › SEO entry page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the Video Enhancer SEO entry page",Choose a 9:00 MP4 (H.264 854 × 480 30 fps),"The video is not refused for its length
+The room opens and the Trim Video dialog opens there by itself
+The selection is at most 8:00
+The bottom-left hint reads 「Standard mode supports videos up to 8 minutes long. Please trim your video to continue.」",P1,"R-004, R-031",,new,
+TC-127,Entry › SEO entry page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. On the Video Enhancer SEO entry page",Choose a 10 s WebM video,"The 「Unsupported File Format」 dialog shows
+After 「Got it」 the SEO entry page stays and the room does not open",P2,"R-049, R-040",,new,
+TC-128,Entry › Continue Editing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A 10 s video result in a tool that offers Continue Editing › Video Enhancer (Q-13)","1. Click Continue Editing › Video Enhancer
+2. Choose a non-default value once in each setting
+3. Click 「Enhance」 and wait for the result","Step 1: the room opens with that clip
+Step 1: its length, resolution and frame rate match the source clip (line under Enhance, Output Resolution and Frame Rate options)
+Step 1: the defaults are those of TC-008
+Step 3: a result card with the Video Enhancer tag appears in Recent Gen",P2,"R-050, R-062",UI pass (pass 12). Q-13: which tools offer it.,new,
+TC-129,Entry › Continue Editing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A result longer than 8:00 in a tool that offers Continue Editing › Video Enhancer (Q-13)",Click Continue Editing › Video Enhancer,"The room opens and the Trim Video dialog opens with a selection of at most 8:00
+Enhance cannot be used until the Trim is done",P2,R-039,Q-13.,new,
+TC-130,Entry › Continue Editing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A result failing a Video Enhancer import check (e.g. above 1440p) in a tool that offers Continue Editing › Video Enhancer (Q-13)",Click Continue Editing › Video Enhancer,"The matching error dialog shows
+After 「Got it」 the user stays in the original tool",P2,R-050,Q-13.,new,
+TC-131,Entry › MyEdit Business Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A MyEdit Business Agent chat open","1. Attach a 10 s MP4 (H.264, 1920 × 1080, 30 fps)
+2. Send 「Enhance this video」 (Q-17)
+3. Wait for the result
+4. Download the result from its Creations › Video card","Step 3: the job runs inside the chat and the tool page does not open
+Step 3: the job uses Standard mode
+Step 4: the file is 4K at 30 fps (defaults: HD, 4K for a 1080p source, Same as source)
+Step 4: the card carries the Video Enhancer tag",P1,"R-082, R-084",Q-17: trigger words not in the spec set.,new,
+TC-132,Entry › MyEdit Business Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A MyEdit Business Agent chat open","1. Attach a 9:00 MP4 (H.264 854 × 480 30 fps)
+2. Send 「Enhance this video」
+3. Use the Agent's Trim video button to keep 8:00","Step 2: the Agent offers its Trim video button and asks to trim to 8:00 or less
+Step 3: the job runs on the trimmed clip",P2,R-083,Q-17.,new,
+TC-133,Entry › MyEdit Business Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. A MyEdit Business Agent chat open","1. Attach a 10 s MP4 (H.264 854 × 480 30 fps)
+2. Send 「Enhance this video in Natural style at 60 fps」
+3. Download the result from its Creations › Video card","Step 3: the file is 60 fps
+Step 3: the file is 1080p (default resolution for a 480p source)
+Step 3: the result looks gentle and true to the original (Natural)
+The job used Standard mode",P2,R-082,Q-17.,new,
+TC-134,Entry › MyEdit Business Agent,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account
+2. Balance and ledger read before TC-131",Read the balance and the credit ledger after TC-131,"The ledger shows the Video Enhancer charge for 10 s at the Standard · 4K · 30-fps-and-below rate
+Each message sent shows its usual charge on top
+The amounts are recorded (Q-1, Q-17)",P1,R-084,Q-17.,new,
+TC-201,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to Original
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 480p-source band (Q-2) · 30-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 854 × 480 at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-202,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to Original
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 480p-source band (Q-2) · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 854 × 480 at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-203,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to Original
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 480p-source band (Q-2) · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 854 × 480 at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-204,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to Original
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 480p-source band (Q-2) · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 854 × 480 at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-205,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to Original
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 480p-source band (Q-2) · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 854 × 480 at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-206,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to Original
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 480p-source band (Q-2) · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 854 × 480 at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-207,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 720P
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 720p band · 30-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 720p (Q-19) at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-208,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 720P
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 720p band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 720p (Q-19) at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-209,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 720p band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 720p (Q-19) at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-210,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 720p band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 720p (Q-19) at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-211,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 720p band · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 720p (Q-19) at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-212,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 720p band · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 720p (Q-19) at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-213,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 1080p band · 30-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 1080p (Q-19) at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10). The default combination.,new,
+TC-214,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 1080p band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 1080p (Q-19) at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-215,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 1080p band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 1080p (Q-19) at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-216,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 1080p band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 1080p (Q-19) at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-217,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 1080p band · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 1080p (Q-19) at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-218,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 1080p band · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 1080p (Q-19) at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-219,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 4K
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 4K band · 30-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 4K (Q-19) at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-220,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 4K
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 4K band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 4K (Q-19) at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-221,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 4K band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 4K (Q-19) at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-222,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 4K band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 4K (Q-19) at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-223,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 4K band · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 4K (Q-19) at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-224,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to HD
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 4K band · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 4K (Q-19) at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-225,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to Original
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 480p-source band (Q-2) · 30-fps-and-below rate (Q-1), the same as TC-201
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 854 × 480 at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-226,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to Original
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 480p-source band (Q-2) · 60-fps-and-below rate (Q-1), the same as TC-202
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 854 × 480 at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-227,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to Original
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 480p-source band (Q-2) · 60-fps-and-below rate (Q-1), the same as TC-203
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 854 × 480 at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-228,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to Original
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 480p-source band (Q-2) · 60-fps-and-below rate (Q-1), the same as TC-204
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 854 × 480 at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-229,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to Original
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 480p-source band (Q-2) · 120-fps rate (Q-1), the same as TC-205
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 854 × 480 at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-230,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to Original
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 480p-source band (Q-2) · 120-fps rate (Q-1), the same as TC-206
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 854 × 480 at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-231,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 720P
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 720p band · 30-fps-and-below rate (Q-1), the same as TC-207
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 720p (Q-19) at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-232,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 720P
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 720p band · 60-fps-and-below rate (Q-1), the same as TC-208
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 720p (Q-19) at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-233,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 720p band · 60-fps-and-below rate (Q-1), the same as TC-209
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 720p (Q-19) at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-234,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 720p band · 60-fps-and-below rate (Q-1), the same as TC-210
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 720p (Q-19) at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-235,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 720p band · 120-fps rate (Q-1), the same as TC-211
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 720p (Q-19) at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-236,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 720p band · 120-fps rate (Q-1), the same as TC-212
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 720p (Q-19) at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-237,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 1080p band · 30-fps-and-below rate (Q-1), the same as TC-213
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 1080p (Q-19) at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-238,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 1080p band · 60-fps-and-below rate (Q-1), the same as TC-214
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 1080p (Q-19) at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-239,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 1080p band · 60-fps-and-below rate (Q-1), the same as TC-215
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 1080p (Q-19) at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-240,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 1080p band · 60-fps-and-below rate (Q-1), the same as TC-216
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 1080p (Q-19) at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-241,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 1080p band · 120-fps rate (Q-1), the same as TC-217
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 1080p (Q-19) at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-242,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 1080p band · 120-fps rate (Q-1), the same as TC-218
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 1080p (Q-19) at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-243,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 4K
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 4K band · 30-fps-and-below rate (Q-1), the same as TC-219
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 4K (Q-19) at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-244,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 4K
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 4K band · 60-fps-and-below rate (Q-1), the same as TC-220
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 4K (Q-19) at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-245,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 4K band · 60-fps-and-below rate (Q-1), the same as TC-221
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 4K (Q-19) at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-246,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 4K band · 60-fps-and-below rate (Q-1), the same as TC-222
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 4K (Q-19) at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-247,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 4K band · 120-fps rate (Q-1), the same as TC-223
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 4K (Q-19) at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-248,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Standard
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Standard · 4K band · 120-fps rate (Q-1), the same as TC-224
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 4K (Q-19) at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-249,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to Original
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 480p-source band (Q-2) · 30-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 854 × 480 at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-250,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to Original
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 480p-source band (Q-2) · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 854 × 480 at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-251,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to Original
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 480p-source band (Q-2) · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 854 × 480 at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-252,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to Original
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 480p-source band (Q-2) · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 854 × 480 at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-253,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to Original
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 480p-source band (Q-2) · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 854 × 480 at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-254,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to Original
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 480p-source band (Q-2) · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 854 × 480 at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-255,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 720P
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 720p band · 30-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 720p (Q-19) at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-256,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 720P
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 720p band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 720p (Q-19) at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-257,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 720p band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 720p (Q-19) at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-258,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 720p band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 720p (Q-19) at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-259,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 720p band · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 720p (Q-19) at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-260,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 720p band · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 720p (Q-19) at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-261,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 1080p band · 30-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 1080p (Q-19) at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-262,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 1080p band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 1080p (Q-19) at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-263,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 1080p band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 1080p (Q-19) at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-264,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 1080p band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 1080p (Q-19) at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-265,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 1080p band · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 1080p (Q-19) at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-266,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 1080p band · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 1080p (Q-19) at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-267,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 4K
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 4K band · 30-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 4K (Q-19) at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-268,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 4K
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 4K band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 4K (Q-19) at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-269,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 4K band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 4K (Q-19) at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-270,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 4K band · 60-fps-and-below rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 4K (Q-19) at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-271,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 4K band · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 4K (Q-19) at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-272,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to HD
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 4K band · 120-fps rate (Q-1)
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks crisper and more detailed than the original
+Step 7: the file is 4K (Q-19) at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10). The costliest combination.,new,
+TC-273,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to Original
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 480p-source band (Q-2) · 30-fps-and-below rate (Q-1), the same as TC-249
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 854 × 480 at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-274,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to Original
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 480p-source band (Q-2) · 60-fps-and-below rate (Q-1), the same as TC-250
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 854 × 480 at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-275,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to Original
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 480p-source band (Q-2) · 60-fps-and-below rate (Q-1), the same as TC-251
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 854 × 480 at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-276,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to Original
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 480p-source band (Q-2) · 60-fps-and-below rate (Q-1), the same as TC-252
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 854 × 480 at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-277,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to Original
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 480p-source band (Q-2) · 120-fps rate (Q-1), the same as TC-253
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 854 × 480 at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-278,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to Original
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 480p-source band (Q-2) · 120-fps rate (Q-1), the same as TC-254
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 854 × 480 at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-066, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-279,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 720P
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 720p band · 30-fps-and-below rate (Q-1), the same as TC-255
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 720p (Q-19) at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-280,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 720P
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 720p band · 60-fps-and-below rate (Q-1), the same as TC-256
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 720p (Q-19) at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-281,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 720p band · 60-fps-and-below rate (Q-1), the same as TC-257
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 720p (Q-19) at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-282,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 720p band · 60-fps-and-below rate (Q-1), the same as TC-258
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 720p (Q-19) at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-283,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 720p band · 120-fps rate (Q-1), the same as TC-259
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 720p (Q-19) at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-284,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 720P
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 720p band · 120-fps rate (Q-1), the same as TC-260
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 720p (Q-19) at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-285,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 1080p band · 30-fps-and-below rate (Q-1), the same as TC-261
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 1080p (Q-19) at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-286,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 1080p band · 60-fps-and-below rate (Q-1), the same as TC-262
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 1080p (Q-19) at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-287,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 1080p band · 60-fps-and-below rate (Q-1), the same as TC-263
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 1080p (Q-19) at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-288,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 1080p band · 60-fps-and-below rate (Q-1), the same as TC-264
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 1080p (Q-19) at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-289,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 1080p band · 120-fps rate (Q-1), the same as TC-265
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 1080p (Q-19) at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-290,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 1080P
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 1080p band · 120-fps rate (Q-1), the same as TC-266
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 1080p (Q-19) at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-291,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 4K
+4. Set Frame Rate to Same as source
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 4K band · 30-fps-and-below rate (Q-1), the same as TC-267
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 4K (Q-19) at 30 fps","P1","R-054, R-055, R-056, R-058, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-292,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 24 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 4K
+4. Set Frame Rate to the 2× option 「48 fps」
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 4K band · 60-fps-and-below rate (Q-1), the same as TC-268
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 4K (Q-19) at 48 fps","P1","R-054, R-055, R-056, R-060, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-293,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 50 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 4K band · 60-fps-and-below rate (Q-1), the same as TC-269
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 4K (Q-19) at 50 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-294,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 30 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 60 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 4K band · 60-fps-and-below rate (Q-1), the same as TC-270
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 4K (Q-19) at 60 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-295,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 100 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 4K band · 120-fps rate (Q-1), the same as TC-271
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 4K (Q-19) at 100 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,
+TC-296,Combinations,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with a Biz Pro test account whose balance covers the quote
+2. In the room with a 10 s MP4 (H.264, 854 × 480, 60 fps)
+3. Balance and credit ledger read","1. Set Mode to Professional
+2. Set Enhance Style to Natural
+3. Set Output Resolution to 4K
+4. Set Frame Rate to 120 fps
+5. Read the line under Enhance
+6. Click 「Enhance」 and wait for the result
+7. Download the result from its Creations › Video card","Step 5: the line reads 「Enhance 10 seconds ({credits} credits/sec)」 with the Professional · 4K band · 120-fps rate (Q-1), the same as TC-272
+Step 6: the balance drops by 10 × that rate and the ledger shows the same charge
+Step 6: the result card carries the Video Enhancer tag in Recent Gen and in Creations › Video
+Step 6: the result looks gentle and true to the original
+Step 7: the file is 4K (Q-19) at 120 fps","P1","R-054, R-055, R-056, R-059, R-064, R-065, R-067, R-068, R-070",Combination row (pass 10).,new,

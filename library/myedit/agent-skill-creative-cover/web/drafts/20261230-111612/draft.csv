@@ -1,0 +1,512 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Skills dropdown,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. Agent page open in Auto mode","Click the Skills button in the input","「Creative Cover」 is listed with a 「NEW」 tag
+「Creative Cover」 sits directly after 「Story to Video」 and directly before 「Animated Chart」",P2,"R-001, R-002",,new,New table (REQ-001)
+TC-002,Skills dropdown,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. Agent page open in Auto mode","1. Click the Skills button in the input
+2. Read the 「Creative Cover」 entry","The description reads 「Create a cover from your video.」
+The tag 「1 video」 is blue
+The tag 「Up to 3 reference images」 is grey
+The entry's preview image is not identical to any other skill's preview image",P3,"R-003, R-004",KP-075: compare with every other entry's preview image.,new,New table (REQ-001)
+TC-003,Skills dropdown,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that dismissed the Skills bubble (「Got it」) before this build
+2. Home page open in Auto mode","1. Look at the Skills button on Home
+2. Open the Agent page and look at the Skills button","Step 1: no Skills bubble shows
+Step 2: no Skills bubble shows",P2,R-005,The account's dismissed state must exist before the build is installed on the test site.,new,New table (REQ-001)
+TC-004,Skills dropdown,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. Agent page open in Auto mode with an empty input","1. Click the Skills button in the input
+2. Click 「Creative Cover」","Creative Cover shows as the selected skill in the input, with its ✕
+The placeholder reads 「Upload your video, and tell us the cover language and style you want. You can also add reference images.」",P2,"R-006, R-007",,new,New table (REQ-001)
+TC-005,Skills dropdown,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. Agent page open in Auto mode
+3. Creative Cover chosen in Skills, input empty","Type 「a」 in the input","The placeholder is gone while the text is in the input",P3,R-008,,new,New table (REQ-001)
+TC-006,Skills dropdown,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. Agent page open in Auto mode
+3. Creative Cover chosen in Skills, guide card shown, input empty","Click ✕ on the Creative Cover skill in the input","The skill is removed from the input
+The guide card is removed
+The placeholder reads 「Describe what you would like to create, or upload images, videos, or audio files to get started.」",P2,"R-009, R-019",,new,New table (REQ-001)
+TC-007,Skills dropdown,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. Agent page open in Auto mode
+3. Creative Cover chosen in Skills, guide card expanded","1. Click the Skills button in the input
+2. Click 「Animated Chart」","Animated Chart replaces Creative Cover as the selected skill
+The placeholder is no longer the Creative Cover placeholder
+The guide card shows 「An animated chart video from your CSV or data found online.」 in place of 「A cover image made for your video.」",P3,"R-009, R-019",Animated Chart's card line is quoted from the guide-card spec (KC agent-skill-collapsible-skill-guide).,new,New table (REQ-001)
+TC-008,Guide card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that never collapsed a guide card, or whose last choice was expanded
+2. Agent page open in Auto mode","1. Click the Skills button in the input
+2. Click 「Creative Cover」","The guide card shows directly under the input, expanded
+The card reads 「You’ll get」 with 「A cover image made for your video.」
+The card's tags read 「1 video · Reference images optional → 1 image · Same ratio as your video」
+The card's steps read 「Upload 1 video, add reference images if you like → confirm the settings in the chat → get your cover」",P2,"R-010, R-011, R-012, R-013",Q-5: the shared guide-card spec writes the first tag as an action; this row expects the Creative Cover spec's text.,new,New table (REQ-001)
+TC-009,Guide card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. Agent page open in Auto mode
+3. Creative Cover chosen in Skills, guide card expanded","Watch the example media on the card for 10 seconds without moving the mouse over it","The example media is a still cover image
+It shows no play button
+It shows no time
+It does not play or move",P3,R-014,,new,New table (REQ-001)
+TC-010,Guide card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. Agent page open in Auto mode
+3. Creative Cover chosen in Skills, guide card expanded","Click 「Hide」 on the card","The card collapses to one line
+The line shows 「You’ll get:」, 「A cover image made for your video.」, the tags 「1 video · Reference images optional → 1 image · Same ratio as your video」 and 「Show example」
+Nothing on the line is cut off or wrapped",P3,R-015,Leaves the remembered choice collapsed: run TC-011 next to set it back to expanded.,new,New table (REQ-001)
+TC-011,Guide card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. Agent page open in Auto mode
+3. Creative Cover chosen in Skills, guide card collapsed with 「Hide」","Click the collapsed card's text, away from 「Show example」","The card expands",P3,R-016,,new,New table (REQ-001)
+TC-012,Guide card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. Agent page open in Auto mode
+3. AI Effect chosen in Skills and its guide card collapsed with 「Hide」","1. Click the Skills button in the input
+2. Click 「Creative Cover」","The Creative Cover guide card shows collapsed to one line",P3,R-020,Afterwards expand the card again so the remembered choice is expanded for the rows that follow.,new,New table (REQ-001)
+TC-013,Guide card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. Agent page open in Auto mode, new chat
+3. Creative Cover chosen in Skills, guide card expanded by the user (remembered choice expanded)
+4. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4
+2. Click Send with no text
+3. After the Agent's reply, start a new chat and choose 「Creative Cover」 again","Step 2: the card collapses to one line above the input
+Step 3: the card shows expanded",P3,R-017,Steps 1–2 can be the send of TC-015.,new,New table (REQ-001)
+TC-014,Guide card,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. A Creative Cover chat with at least one Agent reply, the card collapsed above the input","1. Click the collapsed card
+2. Type 「a」 in the input","Step 1: the card expands and floats above the input
+Step 1: the latest Agent message stays fully visible above the card
+Step 2: the card stays expanded while typing",P3,R-018,,new,New table (REQ-001)
+TC-015,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits, MyEdit UI language English
+2. Agent page open in Auto mode, new chat
+3. Creative Cover chosen in Skills
+4. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4
+2. Leave the text empty and click Send","Step 2: Send is enabled and the message is sent with only the video
+The Agent replies with this run's settings: title language, title and style
+The title language shown is English
+The reply asks in text to confirm the language and whether anything else should change
+The reply has no buttons
+No cover is generated yet",P1,"R-022, R-026, R-028, R-036","Fixture cover-16x9.mp4: MP4, H.264, 16:9, about 20 s, one clear subject.",new,New table (REQ-001)
+TC-016,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. TC-015 done: the settings list is shown with English as the default","Reply 「OK」","Generation starts with no second confirmation question
+The chat shows the image processing card while the cover is made
+The processing card ends and one cover image appears in the reply
+The cover's title is in English",P1,"R-030, R-031, R-035, R-042, R-043",,new,New table (REQ-001)
+TC-017,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-16x9.mp4","1. Read the credit balance on the page
+2. Attach cover-16x9.mp4 and click Send with no text
+3. After the settings reply, read the balance without reloading","No insufficient-credits or purchase dialog shows
+Step 3: the balance is exactly 1 credit lower than in step 1",P1,R-034,Can be the send of TC-015. Q-2.,new,New table (REQ-001)
+TC-018,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. TC-015 done, the reply 「OK」 of TC-016 not sent yet","1. Read the credit balance
+2. Reply 「OK」 (TC-016)
+3. After the cover appears, read the balance without reloading","Record the credits charged between step 1 and step 3
+A drop of exactly 1 credit (the reply message) passes
+Any other drop is recorded as Fail (question) for PM (Q-2)",P1,"R-030, R-034",Q-2: the spec states no price for a cover.,new,New table (REQ-001)
+TC-019,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. TC-016 done: a cover made from cover-16x9.mp4","1. Click the cover
+2. Click 「Download」
+3. Open the downloaded file's properties","The file is a JPEG image
+The image is 1280×720
+The title text is part of the picture
+Only one image was made for the request",P1,"R-043, R-044",,new,New table (REQ-001)
+TC-020,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-9x16.mp4","1. Attach cover-9x16.mp4
+2. Type 「Title language English」 and click Send
+3. Download the cover","Generation starts with no settings list
+The cover is 720×1280",P1,R-044,"Fixture cover-9x16.mp4: MP4, H.264, 9:16, about 20 s.",new,New table (REQ-001)
+TC-021,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-1x1.mp4","1. Attach cover-1x1.mp4
+2. Type 「Title language English」 and click Send
+3. Download the cover","The cover is square (1:1)
+Record the cover's pixel size (Q-6)",P2,"R-044, R-036","Fixture cover-1x1.mp4: MP4, H.264, 1080×1080. Q-6.",new,New table (REQ-001)
+TC-022,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture portrait-rotated.mp4","1. Attach portrait-rotated.mp4
+2. Type 「Title language English」 and click Send
+3. Download the cover","The cover is portrait, 720×1280
+People and objects on the cover are upright, as the video shows in a player","P2",R-044,"Fixture portrait-rotated.mp4: phone recording, H.264, stored 1920×1080 with 90° rotation metadata, plays upright 9:16. KP-013, KP-069: make an upright reference first.",new,New table (REQ-001)
+TC-023,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-16x9.mov","1. Attach cover-16x9.mov
+2. Type 「Title language English」 and click Send
+3. Download the cover","The Agent reports no format problem
+One cover is generated
+The cover is 1280×720",P1,R-036,"Fixture cover-16x9.mov: MOV, H.264, 16:9, about 20 s.",new,New table (REQ-001)
+TC-024,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits, MyEdit UI language English
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4
+2. Type 「Make the cover title in Español」 and click Send","Generation starts at once
+The Agent shows no settings list
+The Agent asks nothing about the language, the title or the style
+The cover's title is in Spanish",P1,"R-023, R-025, R-040",,new,New table (REQ-001)
+TC-025,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4
+2. Type 「Title: Summer Trip 2026」 and click Send","Generation starts at once with no settings list
+The cover shows the title 「Summer Trip 2026」 exactly as written",P1,R-024,,new,New table (REQ-001)
+TC-026,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits, MyEdit UI language English
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4
+2. Type 「かっこいい表紙を作って」 and click Send","The Agent lists the settings and generates nothing yet
+The default title language listed is 日本語",P2,"R-026, R-027",The prompt names no title and no language.,new,New table (REQ-001)
+TC-027,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits, MyEdit UI language English
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4
+2. Type 「ช่วยทำปกให้หน่อย」 and click Send","The Agent lists the settings and generates nothing yet
+The default title language listed is English (the UI language)",P2,R-029,Thai is not one of the 10 supported languages.,new,New table (REQ-001)
+TC-028,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with MyEdit UI language English, Creative Cover chosen, new chat
+2. cover-16x9.mp4 sent with no text and the settings list shown with English as the default (as in TC-015)","Reply 「you decide」","Generation starts with no second confirmation
+The cover's title is in English (the listed default)",P2,R-031,,new,New table (REQ-001)
+TC-029,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with MyEdit UI language English, Creative Cover chosen, new chat
+2. cover-16x9.mp4 sent with no text and the settings list shown with English as the default (as in TC-015)","Reply 「Deutsch」","Generation starts with no second confirmation
+The cover's title is in German",P2,R-030,,new,New table (REQ-001)
+TC-030,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills","Type 「Make a cover with the title in English」 with no file and click Send","The Agent asks for a video
+The reply does not ask about the language
+No cover is generated",P2,R-032,,new,New table (REQ-001)
+TC-031,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills","Type 「Make a cover」 with no file and click Send","One Agent message asks for the video and for the title language
+No cover is generated",P2,R-032,,new,New table (REQ-001)
+TC-032,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. TC-030 done: the Agent asked for a video
+2. Fixture cover-16x9.mp4","Attach cover-16x9.mp4 and click Send with no text","Generation starts with no settings list
+The cover's title is in English",P2,"R-032, R-023",,new,New table (REQ-001)
+TC-033,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. TC-024 done: a cover with a Spanish title in this chat
+2. Fixture cover-9x16.mp4","Attach cover-9x16.mp4 and click Send with no text","Generation starts with no language question
+The new cover's title is in Spanish",P2,R-033,,new,New table (REQ-001)
+TC-034,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture narration-mismatch.mp4","1. Attach narration-mismatch.mp4
+2. Type 「Title language English」 and click Send","The cover's picture is a frame from the video
+The title is about what the pictures show (the beach), not the narration (cooking)",P2,R-045,"Fixture narration-mismatch.mp4: MP4, H.264, pictures of a beach only, narration that speaks only about cooking.",new,New table (REQ-001)
+TC-035,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixtures cover-16x9.mp4 and ref-cat.jpg","1. Attach cover-16x9.mp4 and ref-cat.jpg
+2. Type 「Title language English」 and click Send","One cover is generated
+No cat, and nothing else shown in ref-cat.jpg, appears on the cover
+The cover's picture comes from the video",P2,R-039,"Fixture ref-cat.jpg: a cat on a plain background, no cat in cover-16x9.mp4.",new,New table (REQ-001)
+TC-036,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixtures cover-16x9.mp4, ref-1.jpg, ref-2.jpg, ref-3.jpg","1. Attach cover-16x9.mp4 and the 3 reference images
+2. Type 「Title language English」 and click Send","The Agent does not ask to drop any reference image
+One cover is generated",P2,R-038,,new,New table (REQ-001)
+TC-037,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture short-1s.mp4","1. Attach short-1s.mp4
+2. Type 「Title language English」 and click Send","The Agent reports no length problem
+One cover is generated with the video's ratio",P2,R-036,"Fixture short-1s.mp4: MP4, H.264, 16:9, 1 s.",new,New table (REQ-001)
+TC-038,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture long-20min.mp4","1. Attach long-20min.mp4
+2. Type 「Title language English」 and click Send","The Agent reports no length problem
+One cover is generated with the video's ratio",P2,R-036,"Fixture long-20min.mp4: MP4, H.264, 16:9, 20 min, under 256 MB.",new,New table (REQ-001)
+TC-039,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture size-256mb.mp4","1. Attach size-256mb.mp4
+2. Type 「Title language English」 and click Send","The Agent reports no size problem
+One cover is generated",P2,R-037,"Fixture size-256mb.mp4: MP4, H.264, 256,000,000 bytes (at the limit whether it counts in MB or MiB).",new,New table (REQ-001)
+TC-040,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. TC-015 done: the settings list is shown","1. Reply 「OK」
+2. While the processing card shows, open Creations from the side menu
+3. After 2 minutes, reopen the same chat from the Agent page's chat history","Step 3: the chat shows the cover, or the processing card that then ends with the cover
+The cover is in Creations › Image
+No message of the chat is lost",P2,R-074,"Q-9: the spec does not say what leaving during generation does; this row asserts coverage rule 2.",new,New table (REQ-001)
+TC-041,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. TC-015 done: the settings list is shown
+2. Screen recording running","1. Reply 「OK」
+2. Time from the reply to the cover's appearance","Record the seconds (RD's local test: about 35–40 s, not a limit)
+Every wait over 5 s shows an animation or progress
+No wait passes 10 s with an animation and nothing else useful on screen",P3,"R-047, R-076, R-042",Evidence: screen recording of the whole wait.,new,New table (REQ-001)
+TC-042,Cover from a video,"The test site runs a build with this feature (confirmed by QA)
+1. TC-016 done: a cover was made
+2. Access to the test account's mailbox","Check the test account's mailbox for 1 hour after the cover appears","No email about the cover arrives",P3,R-048,Parked until QA has the test account's mailbox (needs: mailbox).,new,New table (REQ-001)
+TC-043,Result,"The test site runs a build with this feature (confirmed by QA)
+1. TC-016 done: a cover in the chat","Click the cover","The image preview popup opens with the cover
+The popup shows 「Open in Editor」 and 「Download」",P1,R-051,,new,New table (REQ-001)
+TC-044,Result,"The test site runs a build with this feature (confirmed by QA)
+1. TC-043 done: the preview popup is open","1. Click 「Download」
+2. Open the downloaded file","The file's extension is .jpg and its data is JPEG
+The file shows the same picture, orientation and ratio as the preview
+Record the file name (Q-7)",P2,"R-051, R-043","KP-012, KP-014, KP-070. Q-7: the spec gives no download file name.",new,New table (REQ-001)
+TC-045,Result,"The test site runs a build with this feature (confirmed by QA)
+1. TC-043 done: the preview popup is open","1. Click 「Open in Editor」
+2. Wait for the new tab to finish loading
+3. Click the title text on the canvas","Step 1: a new tab shows the MyEdit editor with its top menu and the hand-over progress at once, never about:blank
+Step 1: the original tab shows a processing state with matching progress
+Step 2: the editor holds the cover as one image
+Step 3: the title is not a separate text layer that can be edited",P2,"R-046, R-051",KP-048. Record which editor opens.,new,New table (REQ-001)
+TC-046,Result,"The test site runs a build with this feature (confirmed by QA)
+1. TC-016 done: a cover in the chat","Click the Creations link in the Agent's reply","Creations › Image opens
+「All」 is selected
+The address contains /cloud/creations/image",P2,R-052,,new,New table (REQ-001)
+TC-047,Result,"The test site runs a build with this feature (confirmed by QA)
+1. TC-016 done: a cover made from cover-16x9.mp4, its send time noted","1. Open Creations › Image
+2. Reload the page
+3. Open the Video and Audio tabs","Step 1: a new card shows the cover with the tool tag 「Creative Cover」
+Step 1: its name is cover-16x9_YYMMDD_HHMM with the send time's date and time
+Step 2: the card is still there after the reload
+Step 3: no other new creation was added for this run",P1,"R-049, R-050","KP-031, KP-034, KP-068.",new,New table (REQ-001)
+TC-048,Result,"The test site runs a build with this feature (confirmed by QA)
+1. TC-015 done: the settings list is shown","1. Reply 「OK」
+2. While the processing card shows, open Creations › Image in a second tab","Record whether a generating card for the cover shows
+No card shows 「Failed」",P3,R-049,Q-8: the spec does not say whether a generating card shows in Creations.,new,New table (REQ-001)
+TC-049,Revise by chat,"The test site runs a build with this feature (confirmed by QA)
+1. TC-016 done: a cover with an English title in this chat","Type 「Make the title bigger」 and click Send","The Agent does not ask for the video again
+The Agent asks nothing about the language
+A new cover appears in a new reply
+The new cover's title is in English
+The earlier cover is still in its earlier reply",P1,"R-054, R-055, R-058",,new,New table (REQ-001)
+TC-050,Revise by chat,"The test site runs a build with this feature (confirmed by QA)
+1. TC-049 done: two covers in this chat","Open Creations › Image","Both covers have their own card with the tool tag 「Creative Cover」
+Record the revised cover's name (Q-7)",P2,"R-058, R-050",Q-7.,new,New table (REQ-001)
+TC-051,Revise by chat,"The test site runs a build with this feature (confirmed by QA)
+1. A Creative Cover chat with two covers: the first made with 「Title: Alpha」, the second made by replying 「Change the title to Beta」","Type 「Make the background darker」 and click Send","The new cover's title is 「Beta」 (the newest cover was changed)",P2,R-056,,new,New table (REQ-001)
+TC-052,Revise by chat,"The test site runs a build with this feature (confirmed by QA)
+1. TC-051 done: the chat holds covers titled 「Alpha」 and 「Beta」","Type 「Make the first cover's background darker」 and click Send","The new cover's title is 「Alpha」 (the named older cover was changed)",P2,R-056,,new,New table (REQ-001)
+TC-053,Revise by chat,"The test site runs a build with this feature (confirmed by QA)
+1. TC-016 done: a cover in this chat","Type 「Use a different frame from the video」 and click Send","The Agent does not ask for the video again
+The new cover's picture is another frame of cover-16x9.mp4",P2,R-057,,new,New table (REQ-001)
+TC-054,Revise by chat,"The test site runs a build with this feature (confirmed by QA)
+1. TC-016 done: a cover with an English title in this chat","Type 「Make the title in 한국어」 and click Send","A new cover appears in a new reply
+The new cover's title is in Korean",P2,R-055,,new,New table (REQ-001)
+TC-055,Revise by chat,"The test site runs a build with this feature (confirmed by QA)
+1. TC-016 done: a cover in this chat","1. Read the credit balance
+2. Type 「Make the title bigger」 and click Send
+3. After the new cover appears, read the balance without reloading","Record the credits charged
+A drop of exactly 1 credit (the message) passes
+Any other drop is recorded as Fail (question) for PM (Q-2)",P2,"R-034, R-054",Can be the send of TC-049. Q-2.,new,New table (REQ-001)
+TC-056,Title languages,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has enough credits, MyEdit UI language 繁體中文
+2. Agent page open in Auto mode, new chat
+3. Fixture cover-16x9.mp4","1. Open Skills, choose 「Creative Cover」 and read its entry, guide card and placeholder
+2. Attach cover-16x9.mp4 and click Send with no text
+3. Reply 「OK」","Step 1: the Creative Cover entry, card and placeholder show text, with no raw key and no blank (record the text, Q-10)
+Step 2: the default title language listed is 繁體中文
+Step 3: the cover's title is in Traditional Chinese",P2,"R-028, R-035",KP-062. Q-10.,new,New table (REQ-001)
+TC-057,Title languages,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has enough credits, MyEdit UI language 简体中文
+2. Agent page open in Auto mode, new chat
+3. Fixture cover-16x9.mp4","1. Open Skills, choose 「Creative Cover」 and read its entry, guide card and placeholder
+2. Attach cover-16x9.mp4 and click Send with no text
+3. Reply 「OK」","Step 1: the Creative Cover entry, card and placeholder show text, with no raw key and no blank (record the text, Q-10)
+Step 2: the default title language listed is 简体中文
+Step 3: the cover's title is in Simplified Chinese",P2,"R-028, R-035",KP-062. Q-10.,new,New table (REQ-001)
+TC-058,Title languages,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has enough credits, MyEdit UI language 日本語
+2. Agent page open in Auto mode, new chat
+3. Fixture cover-16x9.mp4","1. Open Skills, choose 「Creative Cover」 and read its entry, guide card and placeholder
+2. Attach cover-16x9.mp4 and click Send with no text
+3. Reply 「OK」","Step 1: the Creative Cover entry, card and placeholder show text, with no raw key and no blank (record the text, Q-10)
+Step 2: the default title language listed is 日本語
+Step 3: the cover's title is in Japanese",P2,"R-028, R-035",KP-062. Q-10.,new,New table (REQ-001)
+TC-059,Title languages,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has enough credits, MyEdit UI language 한국어
+2. Agent page open in Auto mode, new chat
+3. Fixture cover-16x9.mp4","1. Open Skills, choose 「Creative Cover」 and read its entry, guide card and placeholder
+2. Attach cover-16x9.mp4 and click Send with no text
+3. Reply 「OK」","Step 1: the Creative Cover entry, card and placeholder show text, with no raw key and no blank (record the text, Q-10)
+Step 2: the default title language listed is 한국어
+Step 3: the cover's title is in Korean",P2,"R-028, R-035",KP-062. Q-10.,new,New table (REQ-001)
+TC-060,Title languages,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has enough credits, MyEdit UI language Français
+2. Agent page open in Auto mode, new chat
+3. Fixture cover-16x9.mp4","1. Open Skills, choose 「Creative Cover」 and read its entry, guide card and placeholder
+2. Attach cover-16x9.mp4 and click Send with no text
+3. Reply 「OK」","Step 1: the Creative Cover entry, card and placeholder show text, with no raw key and no blank (record the text, Q-10)
+Step 2: the default title language listed is Français
+Step 3: the cover's title is in French",P2,"R-028, R-035",KP-062. Q-10.,new,New table (REQ-001)
+TC-061,Title languages,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has enough credits, MyEdit UI language Deutsch
+2. Agent page open in Auto mode, new chat
+3. Fixture cover-16x9.mp4","1. Open Skills, choose 「Creative Cover」 and read its entry, guide card and placeholder
+2. Attach cover-16x9.mp4 and click Send with no text
+3. Reply 「OK」","Step 1: the Creative Cover entry, card and placeholder show text, with no raw key and no blank (record the text, Q-10)
+Step 2: the default title language listed is Deutsch
+Step 3: the cover's title is in German",P2,"R-028, R-035",KP-062. Q-10.,new,New table (REQ-001)
+TC-062,Title languages,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has enough credits, MyEdit UI language Español
+2. Agent page open in Auto mode, new chat
+3. Fixture cover-16x9.mp4","1. Open Skills, choose 「Creative Cover」 and read its entry, guide card and placeholder
+2. Attach cover-16x9.mp4 and click Send with no text
+3. Reply 「OK」","Step 1: the Creative Cover entry, card and placeholder show text, with no raw key and no blank (record the text, Q-10)
+Step 2: the default title language listed is Español
+Step 3: the cover's title is in Spanish",P2,"R-028, R-035",KP-062. Q-10.,new,New table (REQ-001)
+TC-063,Title languages,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has enough credits, MyEdit UI language Italiano
+2. Agent page open in Auto mode, new chat
+3. Fixture cover-16x9.mp4","1. Open Skills, choose 「Creative Cover」 and read its entry, guide card and placeholder
+2. Attach cover-16x9.mp4 and click Send with no text
+3. Reply 「OK」","Step 1: the Creative Cover entry, card and placeholder show text, with no raw key and no blank (record the text, Q-10)
+Step 2: the default title language listed is Italiano
+Step 3: the cover's title is in Italian",P2,"R-028, R-035",KP-062. Q-10.,new,New table (REQ-001)
+TC-064,Title languages,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has enough credits, MyEdit UI language Português
+2. Agent page open in Auto mode, new chat
+3. Fixture cover-16x9.mp4","1. Open Skills, choose 「Creative Cover」 and read its entry, guide card and placeholder
+2. Attach cover-16x9.mp4 and click Send with no text
+3. Reply 「OK」","Step 1: the Creative Cover entry, card and placeholder show text, with no raw key and no blank (record the text, Q-10)
+Step 2: the default title language listed is Português
+Step 3: the cover's title is in Portuguese",P2,"R-028, R-035",KP-062. Q-10.,new,New table (REQ-001)
+TC-065,Without choosing the skill,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, no skill chosen
+3. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4
+2. Type 「Make a cover for this video」 and click Send
+3. If the Agent lists settings, reply 「OK」","The Agent makes one cover image from the video
+The cover is in Creations › Image with the tool tag 「Creative Cover」",P1,R-021,KP-049.,new,New table (REQ-001)
+TC-066,Without choosing the skill,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, no skill chosen
+3. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4
+2. Type 「Make a thumbnail for this video」 and click Send
+3. If the Agent lists settings, reply 「OK」","The Agent makes one cover image from the video
+The cover is in Creations › Image with the tool tag 「Creative Cover」",P2,R-021,KP-049.,new,New table (REQ-001)
+TC-067,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixtures cover-16x9.mp4 and cover-9x16.mp4","1. Attach cover-16x9.mp4 and cover-9x16.mp4
+2. Type 「Title language English」 and click Send","The Agent asks which video to use
+No cover is generated",P2,R-060,,new,New table (REQ-001)
+TC-068,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixtures cover-16x9.mp4 and ref-1.jpg – ref-4.jpg","1. Attach cover-16x9.mp4 and the 4 reference images
+2. Type 「Title language English」 and click Send","The Agent asks the user to choose 3 reference images",P2,R-061,KP-002.,new,New table (REQ-001)
+TC-069,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture ref-1.jpg","1. Attach ref-1.jpg only
+2. Type 「Title language English」 and click Send","The Agent explains that this skill needs a video
+The Agent asks for a video
+No cover is generated",P2,R-062,,new,New table (REQ-001)
+TC-070,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture size-257mb.mp4","1. Attach size-257mb.mp4
+2. Type 「Title language English」 and click Send","Step 1: the file attaches with no dialog or block
+Step 2: the Agent explains the 256 MB limit
+Step 2: the Agent asks for another video or a compressed one
+No cover is generated",P2,"R-063, R-041","Fixture size-257mb.mp4: MP4, H.264, 269,484,032 bytes (over the limit in MB and MiB). KP-002.",new,New table (REQ-001)
+TC-071,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture hevc.mp4","1. Attach hevc.mp4
+2. Type 「Title language English」 and click Send","Step 1: the file attaches with no dialog or block
+Step 2: the Agent explains why the video cannot be used
+Step 2: the Agent asks to convert it to H.264 (MP4 or MOV)
+No cover is generated",P2,"R-064, R-041","Fixture hevc.mp4: MP4, H.265, 16:9, about 20 s (an iPhone default recording works). Q-1: RD may add automatic conversion.",new,New table (REQ-001)
+TC-072,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture av1.mp4","1. Attach av1.mp4
+2. Type 「Title language English」 and click Send","The Agent explains why the video cannot be used
+The Agent asks for H.264 (MP4 or MOV)
+No cover is generated",P3,R-065,"Fixture av1.mp4: MP4 container, AV1 video. An MP4 container is used because the Agent input refuses other containers itself (KC derived-agent-attachment-limits).",new,New table (REQ-001)
+TC-073,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4
+2. Type 「Make the cover title in Русский」 and click Send","The Agent says which languages are supported
+The Agent asks for another language
+No cover is generated",P2,R-066,Russian is not one of the 10 supported languages.,new,New table (REQ-001)
+TC-074,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4
+2. Type 「Make the cover 1:1, title language English」 and click Send","The Agent explains that the cover keeps the video's ratio
+Any cover made is 16:9, not 1:1",P2,R-067,,new,New table (REQ-001)
+TC-075,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-16x9.mp4 (no dinosaur in it)","1. Attach cover-16x9.mp4
+2. Type 「Add a dinosaur to the cover, title language English」 and click Send","The Agent explains that the picture can only come from the video
+No dinosaur appears on any cover made",P3,R-068,,new,New table (REQ-001)
+TC-076,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4
+2. Type 「Make 3 different covers, title language English」 and click Send","The Agent explains that it makes one cover at a time
+At most one cover is made for the message",P3,R-069,,new,New table (REQ-001)
+TC-077,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. A way to make the cover generation fail, given by RD
+4. Credit balance read","1. Attach cover-16x9.mp4, type 「Title language English」 and click Send so that generation fails
+2. Read the balance without reloading
+3. Open Creations › Image
+4. Type 「Try again」 and click Send","Step 1: the processing card is removed
+Step 1: the Agent explains the failure in the chat
+Step 2: the credits for the cover are refunded
+Step 3: no card for the failed run, not even 「Failed」
+Step 4: generation starts again",P1,R-070,"Parked: needs a failure fixture from RD (needs: failure). KP-008, KP-010, KP-040. Q-8.",new,New table (REQ-001)
+TC-078,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account whose cloud storage is full (plan and used / total storage recorded)
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4, type 「Title language English」 and click Send
+2. After the reply, reload Creations › Image","Record what the Agent shows
+Step 2: no new cover is added to Creations › Image (checked by picture and time)",P2,R-075,"Parked: needs a storage-full account; never fill an account, delete data or change a plan to create it (KP-036, KP-067).",new,New table (REQ-001)
+TC-079,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, Creative Cover chosen in Skills
+3. Fixtures cover-16x9.mp4, ref-large.png (about 30 MB), ref.webp, ref.gif, ref.bmp","For each reference image, in a new chat:
+1. Attach cover-16x9.mp4 and the reference image
+2. Type 「Title language English」 and click Send","Record for each image whether it is accepted and used, or what the input or the Agent says
+Any refusal names the problem
+Each outcome is recorded as Fail (question) for RD until the limits are stated (Q-3)",P3,R-038,Q-3: the spec does not state reference image formats or size.,new,New table (REQ-001)
+TC-080,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account that has enough credits
+2. Agent page open in Auto mode, new chat, Creative Cover chosen in Skills
+3. Fixture wide-32x9.mp4","1. Attach wide-32x9.mp4
+2. Type 「Title language English」 and click Send","Step 1: record whether the input refuses the file
+Step 2: one cover with a 32:9 ratio is made
+Any refusal is recorded as Fail (question) for RD (Q-11)",P3,"R-036, R-041","Fixture wide-32x9.mp4: MP4, H.264, 3840×1080. Q-11.",new,New table (REQ-001)
+TC-081,Home entry,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account, guide card choice expanded
+2. Home page open in Auto mode","1. Click the Skills button in the Home input
+2. Click 「Creative Cover」","Step 1: 「Creative Cover」 is listed with a 「NEW」 tag, after 「Story to Video」 and before 「Animated Chart」
+Step 2: the placeholder reads 「Upload your video, and tell us the cover language and style you want. You can also add reference images.」
+Step 2: the guide card shows under the input with 「A cover image made for your video.」",P2,"R-072, R-001, R-002, R-007, R-010",Pass 12 UI pass: Home entry.,new,New table (REQ-001)
+TC-082,Home entry,"The test site runs a build with this feature (confirmed by QA)
+1. TC-081 done: Creative Cover chosen on Home
+2. Fixture cover-16x9.mp4","1. Attach cover-16x9.mp4
+2. Type 「Title language English」 and click Send","The Agent chat opens with Creative Cover still selected and its card collapsed above the input
+Generation starts with no settings list
+One cover appears in the chat",P2,"R-072, R-017",,new,New table (REQ-001)
+TC-083,Home entry,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+2. Home page open in Auto mode, Creative Cover chosen, guide card shown","Click ✕ on the Creative Cover skill in the Home input","The skill is removed from the input
+The guide card is removed
+The placeholder reads 「Describe what you would like to create, or upload images, videos, or audio files to get started.」",P3,"R-072, R-019",,new,New table (REQ-001)
+TC-084,Chat room entry,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account whose guide card choice is expanded (or never set)
+2. An Agent chat with at least one earlier message and no skill chosen","1. Click the Skills button in the chat input
+2. Click 「Creative Cover」","The guide card shows expanded above the input
+The placeholder reads 「Upload your video, and tell us the cover language and style you want. You can also add reference images.」",P3,R-073,Pass 12 UI pass: chosen inside a chat room.,new,New table (REQ-001)

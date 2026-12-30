@@ -1,0 +1,452 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,"Toolbar, entry and panel","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project open with two ordinary photos, photo A and photo B, on the canvas, neither given a border before (web/fixtures.md)","1. Click photo A on the canvas
+2. Read the toolbar from left to right","The toolbar reads 「Replace」, 「AI Tools」, 「Enhance」, 「Text Lift」, 「Cutout」, 「Crop/Rotate」, 「Mask」, 「Border」, 「Corner」, 「Adjust」, 「Drop Shadow」, 「Opacity」, 「Flip」, 「Order」 in this order
+「Border」 sits directly after 「Mask」 and before 「Corner」",P1,"R-001, R-005",PM-only: no Design frame yet (MyEdit Biz Design pending on 2026-12-30).,new,New table (REQ-001)
+TC-002,"Toolbar, entry and panel","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project open with two ordinary photos, photo A and photo B, on the canvas, neither given a border before (web/fixtures.md)
+3. Photo A selected","1. Click 「Border」 in the toolbar
+2. Read the left panel","The Border panel opens on the left
+「Border」 in the toolbar shows as selected
+The panel holds 「Color」, 「Thickness」, 「Blur」 and 「Opacity」
+「Thickness」, 「Blur」 and 「Opacity」 each have a slider and a number box
+The panel offers no choice of border type",P1,"R-002, R-003, R-022","PM-only: no Design frame yet. Q-1: colours, icons and headings are not judged; the panel is compared with Biz's Shape 「Outline」 panel.",new,New table (REQ-001)
+TC-003,"Toolbar, entry and panel","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project whose canvas background is an image, with photo A on it (web/fixtures.md)","1. Click the background image on the canvas
+2. Read the toolbar","The toolbar shows no 「Border」",P2,"R-006",PM-only: no Design frame yet. Q-5 (what counts as the canvas background).,new,New table (REQ-001)
+TC-004,"Toolbar, entry and panel","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project whose background is a colour (a colour block), with photo A on it (web/fixtures.md)","1. Click the colour block on the canvas
+2. Read the toolbar","The toolbar shows no 「Border」",P2,"R-006",PM-only: no Design frame yet. Q-5: the row assumes 色塊 is a colour background.,new,New table (REQ-001)
+TC-005,First open and defaults,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project open with two ordinary photos, photo A and photo B, on the canvas, neither given a border before (web/fixtures.md)
+3. Photo A selected","Click 「Border」 in the toolbar for the first time on photo A","Photo A shows a white border on the canvas at once, with no other click
+The 「Color」 swatch shows white
+「Thickness」 reads 3
+「Blur」 reads 0
+「Opacity」 reads 100",P1,"R-007, R-008",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-006,First open and defaults,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with a white border (web/fixtures.md)","1. Note where the edges of photo A's content are
+2. Drag the 「Thickness」 slider to 10
+3. Zoom in on one edge and one corner of photo A","The border runs all round the outside of photo A
+No part of photo A's content is covered by the border",P2,"R-035, R-004",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-007,First open and defaults,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with a white border (web/fixtures.md)","1. Start a screen recording
+2. Drag the 「Thickness」 slider slowly from 3 to 10 and back to 1
+3. Drag the 「Opacity」 slider slowly from 100 to 20","During each drag the border on the canvas changes with the knob at several moments, not only at release
+The border keeps up with the knob with no visible lag",P2,"R-004",PM-only: no Design frame yet. Evidence: screen recording of the whole drag. Q-6 (allowed delay).,new,New table (REQ-001)
+TC-008,Closing the panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project open with two ordinary photos, photo A and photo B, on the canvas (web/fixtures.md)
+3. Photo A selected, the left panel noted
+4. Border panel opened on photo A, a colour applied","Click 「X」 at the top right of the Border panel","The Border panel closes
+The left side shows the panel noted before Border was opened
+Photo A stays selected
+The toolbar still shows the Photo tools
+Photo A keeps its border",P1,"R-009",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-009,Closing the panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project open with two ordinary photos, photo A and photo B, on the canvas (web/fixtures.md)
+3. Photo A selected, the left panel noted
+4. Border panel opened on photo A, a colour applied","Click an empty area of the screen outside every object","The Border panel closes
+The left side shows the panel noted before Border was opened
+Photo A keeps its border",P2,"R-010",PM-only: no Design frame yet. Whether photo A stays selected depends on where the click lands (spec): record it.,new,New table (REQ-001)
+TC-010,Closing the panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project open with two ordinary photos, photo A and photo B, on the canvas, photo B never given a border (web/fixtures.md)
+3. Photo A selected, the left panel noted
+4. Border panel opened on photo A, a colour applied","Click photo B on the canvas","The Border panel closes
+The left side shows the panel noted before Border was opened
+Photo B is selected and shows no border
+Photo A keeps its border",P1,"R-011",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-011,Closing the panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas (web/fixtures.md)
+3. Border panel opened on photo A, a colour applied","Click 「Border」 in the toolbar again","The Border panel closes, as Shape's 「Outline」 side panel does
+「Border」 in the toolbar no longer shows as selected
+Photo A keeps its border",P2,"R-012",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-012,Color menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with the default white border (web/fixtures.md)","Click the 「Color」 swatch","The colour menu opens with a Recently Used group and the Default palette
+The first cell of Recently Used is 「+」
+The first cell of the Default palette is 「None」
+White shows as selected",P1,"R-013, R-015, R-019",PM-only: no Design frame yet. Q-1: group headings are not judged.,new,New table (REQ-001)
+TC-013,Color menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open (web/fixtures.md)
+3. The colour menu open, a non-white colour applied from it","Click an empty part of the Border panel outside the colour menu","The colour menu collapses
+The 「Color」 swatch shows the colour now applied
+The Border panel stays open",P2,"R-014",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-014,Color menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with the default white border (web/fixtures.md)
+3. The colour menu open","Click a non-white colour in the Default palette","Photo A's border changes to that colour at once
+That colour shows as selected in the Default palette
+That colour is the first colour of Recently Used, right after 「+」",P1,"R-021, R-019, R-016",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-015,Color menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open (web/fixtures.md)
+3. The colour menu open","1. Click 「+」 in Recently Used
+2. Drag in the Color picker to a colour not in the Default palette","Step 1: the Color picker opens
+Step 2: photo A's border follows the picked colour
+Step 2: the picked colour is the first colour of Recently Used",P1,"R-015, R-021",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-016,Color menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open (web/fixtures.md)
+3. The Color picker open from 「+」","1. Select the HEX value in the Color picker
+2. Type 3A7BD5
+3. Press Enter","Photo A's border turns to the colour 3A7BD5
+3A7BD5 is the first colour of Recently Used
+The HEX box no longer has the text cursor",P1,"R-015, R-021",PM-only: no Design frame yet. 3A7BD5 is test data.,new,New table (REQ-001)
+TC-017,Color menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open (web/fixtures.md)
+3. Recently Used holds at least three colours, their order noted
+4. The colour menu open","Click the third colour in Recently Used","Photo A's border changes to that colour at once
+Recently Used keeps the order noted",P2,"R-018, R-021",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-018,Color menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open (web/fixtures.md)
+3. Recently Used holds at least three colours from the Default palette, their order noted
+4. The colour menu open","Click, in the Default palette, the colour that is third in Recently Used","Photo A's border changes to that colour
+That colour moves to the front of Recently Used
+The other colours keep their order behind it",P2,"R-018",PM-only: no Design frame yet. Q-10: the row assumes a Default palette swatch counts as 「色票」.,new,New table (REQ-001)
+TC-019,Color menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open (web/fixtures.md)
+3. The colour menu open","1. Click six different colours of the Default palette one after another, noting the order
+2. Read Recently Used","Recently Used shows 5 colours after 「+」
+They are the last five colours clicked, the newest first
+The first colour clicked is no longer listed",P2,"R-016",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-020,Color menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A and a shape on the canvas (web/fixtures.md)","1. Select the shape and open its 「Outline」 panel
+2. Pick a colour from the Color picker in the Outline colour menu, noting it
+3. Select photo A and click 「Border」
+4. Click the 「Color」 swatch","Step 4: the colour picked in Shape 「Outline」 shows in the Border's Recently Used",P2,"R-017",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-021,Color menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A and a shape on the canvas (web/fixtures.md)","1. Select photo A and click 「Border」
+2. Pick a colour from the Color picker in the Border colour menu, noting it
+3. Select the shape and open its 「Outline」 panel
+4. Open the Outline colour menu","Step 4: the colour picked in Border shows in the Outline's Recently Used",P2,"R-017",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-022,Color menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A and a shape on the canvas (web/fixtures.md)","1. Select the shape, open its 「Outline」 panel and its colour menu, and screenshot the Default palette
+2. Select photo A, click 「Border」 and open the colour menu","The Border's Default palette has the same colours in the same order as the Outline's
+「None」 is the first cell of both",P3,"R-019",PM-only: no Design frame yet. Q-1.,new,New table (REQ-001)
+TC-023,Color menu,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open (web/fixtures.md)
+3. The colour menu open","1. Narrow the browser window from 1440 to 1024 px wide
+2. Set the window back to 1440 × 900","Step 1: the colour menu collapses by itself
+Step 1: the 「Color」 swatch shows the colour applied",P3,"R-020",PM-only: no Design frame yet. Q-9: the width at which it collapses is not given.,new,New table (REQ-001)
+TC-024,"Thickness, Blur and Opacity","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with a white border at Thickness 3 (web/fixtures.md)","1. Drag the 「Thickness」 slider to its right end
+2. Drag it to its left end","Step 1: 「Thickness」 reads 10 and the border is at its thickest
+Step 2: 「Thickness」 reads 0
+Steps 1–2: the number box shows only integers, never a decimal
+Step 2: the colour stays white (not 「None」)
+Step 2: record whether any border shows on the canvas",P1,"R-022, R-023",PM-only: no Design frame yet. Q-4 (what Thickness 0 shows).,new,New table (REQ-001)
+TC-025,"Thickness, Blur and Opacity","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with a dark border at Thickness 10 (web/fixtures.md)","1. Drag the 「Blur」 slider to its right end
+2. Drag it to its left end","Step 1: 「Blur」 reads 100 and the border looks blurred
+Step 2: 「Blur」 reads 0 and the border edge is sharp
+Steps 1–2: the number box shows only integers",P2,"R-022, R-023",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-026,"Thickness, Blur and Opacity","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with a dark border at Thickness 10 (web/fixtures.md)","1. Drag the 「Opacity」 slider to its left end
+2. Drag it to its right end","Step 1: 「Opacity」 reads 0 and the border is fully transparent
+Step 2: 「Opacity」 reads 100 and the border is fully opaque
+Steps 1–2: the number box shows only integers",P2,"R-022, R-023",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-027,"Thickness, Blur and Opacity","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with a white border at Thickness 3 (web/fixtures.md)","1. Select the 「Thickness」 number box
+2. Type 7
+3. Press Enter","「Thickness」 reads 7 and its slider sits at 7
+Photo A's border is thicker than at 3
+The number box no longer has the text cursor",P1,"R-022",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-028,"Thickness, Blur and Opacity","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with a white border at Thickness 3 (web/fixtures.md)","1. Select the 「Thickness」 number box
+2. Type 11
+3. Press Enter","「Thickness」 reads 10 and its slider sits at the right end
+Photo A's border is drawn at Thickness 10",P2,"R-024, R-023",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-029,"Thickness, Blur and Opacity","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with a white border (web/fixtures.md)","1. Select the 「Blur」 number box
+2. Type 101
+3. Press Enter
+4. Select the 「Blur」 number box again
+5. Type 999
+6. Press Enter","Step 3: 「Blur」 reads 100
+Step 6: 「Blur」 reads 100",P2,"R-024, R-023",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-030,"Thickness, Blur and Opacity","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with a white border at Opacity 50 (web/fixtures.md)","1. Select the 「Opacity」 number box
+2. Type 101
+3. Press Enter","「Opacity」 reads 100 and the border is fully opaque",P2,"R-024, R-023",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-031,"Thickness, Blur and Opacity","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with a white border at Thickness 3, Blur 0, Opacity 100 (web/fixtures.md)","1. In the 「Thickness」 number box type -1 and press Enter
+2. In the 「Thickness」 number box type 2.5 and press Enter
+3. In the 「Blur」 number box type -5 and press Enter
+4. In the 「Opacity」 number box type 50.5 and press Enter","Steps 1–4: no box ever shows a decimal
+Steps 1–4: record the value each box shows and what the border does
+Any outcome is recorded as a Fail (question) for PM, not a pass, until Q-2 is answered",P3,"R-023, R-024",PM-only: no Design frame yet. Q-2 (values below 0 and decimals).,new,New table (REQ-001)
+TC-032,None and remembered values,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with a red border at Thickness 6, Blur 10, Opacity 80 (web/fixtures.md)
+3. The colour menu open, Recently Used order noted","Click 「None」 in the Default palette","Photo A shows no border
+「None」 shows as selected
+「Thickness」 reads 6, 「Blur」 10 and 「Opacity」 80
+The three sliders and number boxes still show and are not disabled
+Record whether 「None」 was added to Recently Used",P1,"R-025, R-022",PM-only: no Design frame yet. Q-10 (whether None enters Recently Used).,new,New table (REQ-001)
+TC-033,None and remembered values,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with Color 「None」 at Thickness 6, Blur 10, Opacity 80 (web/fixtures.md)","1. Drag the 「Thickness」 slider to 9
+2. Type 30 in the 「Blur」 number box and press Enter
+3. Type 60 in the 「Opacity」 number box and press Enter","Steps 1–3: each value changes as set (9, 30, 60)
+Steps 1–3: photo A still shows no border
+Steps 1–3: Color stays 「None」",P1,"R-026, R-022",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-034,None and remembered values,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. TC-033 just done: photo A at Color 「None」 with Thickness 9, Blur 30, Opacity 60 set while 「None」","1. Open the colour menu
+2. Click a dark colour in the Default palette","Photo A shows a border in that colour drawn at Thickness 9, Blur 30, Opacity 60
+「Thickness」 reads 9, 「Blur」 30 and 「Opacity」 60
+The border is not the default (Thickness 3, Blur 0, Opacity 100)",P1,"R-027, R-026",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-035,None and remembered values,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A on the canvas, its Border panel open with Color 「None」 at Thickness 5, Blur 20, Opacity 70 (web/fixtures.md)","1. Click 「X」 on the Border panel
+2. With photo A still selected, click 「Border」 in the toolbar","Step 1: the Border panel closes and photo A shows no border
+Step 2: the Border panel opens with Color 「None」
+Step 2: photo A shows no border (no default border is applied)
+Step 2: 「Thickness」 reads 5, 「Blur」 20 and 「Opacity」 70",P1,"R-029, R-009",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-036,None and remembered values,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project open with two ordinary photos, photo A and photo B, on the canvas (web/fixtures.md)
+3. Photo A given a red border at Thickness 8, Blur 0, Opacity 100","1. Click photo B and click 「Border」
+2. Set photo B's 「Thickness」 to 2
+3. Click photo A and click 「Border」","Step 1: photo B gets the default white border at Thickness 3, Blur 0, Opacity 100
+Step 2: photo A's border does not change
+Step 3: photo A's panel shows red, Thickness 8, Blur 0, Opacity 100
+Step 3: photo B keeps its white border at Thickness 2",P1,"R-028, R-007",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-037,None and remembered values,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project open with two ordinary photos, photo A and photo B, on the canvas (web/fixtures.md)
+3. Photo A at Color 「None」 with Thickness 4, photo B with a white border, photo A's Border panel open","1. Click photo B
+2. Click 「Border」
+3. Click photo A
+4. Click 「Border」","Step 1: the Border panel closes
+Step 2: photo B's panel shows white with its border
+Step 4: photo A's panel shows 「None」 and 「Thickness」 4
+Step 4: photo A shows no border and photo B keeps its border",P2,"R-028, R-011",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-038,Border with other photo tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account whose plan allows Cutout (web/fixtures.md)
+2. A Photo Editor V2 project with a photo of a single product on a plain background, cut out with 「Cutout」 (web/fixtures.md)","1. Select the cut-out photo
+2. Click 「Border」
+3. Set 「Thickness」 to 10","Step 2: the cut-out photo takes a border
+Step 3: the border follows the outline of the cut-out product, outside it, not the photo's rectangle",P2,"R-030, R-035",PM-only: no Design frame yet. Cutout may need a plan or credits (web/fixtures.md).,new,New table (REQ-001)
+TC-039,Border with other photo tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A masked to a circle shape with 「Mask」 (web/fixtures.md)","1. Select photo A
+2. Click 「Border」
+3. Set 「Thickness」 to 10","The border follows the circle of the Mask, outside it
+No border is drawn along photo A's original rectangle",P2,"R-031, R-035",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-040,Border with other photo tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a red border at Thickness 6, Blur 10, Opacity 80, and a second image ready to upload (web/fixtures.md)","1. Select photo A
+2. Click 「Replace」 and replace the image with the second image
+3. Click 「Border」","Step 2: the new image shows a red border
+Step 3: the panel shows red, 「Thickness」 6, 「Blur」 10, 「Opacity」 80",P2,"R-032",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-041,Border with other photo tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account with credits for AI Replace (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a red border at Thickness 6, Blur 10, Opacity 80 (web/fixtures.md)","1. Select photo A
+2. Click 「AI Tools」 and open AI Replace
+3. Make a replacement and click Done when the result shows
+4. Click 「Border」","Step 3: the new image shows a red border
+Step 4: the panel shows red, 「Thickness」 6, 「Blur」 10, 「Opacity」 80",P2,"R-033",PM-only: no Design frame yet. Spends credits: read the balance before and after (run-web.md). Q-11.,new,New table (REQ-001)
+TC-042,Border with other photo tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account with credits for Enhance (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a red border at Thickness 6, Blur 10, Opacity 80 (web/fixtures.md)","1. Select photo A
+2. Click 「Enhance」 in the toolbar
+3. Make the enhanced result and click Done when it shows
+4. Click 「Border」","Step 3: the enhanced image shows a red border
+Step 4: the panel shows red, 「Thickness」 6, 「Blur」 10, 「Opacity」 80",P2,"R-033",PM-only: no Design frame yet. May spend credits: read the balance before and after (run-web.md). Q-11 (which Enhance the spec means).,new,New table (REQ-001)
+TC-043,Border with other photo tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a red border at Thickness 10 on a light canvas, and a shape with an 「Outline」 and Drop Shadow for comparison (web/fixtures.md)","1. Select photo A
+2. Click 「Drop Shadow」 and turn the shadow on","The shadow is cast by photo A together with its border: the shadow's edge follows the outside of the red border, not photo A's edge
+The look matches the shape's Outline + Drop Shadow",P2,"R-034",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-044,Border with other photo tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a dark border at Thickness 5 (web/fixtures.md)","1. Measure the border's width on screen
+2. Drag photo A's corner handle to make it about half its size
+3. Drag the corner handle to make it about twice its first size
+4. Zoom the canvas view in and out","Steps 2–3: the border keeps the width measured in step 1
+Steps 2–3: 「Thickness」 still reads 5
+Step 4: record whether the border's on-screen width follows the canvas zoom",P2,"R-036",PM-only: no Design frame yet. Q-12 (photo resize or canvas zoom).,new,New table (REQ-001)
+TC-045,Border with other photo tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project open with photo A on the canvas, never given a border (web/fixtures.md)","1. Select photo A
+2. Click 「Border」
+3. Undo once
+4. Redo once
+5. Choose a red colour
+6. Undo once
+7. Redo once
+8. Choose 「None」
+9. Undo once
+10. Redo once
+11. Drag 「Thickness」 to 8
+12. Undo once
+13. Redo once
+14. Type 40 in 「Blur」
+15. Press Enter
+16. Undo once
+17. Redo once","Steps 3–17: record after each Undo and each Redo what the canvas shows and what the panel reads (open or closed, colour, values)
+Any outcome is recorded as a Fail (question) for PM, not a pass, until Q-3 is answered",P2,"R-007, R-021, R-025",PM-only: no Design frame yet. Q-3 (the spec gives no Undo / Redo rule). Use the editor's own Undo and Redo.,new,New table (REQ-001)
+TC-046,Border with other photo tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a red border at Thickness 10, Opacity 100 (web/fixtures.md)","1. Select photo A
+2. Click 「Opacity」 in the toolbar and set the photo's opacity to its lowest value","Record whether the red border fades with the photo or stays fully opaque
+Any outcome is recorded as a Fail (question) for PM, not a pass, until Q-7 is answered",P3,"R-001, R-023",PM-only: no Design frame yet. Q-7.,new,New table (REQ-001)
+TC-047,Border with other photo tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a red border at Thickness 10 (web/fixtures.md)","1. Select photo A
+2. Click 「Crop/Rotate」
+3. Crop photo A to about half its width and apply the crop","Step 2: record whether the border shows while in Crop/Rotate
+Step 3: record where the border is drawn after the crop (around the cropped photo or the original)
+Any outcome is recorded as a Fail (question) for PM, not a pass, until Q-8 is answered",P3,"R-035",PM-only: no Design frame yet. Q-8.,new,New table (REQ-001)
+TC-048,Border with other photo tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a red border at Thickness 10 (web/fixtures.md)","1. Select photo A
+2. Click 「Corner」 and set a large corner rounding","Record whether the border follows the rounded corners or stays square, and whether it covers the photo's content
+Any outcome is recorded as a Fail (question) for PM, not a pass, until Q-8 is answered",P3,"R-035",PM-only: no Design frame yet. Q-8.,new,New table (REQ-001)
+TC-049,"Layers, copies, project and export","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a red border at Thickness 10, the Layer panel open (web/fixtures.md)","1. Read photo A's thumbnail in the Layer panel
+2. Choose 「None」 for photo A
+3. Read the thumbnail again","Step 1: the thumbnail shows photo A with its red border
+Step 3: the thumbnail shows photo A with no border",P2,"R-037",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-050,"Layers, copies, project and export","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a red border at Thickness 6, Blur 10, Opacity 80 (web/fixtures.md)","1. Duplicate photo A
+2. Select the copy and click 「Border」","Step 1: the copy shows the same red border
+Step 2: the panel shows red, 「Thickness」 6, 「Blur」 10, 「Opacity」 80",P1,"R-038",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-051,"Layers, copies, project and export","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a red border at Thickness 6, Blur 10, Opacity 80 (web/fixtures.md)","1. Select photo A and press Ctrl+C
+2. Press Ctrl+V
+3. Select the pasted photo and click 「Border」","Step 2: the pasted photo shows the same red border
+Step 3: the panel shows red, 「Thickness」 6, 「Blur」 10, 「Opacity」 80",P2,"R-039",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-052,"Layers, copies, project and export","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a red border at Thickness 6, Blur 10, Opacity 80, saved (web/fixtures.md)","1. Leave the editor
+2. Open the project again from the project list
+3. Select photo A and click 「Border」","Step 2: photo A shows its red border
+Step 3: the panel shows red, 「Thickness」 6, 「Blur」 10, 「Opacity」 80",P1,"R-040",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-053,"Layers, copies, project and export","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A at Color 「None」 with Thickness 9, Blur 30, Opacity 60 set while 「None」, and photo B with a white border, saved (web/fixtures.md)","1. Leave the editor and open the project again
+2. Select photo A and click 「Border」
+3. Choose a dark colour","Step 1: photo A shows no border and photo B keeps its white border
+Step 2: the panel shows 「None」, 「Thickness」 9, 「Blur」 30, 「Opacity」 60 and no default border is applied
+Step 3: photo A's border is drawn at Thickness 9, Blur 30, Opacity 60",P1,"R-040, R-029, R-027",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-054,"Layers, copies, project and export","The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Photo Editor V2 project with photo A given a red border at Thickness 10, Blur 0, Opacity 100, and photo B at 「None」 (web/fixtures.md)","1. Export the design as an image
+2. Open the exported file","Photo A shows its red border in the exported image, as on the canvas
+Photo B shows no border",P1,"R-041",PM-only: no Design frame yet.,new,New table (REQ-001)
+TC-055,Entry › AI Product Post,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. An AI Product Post design open on its editing canvas, holding an ordinary photo never given a border (web/fixtures.md)","1. Click the photo on the canvas
+2. Read the toolbar
+3. Click 「Border」","Step 2: 「Border」 sits directly after 「Mask」 and before 「Corner」
+Step 3: the Border panel opens on the left with 「Color」, 「Thickness」, 「Blur」 and 「Opacity」
+Step 3: the photo shows a white border at once, 「Thickness」 3, 「Blur」 0, 「Opacity」 100",P2,"R-005, R-001, R-002, R-007",PM-only: no Design frame yet. UI pass of this entry (pass 12): primary behaviour asserted.,new,New table (REQ-001)
+TC-056,Entry › AI Product Post,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. TC-055 just done: the photo's Border panel open with the default white border","1. Click the 「Color」 swatch
+2. Click a Default palette colour
+3. Click 「+」
+4. Type 3A7BD5 as the HEX value
+5. Press Enter
+6. Click a colour in Recently Used
+7. Click 「None」
+8. Drag 「Thickness」 to 8
+9. Drag 「Blur」 to 20
+10. Drag 「Opacity」 to 70
+11. Type 6 in the 「Thickness」 number box
+12. Press Enter
+13. Type 10 in the 「Blur」 number box
+14. Press Enter
+15. Type 50 in the 「Opacity」 number box
+16. Press Enter
+17. Choose a Default palette colour again","Steps 2–6: the border takes each colour at once
+Step 7: the border disappears and the three values stay shown and enabled
+Steps 8–16: the values change and the photo shows no border while 「None」
+Step 17: the border is drawn at Thickness 6, Blur 10, Opacity 50
+No step shows an error, freeze or wrong value",P2,"R-005, R-021, R-025, R-026, R-027",PM-only: no Design frame yet. UI pass (pass 12): every Border control once.,new,New table (REQ-001)
+TC-057,Entry › AI Product Post,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. TC-056 just done: the photo with a coloured border, its Border panel open","1. Click 「X」 on the Border panel
+2. Click 「Border」
+3. Click 「Border」 again
+4. Click 「Border」
+5. Click an empty area of the screen
+6. Export or download the design as this tool offers","Step 1: the panel closes and the photo stays selected
+Step 2: the panel opens
+Step 3: the panel closes
+Step 5: the panel closes
+Step 6: the photo shows its border in the output image",P2,"R-005, R-009, R-010, R-012, R-041",PM-only: no Design frame yet. UI pass (pass 12): exits and the output once.,new,New table (REQ-001)
+TC-058,Entry › Design from Scratch,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. A Design from Scratch (Marketplace Design) design open on its editing canvas, holding an ordinary photo never given a border (web/fixtures.md)","1. Click the photo on the canvas
+2. Read the toolbar
+3. Click 「Border」","Step 2: 「Border」 sits directly after 「Mask」 and before 「Corner」
+Step 3: the Border panel opens on the left with 「Color」, 「Thickness」, 「Blur」 and 「Opacity」
+Step 3: the photo shows a white border at once, 「Thickness」 3, 「Blur」 0, 「Opacity」 100",P2,"R-005, R-001, R-002, R-007",PM-only: no Design frame yet. UI pass of this entry (pass 12): primary behaviour asserted.,new,New table (REQ-001)
+TC-059,Entry › Design from Scratch,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. TC-058 just done: the photo's Border panel open with the default white border","1. Click the 「Color」 swatch
+2. Click a Default palette colour
+3. Click 「+」
+4. Type 3A7BD5 as the HEX value
+5. Press Enter
+6. Click a colour in Recently Used
+7. Click 「None」
+8. Drag 「Thickness」 to 8
+9. Drag 「Blur」 to 20
+10. Drag 「Opacity」 to 70
+11. Type 6 in the 「Thickness」 number box
+12. Press Enter
+13. Type 10 in the 「Blur」 number box
+14. Press Enter
+15. Type 50 in the 「Opacity」 number box
+16. Press Enter
+17. Choose a Default palette colour again","Steps 2–6: the border takes each colour at once
+Step 7: the border disappears and the three values stay shown and enabled
+Steps 8–16: the values change and the photo shows no border while 「None」
+Step 17: the border is drawn at Thickness 6, Blur 10, Opacity 50
+No step shows an error, freeze or wrong value",P2,"R-005, R-021, R-025, R-026, R-027",PM-only: no Design frame yet. UI pass (pass 12): every Border control once.,new,New table (REQ-001)
+TC-060,Entry › Design from Scratch,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on MyEdit Biz demo (https://business-demo.myedit.online), signed in with a MyEdit Biz test account (web/fixtures.md)
+2. TC-059 just done: the photo with a coloured border, its Border panel open","1. Click 「X」 on the Border panel
+2. Click 「Border」
+3. Click 「Border」 again
+4. Click 「Border」
+5. Click an empty area of the screen
+6. Export or download the design as this tool offers","Step 1: the panel closes and the photo stays selected
+Step 2: the panel opens
+Step 3: the panel closes
+Step 5: the panel closes
+Step 6: the photo shows its border in the output image",P2,"R-005, R-009, R-010, R-012, R-041",PM-only: no Design frame yet. UI pass (pass 12): exits and the output once.,new,New table (REQ-001)

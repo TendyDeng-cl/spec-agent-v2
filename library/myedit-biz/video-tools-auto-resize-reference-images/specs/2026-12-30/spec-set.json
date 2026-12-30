@@ -1,0 +1,13 @@
+{
+  "feature": "myedit-biz/video-tools-auto-resize-reference-images",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-30T04:07:24.990Z",
+  "spec_set_sha256": "776d7d09b940355225a1ca574ebd58d9fb7a0b3bb551bb69bcb6df7b8f2aaaeb",
+  "files": [
+    {
+      "name": "kc-video-tools-auto-resize-reference-images-20261230-19f3145.md",
+      "sha256": "84e9e811319237d96a79ec2d7269653824f86b5657e2d49a50e1a58268c1b6f9",
+      "bytes": 11046
+    }
+  ]
+}

@@ -1,0 +1,526 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Entry and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on https://demo.myedit.online with the test account at 1440 × 900
+2. Before the build reached demo, the account held at least one file in each of the Uploaded Images, Uploaded Videos and Uploaded Audio folders of My Library (their names noted)
+3. The Home page is open","1. Click 「Uploads」 in the sidebar
+2. Read the tabs and the address","The Uploads page opens on demo (the address stays on https://demo.myedit.online)
+The tabs read Image, Video, Audio, in this order
+The Image tab is selected
+The address ends with /cloud/uploads/image, after the site's language segment
+The Image tab lists the images noted from the old Uploaded Images folder
+The sidebar item and the page are both named 「Uploads」",P1,"R-001, R-002, R-003, R-063",Primary entry. Compare the file names with the list noted before the build.,new,New table (REQ-001)
+TC-002,Entry and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Uploads page is open on the Image tab, with no file uploading","1. Click the 「Video」 tab
+2. Click the 「Audio」 tab","Step 1: the Video tab is selected and the address ends with /cloud/uploads/video
+Step 1: the Video tab lists the videos noted from the old Uploaded Videos folder
+Step 2: the Audio tab is selected and the address ends with /cloud/uploads/audio
+Steps 1–2: no leave dialog shows",P2,"R-001, R-003",,new,New table (REQ-001)
+TC-003,Entry and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The site language is English and the Uploads page is open","1. Change the site language to another language the site offers
+2. Open the Uploads page from the sidebar
+3. Read the address","The address is …/<segment>/cloud/uploads/image, where <segment> is the language segment the site uses for the chosen language
+The Image tab is selected",P3,R-003,Change the language back to English after the row.,new,New table (REQ-001)
+TC-004,Entry and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Uploads page is open","1. Read the browser tab title on the Image tab
+2. Click 「Video」 and read the title
+3. Click 「Audio」 and read the title","Steps 1–3: the browser tab title is readable text
+Steps 1–3: the title is never a string key (such as vol.seo.meta.title.…), 「undefined」 or another page's title",P3,R-068,The exact title is not specified: record it.,new,New table (REQ-001)
+TC-005,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds at least three images, one of them named 「alpha.png」 when uploaded","Look at the image cards without hovering them","Every image card has a square thumbnail
+No card carries a format tag (such as PNG or JPG)
+If a name shows on a card, it is the file name without its extension (「alpha」, not 「alpha.png」)",P2,"R-005, R-008","Q-1: record whether Image cards show a name at all; a name with an extension or a format tag is a Fail.",new,New table (REQ-001)
+TC-006,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Video tab holds a 16:9 video and a video exactly 60 seconds long","Look at the two video cards","Each video card has a 16:9 thumbnail with the video's length on it
+The 60-second video's length reads one minute (such as 1:00 or 01:00), never 0:60
+No card carries a format tag (such as MP4)",P2,"R-006, R-008, R-067","Q-1: record whether Video cards show a name.",new,New table (REQ-001)
+TC-007,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Audio tab holds an audio file uploaded as 「bravo.mp3」","1. Click 「Audio」
+2. Look at the card of 「bravo」","The card shows the name 「bravo」 (no 「.mp3」)
+The card shows a date, a Play button and a Download button
+The card carries no format tag (such as MP3)",P2,"R-007, R-008",,new,New table (REQ-001)
+TC-008,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Audio tab holds an audio file at least 20 seconds long","1. Click Play on its card
+2. Click the 「Image」 tab while it plays","Step 1: the audio plays
+Step 2: the audio stops (no sound continues on the Image tab)",P2,"R-007, R-060",,new,New table (REQ-001)
+TC-009,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Audio tab holds 「bravo」 (an MP3)","1. Click Download on the card of 「bravo」
+2. Play the downloaded file on the computer","Step 1: a file downloads
+Step 2: it plays the same audio as the card's Play
+The downloaded file's extension matches its format (.mp3 for an MP3)",P2,"R-007, R-057",The file name itself is today's behaviour and is not judged.,new,New table (REQ-001)
+TC-010,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds more images than one screen loads (at least 60)","1. Scroll to the bottom of the list
+2. Keep scrolling until no more cards load","Step 1: a loading indicator shows at the bottom of the list
+Step 1: more cards appear below the earlier ones
+Step 2: every image of the tab is listed once, with no duplicates",P2,R-009,"Fixture: 60 small images, uploaded in batches of at most 20 (R-045).",new,New table (REQ-001)
+TC-011,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. A recognisable photo whose EXIF orientation is not 1 (such as a phone portrait photo) is at hand, with an upright reference of it","1. Upload the photo with 「Upload」 on the Image tab
+2. Look at its card","The thumbnail shows the photo upright, the same way as the reference",P3,R-056,Upload success or aspect ratio alone is no pass (KP-069).,new,New table (REQ-001)
+TC-012,Card actions,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds at least two images, none pinned","1. Look at an image card without hovering it
+2. Hover the card
+3. Hover the More control and the pin control in turn","Step 1: no checkbox, More or pin shows on the card
+Step 2: a checkbox shows at the card's top left
+Step 2: More and pin show at the card's top right, More to the left of pin
+Step 3: each hovered control looks different from its normal state
+Step 2: the pin control looks unpinned",P2,"R-034, R-064",Repeat steps 1–2 once on a Video card and once on an Audio card.,new,New table (REQ-001)
+TC-013,Card actions,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. On production (https://myedit.online) the items of a card's More menu in My Library › Uploaded Images, Uploaded Videos and Uploaded Audio are noted
+3. The Uploads page is open on demo","1. Hover an image card and click More
+2. Read the menu items
+3. Do the same on a video card and on an audio card","Each card's More menu holds the same items as the production menu of the same media type, in the same order",P2,R-035,Production keeps the old My Library until the release (KC: v6.1).,new,New table (REQ-001)
+TC-014,Card actions,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds an image named 「delta」 at least 1 MB in size
+3. The storage shown in the sidebar is noted","1. Hover 「delta」 and click More
+2. Click the delete item
+3. In the confirmation, click the cancelling button
+4. Repeat steps 1–2 and confirm the delete
+5. Read the sidebar storage without reloading","Step 3: 「delta」 stays on the tab
+Step 4: the confirmation is the same as today's delete in My Library (production)
+Step 4: 「delta」 is removed from the tab
+Step 5: the storage shown is lower than the noted value, without a reload",P2,"R-035, R-044",,new,New table (REQ-001)
+TC-015,Card actions,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds at least three images","1. Hover an image card and tick its checkbox
+2. Tick a second card's checkbox
+3. Untick both","Steps 1–2: the ticked cards show as selected
+Step 3: no card shows as selected
+Record anything the selection shows (a bar, a count, Select All, batch actions)",P3,R-034,"Q-2: the spec does not say what a selection offers. Any batch action seen is recorded as Fail (question) for PM, not a pass.",new,New table (REQ-001)
+TC-016,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds at least five images, none pinned
+3. Sort is 「Uploaded (New-Old)」","1. Hover the third image and click pin
+2. Look at the top of the tab","The pinned image is the first card, alone in a row at the top
+A thin divider separates the pinned row from the other images
+The other images start on a new row below the divider
+No 「Pinned」 text shows
+The pinned card's pin control looks pinned",P1,"R-010, R-064",,new,New table (REQ-001)
+TC-017,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Video tab holds at least three videos, none pinned","1. Hover the second video and click pin
+2. Look at the top of the tab","The pinned video is in its own row at the top
+A thin divider separates it from the other videos
+No 「Pinned」 text shows",P2,R-010,,new,New table (REQ-001)
+TC-018,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds more images than fit in one row, plus one","1. Pin images until the pinned images fill more than one row
+2. Look at the top of the tab","The pinned images take two rows at the top
+One thin divider follows the last pinned row
+The unpinned images start on a new row below the divider",P3,R-010,,new,New table (REQ-001)
+TC-019,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. Exactly one image is pinned on the Image tab
+3. Sort is 「Uploaded (New-Old)」","1. Hover the pinned image and click pin
+2. Reload the page","Step 1: the image moves back to its place by upload date among the other images
+Step 1: the divider is gone and no row is set apart at the top
+Step 1: its pin control looks unpinned
+Step 2: the image is still unpinned",P2,"R-010, R-064",,new,New table (REQ-001)
+TC-020,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Audio tab holds at least two audio files under 「Uploads」, none pinned","1. On the Audio tab, pin one audio file
+2. Open Podcast Studio and open its My Cloud Library panel
+3. Find the same audio file in the panel
+4. Unpin it in the panel
+5. Go back to Uploads › Audio and reload","Step 1: the audio file sits in its own row at the top of the Audio tab, above a thin divider
+Step 3: the panel shows the file as pinned
+Step 5: the file is no longer pinned on the Audio tab",P2,"R-010, R-012",The panel's own layout is another spec: only the pin state is judged here.,new,New table (REQ-001)
+TC-021,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. Before the build reached demo, one audio file of this account was marked Favorite in My Library (its name noted)","1. Open Uploads › Audio
+2. Look for the noted file","The noted file shows as pinned in the pinned row at the top",P3,R-011,"Q-8: the spec does not say whether Favorites set before the release carry over. If the file is not pinned, record it as Fail (question) for PM.",new,New table (REQ-001)
+TC-022,Sort,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo in a Chrome profile that has never opened the Uploads page
+2. The Image tab holds five unpinned images uploaded one after another, and one pinned image uploaded between them","1. Open the Uploads page
+2. Open the sort menu
+3. Read the options","Step 3: the options read 「Uploaded (New-Old)」, 「Uploaded (Old-New)」, 「Alphabetical (A-Z)」, 「Alphabetical (Z-A)」, in this order
+Step 3: 「Uploaded (New-Old)」 is marked as chosen
+Step 3: the menu opens beside its button without covering it, all four options visible
+Step 1: the unpinned images run newest first
+Step 1: the pinned image stays in the pinned row",P2,"R-013, R-014, R-065",,new,New table (REQ-001)
+TC-023,Sort,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds two pinned and four unpinned images, uploaded one after another in a noted order","Choose 「Uploaded (Old-New)」 in the sort menu","The pinned images run oldest first in the pinned row
+The unpinned images run oldest first below the divider
+「Uploaded (Old-New)」 is marked as chosen in the menu",P2,"R-013, R-014",,new,New table (REQ-001)
+TC-024,Sort,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds the pinned images 「kilo」 and 「echo」 and the unpinned images 「mike」, 「bravo」 and 「foxtrot」","Choose 「Alphabetical (A-Z)」 in the sort menu","The pinned row reads echo, kilo
+The unpinned images read bravo, foxtrot, mike",P2,"R-013, R-014",Names are letters only so that the expected order is plain.,new,New table (REQ-001)
+TC-025,Sort,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds the pinned images 「kilo」 and 「echo」 and the unpinned images 「mike」, 「bravo」 and 「foxtrot」","Choose 「Alphabetical (Z-A)」 in the sort menu","The pinned row reads kilo, echo
+The unpinned images read mike, foxtrot, bravo",P2,"R-013, R-014",,new,New table (REQ-001)
+TC-026,Sort,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. Each tab holds at least three files with plain letter names","1. On the Image tab choose 「Alphabetical (A-Z)」
+2. Reload the page
+3. Click 「Video」
+4. Click 「Audio」","Step 2: 「Alphabetical (A-Z)」 is still chosen and the images are in A-Z order
+Step 3: the Video tab is sorted A-Z with 「Alphabetical (A-Z)」 chosen
+Step 4: the Audio tab is sorted A-Z with 「Alphabetical (A-Z)」 chosen",P2,R-015,,new,New table (REQ-001)
+TC-027,Sort,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo in Chrome profile A, sort set to 「Alphabetical (Z-A)」
+2. A second Chrome profile B, signed in to the same account, has never changed the sort","1. Open the Uploads page in a new window of profile A
+2. Open the Uploads page in profile B","Step 1: 「Alphabetical (Z-A)」 is chosen
+Step 2: 「Uploaded (New-Old)」 is chosen (the sort is kept per browser, not per account)",P3,R-015,The spec says the sort is remembered in the browser.,new,New table (REQ-001)
+TC-028,Sort,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds at least two images","1. Hover an image and click More
+2. Click the sort button
+3. Hover an image and click More again","Step 2: the More menu closes and only the sort menu is open
+Step 3: the sort menu closes and only the More menu is open",P3,R-065,,new,New table (REQ-001)
+TC-029,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Uploads page is open","1. Find the search icon in the page header
+2. Click it","Step 1: the search icon sits beside the 「Upload」 button
+Step 2: a search field opens showing the placeholder 「Search uploads」",P2,R-016,,new,New table (REQ-001)
+TC-030,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds 「alpha」, 「alpine」 and 「bravo」, and the Video tab holds a video named 「alpha」","1. On the Image tab, type 「alp」 in the search field one letter at a time
+2. Look at the cards","Step 1: the list narrows as each letter is typed, with no button to press
+Step 2: only 「alpha」 and 「alpine」 show
+Step 2: no video shows (only the current tab is searched)
+No card or filter shows a tool tag",P2,"R-017, R-019",,new,New table (REQ-001)
+TC-031,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds at least 60 images, the oldest named 「zulu」
+3. Sort is 「Uploaded (New-Old)」 and the list has not been scrolled","Type 「zulu」 in the search field","A loading indicator shows until the results arrive
+「zulu」 is found although its card had not been loaded by scrolling",P2,R-020,,new,New table (REQ-001)
+TC-032,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. No image's name contains 「qqqq」","Type 「qqqq」 in the search field on the Image tab","The page shows 「No results found.」 and 「Please try a different search.」
+The text 「qqqq」 is not repeated in that message",P2,R-018,,new,New table (REQ-001)
+TC-033,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Image tab holds at least 60 images whose names all contain 「img」","1. Type 「img」 in the search field
+2. Scroll to the bottom of the results","Step 2: a loading indicator shows at the bottom
+Step 2: more matching cards load below, until every match is listed once",P3,R-020,,new,New table (REQ-001)
+TC-034,Search,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. Audio › Uploads holds 「echo」, Audio › Recordings holds a recording whose name contains 「echo」, and the Image tab holds 「Echo-image」","1. On the Audio tab select 「Uploads」 and type 「echo」 in the search field
+2. Select 「All」
+3. Click 「Image」","Record which files each step lists and what the search field holds after step 3
+Assumption: step 1 lists 「echo」 only, step 2 lists both audio files, and step 3 shows the Image tab unfiltered with an empty field
+Matching 「Echo-image」 in another letter case is recorded",P3,R-017,"Q-11: the spec does not say whether a search follows the selected tag, survives a tab switch, or ignores case. A result unlike the assumption is recorded as Fail (question) for PM.",new,New table (REQ-001)
+TC-035,Audio tags,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The account holds own audio files and at least one Podcast Studio recording","1. Click 「Audio」
+2. Read the tags","The tags read 「All」, 「Uploads」, 「Recordings」, in this order
+「All」 is selected
+No tag shows a count, 「All」 included",P2,"R-024, R-025",,new,New table (REQ-001)
+TC-036,Audio tags,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The account holds two own audio files and two Podcast Studio recordings (names noted)","1. On the Audio tab read the list under 「All」
+2. Select 「Uploads」
+3. Select 「Recordings」","Step 1: All lists the two audio files and the two recordings
+Step 2: only the two audio files show
+Step 3: only the two recordings show",P1,"R-024, R-026",,new,New table (REQ-001)
+TC-037,Audio tags,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The account holds own audio files and no recording","1. Click 「Audio」
+2. Select 「Recordings」","Step 1: the three tags 「All」, 「Uploads」 and 「Recordings」 all show
+Step 2: the tab shows only the line 「You don’t have any recordings yet」
+Step 2: no button shows",P2,"R-025, R-027",,new,New table (REQ-001)
+TC-038,Audio tags,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo in desktop Chrome
+2. The microphone is allowed for demo","1. Open Podcast Studio and record a short clip
+2. Save it as the recording 「rec-check」 the way Podcast Studio saves recordings
+3. Open Uploads › Audio
+4. Select 「Recordings」
+5. Select 「All」
+6. Select 「Uploads」","Step 4: 「rec-check」 shows under Recordings
+Step 5: 「rec-check」 shows under All
+Step 6: 「rec-check」 does not show under Uploads",P2,"R-026, R-024",Recordings come only from Podcast Studio (desktop Chrome or Edge).,new,New table (REQ-001)
+TC-039,Empty tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo with an account that has no image on the Image tab","Open the Uploads page on the Image tab","The tab shows only the line 「You don’t have any image uploads yet」
+No button shows in the empty tab (no 「No uploads yet」 and no Upload button there)",P2,R-021,The page header's own 「Upload」 button is not part of the empty state.,new,New table (REQ-001)
+TC-040,Empty tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo with an account that has no video","Open the Video tab","The tab shows only the line 「You don’t have any video uploads yet」
+No button shows in the empty tab",P2,R-022,,new,New table (REQ-001)
+TC-041,Empty tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo with an account that has no audio file and no recording","1. Open the Audio tab
+2. Select 「Uploads」
+3. Select 「Recordings」","Step 1: 「All」 shows only the line 「You don’t have any audio uploads yet」, with no button
+Step 2: 「Uploads」 shows only the line 「You don’t have any audio uploads yet」, with no button
+Step 3: 「Recordings」 shows only the line 「You don’t have any recordings yet」, with no button
+Steps 1–3: the three tags stay shown",P2,"R-023, R-027, R-025",Q-3: the line under All and Uploads is the assumption; another line is recorded as Fail (question) for PM.,new,New table (REQ-001)
+TC-042,Empty tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo with an account that has recordings but no own audio file","1. Open the Audio tab
+2. Select 「Uploads」","Step 1: All lists the recordings
+Step 2: 「Uploads」 shows only the line 「You don’t have any audio uploads yet」, with no button",P3,R-023,Q-3: another line is recorded as Fail (question) for PM.,new,New table (REQ-001)
+TC-043,What is saved to the page,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. An image named 「pe-check」 is at hand","1. Open Photo Editor and start a project
+2. Add 「pe-check」 to the project by uploading it from the computer
+3. Open Uploads › Image","「pe-check」 is on the Image tab",P1,R-030,,new,New table (REQ-001)
+TC-044,What is saved to the page,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. A video named 「ve-check」 is at hand","1. Open Video Editor and start a project
+2. Add 「ve-check」 to the project by uploading it from the computer
+3. Open Uploads › Video","「ve-check」 is on the Video tab",P1,R-030,,new,New table (REQ-001)
+TC-045,What is saved to the page,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo in desktop Chrome
+2. An audio file named 「ps-check」 is at hand","1. Open Podcast Studio and start a project
+2. Add 「ps-check」 to the project by uploading it from the computer (not through the music panel)
+3. Open Uploads › Audio","「ps-check」 is on the Audio tab under 「All」 and 「Uploads」",P1,R-030,,new,New table (REQ-001)
+TC-046,What is saved to the page,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. An image named 「avs-check」 is at hand","1. Open AI Video Storytelling and start a project
+2. Upload 「avs-check」 into the project from the computer
+3. Open Uploads › Image","「avs-check」 is on the Image tab",P1,R-030,Use whatever media type the tool's upload accepts; look for the file on that tab.,new,New table (REQ-001)
+TC-047,What is saved to the page,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo in desktop Chrome
+2. An audio file named 「music-check」 is at hand","1. Open Podcast Studio and its music panel
+2. In the panel's Uploads tab upload 「music-check」
+3. Open Uploads › Audio and select 「Uploads」
+4. Select 「All」","Step 3: 「music-check」 is listed under 「Uploads」
+Step 4: 「music-check」 is listed under 「All」
+「music-check」 is not listed under 「Recordings」",P2,R-033,Today this music is missing from My Library › Uploaded Audio (a bug per #c08274bc29f8).,new,New table (REQ-001)
+TC-048,What is saved to the page,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. An image named 「other-check」 is at hand
+3. The number of cards on Uploads › Image is noted","1. Open a tool from Image Tools other than Photo Editor
+2. Upload 「other-check」 in that tool
+3. Open Uploads › Image and search 「other-check」","No file 「other-check」 is on the Image tab
+The tab's number of cards is unchanged",P2,R-031,Name the tool used in the run record.,new,New table (REQ-001)
+TC-049,Adding files: Upload button,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. Two images 「img-a」 and 「img-b」 are at hand
+3. The Uploads page is open on the Image tab","1. Click 「Upload」
+2. In the system file picker choose both images at once and confirm","Step 1: the system file picker opens and allows several files to be chosen
+Step 2: both images appear on the Image tab
+Step 2: the toast 「Your files have been uploaded.」 shows exactly once, when both are done",P1,"R-036, R-037, R-038",,new,New table (REQ-001)
+TC-050,Adding files: Upload button,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. An image 「mix-img」, a video 「mix-vid」 and an audio file 「mix-aud」 are at hand
+3. The Uploads page is open on the Image tab","1. Click 「Upload」 and choose the three files at once
+2. Wait until the batch completes
+3. Click 「Video」
+4. Click 「Audio」","Step 2: the Image tab stays selected all along
+Step 2: 「mix-img」 is on the Image tab
+Step 2: the toast 「Your files have been uploaded.」 shows exactly once and names no tab
+Step 3: 「mix-vid」 is on the Video tab
+Step 4: 「mix-aud」 is on the Audio tab under 「All」 and 「Uploads」",P1,"R-037, R-038",,new,New table (REQ-001)
+TC-051,Adding files: Upload button,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. One image is pinned on the Image tab
+3. Sort is 「Uploaded (New-Old)」
+4. A screen recording of the tab is running
+5. An image of at least 20 MB within today's size limit is at hand","1. Upload the large image with 「Upload」
+2. Watch its card until it finishes","Step 1: its card appears right after the pinned row, before every unpinned image
+Step 1: the card shows progress starting at 0
+Steps 1–2: the progress never goes back
+Steps 1–2: the card never shows as finished before the upload ends
+Step 2: the card becomes a normal image card, first among the unpinned images",P1,"R-040, R-053",Evidence: the screen recording of the whole upload.,new,New table (REQ-001)
+TC-052,Adding files: Upload button,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. TC-050 has run and its files are done","1. Reload the page
+2. Open each tab and look at 「mix-img」, 「mix-vid」 and 「mix-aud」","「mix-img」 is on the Image tab, 「mix-vid」 on Video and 「mix-aud」 on Audio
+Each card's thumbnail shows its own file
+The video card's length equals the length of 「mix-vid」",P2,R-061,,new,New table (REQ-001)
+TC-053,Adding files: Upload button,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The storage shown in the sidebar is noted
+3. A video of at least 50 MB is at hand","1. Upload the video with 「Upload」
+2. Wait until it is done
+3. Read the sidebar storage without reloading","The storage shown is higher than the noted value by about the video's size, without a reload",P2,R-044,,new,New table (REQ-001)
+TC-054,Adding files: Upload button,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. One image is pinned on the Image tab
+3. Sort is 「Alphabetical (A-Z)」
+4. An image named 「aaa-first」 is at hand","1. Upload 「aaa-first」 with 「Upload」
+2. Note where its card sits while in progress
+3. Note where it sits when done","Assumption: in progress it sits right after the pinned row
+Assumption: when done it sits by the chosen sort (first among the unpinned images for A-Z)
+Record both places",P3,R-040,Q-7: a different place is recorded as Fail (question) for PM.,new,New table (REQ-001)
+TC-055,Adding files: drag and drop,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Uploads page is open on the Image tab
+3. An image 「drop-one」 is at hand in a desktop folder","1. Drag 「drop-one」 from the folder over the card grid without releasing
+2. Move it over the page header area
+3. Drop it","Steps 1–2: the mask 「Drop files here to upload」 covers the page wherever the file is held
+Step 3: the mask goes away
+Step 3: 「drop-one」 appears on the Image tab
+Step 3: the toast 「Your files have been uploaded.」 shows once",P1,"R-039, R-038",,new,New table (REQ-001)
+TC-056,Adding files: drag and drop,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Uploads page is open on the Video tab
+3. An image 「drop-img」 and an audio file 「drop-aud」 are at hand","1. Drag both files onto the page together
+2. Drop them
+3. Wait until the batch completes","Step 1: the mask 「Drop files here to upload」 shows
+Step 3: the Video tab stays selected
+Step 3: the toast 「Your files have been uploaded.」 shows exactly once
+「drop-img」 is on the Image tab and 「drop-aud」 on the Audio tab under 「Uploads」",P2,"R-037, R-038, R-039",,new,New table (REQ-001)
+TC-057,Adding files: drag and drop,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The number of cards on the Image tab is noted","1. Drag an image over the page until the mask shows
+2. Drag it back out of the browser window and release it outside","Step 1: the mask 「Drop files here to upload」 shows
+Step 2: the mask goes away and the page's controls are usable again
+Step 2: no file is uploaded and the number of cards is unchanged",P3,R-066,,new,New table (REQ-001)
+TC-058,Upload limits,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. A file of a type today's My Library upload refuses is at hand, and production My Library's error dialog for it is noted (title, text, button)
+3. The Uploads page is open on the Image tab","1. Upload only that file with 「Upload」
+2. Close the dialog","Step 1: the same error dialog as noted on production shows at once
+Step 1: no toast shows (the whole batch failed)
+Step 1: the file never stays in progress on the tab
+Step 2: the address is unchanged, the page has not reloaded and the earlier cards are still there
+No card for the file is added",P1,"R-041, R-038, R-055",Choose a file type that production refuses (such as a .txt file); note the type in the run record.,new,New table (REQ-001)
+TC-059,Upload limits,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. An image larger than today's My Library size limit is at hand, and production's dialog for it is noted","Upload only that image with 「Upload」","The same error dialog as noted on production shows
+No card for the image is added
+No toast shows",P2,R-041,Read today's limit from the production dialog or upload hint; the spec states no number.,new,New table (REQ-001)
+TC-060,Upload limits,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. At hand: two valid images 「ok-1」 and 「ok-2」, an unsupported file 「bad-type」 and an over-size image 「bad-size」, with production's dialog for each bad file noted","1. Click 「Upload」 and choose the four files at once, 「bad-type」 listed first among the bad files
+2. Close the dialog","Exactly one error dialog shows, with the error of 「bad-type」 (the first error)
+「ok-1」 and 「ok-2」 are uploaded and on the Image tab
+「bad-type」 and 「bad-size」 are not on any tab
+The toast 「Your files have been uploaded.」 shows once",P1,"R-042, R-038, R-041",,new,New table (REQ-001)
+TC-061,Upload limits,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. Exactly 20 small valid images are at hand","Click 「Upload」 and choose all 20 at once","All 20 images appear on the Image tab
+No dialog about the number of files shows
+The toast 「Your files have been uploaded.」 shows once",P1,R-045,Boundary: 20 is the limit.,new,New table (REQ-001)
+TC-062,Upload limits,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. 21 small valid images named 「n01」 to 「n21」 are at hand","1. Click 「Upload」 and choose all 21 at once
+2. Note the order the picker lists them in","The existing error dialog shows 「You can upload up to 20 files at a time」
+Exactly 20 images are uploaded to the Image tab
+One file is skipped and is on no tab
+The toast 「Your files have been uploaded.」 shows once for the 20",P1,R-045,"Q-4: record which file was skipped; assumption: the last one in the picker's order (「n21」).",new,New table (REQ-001)
+TC-063,Upload limits,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. 21 small valid images named 「d01」 to 「d21」 are at hand in one folder","Select all 21 in the folder and drop them on the page","The existing error dialog shows 「You can upload up to 20 files at a time」
+Exactly 20 images are uploaded to the Image tab
+One file is skipped and is on no tab",P1,R-045,Q-4: record which file was skipped.,new,New table (REQ-001)
+TC-064,Upload limits,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo with an account whose cloud storage is already full (plan and used / total storage recorded first)
+2. Production's storage-full dialog for an upload on that account is noted","1. Upload one small image with 「Upload」
+2. Close the dialog","Step 1: today's storage-full dialog shows, the same as noted on production
+Step 2: the image is not on the Image tab
+No toast shows",P2,"R-043, R-069","Blocked (test-data) without a full account: never fill an account or delete data to make one (KP-067).",new,New table (REQ-001)
+TC-065,Leaving during an upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. Five videos of at least 100 MB each are at hand (so the upload lasts long enough)","1. Upload the five videos with 「Upload」
+2. While they upload, click 「Creations」 in the sidebar","Step 2: a dialog titled 「Leave this page?」 shows
+Step 2: its text reads 「Files are still uploading. If you leave now, files that haven’t finished uploading won’t be saved.」
+Step 2: its buttons are 「Cancel」 and 「Leave」
+Step 2: the page has not changed yet",P1,R-046,Any other sidebar item may be used if 「Creations」 is missing in the build.,new,New table (REQ-001)
+TC-066,Leaving during an upload,"The test site runs a build with this feature (confirmed by QA)
+1. TC-065 has reached its dialog with files still uploading","1. Click 「Cancel」
+2. Wait until every file is done","Step 1: the dialog closes and the Uploads page stays, on the same tab
+Step 1: the uploads go on with their progress
+Step 2: all five videos are on the Video tab",P1,R-047,,new,New table (REQ-001)
+TC-067,Leaving during an upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. Five videos of at least 100 MB each are at hand, and the number of cards on the Video tab is noted","1. Upload the five videos with 「Upload」
+2. When at least one is done and others are still in progress, note which are done
+3. Click 「Creations」 in the sidebar
+4. Click 「Leave」
+5. Open Uploads › Video and reload","Step 4: the page goes to Creations
+Step 5: the videos that were done in step 2 are on the Video tab
+Step 5: the videos still in progress in step 2 are not there
+Step 5: no error dialog and no failed card shows for the cancelled videos",P1,"R-047, R-054",If every file finishes before step 3 the row is redone with larger files.,new,New table (REQ-001)
+TC-068,Leaving during an upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. Five videos of at least 100 MB each are at hand","1. Upload the five videos with 「Upload」
+2. While they upload, click a link in the page header (such as the MyEdit logo)
+3. Click 「Leave」","Step 2: the dialog 「Leave this page?」 shows with the same text and buttons as in TC-065
+Step 3: the page goes where the header link points",P2,"R-046, R-047",,new,New table (REQ-001)
+TC-069,Leaving during an upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. A video of at least 300 MB 「close-check」 is at hand","1. Upload 「close-check」 with 「Upload」
+2. While it uploads, close the browser tab
+3. Open Uploads › Video in a new tab","Step 2: the page's 「Leave this page?」 dialog does not show
+Step 3: 「close-check」 is not on the Video tab",P2,R-048,Chrome's own leave prompt may show at step 2: record it and close the tab anyway.,new,New table (REQ-001)
+TC-070,Leaving during an upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Uploads page was reached from the Home page in this tab
+3. A video of at least 300 MB is at hand","1. Upload the video with 「Upload」
+2. While it uploads, press the browser's Back button","Record whether the 「Leave this page?」 dialog shows and where the browser goes
+Assumption: the dialog shows, and Cancel keeps the upload",P3,R-046,Q-5: a different outcome is recorded as Fail (question) for PM.,new,New table (REQ-001)
+TC-071,Leaving during an upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. A video of at least 300 MB 「reload-check」 is at hand","1. Upload 「reload-check」 with 「Upload」
+2. While it uploads, reload the page
+3. Look for 「reload-check」 on the Video tab","Record whether any dialog shows and whether 「reload-check」 is saved
+Assumption: no dialog of the page shows and the unfinished file is not saved (as closing the tab)",P3,R-046,Q-5 (KP-025 asks first on reload): a different outcome is recorded as Fail (question) for PM.,new,New table (REQ-001)
+TC-072,Leaving during an upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. A video of at least 300 MB is at hand
+3. The Uploads page is open on the Image tab","1. Upload the video with 「Upload」
+2. While it uploads, click the 「Video」 tab","Record whether a dialog shows and whether the upload goes on
+Assumption: no dialog shows, the Video tab opens and the video's progress goes on",P3,"R-046, R-037",Q-6: a different outcome is recorded as Fail (question) for PM.,new,New table (REQ-001)
+TC-073,Leaving during an upload,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Uploads page is open and nothing has been uploaded in this visit","1. Click 「Creations」 in the sidebar
+2. Open Uploads again and click a header link (such as the MyEdit logo)
+3. Open Uploads again, upload one small image and wait until it is done
+4. Click 「Creations」 in the sidebar
+5. Open Uploads again and click the same header link","Steps 1, 2, 4 and 5: no leave dialog shows and the link opens at once",P2,"R-058, R-046",,new,New table (REQ-001)
+TC-074,Old links,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The address of My Library › Uploaded Images is copied from production and its path is applied to demo","Open that address on demo","The browser ends on the Uploads page, Image tab, at …/cloud/uploads/image",P2,R-004,"Q-9: the old addresses are read from production, not from the spec.",new,New table (REQ-001)
+TC-075,Old links,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The address of My Library › Uploaded Videos is copied from production and its path is applied to demo","Open that address on demo","The browser ends on the Uploads page, Video tab, at …/cloud/uploads/video",P2,R-004,,new,New table (REQ-001)
+TC-076,Old links,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The address of My Library › Uploaded Audio is copied from production and its path is applied to demo","Open that address on demo","The browser ends on the Uploads page, Audio tab, at …/cloud/uploads/audio",P2,R-004,,new,New table (REQ-001)
+TC-077,Old links,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The address of My Library › Podcast Recordings is copied from production and its path is applied to demo","Open that address on demo","The browser ends on the Uploads page, Audio tab, at …/cloud/uploads/audio
+Record which tag is selected (assumption: 「Recordings」)",P3,R-004,Q-9: another tag is recorded as Fail (question) for PM.,new,New table (REQ-001)
+TC-078,Entry › Video Tools page,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Video Tools page is open
+3. A small video 「vt-entry」 is at hand","1. Click 「Uploads」 in the sidebar
+2. Click the search icon and type one letter
+3. Clear the search field
+4. Open the sort menu and choose 「Uploaded (Old-New)」
+5. Choose 「Uploaded (New-Old)」 again
+6. Hover a video card, click pin and click pin again
+7. Upload 「vt-entry」 with 「Upload」
+8. Click 「Home」 in the sidebar","Step 1: the Uploads page opens on the Video tab, at …/cloud/uploads/video on demo
+Steps 2–6: each control responds as in the primary rows, with no error or empty page
+Step 7: 「vt-entry」 is on the Video tab and the toast 「Your files have been uploaded.」 shows once
+Step 8: the Home page opens with no leave dialog",P2,"R-002, R-063",UI pass of this entry; the control list is the primary rows' (TC-016 – TC-033).,new,New table (REQ-001)
+TC-079,Entry › Audio Tools page,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Audio Tools page is open
+3. The account holds own audio files and recordings","1. Click 「Uploads」 in the sidebar
+2. Select 「Uploads」, 「Recordings」 and 「All」 in turn
+3. Click Play on an audio card and click it again to stop
+4. Open the sort menu and close it
+5. Click 「Home」 in the sidebar","Step 1: the Uploads page opens on the Audio tab with 「All」 selected, at …/cloud/uploads/audio on demo
+Steps 2–4: each control responds as in the primary rows, with no error or empty page
+Step 5: the Home page opens with no leave dialog",P2,"R-002, R-063",UI pass of this entry.,new,New table (REQ-001)
+TC-080,Entry › Address,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The address …/cloud/uploads/video of demo (with the site's language segment) is copied","1. Paste the address into a new browser tab
+2. Do the same with …/cloud/uploads/audio","Step 1: the Uploads page opens on the Video tab
+Step 2: the Uploads page opens on the Audio tab",P3,R-003,,new,New table (REQ-001)
+TC-081,Signed out,"The test site runs a build with this feature (confirmed by QA)
+1. Signed out of demo in a Chrome profile with no MyEdit session","Open …/cloud/uploads/image on demo","No account's files show
+Record what the page does (a sign-in prompt, a redirect, or something else)
+Assumption: the visitor is asked to sign in or sent where signed-out visitors go today",P3,R-062,"Q-10: the Guest rule (S00, 「維持現狀」) was not in the spec text.",new,New table (REQ-001)
+TC-082,Window size,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in on demo
+2. The Uploads page is open on the Video tab, sort 「Alphabetical (A-Z)」, 「a」 typed in the search field","1. Resize the browser window to 1280 × 720
+2. Set the browser zoom to 150 %
+3. Set the zoom back to 100 % and the window to 1440 × 900","Steps 1–2: the tabs, the search field, the sort button and 「Upload」 can all be reached, by scrolling if needed
+Steps 1–3: the Video tab, the A-Z sort and the search text 「a」 stay as they were",P3,R-059,,new,New table (REQ-001)

@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/image-to-video-support-motion-path-for-seedance-2-5",
+  "platform": "web",
+  "title": "Image to Video: Support Motion Path for Seedance 2.5",
+  "draft": "20261230-010236",
+  "created_at": "2026-12-29T17:02:36.067Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-image-to-video-support-motion-path-for-seedance-2-5-20261230-df83d0e.md",
+      "sha256": "22ddc961bb1ce783077f191b188266634adbb4fb082a8e072d0f67cb8919de25",
+      "bytes": 2743
+    }
+  ],
+  "spec_set_sha256": "016d71e4908a347832e191fb1e2b2f6c8c9e0a0cec1d01f0c4f0d442dd33c529"
+}

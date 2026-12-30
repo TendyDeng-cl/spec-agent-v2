@@ -1,0 +1,224 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,AI Tools panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo on the canvas","1. Click the photo on the canvas to select it
+2. Click 「AI Tools」 in the top toolbar","The AI Tools panel opens on the left
+The panel shows two categories, 「Image」 and 「Video」
+「Image to Video」 is listed under 「Video」",P1,"R-001, R-002, R-004","PM-only: no Design frame yet (no Biz Design, #c835ce2165a2, 2026-12-11). Q-1: heading text and style are recorded, not judged.",new,New table from the KC spec (f4dae64)
+TC-002,AI Tools panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo on the canvas
+4. The photo selected and the AI Tools panel open",Read the tools listed under 「Image」 from top to bottom,"「Image」 lists the existing Biz AI Tools, unchanged: AI Replace, AI Removal, AI Extender, Product Shot List, Ghost Mannequin, Flat Lay, Ironing, Product Beautifier, Product Fixer",P2,"R-003, R-006","PM-only: no Design frame yet (no Biz Design, 2026-12-11). Q-2: the reference list is the code-derived KC rule derived-photo-editor-ai-tools (2026-12-29); a difference is a PM question, not an eBug.",new,New table from the KC spec (f4dae64)
+TC-003,AI Tools panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo on the canvas
+4. The photo selected and the AI Tools panel open","1. Read the tools listed under 「Video」
+2. Read every tool of both categories","Step 1: 「Video」 lists only 「Image to Video」
+Step 2: neither category lists 「AI Cinematic Shorts」 or 「Character Motion Swap」",P2,"R-004, R-005","PM-only: no Design frame yet (no Biz Design, 2026-12-11).",new,New table from the KC spec (f4dae64)
+TC-004,AI Tools panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open whose background is an image, with one photo on top","1. Click the background image to select it
+2. Click 「AI Tools」 in the top toolbar
+3. Click 「Image to Video」 if it is shown","Step 2: 「Image」 lists only AI Replace and AI Removal
+Steps 2–3: whether 「Video」 and 「Image to Video」 are shown, and whether step 3 opens the 「Open in Image to Video」 dialog, is recorded
+Steps 2–3: any outcome is recorded as a Fail (question) for PM (Q-3)",P2,R-006,"PM-only: no Design frame yet (no Biz Design, 2026-12-11). Q-2 (background rule from the code-derived KC rule), Q-3 (spec silent on the Video category for a background).",new,New table from the KC spec (f4dae64)
+TC-005,AI Tools panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo on the canvas
+4. The photo selected and the AI Tools panel open",Look at the 「Image to Video」 thumbnail under 「Video」,The 「Image to Video」 thumbnail carries an open-in-new-window icon,P2,R-009,"PM-only: no Design frame yet (no Biz Design, 2026-12-11). Q-1: the icon's and thumbnail's look are recorded, not judged (Design tunes them later).",new,New table from the KC spec (f4dae64)
+TC-006,AI Tools panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one photo whose background was removed with Cutout
+4. That photo selected","1. Click 「AI Tools」 in the top toolbar
+2. Click each tool under 「Image」","Step 1: every tool under 「Image」 is greyed out
+Step 2: no tool opens",P1,R-007,"PM-only: no Design frame yet (no Biz Design, 2026-12-11).",new,New table from the KC spec (f4dae64)
+TC-007,AI Tools panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one photo whose background was removed with Cutout
+4. That photo selected","1. Click 「AI Tools」 in the top toolbar
+2. Click 「Image to Video」","Step 1: 「Image to Video」 is not greyed out
+Step 2: the 「Open in Image to Video」 dialog opens",P1,"R-008, R-011","PM-only: no Design frame yet (no Biz Design, 2026-12-11).",new,New table from the KC spec (f4dae64)
+TC-008,Selection dialog,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo on the canvas
+4. The photo selected and the AI Tools panel open",Click 「Image to Video」,"A dialog titled 「Open in Image to Video」 opens
+Its text reads 「Choose which image you’d like to use to create your video.」
+It offers two buttons, 「Selected Photo」 and 「Entire Canvas」
+It has an X at its top right",P1,"R-011, R-012, R-013, R-014","PM-only: no Design frame yet (no Biz Design, 2026-12-11). The text has a typographic apostrophe (you’d) in the spec. Q-1, Q-11: style and colour not judged.",new,New table from the KC spec (f4dae64)
+TC-009,Selection dialog,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo on the canvas
+4. The 「Open in Image to Video」 dialog open (TC-008)",Click the X at the dialog's top right,"The dialog closes
+No 「Processing...」 appears and no new tab opens",P2,R-014,"PM-only: no Design frame yet (no Biz Design, 2026-12-11).",new,New table from the KC spec (f4dae64)
+TC-010,Selection dialog,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo on the canvas
+4. The 「Open in Image to Video」 dialog open (TC-008)",Click an empty spot outside the dialog,"The dialog closes
+No 「Processing...」 appears and no new tab opens",P2,R-015,"PM-only: no Design frame yet (no Biz Design, 2026-12-11).",new,New table from the KC spec (f4dae64)
+TC-011,Selection dialog,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo on the canvas
+4. The 「Open in Image to Video」 dialog open (TC-008)",Press Esc,"The dialog closes
+No 「Processing...」 appears and no new tab opens",P2,R-016,"PM-only: no Design frame yet (no Biz Design, 2026-12-11).",new,New table from the KC spec (f4dae64)
+TC-012,Processing,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo on the canvas
+4. The 「Open in Image to Video」 dialog open with the photo selected","1. Click 「Selected Photo」
+2. Watch the Photo Editor tab until the new tab opens","Step 1: a 「Processing...」 title appears above the canvas
+Step 1: it shows a progress bar and a percentage
+Step 1: no 「Cancel」 is offered
+Step 2: the progress never stands still for more than 10 s
+Step 2: Processing ends with a new browser tab",P1,"R-010, R-023, R-024, R-026","PM-only: no Design frame yet (no Biz Design, 2026-12-11). Evidence: screen recording of the whole Processing.",new,New table from the KC spec (f4dae64)
+TC-031,Processing,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one large photo (4000 px or more) on the canvas, so that Processing lasts a few seconds
+4. The 「Open in Image to Video」 dialog open with the photo selected","1. Click 「Selected Photo」
+2. While 「Processing...」 shows, press Esc
+3. Repeat steps 1–2 with a click outside the Processing title instead of Esc
+4. Repeat steps 1–2 with the X instead of Esc, if Processing shows one","Steps 2–4: whether Processing keeps going and the new tab still opens is recorded for each exit
+Steps 2–4: Processing that stops, hides or ends without a new tab is recorded as a Fail (question) for PM (Q-5)",P3,R-024,"PM-only: no Design frame yet (no Biz Design, 2026-12-11). Q-5: the spec says only that there is no Cancel. Evidence: screen recording.",new,New table from the KC spec (f4dae64)
+TC-013,Selected Photo,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo on the canvas
+4. Adjust applied to the photo with a clearly visible change (for example brightness raised strongly)
+5. The photo selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Selected Photo」
+3. Wait for the new tab","Step 3: a new browser tab opens on Image to Video
+Step 3: the image field holds the photo with the Adjust change visible
+Step 3: the tab (Template or Custom), model and ratio Image to Video opened on are recorded (Q-7)",P1,"R-010, R-018, R-027","PM-only: no Design frame yet (no Biz Design, 2026-12-11). Q-7.",new,New table from the KC spec (f4dae64)
+TC-014,Selected Photo,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo on the canvas
+4. The photo cropped to its left half with Crop and the crop applied
+5. The photo selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Selected Photo」
+3. Wait for the new tab",Step 3: the image field in Image to Video holds only the cropped part of the photo,P2,R-018,"PM-only: no Design frame yet (no Biz Design, 2026-12-11).",new,New table from the KC spec (f4dae64)
+TC-015,Selected Photo,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo on the canvas
+4. A circle Mask applied to the photo
+5. The photo selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Selected Photo」
+3. Wait for the new tab","Step 2: 「Selected Photo」 can be clicked and Processing starts
+Step 3: the image field in Image to Video shows the photo inside the circle
+Step 3: the area outside the circle is black",P2,"R-018, R-019, R-020","PM-only: no Design frame yet (no Biz Design, 2026-12-11).",new,New table from the KC spec (f4dae64)
+TC-016,Selected Photo,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one photo of a person or product whose background was removed with Cutout
+4. That photo selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Selected Photo」
+3. Wait for the new tab","Step 2: 「Selected Photo」 can be clicked and Processing starts
+Step 3: a new tab opens on Image to Video with the cut-out subject in the image field
+Step 3: where the background was removed, the image is black",P1,"R-019, R-020","PM-only: no Design frame yet (no Biz Design, 2026-12-11). MyEdit used to refuse Cutout photos here (R-033); Biz allows them.",new,New table from the KC spec (f4dae64)
+TC-017,Selected Photo,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo rotated about 30° on the canvas
+4. The photo selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Selected Photo」
+3. Wait for the new tab","Step 2: 「Selected Photo」 can be clicked and Processing starts
+Step 3: the image field in Image to Video shows the photo rotated as on the canvas
+Step 3: the corners around the rotated photo are black",P2,"R-019, R-020","PM-only: no Design frame yet (no Biz Design, 2026-12-11).",new,New table from the KC spec (f4dae64)
+TC-018,Selected Photo,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with two different photos and a text box partly over the first photo
+4. The first photo selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Selected Photo」
+3. Wait for the new tab","Step 3: the image field in Image to Video holds only the first photo
+Step 3: neither the second photo nor the text appears in it",P2,R-018,"PM-only: no Design frame yet (no Biz Design, 2026-12-11). Hidden clause: only the selected photo is sent.",new,New table from the KC spec (f4dae64)
+TC-019,Entire Canvas,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with an opaque colour background, a photo and a text box
+4. The project downloaded once with the editor's project download (Download project) and the file kept
+5. The photo selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Entire Canvas」
+3. Wait for the new tab
+4. Compare the image in Image to Video with the downloaded file","Step 2: a 「Processing...」 title with a progress bar and a percentage appears above the canvas
+Step 2: the progress never stands still for more than 10 s
+Step 3: a new browser tab opens on Image to Video
+Step 4: the image field holds the whole canvas (background, photo and text), the same image as the downloaded file apart from the framing of TC-021",P1,"R-010, R-021, R-023, R-026, R-027","PM-only: no Design frame yet (no Biz Design, 2026-12-11). Evidence: screen recording of Processing.",new,New table from the KC spec (f4dae64)
+TC-020,Entire Canvas,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open whose canvas has transparent parts (no background), with one photo covering part of it
+4. The photo selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Entire Canvas」
+3. Wait for the new tab","Step 3: the image field in Image to Video shows the photo
+Step 3: the parts of the canvas that were transparent are a black background",P2,R-022,"PM-only: no Design frame yet (no Biz Design, 2026-12-11). PM: a limit of the video tool.",new,New table from the KC spec (f4dae64)
+TC-021,Into Image to Video,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque panorama photo of about 3:1
+4. The photo selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Selected Photo」
+3. Wait for the new tab","Step 3: no Crop dialog appears in Image to Video
+Step 3: the image is framed at one of the ratios the opened tab offers, without stretching
+Step 3: the ratio used and the ratios offered are recorded (Q-7)",P2,R-029,"PM-only: no Design frame yet (no Biz Design, 2026-12-11). Q-7: 「closest ratio」 does not name the ratio list.",new,New table from the KC spec (f4dae64)
+TC-022,Into Image to Video,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. Image to Video not opened before in this Chrome profile
+4. A Photo Editor V2 project open with one opaque photo, selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Selected Photo」
+3. Wait for the new tab","Step 3: no Notice dialog appears over Image to Video
+Step 3: the Image to Video page can be used straight away with the image in its field",P2,R-030,"PM-only: no Design frame yet (no Biz Design, 2026-12-11). Q-8: which Notice a direct upload shows is not stated.",new,New table from the KC spec (f4dae64)
+TC-023,Into Image to Video,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo, selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Selected Photo」
+3. When the new tab has opened, look for the Photo Editor tab and switch to it","Step 3: the selection dialog and 「Processing...」 are no longer shown on the Photo Editor tab
+Step 3: the Photo Editor tab is still open with the project unchanged (assumption of Q-4)
+Step 3: if the Photo Editor tab itself closed, that is recorded as a Fail (question) for PM (Q-4)",P2,R-028,"PM-only: no Design frame yet (no Biz Design, 2026-12-11). Q-4: spec 「原 Photo Editor 頁面的視窗關閉」.",new,New table from the KC spec (f4dae64)
+TC-024,Error handling,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project resized to 299 × 299 px holding one photo
+4. The project downloaded once with the editor's project download and the file kept
+5. The photo selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Entire Canvas」
+3. In another tab open Image to Video and upload the downloaded file directly","Step 2: Processing ends inside Photo Editor with a prompt
+Step 2: no new tab opens
+Step 2: the prompt is the same message Image to Video shows for the file in step 3",P2,"R-025, R-031","PM-only: no Design frame yet (no Biz Design, 2026-12-11). 299 px: one under the code-derived minimum short side of 300 px (KC rule derived-image-to-video). Q-6.",new,New table from the KC spec (f4dae64)
+TC-025,Error handling,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with a 200 × 200 px PNG photo on the canvas, not enlarged
+4. That photo selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Selected Photo」
+3. In another tab open Image to Video and upload the same 200 × 200 px PNG directly","Step 2: Processing ends inside Photo Editor with a prompt
+Step 2: no new tab opens
+Step 2: the prompt is the same message Image to Video shows for the file in step 3",P2,"R-025, R-031","PM-only: no Design frame yet (no Biz Design, 2026-12-11). Q-6. If the photo is placed larger than 300 px on the canvas, scale it down below 300 px first.",new,New table from the KC spec (f4dae64)
+TC-026,Error handling,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project resized to 300 × 300 px holding one photo
+4. The project downloaded once with the editor's project download and the file kept
+5. The photo selected","1. In another tab open Image to Video and upload the downloaded file directly
+2. In Photo Editor click 「AI Tools」 › 「Image to Video」
+3. Click 「Entire Canvas」","Step 3: the outcome matches step 1
+Step 3: when Image to Video accepted the file in step 1, a new tab opens on Image to Video with the canvas in the image field",P3,R-031,"PM-only: no Design frame yet (no Biz Design, 2026-12-11). 300 px: the code-derived minimum (KC rule derived-image-to-video). Q-6.",new,New table from the KC spec (f4dae64)
+TC-027,Error handling,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project resized to 16385 × 1000 px holding one photo (if Resize Design cannot make it, Blocked as test-data, Q-10)
+4. The project downloaded once with the editor's project download and the file kept
+5. The photo selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Entire Canvas」
+3. In another tab open Image to Video and upload the downloaded file directly","Step 2: Processing ends inside Photo Editor with a prompt
+Step 2: no new tab opens and the image is not downsized and passed on
+Step 2: the prompt is the same message Image to Video shows for the file in step 3",P2,"R-025, R-031","PM-only: no Design frame yet (no Biz Design, 2026-12-11). 16385 px: one over the code-derived desktop maximum of 16384 px (KC rule derived-image-to-video). Q-6, Q-10.",new,New table from the KC spec (f4dae64)
+TC-028,Error handling,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project at the largest size Resize Design allows within 16384 px, filled with a high-detail (noisy) photo
+4. The project downloaded once with the editor's project download, the file and its size kept
+5. The photo selected","1. In another tab open Image to Video and upload the downloaded file directly
+2. In Photo Editor click 「AI Tools」 › 「Image to Video」
+3. Click 「Entire Canvas」","Step 3: the outcome matches step 1
+Step 3: when step 1 refused the file for its size, Photo Editor shows the same message and no new tab opens
+Step 3: the file size and both outcomes are recorded (Q-6)",P2,R-031,"PM-only: no Design frame yet (no Biz Design, 2026-12-11). Q-6: no file-size limit is written in the Knowledge Center.",new,New table from the KC spec (f4dae64)
+TC-029,Error handling,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a test account (Chrome, 1440 × 900)
+3. Chrome site setting 「Pop-ups and redirects」 set to Don't allow for business-demo.myedit.online
+4. A Photo Editor V2 project open with one opaque photo, selected","1. Click 「AI Tools」 › 「Image to Video」
+2. Click 「Selected Photo」 and wait for Processing to end
+3. From the editor's top menu open a tool that opens in a new tab (Top Menu dialog › 「Use Photo」)","Step 2: no new tab opens
+Step 2: Biz's 「allow pop-ups」 prompt appears
+Step 2: the prompt has the same text and stays as long as the one step 3 shows",P2,R-032,"PM-only: no Design frame yet (no Biz Design, 2026-12-11). Q-9: the prompt text is not quoted in the spec. Set the pop-up setting back to its previous value afterwards.",new,New table from the KC spec (f4dae64)
+TC-030,Plans,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in to https://business-demo.myedit.online with a Free test account (Chrome, 1440 × 900)
+3. A Photo Editor V2 project open with one opaque photo, selected","1. Click 「AI Tools」 in the top toolbar
+2. Click 「Image to Video」
+3. Click 「Selected Photo」","Steps 1–3: 「Image to Video」 is shown and the flow reaches the new Image to Video tab as with the account of TC-013
+Steps 1–3: any plan gate (Premium mark, upgrade popup) is recorded as a Fail (question) for PM (Q-12)",P3,"R-004, R-027","PM-only: no Design frame yet (no Biz Design, 2026-12-11). Q-12: the spec does not mention plans.",new,New table from the KC spec (f4dae64)

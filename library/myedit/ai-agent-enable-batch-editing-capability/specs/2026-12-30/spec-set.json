@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/ai-agent-enable-batch-editing-capability",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T22:02:17.117Z",
+  "spec_set_sha256": "67674582e3d1c629c6ab096db9c411522cd01a2317c078902519872d97af387a",
+  "files": [
+    {
+      "name": "kc-ai-agent-enable-batch-editing-capability-20261230-82e8c02.md",
+      "sha256": "6807a3788ef4550feba8bc363b241269ea31c2650be1ff09169de8708a14896d",
+      "bytes": 6380
+    }
+  ]
+}

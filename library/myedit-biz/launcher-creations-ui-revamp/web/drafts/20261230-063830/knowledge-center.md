@@ -1,0 +1,18 @@
+# Knowledge Center — myedit-biz/launcher-creations-ui-revamp (web), draft 20261230-063830
+
+Standing input 7 (analysis.md, product profile). Each source is marked by its authority: only an approved spec or a
+person's decision sets an expected result; code-derived documents (「自動整理的產品現況，不是 PM 規格」, 未經人確認)
+and search summaries are context that points at what the spec leaves unsaid (Open questions), never a row's only basis.
+Connection: cl-knowledge-center-myedit-biz only (read-only); every reply said 「📌 專案：MyEdit Biz（myedit-biz）」.
+
+| Source | Authority | Used for |
+|---|---|---|
+| [features/launcher-creations-ui-revamp.md](https://rdccwebengine.clt.gocyberlink.com/doc/myedit-biz/features/launcher-creations-ui-revamp.md) | PM spec, ready_for_rd, updated 2026-12-28 (Christine Lin), Jira MB-478, version d69761631f07; Design pending (UJ), icon pending; not live yet (planned 2027-01-28 with v2.1, Alpha 2027-01-12); Priority P1; RD Adrien Guo | the spec file; R-001 – R-122. get_document returned the same text as the archived spec file and no linked questions |
+| Spec change log (get_spec_change_log) | record of PM edits | 10 entries 2026-12-02 – 2026-12-28; the newest rules (upgrade cards multi-selectable 12-28, tag row wraps / customizing 12-22, single tag for Image Enhancer and AI Removal 12-18, EDM strings 12-18, counts exclude generating and failed 12-16, More (n) = tools 12-15, search covers unloaded items 12-08) are the ones in the archived text |
+| list_specs (ready_for_rd) | KC spec list | status ready_for_rd (no warning needed); related v2.1 specs named by this one: Creations, Uploads: Enable Multi-select and Batch Download (B12), Add 'Open in Editor' to Creations & Uploads (B06), Launcher: 'Uploads' UI Revamp (B05), Photo Editor V2 / Video Editor: Add 'Creations' UI on Editing Page Left Panel, Support Recent Files in Import Area to All Tools |
+| [features/creations-uploads-multi-select-batch-download.md](https://rdccwebengine.clt.gocyberlink.com/doc/myedit-biz/features/creations-uploads-multi-select-batch-download.md) (search) | PM spec of another feature (B12) | select mode, Select All, Ctrl/⌘+A and batch download belong to B12; this table checks only what this spec states about them (TC-117, TC-118); not added here (update-plan › Not added) |
+| [product-rules/derived-my-library.md](https://rdccwebengine.clt.gocyberlink.com/doc/myedit-biz/product-rules/derived-my-library.md) (search) | code-derived, unconfirmed | today's My Generated Assets folders include Ironing, Product Fixer and Product Shot List (Image) and AI Video Generator, Product Video (Video), which the spec's lists do not name (Q-14); today's storage-full countdown text 「{N} hours left」 (context for TC-056, not asserted) |
+| [product-rules/derived-small-screen-mask.md](https://rdccwebengine.clt.gocyberlink.com/doc/myedit-biz/product-rules/derived-small-screen-mask.md) (search) | code-derived, unconfirmed | today's mask shows at 1200 px inclusive, the spec says "below 1200 px" (Q-15) |
+| [features/ai-agent-handle-cloud-storage-limitations.md](https://rdccwebengine.clt.gocyberlink.com/doc/myedit-biz/features/ai-agent-handle-cloud-storage-limitations.md) (search) | PM spec of another feature | its Agent replies still say My Generated Assets (「回覆裡提到儲存位置一律寫 My Generated Assets」): conflicts with this spec's 4.1 #1 / 4.11 #4 for Agent replies (Q-3) |
+| [product-rules/site-menus-launcher.md](https://rdccwebengine.clt.gocyberlink.com/doc/myedit-biz/product-rules/site-menus-launcher.md) (search) | product menu plan (1.12, planning) | still lists My Generated Assets (pre-v2.1); no row |
+| list_ebugs | — | refused in this session (permission denied); not checked |

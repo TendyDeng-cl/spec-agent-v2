@@ -1,0 +1,284 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Rail and Stock panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online, Chrome viewport 1440 × 900
+3. A Video Editor project open",Read the entries of the editor's left rail from top to bottom,"The rail lists Uploads, Creations, Text, Subtitles, Brand Kit, Stickers, Stock, Transitions in this order
+Projects is at the bottom of the rail
+Brand Kit is right after Subtitles and Stock right after Stickers",P2,R-001,Brand Kit is a MyEdit Biz difference from MyEdit S16.,new,New table (REQ-001)
+TC-002,Rail and Stock panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online, Chrome viewport 1440 × 900
+3. A Video Editor project open with a main clip on the timeline",Click 「Stock」 in the rail,"One Stock panel opens
+The panel has the tabs 「Video」 | 「Image」 | 「Audio」
+The selected tab shows its stock library",P1,R-002,Q-8: words from the spec text; a different capitalisation on screen is recorded for Design.,new,New table (REQ-001)
+TC-003,Rail and Stock panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online, Chrome viewport 1440 × 900
+3. A Video Editor project open with a main clip on the timeline","1. Open each rail entry other than Stock in turn
+2. Look in each panel for stock media","No rail entry other than Stock shows Stock Videos, stock photos, or Music and Sound Effects tabs
+The rail has no separate Videos, Photos or Music panel",P2,"R-003, R-001",,new,New table (REQ-001)
+TC-004,Rail and Stock panel,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online, Chrome viewport 1440 × 900
+3. The Stock panel open","1. Open the 「Video」 tab
+2. Open the 「Image」 tab
+3. Open the 「Audio」 tab",Steps 1–3: no search field shows in the Stock panel,P3,R-004,,new,New table (REQ-001)
+TC-005,Video tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Browser data for business-demo.myedit.online cleared
+3. Signed in again (every Recently used list empty)
+4. A Video Editor project open, Chrome viewport 1440 × 900",Open Stock › 「Video」,"No Recently used section shows
+The library title 「Stock videos」 shows with 「See all」 next to it
+Only one 「See all」 shows in the tab",P2,"R-013, R-023, R-005",Q-8.,new,New table (REQ-001)
+TC-006,Video tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Every Recently used list empty (as TC-005)
+3. A Video Editor project open with a main clip on the timeline","1. Drag one video from Stock › 「Video」 › 「Stock videos」 to the timeline
+2. Look at the top of the 「Video」 tab","Recently used shows with 「See all」 above the stock library
+Recently used holds the video just added
+The tab now shows two 「See all」 links: one for Recently used and one for 「Stock videos」",P1,"R-005, R-013, R-017",,new,New table (REQ-001)
+TC-007,Video tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Recently used empty
+3. Stock videos A, B and C added to the timeline in this order
+4. The Stock panel open on 「Video」",Look at the Video tab's Recently used,"It shows 2 items: C first, then B
+The 2 items are one row of two 16:9 thumbnails
+The row does not scroll (no third item is reachable in the row)",P2,R-006,,new,New table (REQ-001)
+TC-008,Video tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Videos A, B and C added in this order (as TC-007)
+3. The Stock panel open on 「Video」",Click 「See all」 next to Recently used,"A page lists C, B and A in this order (newest first)
+The page has a back arrow to Stock",P2,"R-009, R-010",,new,New table (REQ-001)
+TC-009,Video tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Video Recently used 「See all」 page open (as TC-008)",Click the back arrow,The Stock panel shows again on the 「Video」 tab,P2,R-010,,new,New table (REQ-001)
+TC-010,Video tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online, Chrome viewport 1440 × 900
+3. The Stock panel open on 「Video」",Click 「See all」 next to 「Stock videos」,"A page shows only the stock video library (no Recently used)
+Its video thumbnails are larger than in the panel
+The page has a back arrow to Stock",P2,"R-011, R-012","Q-2: the Design does not draw the library pages yet; record the page title and look.
+Q-8.",new,New table (REQ-001)
+TC-011,Video tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. The 「Stock videos」 library page open (as TC-010)",Click the back arrow,The Stock panel shows again on the 「Video」 tab,P3,R-011,,new,New table (REQ-001)
+TC-012,Image tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Every Recently used list empty (as TC-005)
+3. A Video Editor project open",Open Stock › 「Image」,"No Recently used section shows
+The library title 「Stock photos」 shows with 「See all」 next to it
+Only one 「See all」 shows in the tab",P2,"R-013, R-023",,new,New table (REQ-001)
+TC-013,Image tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Image Recently used empty
+3. Stock photos A, B, C and D added to the project in this order
+4. The Stock panel open on 「Image」",Look at the Image tab's Recently used,"Recently used shows with 「See all」 above the stock library
+It shows 3 items: D, C, B in this order
+The tab shows two 「See all」 links",P1,"R-007, R-005, R-013",,new,New table (REQ-001)
+TC-014,Image tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Photos A, B, C and D added in this order (as TC-013)
+3. The Stock panel open on 「Image」","1. Click 「See all」 next to Recently used
+2. Click the back arrow","Step 1: a page lists D, C, B and A in this order with a back arrow to Stock
+Step 2: the Stock panel shows again on the 「Image」 tab",P2,"R-009, R-010",,new,New table (REQ-001)
+TC-015,Image tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://business-demo.myedit.online, Chrome viewport 1440 × 900
+3. The Stock panel open on 「Image」","1. Click 「See all」 next to 「Stock photos」
+2. Click the back arrow","Step 1: a page shows only the stock photo library, its thumbnails larger than in the panel, with a back arrow to Stock
+Step 2: the Stock panel shows again on the 「Image」 tab",P2,"R-011, R-012",Q-2: record the page title and look.,new,New table (REQ-001)
+TC-016,Audio tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Music and Sound Effects Recently used each hold at least one item
+3. A Video Editor project open with a main clip on the timeline",Open Stock › 「Audio」,"The tab shows two tags, 「Music」 and 「Sound Effects」
+Each tag has its own Recently used row followed by its library",P1,"R-014, R-005",Q-8.,new,New table (REQ-001)
+TC-017,Audio tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Stock panel open on 「Audio」 › 「Music」",Look at the rows of the Music library and of Music Recently used,"Each row shows the name and duration, a play button and an add (+) button
+No row shows a category",P2,R-015,,new,New table (REQ-001)
+TC-018,Audio tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Stock panel open on 「Audio」 › 「Sound Effects」",Look at the rows of the Sound Effects library and of Sound Effects Recently used,"Each row shows the name and duration, a play button and an add (+) button
+No row shows a category",P2,R-015,,new,New table (REQ-001)
+TC-019,Audio tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Stock panel open on 「Audio」 › 「Music」",Click the play button of one Music library row,The row's audio plays,P2,R-016,Evidence: screen recording with sound. The preview's other details follow today's Music panel (not stated in the spec).,new,New table (REQ-001)
+TC-020,Audio tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Music Recently used empty
+3. Music items A, B, C and D added with (+) in this order
+4. The Stock panel open on 「Audio」 › 「Music」",Look at the Music Recently used row,"It shows 3 items: D, C, B in this order
+「See all」 shows next to it",P2,R-008,Q-1: 3 per tag assumed; 3 for the whole Audio tab is recorded as a Fail (question).,new,New table (REQ-001)
+TC-021,Audio tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Sound Effects Recently used empty
+3. Sound Effects items A, B, C and D added with (+) in this order
+4. The Stock panel open on 「Audio」 › 「Sound Effects」",Look at the Sound Effects Recently used row,"It shows 3 items: D, C, B in this order
+「See all」 shows next to it",P2,R-008,Q-1.,new,New table (REQ-001)
+TC-022,Audio tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Every Recently used list empty (as TC-005)
+3. One Sound Effects item added with (+), no Music item added","1. Open Stock › 「Audio」 › 「Music」
+2. Open 「Sound Effects」","Step 1: no Music Recently used row shows, only the Music library's 「See all」
+Step 2: the Sound Effects Recently used row shows the item with 「See all」, and the library's 「See all」 also shows",P2,"R-013, R-023, R-025",,new,New table (REQ-001)
+TC-023,Audio tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Music items A, B, C and D added in this order (as TC-020)","1. Click 「See all」 next to Music Recently used
+2. Click the back arrow","Step 1: a page lists D, C, B and A in this order with a back arrow to Stock
+Step 2: the Stock panel shows again on 「Audio」",P2,"R-009, R-010",,new,New table (REQ-001)
+TC-024,Audio tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. Sound Effects items A, B, C and D added in this order (as TC-021)",Click 「See all」 next to Sound Effects Recently used,"A page lists D, C, B and A in this order
+The page has a back arrow to Stock",P3,"R-009, R-010",,new,New table (REQ-001)
+TC-025,Audio tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Stock panel open on 「Audio」 › 「Music」","1. Click 「See all」 next to the Music library title
+2. Click the back arrow","Step 1: a page shows only the Music library, in today's audio rows (name and duration, play, +), with a back arrow to Stock
+Step 2: the Stock panel shows again on 「Audio」",P2,"R-011, R-012",Q-2: record the page title.,new,New table (REQ-001)
+TC-026,Audio tab,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Stock panel open on 「Audio」 › 「Sound Effects」",Click 「See all」 next to the Sound Effects library title,"A page shows only the Sound Effects library, in today's audio rows
+The page has a back arrow to Stock",P3,"R-011, R-012",Q-2.,new,New table (REQ-001)
+TC-027,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Recently used empty
+3. A Video Editor project open with a main clip on the timeline","1. Drag stock video A to the timeline
+2. Drag stock video B to the timeline",Video Recently used shows B first and A second,P1,R-017,,new,New table (REQ-001)
+TC-028,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Videos A, B and C added in this order (C first in Recently used)",Drag video A from the 「Stock videos」 library to the timeline again,"Video Recently used shows A first, then C
+A appears only once in the Recently used 「See all」 page",P2,R-018,,new,New table (REQ-001)
+TC-029,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Two Video Editor projects, P1 and P2
+3. Video Recently used empty","1. In P1, drag stock video A to the timeline
+2. Open P2
+3. Open Stock › 「Video」",Step 3: Video Recently used shows A,P2,R-017,Hidden clause: the list is not per project.,new,New table (REQ-001)
+TC-030,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Music Recently used empty
+3. The Stock panel open on 「Audio」 › 「Music」",Click the play button of a Music library row and let it play without clicking (+),Music Recently used stays hidden (nothing added),P2,R-017,Hidden clause: only items added to a project enter Recently used.,new,New table (REQ-001)
+TC-031,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Recently used empty
+3. The Stock panel open on 「Video」",Click a stock video once,"The hint 「Drag a video to the timeline to add it.」 shows
+Video Recently used stays hidden (nothing added)",P3,"R-017, R-030",Hidden clause.,new,New table (REQ-001)
+TC-032,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Image Recently used empty
+3. A Video Editor project open with a main clip on the timeline",Drag a stock photo to the viewer,Image Recently used shows the photo,P2,R-017,Q-11: an overlay add counts (assumed).,new,New table (REQ-001)
+TC-033,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Every Recently used list empty (as TC-005)
+3. A Video Editor project open with a main clip on the timeline","1. Add one Music item with (+)
+2. Open Stock › 「Audio」 › 「Sound Effects」
+3. Open 「Video」
+4. Open 「Image」","Steps 2–4: Sound Effects, Video and Image Recently used stay hidden
+Music Recently used shows the Music item",P2,R-025,,new,New table (REQ-001)
+TC-034,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video, Image, Music and Sound Effects Recently used each hold at least one item, added on this browser","1. Reload the page
+2. Close the tab, open the Video Editor project again in the same browser
+3. Open each Stock tab and tag",Steps 1–3: all four lists show the same items in the same order as before,P1,R-020,,new,New table (REQ-001)
+TC-035,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Account A's four lists each hold at least one item on this browser
+3. Account B has never added stock on this browser","1. Sign out and sign in with account B on the same browser
+2. Open a Video Editor project › Stock, each tab and tag
+3. Sign out and sign in with account A again
+4. Open Stock, each tab and tag","Step 2: account B's Recently used lists are hidden (account A's items do not show)
+Step 4: account A's lists show its items as before",P2,R-021,Needs two test accounts (web/fixtures.md).,new,New table (REQ-001)
+TC-036,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Account A's four lists each hold at least one item in this Chrome profile","1. Sign in with account A in another browser (or another Chrome profile)
+2. Open a Video Editor project › Stock, each tab and tag
+3. Back in the first browser, clear browser data for the site, sign in with account A and open Stock",Steps 2–3: every Recently used list is hidden (the lists are not carried over),P2,R-022,,new,New table (REQ-001)
+TC-037,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. The same build has the Business Photo Editor Stock panel (photo-editor-v2-stock-ui-revamp, B09)
+3. Image Recently used empty for this account on this browser","1. In the Business Photo Editor, add stock photo A from its Stock panel
+2. Open a Video Editor project › Stock › 「Image」",Step 2: Image Recently used shows A first,P2,R-024,Q-12: Blocked until B09 is on the build.,new,New table (REQ-001)
+TC-038,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. The same build has the Business Photo Editor Stock panel (B09)
+3. Stock photo A in Image Recently used","1. In the Video Editor, drag stock photo B to the timeline
+2. Open the Business Photo Editor › Stock",Step 2: its Recently used shows B first and A after it,P2,R-024,Q-12.,new,New table (REQ-001)
+TC-039,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. The same build has the Business Photo Editor Stock panel (B09)
+3. Account A's Image Recently used holds items
+4. Account B has never added stock on this browser","1. Sign in with account B on the same browser
+2. Open the Business Photo Editor › Stock
+3. Open a Video Editor project › Stock › 「Image」",Steps 2–3: no Recently used shows (account A's photos do not show for account B),P3,"R-024, R-021",Q-12.,new,New table (REQ-001)
+TC-040,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Recently used empty
+3. The Stock videos library holds at least 51 different videos","1. Drag 51 different stock videos to the timeline, one after another (V1 first, V51 last)
+2. Open Video Recently used 「See all」","Step 2: the page lists 50 videos, V51 first
+V1 (the oldest) is no longer listed",P3,R-019,"Q-3: oldest leaves (assumed). Q-13: Blocked (test-data) if the library holds fewer than 51.",new,New table (REQ-001)
+TC-041,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Image Recently used empty
+3. The Stock photos library holds at least 51 different photos","1. Add 51 different stock photos to the project, one after another (I1 first, I51 last)
+2. Open Image Recently used 「See all」","Step 2: the page lists 50 photos, I51 first
+I1 (the oldest) is no longer listed",P3,R-019,"Q-3. Q-13.",new,New table (REQ-001)
+TC-042,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Music Recently used empty
+3. The Music library holds at least 51 different items","1. Add 51 different Music items with (+), one after another (M1 first, M51 last)
+2. Open Music Recently used 「See all」","Step 2: the page lists 50 items, M51 first
+M1 (the oldest) is no longer listed",P3,R-019,"Q-3. Q-13. Answer the audio dialogs as needed (TC-053).",new,New table (REQ-001)
+TC-043,Recently used lists,"1. The test site runs a build with this feature (confirmed by QA)
+2. Sound Effects Recently used empty
+3. The Sound Effects library holds at least 51 different items","1. Add 51 different Sound Effects items with (+), one after another (S1 first, S51 last)
+2. Open Sound Effects Recently used 「See all」","Step 2: the page lists 50 items, S51 first
+S1 (the oldest) is no longer listed",P3,R-019,"Q-3. Q-13.",new,New table (REQ-001)
+TC-044,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. A new, empty Video Editor project open (no main clip)",Drag a stock video from Stock › 「Video」 to the timeline,"The editor asks for the aspect ratio
+After an aspect ratio is chosen, the video is a main clip on the timeline",P1,"R-036, R-029",,new,New table (REQ-001)
+TC-045,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Video Editor project open with a main clip on the timeline",Drag a stock video from 「Stock videos」 to the timeline,"The video is added as a main clip
+No aspect-ratio question shows",P1,R-029,,new,New table (REQ-001)
+TC-046,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Video Editor project open with a main clip on the timeline",Click a stock video in 「Stock videos」,"The hint 「Drag a video to the timeline to add it.」 shows
+Nothing is added to the timeline",P2,R-030,,new,New table (REQ-001)
+TC-047,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. A new, empty Video Editor project open (no main clip)",Drag a stock photo from Stock › 「Image」 to the timeline,"The editor asks for the aspect ratio
+After an aspect ratio is chosen, the photo is a main clip on the timeline",P1,"R-036, R-031",,new,New table (REQ-001)
+TC-048,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Video Editor project open with a main clip on the timeline",Drag a stock photo from 「Stock photos」 to the timeline,The photo is added as a main clip,P1,R-031,,new,New table (REQ-001)
+TC-049,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Video Editor project open with a main clip on the timeline",Drag a stock photo from 「Stock photos」 to the viewer,"The photo is added as an overlay photo over the main clip
+The main clips on the timeline are unchanged",P1,R-032,,new,New table (REQ-001)
+TC-050,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. The result of clicking a stock photo in today's Photos panel recorded on the build before this feature (with a main clip, and on an empty project)
+3. A Video Editor project open with a main clip on the timeline","1. Click a stock photo in 「Stock photos」
+2. Repeat on a new, empty project","Steps 1–2: the result is the same as the recorded result of today's Photos panel
+Any difference is recorded as a Fail (question) for PM",P2,R-033,Q-4: the spec does not state today's click behaviour.,new,New table (REQ-001)
+TC-051,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Video Editor project open with a main clip and no audio
+3. The playhead at a point after the start","Click (+) on a Music library row in Stock › 「Audio」 › 「Music」","The music is added to the timeline starting at the playhead
+No audio dialog shows",P1,R-034,,new,New table (REQ-001)
+TC-052,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Video Editor project open with a main clip and no audio
+3. The playhead at a point after the start","Click (+) on a Sound Effects library row in Stock › 「Audio」 › 「Sound Effects」","The sound effect is added to the timeline starting at the playhead
+No audio dialog shows",P1,R-034,,new,New table (REQ-001)
+TC-053,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Video Editor project open with a main clip and one audio clip
+3. The playhead on that audio clip",Click (+) on a Music library row,"The 「Add or replace audio?」 or the 「Replace current audio?」 dialog appears
+Record which dialog appears and what each of its buttons does",P2,R-035,Q-5: which dialog for which situation is today's rule; compare with the build before this feature.,new,New table (REQ-001)
+TC-054,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Video Editor project open with a main clip and one audio clip starting a few seconds later
+3. The playhead before that audio clip, closer to it than the new item's length",Click (+) on a Sound Effects library row,"The 「Add or replace audio?」 or the 「Replace current audio?」 dialog appears
+Record which dialog appears",P2,R-035,Q-5.,new,New table (REQ-001)
+TC-055,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. Video Recently used holds video A
+3. A Video Editor project open with a main clip on the timeline",Drag video A from Video Recently used to the timeline,"A is added as a main clip
+A stays first in Video Recently used",P2,"R-029, R-018",Entry point: Recently used (pass 12).,new,New table (REQ-001)
+TC-056,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. Music Recently used holds at least two items, item A not first
+3. A Video Editor project open with a main clip and no audio","1. Open Music Recently used 「See all」
+2. Click (+) on item A","Step 2: A is added to the timeline starting at the playhead
+A is now first in Music Recently used",P2,"R-034, R-018",Entry point: Recently used 「See all」 page (pass 12). Q-11.,new,New table (REQ-001)
+TC-057,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Video Editor project open with a main clip on the timeline","1. Open 「See all」 next to 「Stock photos」
+2. Drag a photo from the page to the viewer",Step 2: the photo is added as an overlay photo,P2,R-032,Entry point: library 「See all」 page (pass 12).,new,New table (REQ-001)
+TC-058,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Video Editor project open with a main clip on the timeline","1. Open 「See all」 next to 「Stock videos」
+2. Drag a video from the page to the timeline",Step 2: the video is added as a main clip,P2,R-029,Entry point: library 「See all」 page (pass 12).,new,New table (REQ-001)
+TC-059,Adding to the timeline and viewer,"1. The test site runs a build with this feature (confirmed by QA)
+2. What today's Music panel does on an empty project recorded on the build before this feature
+3. A new, empty Video Editor project open (no main clip)","1. Open Stock › 「Audio」 › 「Music」
+2. Click (+) on a Music row","Steps 1–2: the Audio tab and the (+) behave as the recorded result of today's Music panel
+Record whether the tab is greyed out, what hint shows and whether anything is added
+Any difference is recorded as a Fail (question) for PM",P3,R-034,Q-9: the spec does not say what the Audio tab does before a main clip exists.,new,New table (REQ-001)
+TC-060,Premium stock,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with an account without Biz Pro
+3. The Stock panel open on 「Video」",Look at the items of 「Stock videos」,Premium stock videos show today's Premium mark,P2,R-037,Which items are premium is today's setting; compare with the build before this feature.,new,New table (REQ-001)
+TC-061,Premium stock,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with an account without Biz Pro
+3. The Stock panel open on 「Image」",Look at the items of 「Stock photos」,Premium stock photos show today's Premium mark,P2,R-037,,new,New table (REQ-001)
+TC-062,Premium stock,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with an account without Biz Pro
+3. The Stock panel open on 「Audio」","1. Look at the Music library rows
+2. Open 「Sound Effects」 and look at its library rows",Steps 1–2: premium items show today's Premium mark,P2,R-037,,new,New table (REQ-001)
+TC-063,Premium stock,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with an account without Biz Pro
+3. A Video Editor project open with a main clip on the timeline",Add a premium stock item (drag a premium video to the timeline or click (+) on a premium Music row),"Today's upgrade prompt appears
+Record whether the item is added and whether it enters Recently used",P1,"R-037, R-017",Q-11: an add stopped by the upgrade prompt is assumed not to enter Recently used.,new,New table (REQ-001)
+TC-064,Premium stock,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a Biz Pro account
+3. A Video Editor project open with a main clip on the timeline","1. Look at the premium items in each Stock tab
+2. Drag a premium stock video to the timeline","Step 2: the video is added as a main clip with no upgrade prompt
+Step 1: record whether the Premium mark shows",P1,R-037,Q-7: the spec does not say whether Biz Pro sees the Premium mark.,new,New table (REQ-001)
+TC-065,Premium stock,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with an account without Biz Pro
+3. A premium item in Video Recently used (added earlier with a Biz Pro session or as recorded in TC-063)","1. Look at the item in Video Recently used
+2. Open Recently used 「See all」
+3. Open 「See all」 next to 「Stock videos」",Steps 1–3: the premium item shows today's Premium mark on every view,P3,R-037,Q-7: assumed; the spec does not name these views.,new,New table (REQ-001)
+TC-066,Screen size,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Video Editor project open at a viewport 1440 px wide",Narrow the browser viewport to 1199 px wide,Today's small-screen mask is shown over the editor,P2,R-038,Q-10: viewport width assumed. Compare the mask with the build before this feature.,new,New table (REQ-001)
+TC-067,Screen size,"1. The test site runs a build with this feature (confirmed by QA)
+2. A Video Editor project open at a viewport 1199 px wide (mask shown, TC-066)",Widen the browser viewport to exactly 1200 px,"The small-screen mask is gone
+The editor shows with the rail and the Stock panel usable",P2,R-038,Q-10.,new,New table (REQ-001)
+TC-068,Screen size,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome DevTools device toolbar available","1. Open a Video Editor project in a phone device preset
+2. Open it in a tablet device preset",Steps 1–2: today's small-screen mask is shown,P3,R-039,Device emulation in desktop Chrome; a real phone or tablet is not part of this web table.,new,New table (REQ-001)

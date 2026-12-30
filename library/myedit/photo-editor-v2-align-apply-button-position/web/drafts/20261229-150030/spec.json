@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/photo-editor-v2-align-apply-button-position",
+  "platform": "web",
+  "title": "Photo Editor V2: Align 'Apply' button position",
+  "draft": "20261229-150030",
+  "created_at": "2026-12-29T07:00:30.610Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "kc-photo-editor-v2-align-apply-button-position-20261229-548aff4.md",
+      "sha256": "d1e04e5d1bffabfa54329dc160c6ddcb9ce3ce345a6e3d937298478bab154379",
+      "bytes": 2848
+    }
+  ],
+  "spec_set_sha256": "33f33694438d380c71c61912fd1863f3784f76b8762879662a878ab7dfd3054e"
+}

@@ -1,0 +1,538 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Left rail and opening,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. The Launcher open on My Projects › Video, with at least one video project","Click a video project card","The project opens in a new browser tab
+The Launcher tab stays open",P1,R-006,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-002,Left rail and opening,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project just opened in the Video Editor (TC-001)","Look at the left rail and the left panel without clicking anything","The Uploads panel is open
+The 「Video」 tab is selected",P1,R-004,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-1: layout not judged until the Design arrives.",new,
+TC-003,Left rail and opening,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor","Read the left rail from top to bottom","The rail reads, top to bottom: 「Uploads」, 「Creations」, 「Text」, 「Subtitles」, 「Brand Kit」, 「Stickers」, 「Stock」, 「Transitions」
+「Projects」 is at the very bottom of the rail",P2,R-001,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Brand Kit right after Subtitles is a MyEdit Biz difference from MyEdit S15.",new,
+TC-004,Left rail and opening,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor","1. Look over the rail for a Videos, Photos or Music item
+2. Open each rail panel in turn and look for a My Uploads row","Step 1: the rail has no 「Videos」, 「Photos」 or 「Music」 item
+Step 2: no panel shows a 「My Uploads」 row",P2,"R-002, R-003",PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-005,Editor navigation,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor","Look over the editor's top bar and left side for a Back button","The editor has no Back button",P2,R-005,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-006,Editor navigation,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project opened from the Launcher in a new tab (TC-001), the Launcher tab still open
+4. No file uploading","Click the logo in the editor","The Launcher is shown
+Record whether it opens in the editor's tab or moves to the existing Launcher tab (Q-15)",P2,R-007,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-15: the tab used is recorded, not judged.",new,
+TC-008,Uploads panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads","Look at the top of the Uploads panel","The top of the panel holds 「Upload your media」
+A search field shows the placeholder 「Search uploads」
+A sort button is shown",P1,R-008,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-009,Uploads panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads","1. Read the tab names from left to right
+2. Click 「Image」
+3. Click 「Audio」
+4. Click 「Video」","Step 1: the tabs read 「Video」 | 「Image」 | 「Audio」, Video first
+Steps 2–4: each click shows that tab's files",P1,R-009,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-010,Uploads panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: at least 3 video uploads)
+3. A project open in the Video Editor on Uploads › Video","Look at the video thumbnails","Each video shows a 16:9 thumbnail with its duration
+No file name is shown under the thumbnails",P2,"R-029, R-032",PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-011,Uploads panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: at least 4 image uploads)
+3. A project open in the Video Editor on Uploads › Image","Look at the image thumbnails","Images show as square thumbnails in three columns
+No file name is shown under the thumbnails",P2,"R-030, R-032",PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-012,Uploads panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: at least 3 audio uploads)
+3. A project open in the Video Editor on Uploads › Audio","Look at the Audio tab","Each audio file is a row with its name and duration, a Play button and an Add (+) button
+The tab shows no 「Uploads」 / 「Recordings」 tags",P2,"R-031, R-033","PM-only: no Design frame yet (Design pending; UI Owner UJ).
+No Uploads / Recordings tags is a MyEdit Biz difference (no recording feature).",new,
+TC-013,Uploads panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Audio
+4. Computer sound on","Click Play on an audio row","The audio file plays (heard through the speakers)
+Nothing is added to the timeline",P2,R-031,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Evidence: screen recording with sound.",new,
+TC-014,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md), sort Uploaded (New-Old), no pinned videos
+3. A project open in the Video Editor on Uploads › Image","1. Click 「Upload your media」
+2. Pick the fixture video file in the file picker","The panel switches to the 「Video」 tab
+The new video is the first item in the Video tab",P1,"R-010, R-011, R-013","PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-17: with pins or another sort, the new file's place is recorded.",new,
+TC-015,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Video","1. Click 「Upload your media」
+2. Pick the large fixture video (web/fixtures.md)
+3. Watch the Video tab until the upload ends","Steps 2–3: while the file uploads, its item shows today's processing UI (a visible processing or progress state)
+Steps 2–3: no stretch longer than 10 s with nothing moving
+Step 3: the item turns into a normal 16:9 thumbnail with its duration",P2,R-012,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-18: today's processing UI is not described in the spec.
+Evidence: screen recording of the whole upload (Rule 2 wait thresholds).",new,
+TC-016,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md), sort Uploaded (New-Old), no pinned images
+3. A project open in the Video Editor on Uploads › Video","1. Click 「Upload your media」
+2. Pick the fixture image file","The panel switches to the 「Image」 tab
+The new image is the first item in the Image tab",P1,"R-010, R-011, R-013",PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-017,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md), sort Uploaded (New-Old), no pinned audio
+3. A project open in the Video Editor on Uploads › Video","1. Click 「Upload your media」
+2. Pick the fixture audio file","The panel switches to the 「Audio」 tab
+The new audio file is the first row in the Audio tab",P1,"R-010, R-011, R-013",PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-018,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Video","1. Click 「Upload your media」
+2. In the picker select the fixture audio file
+3. Add the fixture image to the selection
+4. Add the fixture video to the selection
+5. Write down the order the picker lists the selected files
+6. Confirm the picker","The panel switches to the tab of the first file in the picker's order
+Each file is listed in the tab for its media type
+Record whether a toast appears and its text (Q-2)",P2,R-014,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-2: which file counts as first, and the toast, are open.",new,
+TC-019,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. TC-014, TC-016 and TC-017 done in this session","1. Reload the editor tab
+2. Open the Launcher's Uploads page
+3. Look at its Video, Image and Audio tabs","Step 1: the three files uploaded in the editor are still listed in their tabs
+Steps 2–3: each of the three files is listed in the Launcher Uploads page tab for its media type",P1,R-010,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-020,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project with one main clip open in the Video Editor on Uploads
+4. The timeline and the viewer noted before the upload","1. Click 「Upload your media」
+2. Pick the fixture video and the fixture image","The timeline has the same clips as before
+The viewer shows no new overlay",P1,R-015,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Hidden clause: this Spec only changes the UI; uploading never adds a clip by itself.",new,
+TC-021,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md), room for 20 small images
+3. A project open in the Video Editor on Uploads › Image","1. Click 「Upload your media」
+2. Select the 20 small fixture images at once and confirm","All 20 images upload
+The Image tab gains 20 items",P2,R-021,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Limit stated as up to 20 files at a time.",new,
+TC-022,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md), room for 21 small images
+3. A project open in the Video Editor on Uploads › Image","1. Click 「Upload your media」
+2. Select the 21 small fixture images at once and confirm","Record what happens: how many images are added, and any message or dialog word for word
+Any outcome is recorded as Fail (question) for PM (Q-3), not a pass",P2,R-021,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-3: the spec does not say what happens above 20 files.",new,
+TC-023,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Image","1. Click 「Upload your media」
+2. Select the unsupported fixture file (.txt) and two fixture images at once and confirm","Today's error dialog appears for the unsupported file
+The unsupported file is not added to any tab
+The two images are added to the Image tab",P2,R-022,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Evidence: the dialog's text word for word (today's dialog; the spec quotes none).",new,
+TC-024,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role S (web/fixtures.md: storage full)
+3. A project open in the Video Editor on Uploads › Image","1. Click 「Upload your media」
+2. Pick the fixture image","Today's storage-full dialog appears
+The image is not added to the Image tab",P2,R-023,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Needs a storage-full account (web/fixtures.md role S).",new,
+TC-025,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A fixture file just over today's Video Editor size limit (limit from RD, Q-4)
+4. A project open in the Video Editor on Uploads","1. Click 「Upload your media」
+2. Pick the oversize fixture file","The file is refused with today's error
+The file is not added to any tab",P2,R-024,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Parked until RD gives today's size limit (Q-4).",new,
+TC-083,Upload your media,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Video","1. Click 「Upload your media」 and pick the large fixture video
+2. While it is still uploading, click the logo
+3. Open the editor's project again and look at the Video tab","Record whether a dialog appears (its text word for word), where the click leads and whether the video is saved
+Any outcome is recorded as Fail (question) for PM (Q-13), not a pass",P3,"R-007, R-012","PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-13: the Launcher Uploads page asks 「Leave this page?」 here; this spec says nothing for the editor.",new,
+TC-026,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads
+4. A file manager window beside Chrome with the fixture files","Drag the fixture image from the file manager and hold it over the left panel without releasing","The Uploads panel shows an overlay reading 「Drop files here to upload」",P1,R-016,"PM-only: the design doesn't draw this state (spec: build it from the rules).
+Evidence: screen recording of the drag.",new,
+TC-038,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on the Text panel
+4. A file manager window beside Chrome with the fixture files","1. Drag the fixture image over the left panel
+2. Without releasing, move it back out of Chrome and release it in the file manager","Step 1: the left panel switches to Uploads and shows the overlay
+Step 2: the overlay goes
+Step 2: nothing is uploaded and the panel stays on Uploads",P3,"R-016, R-017","PM-only: the design doesn't draw this state.
+Q-14: what happens when the drag leaves is not stated; the row asserts the assumption.",new,
+TC-027,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor with the Text panel open
+4. A file manager window beside Chrome with the fixture files","Drag the fixture image over the left panel without releasing","The left panel switches to Uploads
+The overlay 「Drop files here to upload」 shows",P2,R-017,PM-only: the design doesn't draw this state.,new,
+TC-028,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor with the Brand Kit panel open
+4. A file manager window beside Chrome with the fixture files","Drag the fixture image over the left panel without releasing","The left panel switches to Uploads
+The overlay 「Drop files here to upload」 shows",P2,R-017,PM-only: the design doesn't draw this state.,new,
+TC-029,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md), sort Uploaded (New-Old), no pinned audio
+3. A project with one main clip open in the Video Editor on Uploads › Video
+4. The timeline noted before the drop","1. Drag the fixture audio file from the file manager onto the left panel and release it
+2. Open the Launcher's Uploads page › Audio","Step 1: the panel switches to the 「Audio」 tab with the new file as the first row
+Step 1: the timeline has the same clips as before
+Step 2: the file is listed on the Launcher Uploads page",P1,"R-018, R-019",PM-only: the design doesn't draw this state.,new,
+TC-030,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Audio
+4. In the file manager, the fixture image, video and audio selected together (the order the file manager lists them written down)","Drag the three selected files onto the left panel and release them","The panel switches to the tab of the first file in the written-down order
+Each file is listed in the tab for its media type
+Record whether a toast appears and its text (Q-2)",P2,R-018,"PM-only: the design doesn't draw this state.
+Q-2: which file counts as first is open.",new,
+TC-031,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project with one main clip open in the Video Editor on Uploads › Image
+4. The Image tab's items noted","Drag the fixture image from the file manager onto the viewer and release it","The file is not uploaded: the Image tab has no new item
+Nothing is added to the viewer or the timeline",P2,R-020,PM-only: the design doesn't draw this state.,new,
+TC-032,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project with one main clip open in the Video Editor on Uploads › Image
+4. The Image tab's items noted","Drag the fixture image from the file manager onto the timeline and release it","The file is not uploaded: the Image tab has no new item
+Nothing is added to the timeline",P2,R-020,PM-only: the design doesn't draw this state.,new,
+TC-033,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Image
+4. The Image tab's items noted","Drag the fixture image from the file manager onto the editor's top bar and release it","The file is not uploaded: the Image tab has no new item",P3,R-020,PM-only: the design doesn't draw this state.,new,
+TC-034,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md), room for 20 small images
+3. A project open in the Video Editor on Uploads › Image","Select the 20 small fixture images in the file manager, drag them onto the left panel and release them","All 20 images upload
+The Image tab gains 20 items",P2,R-021,PM-only: the design doesn't draw this state.,new,
+TC-035,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md), room for 21 small images
+3. A project open in the Video Editor on Uploads › Image","Select the 21 small fixture images in the file manager, drag them onto the left panel and release them","Record what happens: how many images are added, and any message or dialog word for word
+Any outcome is recorded as Fail (question) for PM (Q-3), not a pass",P2,R-021,"PM-only: the design doesn't draw this state.
+Q-3: the spec does not say what happens above 20 files.",new,
+TC-036,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Image","Select the unsupported fixture file (.txt) and two fixture images in the file manager, drag them onto the left panel and release them","Today's error dialog appears for the unsupported file
+The unsupported file is not added to any tab
+The two images are added to the Image tab",P2,R-022,"PM-only: the design doesn't draw this state.
+Evidence: the dialog's text word for word.",new,
+TC-037,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role S (web/fixtures.md: storage full)
+3. A project open in the Video Editor on Uploads › Image","Drag the fixture image from the file manager onto the left panel and release it","Today's storage-full dialog appears
+The image is not added to the Image tab",P2,R-023,"PM-only: the design doesn't draw this state.
+Needs a storage-full account (web/fixtures.md role S).",new,
+TC-039,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A Chrome profile where the sort was never changed (or the site's storage cleared)
+4. A project open in the Video Editor on Uploads › Image","1. Click the sort button
+2. Read the options","Step 2: the options read, in this order: 「Uploaded (New-Old)」, 「Uploaded (Old-New)」, 「Alphabetical (A-Z)」, 「Alphabetical (Z-A)」
+Step 2: 「Uploaded (New-Old)」 is the selected option
+Step 2: the Image tab lists the newest upload first",P2,"R-025, R-026",PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-040,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: images with known upload times), no pinned images
+3. A project open in the Video Editor on Uploads › Image","1. Click the sort button
+2. Click 「Uploaded (Old-New)」","The menu closes
+The Image tab lists the oldest upload first and the newest last",P2,R-027,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-041,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: images with known names), no pinned images
+3. A project open in the Video Editor on Uploads › Image","1. Click the sort button
+2. Click 「Alphabetical (A-Z)」","The Image tab lists the images by file name from A to Z (names read on each info card)",P2,R-027,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+File names are not shown under thumbnails; read them on the info cards or name the fixtures so the order is visible.",new,
+TC-042,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: images with known names), no pinned images
+3. A project open in the Video Editor on Uploads › Image","1. Click the sort button
+2. Click 「Alphabetical (Z-A)」","The Image tab lists the images by file name from Z to A",P2,R-027,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-043,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md), sort Alphabetical (Z-A) (TC-042), no pinned images
+3. A project open in the Video Editor on Uploads › Image","1. Click the sort button
+2. Click 「Uploaded (New-Old)」","The Image tab lists the newest upload first and the oldest last",P2,R-027,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-044,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Image","1. Choose 「Alphabetical (A-Z)」
+2. Reload the editor tab
+3. Open another project from the Launcher in the same Chrome profile","Steps 2–3: the sort button shows 「Alphabetical (A-Z)」 chosen
+Steps 2–3: the Image tab is listed A to Z",P2,R-028,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-045,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. Alphabetical (A-Z) chosen in the editor (TC-044)","1. Click the 「Video」 tab
+2. Click the 「Audio」 tab
+3. Open the Launcher's Uploads page and look at its sort","Steps 1–2: each tab is listed A to Z (one choice for every tab)
+Step 3: record the Launcher Uploads page's sort (not judged, Q-8)",P3,"R-027, R-028","PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-8: whether the editor and the Launcher share one choice is open.",new,
+TC-046,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. Two images pinned whose names are not first alphabetically
+4. A project open in the Video Editor on Uploads › Image","1. Choose 「Alphabetical (Z-A)」
+2. Choose 「Alphabetical (A-Z)」","Both pinned images stay first, before the divider, in both sorts
+The pinned images are sorted among themselves, and the other images among themselves",P3,"R-027, R-035","PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-8: separate sorting of pinned files is from B05, not stated in this spec.",new,
+TC-047,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Video","Hover the mouse over a video thumbnail","More and Pin appear on the thumbnail
+More is to the left of Pin",P2,R-034,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-048,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Image","Hover the mouse over an image thumbnail","More and Pin appear on the thumbnail
+More is to the left of Pin",P2,R-034,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-049,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Audio","Hover the mouse over an audio row","More and Pin appear on the row
+More is to the left of Pin",P2,R-034,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-050,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: at least 3 videos), no pinned videos
+3. A project open in the Video Editor on Uploads › Video","Hover the last video and click Pin","The pinned video moves to the top in its own row
+A thin divider follows the pinned row
+The other videos start on a new row after the divider",P1,R-035,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-051,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: at least 6 images), no pinned images
+3. A project open in the Video Editor on Uploads › Image","Pin four images one after another","The four pinned images fill the first rows (three, then one)
+A thin divider follows the pinned rows
+The other images start on a new row after the divider",P2,R-035,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-052,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: at least 3 audio files), no pinned audio
+3. A project open in the Video Editor on Uploads › Audio","Hover the last audio row and click Pin","The pinned audio row moves to the top
+A thin divider follows it, then the other rows",P2,R-035,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-053,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. One video pinned (TC-050)
+4. A project open in the Video Editor on Uploads › Video","Hover the pinned video and click Pin","The video is no longer pinned and goes back to its sorted place
+The divider is gone",P2,R-035,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-9: unpinning is not stated; the row asserts the assumption.",new,
+TC-054,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Image, no pinned images","1. Pin an image in the editor
+2. Open the Launcher's Uploads page › Image","Step 2: the same image is shown pinned in the top row of the Launcher Uploads page",P2,R-036,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-055,Pins,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. The Launcher's Uploads page open on Audio, no pinned audio","1. Pin an audio file on the Launcher Uploads page
+2. Open a project in the Video Editor and click Uploads › Audio","Step 2: the same audio file is pinned at the top of the Audio tab, before the divider",P2,R-036,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-056,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Video","Hover a video thumbnail and click More","An info card opens with the file name, the upload date and time, the resolution and the duration
+The card has 「Download」 and 「Delete」 buttons",P2,R-037,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-057,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Image","Hover an image thumbnail and click More","An info card opens with the file name, the upload date and time and the resolution
+No duration is shown
+The card has 「Download」 and 「Delete」 buttons",P2,R-037,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-058,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Audio","Hover an audio row and click More","An info card opens with the file name, the upload date and time and the duration
+No resolution is shown
+The card has 「Download」 and 「Delete」 buttons",P2,R-037,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-059,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. The info card of an image open (TC-057)","Click 「Download」","The image file downloads to the computer
+The downloaded file opens and shows the same image",P2,R-038,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-064,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. The info card of a video open (TC-056)","1. Click an empty part of the panel outside the card
+2. Open the card again and press Esc","Step 1: the card closes
+Step 2: record whether Esc closes the card (Q-10)",P3,R-037,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-10: how the card closes is not stated; step 1 asserts the assumption.",new,
+TC-063,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor on Uploads › Image","1. Open an image's info card and click 「Delete」
+2. Leave the confirmation without confirming (its cancel button, or closing it)","The confirmation closes
+The image is still in the Image tab",P2,R-040,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-060,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: a spare image not used in any project)
+3. A project open in the Video Editor on Uploads › Image","1. Open the spare image's info card and click 「Delete」
+2. Confirm every confirmation shown
+3. Open the Launcher's Uploads page › Image","Step 1: the same confirmation as the Launcher Uploads page shows for an image
+Step 2: the image is gone from the Image tab
+Step 3: the image is gone from the Launcher Uploads page",P2,R-039,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+B05 (Launcher, not this spec) states one confirmation for image and audio; compare with the Launcher Uploads page's own delete.",new,
+TC-061,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: a spare video not used in any project)
+3. A project open in the Video Editor on Uploads › Video","1. Open the spare video's info card and click 「Delete」
+2. Confirm every confirmation shown","Step 1: the same confirmation steps as the Launcher Uploads page shows for a video
+Step 2: the video is gone from the Video tab",P2,R-039,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+B05 (Launcher, not this spec) states two confirmations for video, the first warning 「The video will be deleted from all projects where it's used.」; compare with the Launcher Uploads page.",new,
+TC-062,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: a spare audio file not used in any project)
+3. A project open in the Video Editor on Uploads › Audio","1. Open the spare audio file's info card and click 「Delete」
+2. Confirm every confirmation shown","Step 1: the same confirmation as the Launcher Uploads page shows for audio
+Step 2: the audio row is gone from the Audio tab",P2,R-039,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-065,More info card,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: a spare video)
+3. A project open in the Video Editor with the spare video on its timeline as a main clip","1. On Uploads › Video, open the spare video's info card and click 「Delete」
+2. Confirm every confirmation shown
+3. Look at the timeline and the viewer
+4. Reload the editor","Record what the confirmation says, what the timeline and viewer show after the delete and after the reload
+Any outcome is recorded as Fail (question) for PM (Q-11), not a pass",P3,R-039,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-11: the spec does not say what happens to a clip whose file is deleted.",new,
+TC-066,Search and empty states,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: video names with a shared word)
+3. A project open in the Video Editor on Uploads › Video","Type the shared word of two video names in the search field","The Video tab lists only the videos whose file names contain the word",P1,R-041,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-067,Search and empty states,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md: a word found only in an image name)
+3. A project open in the Video Editor on Uploads › Video","Type the word found only in an image name in the search field","The Video tab shows 「No results found.」 with the hint 「Please try a different search.」
+The typed word is not repeated in the message
+No image is listed in the Video tab",P2,"R-041, R-042",PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-068,Search and empty states,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A search showing part of the Video tab (TC-066)","1. Click 「Image」
+2. Click 「Video」 again
+3. Clear the search field","Steps 1–2: record whether the search text stays and filters the other tab (Q-12)
+Step 3: the Video tab lists all its videos again",P3,R-041,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-12: clearing restores the list (assumption); the tab change is recorded.",new,
+TC-069,Search and empty states,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role E (web/fixtures.md: no uploads)
+3. A project open in the Video Editor on Uploads","Click the 「Video」 tab","The tab shows one line of text: 「You don't have any video uploads yet」
+No button is shown in the tab (no 「No uploads yet」 and no Upload your media button there)",P2,R-043,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Replaces the Figma 「No uploads yet」 with a button (PM confirmed 2026-12-02).",new,
+TC-070,Search and empty states,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role E (web/fixtures.md: no uploads)
+3. A project open in the Video Editor on Uploads","Click the 「Image」 tab","The tab shows one line of text: 「You don't have any image uploads yet」
+No button is shown in the tab",P2,R-043,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-071,Search and empty states,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role E (web/fixtures.md: no uploads)
+3. A project open in the Video Editor on Uploads","Click the 「Audio」 tab","The tab shows one line of text: 「You don't have any audio uploads yet」
+No button is shown in the tab",P2,R-043,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-080,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A new empty project (no clips) open in the Video Editor on Uploads › Video","Drag a video thumbnail onto the timeline and release it","The aspect ratio prompt appears, as today",P1,R-051,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Unchanged behavior: compare with today's prompt.",new,
+TC-081,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A new empty project (no clips) open in the Video Editor on Uploads › Image","Drag an image thumbnail onto the timeline and release it","The aspect ratio prompt appears, as today",P2,R-051,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-072,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project with one main clip open in the Video Editor on Uploads › Video","Drag a video thumbnail onto the timeline and release it","The video is added to the timeline as a main clip",P1,R-044,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-073,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project with one main clip open in the Video Editor on Uploads › Video","Click a video thumbnail","The hint 「Drag a video to the timeline to add it.」 appears
+Nothing is added to the timeline or the viewer",P2,R-045,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-5: a code-derived page records today's hint as 「Drag the video onto the timeline to add it.」; a different wording is a Fail (question), not a defect.",new,
+TC-074,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project with one main clip open in the Video Editor on Uploads › Image","Drag an image thumbnail onto the timeline and release it","The image is added to the timeline as a main clip",P1,R-046,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-075,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project with one main clip open in the Video Editor on Uploads › Image","Drag an image thumbnail onto the viewer and release it","The image is added as an overlay photo on the viewer",P1,R-047,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-076,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project with one main clip open in the Video Editor on Uploads › Image","Click an image thumbnail","Nothing is added to the timeline or the viewer
+Record any hint shown, word for word, for PM (Q-6)",P3,R-048,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-6: today's click behavior is not described in the spec.",new,
+TC-077,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project with one main clip and no audio open in the Video Editor on Uploads › Audio
+4. The playhead at the start of the timeline","Click the Add (+) button of an audio row","The audio file is added to the timeline's audio track
+Record where the clip starts (Q-16)",P1,R-049,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-16: + follows the existing Video Editor rules, which the spec does not restate.",new,
+TC-079,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project with one main clip and one audio clip on the timeline, open on Uploads › Audio
+4. The playhead inside the existing audio clip","Click the Add (+) button of another audio row","Record any dialog word for word, each choice it offers and what each choice does
+QA compares it with the existing Video Editor audio rules
+A difference is recorded as Fail (question) for PM (Q-16)",P2,R-049,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+The Video Editor Stock spec (B16, not this spec) names today's dialogs 「Add or replace audio?」 and 「Replace current audio?」.",new,
+TC-078,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. A project with one main clip open in the Video Editor on Uploads › Audio","Drag an audio row onto the timeline and release it","Nothing is added to the timeline",P2,R-050,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-082,Adding to the timeline or viewer,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome 1440 × 900
+2. Signed in as role M (web/fixtures.md)
+3. The fixture video with a codec the Video Editor can't use already in Uploads › Video
+4. A project with one main clip open in the Video Editor on Uploads › Video","Drag the unusable video onto the timeline and release it","The editor's existing error appears
+The video is not added to the timeline",P2,R-052,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Needs an unusable-codec video fixture (web/fixtures.md); the error text is recorded (the spec quotes none).",new,
+TC-084,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor","Resize the browser viewport to 1199 px wide (DevTools shows the size)","Today's small-screen mask covers the editor
+The Uploads panel cannot be used",P2,R-053,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-7: below 1200 px per this spec.",new,
+TC-085,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome
+2. Signed in as role M (web/fixtures.md)
+3. A project open in the Video Editor","Resize the browser viewport to exactly 1200 px wide","No small-screen mask is shown
+The Uploads panel can be used",P2,R-053,"PM-only: no Design frame yet (Design pending; UI Owner UJ).
+Q-7: another code-derived rule masks at 1200 px or less; this spec says below 1200 px.",new,
+TC-086,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome with DevTools device mode on a phone preset
+2. Signed in as role M (web/fixtures.md)","Open a video project in the Video Editor","Today's small-screen mask is shown
+The editor cannot be used",P3,R-053,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,
+TC-087,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo, Chrome with DevTools device mode on a tablet preset
+2. Signed in as role M (web/fixtures.md)","Open a video project in the Video Editor","Today's small-screen mask is shown
+The editor cannot be used",P3,R-053,PM-only: no Design frame yet (Design pending; UI Owner UJ).,new,

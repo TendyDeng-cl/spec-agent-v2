@@ -1,0 +1,240 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Left rail,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. The Photo Editor is open on a project",Read the left rail from top to bottom,"The rail lists 「Uploads」, 「Creations」, 「AI Generate」, 「Text」, 「Elements」, 「Stock」, 「Background」 in this order
+「Projects」 is at the bottom of the rail",P2,R-001,PM-only: Design not read in this draft.,new,New table
+TC-002,Left rail,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. The Photo Editor is open on a project",Click 「Stock」 in the rail,"The rail has no 「Photos」 item
+The Stock panel opens",P1,"R-002, R-003",PM-only: Design not read in this draft.,new,New table
+TC-003,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Reset (part of this case): the test site's browser data cleared in Chrome
+2. Signed in as account A
+3. Account A has added no stock photo since the reset
+4. The Photo Editor is open on a project","Click 「Stock」 in the rail","No 「Recently used」 section is shown
+The panel shows the stock library under 「Stock photos」
+The panel has one 「See all」, beside 「Stock photos」",P1,"R-009, R-007",Run after TC-036 (the reset clears the list TC-036 needs). PM-only: Design not read in this draft.,new,New table
+TC-004,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. The Stock panel is open in the Photo Editor",Look over the whole Stock panel,The panel has no search field,P2,R-006,PM-only: Design not read in this draft.,new,New table
+TC-005,Stock panel,"The test site runs a build with this feature (confirmed by QA)
+1. The state TC-003 left: account A signed in with an empty Recently used
+2. The Stock panel is open in the Photo Editor",Click one stock photo (photo 1) in the library,"Photo 1 is added to the project
+A 「Recently used」 section appears above 「Stock photos」
+「Recently used」 shows photo 1
+The panel has two 「See all」: one for 「Recently used」 and one for 「Stock photos」",P1,"R-004, R-008, R-010","Q-1: with 1 photo, Recently used shows it and its 「See all」 is shown (assumption). Q-11. PM-only: Design not read in this draft.",new,New table
+TC-006,Recently used — adding,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used holds photo 1
+3. The Stock panel is open in the Photo Editor",Drag another stock photo (photo 2) from the library onto the canvas,"Photo 2 is added to the project
+「Recently used」 shows photo 2 first, then photo 1",P2,R-010,Q-3: dragging counts as adding (assumption). PM-only: Design not read in this draft.,new,New table
+TC-007,Recently used — adding,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used holds photo 2, photo 1 (newest first)
+3. The project's background is selected on the canvas
+4. The Stock panel is open in the Photo Editor",Click another stock photo (photo 3) in the library,"Photo 3 becomes the project's background
+「Recently used」 shows photo 3 first, then photo 2 and photo 1",P3,R-010,Q-3: replacing the background counts as adding (assumption). PM-only: Design not read in this draft.,new,New table
+TC-008,Recently used — adding,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used holds photo 3, photo 2, photo 1 (newest first)
+3. The Stock panel is open in the Photo Editor",Click another stock photo (photo 4) in the library,"「Recently used」 in the panel shows 3 photos: photo 4, photo 3, photo 2, in this order
+Photo 1 is not shown in the panel
+「Recently used」 still has its 「See all」",P1,"R-005, R-010",PM-only: Design not read in this draft.,new,New table
+TC-009,Recently used — adding,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used holds photo 4, photo 3, photo 2, photo 1 (newest first)
+3. The Stock panel is open in the Photo Editor","1. Click photo 2 in the library again
+2. Click 「See all」 beside 「Recently used」","Step 1: the panel's 「Recently used」 shows photo 2, photo 4, photo 3, in this order
+Step 2: the page lists photo 2, photo 4, photo 3, photo 1, each once",P1,R-011,PM-only: Design not read in this draft.,new,New table
+TC-010,Recently used — adding,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used holds photo 2, photo 4, photo 3, photo 1 (newest first)
+3. The Stock panel is open in the Photo Editor",Click photo 3 in the panel's 「Recently used」,"Photo 3 is added to the project
+「Recently used」 shows photo 3, photo 2, photo 4, in this order",P3,"R-010, R-011",Q-4: a click on a Recently used thumbnail adds the photo (assumption). PM-only: Design not read in this draft.,new,New table
+TC-011,Recently used — adding,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used holds photo 3 first
+3. A second project is open in the Photo Editor",Click another stock photo (photo 5) in the library of the Stock panel,「Recently used」 shows photo 5 first and then the photos added in the first project (photo 3 next),P2,R-012,PM-only: Design not read in this draft.,new,New table
+TC-012,Recently used — adding,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Account A has at least one photo in 「Uploads」
+3. Recently used holds photo 5 first
+4. The Photo Editor is open on a project","1. Click 「Uploads」 in the rail
+2. Click one of account A's photos
+3. Click 「Stock」 in the rail","Step 2: the photo is added to the project
+Step 3: 「Recently used」 does not show that photo and still starts with photo 5",P3,R-010,"Q-2: only stock photos enter the list (assumption). The KC code-derived panel document says the list holds stock and AI-generated images, not uploads. PM-only: Design not read in this draft.",new,New table
+TC-013,Recently used — adding,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used holds photo 5 first
+3. The Photo Editor is open on a project","1. Click 「AI Generate」 in the rail
+2. Generate one image
+3. Add the generated image to the project
+4. Click 「Stock」 in the rail","Step 3: the image is added to the project
+Step 4: 「Recently used」 does not show the generated image and still starts with photo 5",P3,R-010,"Q-2: an AI Generate image does not enter the list (assumption); the KC code-derived panel document says today's list holds AI-generated images. Costs one generation's credits. PM-only: Design not read in this draft.",new,New table
+TC-014,See all — Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used holds at least 5 stock photos, added in a noted order
+3. The Stock panel is open in the Photo Editor",Click 「See all」 beside 「Recently used」,"A page opens that lists every recently used stock photo
+The photos are newest first, in the noted order reversed
+The first 3 photos on the page are the 3 the panel showed, in the same order",P1,R-019,PM-only: Design not read in this draft.,new,New table
+TC-015,See all — Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. The Recently used See all page is open in the Photo Editor",Click the back arrow,"The Stock panel shows again, with 「Recently used」 and 「Stock photos」",P2,R-020,PM-only: Design not read in this draft.,new,New table
+TC-016,See all — Recently used,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used holds at least 4 stock photos
+3. The Recently used See all page is open in the Photo Editor","1. Click the last photo on the page
+2. Click the back arrow","Step 1: the photo is added to the project
+Step 2: 「Recently used」 shows that photo first",P3,"R-010, R-011",Q-4: a click on the See all page adds the photo (assumption). PM-only: Design not read in this draft.,new,New table
+TC-017,See all — Stock photos,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used is not empty
+3. The Stock panel is open in the Photo Editor",Click 「See all」 beside 「Stock photos」,"A page opens that shows only the stock library
+The page shows no 「Recently used」
+Its thumbnails are larger than the stock thumbnails in the panel",P2,"R-007, R-021, R-022","PM-only: the Design does not draw this entry and page yet (spec, #8f3a3128a4c6). Q-11. Evidence: a screenshot of the panel and of the page at the same zoom.",new,New table
+TC-018,See all — Stock photos,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. The Stock photos See all page is open in the Photo Editor",Click the back arrow,"The Stock panel shows again, with 「Recently used」 and 「Stock photos」",P2,R-023,PM-only: the Design does not draw this page yet.,new,New table
+TC-019,See all — Stock photos,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. The Stock photos See all page is open in the Photo Editor","1. Click a stock photo that is not in Recently used
+2. Click the back arrow","Step 1: the photo is added to the project
+Step 2: 「Recently used」 shows that photo first",P3,R-010,Q-4: a click on the library page adds the photo (assumption). PM-only: the Design does not draw this page yet.,new,New table
+TC-020,Recently used — 50 limit,"The test site runs a build with this feature (confirmed by QA)
+1. Reset (part of this case): the test site's browser data cleared in Chrome
+2. Signed in as account A
+3. The stock library holds at least 51 different photos
+4. The Photo Editor is open on a project","1. Click 50 different stock photos in the library, one after another, noting their order
+2. Click 「See all」 beside 「Recently used」","Step 2: the page lists 50 photos
+Step 2: the photos are the 50 added, newest first",P2,"R-013, R-019","Q-9: the KC code-derived document says today's expanded list takes only 20; the spec says every photo, up to 50. Q-10: Blocked (test data) if the library holds fewer than 51 photos. Run after TC-003 – TC-019 (the reset empties the list). PM-only: Design not read in this draft.",new,New table
+TC-021,Recently used — 50 limit,"The test site runs a build with this feature (confirmed by QA)
+1. The state TC-020 left: account A with 50 recently used photos in a noted order
+2. The Photo Editor is open on a project","1. Click a 51st stock photo that is not in Recently used
+2. Click 「See all」 beside 「Recently used」","Step 2: the page lists 50 photos
+Step 2: the 51st photo is first
+Step 2: the first photo added in TC-020 is no longer listed",P2,R-013,Q-10. PM-only: Design not read in this draft.,new,New table
+TC-022,Recently used — 50 limit,"The test site runs a build with this feature (confirmed by QA)
+1. The state TC-021 left: account A with 50 recently used photos
+2. The Photo Editor is open on a project","1. Click the photo that is now last on the Recently used See all page, from the library
+2. Click 「See all」 beside 「Recently used」","Step 2: the page still lists 50 photos
+Step 2: that photo is first and listed once
+Step 2: no other photo has left the list",P3,"R-011, R-013",Q-10. PM-only: Design not read in this draft.,new,New table
+TC-023,Storage and sharing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used holds at least 4 photos in a noted order
+3. The Photo Editor is open on a project",Reload the page and open 「Stock」,"「Recently used」 shows the same newest 3 photos in the same order
+The Recently used See all page lists the same photos in the same order",P1,R-014,PM-only: Design not read in this draft.,new,New table
+TC-024,Storage and sharing,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used holds at least 4 photos in a noted order","1. Close the Photo Editor's tab
+2. Open the Photo Editor again on another project
+3. Click 「Stock」 in the rail","Step 3: 「Recently used」 shows the same newest 3 photos in the same order",P2,R-014,PM-only: Design not read in this draft.,new,New table
+TC-025,Storage and sharing,"The test site runs a build with this feature (confirmed by QA)
+1. Account A's Recently used holds photos in a noted order, in this Chrome profile
+2. Account B has never added a stock photo in this Chrome profile","1. Sign out
+2. Sign in as account B
+3. Open the Photo Editor and click 「Stock」 in the rail
+4. Click one stock photo (photo B1) that is not in account A's list","Step 3: no 「Recently used」 section is shown and none of account A's photos appear
+Step 4: 「Recently used」 shows photo B1 only",P1,R-015,PM-only: Design not read in this draft.,new,New table
+TC-026,Storage and sharing,"The test site runs a build with this feature (confirmed by QA)
+1. The state TC-025 left: account B signed in with photo B1 in Recently used","1. Sign out
+2. Sign in as account A
+3. Open the Photo Editor and click 「Stock」 in the rail","Step 3: 「Recently used」 shows account A's photos in the order noted in TC-025
+Step 3: photo B1 is not shown",P1,R-015,PM-only: Design not read in this draft.,new,New table
+TC-027,Storage and sharing,"The test site runs a build with this feature (confirmed by QA)
+1. Account A's Recently used holds photos in Chrome
+2. Another browser (Microsoft Edge) is installed on the same computer and has not opened the test site with account A","1. In the other browser, open the test site and sign in as account A
+2. Open the Photo Editor and click 「Stock」 in the rail","Step 2: no 「Recently used」 section is shown
+Step 2: only 「Stock photos」 and its 「See all」 are shown",P2,R-016,Another computer is the same rule and is not a separate row (update-plan › Not added). The user signs in on the other browser. PM-only: Design not read in this draft.,new,New table
+TC-028,Storage and sharing,"The test site runs a build with this feature (confirmed by QA)
+1. The build also has the Video Editor's Stock panel (Video Editor 'Stock' UI Revamp)
+2. Signed in as account A in Chrome
+3. The Video Editor is open on a project","1. Open Stock › Image in the Video Editor
+2. Add a stock photo (photo V1) that is not in Recently used to the project
+3. Open the Photo Editor in the same browser and click 「Stock」 in the rail","Step 3: 「Recently used」 shows photo V1 first",P1,R-018,PM-only: Design not read in this draft.,new,New table
+TC-029,Storage and sharing,"The test site runs a build with this feature (confirmed by QA)
+1. The build also has the Video Editor's Stock panel (Video Editor 'Stock' UI Revamp)
+2. Signed in as account A in Chrome
+3. The Photo Editor is open on a project","1. Click 「Stock」 in the rail
+2. Click a stock photo (photo P1) that is not in Recently used
+3. Open the Video Editor in the same browser and open Stock › Image","Step 3: Recently used in Stock › Image shows photo P1 first",P1,R-018,PM-only: Design not read in this draft.,new,New table
+TC-030,Signed out (Guest),"The test site runs a build with this feature (confirmed by QA)
+1. Account A's Recently used holds photos in this Chrome profile
+2. Signed out","1. Open the Photo Editor
+2. Click 「Stock」 in the rail","Step 2: no 「Recently used」 section is shown and none of account A's photos appear
+Step 2: the panel shows the stock library under 「Stock photos」
+Step 2: the panel has one 「See all」, beside 「Stock photos」",P1,R-024,PM-only: Design not read in this draft.,new,New table
+TC-031,Signed out (Guest),"The test site runs a build with this feature (confirmed by QA)
+1. Signed out
+2. The Photo Editor is open",Read the left rail from top to bottom,"「Stock」 comes right after 「Elements」 and before 「Background」
+The rail has no 「Photos」 item
+Record the other items shown",P3,"R-001, R-002",Q-7: the rail order when signed out is not stated (assumption: Stock keeps its place). PM-only: Design not read in this draft.,new,New table
+TC-032,Signed out (Guest),"The test site runs a build with this feature (confirmed by QA)
+1. Signed out
+2. Account A's Recently used holds photos in a noted order in this Chrome profile
+3. The Photo Editor is open","1. Click 「Stock」 in the rail
+2. Click a stock photo (photo G1) that is not in account A's list
+3. Sign in as account A
+4. Open the Photo Editor and click 「Stock」 in the rail","Step 2: the photo is added and no 「Recently used」 appears
+Step 4: 「Recently used」 shows account A's photos in the noted order, without photo G1",P3,R-024,Q-6: photos added while signed out do not enter the account's list (assumption). The user signs in. PM-only: Design not read in this draft.,new,New table
+TC-033,Entry › Magic Designer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Account A's Recently used holds at least 4 photos, added in the Photo Editor in a noted order",Open Magic Designer on a design and click 「Stock」 in the rail,"The rail shows 「Stock」 and no 「Photos」
+The Stock panel shows 「Recently used」 above 「Stock photos」
+「Recently used」 shows the newest 3 photos added in the Photo Editor, in the same order
+The panel has two 「See all」 and no search field
+Record where 「Stock」 sits in the rail",P1,"R-025, R-027, R-004, R-006, R-008",Q-8: the rail order is not stated for Magic Designer. UI pass of the entry (pass 12): rail item and panel. PM-only: Design not read in this draft.,new,New table
+TC-034,Entry › Magic Designer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. The Stock panel is open in Magic Designer","1. Click a stock photo (photo M1) that is not in Recently used
+2. Open the Photo Editor in the same browser and click 「Stock」 in the rail","Step 1: photo M1 is added to the design
+Step 2: 「Recently used」 shows photo M1 first",P1,R-027,UI pass of the entry (pass 12): the main action once. PM-only: Design not read in this draft.,new,New table
+TC-035,Entry › Magic Designer,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used is not empty
+3. The Stock panel is open in Magic Designer","1. Click 「See all」 beside 「Recently used」
+2. Click the back arrow
+3. Click 「See all」 beside 「Stock photos」
+4. Click the back arrow","Step 1: a page lists every recently used stock photo, newest first
+Step 2: the Stock panel shows again
+Step 3: a page shows only the stock library, with thumbnails larger than in the panel
+Step 4: the Stock panel shows again",P2,"R-019, R-020, R-021, R-022, R-023",UI pass of the entry (pass 12): every control once. PM-only: the Design does not draw the Stock photos See all page yet.,new,New table
+TC-036,Entry › Magic Designer,"The test site runs a build with this feature (confirmed by QA)
+1. Prepared before the build reached the test site: in this Chrome profile, account A added two stock photos (photos O1 and O2) in Magic Designer, and account B none
+2. Nothing has opened the editors in this profile since the build arrived","1. Sign in as account A
+2. Open Magic Designer and click 「Stock」 in the rail
+3. Sign out and sign in as account B
+4. Open Magic Designer and click 「Stock」 in the rail","Record whether 「Recently used」 shows photos O1 and O2 for account A (step 2) and for account B (step 4)
+Any outcome is recorded as a Fail (question) for PM (Q-5), not a pass
+Step 4: account B's list holds no photo account A adds after the build",P2,"R-028, R-015","Q-5: no assumption. Run this first, before TC-003 (its reset clears the prepared list). The preparation must be done on the current build, before the new one is deployed. PM-only: Design not read in this draft.",new,New table
+TC-037,Entry › Magic Designer,"The test site runs a build with this feature (confirmed by QA)
+1. Account A's Recently used holds photos in a noted order in this Chrome profile
+2. Signed in as account B
+3. The Stock panel is open in Magic Designer",Click a stock photo (photo M2) that is not in account A's list,"「Recently used」 shows photo M2 first and none of account A's photos",P2,"R-028, R-015",Per account instead of one list for every account. PM-only: Design not read in this draft.,new,New table
+TC-038,Entry › Create from Scratch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Account A's Recently used holds at least 4 photos in a noted order",Start a design with Create from Scratch and click 「Stock」 in the rail,"The rail shows 「Stock」 and no 「Photos」
+The Stock panel shows 「Recently used」 above 「Stock photos」
+「Recently used」 shows the same newest 3 photos as the Photo Editor, in the same order
+The panel has two 「See all」 and no search field
+Record where 「Stock」 sits in the rail",P1,"R-026, R-027, R-004, R-006, R-008",Q-8: the rail order is not stated for Create from Scratch. UI pass of the entry (pass 12). PM-only: Design not read in this draft.,new,New table
+TC-039,Entry › Create from Scratch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. The Stock panel is open in Create from Scratch","1. Click a stock photo (photo C1) that is not in Recently used
+2. Open Magic Designer in the same browser and click 「Stock」 in the rail","Step 1: photo C1 is added to the design
+Step 2: 「Recently used」 shows photo C1 first",P1,R-027,UI pass of the entry (pass 12): the main action once. PM-only: Design not read in this draft.,new,New table
+TC-040,Entry › Create from Scratch,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in as account A
+2. Recently used is not empty
+3. The Stock panel is open in Create from Scratch","1. Click 「See all」 beside 「Recently used」
+2. Click the back arrow
+3. Click 「See all」 beside 「Stock photos」
+4. Click the back arrow","Step 1: a page lists every recently used stock photo, newest first
+Step 2: the Stock panel shows again
+Step 3: a page shows only the stock library, with thumbnails larger than in the panel
+Step 4: the Stock panel shows again",P2,"R-019, R-020, R-021, R-022, R-023",UI pass of the entry (pass 12): every control once. PM-only: the Design does not draw the Stock photos See all page yet.,new,New table
+TC-041,Browser data cleared,"The test site runs a build with this feature (confirmed by QA)
+1. Account A's Recently used holds photos in this Chrome profile","1. Clear the test site's browser data in Chrome (cookies and site data)
+2. Sign in as account A
+3. Open the Photo Editor and click 「Stock」 in the rail","Step 3: no 「Recently used」 section is shown
+Step 3: only 「Stock photos」 and its 「See all」 are shown",P2,R-017,Run last: it empties every account's list in the profile. The user signs in. PM-only: Design not read in this draft.,new,New table

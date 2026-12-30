@@ -1,0 +1,718 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Podcast Studio open on project FW-A (fixtures.md)","1. Look at the left rail
+2. Click 「Filler Words」 on the rail","Step 1: the rail has a 「Filler Words」 item with a NEW tag, directly below 「Detect Pause」
+Step 2: the Filler Words panel opens as a popover against the right edge of the rail
+Step 2: the panel shows the results at once (a total and a list of words), with no Detect button
+Step 2: the transcript highlights the detected filler words",P1,"R-001, R-002, R-010","Q-11: the spec does not say when the NEW tag goes away; record whether it is still there after the panel was opened, closed and the page reloaded",new,New table
+TC-002,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A open, Filler Words panel closed
+4. The credit balance in the account menu is noted","1. Open the Filler Words panel
+2. Close it with its X
+3. Open it again
+4. Reload the page and open the account menu","Steps 1 and 3: the results show without a new detection run and no Detect button appears
+Step 4: the credit balance is the same as before step 1",P1,"R-007, R-117",Hidden clause: opening the panel charges nothing (balance read before and after),new,New table
+TC-003,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Podcast Studio open on project FW-U (one clip, not transcribed)","1. Hover 「Filler Words」 on the rail
+2. Click it","Step 1: the item is disabled and the tooltip reads 「Transcribe your audio to detect filler words.」
+Step 2: no panel opens",P2,"R-003, R-118",,new,New table
+TC-004,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. A copy of FW-A whose only clip is transcribed, Filler Words panel open","1. Open the clip's … menu and delete the clip
+2. Hover 「Filler Words」 on the rail","Step 1: the Filler Words panel closes by itself
+Step 2: the item is disabled and shows 「Transcribe your audio to detect filler words.」",P2,R-004,Same behaviour as Detect Pause today (spec),new,New table
+TC-005,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en
+3. A share link of project FW-A made by the Studio Pro test account
+4. Signed in as a second test account","1. Open the share link
+2. Look at the left rail and hover 「Filler Words」
+3. Click 「Filler Words」","Step 2: 「Filler Words」 is disabled like the rail's other features in the read-only view
+Step 3: no panel opens",P2,R-005,KC derived-podcast-shared-project.md (code-derived) lists the read-only rail as disabled,new,New table
+TC-006,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Podcast Studio open on project FW-B (two clips, both transcribed on this build)","1. Open the Filler Words panel
+2. Scroll the transcript through both clips","Filler words are highlighted in both clips
+The total and the list counts include the filler words of both clips",P1,R-006,,new,New table
+TC-007,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Podcast Studio open on project FW-L (long recording), Filler Words panel never opened since the page loaded
+4. Screen recording running","1. Click 「Filler Words」 on the rail
+2. While 「Detecting filler words…」 shows, scroll the transcript
+3. Press Play
+4. Press Pause
+5. Wait for the results","Step 1: the panel shows 「Detecting filler words…」 with a progress bar (record if the results appear at once instead)
+Step 1: the progress starts at 0 and never moves back
+Steps 2–3: the transcript scrolls and the audio plays
+Step 5: the results appear by themselves, with no click
+The credit balance does not change",P2,"R-008, R-116, R-007","Evidence: screen recording; if the results always load at once, the transition is recorded as not reached, not as a Fail",new,New table
+TC-008,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-L reloaded, Filler Words panel not opened yet","1. Click 「Filler Words」
+2. While 「Detecting filler words…」 shows, click the panel's X
+3. Click 「Filler Words」 again","Step 2: the panel closes
+Step 3: the panel loads again (the transition or the results) and then shows the results",P2,R-009,,new,New table
+TC-009,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open
+4. One 「um」 removed with Remove from its mini toolbar","1. Note the total and every list count
+2. Close the panel with X
+3. Open the panel again","Step 3: the removed 「um」 shows struck through again
+Step 3: the total and the list counts are the same as in step 1",P1,"R-011, R-065",,new,New table
+TC-010,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, list order noted
+4. Audio file REC-F (English, with fillers) at hand
+5. The credit balance is noted","1. Add REC-F with 「Add Audio」 › 「Import From Local」
+2. Start Transcribe on the new clip and note the credits its Transcribe dialog shows
+3. While it transcribes, open the Filler Words panel
+4. Wait with the panel open until the transcription ends
+5. Read the credit balance","Step 4: the new clip's filler words are highlighted and added to the list without any Detect step
+Step 4: the total and the list counts grow by the new clip's filler words while the panel stays open
+Step 4: the list keeps its earlier order (new words only change the numbers)
+Step 5: the balance dropped only by the credits the Transcribe dialog showed",P1,"R-012, R-110","Add Audio closes the Filler Words panel (R-089), so step 3 opens it again. Q-1: the credit amount itself is not given by the spec",new,New table
+TC-011,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A after 「Remove all」: the panel reads 「No filler words left to remove.」
+4. Audio file REC-F at hand","1. Add REC-F and transcribe it
+2. Open the Filler Words panel","The new clip's filler words are listed and highlighted
+「Remove all (N)」 can be clicked again, N being the new clip's checked filler words",P2,R-013,,new,New table
+TC-012,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open","1. Click an empty area of the page outside the panel
+2. Click a word in the transcript
+3. Click the player area
+4. Click 「Filler Words」 on the rail
+5. Open the panel again and click its X","Steps 1–3: the panel stays open
+Step 4: the panel closes
+Step 5: the panel closes",P2,R-014,,new,New table
+TC-013,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, 「Remove all (N)」 done (struck-through words shown)","1. Close the panel with X
+2. Play the clip across a place where a filler word was removed
+3. Export with 「Export & Share」 and listen to the file at the same place","Step 1: no highlight and no struck-through word remains in the transcript
+Step 1: the removed words are not shown
+Step 2: the removed words are not played
+Step 3: the exported audio does not contain the removed words",P1,"R-015, R-064",,new,New table
+TC-014,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open","1. Untick 「uh」 in the list
+2. Keep one 「like」 with its mini toolbar
+3. Close the panel with X
+4. Open the panel again","Step 4: every word type is ticked again
+Step 4: the kept 「like」 is highlighted again with no Keep (its toolbar shows 「Keep」, not 「Undo Keep」)
+Step 4: 「Remove all (N)」 counts every detected filler word again",P2,R-016,,new,New table
+TC-015,Entry and detection,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open","1. Untick 「uh」 and Keep one 「like」
+2. Go to My Projects and open FW-A again
+3. Open the Filler Words panel","Step 3: every word type is ticked
+Step 3: no word is kept",P2,R-016,,new,New table
+TC-016,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-E (every clip transcribed before this build reached the test site), not detected yet
+4. The credit balance is noted","1. Look at 「Filler Words」 on the rail
+2. Click it
+3. Read the credit balance","Step 1: the item is enabled
+Step 2: the panel shows the empty state with 「This project was transcribed before Filler Words was available. Detecting will reprocess your audio and use credits.」
+Step 2: a 「Detect」 button shows a credit icon and a number of credits
+Step 2: no message asks the user to transcribe again by hand
+Step 3: the balance is unchanged",P1,"R-017, R-018","Q-2: the text is marked tentative in the spec. Q-1: the credit number is not given by the spec, record it. FW-E must be prepared before the build is deployed (fixtures.md)",new,New table
+TC-017,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-E, Filler Words panel open on the empty state, the credits on 「Detect」 noted
+4. The credit balance is noted
+5. Screen recording running","1. Click 「Detect」
+2. While it runs, scroll the transcript
+3. Press Play
+4. Press Pause
+5. Wait until it finishes
+6. Read the balance in the account menu without reloading","Step 1: 「Detecting filler words…」 shows with a progress bar that starts at 0 and never moves back
+Steps 2–3: the transcript scrolls and plays
+Step 5: the results show (total, list, highlights), or 「No filler words found.」 when none were found
+Step 6: the balance dropped by exactly the credits shown on 「Detect」, shown without a reload",P1,"R-019, R-021, R-116, R-117","Q-1: the spec says the charge is Transcribe + Filler Words detection but gives no number; the row checks the charge equals the number shown",new,New table
+TC-018,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. TC-017 finished on FW-E, the balance noted","1. Close the panel and open it again
+2. Reload the page and open the panel","Steps 1–2: the results show at once, with no empty state and no 「Detect」
+Steps 1–2: the balance does not change",P1,R-021,,new,New table
+TC-019,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. A second copy of FW-E, not detected yet, the balance noted","1. Click 「Detect」
+2. While 「Detecting filler words…」 shows, click the panel's X
+3. Read the balance after a few minutes
+4. Open the panel again","Step 2: the detection stops and the panel closes
+Step 2: no failure message shows
+Step 3: the credits of 「Detect」 are not refunded
+Step 4: the empty state with 「Detect」 shows again",P2,R-020,"Same as cancelling Transcribe, which does not refund (KC derived-podcast-clip-card-states.md)",new,New table
+TC-020,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-EN (earlier clip, no filler words spoken), the balance noted","1. Open the Filler Words panel and click 「Detect」
+2. Wait until it finishes
+3. Read the balance a few minutes later","Step 2: the panel shows 「No filler words found.」
+Step 3: the credits of 「Detect」 are not refunded",P2,"R-021, R-082",,new,New table
+TC-021,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-M (one earlier clip and one clip transcribed on this build)","1. Open the Filler Words panel
+2. Hover the 「Detect」 link under the total","Step 1: the results of the clip transcribed on this build show
+Step 1: under the total, one line reads 「1 earlier clip ·」 followed by the link 「Detect」, a credit icon and a number of credits
+Step 2: the tooltip reads 「These clips were transcribed before Filler Words was available. Detecting will reprocess them and use credits.」",P1,"R-022, R-023","Q-2: tooltip wording marked tentative. Q-1: credit number not in the spec",new,New table
+TC-022,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-M2 (two earlier clips and one clip transcribed on this build)","Open the Filler Words panel","The line under the total reads 「2 earlier clips ·」 followed by 「Detect」, a credit icon and a number of credits",P2,R-022,,new,New table
+TC-023,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-M, Filler Words panel open
+4. One 「um」 of the new clip kept and one 「uh」 of the new clip removed
+5. The credits on the 「Detect」 link and the balance noted","1. Click 「Detect」 on the earlier-clips line
+2. Wait until it finishes
+3. Read the balance","Step 2: the earlier-clips line is gone
+Step 2: the earlier clip's filler words are added to the list and highlighted
+Step 2: the kept 「um」 is still kept and the removed 「uh」 is still removed
+Step 3: the balance dropped only by the credits shown on the link",P1,R-024,,new,New table
+TC-024,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. A second copy of FW-M, Filler Words panel open, earlier clip not detected","1. Click 「Remove all (N)」
+2. Wait until it finishes","The panel reads 「No filler words left to remove.」
+Below it the line 「1 earlier clip ·」 with 「Detect」 still shows",P2,R-025,,new,New table
+TC-025,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. A third copy of FW-E, not detected yet
+4. In its transcript one word changed with 「Edit Transcript」 and one word cut with 「Remove」, both noted","1. Open the Filler Words panel and click 「Detect」
+2. Wait until it finishes
+3. Read the two edited places","The changed word keeps the user's text
+The cut word stays cut (shown struck through while the panel is open)",P2,R-026,"Q-3 (RD to confirm): the rows assume PM's leaning, keeping the user's transcript and taking only the detection result. Record what shows",new,New table
+TC-026,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-E and a new project with one clip transcribed on this build","1. Copy a clip in FW-E with its … menu
+2. Paste it into the new project
+3. Open the Filler Words panel in the new project","Record whether the pasted clip is counted as an earlier clip (the 「1 earlier clip ·」 line and 「Detect」) or its filler words are listed at once
+Any outcome is recorded as Fail (question) for Q-4, not as a pass",P3,R-027,Q-4 (RD to confirm): the spec leaves this open,new,New table
+TC-027,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as an Audio Pro test account whose balance is below the credits on 「Detect」
+3. A copy of FW-E in that account, Filler Words panel open on the empty state","1. Click 「Detect」
+2. Close the window that opens
+3. Read the balance","Step 1: no detection starts
+Step 1: the credit purchase window opens
+Step 2: the panel is in the same empty state as before
+Step 3: the balance is unchanged",P2,R-028,"Same as Transcribe with too few credits (spec). Precondition must be prepared without spending credits on purpose; if no such account exists, record Blocked (test-data)",new,New table
+TC-028,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as a Free test account whose balance is below the credits on 「Detect」
+3. A copy of FW-E in that account, Filler Words panel open on the empty state","1. Click 「Detect」
+2. Close the window that opens","Step 1: no detection starts
+Step 1: the purchase window to upgrade to Audio Pro opens
+Step 2: the panel is in the same empty state as before",P2,R-028,,new,New table
+TC-029,Earlier clips,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. A copy of FW-E, the balance noted
+4. A way to make the detection fail with a server error, agreed with RD","1. Click 「Detect」 and let it fail
+2. Read the balance
+3. Click 「Retry」","Step 1: the panel shows 「Something went wrong」 and 「The credits have been refunded.」 with 「Retry」
+Step 1: the transcript shows no highlight
+Step 2: the credits of 「Detect」 are back
+Step 3: 「Detecting filler words…」 starts again",P2,R-029,Parked: needs a failure fixture from RD (phases.json needs: failure-fixture),new,New table
+TC-030,Review results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, panel closed","1. Open the Filler Words panel
+2. Compare the list with the transcript highlights","Under the title the total reads 「N filler words found」, N being the sum of the list counts
+The list shows one line per word type with its count, every type ticked
+The English default words come from the recording (for FW-A: um, uh, like, you know and so where spoken)
+Every listed occurrence is highlighted in the transcript, in the same way search results are highlighted",P1,"R-030, R-031, R-032, R-034","Q-7: whether the total changes after a single Remove or Keep is not stated. Highlight look is the designer's (Design not read in this run)",new,New table
+TC-031,Review results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A (two default words with the same count), panel closed","Open the Filler Words panel and read the list from the top","The list runs from the highest count to the lowest
+Words with the same count follow the order um, uh, like, you know, so",P2,R-038,,new,New table
+TC-032,Review results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, 「Remove all (N)」 noted","Untick 「um」","Every 「um」 highlight disappears at once
+「Remove all (N)」 drops by the 「um」 count
+The 「um」 line keeps its count",P1,"R-034, R-035, R-036",,new,New table
+TC-033,Review results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open","1. Untick every word type
+2. Click the Remove button","Step 1: the button reads 「Remove all」 with no number and looks disabled
+Step 2: nothing is removed",P2,"R-035, R-118",,new,New table
+TC-034,Review results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, every type unticked except one","Keep every occurrence of the ticked type with its mini toolbar","「Remove all」 shows no number and is disabled",P2,R-035,,new,New table
+TC-035,Review results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open","Click a highlighted 「uh」 in the second half of the clip","The playhead moves to that 「uh」, as when clicking any word",P2,R-037,,new,New table
+TC-036,Review results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, the 「um」 and 「uh」 counts and 「Remove all (N)」 noted","1. With 「Edit Transcript」 on a normal word, type 「um」 after it and finish editing
+2. With 「Edit Transcript」 on a highlighted 「uh」, delete the text 「uh」 and finish editing","Step 1: the new 「um」 is highlighted, the 「um」 count and 「Remove all (N)」 each grow by 1
+Step 2: that 「uh」 is no longer highlighted, the 「uh」 count and 「Remove all (N)」 each drop by 1
+The list order does not change",P2,"R-040, R-039",,new,New table
+TC-037,Review results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, list order noted","1. Keep two words of the top type
+2. Remove every occurrence of the second type one by one with Remove
+3. Restore one of them
+4. Close the panel and open it again","Steps 1–2: the list order does not change, only the numbers
+Step 2: the second type's line is hidden once its count is 0
+Step 3: the line comes back in its old place
+Step 4: the list is sorted again by the current counts",P2,R-039,,new,New table
+TC-038,Mini toolbar and Keep,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open","1. Hover a highlighted 「um」
+2. Click a different highlighted 「so」","Step 1: a mini toolbar shows 「Play」 · 「Keep」 · 「Remove」 · 「Edit Transcript」
+Step 1: the hovered 「um」 shows the active state, different from the other highlights
+Step 2: the same toolbar shows for 「so」, now the active word",P1,R-041,Toolbar position and the look of the active state come from the Design (not read in this run),new,New table
+TC-039,Mini toolbar and Keep,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open
+4. Screen recording with audio running","1. Hover a highlighted 「um」 in the middle of the clip
+2. Click 「Play」 on its toolbar
+3. Let it play for 10 seconds
+4. Press Pause","Step 2: playback starts about 1 second before the 「um」
+Steps 3–4: playback runs on past the word until Pause",P2,R-042,Evidence: recording with audio,new,New table
+TC-040,Mini toolbar and Keep,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, 「Remove all (N)」 and the total noted","1. Hover the 「like」 in 「I like this idea」 and click 「Keep」
+2. Click 「Remove all (N)」","Step 1: 「Remove all (N)」 drops by 1
+Step 1: the 「like」 count in the list does not change
+Step 2: the kept 「like」 stays in the transcript, not struck through
+Step 2: every other 「like」 is removed",P1,"R-043, R-034, R-050","Q-7: record whether the total under the title changed in step 1",new,New table
+TC-041,Mini toolbar and Keep,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, one 「uh」 kept, 「Remove all (N)」 noted","1. Hover the kept 「uh」
+2. Click 「Undo Keep」
+3. Click Undo at the top left
+4. Click Undo at the top left again","Step 1: its toolbar shows 「Play」 · 「Undo Keep」 · 「Remove」 · 「Edit Transcript」
+Step 2: the 「uh」 is highlighted again and 「Remove all (N)」 grows by 1
+Step 3: the 「uh」 is kept again and N drops by 1
+Step 4: the Keep is undone and N grows by 1",P2,"R-044, R-048",,new,New table
+TC-042,Mini toolbar and Keep,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, the 「um」 that has a pause (•) before and after it found
+4. Clip length and total length noted","1. Hover that 「um」 and click 「Remove」
+2. Play across the place
+3. Click Undo at the top left","Step 1: only that 「um」 is removed and shows struck through
+Step 1: the pause marks before and after it stay
+Step 1: the clip length, the timeline and the total length shrink at once
+Step 2: the 「um」 is not heard and the pauses around it are
+Step 3: the 「um」 is back, highlighted, with the old lengths",P1,"R-045, R-046, R-120","Q-7: record whether the total under the title changed in step 1",new,New table
+TC-043,Mini toolbar and Keep,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A after 「Remove all」
+4. Recording with audio running","Play across three places where a filler word was cut","No click or pop is heard at the cuts",P3,R-047,"Q-10: the spec sets a 0.02 s fade in and out that PM may change after listening on demo; the row judges by ear only. Evidence: audio recording",new,New table
+TC-044,Remove all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-L, Filler Words panel open, 「Remove all (N)」 and the lengths noted
+4. Screen recording running","1. Click 「Remove all (N)」
+2. While it runs, look for a way to cancel or close the panel
+3. Wait until it finishes and watch the toast for 5 seconds","Step 1: the panel shows 「Removing filler words…」 with a percentage that starts at 0 and never goes back
+Step 1: the list and the buttons are hidden
+Step 2: there is no cancel and the panel cannot be closed
+Step 3: the removed words show struck through
+Step 3: the clip length, the timeline and the total length are shorter
+Step 3: a toast reads 「N filler words removed」 with the same N, has no Undo, and is gone after 3 seconds
+Step 3: the panel stays open with 「No filler words left to remove.」 under the title, 「Remove all」 disabled with no number and 「Restore all (N)」 below it",P1,"R-050, R-051, R-054, R-056, R-057, R-116","The removing must last long enough to try step 2; FW-L is a long recording",new,New table
+TC-045,Remove all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. A fresh copy of FW-L, Filler Words panel open, audio playing","1. Click 「Remove all (N)」
+2. While 「Removing filler words…」 shows, try in turn: a transcript word, the search bar, Undo, Redo, 「Add Audio」, 「Music」, 「Enhance All」, 「Transcribe All」, 「Detect Pause」, the record button, Play, the progress bar, a clip's … menu and 「Export & Share」","Step 1: playback pauses by itself
+Step 2: each of them is disabled and does nothing",P1,"R-052, R-087",,new,New table
+TC-046,Remove all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. A fresh copy of FW-L, Filler Words panel open","1. Click 「Remove all (N)」
+2. While it runs, click 「Audio」 in the top menu
+3. Choose to stay on the page
+4. Wait until it finishes","Step 2: the browser's 「Leave site?」 dialog shows
+Step 3: the page stays and the removing goes on
+Step 4: the removing finishes as in TC-044",P2,R-053,,new,New table
+TC-047,Remove all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. A fresh copy of FW-L, Filler Words panel open, the lengths noted","1. Click 「Remove all (N)」
+2. While it runs, click My Projects
+3. Choose to leave in 「Leave site?」
+4. Open the project again and open the Filler Words panel","Step 2: the browser's 「Leave site?」 dialog shows
+Step 4: no filler word was removed: no struck-through word, the lengths as noted, 「Remove all (N)」 as before",P2,"R-053, R-093",,new,New table
+TC-048,Remove all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. A fresh copy of FW-L, Filler Words panel open, the lengths noted","1. Click 「Remove all (N)」
+2. While it runs, press F5
+3. Choose to reload in 「Leave site?」
+4. Open the Filler Words panel","Step 2: the browser's 「Leave site?」 dialog shows
+Step 4: the project is as before the removing: no word removed, the lengths as noted",P2,R-093,,new,New table
+TC-049,Remove all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, 「Remove all」 done
+4. Recording with audio running","Play the clip from the start for one minute with the panel open","The struck-through words are skipped
+The highlighted words that were not removed (unticked or kept) are played",P1,"R-054, R-087",,new,New table
+TC-050,Remove all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, its sentence 「Um, we…」 found","1. Click 「Remove all (N)」
+2. Close the panel and read that sentence","The sentence now starts with a capital 「We」",P2,R-055,English only (spec),new,New table
+TC-051,Remove all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open
+4. 「so」 unticked and one 「um」 kept","1. Click 「Remove all (N)」
+2. Read the panel","The panel reads 「No filler words left to remove.」
+The 「so」 line and the 「um」 line stay in the list
+「Restore all (N)」 shows under the Remove button",P2,R-057,"Q-8: the spec shows 「No filler words left to remove.」 even while unticked or kept words remain; the row assumes the text as written",new,New table
+TC-052,Remove all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, 「Remove all」 just done","1. Click Undo at the top left once
+2. Click Redo","Step 1: every word of the batch is back and highlighted, the lengths restored, in one step
+Step 2: the batch is removed again (struck through)",P1,"R-058, R-092",,new,New table
+TC-053,Restore,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-L, Filler Words panel open
+4. One 「uh」 removed with its own Remove
+5. 「Remove all」 done
+6. One normal word cut with Remove in the panel
+7. Screen recording running","1. Read 「Restore all (N)」
+2. Click it
+3. Wait until it finishes","Step 1: N counts every struck-through filler word, the single 「uh」 included, and not the normal word
+Step 1: 「Restore all (N)」 sits under the Remove button
+Step 2: the panel shows 「Restoring filler words…」 with a percentage that starts at 0 and never goes back
+Step 3: every removed filler word is highlighted again and the lengths are back
+Step 3: the normal word stays struck through
+Step 3: a toast reads 「N filler words restored」 and is gone after 3 seconds
+Step 3: the panel shows the results again with no 「Restore all」",P1,"R-059, R-062, R-063, R-116",,new,New table
+TC-054,Restore,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-L after 「Remove all」, audio playing","1. Click 「Restore all (N)」
+2. While 「Restoring filler words…」 shows, try in turn: the panel's X, a transcript word, the search bar, Undo, Redo, 「Add Audio」, 「Music」, 「Enhance All」, 「Transcribe All」, 「Detect Pause」, 「Filler Words」 on the rail, the record button, Play, the progress bar, a clip's … menu and 「Export & Share」","Step 1: playback pauses by itself
+Step 2: each of them is disabled and does nothing, as while removing",P2,"R-062, R-087",,new,New table
+TC-106,Restore,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-L after 「Remove all」, the lengths noted","1. Click 「Restore all (N)」
+2. While it runs, press F5
+3. Choose to reload in 「Leave site?」
+4. Open the Filler Words panel","Step 2: the browser's 「Leave site?」 dialog shows
+Step 4: the words are still removed (struck through) as before step 1",P3,"R-062, R-093","Q-12: the spec states the leave confirmation for removing only; the row assumes restoring behaves the same",new,New table
+TC-055,Restore,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, 「Remove all」 done
+4. Recording with audio running","1. Hover a struck-through 「um」
+2. Click 「Play」 on its toolbar
+3. Press Pause after 5 seconds","Step 1: the toolbar shows only 「Play」 · 「Restore」
+Step 2: playback starts about 1 second before the 「um」 and the removed 「um」 is heard
+Step 3: playback runs until Pause",P1,R-060,,new,New table
+TC-056,Restore,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open
+4. Every 「uh」 removed one by one with Remove (the 「uh」 line hidden)
+5. 「Remove all (N)」, 「Restore all (N)」 and the lengths noted","1. Hover one struck-through 「uh」 and click 「Restore」
+2. Click Undo at the top left","Step 1: that 「uh」 is highlighted again and the lengths grow
+Step 1: the 「uh」 line comes back with count 1 in its old place, ticked as it was
+Step 1: 「Remove all (N)」 grows by 1 and 「Restore all (N)」 drops by 1
+Step 1: no toast shows
+Step 2: the 「uh」 is removed again",P1,R-061,"The 「uh」 line was ticked when removed, so it comes back ticked; TC-071 covers a custom word that was deleted",new,New table
+TC-057,Restore,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel closed
+4. One normal word cut with Delete and one with Backspace, one 「um」 cut with Remove from the normal toolbar","1. Open the Filler Words panel
+2. Read 「Restore all (N)」
+3. Restore the word cut with Delete with its toolbar","Step 1: the three cut words show struck through
+Step 2: N counts the 「um」 only
+Step 3: the normal word comes back as plain text",P1,"R-065, R-088",,new,New table
+TC-058,Restore,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A after 「Remove all」 and one normal word cut","1. Go to My Projects
+2. Open FW-A again and open the Filler Words panel
+3. Reload the page and open the panel again
+4. Restore one struck-through 「um」","Steps 2–3: the removed words and the normal word show struck through
+Step 2: 「Restore all (N)」 shows
+Step 4: the 「um」 is restored",P2,R-066,,new,New table
+TC-059,Restore,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A after 「Remove all」, panel open","1. Drag-select from the word before a struck-through word to the word after it
+2. Click a struck-through word","Step 1: the struck-through word is not part of the selection, and no toolbar offers it to 「Edit Transcript」 or 「Remove」
+Step 2: only 「Play」 · 「Restore」 show",P2,R-067,,new,New table
+TC-060,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open","1. Look at 「+ Add a word」
+2. Click it
+3. Type 「b」","Step 1: no yellow crown next to it
+Step 2: an input opens under the list with the cursor in it and the placeholder 「Enter a word」
+Step 2: 「Add」 is disabled
+Step 3: 「Add」 is enabled",P1,"R-068, R-109",,new,New table
+TC-061,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open","1. Click 「+ Add a word」, type 「kind」 and click the × at the right of the input
+2. Click 「+ Add a word」 and press Esc
+3. Click 「+ Add a word」 and, with the input empty, click the transcript","Steps 1–3: each time the input closes back to 「+ Add a word」
+Step 1: 「kind」 is not added",P2,R-069,,new,New table
+TC-062,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, total and 「Remove all (N)」 noted","1. Click 「+ Add a word」, type 「Basically」 and press Enter
+2. While it detects, untick and tick 「so」
+3. Wait until the detection ends","Step 1: the input closes and a new line at the bottom of the list shows 「basically」 (or as typed) with 「Detecting…」 and no tick box
+Step 1: the Remove button is disabled
+Step 2: ticking works
+Step 3: the line gets a ticked box and the count of 「basically」 in the transcript, and its place is briefly pointed out
+Step 3: every 「basically」 is highlighted, the use as a filler or not
+Step 3: the total and 「Remove all (N)」 grow by that count",P1,"R-070, R-072, R-073, R-033",Matching ignores case (spec),new,New table
+TC-063,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open","1. Click 「+ Add a word」 and type 「kind of」
+2. Click 「Add」","A 「kind of」 line is added after the default words with the count of the phrase in the transcript
+Each 「kind of」 is highlighted as one phrase",P2,"R-070, R-038",,new,New table
+TC-064,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, 「um」 in the list","Click 「+ Add a word」, type 「UM」 and press Enter","「This word is already in the list.」 shows under the input
+No line is added",P2,R-071,,new,New table
+TC-065,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A (the word 「zebra」 not spoken), Filler Words panel open","1. Click 「+ Add a word」, type 「zebra」 and press Enter
+2. Change the text to 「zebr」","Step 1: the input shows its error state with 「No ""zebra"" found in the transcript.」 under it
+Step 1: nothing is added to the list
+Step 2: the error is gone",P2,R-081,,new,New table
+TC-066,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open
+4. Custom words 「kind」 and 「of」 added, their counts, the total and 「Remove all (N)」 noted","1. Add 「kind of」
+2. Read the list
+3. Click 「Remove all (N)」","Step 2: the places where 「kind」 and 「of」 stand together are listed under 「kind of」
+Step 2: 「kind」 and 「of」 keep only the places where they stand alone (a line with 0 is hidden)
+Step 2: the total and 「Remove all (N)」 are the same as before step 1 (each place counted once)
+Step 3: the toast number equals the number of places removed",P1,"R-076, R-078",The spec's example is 「you」「know」 + 「you know」; FW-A uses 「kind」「of」 so the engine's own 「you know」 line cannot clash,new,New table
+TC-067,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. TC-066 steps 1–2 done on FW-A, 「Remove all」 not clicked","1. Hover one merged 「kind of」 in the transcript
+2. Click 「Keep」
+3. Hover the 「kind of」 line and click its delete icon","Steps 1–2: the whole phrase is marked active and kept, not one word
+Step 3: the merged places go back to the 「kind」 and 「of」 lines with their old counts",P2,"R-077, R-074",,new,New table
+TC-068,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, custom words 「kind」 and 「of」 added
+4. The 「of」 of the first 「kind of」 kept","1. Add 「kind of」
+2. Click 「Remove all (N)」","Step 1: the first 「kind of」 is not merged: its 「of」 is still kept and its 「kind」 stays in the 「kind」 line
+Step 2: that kept 「of」 is not removed and that 「kind」 is removed",P2,R-080,,new,New table
+TC-069,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, custom words 「kind」 and 「of」 added
+4. The 「kind」 of the second 「kind of」 removed with Remove","Add 「kind of」","The second 「kind of」 is not merged: its 「kind」 stays removed (struck through) and its 「of」 stays in the 「of」 line",P3,R-080,,new,New table
+TC-070,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, custom word 「basically」 added, one 「basically」 removed with Remove","1. Hover the 「basically」 line
+2. Click the delete icon
+3. Hover the struck-through 「basically」 and click 「Restore」","Step 1: a delete icon shows in place of the count
+Step 2: the line is removed and no 「basically」 is highlighted
+Step 2: the removed 「basically」 is still struck through
+Step 3: it comes back as plain text, not highlighted, and the line does not come back",P2,"R-074, R-079",,new,New table
+TC-071,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, custom word 「basically」 added, every 「basically」 removed one by one (line hidden)","Restore one 「basically」","It is highlighted again
+The 「basically」 line shows again with count 1",P2,R-079,,new,New table
+TC-072,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, custom word 「basically」 added, every 「basically」 removed (line hidden)
+4. Audio file REC-F (contains 「basically」) at hand","1. Reload the page, open FW-A and open the panel
+2. Add REC-F and transcribe it
+3. Open the Filler Words panel","Step 1: no 「basically」 line shows (count 0)
+Step 3: the 「basically」 line shows again with the new clip's count and those words are highlighted",P2,R-075,,new,New table
+TC-073,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open","1. Add eight custom words spoken in FW-A, one after another
+2. Scroll the list","The panel stops at a maximum height and the list scrolls inside it
+The title and the Remove button stay in place while the list scrolls",P2,R-095,,new,New table
+TC-074,Add a word,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open","1. Click 「+ Add a word」 and type a phrase of 100 characters
+2. Press Enter
+3. Type 「so, um」 with the comma and press Enter","Record whether the input limits the length or the characters and what each step shows
+A long entry stays readable and wraps inside the panel
+Any limit found is recorded as Fail (question) for Q-9",P3,R-070,Q-9: the spec gives no length or character limit for a custom word,new,New table
+TC-075,No filler words,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-N (transcribed on this build, no filler words spoken, contains 「today」)","1. Open the Filler Words panel
+2. Add 「today」 with 「+ Add a word」","Step 1: under the title 「No filler words found.」
+Step 1: no list and no Remove button
+Step 2: a 「today」 line is added and every 「today」 is highlighted",P1,"R-082, R-010",,new,New table
+TC-076,Search,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, 「like」 typed in the transcript search bar with its result count and ↑↓ shown","1. Open the Filler Words panel
+2. Click the search bar and type
+3. Hover the search bar","Step 1: the search bar keeps 「like」 but is disabled
+Step 1: the result count and ↑↓ are hidden and the search highlights are gone
+Step 2: nothing can be clicked or typed
+Step 3: the tooltip reads 「Search is unavailable while Filler Words is open.」",P1,"R-083, R-084",,new,New table
+TC-077,Search,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, 「um」 typed in the search bar, its result count noted","1. Open the Filler Words panel
+2. Remove one 「um」 with Remove
+3. Close the panel","Step 3: the search bar works again
+Step 3: the search highlights and the count show again, the count one lower than before",P2,R-085,,new,New table
+TC-078,Search,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, search bar empty","Open the Filler Words panel and look at the search bar","Only the placeholder shows, in the disabled state",P3,R-086,,new,New table
+TC-079,With other features,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, nothing removed","1. Play from the start for 30 seconds
+2. Pause
+3. Drag the progress bar to the middle and play","Steps 1 and 3: the highlighted words are played, not skipped
+Step 2: playback pauses
+Step 3: playback goes on from the new place",P1,R-087,Struck-through words skipped: TC-049,new,New table
+TC-080,With other features,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A","For each of 「Add Audio」, 「Music」, 「Enhance All」, 「Transcribe All」, 「Detect Pause」 and 「My Projects」 on the rail:
+1. Open the Filler Words panel
+2. Click that rail item","Each time the Filler Words panel closes and its highlights disappear
+Only the clicked item's panel is open",P2,R-089,,new,New table
+TC-081,With other features,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, microphone allowed","1. Click the record button and record 10 seconds saying 「um」 twice
+2. Stop the recording and open the Filler Words panel
+3. Transcribe the new clip and open the panel again","Step 1: the Filler Words panel closes when recording starts
+Step 2: the new clip's 「um」 are not highlighted or counted
+Step 3: they are highlighted and counted",P2,"R-090, R-012",Needs a microphone on the test computer; otherwise Blocked (test-data),new,New table
+TC-082,With other features,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-B, Filler Words panel open, counts noted","1. Copy the first clip with its … menu and paste it
+2. Drag the pasted clip to the end
+3. Delete the pasted clip","Step 1: the counts grow by the first clip's filler words and the pasted clip is highlighted
+Step 2: the counts stay and the highlights move with the clip
+Step 3: the counts return to the noted values",P2,R-091,,new,New table
+TC-083,With other features,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, 「Remove all」 done","1. Restore one 「um」
+2. Click Undo
+3. Click 「Restore all (N)」
+4. Click Undo
+5. Click Redo","Steps 2–5: Undo and Redo can be clicked with the panel open
+Step 2: the 「um」 is removed again
+Step 4: the whole batch is removed again
+Step 5: the batch is restored again",P2,R-092,,new,New table
+TC-084,With other features,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, 「Remove all」 done, total length noted","1. Click 「Export & Share」 with the panel open
+2. Export and play the file","Step 1: export can be started with the panel open
+Step 2: the file leaves out every struck-through word
+Step 2: its length matches the total length shown",P1,"R-094, R-054",,new,New table
+TC-085,Selection toolbar,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel closed","1. Select one normal word
+2. Select three normal words in a row and click 「Play」","Step 1: the toolbar shows 「Play」 · 「Remove」 · 「Edit Transcript」
+Step 2: playback starts at the first of the three words",P2,R-100,,new,New table
+TC-086,Selection toolbar,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel closed, clip length noted","1. Select a normal word and click 「Remove」
+2. Click Undo
+3. Select another normal word and press Delete
+4. Select a third normal word and press Backspace","Step 1: the toolbar offers 「Remove」, not 「Delete Audio」
+Steps 1, 3 and 4: the word disappears from the transcript with no strike-through and the clip gets shorter
+Step 2: the word and its audio are back",P1,"R-101, R-104",,new,New table
+TC-087,Selection toolbar,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, list counts noted","1. Select a normal word and click 「Remove」
+2. Select another normal word and press Backspace
+3. Hover the first one and click 「Restore」","Steps 1–2: each word shows struck through at once
+Steps 1–2: no list count changes and 「Restore all」 does not count them
+Step 3: the word is back as plain text",P2,"R-102, R-088",,new,New table
+TC-088,Selection toolbar,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, one pause (•) removed with 「Detect Pause」 (set to 0)","Open the Filler Words panel and look at that place","The removed pause is not shown struck through
+The place looks as Detect Pause leaves it",P3,R-103,,new,New table
+TC-089,Selection toolbar,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel closed","1. Select a normal word and read the toolbar
+2. Click 「Edit Transcript」, change the word to 「table」 and finish editing
+3. Play across the word","Step 1: the toolbar reads 「Edit Transcript」, not 「Edit Text」
+Step 2: the transcript shows 「table」
+Step 3: the original spoken word is heard (the audio is not changed)",P2,R-104,Q-5: 「Edit Transcript」 is a tentative name in the spec,new,New table
+TC-090,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, 「so」 unticked and one 「um」 kept
+4. A way to make the removing fail, agreed with RD","1. Click 「Remove all (N)」 and let it fail
+2. Watch the toast for 5 seconds
+3. Click 「Remove all (N)」 again with the failure turned off","Step 1: the transcript and the timeline are as before
+Step 1: the panel is back as before: the list, 「so」 unticked, the 「um」 kept
+Step 2: a toast reads 「Couldn't remove filler words. Please try again.」 and is gone after 3 seconds
+Step 3: the removing succeeds",P2,R-106,Parked: needs a failure fixture from RD (phases.json needs: failure-fixture),new,New table
+TC-091,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A after 「Remove all」
+4. A way to make the restoring fail, agreed with RD","1. Click 「Restore all (N)」 and let it fail
+2. Watch the toast for 5 seconds","Step 1: the words stay removed, as before
+Step 2: a toast reads 「Couldn't restore filler words. Please try again.」 and is gone after 3 seconds",P2,R-107,Parked: needs a failure fixture from RD (phases.json needs: failure-fixture),new,New table
+TC-092,Plans and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as a Free test account
+3. A copy of FW-A in that account","1. Open the Filler Words panel
+2. Untick 「so」, Keep one 「um」 and remove one 「uh」 with its toolbar
+3. Click 「Remove all (N)」
+4. Look at 「+ Add a word」","Steps 1–3: each works as for Studio Pro, with no upgrade prompt
+Step 4: a small yellow crown shows by 「+ Add a word」",P1,"R-108, R-109",,new,New table
+TC-093,Plans and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as a Free test account
+3. A copy of FW-A, Filler Words panel open, 「so」 unticked","1. Click 「+ Add a word」
+2. Close the popup with its X
+3. Click 「+ Add a word」 again and click the dark area around the popup","Step 1: no input opens
+Step 1: a popup shows 「You are using a premium feature」, 「Upgrade to enjoy unlimited usage of premium features.」 and 「Upgrade now」
+Step 1: the Filler Words panel stays open behind it
+Steps 2–3: the popup closes and the panel is as before, 「so」 still unticked",P1,"R-109, R-112, R-113",,new,New table
+TC-094,Plans and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as a Free test account
+3. A copy of FW-A, Filler Words panel open","1. Click 「+ Add a word」
+2. Click 「Upgrade now」","Step 2: the plans page opens in a new tab
+Step 2: the editor tab keeps the Filler Words panel as it was",P2,R-113,No purchase is made,new,New table
+TC-095,Plans and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as a Creator Pro test account
+3. A copy of FW-A, Filler Words panel open","1. Look at 「+ Add a word」
+2. Click it","Step 1: a small yellow crown shows by it
+Step 2: no input opens and the upgrade popup shows",P1,"R-109, R-112",,new,New table
+TC-096,Plans and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as an Audio Pro test account
+3. A copy of FW-A, Filler Words panel open","1. Look at 「+ Add a word」
+2. Click it and add 「basically」","Step 1: no crown
+Step 2: the input opens at once and 「basically」 is added and detected",P1,R-109,,new,New table
+TC-097,Plans and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. A project with REC-F added and not transcribed
+4. The balance noted","1. Start Transcribe on the clip and note the credits its dialog shows
+2. Confirm and wait for the transcription
+3. Read the balance in the account menu without reloading
+4. Open the Filler Words panel and read the balance again","Step 3: the balance dropped by exactly the credits the dialog showed, without a reload
+Step 4: the filler words are listed and the balance does not change again",P1,"R-110, R-117","Q-1: the spec says the dialog's number includes the detection but gives no amount; record the number and compare it with Transcribe on a build without the feature if one is at hand",new,New table
+TC-098,Plans and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open, the balance noted","1. Remove one 「um」
+2. Restore it
+3. Click 「Remove all (N)」
+4. Click 「Restore all (N)」
+5. Add 「basically」 with 「+ Add a word」
+6. Reload and read the balance","Step 6: the balance is the same as before step 1",P2,R-111,,new,New table
+TC-099,Plans and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en
+3. A Free test account that has just been upgraded to Audio Pro, with FW-A open from before the upgrade","1. Reload the editor
+2. Click 「+ Add a word」","Step 1: no yellow crown by 「+ Add a word」
+Step 2: the input opens at once",P3,R-114,Parked: needs a purchase or a plan change on a test account (phases.json needs: purchase),new,New table
+TC-100,Plans and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en
+3. A test account whose audio subscription has expired, with a copy of FW-A where 「basically」 was added while subscribed","1. Open the Filler Words panel
+2. Click 「Remove all (N)」
+3. Click 「+ Add a word」","Step 1: the 「basically」 line is still there and its words are highlighted
+Step 2: the 「basically」 words are removed with the others
+Step 3: the upgrade popup shows and the yellow crown is back by 「+ Add a word」",P3,R-115,Parked: needs an account with an expired subscription (phases.json needs: expired-plan),new,New table
+TC-101,MyEdit Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. MyEdit Agent open with an audio file attached","1. Send 「Remove the filler words from this recording」
+2. Click 「Open Podcast Studio」","Step 1: the Agent does not edit the audio in the chat
+Step 1: it offers the CTA 「Open Podcast Studio」
+Step 2: Podcast Studio opens with the attached audio imported",P2,"R-096, R-099",,new,New table
+TC-102,MyEdit Agent,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. MyEdit Agent open, a new chat for each message","Send each of these in its own chat: 「filler words」, 「remove ums / uhs」, 「cut ""um"" ""uh"" ""like"" ""you know""」, 「clean up my podcast」, 「clean up my interview」, 「make my recording sound smoother」, 「去除口頭禪」, 「刪掉贅字」","Each reply reads 「You can remove filler words in Podcast Studio. Open it now?」 with 「Open Podcast Studio」",P3,"R-097, R-098","Q-6: the keywords and the reply are marked as suggestions in the spec; a message that is not routed is recorded as Fail (question)",new,New table
+TC-103,Product rules,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1280 × 720 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A","1. Open the Filler Words panel
+2. Untick 「so」 and Keep one 「um」
+3. Resize the window to 1440 × 900 and back to 1280 × 720","Step 1: the title, the list and 「Remove all (N)」 can all be reached, by scrolling if needed
+Step 3: 「so」 is still unticked and the 「um」 still kept",P3,R-119,,new,New table
+TC-104,Product rules,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A whose total length is just over a whole minute and drops under it after 「Remove all」","1. Click 「Remove all (N)」
+2. Read the clip length and the total length
+3. Click 「Restore all (N)」 and read them again","Steps 2–3: every time shows seconds from 00 to 59, never xx:60",P3,R-120,,new,New table
+TC-105,Product rules,"1. The test site runs a build with this feature (confirmed by QA)
+2. Chrome at 1440 × 900 on https://demo.myedit.online/en, signed in as the Studio Pro test account
+3. Project FW-A, Filler Words panel open","1. Hover the first filler word of the clip
+2. Hover the last filler word of the clip
+3. Hover a filler word next to the panel","Steps 1–3: the mini toolbar is shown whole and does not hide the word it acts on
+Step 3: the toolbar does not hide the panel's 「Remove all (N)」",P3,R-121,Exact toolbar position is the Design's (PM suggestion R-049),new,New table

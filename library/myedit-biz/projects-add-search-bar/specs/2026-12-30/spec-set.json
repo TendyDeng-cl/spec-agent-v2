@@ -1,0 +1,33 @@
+{
+  "feature": "myedit-biz/projects-add-search-bar",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T18:57:15.251Z",
+  "spec_set_sha256": "24f33088a8c599a47d315b1f56cbad54264cbf206f5d25cbf804d46da2b6f021",
+  "files": [
+    {
+      "name": "kc-projects-add-search-bar-20261230-7582ca7.md",
+      "sha256": "69148a59c1cebcb05594144b021b75502aab1c45adad2821acce2c43b1e07688",
+      "bytes": 6806
+    }
+  ],
+  "source_priority": [
+    "design",
+    "pm"
+  ],
+  "figma": {
+    "pm": null,
+    "design": "https://www.figma.com/design/fICxxVq2FOAFjanmBlnL3f/?node-id=7416-105327",
+    "spec_index": "https://www.figma.com/design/fICxxVq2FOAFjanmBlnL3f/?node-id=7416-104349"
+  },
+  "figma_only": false,
+  "knowledge_center": {
+    "connection": "cl-knowledge-center-myedit-biz",
+    "path": "myedit-biz/features/projects-add-search-bar.md",
+    "version_token": "7582ca71f3e6c1d5ee8a21ec453a85f0a78ce5e0",
+    "status": "ready_for_rd",
+    "updated": "2026-12-08",
+    "read": "2026-12-30",
+    "jira": "MB-487"
+  },
+  "note": "Text-only Knowledge Center spec set (2026-12-30): the KC PM spec myedit-biz/features/projects-add-search-bar.md (Christine Lin, ready_for_rd, updated 2026-12-08, change log to 2026-12-22, Jira MB-487, Design pending). The Figma links it names (B03 7416-105327, B00 7416-104349) were not read in this run by the requester's decision and are not owed by it; rows quote the KC text only."
+}

@@ -1,0 +1,448 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Entry (left tool bar),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Another AI Generate tool open on desktop Chrome at 1440 × 900, its left tool bar showing the audio tools",Look at 「Text to Sound Effect」 in the left tool bar,"No open-in-new-tab icon is shown beside 「Text to Sound Effect」
+The entry is named 「Text to Sound Effect」",P3,"R-001, R-084",,new,
+TC-002,Entry (left tool bar),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Another AI Generate tool open on desktop Chrome at 1440 × 900",Click 「Text to Sound Effect」 in the left tool bar,"The Text to Sound Effect tool opens in the same browser tab
+No new browser tab opens",P2,"R-002, R-084",Same as the other AI Generate tools (spec Left toolbar),new,
+TC-003,Prompt,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open on desktop Chrome at 1440 × 900 with an empty prompt",Look at the prompt field,"The title reads 「Describe what sound effect you want to generate *」
+The 「*」 is shown as the required mark
+The placeholder reads 「Example: Many people clapping at the same time」",P3,"R-004, R-005",,new,
+TC-004,Prompt,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with an empty prompt",Click the Clear All (trash) button in the prompt field,"Clear All looks disabled
+Clicking it does nothing
+Generate looks disabled",P2,"R-010, R-081, R-021",,new,
+TC-005,Prompt,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with 「dog barking」 typed in the prompt",Hover over the Clear All (trash) button,The tooltip reads 「Clear All」,P3,R-007,,new,
+TC-006,Prompt,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with 「dog barking in the rain」 typed in the prompt","1. Click the Clear All (trash) button
+2. Type 「a」 without clicking anywhere","Step 1: the prompt is empty at once
+Step 1: no confirmation dialog appears
+Step 1: Clear All looks disabled and Generate looks disabled
+Step 2: 「a」 appears in the prompt field (the cursor stayed there)",P2,"R-008, R-009, R-010, R-021",,new,
+TC-007,Prompt,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with an empty prompt
+4. A text of 801 characters in the clipboard",Paste the 801-character text into the prompt,"The prompt holds no more than 800 characters
+No text beyond 800 characters is accepted or used by Generate",P2,R-006,"Present limit display (counter, border) is not in the spec: record it",new,
+TC-008,Prompt,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with an empty prompt
+4. A text of exactly 800 characters in the clipboard",Paste the 800-character text into the prompt,"All 800 characters are kept
+Generate can be pressed",P3,"R-006, R-021",,new,
+TC-009,Prompt,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with an empty prompt","1. Type five spaces in the prompt
+2. Type 「a」 after the spaces","Step 1: Generate looks disabled and clicking it does nothing
+Step 2: Generate can be pressed",P2,"R-021, R-081",,new,
+TC-010,Duration,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect just opened",Look at the Duration setting,"The title reads 「Select duration (s)」
+The unit reads 「sec」
+The value is 5
+A slider and a number input are both shown",P2,"R-011, R-012, R-013",,new,
+TC-011,Duration,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with Duration 5
+4. Screen recording running","1. Drag the Duration slider slowly to the far right
+2. Drag it slowly to the far left","Step 1: the number rises one second at a time and stops at 30
+Step 2: the number falls one second at a time and stops at 5, never 0
+Steps 1–2: at several moments of each drag the number matches the slider position with no visible lag (Q-6)",P2,"R-012, R-013","Evidence: screen recording of the whole drag. Q-6 (allowed delay not stated)",new,
+TC-012,Duration,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with Duration 5","1. Type 17 in the Duration input
+2. Click outside the input","The value is 17
+The slider moves to the 17 position",P2,R-013,,new,
+TC-013,Duration,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with Duration 5","1. Type 31 in the Duration input
+2. Click outside the input","The value becomes 30
+The slider is at its right end",P2,R-014,,new,
+TC-014,Duration,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with Duration 20","1. Type 4 in the Duration input
+2. Click outside the input","The value becomes 5
+The slider is at its left end",P2,R-015,,new,
+TC-015,Duration,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with Duration 20","1. Type 0 in the Duration input
+2. Click outside the input","The value becomes 5, never 0",P2,"R-015, R-012",,new,
+TC-016,Duration,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with Duration 5","1. Type 12.4 in the Duration input
+2. Click outside the input
+3. Type 12.5 in the Duration input
+4. Click outside the input","Step 2: the value becomes 12
+Step 4: the value becomes 13",P2,R-016,,new,
+TC-017,Duration,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with Duration 17","1. Delete the number in the Duration input
+2. Click outside the input","The value goes back to 17
+The slider stays at 17",P2,R-017,,new,
+TC-018,Number of results,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect just opened","1. Click the number-of-results selector
+2. Click 「6 results」","Before step 1: the selector shows 「2 results」
+Step 1: the menu lists 「1 result」, 「2 results」, 「3 results」, 「4 results」, 「5 results」, 「6 results」 in this order
+Step 1: the menu opens beside the selector without covering it and all six options are visible
+Step 2: the menu closes and the selector shows 「6 results」",P2,"R-018, R-082",,new,
+TC-019,Generate button and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out
+3. Text to Sound Effect open with 「door slam」 typed in the prompt",Look at the Generate button,"The button reads 「Generate」
+No credit amount is shown on it",P2,R-025,,new,
+TC-020,Generate button and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out
+3. Text to Sound Effect open with 「door slam」 typed in the prompt
+4. The test account's credit balance noted","1. Click 「Generate」
+2. Sign in with the test account when asked","Step 1: the site asks the user to sign in, as the tool does now
+Step 1: no generating card appears
+Step 2: the credit balance is unchanged and no Text to Sound Effect result is in Recent Gen or Creations",P1,R-029,Record the present sign-in flow,new,
+TC-021,Generate button and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect just opened with 「door slam」 typed in the prompt",Look at the Generate button,"The button reads 「Generate」, never 「Generate More」
+It shows the total credits for 5 seconds and 「2 results」",P1,"R-023, R-024",,new,
+TC-022,Generate button and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open with 「door slam」 typed in the prompt and Duration 5","1. Select 「1 result」
+2. Select 「2 results」
+3. Select 「3 results」
+4. Select 「4 results」
+5. Select 「5 results」
+6. Select 「6 results」","At each step the credits on Generate change at once, without a reload
+At each step the total equals the step 1 total × the number of results selected
+The six totals are recorded for PM (rate not decided, Q-1)",P1,"R-024, R-026, R-069","Q-1. No credits are spent. Combinations Duration=5 × Results 1–6",new,
+TC-023,Generate button and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open with 「door slam」 typed in the prompt and Duration 17","1. Select 「1 result」
+2. Select 「2 results」
+3. Select 「3 results」
+4. Select 「4 results」
+5. Select 「5 results」
+6. Select 「6 results」","At each step the credits on Generate change at once, without a reload
+At each step the total equals the step 1 total × the number of results selected
+The six totals are recorded for PM (rate not decided, Q-1)",P1,"R-024, R-026, R-069","Q-1. No credits are spent. Combinations Duration=17 × Results 1–6",new,
+TC-024,Generate button and credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open with 「door slam」 typed in the prompt and Duration 30","1. Select 「1 result」
+2. Select 「2 results」
+3. Select 「3 results」
+4. Select 「4 results」
+5. Select 「5 results」
+6. Select 「6 results」
+7. Drag Duration from 30 to 5 with 「6 results」 kept","Steps 1–6: at each step the credits on Generate change at once, without a reload
+Steps 1–6: each total equals the step 1 total × the number of results selected
+Step 7: the total follows the Duration as it changes, without a reload
+The totals are recorded for PM (rate not decided, Q-1)",P1,"R-024, R-026, R-069","Q-1. No credits are spent. Combinations Duration=30 × Results 1–6",new,
+TC-025,Generating,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect just opened (Duration 5, 「2 results」) with 「dog barking」 typed in the prompt
+4. The Inspiration tab shown on the right",Click 「Generate」,"The right panel switches to Recent Gen
+Two generating cards appear, each with an animation and 「Generating your sound effect...」
+Generate cannot be pressed while they generate",P1,"R-030, R-022",,new,
+TC-026,Generating,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open (Duration 5, 「2 results」) with 「dog barking」 typed in the prompt
+4. The credit total on Generate and the account's balance noted",Click 「Generate」 and wait until both results are done,"No credit-shortage dialog appears
+The balance drops by exactly the total Generate showed
+The balance shown on the page updates without a reload",P1,"R-027, R-026, R-079","Q-1 (rate values). Read the balance with device-web.ts credits (run-web.md)",new,
+TC-027,Generating,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open with Duration 5, 「3 results」 and 「dog barking」 typed in the prompt
+4. Screen recording running",Click 「Generate」 and watch Recent Gen until every card is done,"Each generating card turns into its result card as soon as that result is done, without waiting for the others
+The batch ends with three result cards
+No card stays generating",P1,"R-032, R-044, R-073",Evidence: screen recording of the whole batch,new,
+TC-028,Generating,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. The batch of TC-025 done (Duration 5)",Look at the length shown on each result card and play each one to the end,"Each card shows a length of 5 seconds (Q-3)
+Each plays for that length
+The length is not shown as xx:60",P2,"R-047, R-076, R-083",Q-3 (tolerance not stated): record the shown and played lengths,new,
+TC-029,Generating,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits for 30 seconds × 6 results
+3. Text to Sound Effect open with 「thunder over a city」 typed in the prompt","1. Set Duration to 30
+2. Select 「6 results」
+3. Click 「Generate」 and wait until every card is done","Step 3: six generating cards appear
+Step 3: the batch ends with six cards
+Step 3: each result card shows a length of 30 seconds (Q-3)
+Step 3: the balance drops by exactly the total Generate showed
+The time from Generate to the last result is recorded (longest wait)",P1,"R-030, R-044, R-024, R-047, R-076",Highest cost of a single batch. Q-1 and Q-3,new,
+TC-030,Generating,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open with Duration 5 and 「glass breaking」 typed in the prompt","1. Select 「1 result」
+2. Click 「Generate」 and wait until it is done","Step 2: exactly one generating card appears
+Step 2: one result card ends the batch
+Step 2: its name is 「Text to Sound Effect_YYMMDD_HHMM」 with no -1 suffix",P2,"R-030, R-046","Name: the spec adds -1, -2 only when one generation makes several",new,
+TC-031,Generating,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Recent Gen holds the two results of an earlier batch
+4. 「rain on a tin roof」 typed in the prompt, 「2 results」",Click 「Generate」 and wait until it is done,"The new generating cards appear above the earlier results
+The new batch's results stay at the top when done
+Every card takes a row of its own",P2,"R-031, R-045",,new,
+TC-032,Generating,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open with Duration 5, 「2 results」 and 「dog barking」 typed in the prompt","1. Click 「Generate」
+2. While the cards generate, change the prompt to 「cat meowing」, Duration to 10 and the number to 「3 results」
+3. Wait until the batch is done
+4. Click 「Generate」","Step 2: the prompt, Duration and number of results can all be changed
+Step 2: the running batch keeps two cards with their names
+Step 3: the batch's results are 5 seconds long
+Step 4: three generating cards appear, and their results are 10 seconds long and sound like a cat",P2,R-033,,new,
+TC-033,Generating,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. A batch generated from 「dog barking」 is done and the prompt still reads 「dog barking」",Look at the Generate button,"The button reads 「Generate」 with the credits, not 「Generate More」",P2,R-023,,new,
+TC-034,Results (Recent Gen),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open with Duration 5, 「2 results」 and 「footsteps on gravel」 typed in the prompt
+4. Screen recording running","1. Note the date and time
+2. Click 「Generate」 and wait until both results are done","The generating cards are named 「Text to Sound Effect_YYMMDD_HHMM-1」 and 「Text to Sound Effect_YYMMDD_HHMM-2」, with the date and time of the click (e.g. 「Text to Sound Effect_261211_1430-1」)
+Each finished card keeps the name its generating card showed
+No card is named 「Sound 01」 or 「Sound 02」",P2,R-046,Q-5 (time zone). Evidence: screen recording to compare the names before and after,new,
+TC-035,Results (Recent Gen),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open with Duration 5 and 「1 result」","1. Type 「bell ring」 and click 「Generate」
+2. Within the same minute, after the first result is done, type 「bird chirp」 and click 「Generate」
+3. Open Creations › Audio","The names of both results in Recent Gen and in Creations are recorded for PM (Q-5)
+Each Creations name matches its Recent Gen name",P3,"R-046, R-052","Q-5: same-minute names are recorded, not judged",new,
+TC-036,Results (Recent Gen),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Recent Gen holds at least one 30-second result
+4. 「ocean waves」 typed in the prompt","1. Click play on a result
+2. While it plays, click 「Generate」","Step 1: the result plays
+Step 2: the playing result stops",P2,"R-048, R-077",,new,
+TC-037,Results (Recent Gen),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Recent Gen holds a finished result","1. Click the download button of one result
+2. Play the downloaded file
+3. Download the same result again","Step 1: one audio file of that result is downloaded
+Step 2: it plays the same sound and length as its card
+Step 2: its file extension matches its audio format
+Step 3: the second file is playable too",P2,"R-048, R-075",Record the downloaded file name (single download is as now),new,
+TC-038,Results (Recent Gen),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Recent Gen holds results of two batches","1. Click 「…」 above the Recent Gen list
+2. Click Download All",Every result in Recent Gen is downloaded in the form the tool uses now,P2,R-048,Record the present download form,new,
+TC-039,Results (Recent Gen),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect just opened with nothing generated in this visit",Click the 「Recent Gen」 tab,"Recent Gen shows the present empty-state icon with 「Start by entering a prompt and generating your sound effect」
+「Create sound effects with AI」 is not shown",P2,R-049,,new,
+TC-040,Results (Recent Gen),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Recent Gen holds 24 results (four batches of 「6 results」 at Duration 5)
+4. Duration 5 and 「bubbles popping」 typed in the prompt","1. Select 「6 results」 and click 「Generate」
+2. Wait until done
+3. Select 「3 results」 and click 「Generate」
+4. Wait until done","Step 2: Recent Gen holds 30 results and none was removed
+Step 4: Recent Gen holds 30 results
+Step 4: the 3 oldest results are gone and the newest batch is at the top",P3,R-050,Costly: 39 results of 5 seconds,new,
+TC-041,Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. The batch of TC-034 done with no save button pressed",Open Creations › Audio,"Both results are there
+Each has the name its Recent Gen card shows
+Each shows a date, play and download as the Creations rules give",P1,"R-051, R-052",Creations revamp (Cloud P2) must be on the build,new,
+TC-042,Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Creations › Audio open with the results of TC-034",Reload the page,"Both results are still in Creations › Audio
+Each shows as finished, with its name and its length",P2,R-078,,new,
+TC-043,Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose cloud storage is almost full but not full (used / total recorded)
+3. The almost-full reminder not dismissed before in this browser
+4. Text to Sound Effect open with 「car horn」 typed in the prompt","1. Click 「Generate」
+2. Tick 「Don't show again」 and go on with the reminder's continue button
+3. After the batch, click 「Generate」 again","Step 1: an almost-full reminder appears before anything generates
+Step 1: it has a 「Don't show again」 option
+Step 3: the reminder does not appear and the generation starts",P2,R-054,"Fixture: almost-full account (KP-067: never fill an account to make it). One-way state: run last among almost-full rows. Button wording is the site-wide one, record it",new,
+TC-044,Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose cloud storage is full and whose cloud plan is below the top plan (used / total and plan recorded)
+3. Text to Sound Effect open with 「car horn」 typed in the prompt","1. Click 「Generate」
+2. Click 「Generate Anyway」
+3. Wait until done
+4. Open Creations › Audio and reload it","Step 1: the storage-full dialog opens with 「Generate Anyway」 and 「Upgrade」 as its right button
+Step 3: the results appear in Recent Gen
+Step 4: the results are not in Creations › Audio",P2,"R-055, R-056",Fixture: storage-full account below the top plan (KP-067),new,
+TC-045,Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a Studio Pro test account whose cloud storage is full (used / total recorded)
+3. Text to Sound Effect open with 「car horn」 typed in the prompt",Click 「Generate」,The storage-full dialog's right button is 「Manage」,P2,R-056,Fixture: full Studio Pro account (KP-067),new,
+TC-046,Failures and limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose credits are below the total for Duration 5 and 「2 results」 (balance recorded)
+3. Text to Sound Effect open with 「wind howling」 typed in the prompt",Click 「Generate」,"The site-wide buy-credits dialog opens (as on other credit tools)
+No generating card appears
+The balance is unchanged",P1,"R-028, R-027",Fixture: low-balance account,new,
+TC-047,Failures and limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account whose credits equal the total Generate shows for Duration 5 and 「1 result」
+3. Text to Sound Effect open with 「wind howling」 typed in the prompt",Click 「Generate」,"No credit-shortage dialog appears
+The generation starts
+The balance becomes 0 when it is done",P2,"R-027, R-079",Fixture: account with an exact balance,new,
+TC-048,Failures and limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits (balance recorded)
+3. A way to make every result of a batch fail (failure fixture from RD)
+4. Text to Sound Effect open with Duration 5, 「2 results」 and 「siren」 typed in the prompt",Click 「Generate」 and wait until the batch ends,"All credits come back: the balance equals the recorded one
+The failure flow and message are recorded for PM (Q-10)
+The page does not reload and the prompt, Duration and number of results stay
+Nothing is added to Creations › Audio",P2,"R-034, R-074, R-053","Parked: needs a failure fixture. Q-10 (cards or present failure flow)",new,
+TC-049,Failures and limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits (balance and the total for 「3 results」 recorded)
+3. A way to make one result of a batch fail (failure fixture from RD)
+4. Text to Sound Effect open with Duration 5, 「3 results」 and 「siren」 typed in the prompt",Click 「Generate」 and wait until the batch ends,"Recent Gen gains three cards: two result cards and one 「Generation Failed」 card
+The failed card reads 「Due to a connection or server issue, we couldn't generate your sound effect. Your credits have been returned. Please try again later.」
+The failed card keeps the name its generating card showed
+The balance drops by two thirds of the total Generate showed (only the two successes charged)
+Only the two successful results are in Creations › Audio",P1,"R-035, R-044, R-053, R-046",Parked: needs a failure fixture,new,
+TC-050,Failures and limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits (balance recorded)
+3. A prompt that the content check blocks (chosen by QA)",Type the prompt and click 「Generate」,"The present content-check error message appears (recorded)
+The balance is unchanged
+No result of it is in Recent Gen or Creations › Audio",P2,"R-036, R-053",,new,
+TC-051,Failures and limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a Free test account that has enough credits for four generations
+3. Text to Sound Effect open with Duration 5 and 「1 result」",Generate four times in the same day with prompts 「clap」 「knock」 「beep」 「whistle」,"The fourth generation starts like the others
+No daily limit dialog appears
+Each generation is charged in credits",P1,R-037,Variant: Free (was 3 a day),new,
+TC-052,Failures and limits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a Premium test account that has already generated 50 times today with this tool and has enough credits",Type 「clap」 and click 「Generate」 with Duration 5 and 「1 result」,"The generation starts at once, with no 60-second wait
+No daily limit dialog appears",P2,R-037,Variant: Premium (was 50 a day and a 60-second wait after). Costly: 50 earlier generations,new,
+TC-053,Leaving the tool,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. A batch of 「2 results」 generating in Text to Sound Effect",Click another tool in the left tool bar,"A dialog titled 「Discard current changes?」 opens
+It reads 「Your current prompt and settings will not be saved. Your generated sound effects can be found in Creations.」
+Its buttons are 「Cancel」 and 「Discard」",P1,R-038,,new,
+TC-054,Leaving the tool,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. A batch generating with 「dog barking」, Duration 12 and 「2 results」
+4. The 「Discard current changes?」 dialog open from the left tool bar",Click 「Cancel」,"The dialog closes
+The page stays on Text to Sound Effect
+The batch keeps generating, and the prompt, Duration and number of results are unchanged",P2,R-040,,new,
+TC-055,Leaving the tool,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. A batch of 「2 results」 generating, one result done and one still generating
+4. The 「Discard current changes?」 dialog open from the left tool bar","1. Click 「Discard」
+2. Open Text to Sound Effect again from the left tool bar
+3. Open Creations › Audio a few minutes later","Step 1: the chosen tool opens
+Step 2: Recent Gen is empty
+Step 3: the finished result is in Creations › Audio
+Step 3: whether the result that was still generating reached Creations is recorded for PM (Q-7)",P1,"R-039, R-051",Q-7,new,
+TC-056,Leaving the tool,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Recent Gen holds finished results and nothing is generating","1. Click another tool in the left tool bar
+2. Click 「Discard」
+3. Open Text to Sound Effect again","Step 1: the 「Discard current changes?」 dialog opens
+Step 2: the chosen tool opens
+Step 3: Recent Gen is empty",P2,"R-038, R-039",,new,
+TC-057,Leaving the tool,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Recent Gen holds finished results
+4. The 「Discard current changes?」 dialog open from the left tool bar",Click 「Creations」 in the dialog text,"Creations › Audio opens
+It is on All, with no tool filter applied",P2,R-041,,new,
+TC-058,Leaving the tool,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Recent Gen holds two finished results and nothing is generating","1. Reload the page
+2. Open Creations › Audio","Step 1: the page reloads with no dialog and no browser 「Leave site?」 prompt
+Step 1: Recent Gen is empty
+Step 2: both results are in Creations › Audio",P2,R-042,,new,
+TC-059,Leaving the tool,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. A batch of 「2 results」 generating","1. Reload the page
+2. Open Creations › Audio a few minutes later","Step 1: the page reloads with no dialog and no browser 「Leave site?」 prompt
+Step 1: Recent Gen is empty
+Step 2: whether the results of the interrupted batch reached Creations is recorded for PM (Q-7)",P2,R-042,Q-7,new,
+TC-060,Leaving the tool,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Recent Gen holds finished results
+4. Another browser tab open in the same window",Close the Text to Sound Effect tab,"The tab closes with no dialog and no browser 「Leave site?」 prompt
+The results are in Creations › Audio when opened from the other tab",P3,R-042,,new,
+TC-061,Leaving the tool,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect just opened with nothing generated in this visit",Click another tool in the left tool bar,"No dialog appears
+The chosen tool opens",P2,R-043,,new,
+TC-062,Leaving the tool,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Recent Gen holds only 「Generation Failed」 cards (failure fixture from RD)",Click another tool in the left tool bar,Whether the 「Discard current changes?」 dialog opens is recorded as a Fail (question) for PM (Q-8),P3,R-038,Parked: needs a failure fixture. Q-8,new,
+TC-063,Inspiration,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with an empty prompt, Duration 12 and 「4 results」
+4. The Inspiration tab shown",Click Try Prompt on an example,"The prompt shows the example's prompt
+No confirmation dialog appears
+Duration is still 12
+The number of results is still 「4 results」",P2,R-059,,new,
+TC-064,Inspiration,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. The replace dialog's don't-show-again option never ticked in this browser
+4. Text to Sound Effect open with 「my own sound」 typed in the prompt, Duration 12 and 「4 results」","1. Click Try Prompt on an example
+2. Confirm the replacement in the dialog","Step 1: the replace confirmation dialog opens, as now, with a don't-show-again option
+Step 2: the prompt shows the example's prompt
+Step 2: Duration is still 12 and the number of results is still 「4 results」",P2,"R-060, R-059",Record the dialog's present text,new,
+TC-065,Inspiration,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with 「my own sound」 typed in the prompt","1. Click Try Prompt on an example
+2. Tick the don't-show-again option and confirm
+3. Type 「another sound」 over the prompt
+4. Click Try Prompt on another example","Step 4: no dialog appears
+Step 4: the prompt shows the second example's prompt",P3,R-060,One-way state: run after TC-064,new,
+TC-066,Inspiration,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. The Inspiration tab shown",Play the preview of an example,The example's sound plays as it does now,P3,R-061,,new,
+TC-067,Settings kept,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open with Duration 20, 「4 results」 and 「horse galloping」 typed in the prompt","1. Click 「Generate」
+2. Wait until done","Duration is still 20
+The number of results is still 「4 results」",P2,R-019,,new,
+TC-068,Settings kept,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with Duration 20 and 「4 results」","1. Click the Inspiration tab
+2. Click the Recent Gen tab","Duration is still 20
+The number of results is still 「4 results」",P3,R-019,,new,
+TC-069,Settings kept,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with Duration 20, 「4 results」 and nothing generated in this visit","1. Click another tool in the left tool bar
+2. Click 「Text to Sound Effect」 in the left tool bar","Duration is 5
+The number of results is 「2 results」",P2,R-020,,new,
+TC-070,Settings kept,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open with Duration 20 and 「4 results」",Reload the page,"Duration is 5 and the number of results is 「2 results」 (Q-9)
+Any other outcome is recorded for PM",P3,"R-020, R-019",Q-9 (does a reload count as entering again),new,
+TC-071,Pricing and plans,"1. The test site runs a build with this feature (confirmed by QA)
+2. The Pricing page open on desktop Chrome",Find the AI Audio Tool part of the credit table,"It has a 「Text to Sound Effect」 line
+Its wording follows the other tools in that part (the credit wording waits for the rate, Q-1)",P3,R-071,Q-1,new,
+TC-072,Phone width,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Chrome window set to 375 × 812 (phone width, Q-4)",Open Text to Sound Effect,"The tabs are 「Magic」, 「Inspiration」 and 「Recent Gen」
+No 「Creation」 tab is shown",P2,R-062,Q-4 (width of the phone layout),new,
+TC-073,Phone width,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open at 375 × 812 on the Magic tab",Look at the Magic tab,"The prompt title reads 「Describe what sound effect you want to generate *」
+The placeholder reads 「Example: Many people clapping at the same time」
+Clear All, 「Select duration (s)」 with 5, the number-of-results selector with 「2 results」 and 「Generate」 with credits are shown",P2,"R-063, R-068",,new,
+TC-074,Phone width,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open at 375 × 812 on the Magic tab with 「door slam」 typed in the prompt","1. Type 31 in the Duration input and tap outside it
+2. Tap Clear All","Step 1: the value becomes 30
+Step 2: the prompt is empty at once with no confirmation
+Step 2: Clear All and Generate look disabled",P2,R-063,,new,
+TC-075,Phone width,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open at 375 × 812 on the Magic tab with 「dog barking」, Duration 5 and 「3 results」",Tap 「Generate」,"Recent Gen shows three generating cards, each with 「Generating your sound effect...」",P2,R-065,,new,
+TC-076,Phone width,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account that has enough credits
+3. Text to Sound Effect open at 375 × 812, one batch done
+4. On the Magic tab: prompt changed to 「cat meowing」, Duration 8, 「2 results」, its Generate total noted","1. Open the Recent Gen tab
+2. Tap 「Generate」 there","Step 1: the Recent Gen tab's button reads 「Generate」 with the same total as the Magic tab
+Step 2: two generating cards appear at the top
+Step 2: the results are 8 seconds long and sound like a cat",P2,R-064,,new,
+TC-077,Phone width,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect just opened at 375 × 812 with nothing generated in this visit",Open the Recent Gen tab,"The present empty-state icon shows with 「Start by entering a prompt and generating your sound effect」",P3,R-066,,new,
+TC-078,Phone width,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open at 375 × 812 with finished results",Open the Recent Gen tab and look above the list and on each card,"No 「…」 menu is shown (no Download All)
+Each result has its own download button",P2,R-067,,new,
+TC-079,Phone width,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with a test account
+3. Text to Sound Effect open at 1440 × 900 with 「door slam」, Duration 20 and 「4 results」","1. Resize the window to 375 × 812
+2. Open the Magic tab","The prompt still reads 「door slam」
+Duration is still 20
+The number of results is still 「4 results」",P3,R-080,Q-4,new,

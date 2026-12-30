@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/story-to-video-support-url-input",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-30T03:03:37.944Z",
+  "spec_set_sha256": "01e6b8c329ed5674b2e0546fc30975bb8016d52ecfdd106c932bd036392e92a4",
+  "files": [
+    {
+      "name": "kc-story-to-video-support-url-input-20261230-af3415d.md",
+      "sha256": "95d414bd3993ec9db1f933f6921d12547aec79aeb154c5c3aa7a307dae393454",
+      "bytes": 4416
+    }
+  ]
+}

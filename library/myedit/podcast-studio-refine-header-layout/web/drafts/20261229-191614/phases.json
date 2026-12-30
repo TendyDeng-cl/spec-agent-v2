@@ -1,0 +1,21 @@
+{
+ "draft": "20261229-191614",
+ "current": [],
+ "needs": {
+  "TC-001": ["feature-build"], "TC-002": ["feature-build"], "TC-003": ["feature-build", "baseline"], "TC-004": ["feature-build", "baseline"],
+  "TC-005": ["feature-build", "baseline"], "TC-006": ["feature-build", "baseline"], "TC-007": ["feature-build"], "TC-008": ["feature-build"],
+  "TC-009": ["feature-build"], "TC-010": ["feature-build"], "TC-011": ["feature-build"], "TC-012": ["feature-build"],
+  "TC-013": ["feature-build"], "TC-014": ["feature-build", "storage-full-account"], "TC-015": ["feature-build"], "TC-016": ["feature-build"],
+  "TC-017": ["feature-build"], "TC-018": ["feature-build", "baseline"], "TC-019": ["feature-build", "baseline"], "TC-020": ["feature-build", "baseline"],
+  "TC-021": ["feature-build"], "TC-022": ["feature-build", "baseline"], "TC-023": ["feature-build", "baseline"], "TC-024": ["feature-build", "baseline"],
+  "TC-025": ["feature-build"], "TC-026": ["feature-build", "baseline"], "TC-027": ["feature-build"], "TC-028": ["feature-build"],
+  "TC-029": ["feature-build"], "TC-030": ["feature-build"], "TC-031": ["feature-build", "second-account"]
+ },
+ "unavailable": {
+  "feature-build": "No demo build with this feature yet (RD started 2026-12-29; KC plans v6.1, 2027-01-28). QA confirms the build before any row runs.",
+  "baseline": "Screenshots and menu lists of the old Podcast Studio and Audio Merger headers, to be taken before the feature build replaces them (requirements.md › Baseline).",
+  "storage-full-account": "An account whose cloud storage is already full; never fill one to make it (KP-067).",
+  "second-account": "A second signed-in test account in its own Chrome profile (web-account.ts)."
+ },
+ "phases": []
+}

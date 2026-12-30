@@ -1,0 +1,539 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Entry and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Launcher is open",Click 「Uploads」 in the Launcher sidebar,"The Uploads page opens as a full page, not a dialog over the Launcher
+The tabs read 「Image」 | 「Video」 | 「Audio」, in that order
+「Image」 is the selected tab",P1,"R-001, R-002, R-003",PM-only: no Design frame yet (KC design status pending).,new,
+TC-002,Entry and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Click 「Video」
+2. Click 「Audio」
+3. Click 「Image」","Step 1: the 「Video」 tab shows and the URL ends with /uploads/video
+Step 2: the 「Audio」 tab shows and the URL ends with /uploads/audio
+Step 3: the 「Image」 tab shows and the URL ends with /uploads/image",P2,R-004,PM-only: no Design frame yet (KC design status pending).,new,
+TC-003,Entry and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The URLs of the three tabs copied from TC-002","1. Open the …/uploads/video URL in a new browser tab
+2. Open the …/uploads/audio URL in a new browser tab
+3. Open the …/uploads/image URL in a new browser tab","Step 1: the Uploads page opens on 「Video」
+Step 2: the Uploads page opens on 「Audio」
+Step 3: the Uploads page opens on 「Image」",P2,R-005,PM-only: no Design frame yet (KC design status pending). Entry by URL (pass 12).,new,
+TC-004,Entry and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The site language is set to a language other than English that the site offers","1. Open the Uploads page from the sidebar
+2. Click 「Video」 and 「Audio」 in turn",The language part of each tab's URL is the chosen site language's and the rest of the URL is …/uploads/image | video | audio,P3,R-006,PM-only: no Design frame yet (KC design status pending). Record the language and the URLs. Tab labels may be translated in that language.,new,
+TC-005,Entry and tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open",Click 「Audio」,"The Audio tab shows the audio cards with no Uploads / Recordings tags above them",P2,R-008,PM-only: no Design frame yet (KC design status pending).,new,
+TC-006,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」",Look at the image cards,"Each image card is a square thumbnail
+Record whether a name shows on or under the card, and whether it has an extension (Q-3)",P2,"R-009, R-012",PM-only: no Design frame yet (KC design status pending). Q-3: name part recorded as a Fail (question) only if PM rules on it.,new,
+TC-007,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」",Look at the video cards,"Each video card is a 16:9 thumbnail showing the video's duration
+Record whether a name shows on or under the card, and whether it has an extension (Q-3)",P2,"R-010, R-012",PM-only: no Design frame yet (KC design status pending). Compare the duration with the source file's length.,new,
+TC-008,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Audio」",Look at the audio cards,"Each audio card shows the file's name, a date, a play control and 「Download」",P2,R-011,PM-only: no Design frame yet (KC design status pending).,new,
+TC-009,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. An audio file named with an extension (for example 「uploads-check.mp3」) is on the 「Audio」 tab",Find that file's card on the 「Audio」 tab,The card's name is the file name without the extension (「uploads-check」),P2,R-012,PM-only: no Design frame yet (KC design status pending). Q-3 for image and video names (TC-006 / TC-007).,new,
+TC-010,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U (more image uploads than the first load shows)
+2. The Uploads page is open on 「Image」 with the page scrolled to the top","1. Count the image cards shown
+2. Scroll to the bottom of the list","Step 2: a loading indicator shows at the bottom of the list
+Step 2: more image cards are added below the first ones
+Step 2: the loading indicator goes away once they are shown",P2,R-013,PM-only: no Design frame yet (KC design status pending).,new,
+TC-011,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U (more video uploads than the first load shows)
+2. The Uploads page is open on 「Video」 with the page scrolled to the top","1. Count the video cards shown
+2. Scroll to the bottom of the list","Step 2: a loading indicator shows at the bottom of the list
+Step 2: more video cards are added below the first ones",P2,R-013,PM-only: no Design frame yet (KC design status pending).,new,
+TC-012,Cards,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U (more audio uploads than the first load shows)
+2. The Uploads page is open on 「Audio」 with the page scrolled to the top","1. Count the audio cards shown
+2. Scroll to the bottom of the list","Step 2: a loading indicator shows at the bottom of the list
+Step 2: more audio cards are added below the first ones",P2,R-013,PM-only: no Design frame yet (KC design status pending).,new,
+TC-013,Pinning,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」 with no image pinned","1. Hover over the third image card
+2. Click its pin","The image moves to its own row at the top of the list
+A thin divider separates it from the other images
+No 「Pinned」 label is shown",P1,R-014,PM-only: no Design frame yet (KC design status pending).,new,
+TC-014,Pinning,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」 with no video pinned","1. Hover over the third video card
+2. Click its pin","The video moves to its own row at the top of the list
+A thin divider separates it from the other videos
+No 「Pinned」 label is shown",P2,R-014,PM-only: no Design frame yet (KC design status pending).,new,
+TC-015,Pinning,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Audio」 with no audio file pinned","1. Hover over the third audio card
+2. Click its pin","The audio file moves to its own row at the top of the list
+A thin divider separates it from the other audio files
+No 「Pinned」 label is shown",P2,R-014,PM-only: no Design frame yet (KC design status pending).,new,
+TC-016,Pinning,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」 with one image pinned (TC-013)",Pin more images one by one until the pinned images fill more than one row,"The pinned images take their own rows at the top
+The thin divider stays after the last pinned row
+The other images start after the divider",P2,R-015,PM-only: no Design frame yet (KC design status pending).,new,
+TC-017,Pinning,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」 with pinned images (TC-016)","1. Hover over a pinned image
+2. Click its pin","The image leaves the pinned rows and shows among the other images in the current sort order
+When no pinned image is left, the divider is gone",P2,R-016,PM-only: no Design frame yet (KC design status pending). Q-4: the spec does not say how to unpin. Assumption asserted. Record what the pin does.,new,
+TC-018,Pinning,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. One image, one video and one audio file are pinned","1. Reload the page
+2. Click 「Video」 and 「Audio」 in turn","Each pinned file is still pinned at the top of its tab after the reload",P2,R-017,PM-only: no Design frame yet (KC design status pending). Q-4: assumption asserted.,new,
+TC-019,Pinning,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account V (audio favourites made before the build)
+2. The favourite audio files' names noted before the build",Open the Uploads page and click 「Audio」,"Every audio file that was a favourite shows as pinned at the top of the 「Audio」 tab, before the divider
+No audio file that was not a favourite is pinned",P1,R-018,PM-only: no Design frame yet (KC design status pending). Needs Account V set up on the build before this feature (fixture).,new,
+TC-020,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. A Chrome profile that has never opened the Uploads page
+3. The Uploads page is open on 「Image」",Open the sort menu,"The options read 「Uploaded (New-Old)」, 「Uploaded (Old-New)」, 「Alphabetical (A-Z)」, 「Alphabetical (Z-A)」
+「Uploaded (New-Old)」 is the selected option",P2,"R-019, R-020",PM-only: no Design frame yet (KC design status pending).,new,
+TC-021,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. No file pinned on 「Image」
+3. The upload dates of the first images noted",Choose 「Uploaded (New-Old)」 in the sort menu,The images are ordered by upload time with the newest first,P1,"R-020, R-021",PM-only: no Design frame yet (KC design status pending).,new,
+TC-022,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. No file pinned on 「Image」",Choose 「Uploaded (Old-New)」 in the sort menu,The images are ordered by upload time with the oldest first,P2,R-021,PM-only: no Design frame yet (KC design status pending).,new,
+TC-023,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. No file pinned on 「Image」",Choose 「Alphabetical (A-Z)」 in the sort menu,The images are ordered by name from A to Z,P2,R-021,PM-only: no Design frame yet (KC design status pending).,new,
+TC-024,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. No file pinned on 「Image」",Choose 「Alphabetical (Z-A)」 in the sort menu,The images are ordered by name from Z to A,P2,R-021,PM-only: no Design frame yet (KC design status pending).,new,
+TC-025,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. On 「Image」, two images pinned whose names would sort between the unpinned images' names","1. Choose 「Alphabetical (A-Z)」
+2. Choose 「Uploaded (Old-New)」","Steps 1–2: the two pinned images stay at the top, before the divider
+Steps 1–2: the pinned images are in the chosen order among themselves
+Steps 1–2: the unpinned images are in the chosen order after the divider",P2,R-022,PM-only: no Design frame yet (KC design status pending).,new,
+TC-026,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Choose 「Alphabetical (Z-A)」
+2. Reload the page
+3. Leave for the Launcher home through the sidebar and click 「Uploads」 again","Steps 2–3: the sort menu still shows 「Alphabetical (Z-A)」
+Steps 2–3: the images are still ordered from Z to A",P2,R-023,PM-only: no Design frame yet (KC design status pending).,new,
+TC-027,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U in two Chrome profiles
+2. Profile 1 has chosen 「Alphabetical (Z-A)」 (TC-026)
+3. Profile 2 has never changed the sort",Open the Uploads page in profile 2,The sort menu in profile 2 shows 「Uploaded (New-Old)」,P3,R-023,PM-only: no Design frame yet (KC design status pending). Hidden clause: remembered per browser.,new,
+TC-028,Sorting,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. 「Alphabetical (A-Z)」 chosen on 「Image」","1. Click 「Video」
+2. Click 「Audio」","Record the sort option each tab shows (Q-8)
+Each tab's cards are in the order its sort menu shows",P3,R-023,PM-only: no Design frame yet (KC design status pending). Q-8: whether one choice covers all tabs is recorded as a Fail (question) only for PM.,new,
+TC-029,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Look next to 「Upload」
+2. Click the search icon","Step 1: a search icon is next to 「Upload」
+Step 2: a search field opens with the placeholder ""Search uploads""",P2,R-024,PM-only: no Design frame yet (KC design status pending).,new,
+TC-030,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」 with the search field open",Type the full name of one image (as its card or preview shows it),"Only the image(s) with that name are shown
+No image whose name does not match is shown",P1,R-025,PM-only: no Design frame yet (KC design status pending).,new,
+TC-031,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. A name that exists only on 「Video」 noted
+3. The Uploads page is open on 「Image」 with the search field open",Type that video's name,"No card is shown
+The page shows ""No results found."" with the hint ""Please try a different search.""
+The typed text does not appear in the message",P2,"R-025, R-026",PM-only: no Design frame yet (KC design status pending). Hidden clause: only the current tab is searched.,new,
+TC-032,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」 with the search field open",Type a text no file name holds (for example 「zzqxq」),"The page shows ""No results found."" with the hint ""Please try a different search.""
+The typed text does not appear in the message",P2,R-026,PM-only: no Design frame yet (KC design status pending).,new,
+TC-033,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. Sort 「Uploaded (New-Old)」 on 「Image」
+3. The name of the oldest image noted (not shown before scrolling)
+4. The page is not scrolled",Search for the oldest image's name,The oldest image is shown in the results without scrolling first,P1,R-027,PM-only: no Design frame yet (KC design status pending).,new,
+TC-034,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. Chrome DevTools network throttling set to Slow 4G
+3. The Uploads page is open on 「Image」 with the search field open",Type the name of an image,"A loading state shows until the results arrive
+The loading state goes away when the results show",P3,R-028,PM-only: no Design frame yet (KC design status pending). Evidence: screen recording. Rule 2: record how long the loading shows.,new,
+TC-035,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U (more images matching one word than the first load shows, for example names with 「photo」)
+2. The Uploads page is open on 「Image」","1. Search for that word
+2. Scroll to the bottom of the results","Step 2: more matching images load at the bottom
+Step 2: every image shown matches the word",P2,R-029,PM-only: no Design frame yet (KC design status pending). Needs the matching-name fixture.,new,
+TC-036,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open","1. Look at 「Image」 with and without a search
+2. Click 「Video」 and 「Audio」",No tool tags (filter tags by tool) are shown on any tab,P3,R-030,PM-only: no Design frame yet (KC design status pending).,new,
+TC-037,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」 with the search field open","1. Type the first half of one image's name
+2. Type the full name in a different letter case
+3. Clear the search field
+4. Type a name again and click 「Video」","Record what each step shows (Q-10)
+Step 3: record whether every image shows again
+Step 4: record whether the search text and filter stay on 「Video」",P3,R-025,PM-only: no Design frame yet (KC design status pending). Q-10: no expected result in the spec. Any outcome is recorded as a Fail (question) for PM.,new,
+TC-038,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」 with the search field open",Type the full name of one video,"Only the video(s) with that name are shown
+No video whose name does not match is shown",P2,R-025,PM-only: no Design frame yet (KC design status pending).,new,
+TC-039,Page search,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Audio」 with the search field open",Type the full name of one audio file,"Only the audio file(s) with that name are shown
+No audio file whose name does not match is shown",P2,R-025,PM-only: no Design frame yet (KC design status pending).,new,
+TC-040,Empty tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account E (no uploads)",Open the Uploads page from the sidebar,"The 「Image」 tab shows one line of text: ""You don't have any image uploads yet""
+No button is shown with the text
+「Upload」 is at the top of the page",P2,"R-031, R-034",PM-only: no Design frame yet (KC design status pending). The spec replaces the Figma 「No uploads yet」 with an Upload button.,new,
+TC-041,Empty tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account E (no uploads)
+2. The Uploads page is open",Click 「Video」,"The tab shows one line of text: ""You don't have any video uploads yet""
+No button is shown with the text
+「Upload」 is at the top of the page",P2,"R-032, R-034",PM-only: no Design frame yet (KC design status pending).,new,
+TC-042,Empty tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account E (no uploads)
+2. The Uploads page is open",Click 「Audio」,"The tab shows one line of text: ""You don't have any audio uploads yet""
+No button is shown with the text
+「Upload」 is at the top of the page",P2,"R-033, R-034",PM-only: no Design frame yet (KC design status pending).,new,
+TC-043,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」",Hover over an image card,"A checkbox shows at the card's top left
+More and the pin show at the card's top right, More to the left of the pin",P2,R-035,PM-only: no Design frame yet (KC design status pending).,new,
+TC-044,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」",Hover over a video card,"A checkbox shows at the card's top left
+More and the pin show at the card's top right, More to the left of the pin",P2,R-035,PM-only: no Design frame yet (KC design status pending).,new,
+TC-045,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Audio」",Hover over an audio card,"A checkbox shows at the card's top left
+More and the pin show at the card's top right, More to the left of the pin",P2,R-035,PM-only: no Design frame yet (KC design status pending).,new,
+TC-046,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Hover over an image card
+2. Tick its checkbox
+3. Untick it","Step 2: the checkbox is ticked
+Record what else the page shows while a card is ticked (Q-5)
+Step 3: the checkbox is no longer ticked",P3,R-036,PM-only: no Design frame yet (KC design status pending). Q-5: multi-select is another v2.1 spec. What the page does with a ticked card is recorded as a Fail (question) only for PM.,new,
+TC-047,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Hover over an image card
+2. Click More","The menu lists 「Rename」, 「Open in Editor」, 「Download」 and 「Delete」
+Record the order of the items",P1,R-037,PM-only: no Design frame yet (KC design status pending). The spec lists them in this order.,new,
+TC-048,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」","1. Hover over a video card
+2. Click More","The menu lists 「Rename」, 「Open in Editor」, 「Download」 and 「Delete」
+Record the order of the items",P1,R-037,PM-only: no Design frame yet (KC design status pending).,new,
+TC-049,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Audio」","1. Hover over an audio card
+2. Click More","The menu lists 「Rename」 and 「Delete」 only
+The menu has no 「Download」",P1,R-038,PM-only: no Design frame yet (KC design status pending). KC answer #06d5fa2bac90.,new,
+TC-050,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Audio」",Click 「Download」 on an audio card,"The browser downloads the audio file
+The downloaded file plays the same audio as the card",P2,R-039,PM-only: no Design frame yet (KC design status pending). Record the downloaded file name.,new,
+TC-051,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Hover over an image card and click More
+2. Click 「Rename」
+3. Enter 「renamed-image-check」 and confirm","Step 3: the image's name becomes 「renamed-image-check」 wherever its name shows (card, preview)
+Step 3: after a reload the new name is still shown",P1,R-040,PM-only: no Design frame yet (KC design status pending). New for images (today they can only be deleted). Q-14: record how the name is entered and confirmed.,new,
+TC-052,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」","1. Hover over a video card and click More
+2. Click 「Rename」
+3. Enter 「renamed-video-check」 and confirm","Step 3: the video's name becomes 「renamed-video-check」 wherever its name shows (card, preview)
+Step 3: after a reload the new name is still shown",P2,R-041,PM-only: no Design frame yet (KC design status pending). Q-14.,new,
+TC-053,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Audio」","1. Hover over an audio card and click More
+2. Click 「Rename」
+3. Enter 「renamed-audio-check」 and confirm","Step 3: the audio card's name becomes 「renamed-audio-check」
+Step 3: after a reload the new name is still shown",P2,R-041,PM-only: no Design frame yet (KC design status pending). Q-14.,new,
+TC-054,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」 with 「Rename」 open on an image","1. Clear the name and try to confirm
+2. Enter a name of 300 characters and try to confirm
+3. Enter another image's name and confirm
+4. Open 「Rename」 again and cancel or click away","Record what each step does (Q-14)
+Step 4: the name is unchanged",P3,"R-040, R-041",PM-only: no Design frame yet (KC design status pending). Q-14: steps 1–3 have no expected result in the spec. Any outcome is recorded as a Fail (question) for PM.,new,
+TC-055,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Hover over an image card and click More
+2. Click 「Open in Editor」","An editor opens with the image in it
+Record which editor opens and in which browser tab (Q-6)",P2,R-042,PM-only: no Design frame yet (KC design status pending). B06 is another spec (Add 'Open in Editor' to Creations & Uploads).,new,
+TC-056,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」","1. Hover over a video card and click More
+2. Click 「Open in Editor」","An editor opens with the video in it
+Record which editor opens and in which browser tab (Q-6)",P2,R-042,PM-only: no Design frame yet (KC design status pending).,new,
+TC-057,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Hover over an image card and click More
+2. Click 「Download」","The browser downloads the image
+The downloaded image is the same picture as the card",P2,R-043,PM-only: no Design frame yet (KC design status pending). Record the file name and resolution.,new,
+TC-058,Card hover and More,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」","1. Hover over a video card and click More
+2. Click 「Download」","The browser downloads the video
+The downloaded video plays and has the card's duration",P2,R-043,PM-only: no Design frame yet (KC design status pending). Record the file name.,new,
+TC-059,Preview,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","Click an image card (not on its checkbox, More or pin)","The preview opens for that image
+It shows the file name, the resolution, the upload date and time, 「Download」 and 「Delete」
+Record how the preview is closed (Q-7)",P1,"R-044, R-045",PM-only: no Design frame yet (KC design status pending). New for images. Q-7: resolution assumed for images. Compare the resolution with the source file.,new,
+TC-060,Preview,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」","Click a video card (not on its checkbox, More or pin)","The preview opens for that video
+It shows the file name, the duration, the upload date and time, 「Download」 and 「Delete」
+Record whether it also shows a resolution (Q-7)",P2,R-044,PM-only: no Design frame yet (KC design status pending). Q-7: duration assumed for videos.,new,
+TC-061,Preview,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. An image's preview is open (TC-059)",Click 「Download」 in the preview,"The browser downloads the image
+The downloaded image is the previewed picture",P2,R-046,PM-only: no Design frame yet (KC design status pending).,new,
+TC-062,Preview,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. A spare image's preview is open","1. Click 「Delete」 in the preview
+2. Confirm","Step 1: today's delete confirmation shows once
+Step 2: the image is deleted and its card is gone from 「Image」
+Record what shows after the delete (Q-7)",P2,R-047,PM-only: no Design frame yet (KC design status pending). Deletes a file: use a spare upload.,new,
+TC-063,Preview,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. A spare video's preview is open (the video is in no project)","1. Click 「Delete」 in the preview
+2. Confirm the first confirmation
+3. Confirm the second confirmation","Step 1: the first confirmation says ""The video will be deleted from all projects where it's used.""
+Step 2: a second confirmation shows and the video is not deleted yet
+Step 3: the video is deleted and its card is gone from 「Video」",P2,"R-047, R-051",PM-only: no Design frame yet (KC design status pending). Q-12. Deletes a file: use a spare upload.,new,
+TC-064,Preview,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Audio」","1. Click play on an audio card
+2. Click the card's play control again","Step 1: the audio plays on the card
+Step 1: no preview opens
+Record what step 2 does (Q-7)",P2,R-048,PM-only: no Design frame yet (KC design status pending). Evidence: screen recording with sound.,new,
+TC-065,Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」 with a spare image","1. Hover over the spare image, click More and click 「Delete」
+2. Confirm","Step 1: today's delete confirmation shows
+Step 2: no second confirmation shows
+Step 2: the image's card is gone, and it stays gone after a reload",P1,R-049,PM-only: no Design frame yet (KC design status pending). Deletes a file: use a spare upload.,new,
+TC-066,Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Hover over an image, click More and click 「Delete」
+2. Cancel the confirmation","Step 2: the confirmation closes
+Step 2: the image's card is still there",P2,R-049,PM-only: no Design frame yet (KC design status pending).,new,
+TC-067,Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Audio」 with a spare audio file","1. Hover over the spare audio card, click More and click 「Delete」
+2. Confirm","Step 1: today's delete confirmation shows
+Step 2: no second confirmation shows
+Step 2: the audio card is gone, and it stays gone after a reload",P1,R-050,PM-only: no Design frame yet (KC design status pending). Deletes a file: use a spare upload.,new,
+TC-068,Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Audio」","1. Hover over an audio card, click More and click 「Delete」
+2. Cancel the confirmation","Step 2: the confirmation closes
+Step 2: the audio card is still there",P2,R-050,PM-only: no Design frame yet (KC design status pending).,new,
+TC-069,Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」 with a spare video in no project","1. Hover over the spare video, click More and click 「Delete」
+2. Confirm the first confirmation
+3. Confirm the second confirmation","Step 1: the first confirmation says ""The video will be deleted from all projects where it's used.""
+Step 2: a second confirmation shows and the video is still listed
+Step 3: the video's card is gone, and it stays gone after a reload",P1,R-051,PM-only: no Design frame yet (KC design status pending). Q-12: the KC code doc says today's page confirms a video once without the warning. The spec wins.,new,
+TC-070,Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」","1. Hover over a video, click More and click 「Delete」
+2. Cancel the first confirmation","Step 2: the confirmation closes and no second confirmation shows
+Step 2: the video's card is still there",P2,R-051,PM-only: no Design frame yet (KC design status pending).,new,
+TC-071,Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」","1. Hover over a video, click More and click 「Delete」
+2. Confirm the first confirmation
+3. Cancel the second confirmation","Step 3: the confirmation closes
+Step 3: the video's card is still there",P2,R-051,PM-only: no Design frame yet (KC design status pending).,new,
+TC-072,Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. A spare uploaded video used in a Video Editor project (project name noted)","1. Delete that video from 「Video」 through both confirmations
+2. Open the project in the Video Editor","Step 2: the project no longer uses the deleted video
+Record how the project shows the removed clip",P2,R-052,PM-only: no Design frame yet (KC design status pending). Hidden clause of the warning text. Run after the other rows that need this video.,new,
+TC-073,Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. A spare image of known size on 「Image」
+3. The storage meter's value noted",Delete the spare image,"The storage meter goes down by about the image's size without a reload",P2,R-066,PM-only: no Design frame yet (KC design status pending). Q-9: the meter is assumed to be the Launcher sidebar's.,new,
+TC-074,Upload,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」",Click 「Upload」,"The system file picker opens
+Several files can be selected at once in it",P1,R-053,PM-only: no Design frame yet (KC design status pending). Close the picker with Cancel afterwards: nothing is uploaded.,new,
+TC-075,Upload,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Click 「Upload」
+2. Pick two JPG images and open them","The two images appear as cards on 「Image」
+When both have finished, one toast shows: ""Your files have been uploaded.""
+The toast shows once for the batch, not once per file",P1,"R-053, R-054, R-056",PM-only: no Design frame yet (KC design status pending).,new,
+TC-076,Upload,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Click 「Upload」
+2. Pick one PNG image, one MP4 video and one MP3 audio file and open them
+3. After the toast, click 「Video」
+4. Click 「Audio」","Step 2: the page stays on 「Image」 during and after the upload
+Step 2: one toast shows: ""Your files have been uploaded.""
+Step 2: the toast does not name a tab
+Step 2: the image is on 「Image」
+Step 3: the video is on 「Video」
+Step 4: the audio file is on 「Audio」",P1,"R-054, R-055, R-056, R-057",PM-only: no Design frame yet (KC design status pending). Replaces the earlier 「toast when a file goes to another tab」.,new,
+TC-077,Upload,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Audio」","1. Click 「Upload」
+2. Pick one JPG image and open it
+3. After the toast, click 「Image」","Step 2: the page stays on 「Audio」
+Step 2: one toast shows: ""Your files have been uploaded.""
+Step 3: the image is on 「Image」",P2,"R-054, R-055",PM-only: no Design frame yet (KC design status pending).,new,
+TC-107,Upload,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Video」","1. Click 「Upload」
+2. Pick one MP3 audio file and open it
+3. After the toast, click 「Audio」","Step 2: the page stays on 「Video」
+Step 2: one toast shows: ""Your files have been uploaded.""
+Step 3: the audio file is on 「Audio」",P2,"R-054, R-055",PM-only: no Design frame yet (KC design status pending).,new,
+TC-078,Upload,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. Two videos pinned on 「Video」
+3. The Uploads page is open on 「Video」","1. Click 「Upload」
+2. Pick the large MP4 video (upload over 10 s) and open it","Step 2: the uploading video appears right after the pinned videos with a progress indicator
+Step 2: the progress indicator keeps moving, with no stretch over 10 s where nothing moves
+Step 2: when the upload finishes, it turns into a normal video card",P1,"R-059, R-060",PM-only: no Design frame yet (KC design status pending). Evidence: screen recording of the whole upload. Q-15: record where the card goes when done.,new,
+TC-079,Upload,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. No file pinned on 「Image」
+3. The Uploads page is open on 「Image」","1. Click 「Upload」
+2. Pick one PNG image and one large MP4 video and open them
+3. While the video uploads, click 「Video」","Step 2: the uploading image appears at the start of the list with a progress indicator
+Step 3: record where and whether the video's progress shows on 「Video」 (Q-15)",P3,R-059,PM-only: no Design frame yet (KC design status pending). Q-15. Switching tabs during an upload: Q-11 (TC-097).,new,
+TC-080,Upload,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The storage meter's value noted
+3. The Uploads page is open on 「Image」",Upload one image of known size with 「Upload」,The storage meter goes up by about the image's size without a reload,P2,R-066,PM-only: no Design frame yet (KC design status pending). Q-9: the meter is assumed to be the Launcher sidebar's.,new,
+TC-081,Drag & drop,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Drag a JPG image from the desktop over the card list without dropping
+2. Move it over the tabs
+3. Move it over the top of the page
+4. Drag it back out of the window","Steps 1–3: the overlay ""Drop files here to upload"" shows
+Step 4: the overlay goes away and nothing is uploaded",P1,R-061,PM-only: no Design frame yet (KC design status pending).,new,
+TC-083,Drag & drop,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Drag one PNG image, one MP4 video and one MP3 audio file onto the page and drop them
+2. After the toast, click 「Video」
+3. Click 「Audio」","Step 1: the page stays on 「Image」
+Step 1: one toast shows: ""Your files have been uploaded.""
+Step 1: the image is on 「Image」
+Step 2: the video is on 「Video」
+Step 3: the audio file is on 「Audio」",P1,R-062,PM-only: no Design frame yet (KC design status pending).,new,
+TC-084,Drag & drop,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」",Drag a .txt file and a .zip file onto the page and drop them,"One error dialog shows (today's error dialog)
+No toast shows
+No card is added on any tab",P2,"R-058, R-062, R-064",PM-only: no Design frame yet (KC design status pending). Q-9: .txt and .zip assumed invalid for every tab. Record the dialog's text.,new,
+TC-085,Limits and storage,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Click 「Upload」
+2. Pick a .txt file, a JPG image and a .zip file and open them","Only one error dialog shows, with the error of the .txt file
+The .txt and .zip files are not added
+The JPG image is uploaded and its card shows on 「Image」
+The toast ""Your files have been uploaded."" shows for the uploaded image (Q-17)",P2,"R-063, R-064, R-056",PM-only: no Design frame yet (KC design status pending). Q-9: which error is 「the first」 is assumed the first invalid file picked. Q-17: toast assumed. Record the dialog's text.,new,
+TC-087,Limits and storage,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open on 「Image」","1. Click 「Upload」
+2. Pick a .txt file and a .zip file and open them","One error dialog shows (today's error dialog)
+No toast shows
+No card is added on any tab",P2,"R-058, R-064",PM-only: no Design frame yet (KC design status pending). Record the dialog's text and how it closes.,new,
+TC-088,Limits and storage,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account F (cloud storage full)
+2. The Uploads page is open on 「Image」","1. Click 「Upload」
+2. Pick a JPG image and open it","Today's storage-full dialog appears
+The image is not added
+No toast ""Your files have been uploaded."" shows",P1,R-065,PM-only: no Design frame yet (KC design status pending). Needs Account F. Record the dialog's text and buttons.,new,
+TC-089,Limits and storage,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. An image file just over today's size limit for images (the limit: Q-9)
+3. The Uploads page is open on 「Image」","1. Click 「Upload」
+2. Pick the oversize image and a JPG image under the limit and open them","One error dialog shows, with the size error
+The oversize image is not added
+The smaller image is uploaded",P2,R-063,PM-only: no Design frame yet (KC design status pending). Parked until Q-9 gives the size limits.,new,
+TC-090,Leaving while uploading,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The large MP4 video is uploading from the Uploads page (progress showing)",Click another item in the Launcher sidebar,"A dialog shows ""Leave this page?"" with ""Files are still uploading. If you leave now, files that haven't finished uploading won't be saved.""
+The dialog has 「Cancel」 and 「Leave」
+The page has not changed yet",P1,R-067,PM-only: no Design frame yet (KC design status pending).,new,
+TC-091,Leaving while uploading,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The 「Leave this page?」 dialog is open during an upload (TC-090)",Click 「Cancel」,"The dialog closes and the Uploads page stays open
+The upload goes on and finishes as a normal card",P1,R-068,PM-only: no Design frame yet (KC design status pending).,new,
+TC-092,Leaving while uploading,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. A batch of one JPG image and the large MP4 video uploaded from 「Image」, the image finished and the video still uploading","1. Click another item in the Launcher sidebar
+2. Click 「Leave」
+3. Open 「Uploads」 again and check 「Image」 and 「Video」","Step 2: the page the sidebar item names opens
+Step 3: the image that had finished is on 「Image」
+Step 3: the video that had not finished is not on 「Video」",P1,R-069,PM-only: no Design frame yet (KC design status pending). Hidden clause: finished files are kept.,new,
+TC-093,Leaving while uploading,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The large MP4 video is uploading from the Uploads page","1. Open a top menu and click one of its items
+2. Click 「Cancel」","Step 1: the dialog ""Leave this page?"" / ""Files are still uploading. If you leave now, files that haven't finished uploading won't be saved."" shows with 「Cancel」 and 「Leave」
+Step 2: the page stays and the upload goes on",P2,"R-067, R-068",PM-only: no Design frame yet (KC design status pending). Record which menu was used.,new,
+TC-094,Leaving while uploading,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The large MP4 video is uploading from the Uploads page","1. Click a link inside MyEdit Business that is neither the sidebar nor a menu (for example the site logo)
+2. Click 「Cancel」","Step 1: the dialog ""Leave this page?"" / ""Files are still uploading. If you leave now, files that haven't finished uploading won't be saved."" shows with 「Cancel」 and 「Leave」
+Step 2: the page stays and the upload goes on",P2,"R-067, R-068",PM-only: no Design frame yet (KC design status pending). Record which link was used.,new,
+TC-095,Leaving while uploading,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open and every upload has finished",Click another item in the Launcher sidebar,"The page the item names opens at once
+No 「Leave this page?」 dialog shows",P2,R-070,PM-only: no Design frame yet (KC design status pending).,new,
+TC-096,Leaving while uploading,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The large MP4 video is uploading from the Uploads page (its file name noted)","1. Close the browser tab
+2. Open the Uploads page again in a new tab and click 「Video」","Step 1: the tab closes with no 「Leave this page?」 dialog
+Step 2: the video that had not finished is not on 「Video」",P2,R-071,PM-only: no Design frame yet (KC design status pending). Record any browser-made prompt on closing.,new,
+TC-097,Leaving while uploading,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The large MP4 video is uploading from 「Image」","1. Click 「Audio」
+2. Click 「Video」","No 「Leave this page?」 dialog shows
+The upload goes on and the video is on 「Video」 when it finishes
+Record what each tab shows during the upload (Q-11)",P3,R-067,PM-only: no Design frame yet (KC design status pending). Q-11: tab switch assumed not to be leaving.,new,
+TC-098,Leaving while uploading,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. The large MP4 video is uploading from the Uploads page","1. Click the browser's Back button
+2. Start another upload of the large video and reload the page","Record for each step whether a dialog shows (in-app or browser), and whether the unfinished video is saved (Q-11)",P3,R-067,PM-only: no Design frame yet (KC design status pending). Q-11: the spec names neither. Any outcome is recorded as a Fail (question) for PM.,new,
+TC-099,Which files are saved here,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. A Photo Editor project open",Upload a JPG image from the computer inside the Photo Editor project,"The image is on the Uploads page's 「Image」 tab",P2,R-072,PM-only: no Design frame yet (KC design status pending). As today.,new,
+TC-100,Which files are saved here,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. A Video Editor project open",Upload an MP4 video from the computer inside the Video Editor project,"The video is on the Uploads page's 「Video」 tab",P2,R-073,PM-only: no Design frame yet (KC design status pending). As today.,new,
+TC-101,Which files are saved here,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. A Video Editor project open",Upload an MP3 audio file from the computer inside the Video Editor project,"The audio file is on the Uploads page's 「Audio」 tab",P2,R-073,PM-only: no Design frame yet (KC design status pending). As today.,new,
+TC-102,Which files are saved here,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome 1440 × 900 on https://business-demo.myedit.online, signed in with Account U
+2. A generated result that offers 「Open in Editor」
+3. The number of cards on each Uploads tab noted","1. Click 「Open in Editor」 on the result
+2. Open the Uploads page and check each tab","Step 1: a new project opens with the result in it
+Step 2: no tab has gained a card",P1,R-074,PM-only: no Design frame yet (KC design status pending). Hidden clause: the result is not copied to Uploads.,new,
+TC-103,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open",Resize the browser window to 1199 px wide,"Today's small-screen mask covers the Uploads page
+Nothing under the mask can be used",P2,R-076,PM-only: no Design frame yet (KC design status pending). Record the mask's text.,new,
+TC-104,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open under the mask at 1199 px (TC-103)",Resize the browser window to 1440 px wide,"No mask is shown
+The Uploads page can be used",P2,R-076,PM-only: no Design frame yet (KC design status pending).,new,
+TC-105,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. Desktop Chrome on https://business-demo.myedit.online, signed in with Account U
+2. The Uploads page is open",Resize the browser window to exactly 1200 px wide,"Record whether the small-screen mask shows (Q-13)",P3,R-076,PM-only: no Design frame yet (KC design status pending). Q-13: spec 「below 1200 px」 vs KC code rule 「1200 px or less」. Any outcome is recorded as a Fail (question) for PM.,new,
+TC-106,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. A phone and a tablet with Chrome, signed in with Account U",Open the Uploads page URL (…/uploads/image) on each device,"Today's small-screen mask covers the page on both devices
+No mobile version of the Uploads page is shown",P3,R-077,PM-only: no Design frame yet (KC design status pending). Needs a phone and a tablet (not the desktop web runner). Record the mask's text.,new,

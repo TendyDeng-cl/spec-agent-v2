@@ -1,0 +1,493 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Text panel and adding,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects","1. Open the Text panel
+2. Look through its category list
+3. Open 「Promotion」
+4. Open 「Sale」","Step 2: the Text panel lists the categories 「Promotion」 and 「Sale」
+Steps 3–4: each of the two categories shows combo templates (text with a Graphic shape)
+The order of the categories and templates is recorded (it follows the CMS, R-010)",P1,"R-004, R-003, R-010","KC derived-title-template-panel (code-derived, unconfirmed) gives the new Photo Editor page as /en/photo-editor/online-image-editor; use the page RD names for V2.",new,
+TC-002,Text panel and adding,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open, Text panel open","1. Open 「Basic」 and scroll to its end
+2. Open 「Daily」 and scroll to its end
+3. Open 「Simple」 and scroll to its end","None of the three categories holds a combo template (a template with a Graphic shape)
+Every combo template seen is only under 「Promotion」 or 「Sale」",P2,R-005,,new,
+TC-003,Text panel and adding,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects, nothing selected
+3. Text panel › 「Promotion」 open","Click the first combo template thumbnail","The combo template (its text and its Graphic shape) appears on the canvas
+The whole template is selected: one selection box around the text and the Graphic shape together, not around one element
+The toolbar shows Opacity, Order from left to right and nothing else",P1,"R-013, R-015, R-053, R-001, R-003",,new,
+TC-004,Text panel and adding,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects, nothing on it but the background","1. Text panel › 「Basic」: click the first template
+2. Note its position and size on the canvas
+3. Undo
+4. Text panel › 「Promotion」: click the first combo template
+5. Note its position and size","Step 4: the combo template is placed and sized by the same rule as the 「Basic」 template of step 1 (for example both centred on the canvas, both at their template's default size)",P2,R-014,The spec gives no position or size of its own: 「同現行從 Text 面板新增文字範本的行為」. Record both screenshots.,new,
+TC-005,Text panel and adding,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a photo on the canvas
+3. Layer panel open","1. Note the number of layers
+2. Text panel › 「Promotion」: click a combo template
+3. Look at the Layer panel","Step 3: one new layer, the Title Template, is added (layer count + 1)
+Step 3: the new Title Template layer is the selected layer
+Step 3: the layer has no expand arrow or child rows for its text and Graphic shape",P1,"R-016, R-001",,new,
+TC-006,Text panel and adding,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open, Text panel open
+3. The name or look of one 「Sale」 combo template noted","1. Text panel › 「Sale」: click the noted combo template
+2. Open the Text panel's Recently Used","Step 2: Recently Used lists the combo template just added",P2,R-018,The spec keeps today's Recently Used rule (PM 2026-12-08).,new,
+TC-007,Text panel and adding,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with no Premium plan (free)
+2. Photo Editor V2 open, Text panel › 「Promotion」 or 「Sale」 open
+3. A paid combo template in the list (marked as Premium)","1. Look at the paid combo template's thumbnail
+2. Click it","Step 1: the paid combo template is visible in the list
+Step 2: the upgrade dialog opens
+Whether the template is added to the canvas behind the dialog is recorded (the spec states only the dialog)",P1,"R-017","Q-1: the draft spec 「Try with watermark before buy」 (PM still confirming, v6.1) would add paid assets without a dialog. Which templates are paid comes from the CMS.",new,
+TC-008,Text panel and adding,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open, Text panel › 「Promotion」 or 「Sale」 open
+3. The paid combo template of TC-007 found","Click the paid combo template","No upgrade dialog opens
+The combo template is added to the canvas with the whole template selected",P2,"R-017, R-015",Q-1,new,
+TC-009,Text panel and adding,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects","1. Text panel › 「Basic」: click a template
+2. Click an empty part of the canvas
+3. Hover the Basic text
+4. Click the Basic text","Steps 3–4: the Basic text object behaves as before this feature: it is one text object with no group selection box and no separate element step
+Step 4: the toolbar is today's Text toolbar, not Opacity, Order only",P2,R-002,Repeat once with a 「Daily」 and a 「Simple」 template if time allows.,new,
+TC-010,Hover and selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects
+3. A combo template from 「Promotion」 added and deselected (nothing selected)","1. Hover the template
+2. Hover its text
+3. Hover its Graphic shape","Step 1: a hover frame shows around the whole group and the cursor is the Move cursor
+Step 2: the frame stays around the whole group and no hover frame shows around the text alone
+Step 3: the frame stays around the whole group and no hover frame shows around the Graphic shape alone",P1,"R-019, R-020",User Flow Step 3.,new,
+TC-011,Hover and selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects
+3. A combo template from 「Promotion」 added and deselected (nothing selected)","Click the template's text once","The whole group is selected (group selection box, Floating menu), not the text alone
+The toolbar shows Opacity, Order",P1,R-021,User Flow Step 4.,new,
+TC-012,Hover and selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects
+3. A combo template from 「Promotion」 added and deselected (nothing selected)","Click the template's Graphic shape once (away from the text)","The whole group is selected (group selection box, Floating menu), not the Graphic shape alone
+The toolbar shows Opacity, Order",P2,R-021,,new,
+TC-013,Hover and selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected","1. Hover the group's edge inside its selection box
+2. Hover the text","Step 1: the cursor is the Move cursor
+Step 2: a hover frame shows around the text
+Step 2: the group selection box stays visible",P1,"R-022, R-023",User Flow Steps 5–6.,new,
+TC-014,Hover and selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected","Hover the Graphic shape (away from the text)","A hover frame shows around the Graphic shape
+The group selection box stays visible",P1,R-024,User Flow Steps 5–6.,new,
+TC-015,Hover and selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected
+3. Layer panel open","Click the text","The text is selected (its own selection box), not the Graphic shape
+The Layer panel still shows the Title Template layer selected",P1,"R-025, R-027",User Flow Steps 7–8.,new,
+TC-016,Hover and selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected
+3. Layer panel open","Click the Graphic shape (away from the text)","The Graphic shape is selected (its own selection box), not the text
+The Layer panel still shows the Title Template layer selected",P1,"R-026, R-027",User Flow Steps 7–8.,new,
+TC-017,Hover and selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text selected through the two-level selection (whole template first, its text next)","1. Hover the Graphic shape
+2. Click the Graphic shape","Record what steps 1 and 2 do: the hover frame, and whether the click selects the Graphic shape, selects the whole group or does nothing
+Any outcome is recorded as Fail (question) for PM, not a pass",P3,"R-025, R-026",Q-2: the spec defines no element-selected state for hover and click.,new,
+TC-018,Hover and selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected","1. Hover the text and take a screenshot
+2. Click the text and take a screenshot
+3. Press Bold in the toolbar","Step 1 and step 2: the text's hover frame and its selection box look clearly different
+Step 3: Bold shows as on and the text turns bold
+Step 3: pressing Bold again shows it off and the text returns to regular",P3,"R-063, R-054",,new,
+TC-019,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected","Look at the canvas around the template","The group selection box surrounds the text and the Graphic shape
+A Floating menu shows 「Duplicate」, 「Delete」 and 「More」
+The Rotate button shows
+Neither the Floating menu nor the Rotate button covers the toolbar",P1,"R-028",,new,
+TC-020,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected
+3. Layer panel open","Click 「Duplicate」 in the Floating menu","A copy of the whole template (its text and its Graphic shape) is added to the canvas
+The Layer panel gains one more Title Template layer",P1,R-029,,new,
+TC-021,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected
+3. Layer panel open","Click 「Delete」 in the Floating menu","The whole template (text and Graphic shape) is gone from the canvas
+Its Title Template layer is gone from the Layer panel",P1,R-030,,new,
+TC-022,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected","1. Click 「More」 in the Floating menu
+2. Record its items
+3. Choose its first item","Step 2: the items are recorded for Q-3
+Step 3: the item acts on the whole template (text and Graphic shape together), not on one element",P3,R-031,Q-3: the spec does not list More's items for a combo template.,new,
+TC-023,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects
+3. A combo template from 「Promotion」 added and the whole template selected","1. Drag the template to the right
+2. Drag it back to the left","Steps 1–2: the text and the Graphic shape move together and keep their places relative to each other",P1,R-032,,new,
+TC-024,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected","1. Drag a corner handle of the group selection box outward
+2. Drag it inward past the original size","Steps 1–2: the text and the Graphic shape scale together and keep their layout relative to each other",P1,R-032,,new,
+TC-025,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text selected through the two-level selection (whole template first, its text next)","Look at the canvas around the template","Only the text's selection box and its Rotate button show
+No group selection box shows
+No Floating menu shows",P1,R-033,,new,
+TC-026,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's Graphic shape selected through the two-level selection (whole template first, its Graphic shape next)","Look at the canvas around the template","Only the Graphic shape's selection box and its Rotate button show
+No group selection box shows
+No Floating menu shows",P1,R-033,,new,
+TC-027,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text selected through the two-level selection (whole template first, its text next)","1. Drag the text a little to the right
+2. Drag a corner handle of the text outward","Step 1: only the text moves and the Graphic shape stays where it was
+Step 2: only the text changes size and the Graphic shape keeps its size",P1,R-034,,new,
+TC-028,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's Graphic shape selected through the two-level selection (whole template first, its Graphic shape next)","1. Drag the Graphic shape a little downward
+2. Drag a corner handle of the Graphic shape inward","Step 1: only the Graphic shape moves and the text stays where it was
+Step 2: only the Graphic shape changes size and the text keeps its size",P2,R-034,,new,
+TC-030,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects
+3. A combo template from 「Promotion」 added
+4. The template's text selected through the two-level selection (whole template first, its text next)","1. Drag the text far away until it is fully outside the template's original area
+2. Click an empty part of the canvas
+3. Click the Graphic shape (the whole template is selected)","Step 1: the text can be dropped there, it is not stopped at the template's edge
+Step 3: the group selection box encloses both the moved text and the Graphic shape",P1,R-035,KC#a53be8cc2313 (PM 2026-12-28): no limit.,new,
+TC-031,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. TC-030 step 1 done (the text moved fully outside the template's original area)","Undo once","The text returns to where it was before the move",P3,R-036,The PM gave Undo as the reason for not limiting moves (KC#a53be8cc2313).,new,
+TC-032,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added, Layer panel open
+3. The template's text selected through the two-level selection (whole template first, its text next)","Press the Delete key","Nothing happens: the text, the Graphic shape and the Title Template layer all stay",P2,R-037,PM 2026-12-08.,new,
+TC-033,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added, Layer panel open
+3. The template's Graphic shape selected through the two-level selection (whole template first, its Graphic shape next)","Press the Delete key","Nothing happens: the Graphic shape, the text and the Title Template layer all stay",P2,R-037,PM 2026-12-08.,new,
+TC-034,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text selected through the two-level selection (whole template first, its text next)","Right-click the text","Nothing happens: no menu opens and the selection does not change",P2,R-038,PM 2026-12-08. The browser's own context menu counts as a reaction: record it if it opens.,new,
+TC-035,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's Graphic shape selected through the two-level selection (whole template first, its Graphic shape next)","Right-click the Graphic shape","Nothing happens: no menu opens and the selection does not change",P2,R-038,PM 2026-12-08.,new,
+TC-036,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en) on Windows, signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added, Layer panel open, layer count noted
+3. The template's text selected through the two-level selection (whole template first, its text next)","1. Press Ctrl + C
+2. Click an empty part of the canvas
+3. Press Ctrl + V","Step 3: no object is pasted and the layer count is unchanged",P2,R-039,PM 2026-12-08.,new,
+TC-037,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en) on Windows, signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added, Layer panel open, layer count noted
+3. The template's Graphic shape selected through the two-level selection (whole template first, its Graphic shape next)","1. Press Ctrl + C
+2. Click an empty part of the canvas
+3. Press Ctrl + V","Step 3: no object is pasted and the layer count is unchanged",P2,R-039,PM 2026-12-08.,new,
+TC-038,Canvas controls,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en) on a Mac, signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added, Layer panel open, layer count noted
+3. The template's text selected through the two-level selection (whole template first, its text next)","1. Press Cmd + C
+2. Click an empty part of the canvas
+3. Press Cmd + V","Step 3: no object is pasted and the layer count is unchanged",P3,R-039,Needs a Mac with Chrome; Blocked (test-data) when none is available.,new,
+TC-039,Editing text,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects
+3. A combo template from 「Promotion」 added and deselected (nothing selected)","Double-click one word of the template's text","The text opens for editing (text cursor in it)
+The double-clicked word is selected, and only that word
+The toolbar switches to the in-template text toolbar (Font … Opacity, R-054)",P1,"R-040, R-041",User Flow Steps 9–10 (the spec's example word is 「DEAL」; the word depends on the CMS template).,new,
+TC-040,Editing text,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected","Double-click one word of the template's text","The text opens for editing (text cursor in it)
+The double-clicked word is selected, and only that word
+The toolbar switches to the in-template text toolbar",P1,"R-040, R-041",User Flow Steps 9–10.,new,
+TC-041,Editing text,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. TC-040 done (one word of the text selected in editing)","Type 「TEST」","「TEST」 replaces the selected word
+The rest of the text is unchanged",P1,R-042,,new,
+TC-042,Editing text,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 and one other object on the canvas
+3. The Graphic shape's size noted
+4. The template's text opened for editing","1. Type about 60 more characters at the end of the text
+2. Click an empty part of the canvas","Step 1: the Graphic shape keeps its size
+Step 1: the whole text stays readable inside its object
+Step 2: the other object on the canvas has not moved",P2,"R-043, R-067",PM 2026-12-08: the Graphic shape does not grow with the text.,new,
+TC-080,Editing text,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected","Double-click the Graphic shape (away from the text)","Record what happens: the selection, the toolbar and any editing state
+Any outcome is recorded as Fail (question) for PM, not a pass",P3,"R-040, R-026",Q-7: the spec defines double-click on the text only.,new,
+TC-043,Rotation,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected","Hover the Rotate button","The tooltip 「Rotate」 shows
+The tooltip does not cover the toolbar",P2,"R-045",,new,
+TC-044,Rotation,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected
+3. Screen recording started","1. Drag the Rotate button slowly clockwise about a quarter turn and hold
+2. Release","Step 1: the whole template (text and Graphic shape) rotates together
+Step 1: the Rotate button is hidden while dragging and only the rotate cursor shows
+Step 1: an angle shows at the cursor's bottom right and changes with the drag at every moment of the recording, with no visible lag
+Step 2: the template stays at the angle shown on release",P1,"R-044, R-046, R-032",Evidence: screen recording of the whole drag. Q-5 (no allowed delay stated). User Flow Step 13.,new,
+TC-045,Rotation,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected
+3. Screen recording started","1. Drag the Rotate button clockwise to a half turn and a little past it
+2. Without releasing, drag back counterclockwise through 0 to a half turn the other way and a little past it","Steps 1–2: at a half turn the angle reads 180° or -180°
+Steps 1–2: the angle never shows a value above 180° or below -180°
+Step 2: the angle passes through 0° on the way back",P2,R-046,Evidence: screen recording. The range is -180° to 180° (spec); both ends are read.,new,
+TC-046,Rotation,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text selected through the two-level selection (whole template first, its text next)
+4. Screen recording started","1. Drag the text's Rotate button about a quarter turn and hold
+2. Release","Step 1: only the text rotates and the Graphic shape does not move
+Step 1: the Rotate button is hidden while dragging and only the rotate cursor shows
+Step 1: an angle within -180° to 180° shows at the cursor's bottom right and follows the drag with no visible lag",P1,"R-047, R-046, R-034",Evidence: screen recording. Q-5. User Flow Step 14.,new,
+TC-047,Rotation,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's Graphic shape selected through the two-level selection (whole template first, its Graphic shape next)
+4. Screen recording started","1. Drag the Graphic shape's Rotate button about a quarter turn and hold
+2. Release","Step 1: only the Graphic shape rotates and the text does not move
+Step 1: the Rotate button is hidden while dragging and only the rotate cursor shows
+Step 1: an angle within -180° to 180° shows at the cursor's bottom right and follows the drag with no visible lag",P1,"R-048, R-046, R-034",Evidence: screen recording. Q-5. User Flow Step 15.,new,
+TC-079,Rotation,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text selected through the two-level selection (whole template first, its text next)","1. Hover the text's Rotate button
+2. Select the Graphic shape instead and hover its Rotate button","Record whether the tooltip 「Rotate」 shows in steps 1 and 2
+Any outcome is recorded as Fail (question) for PM, not a pass",P3,"R-045, R-033",Q-6: the tooltip is stated for the whole group's Rotate button only.,new,
+TC-048,Deselecting,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects, Layer panel open
+3. A combo template from 「Promotion」 added and the whole template selected","Click an empty part of the canvas","No selection box, Floating menu or Rotate button shows on the canvas
+The toolbar shows its no-object state
+No layer is selected in the Layer panel",P1,R-049,User Flow Steps 11–12.,new,
+TC-049,Deselecting,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects, Layer panel open
+3. A combo template from 「Promotion」 added
+4. The template's text selected through the two-level selection (whole template first, its text next)","Click an empty part of the canvas","No selection box or Rotate button shows on the canvas
+The toolbar shows its no-object state
+No layer is selected in the Layer panel",P2,R-049,,new,
+TC-050,Deselecting,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects, Layer panel open
+3. A combo template from 「Promotion」 added
+4. The template's Graphic shape selected through the two-level selection (whole template first, its Graphic shape next)","Click an empty part of the canvas","No selection box or Rotate button shows on the canvas
+The toolbar shows its no-object state
+No layer is selected in the Layer panel",P2,R-049,,new,
+TC-081,Deselecting,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a canvas that has empty space around its objects, Layer panel open
+3. A combo template from 「Promotion」 added and its text opened for editing by a double-click","Click an empty part of the canvas","Record what happens: whether editing ends, what stays selected, the toolbar and the Layer panel
+Any outcome is recorded as Fail (question) for PM, not a pass",P3,"R-049, R-040",Q-8: the spec does not cover deselecting during text editing.,new,
+TC-051,Toolbar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text selected through the two-level selection (whole template first, its text next)","Read the toolbar from left to right","The toolbar shows Font, Size, Color, Bold, Italics, Underline, Strikethrough, Effect, Direction, Alignment, Spacing, Opacity, in this order
+It shows no Bullet Points
+It shows no Order",P1,R-054,Q-9: Opacity on text depends on 「Photo Editor: Add opacity setting for text」.,new,
+TC-052,Toolbar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's Graphic shape selected through the two-level selection (whole template first, its Graphic shape next)","Read the toolbar from left to right","The toolbar shows Border, Opacity, Flip, in this order
+It shows no Graphic Color
+It shows no Order",P1,R-055,,new,
+TC-053,Toolbar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text selected through the two-level selection (whole template first, its text next)","1. Choose another font in Font
+2. Change Size
+3. Choose another colour in Color
+4. Press Italics
+5. Press Underline
+6. Press Strikethrough","Steps 1–6: each change applies to the selected text as in today's Text toolbar
+Steps 1–6: the Graphic shape does not change",P2,R-054,,new,
+TC-054,Toolbar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text selected through the two-level selection (whole template first, its text next)","1. Choose an effect in Effect
+2. Switch Direction
+3. Choose another Alignment
+4. Change Spacing","Steps 1–4: each change applies to the selected text as in today's Text toolbar
+Steps 1–4: the Graphic shape does not change",P2,R-054,,new,
+TC-055,Toolbar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's Graphic shape selected through the two-level selection (whole template first, its Graphic shape next)","1. Open Border
+2. Turn a border on and change its options","Step 2: the Graphic shape gets the border as today's Border gives any shape
+Step 2: the text does not get a border",P2,R-056,,new,
+TC-056,Toolbar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's Graphic shape selected through the two-level selection (whole template first, its Graphic shape next)","1. Open Flip
+2. Choose each of its options in turn","Step 2: the Graphic shape flips as each option says",P2,R-061,The spec lists Flip without its options; the options are recorded.,new,
+TC-057,Toolbar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a photo and a combo template from 「Promotion」 overlapping it, Layer panel open
+3. The whole template selected","1. Open Order
+2. Move the template one step back
+3. Move it one step forward","Step 2: the whole template (text and Graphic shape together) goes behind the photo and its one layer moves down in the Layer panel
+Step 3: the whole template comes back in front and its layer moves up",P1,"R-057, R-053",,new,
+TC-058,Toolbar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text selected through the two-level selection (whole template first, its text next)","1. Set the text's Opacity to 50
+2. Click the Graphic shape and set its Opacity to 20
+3. Click the text again and read its Opacity","Step 1: only the text becomes semi-transparent
+Step 2: only the Graphic shape becomes more transparent and the text keeps its look
+Step 3: the text's Opacity reads 50",P1,"R-058, R-062","Q-9. The values 50 and 20 are test data; Opacity works as today.",new,
+TC-059,Toolbar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. TC-058 done (text Opacity 50, Graphic shape Opacity 20)","1. Click an empty part of the canvas
+2. Click the template (whole group selected)
+3. Set the group's Opacity to 80
+4. Click the text and read its Opacity
+5. Click an empty part of the canvas
+6. Click the template
+7. Click its Graphic shape and read its Opacity","Step 3: the text and the Graphic shape look equally transparent
+Step 4: the text's Opacity reads 80
+Step 7: the Graphic shape's Opacity reads 80",P1,"R-059, R-053, R-062",,new,
+TC-060,Toolbar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. TC-058 done (text Opacity 50, Graphic shape Opacity 20)","1. Click an empty part of the canvas
+2. Click the template (whole group selected)
+3. Open Opacity and read its value","Record the value the group's Opacity shows (50, 20, 100, empty or another)
+Any outcome is recorded as Fail (question) for PM, not a pass",P3,"R-059, R-058",Q-4.,new,
+TC-061,Toolbar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added and the whole template selected","1. Open Opacity
+2. Open Order
+3. Open Opacity again","Step 2: the Opacity control closes when Order opens
+Step 3: the Order menu closes when Opacity opens
+Steps 1–3: each opens beside its toolbar button and does not cover it",P3,R-064,,new,
+TC-062,Toolbar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text selected through the two-level selection (whole template first, its text next)
+4. The text's Opacity set to 50","1. Narrow the Chrome window step by step until toolbar items start to fold
+2. Open More
+3. Change Opacity from inside More
+4. Widen the window back to 1440 px","Step 1: the items fold into More from the end of the toolbar (Opacity first, then Spacing, and so on)
+Step 2: the folded items are listed in More
+Step 3: Opacity works there as in the toolbar
+Step 4: the text is still selected and keeps the Opacity set in step 3",P2,"R-060, R-065",Today's folding rule decides the exact widths.,new,
+TC-063,Multi-selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text selected through the two-level selection (whole template first, its text next)","Hold Shift and click the Graphic shape of the same template","The selection does not change: the text stays the only selected element
+The toolbar stays the in-template text toolbar",P2,R-050,KC#71cbf6c2878d (merged into the spec): selection unchanged.,new,
+TC-064,Multi-selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's Graphic shape selected through the two-level selection (whole template first, its Graphic shape next)","Hold Shift and click the text of the same template","The selection does not change: the Graphic shape stays the only selected element
+The toolbar stays the Graphic shape toolbar (Border, Opacity, Flip)",P2,R-050,,new,
+TC-065,Multi-selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a photo object and a combo template from 「Promotion」 on the canvas, nothing selected","1. Click the photo object
+2. Hold Shift and click the combo template","Step 2: the photo and the whole template are selected together (the template joins as a whole group, not one element)
+Step 2: the toolbar shows only Opacity, Order",P1,"R-051, R-052",Multi-select spec (photo-editor-v2-support-multi-element-selection) governs multi-selection itself.,new,
+TC-066,Multi-selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a plain text object (from 「Basic」) and a combo template from 「Promotion」, nothing selected","1. Click the plain text object
+2. Hold Shift and click the combo template","Step 2: both are selected, the template as a whole group
+Step 2: the toolbar shows only Opacity, Order",P2,"R-052, R-051",,new,
+TC-067,Multi-selection,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with two combo templates (one from 「Promotion」, one from 「Sale」), nothing selected","1. Click the first combo template
+2. Hold Shift and click the second","Step 2: both templates are selected as whole groups
+Step 2: the toolbar shows only Opacity, Order",P2,R-052,,new,
+TC-068,Saved project,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Photo Editor V2 open with a combo template from 「Promotion」 added
+3. The template's text edited (one word replaced) and the Graphic shape's Opacity set to 50","1. Save the project the way Photo Editor V2 saves projects
+2. Reload the page
+3. Reopen the saved project
+4. Look at the Layer panel and select the template's Graphic shape","Step 3: the template shows with the edited text and the semi-transparent Graphic shape
+Step 4: the template is still one Title Template layer
+Step 4: the two-level selection still works and the Graphic shape's Opacity reads 50",P3,R-066,How V2 saves a project is not in the spec set (product rule KP-035).,new,
+TC-069,Video Editor and other tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Video Editor open with a video on the timeline","1. Open the Text panel
+2. Read its category list
+3. Open each category and scroll to its end","Step 2: there is no 「Promotion」 and no 「Sale」 category
+Step 3: no combo template (text with a Graphic shape) is in any category",P1,R-006,PM 2026-12-08: combo templates are Photo Editor only.,new,
+TC-070,Video Editor and other tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. TC-006 done in this browser visit (a combo template in Photo Editor's Recently Used), page not reloaded since","1. Open Video Editor in the same tab without reloading the browser
+2. Open its Text panel's Recently Used","Step 2: Recently Used lists no combo template
+Step 2: the template added in Photo Editor is not there",P1,R-007,RD note #a8a966dd7044: both editors share the loaded list and the Recently Used record in one visit.,new,
+TC-074,Video Editor and other tools,"The test site runs a build with this feature (confirmed by QA)
+1. A second site or build without this feature (the current live version) that reads the same template data, where the combo templates are already published
+2. Chrome at 1440 × 900 on that site (en), signed in to a test account with a Premium plan
+3. Photo Editor open there","1. Open the Text panel
+2. Read its category list
+3. Open Recently Used","Step 2: the categories are only Basic, Daily, Simple and Recently Used
+Step 3: Recently Used lists only templates of Basic, Daily and Simple",P2,R-008,Needs a live-version build reading the CMS data with the combo templates; Blocked (test-data) until QA has one.,new,
+TC-071,Video Editor and other tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Video Editor open with a video that has speech","1. Open the subtitles feature
+2. Look at every template or style it offers for subtitles","No 「Promotion」 or 「Sale」 template and no combo template is offered",P3,R-009,,new,
+TC-072,Video Editor and other tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. AI Video Storyteller open","1. Go to the step where captions or titles are styled
+2. Look at every template or style offered","No 「Promotion」 or 「Sale」 template and no combo template is offered",P3,R-009,,new,
+TC-073,Video Editor and other tools,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. AI Mini Drama open","1. Go to the step where captions or titles are styled
+2. Look at every template or style offered","No 「Promotion」 or 「Sale」 template and no combo template is offered",P3,R-009,,new,
+TC-075,Entry: AI Magic Designer,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. AI Magic Designer's editor open with a design, Layer panel open","1. Open the Text panel
+2. Open 「Promotion」
+3. Click a combo template","Step 1: the Text panel lists 「Promotion」 and 「Sale」
+Step 3: the template is added with the whole template selected
+Step 3: the toolbar shows Opacity, Order
+Step 3: one new Title Template layer is added and selected, not expanded",P2,"R-003, R-004, R-013, R-015, R-016",How AI Magic Designer's editor is reached is not in the spec set.,new,
+TC-076,Entry: AI Magic Designer,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. TC-075 done (a combo template added and selected in AI Magic Designer)","1. Click the template's Graphic shape
+2. Double-click one word of the text
+3. Click an empty part of the canvas","Step 1: only the Graphic shape is selected and the toolbar shows Border, Opacity, Flip
+Step 2: the text opens for editing with that word selected and the in-template text toolbar shows
+Step 3: nothing is selected and the toolbar shows its no-object state",P2,"R-003, R-026, R-055, R-040, R-049",,new,
+TC-077,Entry: Create from Scratch,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. Create from Scratch's editor open with a blank canvas, Layer panel open","1. Open the Text panel
+2. Open 「Sale」
+3. Click a combo template","Step 1: the Text panel lists 「Promotion」 and 「Sale」
+Step 3: the template is added with the whole template selected
+Step 3: the toolbar shows Opacity, Order
+Step 3: one new Title Template layer is added and selected, not expanded",P2,"R-003, R-004, R-013, R-015, R-016",How Create from Scratch is reached is not in the spec set.,new,
+TC-078,Entry: Create from Scratch,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to a test account with a Premium plan
+2. TC-077 done (a combo template added and selected in Create from Scratch)","1. Click the template's text
+2. Drag the text's Rotate button a little
+3. Click an empty part of the canvas","Step 1: only the text is selected and the toolbar is the in-template text toolbar
+Step 2: only the text rotates and the angle shows at the cursor's bottom right
+Step 3: nothing is selected and the toolbar shows its no-object state",P2,"R-003, R-025, R-047, R-046, R-049",,new,

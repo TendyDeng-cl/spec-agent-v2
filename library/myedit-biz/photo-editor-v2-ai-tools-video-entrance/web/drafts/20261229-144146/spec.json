@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/photo-editor-v2-ai-tools-video-entrance",
+  "platform": "web",
+  "title": "Photo Editor V2: Add Video Tools Entrance in AI Tools",
+  "draft": "20261229-144146",
+  "created_at": "2026-12-29T06:41:46.040Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "kc-photo-editor-v2-ai-tools-video-entrance-20261229-f4dae64.md",
+      "sha256": "a61574047bfdbc66b548258213b8f452d436f7b8f96a60a357b2cda295b1c025",
+      "bytes": 6087
+    }
+  ],
+  "spec_set_sha256": "ae26aa4e7d7381368e8b31d02e25820ac8b6df9640140947ed03dd2ee24d6bba"
+}

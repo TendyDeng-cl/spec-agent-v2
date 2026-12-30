@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/video-editor-add-upload-ui-on-left-panel",
+  "platform": "web",
+  "title": "Video Editor: Add 'Upload' UI on Editing Page Left Panel",
+  "draft": "20261230-072951",
+  "created_at": "2026-12-29T23:29:51.258Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-video-editor-add-upload-ui-on-left-panel-20261230-db4a3f6.md",
+      "sha256": "1ce84748d24879df950b94b4ce63338debde03a7bb6fd2191da23b5bbddb5070",
+      "bytes": 7719
+    }
+  ],
+  "spec_set_sha256": "7e669fac67f0ca37b4997eb974a198c807d5abb7b947d530a1160fc57afa6758"
+}

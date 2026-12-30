@@ -1,0 +1,365 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Enter multi-select,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects (Launcher side menu) open on the Image projects tab with at least 3 disposable test projects
+4. Not in multi-select (no card ticked)",Move the mouse over one project card,"A checkbox appears at the top-left corner of the hovered card
+The other cards show no checkbox
+No bottom action bar is shown",P2,R-001,Same checkbox as on Creations (spec). Look and size come from Figma S13 (not read).,new,
+TC-002,Enter multi-select,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects (Launcher side menu) open on the Image projects tab with at least 3 disposable test projects
+4. Not in multi-select","1. Move the mouse over one project card
+2. Tick its checkbox","The page enters multi-select: every card shows its checkbox, also without hover
+The ticked card's checkbox is ticked
+A bottom action bar shows 「1 Selected」, 「Select All」, 「Delete」 and ×
+The bar has no Download",P1,"R-002, R-003, R-004, R-008",,new,
+TC-003,Enter multi-select,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with 1 project ticked","1. Tick a second project
+2. Tick a third project
+3. Untick the second project","Step 1: the bar reads 「2 Selected」
+Step 2: the bar reads 「3 Selected」
+Step 3: the bar reads 「2 Selected」 and the unticked card shows an empty checkbox",P2,R-008,,new,
+TC-004,Enter multi-select,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with 2 projects ticked","1. Untick both projects
+2. Click 「Delete」 on the bar","Step 1: the page stays in multi-select: every card still shows its checkbox
+Step 1: the bar stays and reads 「0 Selected」
+Step 1: 「Delete」 looks disabled
+Step 2: nothing happens: no dialog opens and no project is deleted",P2,"R-005, R-006, R-042",,new,
+TC-005,Enter multi-select,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with 「0 Selected」 (every tick removed)",Tick one project,"The bar reads 「1 Selected」
+「Delete」 looks enabled and can be pressed",P2,R-005,Do not confirm a deletion here: close any dialog with 「Cancel」.,new,
+TC-006,Enter multi-select,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with 2 projects ticked",Click × on the bottom bar,"The page leaves multi-select: the bottom bar disappears
+Cards no longer show checkboxes without hover
+Hovering a card shows its checkbox unticked
+No project is deleted",P1,R-007,,new,
+TC-007,Enter multi-select,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with 「0 Selected」",Click × on the bottom bar,"The page leaves multi-select: the bottom bar disappears
+Cards no longer show checkboxes without hover",P3,R-007,,new,
+TC-008,Select all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects, none generating
+4. The Video projects tab also holds projects
+5. Multi-select with 1 project ticked",Click 「Select All」 on the bar,"Every project card of the Image projects tab is ticked
+The bar reads 「{n} Selected」 with n = the number of projects on the Image projects tab
+The count does not include the Video projects tab's projects",P1,R-009,Count the tab's cards before the step.,new,
+TC-009,Select all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) on Windows with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects, none generating
+4. Multi-select with 1 project ticked
+5. Focus on the page, not in a text field",Press Ctrl+A,"Every project card of the tab is ticked
+The bar reads 「{n} Selected」 with n = the number of projects on the tab",P1,R-010,,new,
+TC-010,Select all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome on a Mac with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects, none generating
+4. Multi-select with 1 project ticked
+5. Focus on the page, not in a text field",Press ⌘+A,"Every project card of the tab is ticked
+The bar reads 「{n} Selected」 with n = the number of projects on the tab",P2,R-010,Needs a Mac with Chrome.,new,
+TC-011,Select all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) on Windows with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with every project ticked by Ctrl+A
+5. Focus on the page, not in a text field",Press Ctrl+A again,"Every project is unticked
+The page stays in multi-select and the bar reads 「0 Selected」",P2,"R-011, R-006",,new,
+TC-012,Select all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) on Windows with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Not in multi-select (no card ticked)
+5. Focus on the page, not in a text field",Press Ctrl+A,"Record what happens: whether the page enters multi-select with every project ticked and the bar shown, or nothing happens, or the browser selects the page text
+Any outcome is recorded as Fail (question) for PM (Q-1), not a pass",P2,R-010,Q-1: the spec does not say whether Ctrl / ⌘+A works before multi-select is entered.,new,
+TC-013,Select all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. The Video projects tab holds at least 1 project
+5. Multi-select with 2 projects ticked on the Image projects tab","1. Click the Video projects tab
+2. Click the Image projects tab","Step 1: no project is ticked on the Video projects tab
+Step 1: the page stays in multi-select and the bar reads 「0 Selected」
+Step 2: the two Image projects are no longer ticked",P2,R-012,Multi-select staying after the tab switch follows 「only × leaves multi-select」 (User Flow 3a).,new,
+TC-014,Select all,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. A tab of Projects whose list takes visibly long to load (many disposable test projects, or Chrome DevTools network throttling)
+4. Multi-select entered on that tab before its list has finished loading","Click 「Select All」 while the list is still loading","While the rest loads the bar shows 「Selecting... {count} items」 with a count that rises
+When loading ends the bar shows 「{n} Selected」 with n = the tab's whole project count, including projects that were not loaded when Select All was pressed
+The wait shows an animation or a rising count and lasts no more than 10 s",P2,R-013,"Q-3: the RD notes say Select All is disabled while the list loads, and the search-bar spec says each tab loads at once. Record Blocked if the not-loaded state cannot be reached. Count the tab's projects after loading ends.",new,
+TC-015,Select all,"1. The test site runs a build with this feature and the Projects search bar (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) on Windows with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with 1 project ticked
+5. The page search field open with text typed in it, the cursor in the field",Press Ctrl+A,"The text in the search field is selected
+No other project is ticked and the bar still reads 「1 Selected」",P2,R-014,Search bar: spec Launcher Projects: Add Search Bar (ME-1851).,new,
+TC-016,Select all,"1. The test site runs a build with this feature and the header Global Search (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) on Windows with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with 1 project ticked
+5. Text typed in the header's Global Search, the cursor in it",Press Ctrl+A,"Only the text in the Global Search bar is selected
+No other project is ticked and the bar still reads 「1 Selected」",P2,R-015,,new,
+TC-017,Select all,"1. The test site runs a build with this feature and the header Global Search (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) on Windows with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Not in multi-select
+5. Text typed in the header's Global Search, the cursor in it",Press Ctrl+A,"Only the text in the Global Search bar is selected
+No project is ticked and no bottom bar appears",P3,R-015,,new,
+TC-018,With the page search,"1. The test site runs a build with this feature and the Projects search bar (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 4 disposable test projects, 2 of them named with a shared word (e.g. 「batchA 1」, 「batchA 2」) and 2 without it
+4. The search field holds that word, so only the 2 matching projects show
+5. Multi-select with 1 shown project ticked",Click 「Select All」,"Both shown projects are ticked
+The bar reads 「2 Selected」
+After clearing the search with its ×, the 2 filtered-out projects are not ticked",P2,R-016,Project names are test data the tester sets.,new,
+TC-019,With the page search,"1. The test site runs a build with this feature and the Projects search bar (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) on Windows with a test account
+3. Projects open on the Image projects tab with at least 4 disposable test projects, 2 named with a shared word and 2 without it
+4. The search field holds that word, so only the 2 matching projects show
+5. Multi-select with 1 shown project ticked
+6. Focus moved out of the search field by clicking an empty part of the page",Press Ctrl+A,"Both shown projects are ticked
+The bar reads 「2 Selected」
+After clearing the search with its ×, the 2 filtered-out projects are not ticked",P2,R-016,"The search field keeps its text and stays open when clicking outside it (search-bar spec, 3a).",new,
+TC-020,With the page search,"1. The test site runs a build with this feature and the Projects search bar (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. The search field holds one letter that matches at least 2 projects
+5. Multi-select with 2 shown projects ticked",Type one more character in the search field that keeps at least one ticked project shown,"Every tick is cleared, also on the projects still shown
+The page stays in multi-select and the bar reads 「0 Selected」",P2,R-017,,new,
+TC-021,With the page search,"1. The test site runs a build with this feature and the Projects search bar (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 4 disposable test projects, 2 named with a shared word and 2 without it
+4. The search field holds that word, so only the 2 matching projects show","1. Tick one shown project
+2. Click 「Select All」
+3. Click 「Delete」
+4. Click 「Delete」 in the dialog
+5. Clear the search with its ×","Step 4: the 2 matching projects are removed
+Step 5: the 2 filtered-out projects are still in the list",P1,"R-016, R-023",,new,
+TC-022,Delete confirmation,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with 2 projects ticked",Click 「Delete」 on the bar,"One confirmation dialog opens
+Its title is 「Permanently Delete」
+Its body is 「After clicking 'Delete', you will permanently delete these projects and they can't be retrieved anymore.」
+Its buttons are 「Cancel」 and 「Delete」
+The dialog shows no number of selected projects",P1,"R-018, R-019, R-020, R-021",My Library's multi-delete asks twice; this dialog is the only one (checked in TC-025).,new,
+TC-023,Delete confirmation,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with 2 projects ticked
+5. The 「Permanently Delete」 dialog open",Click 「Cancel」,"The dialog closes
+No project is deleted
+The page stays in multi-select with the same 2 projects ticked and 「2 Selected」",P2,R-022,Q-4: keeping the ticks is the row's assumption.,new,
+TC-024,Delete confirmation,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with 2 projects ticked
+5. The 「Permanently Delete」 dialog open","1. Press Esc
+2. If the dialog is still open, click outside it","Record for each step whether the dialog closes, whether anything is deleted and whether the ticks stay
+Any outcome is recorded as Fail (question) for PM (Q-4), not a pass
+A project deleted without pressing 「Delete」 is a Fail (defect)",P3,R-022,Q-4: the spec names only Cancel and Delete.,new,
+TC-025,Deleting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. The Storage usage at the bottom left noted
+5. Multi-select with 2 projects ticked","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog","Step 2: no second dialog opens
+Step 2: 「Deleting...」 progress shows and ends by itself
+Step 2: the 2 ticked projects are removed from the list and the others stay
+Step 2: the Storage usage at the bottom left goes down
+Step 2: the page leaves multi-select and the bottom bar disappears",P1,"R-018, R-023, R-024, R-025, R-027, R-040",Variant: Image projects tab.,new,
+TC-026,Deleting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. TC-025 just done: the names of the 2 deleted projects and of the remaining ones noted",Reload the page and open the Image projects tab,"The 2 deleted projects are not in the list
+Every remaining project is still in the list",P1,R-041,,new,
+TC-027,Deleting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Video projects tab with at least 3 disposable test projects
+4. Multi-select with 2 projects ticked","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog","The 2 ticked projects are removed from the list and the others stay
+The page leaves multi-select and the bottom bar disappears
+After a reload the 2 projects are still gone",P1,"R-023, R-025",Variant: Video projects tab.,new,
+TC-028,Deleting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the AI Video Storyteller tab with at least 3 disposable finished projects
+4. Multi-select with 2 projects ticked","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog","The 2 ticked projects are removed from the list and the others stay
+The page leaves multi-select and the bottom bar disappears
+After a reload the 2 projects are still gone",P1,"R-023, R-025",Variant: AI Video Storyteller tab.,new,
+TC-029,Deleting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the AI Mini Drama tab with at least 3 disposable projects, none generating and none open in another tab
+4. Multi-select with 2 projects ticked","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog","The 2 ticked projects are removed from the list and the others stay
+The page leaves multi-select and the bottom bar disappears
+After a reload the 2 projects are still gone",P1,"R-023, R-025",Variant: AI Mini Drama tab.,new,
+TC-030,Deleting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Podcast tab with at least 3 disposable podcast projects
+4. Multi-select with 2 projects ticked","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog","The 2 ticked projects are removed from the list and the others stay
+The page leaves multi-select and the bottom bar disappears
+After a reload the 2 projects are still gone",P1,"R-023, R-025",Variant: Podcast tab.,new,
+TC-031,Deleting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Video projects tab holding only disposable test projects (3 to 10), none generating
+4. Multi-select with 1 project ticked","1. Click 「Select All」
+2. Click 「Delete」 on the bar
+3. Click 「Delete」 in the dialog","Step 3: every project of the Video projects tab is removed
+Step 3: projects on the other tabs are untouched
+Step 3: the page leaves multi-select",P2,"R-009, R-023",Use a test account whose Video projects tab holds only disposable projects.,new,
+TC-032,Deleting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with exactly 50 disposable test projects
+4. Chrome DevTools › Network open and recording
+5. Multi-select with all 50 projects ticked by 「Select All」","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog","One delete request is sent, carrying the 50 projects
+All 50 projects are removed from the list",P2,R-026,Fixture: 50 disposable projects on one tab. Boundary of the 50-per-request rule.,new,
+TC-033,Deleting,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with exactly 51 disposable test projects
+4. Chrome DevTools › Network open and recording
+5. Multi-select with all 51 projects ticked by 「Select All」","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog","Two delete requests are sent: one with 50 projects and one with 1
+All 51 projects are removed from the list
+「Deleting...」 shows an animation or progress for the whole wait, and the wait lasts no more than 10 s
+The page leaves multi-select",P2,"R-026, R-046, R-023",Fixture: 51 disposable projects on one tab. Evidence: screen recording of the whole wait.,new,
+TC-034,Projects that cannot be selected,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the AI Mini Drama tab with one project still generating and at least 2 finished projects
+4. Multi-select with 1 finished project ticked","1. Click the generating project's checkbox area
+2. Click 「Select All」","Step 1: the generating project cannot be ticked and the count does not change
+Step 2: every finished project is ticked
+Step 2: the generating project is not ticked and 「{n} Selected」 counts only the finished projects",P2,R-028,Variant: AI Mini Drama project generating. Whether its checkbox is hidden or shown disabled is not stated (Figma not read).,new,
+TC-035,Projects that cannot be selected,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the AI Video Storyteller tab with one task card still generating and at least 2 finished projects
+4. Multi-select with 1 finished project ticked","1. Click the generating task card's checkbox area
+2. Click 「Select All」","Step 1: the generating task card cannot be ticked and the count does not change
+Step 2: every finished project is ticked
+Step 2: the generating task card is not ticked and 「{n} Selected」 counts only the finished projects",P2,R-028,Variant: AI Video Storyteller task card generating.,new,
+TC-036,Projects that cannot be selected,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the AI Video Storyteller tab with one failed task card and at least 1 finished project
+4. Multi-select with 1 finished project ticked","1. Tick the failed task card
+2. Click 「Delete」 on the bar
+3. Click 「Delete」 in the dialog","Step 1: the failed task card is ticked and the bar reads 「2 Selected」
+Step 3: the failed task card and the finished project are removed from the list",P3,R-028,Q-5: a failed task card being selectable is the row's assumption. Fixture: a failed AI Video Storyteller task (may need RD).,new,
+TC-037,Projects that cannot be selected,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. One AI Mini Drama project open in its editor in a second Chrome tab
+4. In the first tab, Projects open on the AI Mini Drama tab with that project and at least 2 other finished projects
+5. Multi-select with 1 other project ticked","1. Look at the open project's card
+2. Click 「Select All」","Step 1: the open project's card shows no checkbox and cannot be ticked
+Step 2: every other finished project is ticked
+Step 2: the open project is not ticked and 「{n} Selected」 does not count it",P2,R-029,,new,
+TC-038,Projects that cannot be selected,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. One Image project open in its editor in a second Chrome tab
+4. In the first tab, Projects open on the Image projects tab with that project and at least 2 other disposable projects
+5. Multi-select entered","1. Look at the open project's card
+2. Tick it if a checkbox shows
+3. Click 「Delete」 on the bar
+4. Click 「Delete」 in the dialog","Record whether the open project shows a checkbox, whether it can be ticked and what the deletion does (deleted, or kept with an error dialog)
+Any outcome is recorded as Fail (question) for PM (Q-10), not a pass",P3,R-029,Q-10: spec 「similar cases likewise」 against the RD notes (selectable and failing at delete).,new,
+TC-039,Projects that cannot be selected,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Podcast tab showing the not-yet-created demo project card and at least 2 real podcast projects
+4. Multi-select with 1 real project ticked","1. Look at the demo project card
+2. Click 「Select All」
+3. Press Ctrl+A twice with focus on the page","Step 1: the demo project card shows no checkbox
+Step 2: every real project is ticked and the demo card is not
+Step 2: 「{n} Selected」 equals the number of real projects, without the demo card
+Step 3: the second press unticks all, and at no point is the demo card ticked or counted",P2,R-031,Fixture: an account whose Podcast tab still shows the demo project card.,new,
+TC-040,Projects that cannot be selected,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Podcast tab showing the not-yet-created demo project card
+4. Not in multi-select",Delete the demo project card with its own single delete,"The demo project card is removed and no longer appears
+After a reload it still does not appear",P3,R-032,One-way: run after TC-039 (needs the demo card). The single delete's controls are the existing ones.,new,
+TC-041,Single actions and Global Search,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 2 disposable test projects
+4. Not in multi-select","1. Open one card's More menu
+2. Delete that project with the menu's single delete and confirm","Step 1: the More menu opens with the same items as on the build before this feature
+Step 2: the single delete works as before: its own confirmation and the project removed",P2,R-033,Compare with the More menu and single delete recorded on the current demo build before the feature lands.,new,
+TC-042,Single actions and Global Search,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 2 disposable test projects
+4. Multi-select with 1 project ticked",Hover a card and look for its More menu,"Record whether the More menu shows and works during multi-select, and what it does to the ticks
+Any outcome is recorded as Fail (question) for PM (Q-6), not a pass",P3,R-033,Q-6 (Knowledge Center #aaf42c617c17 closed without an answer).,new,
+TC-043,Single actions and Global Search,"1. The test site runs a build with this feature and the header Global Search (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 2 disposable test projects
+4. Multi-select with 1 project ticked","1. Type a project's name in the header's Global Search
+2. Open one of its results","Step 1: Global Search accepts the typing and shows its results
+Step 1: the tick and 「1 Selected」 stay
+Step 2: the chosen result opens as it does outside multi-select",P2,R-034,Q-7: ticks staying while typing in Global Search is the row's assumption.,new,
+TC-044,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with 2 projects ticked
+5. Chrome DevTools › Network request blocking set to block the projects' delete request","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog
+3. Close the error dialog","Step 2: a general error dialog shows
+Step 2: the 2 projects stay in the list
+Step 2: 「Deleting...」 does not stay on screen
+Step 3: record whether the page stays in multi-select and which projects stay ticked (Q-8)
+Step 3: that part is recorded as Fail (question) for PM, not a pass",P2,"R-035, R-040",Find the delete request's URL in Network on TC-025 first. Remove the block after the row. Q-8.,new,
+TC-045,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the AI Mini Drama tab with at least 3 disposable finished projects, none open elsewhere
+4. Multi-select with 3 projects ticked","1. In a second Chrome tab, open one of the ticked projects in its editor
+2. Back in the first tab, click 「Delete」 on the bar
+3. Click 「Delete」 in the dialog
+4. Close the error dialog
+5. Reload Projects","Step 3: the 2 other ticked projects are removed from the list
+Step 3: the project open in the second tab stays in the list
+Step 3: a general error dialog shows
+Step 4: record whether the page stays in multi-select and whether the remaining project stays ticked (Q-8), recorded as Fail (question) for PM
+Step 5: the 2 projects are still gone and the open one is still listed",P2,R-036,"If the card hides its checkbox once the other tab opens it and drops out of the selection, record that too (RD notes): the spec's case is that it stays selected until Delete.",new,
+TC-046,Errors,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with exactly 51 disposable test projects
+4. A way to fail only the second delete request (request interception in the run tool, or DevTools offline set right after the first request)
+5. Multi-select with all 51 projects ticked","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog with the second request made to fail","A general error dialog shows
+Record whether the first 50 projects leave the list, whether any later request is sent and what stays ticked
+Any outcome of the record is recorded as Fail (question) for PM (Q-9), not a pass",P3,"R-026, R-035",Q-9 (Knowledge Center #ed0fd6eccba5 closed without an answer). Fixture: failing only the second batch.,new,
+TC-047,"Leave, layout and platform","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects
+4. Multi-select with 2 projects ticked","1. Open Home in the Launcher side menu
+2. Open Projects again
+3. Tick 2 projects again if the ticks are gone
+4. Reload the page","Record after step 2 and after step 4 whether the page is in multi-select and which projects are ticked
+No project is deleted by leaving or reloading
+The multi-select record is a Fail (question) for PM (Q-2), not a pass",P3,"R-006, R-007",Q-2.,new,
+TC-048,"Leave, layout and platform","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with at least 51 disposable test projects
+4. Multi-select with 51 projects ticked","1. Click 「Delete」 on the bar
+2. Click 「Delete」 in the dialog
+3. Reload the page while 「Deleting...」 shows
+4. Open Projects on the Image projects tab","Every one of the 51 projects is either gone or listed as a normal card
+No card is shown half-deleted, blank or stuck
+A later reload shows the same list",P3,R-045,Rule 2 (leave and return). Record how many were deleted.,new,
+TC-049,"Leave, layout and platform","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome (1440 × 900) with a test account
+3. Projects open on the Image projects tab with enough disposable test projects to scroll
+4. Multi-select with 1 project ticked","1. Scroll to the bottom of the list
+2. Tick a card of the last row","Step 1: the last row of cards scrolls fully into view above the bottom bar
+Step 2: the card is ticked and the count goes up by one",P3,R-043,,new,
+TC-050,"Leave, layout and platform","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome with the window at 1280 × 720 and a test account
+3. Projects open on the Image projects tab with at least 3 disposable test projects","1. Tick one project
+2. Click 「Select All」
+3. Click 「Delete」 on the bar
+4. Click 「Cancel」 in the dialog","「{n} Selected」, 「Select All」, 「Delete」 and × are all visible and none is cut off
+Steps 2–4 work as at 1440 × 900",P3,R-044,,new,
+TC-051,"Leave, layout and platform","1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in Chrome with the page held at 375 × 812 (CDP device-metrics override)",Open Projects from the menu,"The Projects page stays unsupported, as on the build before this feature (its existing notice)
+No project checkbox or bottom action bar can be reached",P3,R-037,Compare with the current demo build's mobile notice.,new,

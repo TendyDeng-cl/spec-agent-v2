@@ -1,0 +1,432 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab open, with at least 3 finished creations
+3. Not in select mode",Hover one card,"The hovered card shows a checkbox at its top left
+The other cards show no checkbox",P2,R-006,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-002,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab open, with at least 3 finished creations
+3. Not in select mode","1. Hover one card
+2. Check its checkbox","Select mode starts: every card shows its checkbox
+The checked card's checkbox is ticked
+A bottom bar shows 「1 Selected」, 「Select All」, 「Download」, 「Delete」 and 「×」
+「Download」 is the primary button and sits next to 「Delete」",P1,"R-001, R-007, R-008, R-009",PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-003,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab in select mode with 1 card checked","1. Check two more cards
+2. Uncheck one of the three","Step 1: the bar reads 「3 Selected」
+Step 2: the bar reads 「2 Selected」",P2,R-009,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-004,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab in select mode with 2 cards checked","1. Uncheck both cards
+2. Press 「Download」
+3. Press 「Delete」","Step 1: the page stays in select mode: the bottom bar stays and every card still shows its checkbox
+Steps 2–3: nothing downloads and no delete dialog opens
+Record the count the bar shows with nothing selected and whether 「Download」 and 「Delete」 look disabled (Q-2)",P2,R-011,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Q-2: the bar with nothing selected is not specified.",new,New table
+TC-005,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab in select mode with 2 cards checked",Press 「×」 in the bottom bar,"Select mode ends: the bottom bar closes
+No card is checked
+Cards show their checkbox again only on hover",P1,R-010,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-006,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab in select mode with 2 cards checked
+3. The Video tab holds at least 1 finished creation","1. Switch to the Video tab
+2. Switch back to the Image tab","Step 1: no card on the Video tab is checked
+Step 2: the 2 Image cards are no longer checked: the selection was cleared",P2,R-012,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-007,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab in select mode with 2 cards checked","1. Reload the page
+2. Check 2 cards again
+3. Open Uploads from the sidebar
+4. Open Creations from the sidebar again","Record after step 1 and after step 4 whether the page is in select mode and which cards are checked
+Any outcome is recorded as a Fail (question) for PM until Q-14 is answered",P3,R-012,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Q-14: selection after reload or leaving the page is not specified.",new,New table
+TC-008,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. A creation is generating (start an image generation in any image tool just before), so a generating card shows on Creations › Image
+3. Creations › Image tab in select mode with 1 finished card checked","1. Hover the generating card and try to check it
+2. Press 「Select All」","Step 1: the generating card cannot be checked
+Step 1: the bar still reads 「1 Selected」
+Step 2: every finished card is checked and the generating card is not
+Step 2: the count leaves the generating card out",P2,"R-013, R-017","PM-only: no Design frame read (Design pending; Figma B12 not read).
+Run while the generation is still running.",new,New table
+TC-009,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has at least 2 failed creations (failed generations) on Creations › Image
+2. Not in select mode","1. Hover a failed card
+2. Check its checkbox","Step 1: the failed card shows its checkbox
+Step 2: select mode starts and the bar reads 「1 Selected」",P2,R-014,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-010,Select mode,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. Creations › Image tab shows at least 1 creation with the premium icon (needs an upgrade) and 2 without
+3. Not in select mode","1. Hover a card with the premium icon
+2. Check its checkbox
+3. Check one card without the icon","Step 1: the premium card shows its checkbox
+Step 2: select mode starts and the bar reads 「1 Selected」
+Step 3: the bar reads 「2 Selected」",P1,R-015,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-011,Tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Video tab open, with at least 2 finished video creations
+3. Chrome's download folder open in a file window","1. Hover a video card and check it
+2. Check a second video card
+3. Press 「Download」","Steps 1–2: select mode starts and the bar reads 「2 Selected」
+Step 3: one ZIP downloads, named myedit_business_creations_YYMMDD_HHMM.zip with today's date and the current time (Q-4)
+Step 3: the ZIP holds the 2 videos",P1,"R-001, R-007, R-037",PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-012,Tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab open, with at least 2 uploaded images","1. Hover an image card and check it
+2. Check a second image card
+3. Press 「Download」","Steps 1–2: select mode starts and the bar reads 「2 Selected」
+Step 3: one ZIP downloads, named myedit_business_uploads_YYMMDD_HHMM.zip with today's date and the current time (Q-4)
+Step 3: the ZIP holds the 2 images",P1,"R-002, R-038",PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-013,Tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Video tab open, with at least 2 uploaded videos","1. Hover a video card and check it
+2. Check a second video card
+3. Press 「Download」","Steps 1–2: select mode starts and the bar reads 「2 Selected」
+Step 3: one ZIP downloads, named myedit_business_uploads_YYMMDD_HHMM.zip with today's date and the current time (Q-4)
+Step 3: the ZIP holds the 2 videos",P1,"R-002, R-038",PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-014,Tabs,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Audio tab open, with at least 2 uploaded audio files","1. Hover an audio card and check it
+2. Check a second audio card
+3. Press 「Download」","Steps 1–2: select mode starts and the bar reads 「2 Selected」
+Step 3: one ZIP downloads, named myedit_business_uploads_YYMMDD_HHMM.zip with today's date and the current time (Q-4)
+Step 3: the ZIP holds the 2 audio files",P1,"R-002, R-038",PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-015,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab holds more creations than the first screen loads (note the tab's total)
+3. The page was just opened and not scrolled
+4. Select mode on, with 1 card checked","1. Press 「Select All」
+2. While the bar still loads, try 「Download」
+3. Wait until loading ends
+4. Scroll to the end of the tab","Step 1: the bar shows 「Selecting… {n} items」 while the rest of the tab loads
+Step 1: no stretch longer than 5 s with nothing moving, or 10 s with only an animation
+Step 2: 「Download」 is not enabled yet
+Step 3: the bar reads 「{n} Selected」 with n = the tab's total, and 「Download」 is enabled
+Step 4: every card down to the last one is checked
+Step 2: record whether 「Delete」 can be pressed while the bar shows 「Selecting…」 (Q-13)",P1,"R-017, R-018, R-019, R-061","PM-only: no Design frame read (Design pending; Figma B12 not read).
+Q-13: Delete during 「Selecting…」 is not specified.",new,New table
+TC-016,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Windows computer
+2. Signed in with a Pro test account
+3. Uploads › Image tab open with at least 3 files (note the tab's total)
+4. Not in select mode, nothing focused in the search field",Press Ctrl+A,"Select mode starts and every card of the tab is checked
+The bar reads 「{n} Selected」 with n = the tab's total",P1,R-020,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-017,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Mac computer with Chrome
+2. Signed in with a Pro test account
+3. Creations › Image tab open with at least 3 creations (note the tab's total)
+4. Not in select mode, nothing focused in the search field",Press ⌘+A,"Select mode starts and every card of the tab is checked
+The bar reads 「{n} Selected」 with n = the tab's total",P2,R-020,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Needs a Mac.",new,New table
+TC-018,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Windows computer
+2. Signed in with a Pro test account
+3. Creations › Image tab with every card selected by Ctrl+A",Press Ctrl+A again,"Every card is unchecked: the selection is cleared
+The page stays in select mode (only × leaves it)",P2,"R-021, R-011",PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-019,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Windows computer
+2. Signed in with a Pro test account
+3. Creations › Image tab open, not in select mode","1. Click in the page's search field and type a few letters
+2. Press Ctrl+A","The text in the search field is selected
+No card is checked and select mode does not start",P2,R-022,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-020,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab with at least 5 files, of which only 2 have names containing a word W","1. Type W in the page's search field
+2. Check one result
+3. Press 「Select All」","Only the 2 filtered results are checked
+The bar reads 「2 Selected」",P2,R-023,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-021,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Windows computer
+2. Signed in with a Pro test account
+3. Creations › Image tab with at least 5 creations, of which only 2 have names containing a word W","1. Type W in the page's search field
+2. Click an empty spot of the page outside the search field
+3. Press Ctrl+A","Only the 2 filtered results are checked
+The bar reads 「2 Selected」",P2,R-023,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-022,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab with search text W entered and its 2 results selected by 「Select All」",Change the search text (add or remove one letter),The selection is cleared: no card is checked,P2,R-024,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-023,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab with creations from at least 2 tools (tool tags T1 and T2)","1. Turn on the tool tag filter T1
+2. Check one card
+3. Press 「Select All」","Only the cards of T1 are checked
+The bar's count equals the number of T1 creations",P2,R-025,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-024,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Windows computer
+2. Signed in with a Pro test account
+3. Creations › Image tab with creations from at least 2 tools (tool tags T1 and T2)","1. Turn on the tool tag filter T1
+2. Click an empty spot of the page
+3. Press Ctrl+A","Only the cards of T1 are checked
+The bar's count equals the number of T1 creations",P2,R-025,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-025,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab with tool tag filter T1 on and its cards selected by 「Select All」",Change the tool tag filter to T2,The selection is cleared: no card is checked,P2,R-026,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-026,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. Creations › Image tab shows at least 1 creation with the premium icon and at least 1 without (note the tab's total)
+3. Select mode on, with 1 card without the icon checked",Press 「Select All」,"Every card is checked, the premium cards included
+The bar reads 「{n} Selected」 with n = the tab's total",P2,R-016,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-027,Select All and Ctrl/⌘+A,"The test site runs a build with this feature (confirmed by QA)
+1. Windows computer
+2. Signed in with a Free test account
+3. Creations › Image tab shows at least 1 creation with the premium icon and at least 1 without (note the tab's total)
+4. Not in select mode",Press Ctrl+A,"Every card is checked, the premium cards included
+The bar reads 「{n} Selected」 with n = the tab's total",P2,R-016,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-028,Bulk Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab with 3 throwaway files checked in select mode",Press 「Delete」,"One dialog opens, titled 「Permanently Delete」
+Its body reads 「After clicking 'Delete', you will permanently delete these files and they can't be retrieved anymore.」
+Its buttons are 「Cancel」 and 「Delete」
+The dialog shows no number of selected files",P1,"R-027, R-028, R-029",PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-029,Bulk Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab with 3 throwaway files checked
+3. The 「Permanently Delete」 dialog is open",Press 「Cancel」,"The dialog closes
+All 3 files are still in the tab",P2,R-030,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-030,Bulk Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab with 3 throwaway files checked
+3. Today's My Library multi-select delete progress was seen on the same build (for comparison)
+4. The 「Permanently Delete」 dialog is open",Press 「Delete」,"No second confirmation dialog opens
+A deleting progress shows, the same as today's multi-select delete in My Library
+The 3 files are gone from the tab, also after a page reload
+Record whether the page is still in select mode after the delete (Q-3)
+Any outcome of that check is recorded as a Fail (question) for PM until Q-3 is answered",P1,"R-027, R-031, R-032","PM-only: no Design frame read (Design pending; Figma B12 not read).
+Q-3: select mode after a successful bulk delete is not specified.
+Deletes the files: run after the rows that need them.",new,New table
+TC-031,Bulk Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab with 2 throwaway files checked
+3. Today's My Library multi-select delete error handling was seen on the same build, with the same network cut (for comparison)
+4. The 「Permanently Delete」 dialog is open","1. Set Chrome DevTools › Network to Offline
+2. Press 「Delete」
+3. Set the network back to No throttling","Step 2: the failure is handled the same way as a failed multi-select delete in My Library (the same message and the same files kept)
+Step 3: files that were not deleted are still in the tab after a reload",P2,R-033,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Needs a network cut by hand (DevTools); the spec quotes no error text.",new,New table
+TC-032,Bulk Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. Creations › Image tab shows a throwaway creation with the premium icon and a throwaway creation without it","1. Check both creations
+2. Press 「Delete」
+3. Press 「Delete」 in the dialog",Both creations are gone from the tab,P2,"R-034, R-015","PM-only: no Design frame read (Design pending; Figma B12 not read).
+Deletes the files: run after the rows that need premium creations.",new,New table
+TC-033,Bulk Delete,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has at least 2 failed creations on Creations › Image","1. Check 2 failed cards
+2. Press 「Delete」
+3. Press 「Delete」 in the dialog",Both failed items are gone from the tab,P2,R-035,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Deletes the failed items: run after TC-009, TC-053, TC-061 and TC-062.",new,New table
+TC-034,Batch Download,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab with one creation C downloaded once by its own single download first (note the file's name and format)","1. Check only C
+2. Press 「Download」","One file downloads, not a ZIP
+Its name and format are the same as C's single download (myedit_business_ + name)",P1,R-036,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-035,Batch Download,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Video tab with one video V downloaded once by its own single download first (note the file's name and format)","1. Check only V
+2. Press 「Download」","One file downloads, not a ZIP
+Its name and format are the same as V's single download",P2,R-036,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-036,Batch Download,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab with 3 creations whose names differ (note each name)","1. Check the 3 creations
+2. Note the computer's time
+3. Press 「Download」
+4. Unzip the downloaded file","Step 3: one ZIP downloads, named myedit_business_creations_YYMMDD_HHMM.zip with today's date and the time of step 2 (Q-4)
+Step 4: it holds exactly 3 files, each named myedit_business_ + its creation's name, as their single downloads are named",P1,"R-037, R-042","PM-only: no Design frame read (Design pending; Figma B12 not read).
+Q-4: which clock and moment the time stamp uses is not specified.",new,New table
+TC-037,Batch Download,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab with 3 files of the same name (upload the same image 3 times)","1. Check the 3 files
+2. Press 「Download」
+3. Unzip the downloaded file","The ZIP holds 3 files: one with the plain name and two told apart by (1) and (2)
+No file is missing or overwritten
+Record the exact names (Q-6)",P2,R-043,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Q-6: where (1), (2) go in the name is not specified.",new,New table
+TC-038,Batch Download,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab with exactly 50 small images (well under 1 GB together)","1. Press Ctrl+A (or 「Select All」 in select mode)
+2. Press 「Download」
+3. Unzip the downloaded file","One ZIP downloads, named myedit_business_uploads_YYMMDD_HHMM.zip, with no _1 suffix
+It holds all 50 files",P2,"R-039, R-038",PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-039,Batch Download,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab with exactly 51 small images (well under 1 GB together)","1. Press 「Select All」 in select mode
+2. Press 「Download」
+3. Unzip the downloaded files","Two ZIPs download one after the other: myedit_business_uploads_YYMMDD_HHMM_1.zip and myedit_business_uploads_YYMMDD_HHMM_2.zip
+_1 holds 50 files and _2 holds 1
+Together they hold all 51 files, none twice",P1,"R-040, R-038",PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-040,Batch Download,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account with cloud room
+2. Uploads › Video tab with fewer than 50 videos totalling about 1.5 GB, no single video over 500 MB","1. Select those videos
+2. Press 「Download」
+3. Unzip the downloaded files","At least two ZIPs download one after the other, named with _1, _2
+No ZIP is larger than about 1 GB
+Together they hold every selected video, none twice
+Record each ZIP's size and file count (Q-5)",P2,"R-041, R-040","PM-only: no Design frame read (Design pending; Figma B12 not read).
+Q-5: the exact size limit is not specified; the selection stays well clear of it.",new,New table
+TC-041,Batch Download,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab with 51 small images all selected
+3. A screen recording runs",Press 「Download」 and watch the page until the last ZIP has downloaded,"The page shows that the download is being prepared
+No stretch longer than 5 s with nothing moving, or 10 s with only an animation, before each ZIP starts
+Record what the page shows while the ZIPs are prepared (Q-8)",P2,R-061,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Evidence: screen recording of the whole wait.
+Q-8: the progress shown during a batch download is not specified.",new,New table
+TC-042,Batch Download,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab with 2 throwaway files checked","1. Press 「Download」
+2. As soon as the download starts, look at the bar
+3. Press 「Delete」
+4. Press 「Delete」 in the dialog","Step 2: the 2 files are still checked and the bar still reads 「2 Selected」
+Step 3: the 「Permanently Delete」 dialog opens
+Step 4: the 2 files are gone from the tab",P2,"R-044, R-031","PM-only: no Design frame read (Design pending; Figma B12 not read).
+Deletes the files: run late in the run.",new,New table
+TC-043,Batch Download,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Chrome tab A on Creations › Image with 20 creations selected
+3. Chrome tab B on Uploads › Image with 20 files selected","1. In tab A press 「Download」
+2. Right away switch to tab B and press 「Download」
+3. Unzip both downloaded files","Two separate ZIPs download: myedit_business_creations_YYMMDD_HHMM.zip and myedit_business_uploads_YYMMDD_HHMM.zip
+The creations ZIP holds the 20 creations and the uploads ZIP the 20 uploads, with no file of one in the other",P2,R-060,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Q-8: what each job shows while it runs is not specified.",new,New table
+TC-044,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. Creations › Image tab shows at least 2 creations with the premium icon and 2 without
+3. 2 premium creations and 2 others checked",Press 「Download」,"A dialog opens, titled 「Your selection includes premium content」
+Its text reads 「2 of the selected creations need an upgrade to download without a watermark. Upgrade to download them all, or continue to download the rest without them.」
+Its buttons are 「Upgrade now」 (primary) and 「Continue download」 (secondary)
+Nothing downloads yet",P1,"R-045, R-046",PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-045,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. 2 premium creations and 2 others checked on Creations › Image
+3. The 「Your selection includes premium content」 dialog is open","1. Press 「Continue download」
+2. Unzip the downloaded file","Step 1: the dialog closes and one ZIP downloads, named myedit_business_creations_YYMMDD_HHMM.zip
+Step 2: it holds only the 2 creations without the premium icon",P1,R-048,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-046,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. 1 premium creation and 1 other checked on Creations › Image","1. Press 「Download」
+2. Press 「Continue download」","Step 1: the 「Your selection includes premium content」 dialog opens, its text starting 「1 of the selected creations need an upgrade」
+Step 2: one file downloads, not a ZIP: the creation without the premium icon, named as its single download (Q-12)",P2,"R-048, R-045, R-046","PM-only: no Design frame read (Design pending; Figma B12 not read).
+Q-12: a single file left after Continue download is assumed to be a single download.",new,New table
+TC-047,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. 2 premium creations and 2 others checked on Creations › Image
+3. The 「Your selection includes premium content」 dialog is open",Press 「Upgrade now」,"The subscription window opens, the same one today's upgrade buttons open
+Nothing downloads",P1,R-047,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Do not buy.",new,New table
+TC-048,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account that may be upgraded (a test purchase route agreed with the user)
+2. 2 premium creations and 2 others checked on Creations › Image
+3. Chrome's downloads list (chrome://downloads) open in another tab","1. Press 「Download」
+2. Press 「Upgrade now」
+3. Complete the upgrade in the subscription window
+4. Look at the Creations page and the downloads list
+5. Press 「Download」","Step 4: the same 4 creations are still selected and nothing new is in the downloads list
+Step 5: one ZIP downloads with all 4 creations, with no premium dialog",P1,R-049,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Parked: needs a purchase; one-way (the account stays upgraded), so it runs last.",new,New table
+TC-049,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. 2 creations with the premium icon (and nothing else) checked on Creations › Image
+3. Chrome's downloads list (chrome://downloads) open in another tab",Press 「Download」,"A dialog opens, titled 「Upgrade to download these creations」
+Its text reads 「The selected creations have a watermark on your current plan. Upgrade to download them without a watermark and unlock all premium features.」
+Its only button is 「Upgrade now」
+Nothing new is in the downloads list",P1,R-050,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-050,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. 2 premium creations checked on Creations › Image
+3. The 「Upgrade to download these creations」 dialog is open",Press 「Upgrade now」,"The subscription window opens, the same one today's upgrade buttons open
+Nothing downloads",P2,R-047,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Do not buy.",new,New table
+TC-051,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. 2 premium creations and 2 others checked on Creations › Image","1. Press 「Download」 and close the 「Your selection includes premium content」 dialog without pressing its buttons
+2. Uncheck the 2 others
+3. Press 「Download」 and close the 「Upgrade to download these creations」 dialog without pressing 「Upgrade now」","Steps 1 and 3: each dialog closes, nothing downloads and the checked cards stay checked
+Record how each dialog can be closed (X, Esc, a click outside) (Q-9)",P3,"R-045, R-050","PM-only: no Design frame read (Design pending; Figma B12 not read).
+Q-9: how the two dialogs close is not specified.",new,New table
+TC-052,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. Only 1 creation with the premium icon checked on Creations › Image",Press 「Download」,"The 「Upgrade to use this creation」 dialog opens (B04's existing dialog)
+Neither 「Your selection includes premium content」 nor 「Upgrade to download these creations」 opens
+Nothing downloads",P2,R-051,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-053,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account that has a failed creation and a creation with the premium icon on Creations › Image
+2. Only those 2 checked",Press 「Download」,"The 「Upgrade to download these creations」 dialog opens, with only 「Upgrade now」
+Nothing downloads",P2,R-052,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-054,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. Creations › Image tab shows an Image Enhancer (Classic) creation with the premium icon and 2 creations without
+3. Those 3 checked","1. Press 「Download」
+2. Press 「Continue download」
+3. Unzip the downloaded file","Step 1: the 「Your selection includes premium content」 dialog opens, its text starting 「1 of the selected creations need an upgrade」
+Step 3: the ZIP holds only the 2 other creations
+Step 3: the Image Enhancer (Classic) creation is not in it (no free download)",P2,"R-053, R-048",PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-055,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free test account
+2. Creations › Image tab with 3 creations without the premium icon, each downloaded once by its own single download (note which carry a watermark)","1. Check the 3 creations
+2. Press 「Download」
+3. Unzip the downloaded file and open each image","Each image in the ZIP has a watermark exactly when its single download has one
+The images match their single downloads",P2,R-058,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-056,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Creations › Image tab with 3 creations, each downloaded once by its own single download (note which carry a watermark)","1. Check the 3 creations
+2. Press 「Download」
+3. Unzip the downloaded file and open each image","Each image in the ZIP has a watermark exactly when its single download has one
+The images match their single downloads",P2,R-058,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-057,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has reached, or is one video short of, the video download limit named by PM or RD (Q-11)
+2. Creations › Video tab with at least 2 videos","1. Check 2 videos
+2. Press 「Download」","The limit applies to each video as it does to its single download: a video its single download would refuse is not downloaded, the same way
+Record what the page shows (Q-11)",P2,R-059,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Parked: Q-11, the limit and how to reach it are not specified.",new,New table
+TC-058,Locked and failed files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a storage-full test account that has files locked because storage is full on Uploads › Image
+2. Today's prompt for a single download of a locked file was seen on the same build
+3. 1 locked file and 2 unlocked files checked
+4. Chrome's downloads list (chrome://downloads) open in another tab",Press 「Download」,"Today's prompt for locked files appears, the same as for a single download of a locked file
+Nothing downloads: no new entry in the downloads list, also not the 2 unlocked files",P1,R-054,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-059,Locked and failed files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a storage-full Free test account that has a locked file and a creation with the premium icon on Creations › Image
+2. The locked file, the premium creation and 1 other creation checked",Press 「Download」,"Today's prompt for locked files appears and nothing downloads
+No premium dialog opens
+Any other outcome is recorded as a Fail (question) for PM (Q-10)",P2,R-054,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Q-10: which rule wins is not specified; the row assumes the lock.",new,New table
+TC-060,Locked and failed files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Uploads › Image tab with 3 files checked
+3. Chrome DevTools open with request blocking ready for the address of one of the 3 files","1. Block that file's request in DevTools › Network request blocking
+2. Press 「Download」
+3. Unzip the downloaded file
+4. Turn request blocking off","Step 2: a toast says that 1 file could not be downloaded (Q-7)
+Step 3: the ZIP holds the other 2 files",P2,R-055,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Needs request blocking by hand; works only if the ZIP is built in the browser (spec Q3, Q-8).
+Q-7: the toast's wording is not specified.",new,New table
+TC-061,Locked and failed files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has a failed creation and 2 finished creations on Creations › Image
+2. The failed creation and the 2 finished ones checked","1. Press 「Download」
+2. Unzip the downloaded file","Step 1: one ZIP downloads, named myedit_business_creations_YYMMDD_HHMM.zip
+Step 2: it holds only the 2 finished creations
+Step 2: it holds no file for the failed item",P2,R-056,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-062,Locked and failed files,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a test account that has at least 2 failed creations on Creations › Image","1. Check 1 failed card
+2. Check a second failed card
+3. Check 1 finished card","Steps 1–2: 「Download」 is disabled
+Step 3: 「Download」 is enabled",P2,R-057,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-063,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Chrome window 1199 px wide (DevTools device toolbar, Responsive, width 1199)","1. Open Creations from the sidebar
+2. Open Uploads","Steps 1–2: today's small-screen mask covers the page, as on other pages at this width
+Steps 1–2: no card can be hovered or checked",P2,R-003,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table
+TC-064,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Chrome window 1200 px wide (DevTools device toolbar, Responsive, width 1200)","1. Open Creations from the sidebar
+2. Hover a card and check it","Step 1: no small-screen mask
+Step 2: select mode starts with the bottom bar",P3,R-004,"PM-only: no Design frame read (Design pending; Figma B12 not read).
+Q-1: the boundary pixel is not stated; the row follows 「below 1200 px」.",new,New table
+TC-065,Small screens,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Pro test account
+2. Chrome DevTools device toolbar open, with its phone and tablet presets","1. With the phone set, open Creations
+2. With the tablet set, open Uploads","Steps 1–2: today's small-screen mask is shown
+Steps 1–2: there is no mobile layout of the page",P3,R-005,PM-only: no Design frame read (Design pending; Figma B12 not read).,new,New table

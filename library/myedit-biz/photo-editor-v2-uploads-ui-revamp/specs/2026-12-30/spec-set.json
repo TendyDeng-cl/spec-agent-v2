@@ -1,0 +1,13 @@
+{
+  "feature": "myedit-biz/photo-editor-v2-uploads-ui-revamp",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T23:04:17.457Z",
+  "spec_set_sha256": "7613607338b579eb84fc98d82c2570bae6b32afeda8b7390dc4808958395742e",
+  "files": [
+    {
+      "name": "kc-photo-editor-v2-uploads-ui-revamp-20261230-6782ed4.md",
+      "sha256": "3417f09ae5c41cbb9ca077b67345bd8f7fb11daab8b5d3dd4a4c14c15d32374a",
+      "bytes": 5000
+    }
+  ]
+}

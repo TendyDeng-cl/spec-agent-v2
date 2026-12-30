@@ -1,0 +1,1255 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Entry › AI Tools,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Editor V2 project open with the test photo selected (a person outdoors under a sky, not the background)",Open 「AI Tools」 for the selected photo,「Photo Edit by Chat」 is listed right after 「AI Extender」,P1,R-001,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-002,Entry › AI Tools,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Editor V2 project open with a second photo that has Cutout applied, selected","1. Open 「AI Tools」 for the selected photo
+2. Click 「Photo Edit by Chat」","Step 1: 「Photo Edit by Chat」 is greyed out
+Step 2: nothing opens and the editor stays as it was",P2,R-003,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-003,Entry › AI Tools,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Editor V2 project open with the test photo selected (a person outdoors under a sky, not the background)",Click 「AI Tools」 › 「Photo Edit by Chat」,"The editor switches to single-tool mode
+The layer panel is hidden
+The editor's export cannot be used
+The top bar shows 「Done」, 「Discard」 and 「Show Original」",P1,"R-004, R-005, R-006",PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-004,Chat panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat just opened on the test photo (a person outdoors under a sky)",Look at the tool's panel and the area above the canvas,"The AI model dropdown is at the top of the panel
+The chat area and the input are below the dropdown
+The chat area shows 「Start editing with AI by typing your ideas below 🎨」
+Record what the results list above the canvas shows before any result (Q-16)",P2,"R-008, R-009, R-010","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Layout is checked only as the spec words it (Q-2).",new,
+TC-005,Chat panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off",Look at the input,"The input's title reads 「Describe your edits」
+The empty input shows the placeholder 「e.g. Change the sky to night with stars.」
+Beside the input, 「{credit} credits per generation」 shows a number of credits (record it, Q-5)",P2,"R-011, R-012, R-013",PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-006,Chat panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Look at the generate button with the input empty
+2. Look at 「Done」 and 「Show Original」
+3. Click 「Done」","Step 1: the generate button is disabled
+Step 2: 「Done」 and 「Show Original」 are disabled
+Step 3: nothing happens and the tool stays open",P2,"R-017, R-048, R-054",PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-007,Chat panel,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo with one result R1 (「Change the sky to night with stars.」)",Look over the chat (R1's item and its hover menu) the results list the canvas and the top bar,"No 「Download All」 is shown
+No control downloads the current image from the canvas
+No 「Open in Editor」 is shown",P3,R-007,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+Out of scope for Biz (PM 2026-12-11): these are MyEdit tool-page and mobile controls.",new,
+TC-008,Model menu,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Editor V2 project open with the test photo selected (a person outdoors under a sky, not the background)","1. Click 「AI Tools」 › 「Photo Edit by Chat」
+2. Look at the model dropdown",Step 2: the dropdown shows 「Nano Banana 3」,P1,R-060,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+Menu of 2026-12-29 (#ceddb545a537). A different menu is recorded and asked (Q-15).",new,
+TC-009,Model menu,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off",Open the model dropdown,"A group 「Featured」 lists 7 models in this order:
+GPT Image 2.6 Sunburst
+GPT Image 2.6 Flare
+Nano Banana 3
+Kling Image 4.0
+FLUX 3.1 Image
+Seedream 5.5
+Qwen Image 3 Pro",P2,R-061,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+Menu of 2026-12-29 (#ceddb545a537, Q-15).",new,
+TC-010,Model menu,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off",Open the model dropdown and scroll to the group after 「Featured」,"A group 「Others」 lists 13 models in this order:
+GPT Image 2.5 Sunburst
+GPT Image 2.5 Flare
+GPT Image 2
+Qwen Image 3
+Qwen Image Edit
+Nano Banana Pro
+Nano Banana 2.1
+Nano Banana 2 Lite
+Nano Banana 2
+Kling O3
+Seedream 5 Pro
+Seedream 5 Lite
+Flux 2 Pro",P2,R-062,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+Menu of 2026-12-29 (#ceddb545a537, Q-15).",new,
+TC-011,Model menu,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Look for 「Select Area」
+2. Turn on 「Select Area」
+3. Paint over the person's shirt","Step 1: 「Select Area」 is shown
+Step 2: 「Select Area」 is on
+Step 3: the painted area shows on the shirt",P2,R-042,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+The other brush-capable models are checked in their Select Area rows (TC-070 – TC-103, Q-4).",new,
+TC-012,Model menu,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Choose 「Qwen Image Edit」 in the model dropdown
+2. Choose 「Qwen Image 3 Pro」
+3. Choose 「Qwen Image 3」
+4. Choose 「Nano Banana 3」","Steps 1–3: 「Select Area」 is not shown
+Step 4: 「Select Area」 is shown again",P2,"R-043, R-065",PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-013,Model menu,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Turn on 「Select Area」
+2. Paint over the person's shirt
+3. Choose 「Qwen Image Edit」
+4. Choose 「Nano Banana 3」
+5. Turn on 「Select Area」
+6. Paint over the shirt
+7. Choose 「Qwen Image 3 Pro」
+8. Choose 「Nano Banana 3」
+9. Turn on 「Select Area」
+10. Paint over the shirt
+11. Choose 「Qwen Image 3」","Steps 3, 7 and 11: the area selection ends by itself (no brush, 「Select Area」 not shown)
+Steps 3, 7 and 11: no error appears",P2,R-044,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+Whether the paint comes back on switching back is not stated: record it.",new,
+TC-014,Send and generate,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Note the credits beside the input and the credit balance
+2. Type 「Change the sky to night with stars.」
+3. Click the generate button","Step 2: the generate button is enabled
+Step 3: the 「Confirm Credit Usage」 dialog opens
+Step 3: it says 「Generating this result will consume {credits} credits.」 with the number from step 1
+Step 3: it has a don't-show-again box (record its label and buttons, Q-6)",P1,"R-013, R-022, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Leave the dialog open for TC-015.",new,
+TC-015,Send and generate,"The test site runs a build with this feature (confirmed by QA)
+1. 「Confirm Credit Usage」 open as TC-014 left it
+2. Screen recording running","1. Click the dialog's confirm button
+2. While it generates, try the model dropdown, the input, 「Select Area」, the chat, 「Done」, 「Discard」, 「Show Original」 and the generate button
+3. Watch until the result appears","Step 2: every control is disabled and none reacts
+Step 2: the generate button is disabled
+Step 3: the wait never has more than 5 s with nothing moving, or more than 10 s with only an animation and no progress",P1,"R-018, R-025, R-034, R-048","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Evidence: screen recording of the whole generation.",new,
+TC-016,Send and generate,"The test site runs a build with this feature (confirmed by QA)
+1. The generation started in TC-015 has finished
+2. Biz Pro test account (Plan=Pro), balance and credits noted in TC-014",Look at the chat the canvas the input and the credit balance,"Exactly one new result is in the chat
+The canvas shows that result
+The result's sky is a night sky with stars
+The input is empty
+The credit balance is lower by the number noted in TC-014",P1,"R-021, R-026, R-027, R-028, R-067, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Nano Banana 3 · Edit=Whole image.",new,
+TC-017,Send and generate,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Type 「Change the sky to night with stars.」
+2. Press Enter",Step 2: the 「Confirm Credit Usage」 dialog opens (the description is sent),P2,R-014,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+Close the dialog without confirming afterwards (TC-022).",new,
+TC-018,Send and generate,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Type 「Change the sky」
+2. Press Shift+Enter
+3. Type 「to night with stars.」","Step 2: no dialog opens and nothing is sent
+Step 3: the input holds two lines, 「Change the sky」 and 「to night with stars.」",P2,R-015,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-019,Send and generate,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off
+5. A Windows Chinese IME (Microsoft Bopomofo) on","1. In the input, type 天空 with the IME so the candidates show
+2. Press Enter to pick the characters
+3. Press Enter again","Step 2: 天空 is entered and no dialog opens (nothing is sent)
+Step 3: the 「Confirm Credit Usage」 dialog opens",P2,R-016,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+Close the dialog without confirming afterwards (TC-022).",new,
+TC-020,Send and generate,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Type three spaces
+2. Press Shift+Enter
+3. Press Enter","Step 1: the generate button stays disabled (Q-14)
+Step 2: the generate button stays disabled (Q-14)
+Step 3: no dialog opens and nothing is sent",P2,R-017,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-021,Send and generate,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Paste a description of 700 ASCII letters
+2. Choose 「Seedream 5.5」 in the model dropdown
+3. Press Enter
+4. Choose 「Nano Banana 3」","Step 1: no red text and the generate button is enabled
+Step 2: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 2: the generate button is disabled
+Step 3: no dialog opens and nothing is sent
+Step 4: the red text is gone and the generate button is enabled",P2,"R-019, R-020",PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-022,Send and generate,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Note the credit balance
+2. Type 「Change the sky to night with stars.」
+3. Click the generate button
+4. Close 「Confirm Credit Usage」 without confirming (its cancel button, else its close button)","Step 3: 「Confirm Credit Usage」 opens (record its buttons, Q-6)
+Step 4: the dialog closes and nothing generates
+Step 4: the chat is unchanged
+Step 4: 「Change the sky to night with stars.」 is still in the input (Q-6 assumption)
+Step 4: the credit balance is the same as in step 1",P2,R-022,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-023,Send and generate,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Note the credits beside the input
+2. Open the Biz Agent in a new tab (fixtures.md › how to reach it)
+3. In the Agent, read the credits Photo Edit by Chat takes with Nano Banana 3 for a whole-image edit","Step 3: the Agent's number is the same as the number from step 1 (Q-5)
+Record where the Agent shows it",P2,R-068,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+Pricing follows the Biz Agent's Photo Edit by Chat (spec Pricing Plan Differences).",new,
+TC-024,Continuous edits,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Send 「Change the sky to night with stars.」 and confirm
+2. When result R1 appears, send 「Make the shirt red.」 and confirm","Step 1: R1 has a night sky with stars
+Step 2: result R2 has the night sky with stars and a red shirt
+Step 2: R1 and R2 are both in the chat and the canvas shows R2",P1,R-035,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+R1 and R2 are reused by TC-025 – TC-028 and TC-034.",new,
+TC-025,Continuous edits,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open with R1 (night sky) and R2 (night sky, red shirt) in the chat, R2 on the canvas","1. Click R1 in the chat
+2. Send 「Add a hat to the person.」 and confirm","Step 1: the canvas shows R1
+Step 2: result R3 has the night sky and a hat
+Step 2: R3's shirt is not red (R3 started from R1)",P1,R-036,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-026,Continuous edits,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open with R1 (night sky) and R2 (night sky, red shirt), R2 on the canvas","1. Click R1 in the results list above the canvas
+2. Send 「Make the shirt green.」 and confirm","Step 1: the canvas shows R1
+Step 2: the new result has the night sky and a green shirt",P2,R-037,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-027,Continuous edits,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open with R1 (night sky) and R2 (night sky, red shirt), R2 on the canvas","1. Click 「Original」
+2. Look at 「Done」
+3. Send 「Add a hat to the person.」 and confirm","Step 1: the canvas shows the original photo (daytime sky)
+Step 2: 「Done」 is disabled
+Step 3: the new result has a hat with the daytime sky and the shirt not red (it started from the original)",P1,"R-038, R-048","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Record where 「Original」 is (results list or chat, Q-16).",new,
+TC-028,Continuous edits,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo, model Nano Banana 3
+4. Result R1 just made with Select Area on (the shirt painted, 「Make the shirt red.」)","1. Look at R1 on the canvas
+2. Paint over the sky
+3. Click 「Original」
+4. Paint over the grass or ground
+5. Click R1
+6. Click 「Original」","Step 1: no painted area is shown (it was cleared after success)
+Step 5: R1 shows the sky paint from step 2 and not the ground paint
+Step 6: 「Original」 shows the ground paint from step 4 and not the sky paint",P2,"R-039, R-029",PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-029,Continuous edits,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open with one result R1 on the canvas","1. Click 「Done」
+2. Select the same photo on the canvas
+3. Click 「AI Tools」 › 「Photo Edit by Chat」","Step 3: the chat area shows 「Start editing with AI by typing your ideas below 🎨」
+Step 3: no earlier round is in the chat",P2,R-040,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-030,Continuous edits,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open with one result R1 on the canvas","1. Click 「Discard」
+2. Select the same photo on the canvas
+3. Click 「AI Tools」 › 「Photo Edit by Chat」","Step 3: the chat area shows 「Start editing with AI by typing your ideas below 🎨」
+Step 3: no earlier round is in the chat",P2,R-041,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-031,Select Area,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Note the credits beside the input (whole image)
+2. Turn on 「Select Area」
+3. Note the credits beside the input and the credit balance
+4. Paint over the person's shirt
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 3: the label switches to the Select Area item (record both numbers, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 3
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the painted area is cleared
+Step 7: the credit balance is lower by the number from step 3
+Step 7: the wait never has more than 5 s with nothing moving, or more than 10 s with only an animation",P1,"R-042, R-045, R-047, R-029, R-069, R-034","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Nano Banana 3 · Edit=Select Area.",new,
+TC-032,Select Area,"The test site runs a build with this feature (confirmed by QA)
+1. TC-031 done: its result on the canvas, 「Select Area」 still on
+2. Model Nano Banana 3","1. Turn off 「Select Area」
+2. Note the credits beside the input and the credit balance
+3. Send 「Change the sky to night with stars.」 and confirm","Step 2: the label shows the whole-image number noted in TC-031 step 1
+Step 3: the whole image is edited (the sky is a night sky with stars, the red shirt kept)
+Step 3: the credit balance is lower by the number from step 2",P1,"R-046, R-047, R-069",PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-033,Select Area,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, model Nano Banana 3, Select Area off","1. Look at 「Show Original」
+2. Turn on 「Select Area」
+3. Look at 「Show Original」
+4. Paint over the person's shirt
+5. Press and hold 「Show Original」
+6. Release it
+7. Look at 「Done」","Steps 1 and 3: 「Show Original」 is disabled
+Step 5: 「Show Original」 can be pressed and the canvas shows the original photo
+Step 6: the canvas shows the photo with the painted area again
+Step 7: 「Done」 is disabled",P2,"R-054, R-055, R-048",PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-034,"Done, Discard, Show Original","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open with R1 and R2, R2 on the canvas","1. Look at 「Done」
+2. Click R1
+3. Click 「Original」
+4. Click R2","Step 1: 「Done」 is enabled
+Step 2: 「Done」 is enabled
+Step 3: 「Done」 is disabled
+Step 4: 「Done」 is enabled",P2,R-048,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-035,"Done, Discard, Show Original","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Project with three layers, the test photo in the middle, moved off-centre, rotated 15°, opacity 60%, flipped horizontally, a shape mask and a filter applied (fixtures.md)
+4. Photo Edit by Chat open on that photo with one result R1 (「Make the shirt red.」) on the canvas",Click 「Done」,"The tool closes and the layer panel is back
+The photo is replaced by R1 (a red shirt) and no new layer is added
+It keeps its position, the 15° angle, 60% opacity, the horizontal flip, the mask and the filter
+It is still the middle of the three layers",P1,"R-049, R-050",PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-036,"Done, Discard, Show Original","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Editor V2 project with the test photo, its on-canvas width and height noted
+4. Photo Edit by Chat open on that photo, chat empty, model Nano Banana 3","1. Send 「Extend the image into a wide 16:9 landscape.」 and confirm
+2. Record the result's width and height
+3. Click 「Done」","Step 2: record whether the result's aspect ratio differs from the photo's (Q-13)
+Step 3: when it differs, the image's longer side has the same on-canvas length as before Done",P2,R-051,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+If the result keeps the same ratio, record it Inconclusive and ask for a way to get another ratio (Q-13).",new,
+TC-037,"Done, Discard, Show Original","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo with results R1 and R2, R2 on the canvas","1. Click 「Discard」
+2. Open My Generated Assets › 「Photo Edit by Chat」","Step 1: no confirmation dialog appears
+Step 1: the tool closes and the canvas shows the original photo unchanged
+Step 2: R1 and R2 are in the folder",P1,"R-052, R-053","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Folder name and menu name per Q-11.",new,
+TC-038,"Done, Discard, Show Original","The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open with R1 (night sky) and R2 (night sky, red shirt), R2 on the canvas","1. Press and hold 「Show Original」
+2. Release it","Step 1: the canvas shows the photo as it was when the tool opened (daytime sky, shirt not red, Q-17)
+Step 2: the canvas shows R2 again",P2,"R-054, R-055",PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-039,Output,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. One Photo Edit by Chat result made in the Biz Agent with this account (fixtures.md)
+4. One result R1 made in Photo Editor's Photo Edit by Chat","1. Open the account menu › My Generated Assets
+2. Open the folder 「Photo Edit by Chat」","Step 2: the folder's name is 「Photo Edit by Chat」, with no 「(Agent)」
+Step 2: R1 is in it
+Step 2: the Agent's result is in the same folder
+Step 2: there is no second Photo Edit by Chat folder",P2,"R-056, R-057","PM-only: no Design frame yet (Biz Design MB-513 pending).
+If the menu says Creations instead of My Generated Assets, record it and look there (Q-11).",new,
+TC-040,Output,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo, model Nano Banana 3
+4. A description that returns an inappropriate result, given by RD (Q-9)","1. Send the RD description and confirm
+2. Look at the result
+3. Click 「Done」","Step 2: the result is covered
+Step 2: the canvas does not show the uncovered result
+Step 3: 「Done」 is disabled and nothing changes",P2,"R-058, R-048","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Parked: needs an inappropriate-result trigger from RD (phases.json).",new,
+TC-041,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open with one result R1 (night sky) on the canvas, model Nano Banana 3, Select Area off
+4. Chrome DevTools open on the Network panel","1. Type 「Make the shirt red.」
+2. Note the credit balance
+3. Click the generate button
+4. Confirm in 「Confirm Credit Usage」
+5. While it generates, set Network to Offline
+6. Wait until the generation ends
+7. Set Network back to No throttling
+8. Click the generate button and confirm","Step 6: the failed round is no longer in the chat
+Step 6: the canvas shows R1 again
+Step 6: 「Make the shirt red.」 is still in the input
+Step 6: record any message shown (Q-7)
+Step 7: the credit balance is the same as in step 2 (Q-7 assumption)
+Step 8: the round runs and a result with a red shirt is added",P1,"R-030, R-031, R-032","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Parked: network fault by hand with DevTools only (phases.json).",new,
+TC-042,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the low-credit test account: fewer credits than Nano Banana 3 takes (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, model Nano Banana 3, Select Area off","1. Note the credit balance
+2. Type 「Change the sky to night with stars.」
+3. Click the generate button
+4. Confirm in 「Confirm Credit Usage」 if it opens","Step 4: no round stays in the chat
+Step 4: the canvas shows the original photo
+Step 4: 「Change the sky to night with stars.」 is still in the input
+Step 4: the credit balance is the same as in step 1
+Step 4: record any message or dialog shown (Q-7)",P1,R-033,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+Parked: needs a low-credit account (phases.json).",new,
+TC-043,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, model Nano Banana 3
+4. A disallowed word to test with (fixtures.md, Q-8)","1. Note the credit balance
+2. Type a description that contains the disallowed word
+3. Click the generate button","Step 3: the profanity hint appears (record its text, Q-8)
+Step 3: no result is generated (Q-8 assumption)
+Step 3: the credit balance is the same as in step 1",P2,R-070,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-044,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, model Nano Banana 3
+4. A description the server blocks, given by RD (Q-9)","1. Send the RD description and confirm
+2. Wait until the generation ends","Step 2: the app shows 「Unable to generate result」
+Step 2: with the text 「Your prompt may have triggered certain system restrictions. Please try rephrasing or using a different prompt.」
+Step 2: record whether the round stays in the chat and whether credits were taken (Q-9)",P2,R-071,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+Parked: needs a server-block trigger from RD (phases.json).",new,
+TC-045,Errors,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the storage-full test account with credits (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, model Nano Banana 3","1. Type 「Change the sky to night with stars.」
+2. Click the generate button","Step 2: Biz's cloud-storage limit prompt appears before anything generates
+Step 2: record its title, text and buttons and whether it comes before or after 「Confirm Credit Usage」 (Q-10)",P2,R-024,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+Parked: needs a storage-full account (phases.json). The code-derived KC doc describes prompts with Generate Anyway: context only.",new,
+TC-046,Plans,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Free test account with credits (Plan=Free, fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, model Nano Banana 3, Select Area off","1. Note the credits beside the input and the credit balance
+2. Type 「Change the sky to night with stars.」
+3. Click the generate button
+4. Confirm in 「Confirm Credit Usage」","Step 3: the dialog's number is the number from step 1
+Step 4: one result is added and shown on the canvas
+Step 4: the credit balance is lower by the number from step 1
+Record whether the number differs from the Pro account's in TC-014 (Q-5)",P1,"R-067, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Parked until a Biz Free account with credits is named (phases.json).",new,
+TC-047,Image size,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the large test photo, long edge over 1024 px (record its size, fixtures.md)","1. Choose 「Qwen Image Edit」 in the model dropdown
+2. Send 「Change the sky to night with stars.」 and confirm","Step 2: the edit runs and the result's long edge is at most 1024 px (Q-12 assumption)
+Step 2: record any message about the size",P2,R-064,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-048,Image size,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the large test photo, long edge over 1024 px (fixtures.md)
+4. Chat empty, model Nano Banana 3, Select Area off",Send 「Change the sky to night with stars.」 and confirm,"No message about the image size appears
+One result with a night sky is added to the chat and shown on the canvas",P3,R-066,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-049,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「GPT Image 2.6 Sunburst」 in the model dropdown
+2. Paste a description of exactly 32000 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-050,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「GPT Image 2.6 Flare」 in the model dropdown
+2. Paste a description of exactly 32000 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-051,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Nano Banana 3」 in the model dropdown
+2. Paste a description of exactly 2500 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-052,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Kling Image 4.0」 in the model dropdown
+2. Paste a description of exactly 21000 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-053,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「FLUX 3.1 Image」 in the model dropdown
+2. Paste a description of exactly 2500 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-054,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Seedream 5.5」 in the model dropdown
+2. Paste a description of exactly 600 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-055,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Qwen Image 3 Pro」 in the model dropdown
+2. Paste a description of exactly 4500 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-056,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「GPT Image 2.5 Sunburst」 in the model dropdown
+2. Paste a description of exactly 32000 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-057,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「GPT Image 2.5 Flare」 in the model dropdown
+2. Paste a description of exactly 32000 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-058,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「GPT Image 2」 in the model dropdown
+2. Paste a description of exactly 2500 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-059,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Qwen Image 3」 in the model dropdown
+2. Paste a description of exactly 4500 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-060,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Qwen Image Edit」 in the model dropdown
+2. Paste a description of exactly 1000 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-061,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Nano Banana Pro」 in the model dropdown
+2. Paste a description of exactly 2500 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-062,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Nano Banana 2.1」 in the model dropdown
+2. Paste a description of exactly 2500 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-063,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Nano Banana 2 Lite」 in the model dropdown
+2. Paste a description of exactly 2500 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-064,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Nano Banana 2」 in the model dropdown
+2. Paste a description of exactly 2500 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-065,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Kling O3」 in the model dropdown
+2. Paste a description of exactly 2500 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-066,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Seedream 5 Pro」 in the model dropdown
+2. Paste a description of exactly 600 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-067,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Seedream 5 Lite」 in the model dropdown
+2. Paste a description of exactly 600 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-068,Description limits by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, Select Area off","1. Choose 「Flux 2 Pro」 in the model dropdown
+2. Paste a description of exactly 2500 ASCII letters
+3. Type one more letter
+4. Delete one letter","Step 2: no red text under the input and the generate button is enabled
+Step 3: red text under the input reads 「Your text is too long for the selected model. Please shorten it.」
+Step 3: the generate button is disabled
+Step 4: the red text is gone and the generate button is enabled",P2,"R-063, R-019, R-020","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Nothing is sent. Letters only (Q-18).",new,
+TC-069,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「GPT Image 2.6 Sunburst」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-061, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=GPT Image 2.6 Sunburst · Edit=Whole image.",new,
+TC-070,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「GPT Image 2.6 Sunburst」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-061, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=GPT Image 2.6 Sunburst · Edit=Select Area.",new,
+TC-071,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「GPT Image 2.6 Flare」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-061, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=GPT Image 2.6 Flare · Edit=Whole image.",new,
+TC-072,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「GPT Image 2.6 Flare」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-061, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=GPT Image 2.6 Flare · Edit=Select Area.",new,
+TC-073,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Kling Image 4.0」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-061, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Kling Image 4.0 · Edit=Whole image.",new,
+TC-074,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Kling Image 4.0」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-061, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Kling Image 4.0 · Edit=Select Area.",new,
+TC-075,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「FLUX 3.1 Image」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-061, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=FLUX 3.1 Image · Edit=Whole image.",new,
+TC-076,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「FLUX 3.1 Image」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-061, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=FLUX 3.1 Image · Edit=Select Area.",new,
+TC-077,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Seedream 5.5」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-061, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Seedream 5.5 · Edit=Whole image.",new,
+TC-078,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Seedream 5.5」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-061, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Seedream 5.5 · Edit=Select Area.",new,
+TC-079,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Qwen Image 3 Pro」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-061, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Qwen Image 3 Pro · Edit=Whole image (no Select Area for this model).",new,
+TC-080,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「GPT Image 2.5 Sunburst」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=GPT Image 2.5 Sunburst · Edit=Whole image.",new,
+TC-081,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「GPT Image 2.5 Sunburst」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-062, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=GPT Image 2.5 Sunburst · Edit=Select Area.",new,
+TC-082,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「GPT Image 2.5 Flare」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=GPT Image 2.5 Flare · Edit=Whole image.",new,
+TC-083,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「GPT Image 2.5 Flare」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-062, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=GPT Image 2.5 Flare · Edit=Select Area.",new,
+TC-084,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「GPT Image 2」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=GPT Image 2 · Edit=Whole image.",new,
+TC-085,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「GPT Image 2」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-062, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=GPT Image 2 · Edit=Select Area.",new,
+TC-086,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Qwen Image 3」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Qwen Image 3 · Edit=Whole image (no Select Area for this model).",new,
+TC-087,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky, long edge at most 1024 px)
+4. Chat empty, Select Area off","1. Choose 「Qwen Image Edit」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars (a whole-image edit)
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-065, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Qwen Image Edit · Edit=Whole image (no Select Area for this model).",new,
+TC-088,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Nano Banana Pro」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Nano Banana Pro · Edit=Whole image.",new,
+TC-089,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Nano Banana Pro」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-062, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Nano Banana Pro · Edit=Select Area.",new,
+TC-090,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Nano Banana 2.1」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Nano Banana 2.1 · Edit=Whole image.",new,
+TC-091,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Nano Banana 2.1」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-062, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Nano Banana 2.1 · Edit=Select Area.",new,
+TC-092,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Nano Banana 2 Lite」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Nano Banana 2 Lite · Edit=Whole image.",new,
+TC-093,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Nano Banana 2 Lite」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-062, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Nano Banana 2 Lite · Edit=Select Area.",new,
+TC-094,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Nano Banana 2」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Nano Banana 2 · Edit=Whole image.",new,
+TC-095,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Nano Banana 2」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-062, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Nano Banana 2 · Edit=Select Area.",new,
+TC-096,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Kling O3」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Kling O3 · Edit=Whole image.",new,
+TC-097,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Kling O3」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-062, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Kling O3 · Edit=Select Area.",new,
+TC-098,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Seedream 5 Pro」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Seedream 5 Pro · Edit=Whole image.",new,
+TC-099,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Seedream 5 Pro」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-062, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Seedream 5 Pro · Edit=Select Area.",new,
+TC-100,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Seedream 5 Lite」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Seedream 5 Lite · Edit=Whole image.",new,
+TC-101,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Seedream 5 Lite」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-062, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Seedream 5 Lite · Edit=Select Area.",new,
+TC-102,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Flux 2 Pro」 in the model dropdown
+2. Note the credits beside the input and the credit balance
+3. Type 「Change the sky to night with stars.」
+4. Click the generate button
+5. Confirm in 「Confirm Credit Usage」","Step 2: the label 「{credit} credits per generation」 shows a number (record it, Q-5)
+Step 4: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 2
+Step 5: one result is added to the chat and shown on the canvas
+Step 5: the result's sky is a night sky with stars
+Step 5: the credit balance is lower by the number from step 2",P1,"R-062, R-021, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Flux 2 Pro · Edit=Whole image.",new,
+TC-103,Generation by model,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo (a person outdoors under a sky)
+4. Chat empty, Select Area off","1. Choose 「Flux 2 Pro」 in the model dropdown
+2. Turn on 「Select Area」
+3. Paint over the person's shirt
+4. Note the credits beside the input and the credit balance
+5. Type 「Make the shirt red.」
+6. Click the generate button
+7. Confirm in 「Confirm Credit Usage」","Step 2: 「Select Area」 is shown for this model and turns on (Q-4)
+Step 4: the label shows the Select Area number (record it, Q-5)
+Step 6: the dialog says 「Generating this result will consume {credits} credits.」 with the number from step 4
+Step 7: one result is added to the chat and shown on the canvas
+Step 7: only the painted shirt is red and the rest of the photo is unchanged
+Step 7: the credit balance is lower by the number from step 4",P1,"R-062, R-042, R-045, R-047, R-069","PM-only: no Design frame yet (Biz Design MB-513 pending).
+Combination Model=Flux 2 Pro · Edit=Select Area.",new,
+TC-104,Entry › Background image,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Editor V2 project whose background is an image (fixtures.md)","1. Select the background image
+2. Open 「AI Tools」","Step 2: 「Photo Edit by Chat」 is listed
+Step 2: record its place in the list and the tools listed with it (Q-3)",P2,R-002,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-105,Entry › Background image,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Editor V2 project whose background is an image, the background selected","1. Click 「AI Tools」 › 「Photo Edit by Chat」
+2. Open the model dropdown and choose 「Seedream 5.5」
+3. Turn on 「Select Area」
+4. Paint a small area
+5. Turn off 「Select Area」
+6. Send 「Change the sky to night with stars.」 and confirm
+7. Press and hold 「Show Original」
+8. Release it
+9. Click 「Original」
+10. Click the result
+11. Click 「Done」","Step 1: the tool opens on the background image with the layer panel hidden
+Step 1: the chat shows 「Start editing with AI by typing your ideas below 🎨」 and the top bar shows 「Done」, 「Discard」 and 「Show Original」
+Step 2: the list shows 「Featured」 and 「Others」 and 「Seedream 5.5」 is chosen
+Steps 3–5: 「Select Area」 turns on and off with no error
+Step 6: one result is added to the chat and shown on the canvas
+Step 7: the canvas shows the original background
+Step 9: the canvas shows the original background and 「Done」 is disabled
+Step 10: 「Done」 is enabled
+Step 11: the tool closes and the background image is replaced by the result",P2,"R-002, R-004, R-006, R-010, R-045, R-046, R-049, R-055","PM-only: no Design frame yet (Biz Design MB-513 pending).
+UI pass of the background entry (pass 12): checklist = the controls of TC-003 – TC-038.",new,
+TC-106,Entry › Background image,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Editor V2 project whose background is an image, the background selected","1. Click 「AI Tools」 › 「Photo Edit by Chat」
+2. Click 「Discard」 before sending anything","Step 2: no confirmation dialog appears
+Step 2: the tool closes and the background image is unchanged",P3,R-052,PM-only: no Design frame yet (Biz Design MB-513 pending).,new,
+TC-107,Confirm Credit Usage › Don't show again,"The test site runs a build with this feature (confirmed by QA)
+1. MyEdit Biz demo (en), Chrome 1440 × 900
+2. Signed in with the Biz Pro test account with credits and cloud room (fixtures.md)
+3. Photo Edit by Chat open on the test photo, chat empty, model Nano Banana 3, Select Area off
+4. Every other row needing 「Confirm Credit Usage」 has run (this row leaves the box ticked)","1. Send 「Change the sky to night with stars.」
+2. In 「Confirm Credit Usage」, tick the don't-show-again box
+3. Confirm
+4. When the result appears, send 「Make the shirt red.」","Step 4: no 「Confirm Credit Usage」 dialog opens
+Step 4: generating starts at once and a result with a red shirt is added",P2,R-023,"PM-only: no Design frame yet (Biz Design MB-513 pending).
+One-way state: runs last. How to reset the tick is not stated (Q-6).",new,

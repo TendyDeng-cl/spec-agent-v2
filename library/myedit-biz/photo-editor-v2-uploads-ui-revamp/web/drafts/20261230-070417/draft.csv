@@ -1,0 +1,372 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Editor entry and rail,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A new design is open in the Photo Editor, opened from the Launcher",Read the rail from top to bottom,"The rail lists, in this order, 「Uploads」, 「Creations」, 「AI Generate」, 「Text」, 「Brand Kit」, 「Elements」, 「Stock」, 「Background」
+「Projects」 sits at the bottom of the rail
+No rail item reads 「Photo Stock」
+No rail item reads 「My Projects」",P1,"R-001, R-002, R-003","PM-only: no Design frame yet (Design pending). Q-3: no layout or icon is checked until the Design is read.",new,New table (KC spec 6782ed4)
+TC-002,Editor entry and rail,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. The Launcher is open",Start a new design in the Photo Editor from the Launcher,"The editor opens with 「Uploads」 selected in the rail
+The Uploads panel is open without any click on the rail",P1,R-004,PM-only: no Design frame yet (Design pending). Q-15.,new,New table (KC spec 6782ed4)
+TC-003,Editor entry and rail,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. The account has a saved Photo Editor project
+3. The Launcher's Projects page is open",Open the saved Photo Editor project,"The editor opens with 「Uploads」 selected in the rail
+The Uploads panel is open without any click on the rail",P2,R-004,PM-only: no Design frame yet (Design pending). Q-15.,new,New table (KC spec 6782ed4)
+TC-004,Editor navigation,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open","Look over the top bar, the rail and the panel for a Back button",The editor shows no Back button,P2,R-005,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-005,Editor navigation,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. The account has a saved Photo Editor project
+3. The Launcher's Projects page is open in a browser tab",Open the saved Photo Editor project,"The project opens in a new browser tab
+The Launcher tab stays open on the Projects page",P1,R-006,"PM-only: no Design frame yet (Design pending). Q-1: also record what the other places that open a project do (a new design from the Launcher home, 「Projects」 in the editor rail).",new,New table (KC spec 6782ed4)
+TC-006,Editor navigation,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project opened from the Launcher is open","1. Click the MyEdit Business logo
+2. Click 「Leave」","Step 1: the dialog 「Do you want to leave the room?」 appears before the page changes
+Step 2: the Launcher opens in the same tab",P1,"R-007, R-008",PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-007,Editor navigation,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project opened from the Launcher is open","1. Click the MyEdit Business logo
+2. Close the dialog with its Cancel or close button","Step 2: the dialog closes
+Step 2: the editor stays open with the project as it was
+Step 2: any other outcome is recorded as a Fail (question) for PM (Q-2)",P2,R-007,PM-only: no Design frame yet (Design pending). Q-2: the spec states only Leave.,new,New table (KC spec 6782ed4)
+TC-010,Uploads panel,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel",Look at the top of the Uploads panel,"The top of the panel shows 「Upload your photo」
+It shows a search field with the placeholder 「Search uploads」
+It shows a sort button",P1,R-009,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-011,Uploads panel,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U (image, video and audio uploads)
+2. A second tab shows the Launcher Uploads page
+3. A Photo Editor project is open on the Uploads panel","1. Scroll through the whole Uploads panel
+2. Compare it with the Image, Video and Audio tabs of the Launcher Uploads page","The panel shows the account's image uploads
+The panel shows none of the files on the Video or Audio tabs",P1,R-010,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-012,Uploads panel,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A second tab shows the Launcher Uploads page
+4. A JPG image with a known name is on the computer","1. Click 「Upload your photo」
+2. Pick the JPG image in the file picker
+3. Wait until it finishes uploading
+4. Reload the Launcher Uploads page in the second tab","Step 3: the image appears in the Uploads panel
+Step 3: the image is added to the canvas
+Step 4: the image is on the Image tab of the Launcher Uploads page",P1,"R-011, R-012",PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-013,Uploads panel,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A folder on the computer holds 20 JPG or PNG images","1. Click 「Upload your photo」
+2. Pick all 20 images in the file picker
+3. Wait until every file finishes uploading","Step 3: all 20 images appear in the Uploads panel
+Step 3: all 20 images are added to the canvas
+Steps 1–3: the panel keeps showing progress, with no stretch longer than 5 s with nothing moving (10 s with only an animation)",P1,"R-013, R-011, R-012, R-041",PM-only: no Design frame yet (Design pending). Evidence: screen recording of the whole upload.,new,New table (KC spec 6782ed4)
+TC-014,Uploads panel,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A folder on the computer holds 21 JPG or PNG images","1. Click 「Upload your photo」
+2. Pick all 21 images in the file picker","How many of the 21 files are uploaded and added to the canvas is recorded
+Any message is recorded word for word
+Any outcome is recorded as a Fail (question) for RD until Q-10 is answered",P2,R-013,PM-only: no Design frame yet (Design pending). Q-10. Compare with TC-095.,new,New table (KC spec 6782ed4)
+TC-015,Uploads panel,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A folder on the computer holds two JPG images and one PDF","1. Click 「Upload your photo」
+2. Pick the two JPG images and the PDF together","The PDF is skipped: it appears neither in the Uploads panel nor on the canvas
+An error dialog appears (its text recorded word for word)
+The two JPG images are uploaded and added to the canvas",P2,R-014,"PM-only: no Design frame yet (Design pending). Q-11: if the file picker does not let the PDF be chosen at all, record that and record the dialog line as not reached. Compare with TC-096.",new,New table (KC spec 6782ed4)
+TC-020,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with no file pinned
+2. A Chrome profile in which the Photo Editor sort was never changed
+3. A Photo Editor project is open on the Uploads panel","1. Look at the order of the thumbnails (upload times read in each info card)
+2. Click the sort button","Step 1: the thumbnails are ordered newest upload first
+Step 2: the options read, in this order, 「Uploaded (New-Old)」, 「Uploaded (Old-New)」, 「Alphabetical (A-Z)」, 「Alphabetical (Z-A)」
+Step 2: 「Uploaded (New-Old)」 is the selected option",P2,"R-016, R-017, R-018",PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-021,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with no file pinned
+2. A Photo Editor project is open on the Uploads panel","1. Click the sort button
+2. Choose 「Uploaded (Old-New)」",The thumbnails are ordered oldest upload first (upload times read in each info card),P2,R-018,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-022,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with no file pinned
+2. A Photo Editor project is open on the Uploads panel","1. Click the sort button
+2. Choose 「Alphabetical (A-Z)」",The file names (read in each info card) run from A to Z,P2,R-018,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-023,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with no file pinned
+2. A Photo Editor project is open on the Uploads panel","1. Click the sort button
+2. Choose 「Alphabetical (Z-A)」",The file names (read in each info card) run from Z to A,P2,R-018,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-024,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with no file pinned
+2. A Photo Editor project is open on the Uploads panel
+3. The sort is set to 「Alphabetical (A-Z)」","1. Reload the editor page
+2. Open another Photo Editor project in the same browser","Step 1: 「Alphabetical (A-Z)」 is still selected and the file names run from A to Z
+Step 2: 「Alphabetical (A-Z)」 is selected in that project too",P2,R-019,PM-only: no Design frame yet (Design pending). Leave the sort on A-Z for TC-025 and set it back to the default afterwards.,new,New table (KC spec 6782ed4)
+TC-025,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. In one Chrome profile the sort is 「Alphabetical (A-Z)」 (TC-024)
+2. Account U is signed in in a second Chrome profile in which the Photo Editor sort was never changed",Open a Photo Editor project on the Uploads panel in the second profile,「Uploaded (New-Old)」 is selected in the second profile,P2,R-019,"PM-only: no Design frame yet (Design pending). A second Chrome profile has its own browser storage, which is how ""remembered per browser"" is read.",new,New table (KC spec 6782ed4)
+TC-030,Pinned,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with no file pinned
+2. A Photo Editor project is open on the Uploads panel",Hover the pointer over a thumbnail,"More and the pin appear on the thumbnail
+More is to the left of the pin",P1,R-022,PM-only: no Design frame yet (Design pending). Q-3: their icons are not checked.,new,New table (KC spec 6782ed4)
+TC-031,Pinned,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with no file pinned
+2. A Photo Editor project is open on the Uploads panel","1. Hover over a thumbnail that is not the first one
+2. Click its pin","The pinned file moves to the top of the panel, in a row of its own
+A thin divider follows the pinned row
+The other files start on a new row below the divider",P1,R-020,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-032,Pinned,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with one file pinned (TC-031)
+2. A Photo Editor project is open on the Uploads panel",Pin more files than fit in one row of the panel,"The pinned files fill the first rows, before any unpinned file
+A thin divider follows the last pinned row
+The other files start on a new row below the divider",P2,R-020,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-033,Pinned,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A second tab shows the Launcher Uploads page","1. Pin a file that is not pinned yet in the Uploads panel
+2. Reload the Launcher Uploads page in the second tab",Step 2: the same file is pinned on the Image tab of the Launcher Uploads page,P2,R-021,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-034,Pinned,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A second tab shows the Launcher Uploads page","1. Pin an image that is not pinned yet on the Launcher Uploads page
+2. Reload the Photo Editor tab",Step 2: that image is among the pinned files in the Uploads panel,P2,R-021,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-035,Pinned,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with files pinned (TC-031 – TC-034)
+2. A Photo Editor project is open on the Uploads panel","1. Look at a pinned thumbnail without hovering
+2. Hover a pinned thumbnail
+3. Click its pin
+4. Unpin every other pinned file the same way","Step 1: whether the pin shows without hovering is recorded (Q-5)
+Step 3: the file leaves the pinned row and takes its place among the other files
+Step 4: with no file pinned, no divider is shown
+Steps 3–4: any other outcome is recorded as a Fail (question) for PM (Q-5, Q-6)",P2,R-020,PM-only: no Design frame yet (Design pending). Q-5 and Q-6: the spec does not state unpinning or the divider with no pins.,new,New table (KC spec 6782ed4)
+TC-036,Pinned,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with three files pinned
+2. A Photo Editor project is open on the Uploads panel",Choose each of the four sort options in turn,"Under every sort option the pinned files stay first
+The pinned files and the other files are each in the chosen order
+Any other order is recorded as a Fail (question) for PM (Q-5)",P3,"R-018, R-020",PM-only: no Design frame yet (Design pending). Q-5. Unpin the three files afterwards.,new,New table (KC spec 6782ed4)
+TC-040,Thumbnail actions and info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel",Look at the thumbnails without hovering,No file name appears under any thumbnail,P3,R-028,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-041,Thumbnail actions and info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel","1. Hover a thumbnail
+2. Click More","An info card opens
+It shows the file name
+It shows the upload date and time
+It shows the resolution
+It shows 「Download」 and 「Delete」",P1,R-023,PM-only: no Design frame yet (Design pending). Q-8: the date and time format is recorded.,new,New table (KC spec 6782ed4)
+TC-042,Thumbnail actions and info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with the high-resolution image uploaded
+2. The Photo Editor page was just reloaded, with the Uploads panel open","1. Hover the high-resolution image's thumbnail
+2. Click More","The file name and upload time show as soon as the card opens
+The resolution shows only once the original image has loaded
+The resolution matches the image file (for example 6000 × 4000)",P2,R-024,PM-only: no Design frame yet (Design pending). Evidence: screen recording from the click on More. The spec compares it with today's My Generated Assets preview.,new,New table (KC spec 6782ed4)
+TC-043,Thumbnail actions and info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel","1. Open the info card of a JPG upload
+2. Click 「Download」","The file is downloaded to the computer
+The downloaded file's name and format are recorded (Q-8)",P2,R-027,PM-only: no Design frame yet (Design pending). Q-8.,new,New table (KC spec 6782ed4)
+TC-044,Thumbnail actions and info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with an image upload that is not on the canvas
+2. In a second tab, the delete confirmation for an image on the Launcher Uploads page was opened once and cancelled, and its text and buttons noted
+3. A Photo Editor project is open on the Uploads panel","1. Open the info card of that image
+2. Click 「Delete」
+3. Confirm in the dialog","Step 2: a confirmation dialog appears once, the same as the Launcher Uploads page's for an image (same text and buttons)
+Step 3: the image is gone from the Uploads panel
+Step 3: after a reload, the image is gone from the Launcher Uploads page",P1,"R-025, R-026",PM-only: no Design frame yet (Design pending). Q-14: neither spec gives the dialog's text.,new,New table (KC spec 6782ed4)
+TC-045,Thumbnail actions and info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel","1. Open the info card of an image
+2. Click 「Delete」
+3. Cancel in the dialog","Step 3: the dialog closes
+Step 3: the image stays in the Uploads panel",P2,R-025,PM-only: no Design frame yet (Design pending). Q-14.,new,New table (KC spec 6782ed4)
+TC-046,Thumbnail actions and info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel","1. Open the info card of an image
+2. Click outside the card
+3. Open the card again
+4. Press Esc","Step 2: the card closes
+Step 4: what Esc does is recorded
+Step 2: any other outcome is recorded as a Fail (question) for PM (Q-8)",P3,R-023,PM-only: no Design frame yet (Design pending). Q-8: the spec does not say how the card closes.,new,New table (KC spec 6782ed4)
+TC-047,Thumbnail actions and info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. An image upload has been added to the canvas of the open project","1. Open the info card of that image in the Uploads panel
+2. Click 「Delete」
+3. Confirm in the dialog","Step 3: the image is gone from the Uploads panel
+Step 3: what happens to its copy on the canvas is recorded as a Fail (question) for PM until Q-9 is answered",P3,R-026,PM-only: no Design frame yet (Design pending). Q-9.,new,New table (KC spec 6782ed4)
+TC-050,Search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U, with an image upload whose file name holds a word no other upload's name holds (for example 「sunset」)
+2. A Photo Editor project is open on the Uploads panel",Type 「sunset」 in the search field,"Only the thumbnails whose file name contains 「sunset」 remain
+Each remaining file's info card shows a name containing 「sunset」",P1,R-029,PM-only: no Design frame yet (Design pending). Q-7.,new,New table (KC spec 6782ed4)
+TC-051,Search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel",Type a text that no file name contains (for example 「zzqx」) in the search field,"The panel shows 「No results found.」
+It shows the hint 「Please try a different search.」
+The typed text does not appear in the message",P2,R-030,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-052,Search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. The search field holds 「sunset」 and the list is filtered (TC-050)",Clear the search field,"The full list of image uploads comes back
+Any other outcome is recorded as a Fail (question) for PM (Q-7)",P2,R-029,PM-only: no Design frame yet (Design pending). Q-7.,new,New table (KC spec 6782ed4)
+TC-053,Search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel","1. Type 「SUNSET」 in capitals in the search field
+2. Replace it with the file extension only (for example 「.jpg」)","Steps 1–2: which files remain is recorded for each search
+Steps 1–2: any result is recorded as a Fail (question) for PM until Q-7 is answered",P3,R-029,PM-only: no Design frame yet (Design pending). Q-7: the spec does not say whether case or the extension count.,new,New table (KC spec 6782ed4)
+TC-060,No uploads,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account E (no image uploads, at least one video upload)
+2. A Photo Editor project is open on the Uploads panel",Look at the Uploads panel,"The panel shows one line of text, 「You don't have any image uploads yet」
+No button appears with that text
+「Upload your photo」 is at the top of the panel
+「No uploads yet」 does not appear
+The account's video uploads are not shown",P1,"R-031, R-032, R-010",PM-only: no Design frame yet (Design pending). The spec replaces the Figma empty state (PM confirmed 2026-12-02).,new,New table (KC spec 6782ed4)
+TC-061,No uploads,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account E, with exactly one image uploaded for this row
+2. A Photo Editor project is open on the Uploads panel","1. Open the info card of that image
+2. Click 「Delete」
+3. Confirm in the dialog","Step 3: the panel shows 「You don't have any image uploads yet」
+Step 3: no button appears with that text",P3,R-031,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-070,Adding to the canvas,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A new design with an empty canvas is open on the Uploads panel",Click a thumbnail,The image is added to the canvas,P1,R-033,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-071,Adding to the canvas,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A new design with an empty canvas is open on the Uploads panel",Drag a thumbnail onto the canvas and release it there,The image is added to the canvas,P1,R-034,PM-only: no Design frame yet (Design pending).,new,New table (KC spec 6782ed4)
+TC-072,Adding to the canvas,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. The high-resolution image is on the computer and not uploaded yet","1. Click 「Upload your photo」
+2. Pick the high-resolution image
+3. Watch its place in the panel while it uploads","Step 3: while the file is uploading, its place in the panel shows the processing UI an upload shows on today's site
+Step 3: when the upload ends, the image's thumbnail is in the panel",P2,"R-035, R-011","PM-only: no Design frame yet (Design pending). Evidence: screen recording. Q-11: ""today's processing UI"" is not described, so compare with an upload on the current site.",new,New table (KC spec 6782ed4)
+TC-080,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A JPG image is in a folder on the computer",Drag the JPG from the computer over the left panel and hold it there without releasing,The Uploads panel shows an overlay with 「Drop files here to upload」 while the file is over it,P1,R-036,PM-only: no Design frame yet (the spec says the design does not draw this state). Evidence: screen recording of the whole drag.,new,New table (KC spec 6782ed4)
+TC-081,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. Three JPG images are in a folder on the computer",Drag the three images together over the left panel and hold them there without releasing,The Uploads panel shows an overlay with 「Drop files here to upload」 while the files are over it,P2,R-036,PM-only: no Design frame yet (the spec says the design does not draw this state). Evidence: screen recording of the whole drag.,new,New table (KC spec 6782ed4)
+TC-082,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A JPG image is in a folder on the computer","1. Drag the JPG over the left panel without releasing
+2. Move it off the browser window without releasing
+3. Release it outside the browser","Step 1: the overlay 「Drop files here to upload」 appears
+Step 2: the overlay goes away
+Step 2: the panel shown afterwards is recorded (Q-13)
+Step 3: nothing is uploaded",P2,R-036,PM-only: no Design frame yet (the spec says the design does not draw this state). Q-13. Evidence: screen recording of the whole drag.,new,New table (KC spec 6782ed4)
+TC-083,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open with the Text panel showing
+3. A JPG image is in a folder on the computer",Drag the JPG from the computer over the left panel without releasing,"The left panel switches to Uploads
+The overlay 「Drop files here to upload」 shows",P1,"R-037, R-036",PM-only: no Design frame yet (the spec says the design does not draw this state). Evidence: screen recording of the whole drag.,new,New table (KC spec 6782ed4)
+TC-084,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open with the Brand Kit panel showing
+3. A JPG image is in a folder on the computer",Drag the JPG from the computer over the left panel without releasing,"The left panel switches to Uploads
+The overlay 「Drop files here to upload」 shows",P1,"R-037, R-036",PM-only: no Design frame yet (the spec says the design does not draw this state). Evidence: screen recording of the whole drag.,new,New table (KC spec 6782ed4)
+TC-085,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open with the Creations panel showing
+3. A JPG image is in a folder on the computer",Drag the JPG from the computer over the left panel without releasing,"The left panel switches to Uploads
+The overlay 「Drop files here to upload」 shows
+Any other outcome is recorded as a Fail (question) for PM (Q-13)",P3,R-037,PM-only: no Design frame yet (the spec says the design does not draw this state). Q-13: the spec names Text and Brand Kit as examples.,new,New table (KC spec 6782ed4)
+TC-086,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open with the AI Generate panel showing
+3. A JPG image is in a folder on the computer",Drag the JPG from the computer over the left panel without releasing,"The left panel switches to Uploads
+The overlay 「Drop files here to upload」 shows
+Any other outcome is recorded as a Fail (question) for PM (Q-13)",P3,R-037,PM-only: no Design frame yet (the spec says the design does not draw this state). Q-13: the spec names Text and Brand Kit as examples.,new,New table (KC spec 6782ed4)
+TC-087,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open with the Elements panel showing
+3. A JPG image is in a folder on the computer",Drag the JPG from the computer over the left panel without releasing,"The left panel switches to Uploads
+The overlay 「Drop files here to upload」 shows
+Any other outcome is recorded as a Fail (question) for PM (Q-13)",P3,R-037,PM-only: no Design frame yet (the spec says the design does not draw this state). Q-13: the spec names Text and Brand Kit as examples.,new,New table (KC spec 6782ed4)
+TC-088,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open with the Stock panel showing
+3. A JPG image is in a folder on the computer",Drag the JPG from the computer over the left panel without releasing,"The left panel switches to Uploads
+The overlay 「Drop files here to upload」 shows
+Any other outcome is recorded as a Fail (question) for PM (Q-13)",P3,R-037,PM-only: no Design frame yet (the spec says the design does not draw this state). Q-13: the spec names Text and Brand Kit as examples.,new,New table (KC spec 6782ed4)
+TC-089,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open with the Background panel showing
+3. A JPG image is in a folder on the computer",Drag the JPG from the computer over the left panel without releasing,"The left panel switches to Uploads
+The overlay 「Drop files here to upload」 shows
+Any other outcome is recorded as a Fail (question) for PM (Q-13)",P3,R-037,PM-only: no Design frame yet (the spec says the design does not draw this state). Q-13: the spec names Text and Brand Kit as examples.,new,New table (KC spec 6782ed4)
+TC-090,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A JPG image that is not uploaded yet is in a folder on the computer",Drag the JPG from the computer and release it on the canvas,"No new thumbnail appears in the Uploads panel
+After a reload, the Launcher Uploads page does not list the file
+What the canvas and the browser show is recorded",P1,R-038,PM-only: no Design frame yet (the spec says the design does not draw this state).,new,New table (KC spec 6782ed4)
+TC-091,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A JPG image that is not uploaded yet is in a folder on the computer","Drag the JPG from the computer and release it on the editor's top bar, outside the left panel and the canvas","No new thumbnail appears in the Uploads panel
+After a reload, the Launcher Uploads page does not list the file
+What the browser shows is recorded",P2,R-038,PM-only: no Design frame yet (the spec says the design does not draw this state).,new,New table (KC spec 6782ed4)
+TC-092,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A JPG image that is not uploaded yet is in a folder on the computer",Drag the JPG from the computer and release it on the left panel,"The overlay goes away when the file is released
+The image appears in the Uploads panel
+After a reload, the Launcher Uploads page lists the image
+The image is added to the canvas",P1,R-039,PM-only: no Design frame yet (the spec says the design does not draw this state).,new,New table (KC spec 6782ed4)
+TC-093,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. Three JPG images that are not uploaded yet are in a folder on the computer",Drag the three images together and release them on the left panel,"Each of the three images appears in the Uploads panel
+After a reload, the Launcher Uploads page lists all three
+Each of the three images is added to the canvas",P1,R-039,PM-only: no Design frame yet (the spec says the design does not draw this state).,new,New table (KC spec 6782ed4)
+TC-094,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A folder on the computer holds 20 JPG or PNG images",Drag all 20 images together and release them on the left panel,"All 20 images appear in the Uploads panel
+All 20 images are added to the canvas
+While they upload, the panel keeps showing progress, with no stretch longer than 5 s with nothing moving (10 s with only an animation)",P1,"R-013, R-039, R-041",PM-only: no Design frame yet (the spec says the design does not draw this state). Evidence: screen recording of the whole upload.,new,New table (KC spec 6782ed4)
+TC-095,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A folder on the computer holds 21 JPG or PNG images",Drag all 21 images together and release them on the left panel,"How many of the 21 files are uploaded and added to the canvas is recorded, with any message word for word
+The result is the same as TC-014 recorded for 「Upload your photo」
+Any outcome is recorded as a Fail (question) for RD until Q-10 is answered",P2,R-013,PM-only: no Design frame yet (the spec says the design does not draw this state). Q-10.,new,New table (KC spec 6782ed4)
+TC-096,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A folder on the computer holds two JPG images and one PDF, none uploaded yet",Drag the two JPG images and the PDF together and release them on the left panel,"The PDF is skipped: it appears neither in the Uploads panel nor on the canvas
+An error dialog appears, the same as 「Upload your photo」 showed for the same files (TC-015)
+The two JPG images are uploaded and added to the canvas",P2,R-014,PM-only: no Design frame yet (the spec says the design does not draw this state). Q-11: the dialog text is recorded word for word.,new,New table (KC spec 6782ed4)
+TC-097,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. A second tab shows the Launcher Uploads page
+4. A folder on the computer holds one JPG image and one MP4, neither uploaded yet",Drag the JPG and the MP4 together and release them on the left panel,"The MP4 is skipped: it appears neither in the Uploads panel nor on the canvas
+After a reload, the Video tab of the Launcher Uploads page does not list the MP4
+An error dialog appears (its text recorded word for word)
+The JPG image is uploaded and added to the canvas",P2,R-014,PM-only: no Design frame yet (the spec says the design does not draw this state). Q-11.,new,New table (KC spec 6782ed4)
+TC-098,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account S (cloud storage full)
+2. A Photo Editor project is open on the Uploads panel
+3. A JPG image is in a folder on the computer","1. Click 「Upload your photo」
+2. Pick the JPG image
+3. Drag the same JPG from the computer and release it on the left panel","Step 2: the result and any storage message are recorded word for word
+Step 3: the drop gives the same result and the same message as step 2",P2,R-015,PM-only: no Design frame yet (the spec says the design does not draw this state). Q-11: today's storage check is not described.,new,New table (KC spec 6782ed4)
+TC-099,Drag-and-drop upload,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open on the Uploads panel
+3. An image file that 「Upload your photo」 refuses on the current site for its format or size is on the computer (Q-11)","1. Click 「Upload your photo」
+2. Pick the refused image
+3. Drag the same file from the computer and release it on the left panel","Step 2: the file is refused and its message is recorded word for word
+Step 3: the drop gives the same result and the same message as step 2",P2,R-015,PM-only: no Design frame yet (the spec says the design does not draw this state). Q-11: today's format and size checks are not described.,new,New table (KC spec 6782ed4)
+TC-100,Small screens,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open in a desktop Chrome window",Resize the browser window to 1199 px wide,The editor is covered by the small-screen mask,P2,R-040,PM-only: no Design frame yet (Design pending). Q-12.,new,New table (KC spec 6782ed4)
+TC-101,Small screens,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open in a desktop Chrome window 1199 px wide, under the mask (TC-100)",Resize the browser window to 1201 px wide,"The small-screen mask is gone
+The editor and its Uploads panel can be used",P2,R-040,PM-only: no Design frame yet (Design pending). Q-12.,new,New table (KC spec 6782ed4)
+TC-102,Small screens,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account U
+2. A Photo Editor project is open in a desktop Chrome window",Resize the browser window to exactly 1200 px wide,"Whether the small-screen mask shows is recorded
+Any outcome is recorded as a Fail (question) for PM until Q-12 is answered",P3,R-040,PM-only: no Design frame yet (Design pending). Q-12: the spec says below 1200 px; today's mask shows at 1200 px and below.,new,New table (KC spec 6782ed4)

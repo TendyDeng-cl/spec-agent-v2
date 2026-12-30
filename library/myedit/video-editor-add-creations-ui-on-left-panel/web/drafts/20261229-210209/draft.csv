@@ -1,0 +1,461 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Rail and access,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A in desktop Chrome at 1440 × 900
+2. A Video Editor project is open",Read the left rail from top to bottom,"The rail lists 「Uploads」, 「Creations」, 「Text」, 「Subtitles」, 「Stickers」, 「Stock」, 「Transitions」 in this order
+「Projects」 sits at the bottom of the rail
+There is no 「AI Generate」 in the rail",P1,"R-001, R-002",,new,New table (REQ-001)
+TC-002,Rail and access,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed out (guest) in desktop Chrome at 1440 × 900
+2. The Video Editor is open","1. Click 「Projects」 in the rail and note what it asks for
+2. Close what opened
+3. Click 「Creations」 in the rail","Step 1: Projects asks the guest to sign in (today's behaviour, the reference)
+Step 3: Creations asks for sign-in the same way as Projects did in step 1
+Step 3: no creation is listed",P2,R-003,Compare with today's Projects panel as the spec says; no sign-in text is quoted because the spec gives none.,new,New table (REQ-001)
+TC-003,Tabs and lists,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A in desktop Chrome at 1440 × 900
+2. A Video Editor project is open
+3. Creations has not been opened in this browser profile before",Click 「Creations」 in the rail,"The Creations panel opens
+Its tabs read 「Video」, 「Image」, 「Audio」 in this order
+The 「Video」 tab is selected (assumption, Q-1)",P1,R-004,Q-1: the spec does not say which tab is selected on opening; record it.,new,New table (REQ-001)
+TC-004,Tabs and lists,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. The Launcher Creations page is open in a second tab for comparison
+3. Video Editor › Creations panel open","1. Select the 「Video」 tab
+2. Scroll through the whole list
+3. Compare it with the video creations on the Launcher Creations page","Every video creation of every tool on the Creations page is listed
+No image or audio creation is listed
+Each creation shows a 16:9 thumbnail with its duration",P1,"R-005, R-006",,new,New table (REQ-001)
+TC-005,Tabs and lists,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. The Launcher Creations page is open in a second tab for comparison
+3. Video Editor › Creations panel open","1. Select the 「Image」 tab
+2. Scroll through the whole list
+3. Compare it with the image creations on the Launcher Creations page","Every image creation of every tool on the Creations page is listed
+No video or audio creation is listed
+The images show as square thumbnails in three columns",P1,"R-005, R-007",,new,New table (REQ-001)
+TC-006,Tabs and lists,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. The Launcher Creations page is open in a second tab for comparison
+3. Video Editor › Creations panel open","1. Select the 「Audio」 tab
+2. Scroll through the whole list
+3. Compare it with the audio creations on the Launcher Creations page","Every audio creation of every tool on the Creations page is listed
+No video or image creation is listed
+Each audio creation is one row with its name, its tool, its duration, a play control and an add control",P1,"R-005, R-008",,new,New table (REQ-001)
+TC-007,Tabs and lists,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Audio」 tab open",Click the play control of one audio row,"That audio creation plays (sound heard, the control shows it is playing)",P2,R-010,Evidence: screen recording with sound.,new,New table (REQ-001)
+TC-008,Tabs and lists,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Audio」 tab, one audio creation playing",Select the 「Video」 tab,"The audio stops playing
+No sound keeps playing in the background",P2,R-011,KP-029. Evidence: screen recording with sound.,new,New table (REQ-001)
+TC-009,Tabs and lists,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Audio」 tab, one audio creation playing",Click the play control of a second audio row,"The first audio stops
+Only the second audio plays",P2,R-011,KP-029. Evidence: screen recording with sound.,new,New table (REQ-001)
+TC-010,Tabs and lists,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A (one tool name long enough to be cut)
+2. Video Editor › Creations panel open on a tab holding that tool's creation","1. Find the creation whose tool tag is cut
+2. Hover the tool tag","Step 1: the tool tag ends with 「…」
+Step 2: the full tool name shows",P3,R-009,,new,New table (REQ-001)
+TC-011,Tabs and lists,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with an account holding a video creation and an audio creation of 60 seconds or longer
+2. Video Editor › Creations panel open",Read the duration of the 60-second-or-longer video on the 「Video」 tab and of the audio on the 「Audio」 tab,"Each duration carries whole minutes (60 s reads as one minute, e.g. 01:00)
+No duration shows 60 in the seconds place",P3,R-014,KP-060; the duration format itself is not in the spec.,new,New table (REQ-001)
+TC-012,Tabs and lists,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A video tool job started from the Launcher in a second tab and still generating
+3. Video Editor › Creations › 「Video」 tab open","1. Find the creation being generated
+2. Wait for the job to finish without reloading the editor","Step 1: the creation shows today's processing look (the same as the Launcher Creations page shows it)
+Step 2: the creation turns into a normal thumbnail with its duration",P2,R-012,KP-032. The job's credits are spent by the generating tool; use the cheapest video tool.,new,New table (REQ-001)
+TC-013,Tabs and lists,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A video tool job still generating (as in TC-012)
+3. Video Editor › Creations › 「Video」 tab open","1. Click the creation being generated
+2. Drag it to the timeline","Record what each step does (nothing, a message, or a clip)
+Any outcome is recorded as a Fail (question) for PM (Q-9), not a pass",P3,R-012,Q-9.,new,New table (REQ-001)
+TC-014,Tabs and lists,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with an account holding at least one failed result (shown as failed on the Launcher Creations page)
+2. Video Editor › Creations panel open on that result's tab",Look for the failed result in the list (Made with set to its tool),"The failed result is not shown in the panel
+The other creations of that tool are shown",P2,R-013,PM 2026-12-01. A failed result cannot be made on purpose; take one the account already has (Not run when none).,new,New table (REQ-001)
+TC-015,Made with,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Video」 tab open",Open the 「Made with」 dropdown,"「All」 is the selected value before opening
+The first option is 「All」
+After it, each tool that has a video creation is listed once, by tool name A–Z
+No tool without a video creation is listed",P1,R-015,,new,New table (REQ-001)
+TC-016,Made with,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Image」 tab open",Open the 「Made with」 dropdown,"The first option is 「All」
+After it, each tool that has an image creation is listed once, by tool name A–Z
+No tool without an image creation is listed",P1,R-015,,new,New table (REQ-001)
+TC-017,Made with,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Audio」 tab open",Open the 「Made with」 dropdown,"The first option is 「All」
+After it, each tool that has an audio creation is listed once, by tool name A–Z
+No tool without an audio creation is listed",P1,R-015,,new,New table (REQ-001)
+TC-018,Made with,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Video」 tab open","1. In 「Made with」, choose the first tool
+2. In 「Made with」, choose the second tool
+3. In 「Made with」, choose 「All」","Step 1: only the first tool's video creations are listed, and 「Made with」 shows that tool
+Step 1: no tag or chip is added for the choice
+Step 2: only the second tool's creations are listed (the first choice is replaced, never both)
+Step 3: every video creation is listed again",P1,R-016,,new,New table (REQ-001)
+TC-019,Made with,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Video」 tab with 「Made with」 set to a tool that has no image creation","1. Select the 「Image」 tab
+2. Select the 「Video」 tab again","Record the 「Made with」 value and the list after each step
+Any outcome is recorded as a Fail (question) for PM (Q-2), not a pass",P3,R-015,Q-2.,new,New table (REQ-001)
+TC-020,Made with,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Video」 tab open","1. Open the 「Made with」 dropdown
+2. Open the sort dropdown","Step 1: the Made with menu opens against its selector without covering it, every option visible or scrollable
+Step 2: the Made with menu closes and only the sort menu is open
+Step 2: the sort menu opens against its selector without covering it",P3,R-017,KP-051 and KP-058.,new,New table (REQ-001)
+TC-021,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A (video creations with different creation times and names)
+2. Video Editor › Creations › 「Video」 tab, 「Made with」 = 「All」, no search
+3. The sort has not been changed in this browser profile","1. Open the sort dropdown
+2. Choose 「Created (Old-New)」
+3. Choose 「Alphabetical (A-Z)」
+4. Choose 「Alphabetical (Z-A)」
+5. Choose 「Created (New-Old)」","Step 1: the options read 「Created (New-Old)」, 「Created (Old-New)」, 「Alphabetical (A-Z)」, 「Alphabetical (Z-A)」 in this order, and 「Created (New-Old)」 is selected
+Step 1: the list is newest first
+Step 2: the list is oldest first
+Step 3: the list is by name A to Z
+Step 4: the list is by name Z to A
+Step 5: the list is newest first again",P1,R-018,Compare creation times and names with each creation's info card.,new,New table (REQ-001)
+TC-022,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Image」 tab, 「Made with」 = 「All」, no search","1. Choose 「Created (New-Old)」
+2. Choose 「Created (Old-New)」
+3. Choose 「Alphabetical (A-Z)」
+4. Choose 「Alphabetical (Z-A)」","Step 1: newest first
+Step 2: oldest first
+Step 3: by name A to Z
+Step 4: by name Z to A",P2,R-018,,new,New table (REQ-001)
+TC-023,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Audio」 tab, 「Made with」 = 「All」, no search","1. Choose 「Created (New-Old)」
+2. Choose 「Created (Old-New)」
+3. Choose 「Alphabetical (A-Z)」
+4. Choose 「Alphabetical (Z-A)」","Step 1: newest first
+Step 2: oldest first
+Step 3: by name A to Z
+Step 4: by name Z to A",P2,R-018,,new,New table (REQ-001)
+TC-024,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Video」 tab open","1. Choose 「Alphabetical (A-Z)」
+2. Reload the page
+3. Open 「Creations」 again","Step 3: the sort still reads 「Alphabetical (A-Z)」
+Step 3: the list is by name A to Z",P2,R-019,Q-3. Restore 「Created (New-Old)」 after the row.,new,New table (REQ-001)
+TC-025,Sort,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. In the panel the sort is 「Alphabetical (Z-A)」 and on the Launcher Creations page it is something else","1. Open the Launcher Creations page in the same browser profile
+2. Read its sort
+3. Back in the editor, reload and read the panel's sort","Record both sorts after each step
+The panel keeps its own choice after the reload (R-019)
+Whether the Creations page took the panel's value is recorded for PM (Q-3)",P3,R-019,Q-3.,new,New table (REQ-001)
+TC-026,Pin,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations panel open","1. On the 「Video」 tab, hover a thumbnail
+2. On the 「Image」 tab, hover a thumbnail","Each step: 「More」 and pin appear on the hovered thumbnail
+Each step: 「More」 is to the left of pin
+Each step: they go away when the pointer leaves",P1,R-020,,new,New table (REQ-001)
+TC-027,Pin,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Audio」 tab open",Hover an audio row,"「More」 and pin appear on the row, 「More」 to the left of pin (assumption, Q-12)
+Record where on the row they appear",P2,R-020,Q-12: Design changed the audio card's pin and More on 2026-12-29 after this spec version; read the Figma before the run.,new,New table (REQ-001)
+TC-028,Pin,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Image」 tab, nothing pinned, at least seven creations",Hover the fifth creation and click its pin,"The creation moves to the first row as a pinned creation
+A thin divider follows the pinned row
+The other creations start on a new row below the divider
+The pin control shows the pinned state",P1,R-021,KP-050.,new,New table (REQ-001)
+TC-029,Pin,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Image」 tab, one creation pinned",Pin three more creations,"The four pinned creations fill the first row and continue on a second row
+The thin divider follows the last pinned row
+The other creations start on a new row below the divider",P2,R-021,Three columns: four pins take two rows.,new,New table (REQ-001)
+TC-030,Pin,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Image」 tab, four creations pinned",Click the pin of one pinned creation,"The creation leaves the pinned rows and goes back into the list in sort order
+The pin control shows the unpinned state
+Three creations stay pinned before the divider",P2,R-021,,new,New table (REQ-001)
+TC-031,Pin,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Image」 tab, three creations pinned in an order that is neither newest nor name order","1. Choose 「Created (New-Old)」
+2. Choose 「Alphabetical (A-Z)」","Record the order of the pinned creations after each step
+Any outcome is recorded as a Fail (question) for PM (Q-4), not a pass",P3,R-021,Q-4.,new,New table (REQ-001)
+TC-032,Pin,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. The Launcher Creations page open in a second tab
+3. Video Editor › Creations › 「Video」 tab open","1. Pin a video creation in the panel
+2. Reload the Launcher Creations page
+3. Unpin that creation on the Launcher Creations page
+4. In the editor, open another rail panel and open 「Creations」 again","Step 2: the creation shows as pinned on the Creations page
+Step 4: the creation shows as unpinned in the panel",P1,R-022,KP-020.,new,New table (REQ-001)
+TC-033,Pin,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Audio」 tab open","1. Pin an audio creation
+2. Reload the page
+3. Open 「Creations」 › 「Audio」","Step 3: the creation is still pinned and listed first",P2,R-052,KP-031 and KP-068. Unpin after the row.,new,New table (REQ-001)
+TC-034,Search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Video」 tab, 「Made with」 = 「All」",Type part of one video creation's name in the search box,"Only video creations whose names contain the typed text are listed
+No image or audio creation appears",P1,R-023,,new,New table (REQ-001)
+TC-035,Search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Image」 tab open",Type a text no creation name contains (e.g. zzqx9),"The list is empty
+「No results found.」 shows
+「Please try a different search.」 shows",P2,R-024,,new,New table (REQ-001)
+TC-036,Search,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Video」 tab with 「Made with」 set to one tool","1. Type part of a name shared by creations of several tools
+2. Select the 「Audio」 tab","Step 1: only that tool's video creations whose names match are listed (assumption, Q-5)
+Step 2: record whether the search text is kept and what the Audio tab lists, for PM (Q-5)",P3,R-023,Q-5.,new,New table (REQ-001)
+TC-037,More info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. The Launcher Creations page open in a second tab
+3. Video Editor › Creations › 「Video」 tab open",Hover a video creation and click 「More」,"An info card opens with the file name, the creation date and time, the resolution and the duration
+It has 「Download」 and 「Delete」
+The name, date, time and duration are the same creation's as on the Launcher Creations page",P1,R-025,KP-034.,new,New table (REQ-001)
+TC-038,More info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Image」 tab open",Hover an image creation and click 「More」,"The info card shows the file name, the creation date and time and the resolution
+It shows no duration
+It has 「Download」 and 「Delete」",P2,R-025,,new,New table (REQ-001)
+TC-039,More info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Audio」 tab open",Hover an audio row and click 「More」,"The info card shows the file name, the creation date and time and the duration
+It shows no resolution
+It has 「Download」 and 「Delete」",P2,R-025,,new,New table (REQ-001)
+TC-040,More info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. The info card of a video creation is open",Click 「Download」,"A file is downloaded
+It plays the same content, duration and aspect as the creation
+Its extension matches its encoding
+Its file name is recorded for PM (Q-11)",P1,R-026,KP-012 / KP-014 / KP-070; Q-11.,new,New table (REQ-001)
+TC-041,More info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. The info card of an image creation is open",Click 「Download」,"A file is downloaded
+It shows the same image and resolution as the creation
+Its extension matches its encoding
+Its file name is recorded for PM (Q-11)",P2,R-026,Q-11.,new,New table (REQ-001)
+TC-042,More info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. The info card of an audio creation is open",Click 「Download」,"A file is downloaded
+It plays the same audio and duration as the creation
+Its extension matches its encoding
+Its file name is recorded for PM (Q-11)",P2,R-026,Q-11.,new,New table (REQ-001)
+TC-043,More info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. The info card of an image creation is open
+3. The Launcher Creations page's delete confirmation seen once for comparison (opened and cancelled)","1. Click 「Delete」
+2. Cancel the confirmation","Step 1: a delete confirmation opens, the same (title, text, buttons) as the Launcher Creations page's
+Step 2: the confirmation closes and the creation is still listed",P1,R-027,,new,New table (REQ-001)
+TC-044,More info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A, a spare image creation that may be deleted
+2. Its info card is open in the panel","1. Click 「Delete」
+2. Confirm the deletion
+3. Reload the Launcher Creations page and the editor","Step 2: the creation is gone from the panel
+Step 3: the creation is gone from the Creations page
+Step 3: the creation is still gone from the panel",P1,"R-027, R-052",Destructive: uses up one creation. KP-068.,new,New table (REQ-001)
+TC-045,More info card,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A, a spare image creation that may be deleted
+2. That image was added to the open project's timeline from the panel","1. Open its info card in the panel
+2. Click 「Delete」
+3. Confirm the deletion
+4. Play the timeline over the clip","Record whether a warning shows and what happens to the clip on the timeline
+Any outcome is recorded as a Fail (question) for PM (Q-13), not a pass",P3,R-027,Q-13. Destructive.,new,New table (REQ-001)
+TC-046,Empty tabs,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account C (no creations)
+2. A Video Editor project is open",Open 「Creations」 › 「Video」,"「You don’t have any video creations yet」 shows
+A blue 「Explore Video Tools」 button shows",P2,R-028,The apostrophe in 「don’t」 is the spec's curly one.,new,New table (REQ-001)
+TC-047,Empty tabs,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account C (no creations)
+2. Video Editor › Creations panel open",Select the 「Image」 tab,"「You don’t have any image creations yet」 shows
+A blue 「Explore Image Tools」 button shows",P2,R-029,,new,New table (REQ-001)
+TC-048,Empty tabs,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account C (no creations)
+2. Video Editor › Creations panel open",Select the 「Audio」 tab,"「You don’t have any audio creations yet」 shows
+A blue 「Explore Audio Tools」 button shows",P2,R-030,,new,New table (REQ-001)
+TC-049,Empty tabs,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account C (no creations)
+2. Video Editor › Creations › 「Video」 tab open",Click 「Explore Video Tools」,"The Launcher opens in a new browser tab
+The editor tab stays open with its project
+Record which Launcher page opens (Q-15)",P2,R-031,KP-044; Q-15.,new,New table (REQ-001)
+TC-050,Empty tabs,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account C (no creations)
+2. Video Editor › Creations panel open","1. On the 「Image」 tab, click 「Explore Image Tools」
+2. Back in the editor tab, on the 「Audio」 tab, click 「Explore Audio Tools」","Each step: the Launcher opens in a new browser tab and the editor tab stays open
+Each step: record which Launcher page opens (Q-15)",P2,R-031,Q-15.,new,New table (REQ-001)
+TC-051,Add to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A new, empty Video Editor project with no aspect ratio chosen yet
+3. Creations › 「Video」 tab open","1. Drag a video creation to the timeline
+2. Confirm the aspect ratio prompt with its preselected ratio","Step 1: today's aspect ratio prompt opens and nothing is added yet
+Step 2: the video is added to the timeline as the main clip
+Step 2: the clip plays the creation with its full duration",P1,"R-036, R-034",,new,New table (REQ-001)
+TC-052,Add to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A new, empty Video Editor project with no aspect ratio chosen yet
+3. Creations › 「Image」 tab open","1. Drag an image creation to the timeline
+2. Cancel the aspect ratio prompt","Step 1: the aspect ratio prompt opens
+Step 2: nothing is added to the timeline (assumption, Q-10)
+Record any other outcome for PM (Q-10)",P2,R-036,Q-10. The v6.2 spec 「Video Editor: Change Aspect Ratio」 removes this prompt; update TC-051 and TC-052 when it lands.,new,New table (REQ-001)
+TC-053,Add to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A Video Editor project that already has an aspect ratio and one main clip
+3. Creations › 「Video」 tab open",Drag a video creation to the timeline after the existing clip,"The video is added as a main clip where it was dropped
+It plays the creation's content with its full duration
+No aspect ratio prompt opens",P1,R-034,,new,New table (REQ-001)
+TC-054,Add to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A Video Editor project that already has an aspect ratio and one main clip
+3. Creations › 「Video」 tab open",Click a video creation,"「Drag a video to the timeline to add it.」 shows and nothing is added (today's rule, assumption, Q-6)
+Any other outcome is recorded as a Fail (question) for PM (Q-6)",P2,R-034,Q-6: this spec says click or drag; the Uploads panel spec (today's rule) says video is drag only.,new,New table (REQ-001)
+TC-055,Add to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A Video Editor project with one main clip, the playhead in its middle
+3. Creations › 「Image」 tab open",Click an image creation,"The image is added as a PiP at the playhead
+The PiP shows the creation's image",P1,R-032,Today's rule from the Uploads panel spec (KC:S15).,new,New table (REQ-001)
+TC-056,Add to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A Video Editor project with one main clip
+3. Creations › 「Image」 tab open",Drag an image creation to the timeline after the main clip,"The image is added as a main clip where it was dropped
+It shows the creation's image",P1,R-033,,new,New table (REQ-001)
+TC-057,Add to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A Video Editor project with one main clip
+3. Creations › 「Image」 tab open",Drag an image creation onto the viewer,"The image is added as a photo PiP
+It shows the creation's image",P2,R-033,,new,New table (REQ-001)
+TC-058,Add to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A Video Editor project with one main clip and no music
+3. Creations › 「Audio」 tab open",Click the add control of an audio row,"The audio is added to the audio track at the playhead
+Playing the timeline plays that creation's audio",P1,R-035,,new,New table (REQ-001)
+TC-059,Add to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A Video Editor project with one main clip and a music clip covering the playhead
+3. Creations › 「Audio」 tab open","1. Click the add control of a different audio row
+2. Record the dialog and its buttons
+3. Confirm the replacement","Step 1: a confirmation opens before anything changes
+Step 2: which dialog shows (Add / Replace choice, or a replace confirmation) and its other answers are recorded for PM (Q-8)
+Step 3: the new audio replaces the current music track and the old music is gone",P1,R-037,Q-8. Evidence: screen recording with sound.,new,New table (REQ-001)
+TC-060,Add to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A Video Editor project with one main clip and no music
+3. Creations › 「Audio」 tab open",Drag an audio row to the timeline,"Record whether the audio is added and where
+Any outcome is recorded for PM (Q-7)",P3,R-035,Q-7: this spec says click or drag; the Uploads panel spec says audio is added with + only.,new,New table (REQ-001)
+TC-061,Add to the timeline,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A project holding a video, an image and an audio clip added from the panel (TC-053, TC-055, TC-058)","1. Close the editor tab
+2. Open the project again from 「Projects」","The three clips are loaded in their places
+Each plays its creation (no blank or missing clip)",P3,R-053,KP-035.,new,New table (REQ-001)
+TC-062,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. The Launcher Creations page open in a second tab
+3. Video Editor › Creations › 「Video」 tab open",Compare the thumbnails with the creations the Creations page marks as needing an upgrade,"Each video creation that needs an upgrade carries a small premium icon at the top-left of its thumbnail
+No other video creation carries the icon",P1,"R-038, R-039",,new,New table (REQ-001)
+TC-063,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. Video Editor › Creations › 「Image」 tab open",Look at the image thumbnails,"Each image creation that needs an upgrade carries a small premium icon at the top-left of its thumbnail
+No other image creation carries the icon",P2,"R-038, R-039",,new,New table (REQ-001)
+TC-064,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. Video Editor › Creations › 「Audio」 tab open",Look at the audio rows,"Each audio creation that needs an upgrade carries a small premium icon on its row (at the row's left, assumption, Q-14)
+No other audio row carries the icon
+Record where the icon sits",P2,"R-038, R-039",Q-14 (final look by Design).,new,New table (REQ-001)
+TC-065,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. A Video Editor project with one main clip
+3. Creations › 「Video」 tab open",Drag a video creation with the premium icon to the timeline,"Nothing is added to the timeline
+A dialog opens titled 「Upgrade to use this creation」
+Its text reads 「This creation has a watermark on your current plan. Upgrade to use it without a watermark and unlock all premium features.」
+It has an 「Upgrade now」 button",P1,"R-040, R-043",KP-041.,new,New table (REQ-001)
+TC-066,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. A Video Editor project with one main clip
+3. Creations › 「Video」 tab open",Click a video creation with the premium icon,"Nothing is added to the timeline
+The 「Upgrade to use this creation」 dialog opens",P2,R-040,,new,New table (REQ-001)
+TC-067,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. A Video Editor project with one main clip
+3. Creations › 「Image」 tab open",Click an image creation with the premium icon,"Nothing is added to the timeline
+The 「Upgrade to use this creation」 dialog opens",P1,R-040,,new,New table (REQ-001)
+TC-068,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. A Video Editor project with one main clip
+3. Creations › 「Image」 tab open",Drag an image creation with the premium icon to the timeline,"Nothing is added to the timeline
+The 「Upgrade to use this creation」 dialog opens",P2,R-040,,new,New table (REQ-001)
+TC-069,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. A Video Editor project with one main clip
+3. Creations › 「Audio」 tab open",Click the add control of an audio row with the premium icon,"Nothing is added to the timeline
+The 「Upgrade to use this creation」 dialog opens",P1,R-040,,new,New table (REQ-001)
+TC-070,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. The 「Upgrade to use this creation」 dialog open after clicking an image with the premium icon",Close the dialog with its close control,"The dialog closes
+The timeline is unchanged (same clips as before the click)
+The Creations panel is still open",P1,R-044,,new,New table (REQ-001)
+TC-071,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. The 「Upgrade to use this creation」 dialog open",Click 「Upgrade now」,"Today's subscription dialog opens
+No purchase is made in this row (close the subscription dialog)",P1,R-043,Never buy: stop at the subscription dialog.,new,New table (REQ-001)
+TC-072,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. Video Editor › Creations › 「Video」 tab open","1. Open 「More」 on a video creation with the premium icon
+2. Click 「Download」","Step 2: the 「Upgrade to use this creation」 dialog opens
+Step 2: no file is downloaded",P1,R-041,,new,New table (REQ-001)
+TC-073,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. Video Editor › Creations › 「Image」 tab open","1. Pin an image creation with the premium icon
+2. Type part of its name in the search box
+3. Clear the search and unpin it","Step 1: it moves to the pinned row and keeps its premium icon, with no upgrade dialog
+Step 2: it is listed among the matches with its icon
+Step 3: it goes back into the list",P2,R-042,,new,New table (REQ-001)
+TC-074,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B
+2. The Launcher Creations page open in a second tab","1. On the Creations page, click a creation with the premium icon and note its dialog
+2. In the editor panel, click the same creation","Step 2: the dialog is the same as in step 1 (title, text, button and look)",P3,R-046,PM 2026-12-01: one dialog for the Creations page and both editors.,new,New table (REQ-001)
+TC-075,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B, a spare creation with the premium icon that may be deleted
+2. Its info card is open in the panel","1. Click 「Delete」
+2. Confirm the deletion","Step 1: the usual delete confirmation opens (no upgrade dialog)
+Step 2: the creation is gone from the panel",P2,R-042,Destructive: run last in the Account B group.,new,New table (REQ-001)
+TC-076,Creations that need an upgrade,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account B after its plan was upgraded so the watermark no longer applies
+2. A Video Editor project with one main clip
+3. Creations panel open","1. Look at the creations that carried the premium icon
+2. Click one image creation among them","Step 1: the premium icon is gone
+Step 2: the image is added at the playhead as usual, with no upgrade dialog",P2,R-045,Parked: needs an upgrade purchase (needs: purchase). Never buy to run it; Blocked until a free route (a test plan switch) is agreed.,new,New table (REQ-001)
+TC-077,Errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with an account holding a creation the Video Editor cannot use (e.g. an unsupported codec)
+2. A Video Editor project with one main clip",Add that creation from the Creations panel,"The editor's existing error for that media shows
+Nothing is added to the timeline
+The panel does not stay in a processing state",P2,R-047,KP-006. Parked until such a creation is known (needs: unusable-creation fixture).,new,New table (REQ-001)
+TC-078,Errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A Video Editor project with one main clip
+3. Chrome DevTools blocks the image creation's file request (request blocking), the network otherwise up
+4. Creations › 「Image」 tab open",Click that image creation,"An error dialog shows 「Could not link to server. Check your network connection and then try again.」
+The timeline is unchanged
+The page does not reload",P2,R-048,KC#207ac59a3437 (PM 2026-12-28). KP-010. Block only the file URL; record the URL pattern used.,new,New table (REQ-001)
+TC-079,Errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A Video Editor project with one main clip
+3. Chrome DevTools blocks the audio creation's file request, the network otherwise up
+4. Creations › 「Audio」 tab open",Click the add control of that audio row,"An error dialog shows 「Could not link to server. Check your network connection and then try again.」
+The timeline is unchanged",P2,R-048,KC#207ac59a3437.,new,New table (REQ-001)
+TC-080,Errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. A Video Editor project with one main clip
+3. Creations › 「Image」 tab open, Chrome DevTools network set to Offline",Click an image creation,"The existing 「Your network connection was lost.」 dialog shows
+Nothing is added to the timeline",P2,R-049,KC#207ac59a3437. Set the network back to online after the row.,new,New table (REQ-001)
+TC-081,Kept state,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with Account A
+2. Video Editor › Creations › 「Image」 tab, 「Made with」 set to one tool, sort 「Alphabetical (Z-A)」, a search typed","1. Click 「Text」 in the rail
+2. Click 「Creations」 in the rail","Step 2: the 「Image」 tab is still selected
+Step 2: 「Made with」, the sort and the search are as they were
+Step 2: the list is the same as before step 1",P3,R-051,KP-028. Restore the default sort after the row.,new,New table (REQ-001)

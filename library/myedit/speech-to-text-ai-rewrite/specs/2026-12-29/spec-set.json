@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/speech-to-text-ai-rewrite",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T12:36:05.045Z",
+  "spec_set_sha256": "99720558179505801bc29f87fb65ecd8de78de3b056deffc01444eb08781ddd3",
+  "files": [
+    {
+      "name": "kc-speech-to-text-ai-rewrite-20261229-3b77be5.md",
+      "sha256": "640cc8480c007b7eaddee3215fda1916666ece32d474e02875c4f6e7abd1d323",
+      "bytes": 18430
+    }
+  ]
+}

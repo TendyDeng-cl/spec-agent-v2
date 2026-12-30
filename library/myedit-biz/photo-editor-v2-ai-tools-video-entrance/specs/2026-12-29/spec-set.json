@@ -1,0 +1,32 @@
+{
+  "feature": "myedit-biz/photo-editor-v2-ai-tools-video-entrance",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T06:41:46.038Z",
+  "spec_set_sha256": "ae26aa4e7d7381368e8b31d02e25820ac8b6df9640140947ed03dd2ee24d6bba",
+  "files": [
+    {
+      "name": "kc-photo-editor-v2-ai-tools-video-entrance-20261229-f4dae64.md",
+      "sha256": "a61574047bfdbc66b548258213b8f452d436f7b8f96a60a357b2cda295b1c025",
+      "bytes": 6087
+    }
+  ],
+  "source_priority": [
+    "pm"
+  ],
+  "knowledge_center": {
+    "connection": "cl-knowledge-center-myedit-biz",
+    "path": "myedit-biz/features/photo-editor-v2-ai-tools-video-entrance.md",
+    "version": "f4dae64e4f95bbff495468373d4c9236fc2d9434",
+    "status": "ready_for_rd",
+    "updated": "2026-12-11",
+    "read": "2026-12-29",
+    "jira": "MB-500"
+  },
+  "figma_not_read": {
+    "reason": "Not read in this run and not owed (task brief 2026-12-29); no MyEdit Biz Design exists (#c835ce2165a2).",
+    "video_tool_popup_dialog": "https://www.figma.com/design/UPxQp333YeHO4XIJwUnxaQ/?node-id=3201-5927",
+    "image_to_video_flow": "https://www.figma.com/design/UPxQp333YeHO4XIJwUnxaQ/?node-id=3180-188941",
+    "myedit_ui_reference": "https://www.figma.com/design/0mEboBdpPsDa6oodR38edR/Photo-Editor-V2?node-id=4123-24394"
+  },
+  "note": "Knowledge Center text spec set (no PDF, no Figma read). Rows wait for a demo build with the feature (RD started 2026-12-29)."
+}

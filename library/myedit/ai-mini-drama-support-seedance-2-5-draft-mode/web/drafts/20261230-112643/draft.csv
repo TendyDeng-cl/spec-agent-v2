@@ -1,0 +1,529 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Landing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo in Chrome (1440 × 900)
+2. AI Mini Drama Landing open","1. Open the model dropdown
+2. Read the list and the 「Seedance 2.5 Draft」 option
+3. Select 「Seedance 2.5 Draft」
+4. Reload the page and open the model dropdown again","「Seedance 2.5 Draft」 is listed directly below 「Seedance 2.5」
+A 「NEW」 badge follows the name 「Seedance 2.5 Draft」
+The option's description reads 「Fast, low-cost 480p drafts. Finalize the ones you like in 1080p.」
+Steps 3–4: record whether the 「NEW」 badge is still shown (Q-6)",P2,"R-001, R-002, R-004","Q-6: the NEW badge rule is not stated in this spec; record, do not fail on its disappearing.",new,New table
+TC-002,Landing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo in Chrome (1440 × 900)
+2. A new AI Mini Drama project not started yet","Open AI Mini Drama Landing","The model field shows 「Seedance 2.5 Flash」
+Resolution shows 「720p」
+No Draft mode bubble or Draft status appears",P1,R-003,,new,New table
+TC-003,Landing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with fresh test account A, which has never selected 「Seedance 2.5 Draft」
+2. AI Mini Drama Landing open","Select 「Seedance 2.5 Draft」 in the model dropdown","A blue bubble appears below the model field
+Its title reads 「What's Draft mode?」
+Its body reads 「Make quick, low-cost 480p drafts first, then finalize the videos you like. Finalized videos are 1080p.」
+Its button reads 「Got it」
+The bubble does not cover the model field, the input box or the send control",P2,R-009,"One-way state: run before any other row on account A. Accounts A, B, C must each be new to Draft mode (fixtures.md).",new,New table
+TC-004,Landing,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-003 done on account A, bubble showing","1. Press 「Got it」
+2. Select 「Seedance 2.5 Flash」
+3. Select 「Seedance 2.5 Draft」 again
+4. Reload Landing
+5. Select 「Seedance 2.5 Draft」","Step 1: the bubble closes
+Steps 3 and 5: the bubble does not appear again",P2,R-010,,new,New table
+TC-005,Landing,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-004 done on account A
+2. An account A project started with 「Seedance 2.5 Flash」 is in Storyboard","Select 「Seedance 2.5 Draft」 in Storyboard's model dropdown","No Draft mode bubble appears in Storyboard",P3,R-010,Once per account covers Landing and Storyboard together.,new,New table
+TC-006,Storyboard,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with fresh test account B, which has never selected 「Seedance 2.5 Draft」
+2. An account B project started with 「Seedance 2.5 Flash」 is in Storyboard","1. Select 「Seedance 2.5 Draft」 in Storyboard's model dropdown
+2. Press 「Got it」
+3. Open AI Mini Drama Landing
+4. Select 「Seedance 2.5 Draft」","Step 1: a blue bubble appears below Storyboard's model field
+Step 1: its title reads 「What's Draft mode?」
+Step 1: its body reads 「Make quick, low-cost 480p drafts first, then finalize the videos you like. Finalized videos are 1080p.」
+Step 2: the bubble closes
+Step 4: no bubble appears on Landing",P2,"R-009, R-010","One-way state: first Draft selection on account B must be in Storyboard.",new,New table
+TC-007,Landing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in with fresh test account C, which has never selected 「Seedance 2.5 Draft」
+2. AI Mini Drama Landing open","1. Select 「Seedance 2.5 Draft」
+2. Without pressing 「Got it」, select 「Seedance 2.5 Flash」
+3. Select 「Seedance 2.5 Draft」 again
+4. Reload Landing
+5. Select 「Seedance 2.5 Draft」","Step 1: the Draft mode bubble appears
+Steps 3 and 5: record whether the bubble appears again
+Any outcome is recorded as a question for PM (Q-4), not a pass or a fail",P3,R-010,Q-4 observing row. Account C is spent by this row.,new,New table
+TC-008,Landing,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-004 done on account A
+2. A second Chrome profile signed in with account A","1. Open AI Mini Drama Landing in the second profile
+2. Select 「Seedance 2.5 Draft」","No Draft mode bubble appears",P3,R-010,"Once per account, not per browser.",new,New table
+TC-009,Landing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo in Chrome (1440 × 900)
+2. AI Mini Drama Landing open with 「Seedance 2.5 Flash」","1. Select 「Seedance 2.5 Draft」
+2. Open the Resolution dropdown","Step 1: the model field shows 「Seedance 2.5 Draft」
+Step 1: Resolution shows 「480p」 without being chosen
+Step 2: 「480p」 is the only Resolution option",P1,R-005,,new,New table
+TC-010,Landing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo in Chrome (1440 × 900)
+2. AI Mini Drama Landing open with 「Seedance 2.5 Flash」","1. Set Duration, Aspect Ratio and Language to values other than their defaults and note them
+2. Note the options of Duration, Aspect Ratio and Language
+3. Select 「Seedance 2.5 Draft」
+4. Open the Duration, Aspect Ratio and Language dropdowns","Step 3: Duration, Aspect Ratio and Language keep the values set in step 1
+Step 4: each dropdown lists the same options as in step 2",P2,R-006,The option values are not in this spec; they are compared with Seedance 2.5 Flash on the same page.,new,New table
+TC-011,Landing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo in Chrome (1440 × 900)
+2. AI Mini Drama Landing open with 「Seedance 2.5 Draft」 selected (Resolution 「480p」)","Select 「Seedance 2.5 Flash」 in the model dropdown","The model field shows 「Seedance 2.5 Flash」
+Resolution shows 「720p」
+The Resolution dropdown offers more than 「480p」",P1,"R-007, R-003",,new,New table
+TC-012,Landing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo in Chrome (1440 × 900)
+2. AI Mini Drama Landing open with 「Seedance 2.5 Draft」 selected (Resolution 「480p」)","Select 「Seedance 2.5」 in the model dropdown","The model field shows 「Seedance 2.5」
+Resolution shows 「720p」",P2,R-007,,new,New table
+TC-013,Landing,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo in Chrome (1440 × 900) with enough credits
+2. AI Mini Drama Landing open with 「Seedance 2.5 Draft」 selected","1. Open a template and note what it fills in
+2. Type a story idea in the input box
+3. Send it","Steps 1–2: the template and the input box behave as with 「Seedance 2.5 Flash」
+Step 3: the Story Outline is generated as without Draft mode",P2,R-008,Compare with the same steps on 「Seedance 2.5 Flash」 (parent table).,new,New table
+TC-014,Story Outline · Characters & Scenes,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on demo in Chrome (1440 × 900) with enough credits
+2. TC-013 done: a project started with 「Seedance 2.5 Draft」 is on Story Outline","1. Continue to Characters & Scenes
+2. Continue to Storyboard","Steps 1–2: Story Outline and Characters & Scenes show no Draft-specific control, text or price
+Steps 1–2: both steps work as without Draft mode
+Step 2: Storyboard opens",P2,R-011,This project (fixture project D) is used by the Storyboard and Video Production rows.,new,New table
+TC-015,Storyboard,"The test site runs a build with this feature (confirmed by QA), and:
+1. Fixture project D (started with 「Seedance 2.5 Draft」) in Storyboard","1. Read the model field
+2. Open the Resolution dropdown","The model field shows 「Seedance 2.5 Draft」
+Resolution shows 「480p」
+「480p」 is the only Resolution option",P1,"R-012, R-011",,new,New table
+TC-016,Storyboard,"The test site runs a build with this feature (confirmed by QA), and:
+1. Fixture project D in Storyboard with 「Seedance 2.5 Draft」","1. Read the CTA and its credits
+2. Select 「Seedance 2.5 Flash」 and read the CTA credits
+3. Select 「Seedance 2.5 Draft」 again","Step 1: the CTA reads 「Generate Video」 with a credit amount (record it as the Draft price)
+Step 2: the credits change to the Seedance 2.5 Flash price (record it)
+Step 3: the CTA shows the Draft price of step 1 again",P1,R-013,"Q-3: no price is in the spec; record both. Do not generate here.",new,New table
+TC-017,Storyboard,"The test site runs a build with this feature (confirmed by QA), and:
+1. Fixture project D in Storyboard","Open Storyboard's model dropdown","The list is the same as on Landing
+「Seedance 2.5 Draft」 sits directly below 「Seedance 2.5」 with the 「NEW」 badge
+Its description reads 「Fast, low-cost 480p drafts. Finalize the ones you like in 1080p.」",P2,"R-015, R-004, R-002",Q-6 for the NEW badge.,new,New table
+TC-018,Storyboard,"The test site runs a build with this feature (confirmed by QA), and:
+1. Fixture project D in Storyboard with 「Seedance 2.5 Draft」 and enough credits","1. Edit one paragraph of a scene
+2. Regenerate one storyboard","Steps 1–2: both work as without Draft mode
+The model stays 「Seedance 2.5 Draft」 and Resolution 「480p」",P2,R-014,,new,New table
+TC-019,Storyboard,"The test site runs a build with this feature (confirmed by QA), and:
+1. A second project started with 「Seedance 2.5 Draft」 in Storyboard (fixture project E)
+2. Enough credits","1. Select 「Seedance 2.5 Flash」
+2. Open the Resolution dropdown
+3. Press 「Generate Video」 and confirm","Step 1: Resolution shows 「720p」
+Step 2: the dropdown shows Seedance 2.5 Flash's resolutions, not only 「480p」
+Step 3: Video Production shows normal videos with no Draft tag on the cards and no Draft status on the player",P1,R-016,Project E is a normal (non-Draft) project afterwards and serves TC-041.,new,New table
+TC-020,Storyboard,"The test site runs a build with this feature (confirmed by QA), and:
+1. A project started with 「Seedance 2.5 Flash」 on Landing is in Storyboard (fixture project F)
+2. Enough credits","1. Select 「Seedance 2.5 Draft」
+2. Read Resolution
+3. Press 「Generate Video」 and confirm","Step 2: Resolution shows 「480p」 and it is the only option
+Step 3: every card in Video Production shows 「Draft · 14d left」
+Step 3: the player shows 「Draft · 480p · 14 days left」",P1,R-017,Storyboard entry into Draft mode (Entry points).,new,New table
+TC-021,Storyboard,"The test site runs a build with this feature (confirmed by QA), and:
+1. Fixture project D in Storyboard with 「Seedance 2.5 Draft」, at least 3 scenes
+2. Enough credits for the Draft price recorded in TC-016","1. Note the credit balance
+2. Press 「Generate Video」 and confirm
+3. Wait for Video Production
+4. Read the balance without reloading","No credit-shortage dialog appears
+Step 4: the balance went down by exactly the Draft price shown on 「Generate Video」
+Video Production opens with every scene's video",P1,"R-013, R-082, R-084","Q-3. Project D now holds 480p drafts (fixture for Video Production rows); keep at least 3 videos.",new,New table
+TC-022,Video Production,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-021 just done on project D (videos generated a few minutes ago)","1. Look at each video card
+2. Play the first video","Each video has a single version and no version number is shown
+Each card shows 「Draft · 14d left」 at its top left
+Step 2: the player shows 「Draft · 480p · 14 days left」 at its top left",P1,"R-018, R-019, R-020, R-026, R-027","Q-1: the rows assume 14 days. The 480p itself is checked on the exported file (TC-054).",new,New table
+TC-023,Video Production,"The test site runs a build with this feature (confirmed by QA), and:
+1. Account A (TC-004 done) has never entered Video Production with a Draft mode project
+2. An account A project generated with 「Seedance 2.5 Draft」 just finished generating","Open its Video Production","A blue bubble appears above 「Export Video」
+Its title reads 「Finalize your drafts in 1080p」
+Its body reads 「Your videos are 480p drafts. Click Export Video to finalize the ones you like in 1080p.」
+Its button reads 「Got it」
+The bubble does not cover 「Export Video」",P2,R-021,One-way state: before any other Video Production row on account A.,new,New table
+TC-024,Video Production,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-023 done, bubble showing","1. Press 「Got it」
+2. Reload the page
+3. Open another Draft mode project of account A in Video Production","Step 1: the bubble closes
+Steps 2–3: the bubble does not appear again",P2,R-022,,new,New table
+TC-025,Video Production,"The test site runs a build with this feature (confirmed by QA), and:
+1. Account B (TC-006 done) has never entered Video Production with a Draft mode project
+2. An account B Draft mode project just finished generating, its Video Production open with the bubble showing","1. Click 「Export Video」 without pressing 「Got it」
+2. Close the popup with 「✕」
+3. Reload the page","Step 1: the Export Video popup opens and the bubble is gone
+Step 3: the bubble does not appear again",P2,"R-022, R-023",,new,New table
+TC-026,Video Production,"The test site runs a build with this feature (confirmed by QA), and:
+1. Project D in Video Production with drafts","1. Press 「Subtitle」 and look at the player
+2. Press 「Subtitle」 again
+3. Press 「Previous」
+4. Return to Video Production","Steps 1–2: subtitles behave as without Draft mode
+Step 3: Storyboard opens
+Step 4: the drafts and their Draft tags are still there",P2,R-024,,new,New table
+TC-027,Video Production,"The test site runs a build with this feature (confirmed by QA), and:
+1. Project D in Video Production, every selected version a draft","Press 「Open in Editor」","A new tab opens the Video Editor with the project's clips
+The clips are the selected draft versions at 480p
+The AI Mini Drama tab stays on Video Production",P2,R-025,Check the clip resolution in the editor's clip info.,new,New table
+TC-028,Video Production,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-060 done: project D has a video whose selected version is finalized","Press 「Open in Editor」","The finalized video's clip in the Video Editor is its 1080p version
+The other clips are their selected draft versions",P2,R-025,,new,New table
+TC-029,Video Production,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project where every video's selected version is finalized (fixture project G, made with TC-056 on every video)","1. Press 「Export Video」
+2. Play the downloaded file","Step 1: no Export Video popup opens
+Step 1: the video is exported directly, as without Draft mode
+Step 2: the file plays and matches the preview
+The file name and extension are those of AI Mini Drama's existing export",P1,"R-023, R-087",,new,New table
+TC-030,Draft status,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-060 done: a project D video has draft version 1 and finalized version 2, version 2 selected","1. Look at the card and the player
+2. Choose version 1
+3. Choose version 2","Step 1: the card shows no status tag and the player shows no Draft status
+Step 2: the card shows that draft's 「Draft · {N}d left」 tag and the player its 「Draft · 480p · {N} days left」 status
+Step 3: the tag and the player status disappear again",P1,"R-032, R-031, R-056",,new,New table
+TC-031,Draft status,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project with a video whose version 1 draft is at least 1 day old and whose version 2 is a draft made just before the row (Regenerate All)","1. Choose version 1 and read the card tag
+2. Choose version 2 and read the card tag","Step 1: the tag shows version 1's own time left (fewer days than 14)
+Step 2: the tag shows 「Draft · 14d left」",P2,R-032,"Needs: a draft at least 1 day old (a 1-day wait, or Q-13).",new,New table
+TC-032,Draft status,"The test site runs a build with this feature (confirmed by QA), and:
+1. Project D in Video Production, generation completion time of video 1 noted from TC-021","Hover video 1's card tag","A tooltip reads 「This draft expires on {date}. Finalize it before then to get the 1080p version.」
+{date} is 14 days after video 1's generation completed
+Record the date format (Q-5)",P2,"R-033, R-026","Q-1, Q-5.",new,New table
+TC-033,Draft status,"The test site runs a build with this feature (confirmed by QA), and:
+1. A project D video with two versions","Hover a version number","The hover behaves as in a project made without Draft mode (compare with project E)",P3,R-034,,new,New table
+TC-034,Draft status,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project whose draft finished generating 19 hours ago (13 days 5 hours left)","Read the card tag","The tag reads 「Draft · 14d left」 in normal style",P2,R-027,"Needs: a 19-hour wait (or Q-13).",new,New table
+TC-035,Draft status,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project with a draft that has 73 hours left and another version on the same video","1. Read the card tag and the version number
+2. Open 「Export Video」 and read that row's status","Step 1: the tag reads 「Draft · 4d left」 in normal style
+Step 1: no dot shows under the version number
+Step 2: the status reads 「Draft · 4d left」 in normal style",P2,"R-029, R-030",Needs: an aged draft (Q-13).,new,New table
+TC-036,Draft status,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project with a draft that has 72 hours left or a little less and another version on the same video","1. Read the card tag and the version number
+2. Open 「Export Video」 and read that row's status","Step 1: the tag reads 「Draft · 3d left」 in warning style
+Step 1: a dot shows under the version number and the number keeps its colour
+Step 2: the status reads 「Draft · 3d left」 in warning style
+Nothing else on the card or the player is marked",P2,"R-029, R-030",Needs: an aged draft (Q-13).,new,New table
+TC-037,Draft status,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project with a draft that has between 24 and 48 hours left","Read the card tag","The tag reads 「Draft · 2d left」 in warning style",P3,R-029,Needs: an aged draft (Q-13).,new,New table
+TC-038,Draft status,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project with a draft that has 23 hours 30 minutes left","1. Read the card tag
+2. Play the video and read the player status","Step 1: the tag reads 「Draft · 24h left」 in warning style
+Step 2: record the player's status text (Q-9)",P2,R-028,"Needs: an aged draft (Q-13). Q-9: the spec writes the player's status only in days.",new,New table
+TC-039,Draft status,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project with a draft that has under 1 hour left","Read the card tag","The tag reads 「Draft · 1h left」 in warning style",P3,R-028,Needs: an aged draft (Q-13).,new,New table
+TC-040,Draft status,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project with a video whose draft version 1 has expired and that has a second version","1. Read the card tag and the thumbnail
+2. Hover the tag
+3. Play version 1
+4. Choose version 2
+5. Choose version 1 again","Step 1: the tag reads 「Draft · Expired」 and the thumbnail is not dimmed
+Step 2: a tooltip reads 「This draft can no longer be finalized. Regenerate it to make a new draft.」
+Step 3: the video plays
+Steps 4–5: the versions switch",P2,"R-035, R-036",Needs: an expired draft (Q-13).,new,New table
+TC-041,Draft status,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-019 done: project E holds videos made with 「Seedance 2.5 Flash」","1. Look at the cards
+2. Play a video","No card shows a status tag
+The player shows no Draft status",P2,R-031,,new,New table
+TC-042,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. Project D in Video Production with M videos, every selected version a draft","Press 「Export Video」","The Export Video popup opens
+The subtitle reads 「Finalize your 480p drafts in 1080p, or export the selected videos as they are.」
+Every video has a row with a checkbox, a thumbnail, 「Video N」 with the scene name, a version dropdown and a status
+Every row is checked
+Each row's version is the one selected on Video Production
+The top right reads 「M of M videos selected」 with the real count
+Finalize settings show Model 「Seedance 2.5」 and Resolution 「1080p」",P1,"R-023, R-037, R-038, R-039, R-040, R-041",,new,New table
+TC-043,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. The Export Video popup open on project D","Hover a row's thumbnail","The thumbnail plays that video",P3,R-037,,new,New table
+TC-044,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. The Export Video popup open on project D, every row checked","1. Read the credits on 「Finalize」
+2. Uncheck one row","Step 2: the top right reads 「M-1 of M videos selected」 with the real numbers
+Step 2: the credits on 「Finalize」 go down by that video's Finalize credits",P1,"R-039, R-045",Q-3: record the per-video Finalize price.,new,New table
+TC-045,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. The Export Video popup open on project D with one row unchecked","1. Press 「Select all」
+2. Press 「Select all」 again
+3. Look at 「Finalize」 and 「Export」","Step 1: record whether every row becomes checked (Q-15)
+Step 2: every row is unchecked and the top right reads 「0 of M videos selected」
+Step 3: 「Finalize」 is disabled
+Step 3: record what 「Export」 does with no row checked (Q-7), as a question for PM, not a pass",P2,"R-039, R-045","Q-7, Q-15.",new,New table
+TC-046,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. The Export Video popup open on project D
+2. Credit balance noted","1. Uncheck a row and change another row's version
+2. Press 「✕」","The popup closes
+No video is finalized or exported
+The versions selected on Video Production are unchanged
+The credit balance is unchanged",P2,R-042,,new,New table
+TC-047,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. The Export Video popup open on project D","1. Click the Model setting under Finalize settings
+2. Click the Resolution setting","Steps 1–2: nothing opens and nothing can be chosen
+Model stays 「Seedance 2.5」 and Resolution stays 「1080p」
+No other model such as 「Seedance 2.5 Flash」 is offered",P2,R-041,,new,New table
+TC-048,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-060 done: a project D video has draft version 1 and finalized version 2, version 2 selected
+2. The Export Video popup open","Open that video's version dropdown","Both versions are listed, each with a thumbnail and its version number
+Version 1 shows its Draft time left
+Version 2 shows 「Final · 1080p」
+Version 2 has a check mark",P2,R-049,,new,New table
+TC-049,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. The same video as TC-048, version 2 selected on Video Production","1. In the popup choose version 1 for that video
+2. Close the popup with 「✕」
+3. Open 「Export Video」 again
+4. Choose version 1 for that video
+5. Press 「Export」","Step 2: Video Production still has version 2 selected
+Step 3: the row shows version 2 again
+Step 5: the export uses version 1
+Step 5: Video Production still has version 2 selected",P2,R-050,,new,New table
+TC-050,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. The same video as TC-048 with version 2 (finalized) selected, the other videos drafts
+2. Credit balance noted
+3. The Export Video popup open, every row checked","1. Read that row and the bottom of the popup
+2. Read the credits on 「Finalize」
+3. Press 「Finalize」","Step 1: below the status the row reads 「Already 1080p · can't be finalized」
+Step 1: the bottom reads 「1 selected videos can't be finalized and will be skipped.」 (record the exact wording, Q-9)
+Step 2: the credits cover only the draft rows
+Step 3: the finalized video gets no new version
+Step 3: the balance goes down by exactly the credits of step 2",P1,"R-046, R-047, R-048, R-051",Q-9.,new,New table
+TC-051,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. The same video as TC-048, the Export Video popup open with version 2 (finalized) in its row","1. Note the credits on 「Finalize」
+2. Choose version 1 (draft) in that row's dropdown","The note 「Already 1080p · can't be finalized」 disappears from the row
+The credits on 「Finalize」 go up by that video's Finalize credits
+The skip notice at the bottom disappears when no other such row is checked",P2,R-051,,new,New table
+TC-052,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project with an expired draft (selected) and at least one unexpired draft
+2. Credit balance noted","1. Press 「Export Video」
+2. Read the expired row and the bottom of the popup
+3. Open the expired row's version dropdown
+4. Press 「Finalize」
+5. Open 「Export Video」 again with the expired row checked and press 「Export」","Step 2: the expired row is checked and its status reads 「Draft · Expired」 with 「Can't be finalized」 below
+Step 2: the bottom reads 「{N} selected videos can't be finalized and will be skipped.」
+Step 3: the expired version can be chosen
+Step 4: only the unexpired drafts get a new version and the balance drops only by their credits
+Step 5: the export includes the expired video at 480p",P2,"R-046, R-047, R-049, R-079, R-036",Needs: an expired draft (Q-13).,new,New table
+TC-053,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. A project with a finalized version selected on one video and a draft on another (project D after TC-060)","1. Press 「Export Video」
+2. Uncheck every draft row, keeping only the finalized row
+3. Press 「Export」","Step 2: 「Finalize」 is disabled
+Step 2: 「Export」 can be pressed
+Step 3: the finalized video is exported",P2,"R-045, R-048",,new,New table
+TC-054,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. Project D, every selected version a 480p draft, no finalized version yet
+2. The Export Video popup open","1. Uncheck one row
+2. Press 「Export」
+3. Open the downloaded file and read its video resolution
+4. Play it","Step 2: the export runs as without Draft mode
+Step 3: the file is 480p
+Step 4: it holds only the checked videos, and the unchecked video is not in it
+The file plays and matches the preview
+The file name and extension are those of AI Mini Drama's existing export",P1,"R-043, R-044, R-018, R-087",Record resolution with the file's properties or a media info tool.,new,New table
+TC-055,Export Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. Project D after TC-060: one video's selected version finalized (1080p), the others drafts","1. Press 「Export Video」 and keep every row checked
+2. Press 「Export」
+3. Open the downloaded file and read its video resolution
+4. Play it through","Step 3: the file is 1080p
+Step 4: the draft parts are scaled up to fill the frame, with no black borders
+Step 4: the finalized part is shown at full 1080p, not scaled down
+Step 4: the finalized part shows the same composition and action as its draft",P1,"R-043, R-044, R-052",,new,New table
+TC-056,Finalize,"The test site runs a build with this feature (confirmed by QA), and:
+1. Project D with at least 3 drafts, every selected version version 1
+2. Credit balance noted
+3. Enough credits for the Finalize total","1. Press 「Export Video」
+2. Uncheck one row and note the credits on 「Finalize」
+3. Press 「Finalize」
+4. Look at each card
+5. Read the balance without reloading","Step 3: no credit-shortage dialog appears
+Step 3: the popup closes and no toast appears
+Step 4: each checked video shows version numbers 1 and 2, with 2 selected
+Step 4: each new version's thumbnail shows 「Finalizing in 1080p…」 with progress starting near 0 (record the exact text, Q-2)
+Step 4: the unchecked video keeps one version and its 「Draft · {N}d left」 tag
+Step 5: the balance went down by exactly the credits of step 2",P1,"R-053, R-054, R-045, R-048, R-082, R-084, R-086","Q-2, Q-3. Start of Finalize: keep the videos for TC-057 – TC-063.",new,New table
+TC-057,Finalize,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-056 Finalize still running","1. Hover the player and 「Export Video」
+2. On every finalizing video choose version 1 (the draft)
+3. Play the video
+4. Choose version 2 again","Step 1: the player and 「Export Video」 are disabled and a tooltip gives the reason, as while videos generate
+Steps 2–3: the player works again and the draft plays
+Step 4: the finalizing card again shows its progress",P2,"R-055, R-054",Parent rule: player and Export Video disabled while a selected version generates.,new,New table
+TC-058,Finalize,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Finalize just started on a project (as TC-056)","1. Click the MyEdit logo
+2. Confirm leaving in the dialog
+3. Open My Projects › Mini Drama and read the project's thumbnail
+4. Open the project","Step 1: a leave confirmation appears, as during video generation
+Step 3: the thumbnail shows 「Generation unfinished」 with 「Open this project to continue generating.」
+Step 3: record whether the 「Drafts expire in {N} days」 mask is also shown (Q-10)
+Step 4: Finalize continues and completes",P1,"R-057, R-055","Q-10.",new,New table
+TC-059,Finalize,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Finalize running on a project","1. Reload the page
+2. Accept the browser's leave prompt if one appears","Step 1: the same leave prompt appears as when reloading during video generation
+Step 2: after the reload the project shows the finalizing version and Finalize continues",P3,R-055,,new,New table
+TC-060,Finalize,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-056 Finalize running","1. Wait for Finalize to finish and note how long it took
+2. Look at each finalized card
+3. Play the new version","Step 1: the progress never moves back and the run ends completed (or 「Finalize failed」, recorded)
+Step 2: the new version shows no status tag
+Step 3: the player shows no Draft status
+Record the total wait",P1,"R-056, R-086","Fixture project G: finalize every video of another Draft project the same way (TC-029).",new,New table
+TC-061,Finalize,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-060 done on project D","1. Play version 1 (draft) of a finalized video
+2. Play version 2 (finalized) of the same video","Composition, camera movement and action of version 2 match version 1
+Duration, aspect ratio and audio match
+Small differences in detail are allowed",P2,R-052,"Evidence: screen recording of both versions. That version 2 is 1080p is checked on the exported file (TC-055).",new,New table
+TC-062,Finalize,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-060 done on project D, a mix of finalized and draft versions selected","1. Note every video's versions, selected version and tag
+2. Reload the page
+3. Leave to My Projects
+4. Open the project again","Steps 2 and 4: every video's versions, selected version and tags are as noted in step 1
+Step 3: the project's thumbnail state matches its drafts (mask while any draft is pending)",P2,R-085,,new,New table
+TC-063,Finalize,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-060 done on project D","1. Choose version 1 (the draft) of a finalized video
+2. Play it
+3. Press 「Export Video」 and export with that row on version 1","Step 1: the card shows its 「Draft · {N}d left」 tag again
+Step 2: it plays
+Step 3: the export includes the draft version",P2,R-054,,new,New table
+TC-064,Edit Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. Project D with Storyboard's model 「Seedance 2.5 Draft」 and a video whose selected version is a draft made at least a few minutes ago
+2. Credit balance noted","1. Open Edit (✎) on that video
+2. Look over the popup
+3. Press 「Regenerate Video」 and wait for it to finish
+4. Read the version numbers and the tag","Step 2: the popup looks and works as without Draft mode
+Step 4: no new version number appears and the draft version is replaced
+Step 4: the tag reads 「Draft · 14d left」 (counted again)
+The new draft differs in content from the old one
+Record the credits charged (Q-3)",P1,R-058,Q-3.,new,New table
+TC-065,Edit Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. A video of project D whose selected version is finalized","1. Open Edit (✎)
+2. Try Theme, Summary, Script, 「Edit with AI」 and each suggestion button
+3. Play the preview","Step 1: 「This video is finalized in 1080p and can't be changed.」 shows below
+Step 2: Theme, Summary, Script, 「Edit with AI」 and the suggestion buttons are disabled and do nothing
+「Regenerate Video」 is disabled
+「Confirm」 is disabled
+Step 3: the preview plays",P1,R-059,,new,New table
+TC-066,Edit Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. The Edit Video popup open on a finalized version (TC-065)","1. Press 「Cancel」
+2. Open Edit (✎) again
+3. Press 「✕」","Steps 1 and 3: the popup closes
+Nothing changed on the video and its versions",P2,R-059,,new,New table
+TC-067,Edit Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. A project D video with draft version 1 and finalized version 2, Storyboard's model 「Seedance 2.5 Draft」","1. Choose version 1
+2. Open Edit (✎)
+3. Press 「Regenerate Video」 and wait","Step 2: the popup is editable and 「Regenerate Video」 is enabled
+Step 3: version 1 is replaced by a new draft with 「Draft · 14d left」
+Version 2 (finalized) is still in the list",P2,"R-060, R-058",,new,New table
+TC-068,Edit Video popup,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project (Storyboard's model 「Seedance 2.5 Draft」) with a video whose selected version is an expired draft","1. Open Edit (✎)
+2. Read the text below 「Regenerate Video」
+3. Edit the Summary and the Script
+4. Press 「Regenerate Video」 and wait
+5. Open the version list","Step 2: it reads 「This draft has expired and can't be finalized. Regenerate it to make a new draft.」
+Step 3: Summary, Script and 「Edit with AI」 work
+Step 4: the version keeps its number, stays selected and reads 「Draft · 14d left」
+Step 5: the expired version is no longer in the list",P2,"R-061, R-060",Needs: an expired draft (Q-13).,new,New table
+TC-069,Regenerate All Videos,"The test site runs a build with this feature (confirmed by QA), and:
+1. Project D with Storyboard's model 「Seedance 2.5 Draft」, M videos
+2. Draft price per video recorded in TC-016","1. Press 「Regenerate All Videos」
+2. Read the popup
+3. Uncheck one part
+4. Read the credits on the popup's button","Step 2: every part is checked
+Step 2: the description reads 「Selected parts will be regenerated as new 480p drafts based on their current scripts. Each regeneration creates a new version for the selected part, so you can always switch back to a previous version later, including finalized 1080p versions. You can finalize the new drafts you like later.」
+Step 4: the credits equal the draft generation credits counted once for each checked part",P1,"R-062, R-064, R-065",Q-3.,new,New table
+TC-070,Regenerate All Videos,"The test site runs a build with this feature (confirmed by QA), and:
+1. Project D after TC-060: video 1 has versions 1 (draft) and 2 (finalized, selected), video 2 has one draft
+2. Storyboard's model 「Seedance 2.5 Draft」
+3. Credit balance noted","1. Press 「Regenerate All Videos」
+2. Keep videos 1 and 2 checked and uncheck the rest
+3. Confirm and wait until it finishes
+4. Choose video 1's version 2
+5. Export with video 1 on version 2","Step 3: video 1 gets version 3 and video 2 gets version 2, each selected
+Step 3: each new version reads 「Draft · 14d left」
+Step 3: no existing version was overwritten
+Step 3: the balance went down by exactly the popup's credits
+Step 4: the finalized 1080p version plays with no tag
+Step 5: the export includes it",P1,"R-062, R-063, R-064, R-084",,new,New table
+TC-071,Regenerate All Videos,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project video with two versions whose scripts differ (version 2's script changed in Edit before regenerating)
+2. Version 1 selected","1. Press 「Regenerate All Videos」 with only that video checked
+2. Confirm and wait
+3. Open Edit (✎) on the new version and read its Script","Step 2: a new version is added
+Step 3: the Script is version 1's script, not version 2's",P3,R-062,,new,New table
+TC-072,Regenerate All Videos,"The test site runs a build with this feature (confirmed by QA), and:
+1. Project D with Storyboard's model 「Seedance 2.5 Draft」","1. Start 「Regenerate All Videos」 on every part
+2. While it runs, try 「Regenerate All Videos」, Edit (✎) and the version numbers
+3. Wait for it to finish and note how long it took","Step 2: 「Regenerate All Videos」 and Edit are disabled while it runs
+Step 2: versions can still be switched
+Steps 2–3: everything behaves as the original Regenerate All
+Record the total wait",P2,R-066,Parent rules (ai-mini-drama.md 7-3).,new,New table
+TC-073,Regenerate All Videos,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project in Video Production with drafts (fixture project H)","1. Press 「Previous」
+2. Select 「Seedance 2.5 Flash」 in Storyboard
+3. Return to Video Production without generating again (record the route, Q-12)
+4. Press 「Regenerate All Videos」 and read the description
+5. Confirm with one part checked and wait","Step 4: the description is the original Regenerate All text, not the Draft text
+Step 5: the new version is a normal video with no Draft tag",P1,R-067,Q-12. Project H keeps Seedance 2.5 Flash for TC-074.,new,New table
+TC-074,Regenerate All Videos,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-073 done: project H's Storyboard model is 「Seedance 2.5 Flash」, a video's selected version is a draft","1. Open Edit (✎) on that video
+2. Press 「Regenerate Video」 and wait
+3. Open the version list","Step 2: the result is a normal video with no Draft tag
+Step 3: record whether the draft version was replaced or a new version was added (Q-8)",P2,R-067,Q-8.,new,New table
+TC-075,My Projects,"The test site runs a build with this feature (confirmed by QA), and:
+1. Project D holds at least one draft made today that is not finalized","Open My Projects › Mini Drama","Project D's thumbnail shows its first video's first frame under a mask
+The mask reads 「Drafts expire in 14 days」 and 「Open the project to finalize them.」",P1,"R-068, R-073",,new,New table
+TC-076,My Projects,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project with a pending draft that has between 48 and 72 hours left and another pending draft made today
+2. TC-075's project for comparison","Open My Projects › Mini Drama","The aged project's mask reads 「Drafts expire in 3 days」
+Its mask looks the same as TC-075's 14-day mask, only the number differs",P2,"R-070, R-071",Needs: an aged draft (Q-13).,new,New table
+TC-077,My Projects,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project whose soonest pending draft has under 24 hours left","Open My Projects › Mini Drama","The mask shows the time in hours, 「{N} hours」, rounded up
+Record the exact text (Q-9)",P2,R-069,"Needs: an aged draft (Q-13). Q-9.",new,New table
+TC-078,My Projects,"The test site runs a build with this feature (confirmed by QA), and:
+1. Fixture project G: every video finalized, no pending draft","Open My Projects › Mini Drama","Project G's thumbnail has no Drafts mask and looks like a normal project",P1,R-072,,new,New table
+TC-079,My Projects,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project whose drafts are all expired","Open My Projects › Mini Drama","The thumbnail has no Drafts mask and looks like a normal project",P2,R-072,Needs: expired drafts (Q-13).,new,New table
+TC-080,My Projects,"The test site runs a build with this feature (confirmed by QA), and:
+1. A project started with 「Seedance 2.5 Draft」 that is still in Storyboard, no video generated","Open My Projects › Mini Drama","The thumbnail has no Drafts mask
+It follows the usual thumbnail rule for a project without videos",P2,"R-072, R-073",,new,New table
+TC-081,My Projects,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project whose only pending draft finished 19 hours ago (13 days 5 hours left)","Open My Projects › Mini Drama","The mask reads 「Drafts expire in 14 days」",P3,R-070,"Needs: a 19-hour wait (or Q-13).",new,New table
+TC-082,My Projects,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project with one expired draft and one pending draft made today","Open My Projects › Mini Drama","The mask reads 「Drafts expire in 14 days」 (the expired draft is not counted)",P3,R-072,Needs: an expired draft (Q-13).,new,New table
+TC-083,Errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project with a draft whose Finalize will fail (failure fixture)
+2. Credit balance noted","1. Finalize that draft
+2. Wait for the failure
+3. Read the balance without reloading
+4. Hover the failed version's thumbnail
+5. Open My Projects › Mini Drama","Step 2: the new version shows 「Finalize failed」
+Step 2: no toast appears
+Step 3: the Finalize credits were refunded
+Step 4: 「Retry」 appears in the middle of the thumbnail with a credit icon and this video's Finalize credits inside the button
+Step 5: record whether the project shows the Drafts mask (Q-10)",P1,"R-074, R-075, R-084",Needs: a Finalize failure (Q-13). Q-10.,new,New table
+TC-084,Errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-083 done","1. Choose the video's original draft version
+2. Play it
+3. Export with that version","Step 1: the draft version is still in the list with its Draft tag
+Step 2: it plays
+Step 3: the export includes it",P2,R-076,Needs: a Finalize failure (Q-13).,new,New table
+TC-085,Errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-083 done, the failed version selected, the failure no longer forced
+2. Credit balance noted","1. Hover the thumbnail
+2. Press 「Retry」
+3. Wait until it finishes
+4. Read the balance without reloading","Step 3: the same draft is finalized into a 1080p version with no tag
+Step 4: the balance went down by exactly the credits shown on 「Retry」",P1,"R-077, R-084",Needs: a Finalize failure (Q-13).,new,New table
+TC-086,Errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. TC-083 done, the failure still forced
+2. Credit balance noted","1. Press 「Retry」
+2. Wait for the failure
+3. Read the balance without reloading","Step 2: the version shows 「Finalize failed」 again with 「Retry」 on hover
+Step 3: the Retry credits were refunded",P3,"R-074, R-075",Needs: a Finalize failure (Q-13).,new,New table
+TC-087,Errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. A video whose Finalize failed and whose draft has since expired","1. Read the failed version's tag
+2. Hover its thumbnail
+3. Choose the draft version, open Edit (✎) and press 「Regenerate Video」","Step 1: it shows Expired, not 「Finalize failed」
+Step 2: no 「Retry」 appears
+Step 3: a new draft is made with 「Draft · 14d left」",P3,R-078,Needs: a Finalize failure on a draft that has expired (Q-13).,new,New table
+TC-088,Errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. A Draft mode project with one draft about to expire (a few minutes left) and another unexpired draft
+2. Credit balance noted","1. Open 「Export Video」 with both rows checked
+2. Wait until the first draft's expiry has passed
+3. Press 「Finalize」","Step 3: only the unexpired draft gets a new finalizing version
+Step 3: the skipped video shows 「Draft · Expired」
+Step 3: the balance goes down only by the unexpired draft's Finalize credits",P2,R-080,Needs: a draft at its expiry (Q-13).,new,New table
+TC-089,Errors,"The test site runs a build with this feature (confirmed by QA), and:
+1. An account whose balance is below the Finalize total of a Draft mode project's drafts (low-balance account)
+2. The credit-shortage behaviour of 「Generate Video」 on the same account recorded","1. Open 「Export Video」 with every draft checked
+2. Press 「Finalize」","The same credit-shortage dialog, text and buttons appear as for AI Mini Drama's other generations (step 2 of the Precondition)",P2,R-081,Needs: a low-balance account; never buy credits.,new,New table

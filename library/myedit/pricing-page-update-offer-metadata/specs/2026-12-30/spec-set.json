@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/pricing-page-update-offer-metadata",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-30T03:45:54.943Z",
+  "spec_set_sha256": "61b8edf9de54bf0f8cdbaca3fd6029c6c39a3940f77f338f1658f29661226b12",
+  "files": [
+    {
+      "name": "kc-pricing-page-update-offer-metadata-20261230-d331a5f.md",
+      "sha256": "84f595093f06120016c097051fd401bb273af735e2aced455e5e4f44bafd0697",
+      "bytes": 9573
+    }
+  ]
+}

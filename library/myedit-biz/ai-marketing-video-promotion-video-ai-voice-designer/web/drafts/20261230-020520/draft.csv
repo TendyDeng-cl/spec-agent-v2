@@ -1,0 +1,60 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Voice-over option,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Biz Pro account
+2. AI Marketing Video › Promotion Video settings page open",Open the Voice-over options,The Voice-over lists an option 「AI Voice Designer」,P1,R-001,"PM-only: no Design frame yet (Design pending, UJ). Label and place assumed (Q-5); re-check when the Design arrives (Q-7).",new,New table
+TC-002,Voice-over option,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Biz Pro account
+2. AI Marketing Video › Promotion Video settings page open
+3. Screen recording on","1. Click 「AI Voice Designer」 in the Voice-over
+2. Go through every step the build shows until one voice is designed","Every step, its screen and texts, the languages offered and every way out are recorded
+No wait with nothing else to do lasts longer than 5 s with no animation or 10 s with an animation
+Any difference from the flow RD confirms for Q-1 is recorded as a Fail (question) for RD, not a pass",P2,"R-002, R-010","PM-only: no Design frame yet. The spec says the flow follows MyEdit's AI Voice Designer but states none of it (Q-1). Evidence: screen recording of the whole flow.",new,New table
+TC-009,Voice-over option,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Biz Pro account
+2. One voice designed with AI Voice Designer (TC-004)
+3. Promotion Video settings page open with product photos or clips added","1. Choose the designed voice for the Voice-over
+2. Generate the Promotion Video
+3. Play the generated video","Step 1: the designed voice is shown as the Voice-over voice
+Step 3: the narration plays in the designed voice",P1,R-009,PM-only: no Design frame yet. How the designed voice is applied is not stated (Q-1): the row assumes it can be chosen like any Voice-over voice. Generation charges credits.,new,New table
+TC-003,Plans and credits,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free account with enough credits for one designed voice
+2. AI Marketing Video › Promotion Video settings page open","1. Click 「AI Voice Designer」 in the Voice-over
+2. Complete the steps to design one voice","No plan limitation or upgrade popup appears at any step
+The voice is designed",P1,"R-003, R-005","PM-only: no Design frame yet. Plan rule PM 2026-12-02: Free and Biz Pro both, the same as Custom (Voice Clone).",new,New table
+TC-004,Plans and credits,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Biz Pro account with enough credits for one designed voice
+2. AI Marketing Video › Promotion Video settings page open","1. Click 「AI Voice Designer」 in the Voice-over
+2. Complete the steps to design one voice","No plan limitation or upgrade popup appears at any step
+The voice is designed",P1,"R-004, R-003, R-005","PM-only: no Design frame yet. Plan rule PM 2026-12-02: Free and Biz Pro both, the same as Custom (Voice Clone).",new,New table
+TC-005,Plans and credits,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Free account with enough credits for one designed voice
+2. Credit balance read and noted
+3. AI Marketing Video › Promotion Video settings page open","1. Click 「AI Voice Designer」 in the Voice-over
+2. Complete the steps to design one voice
+3. Read the credit balance","Step 3: the balance is lower than the noted balance
+Step 3: the amount charged is recorded (not judged until a price is stated: Q-2)",P1,R-006,"PM-only: no Design frame yet. 「照常扣點」 (credits as usual, PM 2026-12-02), no amount in the spec (Q-2). Can run together with TC-003.",new,New table
+TC-006,Plans and credits,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Biz Pro account with enough credits for one designed voice
+2. Credit balance read and noted
+3. AI Marketing Video › Promotion Video settings page open","1. Click 「AI Voice Designer」 in the Voice-over
+2. Complete the steps to design one voice
+3. Read the credit balance","Step 3: the balance is lower than the noted balance
+Step 3: the amount charged is recorded (not judged until a price is stated: Q-2)",P1,R-006,PM-only: no Design frame yet. No amount in the spec (Q-2). Can run together with TC-004.,new,New table
+TC-007,Designed voices in Select a Voice,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with a Biz Pro account
+2. One voice designed with AI Voice Designer (TC-004)
+3. Promotion Video settings page open","1. Open 「Select a Voice」 from the Voice-over
+2. Look through every tab","The designed voice appears in 「Select a Voice」
+The tab that holds it and its card are recorded
+Any outcome is recorded as a Fail (question) for RD until Q-3 is answered",P2,R-007,PM-only: no Design frame yet. The spec's own Open question (Q-3).,new,New table
+TC-008,Designed voices in Select a Voice,"The test site runs a build with this feature (confirmed by QA)
+1. Signed in with an account that already has 10 Custom (Voice Clone) voices
+2. Promotion Video settings page open","1. Click 「AI Voice Designer」 in the Voice-over
+2. Try to design one voice
+3. Open 「Select a Voice」","Whether the design is allowed or stopped, and any message shown, is recorded
+Whether a designed voice counts toward the 10 Custom voices is recorded
+Any outcome is recorded as a Fail (question) for RD until Q-4 is answered",P2,R-008,PM-only: no Design frame yet. The spec's own Open question (Q-4). Fixture: an account with 10 Custom voices (each clone costs credits); parked until one exists.,new,New table
+TC-010,Signed out,"The test site runs a build with this feature (confirmed by QA)
+1. Signed out
+2. AI Marketing Video › Promotion Video settings page open",Click 「AI Voice Designer」 in the Voice-over,"What happens (sign-in asked, allowed or blocked) is recorded
+Any outcome is recorded as a Fail (question) for PM until Q-6 is answered",P3,R-003,PM-only: no Design frame yet. The spec's plan rule names only Free and Biz Pro (Q-6).,new,New table

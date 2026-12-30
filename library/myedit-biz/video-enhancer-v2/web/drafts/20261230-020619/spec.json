@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/video-enhancer-v2",
+  "platform": "web",
+  "title": "Video Enhancer V2",
+  "draft": "20261230-020619",
+  "created_at": "2026-12-29T18:06:19.105Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-video-enhancer-v2-20261230-3f17fcb.md",
+      "sha256": "5e14197c5bd7cc7c9d582a07e4ea776ed5ef1bfcee1499c22c0a408ccaf0dc37",
+      "bytes": 25003
+    }
+  ],
+  "spec_set_sha256": "a6bc85360585e3d7fb48f0d742a63d1ae133eca364bef7e4111de56843283bd3"
+}

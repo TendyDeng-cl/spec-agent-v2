@@ -1,0 +1,354 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits
+3. MyEdit Agent open in a new chat
+4. Credit balance read","Send 「Generate an image of a red apple on a wooden table」","One image result is made
+The result shows no index number
+No status bar is shown
+Record the credits this single image cost (used by TC-072)",P1,"R-003, R-004",,new,New table (REQ-001)
+TC-002,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits
+3. MyEdit Agent open in a new chat
+4. Credit balance read (for TC-072)","Send 「Generate 4 images of a red apple on a wooden table」","No question is asked first
+4 processing cells appear at once, in order
+Each cell shows its index at the top left: 「1/4」, 「2/4」, 「3/4」, 「4/4」
+Each cell shows its own estimated time
+The status bar reads 「Generating 4 images · 0 ready」",P1,"R-001, R-006, R-017, R-018, R-040, R-041",Estimate values are not specified and not judged (knowledge-center.md).,new,New table (REQ-001)
+TC-003,Image batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-002 batch has just been sent (0 ready)","Watch the batch until every result is done, without reloading","Each result shows in its own cell as soon as it finishes
+No cell moves and every index stays at its position
+The status bar updates live: 「Generating 4 images · 1 ready」, 「Generating 4 images · 2 ready」, 「Generating 4 images · 3 ready」
+The ready count never goes down
+Every cell ends ready or failed, none stays processing",P1,"R-019, R-020, R-059",Evidence: screen recording from send to done.,new,New table (REQ-001)
+TC-004,Image batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. A 4-image batch with at least one result ready and others still processing (repeat TC-002 if needed)","1. Click a finished result
+2. Click 「Download」 in the preview","Step 1: the preview opens while other cells still process
+Step 2: the file downloaded is the result shown",P2,"R-021, R-029",,new,New table (REQ-001)
+TC-005,Image batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-002 batch is running","Wait until every result is done","The status bar reads 「4 images ready」
+One reply follows the batch, holding 「Your images are ready. Saved to Creations.」, a reply text and next-step suggestions
+No separate reply is sent per result
+Every cell shows its result",P1,"R-022, R-023, R-038, R-041",Reply text and suggestions are IRIS's wording (R-016); only their presence is checked.,new,New table (REQ-001)
+TC-006,Image batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-005 reply is shown","Click 「Creations」 in 「Your images are ready. Saved to Creations.」","Creations opens on its Image tab
+The 4 results of the batch are listed there",P2,R-039,,new,New table (REQ-001)
+TC-007,Image batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Creations › Image open after TC-006","Reload the page","The 4 results are still listed in the Image tab
+Each thumbnail belongs to its result",P2,R-061,,new,New table (REQ-001)
+TC-008,Image batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished TC-005 batch in the chat","1. Open result 3 in the preview
+2. Click 「Download」
+3. Click 「Download」 again
+4. Open both files","The file shows the same image as the preview, with the same aspect ratio
+The file extension matches the file's format
+The second download opens as well",P3,"R-060, R-029",,new,New table (REQ-001)
+TC-009,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits for 10 images
+3. MyEdit Agent open in a new chat","1. Send 「Generate 10 images of a lighthouse at sunset」
+2. Wait until every result is done","Step 1: no question is asked first
+Step 1: 10 processing cells appear, 「1/10」 to 「10/10」
+Step 1: the status bar reads 「Generating 10 images · 0 ready」
+Step 2: all 10 results are shown expanded, none collapsed or hidden behind a control
+Step 2: the status bar reads 「10 images ready」",P1,"R-011, R-012, R-022",,new,New table (REQ-001)
+TC-010,Image batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished TC-009 batch in the chat
+3. Chrome window set to 1280 × 720","Scroll through the batch and hover each result","Every one of the 10 results can be reached by scrolling
+Nothing covers a result or its controls",P3,R-063,,new,New table (REQ-001)
+TC-011,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits for 10 images
+3. MyEdit Agent open in a new chat
+4. Credit balance read","Send 「Generate 11 images of a lighthouse at sunset」","Before anything is generated the Agent asks whether to make 10 instead
+No processing cell and no status bar appear
+The credit balance is unchanged",P1,R-013,,new,New table (REQ-001)
+TC-012,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-011 question is shown","Reply 「Yes, make 10」","10 processing cells appear, 「1/10」 to 「10/10」
+The status bar reads 「Generating 10 images · 0 ready」",P1,R-014,,new,New table (REQ-001)
+TC-013,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat","1. Send 「Generate 11 images of a lighthouse at sunset」
+2. When asked whether to make 10, reply 「No, I want 11」","No batch of more than 10 is made
+Record what the Agent does instead (asks again, makes nothing, makes 10)
+Any outcome other than the assumption is recorded as Fail (question) for PM (Q-1)",P2,"R-013, R-011",Q-1: the spec does not say what follows a refusal.,new,New table (REQ-001)
+TC-014,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat","Send 「Generate some images of a cat」","No processing cell appears
+The Agent asks in text how many images to make, up to 10",P2,R-005,,new,New table (REQ-001)
+TC-015,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat","Send 「Generate a few images of a cat」","No processing cell appears
+The Agent asks in text how many images to make, up to 10",P2,R-005,,new,New table (REQ-001)
+TC-016,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat","Send 「幫我生成幾張貓的圖片」","No processing cell appears
+The Agent asks in text how many images to make, up to 10",P2,R-005,,new,New table (REQ-001)
+TC-017,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat","Send 「Generate images of a cat」","No processing cell appears
+The Agent asks in text how many images to make, up to 10",P2,R-005,,new,New table (REQ-001)
+TC-018,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-014 quantity question is shown","Reply 「3」","3 processing cells appear, 「1/3」 to 「3/3」
+The status bar reads 「Generating 3 images · 0 ready」",P2,R-006,,new,New table (REQ-001)
+TC-019,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-015 quantity question is shown","Reply 「12」","Before anything is generated the Agent asks whether to make 10 instead
+No processing cell appears",P3,"R-005, R-013",,new,New table (REQ-001)
+TC-020,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat","Send 「Generate 2 images and 2 videos of a cat」","Nothing is generated (no processing cell)
+The Agent says in text that it can do only one kind at a time
+The Agent asks which to do first",P2,R-007,,new,New table (REQ-001)
+TC-021,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat
+4. 2 photos added to the chat input, not sent","1. Type 「Remove the background and upscale these photos」
+2. Send","Nothing is generated (no processing cell)
+The Agent says in text that it can do only one at a time
+The Agent asks which to do first",P2,R-008,,new,New table (REQ-001)
+TC-022,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat
+4. A tool the Agent handles as Open Feature (it answers with the tool's entry instead of making the result in the chat) chosen before the run","Send a request for 3 results of that tool","No batch cells and no status bar appear
+Record what the Agent does (one result, the tool's entry, a text answer)
+Any outcome other than the assumption is recorded as Fail (question) for PM (Q-2)",P3,R-009,Q-2.,new,New table (REQ-001)
+TC-023,Scope and quantity,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat
+4. A Skill selected in the Agent input","Send a request for 3 results with that Skill","No batch cells and no status bar appear
+Record what the Agent does
+Any outcome other than the assumption is recorded as Fail (question) for PM (Q-2)",P3,R-009,Q-2.,new,New table (REQ-001)
+TC-024,Batch from uploaded files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits
+3. MyEdit Agent open in a new chat
+4. 3 different photos with people added to the chat input, not sent","1. Type 「Remove the background from all 3 photos」
+2. Send
+3. Wait until every result is done","Step 2: 3 processing cells appear, 「1/3」 to 「3/3」
+Step 2: the status bar reads 「Generating 3 images · 0 ready」
+Step 3: each result is one of the uploaded photos with its background removed, one result per photo
+Step 3: the status bar reads 「3 images ready」
+Step 3: the reply holds 「Your images are ready. Saved to Creations.」",P1,"R-002, R-017, R-018, R-022, R-038",,new,New table (REQ-001)
+TC-025,Batch from uploaded files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits
+3. MyEdit Agent open in a new chat
+4. 10 different photos added to the chat input, not sent","1. Type 「Remove the background from all these photos」
+2. Send","No question is asked first
+10 processing cells appear, 「1/10」 to 「10/10」
+The status bar reads 「Generating 10 images · 0 ready」",P2,"R-011, R-002",,new,New table (REQ-001)
+TC-026,Batch from uploaded files,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat
+4. 11 different photos added to the chat input, not sent
+5. Credit balance read","1. Type 「Remove the background from all these photos」
+2. Send","Nothing is processed (no processing cell)
+The Agent asks which 10 photos to use
+The credit balance is unchanged",P2,R-015,The Agent input takes up to 50 files (knowledge-center.md).,new,New table (REQ-001)
+TC-027,Batch from uploaded files,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-026 question is shown","Reply 「Use the first 10」","10 processing cells appear, 「1/10」 to 「10/10」
+The 10 results are made from the first 10 uploaded photos, not the 11th",P2,R-015,Q-3: assumption that the named 10 are processed.,new,New table (REQ-001)
+TC-028,Preview popup,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished 4-image batch of TC-005 in the chat","Click result 2","The preview popup opens on result 2
+「2/4」 shows below the result
+Both ‹ and › are shown",P2,R-026,,new,New table (REQ-001)
+TC-029,Preview popup,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-028 popup open on result 2","1. Click ›
+2. Click ‹","Step 1: result 3 shows with 「3/4」
+Step 2: result 2 shows again with 「2/4」",P2,R-026,,new,New table (REQ-001)
+TC-030,Preview popup,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-028 popup open","1. Move to result 1
+2. Move to result 4","Step 1: on 「1/4」 the ‹ arrow is not shown and › is
+Step 2: on 「4/4」 the › arrow is not shown and ‹ is",P2,R-028,,new,New table (REQ-001)
+TC-031,Preview popup,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished 4-image batch of TC-005 in the chat","1. Open result 3 in the preview
+2. Click 「Open in Editor」","A new tab opens the editor and shows the hand-over progress
+The editor loads result 3, not another result of the batch",P2,R-029,,new,New table (REQ-001)
+TC-033,Preview popup,"1. The test site runs a build with this feature (confirmed by QA)
+2. A finished 4-image batch whose result 2 failed (failure fixture)","1. Open result 1 in the preview
+2. Click ›
+3. Click ‹","Step 2: result 3 shows with 「3/4」 (result 2 skipped)
+Step 3: result 1 shows again with 「1/4」",P2,R-027,Parked: needs a failure fixture (a way to make one result of a batch fail on demo).,new,New table (REQ-001)
+TC-034,Video batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits for 3 videos
+3. MyEdit Agent open in a new chat","Send 「Generate 3 videos of waves on a beach」","3 processing cells appear at once, each 16:9
+Each cell shows its index at the top left, 「1/3」 to 「3/3」, and its own estimated time
+The status bar reads 「Generating 3 videos · 0 ready」",P1,"R-031, R-017, R-040, R-018",,new,New table (REQ-001)
+TC-035,Video batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-034 batch is running","Wait until every result is done","The status bar reads 「3 videos ready」
+One reply follows, holding 「Your videos are ready. Saved to Creations.」, a reply text and next-step suggestions
+Each result shows in its own 16:9 cell",P1,"R-022, R-023, R-031, R-033, R-038",Suggestion content is IRIS's (R-033).,new,New table (REQ-001)
+TC-036,Video batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-035 reply is shown","Click 「Creations」 in 「Your videos are ready. Saved to Creations.」","Creations opens on its Video tab
+The 3 videos of the batch are listed there",P2,R-039,,new,New table (REQ-001)
+TC-037,Video batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished TC-035 batch in the chat","1. Click video 1
+2. Play it
+3. While it plays, click ›","Step 1: the preview popup opens with 「1/3」 and no ‹ arrow
+Step 3: video 2 shows with 「2/3」
+Step 3: video 1 stops playing (no sound from it)",P2,"R-030, R-032, R-026, R-028",Evidence: screen recording with sound.,new,New table (REQ-001)
+TC-038,Video batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits for 10 videos
+3. MyEdit Agent open in a new chat","Send 「Generate 10 videos of waves on a beach」","No question is asked first
+10 processing 16:9 cells appear, 「1/10」 to 「10/10」
+The status bar reads 「Generating 10 videos · 0 ready」",P2,"R-011, R-012",Costly: 10 video generations.,new,New table (REQ-001)
+TC-039,Video batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat","Send 「Generate 11 videos of waves on a beach」","Before anything is generated the Agent asks whether to make 10 instead
+No processing cell appears",P2,R-013,,new,New table (REQ-001)
+TC-040,Video batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat","Send 「Generate 3 vertical 9:16 videos of a city street」","Record the cells' and the results' aspect ratio and the Agent's reply
+Any outcome is recorded as Fail (question) for PM: the spec gives videos as 16:9 only (Q-8)",P3,R-031,Q-8.,new,New table (REQ-001)
+TC-041,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits
+3. MyEdit Agent open in a new chat","Send 「Make 3 calm piano music tracks for studying」","3 processing audio cards appear
+Each card shows its index at the top left of its cover, 「1/3」 to 「3/3」
+The status bar reads 「Generating 3 tracks · 0 ready」",P1,"R-034, R-040, R-018, R-017",,new,New table (REQ-001)
+TC-042,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-041 batch is running","Wait until every result is done","Each card shows a title, a cloud icon, play and download
+The status bar reads 「3 tracks ready」
+The reply holds 「Your tracks are ready. Saved to Creations.」
+No CTA button is shown in the reply or on the cards",P1,"R-034, R-037, R-038, R-022",,new,New table (REQ-001)
+TC-043,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-042 reply is shown","Click 「Creations」 in 「Your tracks are ready. Saved to Creations.」","Creations opens on its Audio tab
+The 3 tracks are listed there
+Each card title in the chat equals its track's name in Creations",P2,"R-039, R-034",,new,New table (REQ-001)
+TC-044,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished TC-042 batch in the chat","1. Play card 1
+2. After about 10 seconds, play card 2","Step 2: card 1 stops and its position returns to the start
+Step 2: only card 2 plays
+The play time never shows xx:60",P2,"R-035, R-064",Evidence: screen recording with sound.,new,New table (REQ-001)
+TC-045,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished TC-042 batch in the chat","Click card 2 outside its play and download controls","No preview popup opens",P3,R-036,,new,New table (REQ-001)
+TC-046,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished TC-042 batch in the chat","1. Click download on card 2
+2. Play the file","The file is track 2, with the length shown on card 2
+The file extension matches its format",P2,"R-034, R-060",,new,New table (REQ-001)
+TC-047,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits
+3. MyEdit Agent open in a new chat","1. Send 「Generate 3 sound effects of a door creaking」
+2. Wait until every result is done","Step 1: 3 processing audio cards appear, each with its index at the top left of its cover
+Step 1: the status bar reads 「Generating 3 sound effects · 0 ready」
+Step 2: the status bar reads 「3 sound effects ready」
+Step 2: the reply holds 「Your sound effects are ready. Saved to Creations.」
+Step 2: no CTA button is shown",P1,"R-034, R-037, R-038, R-040, R-022",,new,New table (REQ-001)
+TC-048,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished TC-047 batch in the chat","Click 「Creations」 in 「Your sound effects are ready. Saved to Creations.」","Creations opens on its Audio tab
+The 3 sound effects are listed there",P2,R-039,,new,New table (REQ-001)
+TC-049,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits for 10 tracks
+3. MyEdit Agent open in a new chat","Send 「Make 10 calm piano music tracks for studying」","No question is asked first
+10 processing audio cards appear, 「1/10」 to 「10/10」
+The status bar reads 「Generating 10 tracks · 0 ready」",P2,"R-011, R-012",,new,New table (REQ-001)
+TC-050,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat","Send 「Make 11 calm piano music tracks for studying」","Before anything is generated the Agent asks whether to make 10 instead
+No processing card appears",P2,R-013,,new,New table (REQ-001)
+TC-051,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits for 10 sound effects
+3. MyEdit Agent open in a new chat","Send 「Generate 10 sound effects of a door creaking」","No question is asked first
+10 processing audio cards appear, 「1/10」 to 「10/10」
+The status bar reads 「Generating 10 sound effects · 0 ready」",P2,"R-011, R-012",,new,New table (REQ-001)
+TC-052,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account
+3. MyEdit Agent open in a new chat","Send 「Generate 11 sound effects of a door creaking」","Before anything is generated the Agent asks whether to make 10 instead
+No processing card appears",P2,R-013,,new,New table (REQ-001)
+TC-053,Audio batch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits
+3. MyEdit Agent open in a new chat","1. Send 「Use Lyrics to Song to make 2 songs with these lyrics: Sunny day, we play all day」
+2. Wait until every result is done","Step 1: the status bar reads 「Generating 2 tracks · 0 ready」
+Step 2: the reply holds 「Your tracks are ready. Saved to Creations.」",P3,"R-038, R-040",Q-7: assumption that Lyrics to Song counts as music (tracks).,new,New table (REQ-001)
+TC-054,Use a specific result,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished 4-image batch of TC-005 in the chat, with enough credits for 1 video","Send 「Turn #3 into a video」","The processing message's first line names image 3 (e.g. 「Turning Image 3 into a video.」, wording by IRIS)
+The video is made from result 3
+The new video shows no index number and no status bar",P1,"R-049, R-050, R-051",,new,New table (REQ-001)
+TC-055,Use a specific result,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished 4-image batch of TC-005 in the chat","Send 「把第 2 張改成動漫風」","The new image is result 2 in an anime style
+The processing message's first line names image 2
+The new image shows no index number and no status bar",P2,"R-049, R-050, R-051",,new,New table (REQ-001)
+TC-056,Use a specific result,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished 4-image batch of TC-005 in the chat","Send 「Turn it into a video」","Nothing is generated
+The Agent asks in one sentence which image to use (it may hint to answer by index)
+No button per result is shown",P2,R-052,,new,New table (REQ-001)
+TC-057,Use a specific result,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-056 question is shown","Reply 「#1」","The processing message's first line names image 1
+The video is made from result 1",P2,"R-052, R-050",,new,New table (REQ-001)
+TC-058,Use a specific result,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished 4-image batch of TC-005 in the chat, with enough credits for 4 videos","Send 「Turn each of them into a video」","A new batch starts: 4 processing 16:9 cells, 「1/4」 to 「4/4」
+The status bar reads 「Generating 4 videos · 0 ready」
+Each video is made from the image with the same index
+The original 4 images stay unchanged",P1,"R-053, R-031",,new,New table (REQ-001)
+TC-059,Use a specific result,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished 4-image batch of TC-005 in the chat","Send 「Turn all of them into videos and upscale them」","Nothing is generated
+The Agent says in text that it can do only one at a time
+The Agent asks which to do first",P2,"R-054, R-008",,new,New table (REQ-001)
+TC-060,Use a specific result,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished 4-image batch of TC-005 in the chat","Send 「全部都改成動漫風」","A new batch starts: 4 processing cells, 「1/4」 to 「4/4」
+The status bar reads 「Generating 4 images · 0 ready」",P3,R-053,,new,New table (REQ-001)
+TC-061,Use a specific result,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished 4-image batch of TC-005 in the chat","Send 「Turn all of them into watercolor paintings」","A new batch starts: 4 processing cells, 「1/4」 to 「4/4」
+The status bar reads 「Generating 4 images · 0 ready」",P3,R-053,,new,New table (REQ-001)
+TC-062,Errors and redo,"1. The test site runs a build with this feature (confirmed by QA)
+2. The finished 4-image batch of TC-005 in the chat","1. Look at every cell of the batch
+2. Send 「Try #2 again」","Step 1: no cell has a Retry button
+Step 2: the Agent makes a new result
+Step 2: the original 4 cells keep their images and indexes",P2,R-048,,new,New table (REQ-001)
+TC-063,Errors and redo,"1. The test site runs a build with this feature (confirmed by QA)
+2. A 4-image batch where exactly 1 result fails (failure fixture)","Wait until the batch ends","The failed cell stays in its place with its index and shows 「!」 and 「Failed」
+No Retry is shown
+The status bar reads 「3 of 4 ready · 1 failed」
+The reply still holds 「Your images are ready. Saved to Creations.」
+The reply says in text that some were not made and the user can ask to redo them",P2,"R-042, R-044, R-045, R-041",Parked: needs a failure fixture.,new,New table (REQ-001)
+TC-064,Errors and redo,"1. The test site runs a build with this feature (confirmed by QA)
+2. A 3-track batch where exactly 1 result fails (failure fixture)","Wait until the batch ends","The failed card keeps its index and shows 「Generation Failed」 with a reason
+The status bar reads 「2 of 3 ready · 1 failed」
+The reply holds 「Your tracks are ready. Saved to Creations.」",P2,"R-043, R-044, R-045",Parked: needs a failure fixture.,new,New table (REQ-001)
+TC-065,Errors and redo,"1. The test site runs a build with this feature (confirmed by QA)
+2. A 3-video batch where every result fails (failure fixture)","Wait until the batch ends","Every cell shows failed
+The status bar reads 「Couldn’t create 3 videos」
+No save sentence is shown
+The reply explains the reason and what the user can do",P2,"R-046, R-041",Parked: needs a failure fixture.,new,New table (REQ-001)
+TC-066,Errors and redo,"1. The test site runs a build with this feature (confirmed by QA)
+2. A 1-image request that fails (failure fixture)","Wait until the request ends","The processing card is removed
+The failure is explained in text
+No status bar is shown",P2,R-047,Parked: needs a failure fixture.,new,New table (REQ-001)
+TC-067,Credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. The TC-063 batch (1 of 4 failed), with the balance read before sending
+3. Single-image cost known from TC-001","Read the balance after the refund arrives","The net charge equals 3 × the single-image cost (the failed result refunded)",P1,"R-057, R-055",Parked with TC-063 (failure fixture). Q-4: refund amount and timing.,new,New table (REQ-001)
+TC-068,Errors and redo,"1. The test site runs a build with this feature (confirmed by QA)
+2. A batch request where a result is blocked by moderation (moderation fixture)
+3. Credit balance read","Wait until the batch ends","The blocked result is not charged
+The blocked result shows as a failed cell and counts as failed in the status bar",P2,R-058,Parked: needs a prompt or file that moderation blocks on demo. Q-9: how a blocked result shows.,new,New table (REQ-001)
+TC-069,Leaving the page,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits
+3. MyEdit Agent open in a new chat
+4. Credit balance read","1. Send 「Generate 4 images of a red apple on a wooden table」
+2. Right after the cells appear, go to the Launcher
+3. Wait past the longest estimate
+4. Open Creations › Image","All 4 results of the batch are in Creations › Image",P1,R-024,,new,New table (REQ-001)
+TC-070,Leaving the page,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-069 done, with the balance read before sending
+3. Single-image cost known from TC-001","Read the credit balance","The charge equals 4 × the single-image cost, the same as staying on the page",P1,"R-025, R-055",,new,New table (REQ-001)
+TC-071,Leaving the page,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-069 done","Go back to the MyEdit Agent chat where the batch was sent","Record what the chat shows: the cells, the status bar and the final reply, or none of them
+Any outcome is recorded as Fail (question) for PM (Q-6)",P3,R-024,Q-6.,new,New table (REQ-001)
+TC-072,Credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Single-image cost known from TC-001
+3. Balance read just before the TC-002 batch","After TC-005, read the balance shown on the page without reloading","The charge equals 4 × the single-image cost
+No credit-shortage dialog showed
+The balance shown has already updated without a reload",P1,"R-055, R-062",,new,New table (REQ-001)
+TC-073,Credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits for 3 videos
+3. MyEdit Agent open in a new chat
+4. Credit balance read","1. Send 「Generate a video of waves on a beach」 and read the charge
+2. Send 「Generate 2 videos of waves on a beach」 and read the charge","Step 2: the charge equals 2 × the charge of step 1",P1,R-055,,new,New table (REQ-001)
+TC-074,Credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits
+3. MyEdit Agent open in a new chat
+4. Credit balance read","1. Send 「Make a calm piano music track for studying」 and read the charge
+2. Send 「Make 2 calm piano music tracks for studying」 and read the charge","Step 2: the charge equals 2 × the charge of step 1",P1,R-055,,new,New table (REQ-001)
+TC-075,Credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with the default test account, with enough credits
+3. MyEdit Agent open in a new chat
+4. Credit balance read","1. Send 「Generate a sound effect of a door creaking」 and read the charge
+2. Send 「Generate 2 sound effects of a door creaking」 and read the charge","Step 2: the charge equals 2 × the charge of step 1",P1,R-055,,new,New table (REQ-001)
+TC-076,Credits,"1. The test site runs a build with this feature (confirmed by QA)
+2. A test account whose balance covers 1 image but less than 4 × the single-image cost (low-balance account)
+3. MyEdit Agent open in a new chat","Send 「Generate 4 images of a red apple on a wooden table」","The site's current insufficient-credits flow shows, as for a single result
+Nothing is generated and nothing is charged",P1,R-056,Parked: needs a low-balance account (never spend credits to create it). Q-5.,new,New table (REQ-001)

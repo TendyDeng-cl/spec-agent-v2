@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/project-support-batch-delete",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T17:39:08.846Z",
+  "spec_set_sha256": "10df8197e6d80496c3e607f45c352848979a8a15d62e48113166ff61def1a15b",
+  "files": [
+    {
+      "name": "kc-project-support-batch-delete-20261230-915db2c.md",
+      "sha256": "93d027b21253dfc6a9d851e3e7efe32ed222d11de76f6063285828abb20ef1cb",
+      "bytes": 12358
+    }
+  ]
+}

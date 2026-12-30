@@ -1,0 +1,17 @@
+{
+  "feature": "myedit/agent-skill-creative-cover",
+  "platform": "web",
+  "title": "Agent Skill: Creative Cover",
+  "draft": "20261230-111612",
+  "created_at": "2026-12-30T03:16:12.083Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-agent-skill-creative-cover-20261230-9f6189d.md",
+      "sha256": "5ab0b10450f5b569aac7f54fd36e98adacffe599dcabef6b642329559bcdf476",
+      "bytes": 11906
+    }
+  ],
+  "spec_set_sha256": "5bfabdf0da07cd56cd3d093ed4c29bd240aabe9e6c5a4035a3727cf38aa7ef35"
+}

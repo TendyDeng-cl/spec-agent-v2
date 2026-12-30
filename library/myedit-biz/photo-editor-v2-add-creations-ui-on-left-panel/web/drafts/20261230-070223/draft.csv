@@ -1,0 +1,442 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Rail and entry,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open",Look at the left rail from top to bottom,"The rail items read, in this order: Uploads, Creations, 「AI Generate」, Text, Brand Kit, Elements, Stock, Background
+Brand Kit sits right after Text
+「AI Generate」 sits directly below Creations
+Projects sits at the bottom of the rail",P1,R-001,"PM-only: B07 Design pending, not read.",new,
+TC-002,Rail and entry,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open",Click Creations in the rail,"The Creations panel opens in the left panel
+It lists account A's image creations as thumbnails",P1,R-002,"PM-only: B07 Design pending, not read.",new,
+TC-003,Rail and entry,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A (has at least one video creation, seen on the Launcher Creations page Video tab)
+4. A Photo Editor project open
+5. The Creations panel open",Scroll through the whole Creations panel,"Only image creations are listed
+None of account A's video creations appears",P2,R-003,"PM-only: B07 Design pending, not read.",new,
+TC-004,Rail and entry,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open",Look at the 「AI Generate」 rail item and hover it,"The item reads 「AI Generate」 and sits right below Creations
+Record its icon, label and hover look for comparison with MyEdit's Photo Editor (Q-1)
+A look that differs from MyEdit is recorded as Fail (question) for PM, not as a pass",P3,R-004,"PM-only: B07 Design pending, not read.
+Q-1: MyEdit S07 design not read in this run.",new,
+TC-005,Made with dropdown,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open",Click Creations in the rail and look at the top of the panel,"The Made with dropdown shows All
+Every image creation of account A is listed
+No row of tool tags is shown in the panel",P2,"R-005, R-010","PM-only: B07 Design pending, not read.",new,
+TC-006,Made with dropdown,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open
+6. In a second tab, the Launcher Creations page Image tab open with its More list opened",Open the Made with dropdown,"All is the first entry
+After All, each tool account A has image creations from is listed once, sorted by tool name A–Z
+Every entry is a MyEdit Biz tool name
+No tool without an image creation of account A is listed (no video-only tool)
+The tools that are also in the Launcher More list appear in the same relative order (Q-2)",P2,"R-006, R-007, R-008","PM-only: B07 Design pending, not read.
+Q-2: More on the Launcher page holds only tools not in its tag row.",new,
+TC-007,Made with dropdown,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with Made with = All","1. Open the Made with dropdown
+2. Select 「AI Image Generator」","The dropdown closes and shows 「AI Image Generator」
+Only creations made with AI Image Generator are listed",P1,R-009,"PM-only: B07 Design pending, not read.",new,
+TC-008,Made with dropdown,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with Made with = 「AI Image Generator」","1. Open the Made with dropdown
+2. Select another tool in the list","Only the newly selected tool is selected in the dropdown
+Only that tool's creations are listed
+No AI Image Generator creation is listed",P2,R-009,"PM-only: B07 Design pending, not read.",new,
+TC-009,Made with dropdown,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with one tool selected in Made with","1. Open the Made with dropdown
+2. Select All","The dropdown shows All
+Every image creation of account A is listed again",P2,R-009,"PM-only: B07 Design pending, not read.",new,
+TC-010,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A in a Chrome profile that has never changed the Creations sort
+4. A Photo Editor project open
+5. The Creations panel open",Open the sort menu,"The options read, in this order: 「Created (New-Old)」, 「Created (Old-New)」, 「Alphabetical (A-Z)」, 「Alphabetical (Z-A)」
+「Created (New-Old)」 is the selected option",P2,R-011,"PM-only: B07 Design pending, not read.",new,
+TC-011,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with Made with = All and no pinned creation",Choose 「Created (New-Old)」 in the sort menu,"The newest creation is listed first and the oldest last
+The order matches creation dates in the info cards",P2,R-012,"PM-only: B07 Design pending, not read.
+Check the order with the creation date and time of the first and last items' info cards.",new,
+TC-012,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with Made with = All and no pinned creation",Choose 「Created (Old-New)」 in the sort menu,"The oldest creation is listed first and the newest last
+The order matches creation dates in the info cards",P2,R-012,"PM-only: B07 Design pending, not read.",new,
+TC-013,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with Made with = All and no pinned creation",Choose 「Alphabetical (A-Z)」 in the sort menu,"Creations are listed in A–Z order of their names (file name in each info card, Q-19)",P2,R-012,"PM-only: B07 Design pending, not read.
+Q-19: sort key assumed to be the creation name.",new,
+TC-014,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with Made with = All and no pinned creation",Choose 「Alphabetical (Z-A)」 in the sort menu,"Creations are listed in Z–A order of their names (file name in each info card, Q-19)",P2,R-012,"PM-only: B07 Design pending, not read.
+Q-19: sort key assumed to be the creation name.",new,
+TC-015,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A (at least two AI Image Generator creations)
+4. A Photo Editor project open
+5. The Creations panel open with Made with = 「AI Image Generator」 and no pinned creation",Choose 「Created (New-Old)」 in the sort menu,"Only AI Image Generator creations are listed
+The newest is first and the oldest last",P3,"R-012, R-009","PM-only: B07 Design pending, not read.",new,
+TC-016,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A (at least two AI Image Generator creations)
+4. A Photo Editor project open
+5. The Creations panel open with Made with = 「AI Image Generator」 and no pinned creation",Choose 「Created (Old-New)」 in the sort menu,"Only AI Image Generator creations are listed
+The oldest is first and the newest last",P3,"R-012, R-009","PM-only: B07 Design pending, not read.",new,
+TC-017,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A (at least two AI Image Generator creations)
+4. A Photo Editor project open
+5. The Creations panel open with Made with = 「AI Image Generator」 and no pinned creation",Choose 「Alphabetical (A-Z)」 in the sort menu,"Only AI Image Generator creations are listed
+They are in A–Z order of their names (Q-19)",P3,"R-012, R-009","PM-only: B07 Design pending, not read.",new,
+TC-018,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A (at least two AI Image Generator creations)
+4. A Photo Editor project open
+5. The Creations panel open with Made with = 「AI Image Generator」 and no pinned creation",Choose 「Alphabetical (Z-A)」 in the sort menu,"Only AI Image Generator creations are listed
+They are in Z–A order of their names (Q-19)",P3,"R-012, R-009","PM-only: B07 Design pending, not read.",new,
+TC-019,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with sort 「Alphabetical (A-Z)」 chosen","1. Reload the page
+2. Click Creations in the rail
+3. Open the sort menu",The selected option is still 「Alphabetical (A-Z)」 and the list is in A–Z order,P2,R-013,"PM-only: B07 Design pending, not read.",new,
+TC-020,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. Sort 「Alphabetical (Z-A)」 chosen in the Creations panel of one Photo Editor project","1. Open another Photo Editor project in the same browser
+2. Click Creations in the rail
+3. Open the sort menu",The selected option is 「Alphabetical (Z-A)」,P2,R-013,"PM-only: B07 Design pending, not read.",new,
+TC-021,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Sort 「Alphabetical (Z-A)」 chosen in the Creations panel with account A in Chrome profile 1
+4. Chrome profile 2 has never changed the Creations sort and is signed in as account A","1. In Chrome profile 2, open a Photo Editor project
+2. Click Creations in the rail
+3. Open the sort menu",The selected option is 「Created (New-Old)」 (the default),P3,R-013,"PM-only: B07 Design pending, not read.
+Per browser, not per account: the same account in another profile keeps its own choice.",new,
+TC-022,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. Creations panel sort 「Created (New-Old)」","1. Open the Launcher Creations page in another tab and choose 「Alphabetical (A-Z)」 there
+2. In the Photo Editor, reload the page and click Creations in the rail
+3. Open the sort menu","Record which option the panel shows (Q-3)
+Assumption: the panel keeps its own choice 「Created (New-Old)」
+Any other outcome is recorded as Fail (question) for PM, not a pass",P3,R-014,"PM-only: B07 Design pending, not read.
+Q-3: shared or separate sort choice.",new,
+TC-023,Pinned,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with no pinned creation","1. Hover a creation in the middle of the list
+2. Click its pin","The pinned creation moves to the first row
+A thin divider follows the pinned row
+The other creations start on a new row below the divider",P2,R-015,"PM-only: B07 Design pending, not read.",new,
+TC-024,Pinned,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with one row of creations already pinned",Pin one more creation,"The pinned creations take two rows, both above the divider
+The other creations start on a new row below the divider",P3,R-015,"PM-only: B07 Design pending, not read.",new,
+TC-025,Pinned,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A creation pinned in the Creations panel (TC-023)",Open the Launcher Creations page Image tab (reload it if already open),The creation pinned in the panel is shown pinned there,P2,R-016,"PM-only: B07 Design pending, not read.",new,
+TC-026,Pinned,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A creation not pinned anywhere","1. On the Launcher Creations page Image tab, pin that creation
+2. In the Photo Editor, reload the page and click Creations in the rail",The creation is shown pinned in the panel's pinned row,P2,R-016,"PM-only: B07 Design pending, not read.",new,
+TC-027,Pinned,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with one pinned creation","1. Hover the pinned creation
+2. Click its pin","Record how the creation is unpinned (Q-4)
+Assumption: it leaves the pinned row and returns below the divider in sort order
+Any other outcome is recorded as Fail (question) for PM, not a pass",P3,R-015,"PM-only: B07 Design pending, not read.
+Q-4: unpin not stated.",new,
+TC-028,Pinned,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with an AI Image Generator creation pinned","1. Select 「AI Image Generator」 in Made with
+2. Choose 「Created (Old-New)」 in the sort menu
+3. Search for a word in the pinned creation's name","Record where the pinned creation sits after each step (Q-5)
+Assumption: it stays first above the divider at every step
+Any other outcome is recorded as Fail (question) for PM, not a pass",P3,R-015,"PM-only: B07 Design pending, not read.
+Q-5: pinned with filter, sort and search not stated for the panel.",new,
+TC-029,Thumbnail actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open",Hover a creation's thumbnail,"More and the pin appear at the top right of the thumbnail
+More sits to the left of the pin",P2,R-017,"PM-only: B07 Design pending, not read.",new,
+TC-030,Thumbnails,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open",Look at the thumbnails without hovering,"Each thumbnail shows its tool tag at the bottom left
+No creation name is shown under any thumbnail",P2,R-021,"PM-only: B07 Design pending, not read.",new,
+TC-031,Thumbnails,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A (a creation from the tool with the longest name among A's image creations)
+4. A Photo Editor project open
+5. The Creations panel open","1. Look at that creation's tool tag
+2. Hover the tag","Step 1: a tag that does not fit ends with …
+Step 2: the full tool name is shown
+When no tag is cut off at 1440 × 900, record it and repeat at the narrowest width without the mask (Q-18)",P3,R-022,"PM-only: B07 Design pending, not read.
+Q-18: which names are cut is not stated.",new,
+TC-032,Thumbnail actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open","1. Hover a creation
+2. Click More","An info card opens
+It shows the file name, the creation date and time, and the resolution
+It shows Download and Delete
+The values match the same creation on the Launcher Creations page (format recorded, Q-11)",P2,R-018,"PM-only: B07 Design pending, not read.
+Q-11: date and resolution format not stated.",new,
+TC-033,Thumbnail actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The info card of a creation open",Click Download in the info card,"The creation's image file downloads
+Record the file name and format (Q-10)",P1,R-019,"PM-only: B07 Design pending, not read.
+Q-10: file name and format not stated.",new,
+TC-034,Thumbnail actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The info card of a throwaway creation open (an extra AI Image Generator result)
+6. The Launcher Creations page's delete confirmation captured for comparison",Click Delete in the info card,"A delete confirmation opens
+Its title, text and buttons are word for word the Launcher Creations page's (Q-6)",P2,R-020,"PM-only: B07 Design pending, not read.
+Q-6: the confirmation's text and buttons are not stated.",new,
+TC-036,Thumbnail actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The delete confirmation of a throwaway creation open (TC-034)",Click the confirmation's cancel button,"The confirmation closes
+The creation is still listed in the panel (Q-6)",P3,R-020,"PM-only: B07 Design pending, not read.
+Q-6: cancelling not stated.",new,
+TC-035,Thumbnail actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The delete confirmation of a throwaway creation open (TC-034)","1. Confirm the deletion
+2. Reload the Launcher Creations page Image tab","Step 1: the creation is gone from the Creations panel
+Step 2: the creation is gone from the Launcher Creations page",P2,R-020,"PM-only: B07 Design pending, not read.
+Run after TC-036 on the same throwaway creation.",new,
+TC-037,Thumbnail actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The info card of a creation open","1. Click outside the info card
+2. Open the info card again and press Esc","Record which ways close the info card and whether it has its own close control (Q-7)
+Assumption: clicking outside closes it and nothing changes on the canvas or in the panel
+Any other outcome is recorded as Fail (question) for PM, not a pass",P3,R-018,"PM-only: B07 Design pending, not read.
+Q-7: closing the info card not stated.",new,
+TC-038,Search,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with Made with = All",Search for a word in one creation's name,"Only creations whose name contains the word are listed
+The searched creation is among them",P1,R-023,"PM-only: B07 Design pending, not read.",new,
+TC-039,Search,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open",Search for zzqxnomatch,"The panel shows 「No results found.」 and 「Please try a different search.」
+The search text zzqxnomatch is not repeated in the message",P2,R-024,"PM-only: B07 Design pending, not read.",new,
+TC-040,Search,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open
+5. The Creations panel open with Made with = 「AI Image Generator」","1. Search for a word in an AI Image Generator creation's name
+2. Clear the search","Step 1: record whether only AI Image Generator creations with that word are listed (Q-8)
+Step 2: record how the search is cleared and whether the AI Image Generator list comes back
+Assumption: search applies within the selected tool and clearing restores the filtered list
+Any other outcome is recorded as Fail (question) for PM, not a pass",P3,R-023,"PM-only: B07 Design pending, not read.
+Q-8: search with a filter and clearing are not stated.",new,
+TC-041,No creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account E (no image creations)
+4. A Photo Editor project open",Click Creations in the rail,"The panel shows 「You don't have any image creations yet」
+A 「Explore Product Tools」 button is shown",P2,R-025,"PM-only: B07 Design pending, not read.
+Run once on an account with no creations, and once on one with video creations only when one exists.",new,
+TC-042,No creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account E (no image creations)
+4. The Creations panel shows the empty state (TC-041)",Click 「Explore Product Tools」,"The Launcher opens in a new tab
+The Photo Editor tab stays open with the project unchanged",P2,R-026,"PM-only: B07 Design pending, not read.",new,
+TC-043,Adding to the canvas,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open with an empty canvas
+5. The Creations panel open",Click a creation's thumbnail,"The creation is added to the canvas
+It is placed the same way as an image clicked in the user's photos panel today (Q-9)",P1,R-027,"PM-only: B07 Design pending, not read.
+Q-9: 「today's Photos panel」 assumed to be today's panel of the user's photos.",new,
+TC-044,Adding to the canvas,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open with an empty canvas
+5. The Creations panel open",Drag a creation's thumbnail onto the middle of the canvas and release it,"The creation is added to the canvas where it was dropped
+It behaves the same way as an image dragged from the user's photos panel today (Q-9)",P1,R-028,"PM-only: B07 Design pending, not read.
+Q-9: 「today's Photos panel」 assumed to be today's panel of the user's photos.",new,
+TC-045,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A Photo Editor project open",Click 「AI Generate」 in the rail,"The AI Image Generator panel opens in the left panel
+It has the Edit and Recent Gen tabs",P1,"R-032, R-035","PM-only: B07 Design pending, not read.",new,
+TC-046,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. The AI Generate panel open in the Photo Editor
+5. The Business AI Image Generator tool page open in another tab",Compare the models and every setting of the AI Generate panel's Edit tab with the tool page,"The same models are offered
+The same settings are offered with the same options",P2,R-033,"PM-only: B07 Design pending, not read.",new,
+TC-047,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A (credit balance read before the run)
+4. The AI Generate panel open in the Photo Editor
+5. The Business AI Image Generator tool page open in another tab with the same model and settings","1. Read the credit cost shown on the tool page
+2. In the AI Generate panel choose the same model and settings, enter a prompt and click Generate
+3. When the result is done, read the credit balance","Step 2: the panel shows the same credit cost as the tool page
+Step 3: the balance dropped by exactly that cost",P1,"R-034","PM-only: B07 Design pending, not read.",new,
+TC-048,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. The AI Generate panel open on its Edit tab",Enter a prompt and click Generate,The panel switches to the Recent Gen tab,P1,R-036,"PM-only: B07 Design pending, not read.",new,
+TC-049,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A generation just started in the AI Generate panel (TC-048)",Click Creations in the rail while the image is still generating,"The generating creation shows today's processing UI in the panel
+Record its look and its place in the list (Q-16)
+At no moment does the panel show more than 10 s with nothing moving",P2,"R-029, R-030","PM-only: B07 Design pending, not read.
+Q-16: the processing UI and its place are not described.
+Evidence: screen recording of the whole wait.",new,
+TC-050,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A finished result on the AI Generate panel's Recent Gen tab",Click the result in Recent Gen,The result is added to the canvas,P1,R-037,"PM-only: B07 Design pending, not read.",new,
+TC-051,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A finished AI Generate result (TC-048)","1. Click Creations in the rail
+2. Open the Launcher Creations page Image tab in another tab","Step 1: the result is listed in the Creations panel with the 「AI Image Generator」 tag
+Step 2: the result is listed on the Launcher Creations page with the 「AI Image Generator」 tag",P1,R-038,"PM-only: B07 Design pending, not read.",new,
+TC-052,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. Creations panel sort 「Created (New-Old)」, Made with = All, one creation pinned
+5. A finished AI Generate result (TC-048)","1. Click Creations in the rail
+2. Click the new result's thumbnail","Step 1: the new result is the first creation after the pinned row (Q-17)
+Step 2: the result is added to the canvas",P1,R-039,"PM-only: B07 Design pending, not read.
+Q-17: 「first」 with pinned creations assumed to be first after the pinned row.",new,
+TC-053,Generating and failed results,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account A
+4. A failed AI Image Generator result, shown as a failed card on the Launcher Creations page (no fixture yet, Q-13)",Open the Creations panel and scroll through it,"The failed result is not listed in the panel
+The finished creations are listed as before",P2,R-031,"PM-only: B07 Design pending, not read.
+Parked: needs a failure fixture (Q-13).",new,
+TC-054,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account W (creations whose watermark only an upgrade removes)
+4. A Photo Editor project open",Click Creations in the rail and look at W's creations,"Each creation that needs an upgrade shows a small premium icon at the top left of its thumbnail
+Record the icon's look (final UI by the designer)",P2,"R-040, R-041","PM-only: B07 Design pending, not read.",new,
+TC-055,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account W
+4. A Photo Editor project open with an empty canvas
+5. The Creations panel open",Click a creation that shows the premium icon,"Nothing is added to the canvas
+A window titled 「Upgrade to use this creation」 opens",P1,R-042,"PM-only: B07 Design pending, not read.",new,
+TC-056,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account W
+4. A Photo Editor project open with an empty canvas
+5. The Creations panel open",Drag a creation that shows the premium icon onto the canvas and release it,"Nothing is added to the canvas
+The 「Upgrade to use this creation」 window opens",P1,R-043,"PM-only: B07 Design pending, not read.",new,
+TC-057,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account W
+4. A Photo Editor project open
+5. The info card of a creation that shows the premium icon open",Click Download in the info card,"The 「Upgrade to use this creation」 window opens
+Nothing is downloaded",P1,R-044,"PM-only: B07 Design pending, not read.",new,
+TC-058,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account W
+4. The upgrade window open from the Creations panel (TC-055)
+5. The same window from the Launcher Creations page captured for comparison",Compare the window with the Launcher Creations page's,"The title reads 「Upgrade to use this creation」
+Its text, image and buttons are the same as the Launcher Creations page's window (Q-15)",P3,R-045,"PM-only: B07 Design pending, not read.
+Q-15: only the title is given by this spec.",new,
+TC-059,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account W
+4. The 「Upgrade to use this creation」 window open from the Creations panel",Click 「Upgrade now」,"The subscription window opens, the same as it opens today from other upgrade prompts",P2,R-046,"PM-only: B07 Design pending, not read.
+Never buy: close the subscription window after the check.",new,
+TC-060,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account W
+4. A Photo Editor project open with one image layer on the canvas
+5. The 「Upgrade to use this creation」 window open from the Creations panel",Close the window with its close control,"The window closes
+The canvas is unchanged: the same single layer, nothing added
+Record the close control used (Q-15)",P2,R-047,"PM-only: B07 Design pending, not read.
+Q-15: the close control is not named.",new,
+TC-061,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account W
+4. The Creations panel open with no pinned creation","1. Hover a creation that shows the premium icon
+2. Click its pin","The creation moves to the pinned row above the divider
+No upgrade window opens",P3,R-048,"PM-only: B07 Design pending, not read.",new,
+TC-062,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account W
+4. The Creations panel open",Search for a word in the name of a creation that shows the premium icon,"The creation is listed in the results with its premium icon
+No upgrade window opens",P3,R-048,"PM-only: B07 Design pending, not read.",new,
+TC-063,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Signed in as account W (a second creation that needs an upgrade, kept for this row)
+4. The Creations panel open","1. Open that creation's info card
+2. Click Delete
+3. Confirm the deletion","Step 2: the same delete confirmation as for any creation opens, not the upgrade window
+Step 3: the creation is gone from the panel",P3,R-048,"PM-only: B07 Design pending, not read.
+Run last for account W: it deletes the creation.",new,
+TC-064,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome 1440 × 900
+3. Account W has just upgraded its plan (by hand by a person, never by the agent)
+4. A Photo Editor project open with an empty canvas","1. Click Creations in the rail
+2. Click a creation that showed the premium icon before the upgrade","Step 1: the premium icon is gone from that creation
+Step 2: the creation is added to the canvas and no upgrade window opens",P2,R-049,"PM-only: B07 Design pending, not read.
+Parked: needs a purchase (no test purchase on demo known); a person runs it by hand.",new,
+TC-065,Scope,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome window 1199 px wide
+3. Signed in as account A",Open a Photo Editor project,"The small-screen mask covers the editor
+Record the mask text (not given by the spec, Q-12)",P2,R-050,"PM-only: B07 Design pending, not read.
+Q-12: boundary and mask text not stated.",new,
+TC-066,Scope,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en), Chrome window 1200 px wide
+3. Signed in as account A",Open a Photo Editor project and click Creations in the rail,"No small-screen mask is shown
+The Creations panel opens and can be used (Q-12)",P2,R-050,"PM-only: B07 Design pending, not read.
+Q-12: boundary assumed to be 1200 px not masked.",new,

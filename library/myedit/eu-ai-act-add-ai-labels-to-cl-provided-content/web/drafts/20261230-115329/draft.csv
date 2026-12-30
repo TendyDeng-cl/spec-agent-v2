@@ -1,0 +1,178 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Label and tooltip on each page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Launcher is open","1. Look at the header next to the MyEdit logo
+2. Move the mouse pointer onto 「AI」","Step 1: 「AI」 is shown immediately right of the MyEdit logo
+Step 2: a tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」
+Step 2: the tooltip names only images and videos, with no voice or song wording
+Step 2: the tooltip text is legible against its background",P1,"R-001, R-003, R-016, R-017, R-018, R-033",The label's look is not designed yet (Q-3): check only its text and place and the tooltip text.,new,New table
+TC-002,Label and tooltip on each page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. A tool room is open (any tool opened from the Launcher)","1. Look at the header next to the MyEdit logo
+2. Move the mouse pointer onto 「AI」","Step 1: 「AI」 is shown immediately right of the MyEdit logo
+Step 2: a tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」",P1,"R-001, R-004, R-016, R-018",Name the tool used in the result.,new,New table
+TC-003,Label and tooltip on each page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Photo Editor is open","1. Look at the header next to the MyEdit logo
+2. Move the mouse pointer onto 「AI」","Step 1: 「AI」 is shown immediately right of the MyEdit logo
+Step 2: a tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」",P1,"R-001, R-005, R-016, R-018",The spec says 「editor」: Photo Editor and Video Editor each get a row.,new,New table
+TC-004,Label and tooltip on each page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Video Editor is open","1. Look at the header next to the MyEdit logo
+2. Move the mouse pointer onto 「AI」","Step 1: 「AI」 is shown immediately right of the MyEdit logo
+Step 2: a tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」",P2,"R-001, R-005, R-016, R-018",,new,New table
+TC-005,Label and tooltip on each page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900
+2. Signed out
+3. The official site home page https://demo.myedit.online is open","1. Look at the header next to the MyEdit logo
+2. Move the mouse pointer onto 「AI」","Step 1: 「AI」 is shown immediately right of the MyEdit logo
+Step 2: a tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」",P1,"R-001, R-006, R-012, R-016, R-018","Q-1: the official site header may be a separate header from the product pages. Same build as TC-001 (R-012: no partial release).",new,New table
+TC-006,Label and tooltip on each page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed out
+3. A tool's SEO page is open (any tool page reached from the official site's menu)","1. Look at the header next to the MyEdit logo
+2. Move the mouse pointer onto 「AI」","Step 1: 「AI」 is shown immediately right of the MyEdit logo
+Step 2: a tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」",P1,"R-001, R-007, R-012, R-016, R-018","Q-1. Name the SEO page used in the result.",new,New table
+TC-007,Label and tooltip on each page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. A tool's SEO page is open","1. Look at the header next to the MyEdit logo
+2. Move the mouse pointer onto 「AI」","Step 1: 「AI」 is shown immediately right of the MyEdit logo
+Step 2: a tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」",P2,"R-001, R-007, R-016, R-018",Q-1. The signed-in SEO page header can differ from the signed-out one.,new,New table
+TC-008,Label and tooltip on each page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Launcher is open","1. Open each page the header menus and the account menu lead to, one at a time
+2. On each page whose header shows the MyEdit logo, look right of the logo","Every page whose header shows the MyEdit logo shows 「AI」 immediately right of the logo
+The result lists each page checked",P2,"R-001, R-008",Site-wide rule: every header with the logo. Pages covered by TC-001 – TC-007 need not be repeated.,new,New table
+TC-009,Position across pages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Launcher is open","1. Note where 「AI」 sits on the Launcher
+2. Open a tool from the Launcher
+3. Press the browser Back button
+4. Open the Photo Editor from the Launcher","Steps 1–4: 「AI」 stays immediately right of the MyEdit logo on every page
+Steps 1–4: 「AI」 is at the same place on screen on pages that share a header layout
+Steps 1–4: the place of 「AI」 on each page is recorded with a screenshot","P2","R-001, R-002","Q-4: a shift between different header layouts is recorded as a Fail (question) for PM, not a defect.",new,New table
+TC-010,Label and tooltip on each page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Launcher shows the header redesigned by Launcher: Add Global Search (v6.1)","1. Look at the header next to the MyEdit logo
+2. Move the mouse pointer onto 「AI」","Step 1: 「AI」 is shown immediately right of the MyEdit logo
+Step 2: a tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」",P2,"R-001, R-010, R-016, R-018","Q-2: the redesign's design does not draw the label yet. If the build does not have the redesigned header, record Not run.",new,New table
+TC-011,Label and tooltip on each page,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. Podcast Studio is open with the header redesigned by Podcast Studio: Refine Header Layout (v6.1)","1. Look at the header next to the MyEdit logo
+2. Move the mouse pointer onto 「AI」","Step 1: 「AI」 is shown immediately right of the MyEdit logo
+Step 2: a tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」",P2,"R-001, R-011, R-016, R-018","Q-2: the redesign's design does not draw the label yet. If the build does not have the redesigned header, record Not run.",new,New table
+TC-012,Click on the label,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online with one tab open
+2. Signed in with the default test account
+3. The Launcher is open",Click 「AI」,"The address bar URL does not change
+No new tab or window opens
+No dialog or other page opens
+The tooltip state after the click is recorded (Q-7)",P2,R-014,Q-7: the spec does not say what a click does to the tooltip.,new,New table
+TC-013,Click on the label,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online with one tab open
+2. Signed out
+3. A tool's SEO page is open",Click 「AI」,"The address bar URL does not change
+No new tab or window opens
+No dialog or other page opens
+The tooltip state after the click is recorded (Q-7)",P3,R-014,"Q-1, Q-7: the SEO header may be a separate header.",new,New table
+TC-014,Tooltip on desktop,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Launcher is open
+4. The tooltip is open (mouse pointer on 「AI」)",Move the mouse pointer off 「AI」 to an empty part of the page,"The tooltip closes
+No part of the tooltip stays over the header controls",P2,"R-019, R-030",,new,New table
+TC-015,Keyboard,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Launcher has just loaded and no element has focus",Press Tab until focus reaches 「AI」,"「AI」 shows a visible focus indication
+The tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」",P2,"R-016, R-023, R-029",Count and record the Tab presses needed.,new,New table
+TC-016,Keyboard,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. Focus is on 「AI」 by Tab and the tooltip is open",Press Esc,"The tooltip closes
+Where focus is afterwards is recorded (Q-6)",P2,R-024,,new,New table
+TC-017,Keyboard,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. Focus is on 「AI」 by Tab and the tooltip is open",Press Tab once,"Focus moves to the next control after 「AI」
+The tooltip closes (assumption, Q-6)
+If the tooltip stays open, it is recorded as a Fail (question) for PM",P3,R-023,Q-6: the spec does not say whether moving focus away closes the tooltip.,new,New table
+TC-018,Narrow windows,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome viewport set to 600 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. A tool's editing screen is open (a tool with a file loaded)",Look at the header,"「AI」 is shown in the header
+「AI」 is fully visible and does not overlap other header controls",P2,"R-009, R-032","600 px is the bound the spec names. Restore 1440 × 900 after the row. Q-5: if a desktop window at this width does not get the phone layout, record what the header shows.",new,New table
+TC-019,Narrow windows,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome viewport set to 360 × 800 on https://demo.myedit.online
+2. Signed in with the default test account
+3. A tool's editing screen is open (a tool with a file loaded)",Look at the header,"「AI」 is shown in the header
+「AI」 is fully visible and does not overlap other header controls",P3,"R-009, R-032","A small phone width, the low end of the 600 px or less range. Restore 1440 × 900 after the row. Q-5.",new,New table
+TC-020,Narrow windows,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome viewport set to 601 × 900 on https://demo.myedit.online
+2. Signed in with the default test account
+3. A tool's editing screen is open (a tool with a file loaded)",Look at the header,"「AI」 is shown in the header
+Where the header shows the MyEdit logo, 「AI」 is immediately right of it",P3,"R-001, R-009",Just over the 600 px bound. Restore 1440 × 900 after the row.,new,New table
+TC-021,Narrow windows,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome viewport set to 390 × 844 on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Launcher is open",Look at the header,"「AI」 is immediately right of the MyEdit logo
+「AI」 is fully visible and does not overlap other header controls",P3,"R-001, R-032",Restore 1440 × 900 after the row.,new,New table
+TC-022,Narrow windows,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome viewport set to 390 × 844 on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Launcher is open",Move the mouse pointer onto 「AI」,"The tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」 (assumption, Q-5)
+If hover opens nothing and only a click does, it is recorded as a Fail (question) for PM",P3,"R-018, R-020",Q-5: the spec does not say whether width or touch input decides the Mobile web behaviour. Restore 1440 × 900 after the row.,new,New table
+TC-023,Mobile web (touch),"The test site runs a build with this feature (confirmed by QA), and:
+1. A phone browser (or Chrome with touch emulation) on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Launcher is open",Tap 「AI」 once,"A tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」",P2,"R-016, R-020",Parked: needs touch input (the web runner clicks with a mouse). Run on a phone browser or with touch emulation when available.,new,New table
+TC-024,Mobile web (touch),"The test site runs a build with this feature (confirmed by QA), and:
+1. A phone browser (or Chrome with touch emulation) on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Launcher is open with the tooltip opened by one tap on 「AI」",Tap 「AI」 again,The tooltip closes,P2,R-021,Parked: needs touch input.,new,New table
+TC-025,Mobile web (touch),"The test site runs a build with this feature (confirmed by QA), and:
+1. A phone browser (or Chrome with touch emulation) on https://demo.myedit.online
+2. Signed in with the default test account
+3. The Launcher is open with the tooltip opened by one tap on 「AI」",Tap an empty part of the page away from 「AI」,The tooltip closes,P2,R-022,Parked: needs touch input.,new,New table
+TC-026,Mobile web (touch),"The test site runs a build with this feature (confirmed by QA), and:
+1. A phone browser 600 px wide or less (or Chrome with touch emulation at that width) on https://demo.myedit.online
+2. Signed in with the default test account
+3. A tool's editing screen is open (a tool with a file loaded)","1. Look at the header
+2. Tap 「AI」 once","Step 1: 「AI」 is shown in the header, although the header shows no MyEdit logo
+Step 2: a tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」",P2,"R-009, R-016, R-020",Parked: needs touch input.,new,New table
+TC-027,Languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed out
+3. The official site home page is open in Traditional Chinese (繁體中文, language prefix tw)","1. Look at the header next to the MyEdit logo
+2. Move the mouse pointer onto 「AI」","Step 1: the label reads 「AI」, not translated
+Step 2: the tooltip shows Traditional Chinese text, not the English sentence
+Step 2: the tooltip shows no raw text key and is not empty
+Step 2: the whole tooltip text is readable inside the tooltip",P2,"R-025, R-026, R-031",Q-8: the spec gives no translation; check that the text is a Traditional Chinese translation and record it.,new,New table
+TC-028,Languages,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 on https://demo.myedit.online
+2. Signed out
+3. The official site home page is open in Japanese (日本語, language prefix jp)","1. Look at the header next to the MyEdit logo
+2. Move the mouse pointer onto 「AI」","Step 1: the label reads 「AI」, not translated
+Step 2: the tooltip shows Japanese text, not the English sentence
+Step 2: the tooltip shows no raw text key and is not empty
+Step 2: the whole tooltip text is readable inside the tooltip",P2,"R-025, R-026, R-031",Q-8: the spec gives no translation; check that the text is a Japanese translation and record it.,new,New table
+TC-029,Region and release,"The test site runs a build with this feature (confirmed by QA), and:
+1. Chrome at 1440 × 900 connected from another region (for example an EU country, through a VPN)
+2. Signed out
+3. The official site home page https://demo.myedit.online is open","1. Look at the header next to the MyEdit logo
+2. Move the mouse pointer onto 「AI」","Step 1: 「AI」 is shown immediately right of the MyEdit logo
+Step 2: a tooltip opens reading 「Some images and videos on this site are created or enhanced with AI.」",P3,"R-001, R-013, R-016",Parked: needs a connection from another region (VPN or a tester abroad).,new,New table
+TC-030,Region and release,"The test site runs a build with this feature (confirmed by QA), and:
+1. The release with the label is live on production https://myedit.online
+2. Chrome at 1440 × 900","1. Open the official site home page signed out
+2. Open a tool's SEO page signed out
+3. Open the Launcher signed in with the default test account","Steps 1–3: each header shows 「AI」 immediately right of the MyEdit logo",P2,"R-001, R-012",Parked until release day: the official site and SEO pages must get the label in the same release as the product (R-012).,new,New table

@@ -1,0 +1,779 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Effects panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)",Read the left menu from top to bottom,"The menu reads 「Uploads」, 「Creations」, 「Text」, 「Subtitles」, 「Stickers」, 「Stock」, 「Transitions」, 「Effects」, with 「Projects」 at the bottom
+「Effects」 sits directly below 「Transitions」
+「Effects」 has a sparkle icon",P1,R-001,PM-only: no Design frame yet (Design due 2027-01-08). Menu from the left-panel spec S15 (v6.1).,new,New table (REQ-001)
+TC-002,Effects panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. At least one effect was applied earlier in this browser (TC-010 ran)","1. Click 「Effects」 in the left menu
+2. Scroll the panel from top to bottom and read the category titles","The Effects panel opens
+The categories read 「Recently Used」, 「Retro」, 「Light」, 「Motion」, 「Entertainment」, 「Split」, 「Texture」, 「Atmosphere」, 「Nature」, 「Border」 from top to bottom",P1,R-002,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-003,Effects panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Video Editor open with the Effects panel shown",Look at each category of the panel,"Each category shows one row of 3 templates
+Each category has 「See All」 on the right of its row",P2,R-003,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-004,Effects panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Video Editor open with the Effects panel shown","1. Click 「See All」 of 「Retro」
+2. Scroll to the end of the list
+3. Return to the categories the way the page offers","Step 1: every template of 「Retro」 is listed, more than the three of its row when the category has more
+Step 3: record how the page returns to the categories (control, label, where the panel lands)
+Step 3: any outcome is recorded as a Fail (question) for PM (Q-21)",P2,R-004,PM-only: no Design frame yet (Design due 2027-01-08). Q-21.,new,New table (REQ-001)
+TC-005,Effects panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Video Editor open with the Effects panel shown","1. Open 「See All」 of each of the nine categories in turn
+2. Count the templates of each category
+3. Add the nine counts","Step 3: the nine categories hold 121 templates in all
+Steps 1–2: the count of each category is recorded for the comparison with the template list (Q-2)",P2,R-009,PM-only: no Design frame yet (Design due 2027-01-08). Q-2: the list (SharePoint) was not read; compare each category with it once QA has access.,new,New table (REQ-001)
+TC-006,Effects panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Video Editor open with the Effects panel shown","1. Move the pointer over the first template of 「Retro」
+2. Move the pointer off it","Step 1: the template's thumbnail plays its animation
+Step 2: the normal thumbnail shows again",P3,R-005,PM-only: no Design frame yet (Design due 2027-01-08). Evidence: screen recording.,new,New table (REQ-001)
+TC-007,Effects panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, nothing selected, playhead at 0:02","1. Click a template of 「Light」
+2. Look at the template in the panel","An effect is added on the Effect track
+The clicked template shows no selected state in the panel (no highlight, frame or check)",P3,R-006,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-008,Effects panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Video Editor open with the Effects panel shown",Look over the whole Effects panel,"No 「None」 item is offered
+No grid / list switch is offered",P3,R-007,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-009,Effects panel,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Note what Transitions' 「Recently Used」 shows on this build in this browser","1. Open 「Effects」 and read 「Recently Used」
+2. Add effect A
+3. Add effect B (another template, another place)
+4. Read 「Recently Used」 again
+5. Click effect A again in 「Recently Used」 on a free spot
+6. Read 「Recently Used」 again","Step 1: an empty 「Recently Used」 is shown or hidden as Transitions' is
+Step 4: A and B are listed first, in the same order Transitions uses (newest first when Transitions does)
+Step 6: the order follows Transitions' rule for re-using an item
+Any difference from Transitions on the same build is recorded as a Fail (question) for PM (Q-1)",P2,R-008,PM-only: no Design frame yet (Design due 2027-01-08). Q-1: the code-derived KC page (not confirmed) says Transitions keeps up to 48; the cap is not asserted here.,new,New table (REQ-001)
+TC-010,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, nothing selected on the timeline
+4. Playhead at 0:02","Click a template of 「Retro」","An effect is added on the Effect track
+It starts at 0:02 and ends at 0:07 (5 seconds)",P1,R-010,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-011,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, nothing selected, playhead at 0:02","1. Look at the timeline and note the position of the PiP rows, main track and audio track and the preview height
+2. Click a template of 「Retro」
+3. Look at the timeline and the preview again","Step 1: no Effect track is shown
+Step 3: an Effect track appears at the top of the timeline, above the PiP rows
+Step 3: from top to bottom the timeline reads Effect track, PiP rows, main track, audio track
+Step 3: the timeline grew upward and the preview area is shorter
+Step 3: the PiP rows, main track and audio track are where they were",P1,"R-023, R-024",PM-only: no Design frame yet (Design due 2027-01-08). Evidence: screenshots before and after.,new,New table (REQ-001)
+TC-012,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, nothing selected, playhead at 0:12",Click 「Old Movie」,"The new effect is selected at once
+The Effect track is expanded (the effect shows its name)
+The top toolbar is the parameter bar of 「Old Movie」
+No toast appears",P1,R-019,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-013,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, nothing selected, playhead at 0:22 (the main track ends at 0:25)",Click a template of 「Motion」,"An effect is added from 0:22 to 0:25 (3 seconds)
+It does not run past the main track's end",P1,R-011,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-014,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, nothing selected
+4. Playhead 0.1 second before the main track's end (0:24.9; zoom the timeline in to place it)",Click a template of 「Motion」,"An effect of 0.1 second is added, ending at 0:25",P2,R-012,PM-only: no Design frame yet (Design due 2027-01-08). Read the length on the most zoomed-in timeline.,new,New table (REQ-001)
+TC-015,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, nothing selected","1. Place the playhead 0.05 second before the main track's end and click a template
+2. Undo if an effect was added
+3. Place the playhead at the main track's end (0:25) and click a template","Steps 1 and 3: record whether an effect is added, its start, end and length, and any message
+Any outcome is recorded as a Fail (question) for PM (Q-3)",P3,R-012,PM-only: no Design frame yet (Design due 2027-01-08). Q-3.,new,New table (REQ-001)
+TC-016,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, playhead at 0:03","1. Click the main-track video V2 (0:10–0:20) on the timeline
+2. Click a template of 「Light」","An effect is added from 0:10 to 0:20, the start and length of V2
+The playhead position (0:03) is not used",P1,R-013,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-017,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, playhead at 0:03","1. Click the main-track photo P1 (0:20–0:25)
+2. Click a template of 「Light」",An effect is added from 0:20 to 0:25,P2,R-013,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-018,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, playhead at 0:15","1. Click the Photo PiP PiP1 (0:02–0:06)
+2. Click a template of 「Light」",An effect is added from 0:02 to 0:06,P2,R-014,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-019,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, playhead at 0:15","1. Click the text T1 (0:03–0:08)
+2. Click a template of 「Light」",An effect is added from 0:03 to 0:08,P2,R-014,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-020,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, playhead at 0:15","1. Click the sticker S1 (0:04–0:07)
+2. Click a template of 「Light」",An effect is added from 0:04 to 0:07,P2,R-014,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-021,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, playhead at 0:15","1. Click the audio clip A1 (0:01–0:09)
+2. Click a template of 「Light」",An effect is added from 0:01 to 0:09,P2,R-014,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-022,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with 「Old Movie」 from 0:12 to 0:17
+3. Its 「Grain」 changed from the default and its colour set to another preset
+4. Note the defaults a freshly added template T shows (add T on fx-main-only and read its parameter bar)","1. Select the 「Old Movie」 effect
+2. Click template T in the Effects panel","The effect is replaced by T: its name on the Effect track and the parameter bar read T
+It still runs from 0:12 to 0:17
+Its parameters and colour are T's defaults, the same values noted in Precondition 4",P1,"R-015, R-046",PM-only: no Design frame yet (Design due 2027-01-08). Q-8: default values are not in the spec.,new,New table (REQ-001)
+TC-023,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown","1. Start playback
+2. Press on a template of 「Retro」 and start dragging it toward the timeline","Step 2: playback pauses as the drag starts, before the template is dropped",P2,R-016,PM-only: no Design frame yet (Design due 2027-01-08). Evidence: screen recording.,new,New table (REQ-001)
+TC-024,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, playback paused","1. Drag a template of 「Retro」 over the timeline and hold it there without releasing
+2. Look at the timeline and the preview","The timeline grows upward and shows an Effect track as the drop area at its top
+The preview area gets shorter
+The PiP rows, main track and audio track keep their positions",P2,"R-017, R-024",PM-only: no Design frame yet (Design due 2027-01-08). Evidence: screen recording of the whole drag.,new,New table (REQ-001)
+TC-025,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:01 to 0:03
+3. Effects panel shown, playback paused",Drag a template of 「Texture」 onto the Effect track and drop it at 0:12,"A new effect starts at 0:12 on the Effect track
+It ends at 0:17 (5 seconds, Q-4)",P1,R-018,PM-only: no Design frame yet (Design due 2027-01-08). Q-4: the length of a dragged effect is assumed 5 seconds.,new,New table (REQ-001)
+TC-026,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, playback paused",Drag a template of 「Texture」 and drop it on the main track at 0:12 (over V2),"An effect starts at 0:12 on the Effect track
+The main track is unchanged: V2 is not replaced or given a clip effect
+The effect ends at 0:17 (Q-4)",P1,R-018,PM-only: no Design frame yet (Design due 2027-01-08). Q-4.,new,New table (REQ-001)
+TC-027,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, playback paused",Drag a template of 「Texture」 and drop it on the audio track at 0:05 (over A1),"An effect starts at 0:05 on the Effect track
+The audio track is unchanged
+The effect ends at 0:10 (Q-4)",P2,R-018,PM-only: no Design frame yet (Design due 2027-01-08). Q-4.,new,New table (REQ-001)
+TC-028,Adding an effect,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with no effect (web/fixtures.md)
+3. Effects panel shown, playback paused",Drag a template of 「Texture」 and drop it on the PiP row of PiP1 at 0:04,"An effect starts at 0:04 on the Effect track
+PiP1 and its row are unchanged
+The effect ends at 0:09 (Q-4)",P2,R-018,PM-only: no Design frame yet (Design due 2027-01-08). Q-4.,new,New table (REQ-001)
+TC-029,One effect at a time,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15
+3. Nothing selected (click empty timeline space), playhead at 0:12",Click a template of 「Nature」,"No effect is added: the Effect track still holds one effect, 0:10–0:15, unchanged
+A toast (not a dialog) reads 「There's already an effect here. Try another spot.」",P1,R-020,PM-only: no Design frame yet (Design due 2027-01-08). Q-5: the toast text is a PM draft (2026-12-15).,new,New table (REQ-001)
+TC-030,One effect at a time,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15
+3. Nothing selected, playhead at 0:08 (5 seconds from it would reach 0:13)",Click a template of 「Nature」,"No effect is added
+The toast 「There's already an effect here. Try another spot.」 appears",P2,R-020,PM-only: no Design frame yet (Design due 2027-01-08). Scenario: a partial overlap.,new,New table (REQ-001)
+TC-031,One effect at a time,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:15 to 0:18","1. Click the main-track video V2 (0:10–0:20)
+2. Click a template of 「Nature」","No effect is added
+The toast 「There's already an effect here. Try another spot.」 appears",P2,R-020,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-032,One effect at a time,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15
+3. Effects panel shown, playback paused",Drag a template of 「Nature」 onto the Effect track and drop it at 0:12,"No effect is added: the existing one is unchanged
+The toast 「There's already an effect here. Try another spot.」 appears (no dialog)",P2,R-020,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-033,One effect at a time,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with effect A from 0:01 to 0:04 and effect B from 0:10 to 0:15",Drag the body of effect A and drop it at 0:11,"The toast 「There's already an effect here. Try another spot.」 appears
+Effect A returns to 0:01–0:04
+Effect B is unchanged",P2,R-021,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-034,One effect at a time,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with effect A from 0:01 to 0:04 and effect B from 0:10 to 0:15
+3. Effect A selected",Drag A's right handle to the right past 0:12,"A's end stops at 0:10, where B starts
+B is unchanged",P2,R-022,PM-only: no Design frame yet (Design due 2027-01-08). Evidence: screen recording of the drag.,new,New table (REQ-001)
+TC-035,One effect at a time,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with effect A from 0:01 to 0:04 and effect B from 0:10 to 0:15
+3. Effect B selected",Drag B's left handle to the left past 0:02,"B's start stops at 0:04, where A ends
+A is unchanged",P2,R-022,PM-only: no Design frame yet (Design due 2027-01-08). Twin of TC-034 (left handle).,new,New table (REQ-001)
+TC-036,Effect track,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with 「Old Movie」 from 0:10 to 0:15, selected",Look at the effect on the Effect track,"The effect is drawn on a dark background
+It shows the Effects icon and the name 「Old Movie」",P3,R-025,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-037,Effect track,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with 「Old Movie」 from 0:10 to 0:15, selected","1. Zoom the timeline out step by step until the name no longer fits
+2. Zoom out further until the icon no longer fits
+3. Zoom back in","Step 1: only the Effects icon shows, no name
+Step 2: only the dark background shows
+Step 3: the icon and then the name return",P3,R-026,PM-only: no Design frame yet (Design due 2027-01-08). Same rule as the main-track duration label.,new,New table (REQ-001)
+TC-038,Effect track,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15, collapsed (nothing selected)",Click the effect,"The effect is selected and expanded: its name shows
+Its handles can be dragged (a short drag of the right handle changes its end)",P1,R-027,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-039,Effect track,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15, selected and expanded
+3. Note the Effect track height and the other tracks' positions",Click empty space on the timeline,"The effect collapses into a thin bar of about 5 px with no text
+The Effect track keeps its height
+The other tracks do not move
+The toolbar returns to its default (no parameter bar)",P1,R-028,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-040,Effect track,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15, selected and expanded",Click an empty spot of the preview,"The effect collapses into a thin bar of about 5 px with no text
+The Effect track keeps its height and the other tracks do not move
+The toolbar returns to its default",P2,R-028,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-041,Effect track,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15, collapsed","1. Move the pointer over the collapsed effect and hold it there
+2. Click it","Step 1: the cursor becomes a pointer (clickable)
+Step 1: the effect does not expand and shows no name
+Step 2: the effect is selected and expanded",P2,R-029,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-042,Effect editing,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15, selected","1. Drag the right handle from 0:15 to 0:18
+2. Drag the right handle from 0:18 to 0:13","Step 1: the effect runs 0:10–0:18
+Step 2: the effect runs 0:10–0:13",P1,R-030,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-043,Effect editing,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15, selected","1. Drag the left handle from 0:10 to 0:07
+2. Drag the left handle from 0:07 to 0:12","Step 1: the effect runs 0:07–0:15
+Step 2: the effect runs 0:12–0:15",P1,R-030,PM-only: no Design frame yet (Design due 2027-01-08). Twin of TC-042 (left handle).,new,New table (REQ-001)
+TC-044,Effect editing,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15, selected","1. Drag the effect's body 3 seconds later
+2. Drag it 6 seconds earlier","Step 1: the effect runs 0:13–0:18, 5 seconds long
+Step 2: the effect runs 0:07–0:12, 5 seconds long",P1,R-030,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-045,Effect editing,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with 「Old Movie」 from 0:01 to 0:04 with 「Grain」 changed, selected","1. Press Ctrl+C
+2. Click empty timeline space and move the playhead to 0:12
+3. Press Ctrl+V","Step 3: a copy of 「Old Movie」 is added on the Effect track with the same length and the same 「Grain」 value
+Step 3: it starts at the playhead, 0:12 (Q-6: record where it lands if not)",P2,R-030,PM-only: no Design frame yet (Design due 2027-01-08). Q-6.,new,New table (REQ-001)
+TC-046,Effect editing,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect only, from 0:10 to 0:15, selected",Press Delete,"The effect is deleted
+With no effect left, the Effect track is no longer shown",P1,"R-030, R-024",PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-047,Effect editing,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15, selected
+3. Playhead at 0:12","1. Look for 「Split」 on the toolbar
+2. Press S","Step 1: the toolbar (the parameter bar) has no 「Split」
+Step 2: the effect is not split: one effect still runs 0:10–0:15
+Step 2: nothing else on the timeline is split",P2,R-031,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-048,Effect editing,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:02 to 0:07, selected
+3. Playhead at 0:04","1. Open the Layer panel and read its items
+2. Look at the preview","Step 1: the Layer panel lists no item for the effect
+Step 2: the preview draws no selection box for the effect",P2,R-032,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-049,Effect editing,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15, collapsed (nothing selected)",Right-click the effect,"A menu opens with 「Copy」 (Ctrl+C), 「Paste」 (Ctrl+V) and 「Delete」 (DELETE)
+It has no 「Add Transition」 and no 「Split」
+Its style and shortcut labels match the main-track clip right-click menu
+The effect is selected, the Effect track is expanded and the toolbar is the parameter bar",P1,"R-033, R-035",PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-050,Effect editing,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects reloaded in Video Editor with one effect from 0:10 to 0:15, nothing copied since the reload","1. Right-click the effect
+2. Click 「Paste」","Step 1: 「Paste」 is greyed out
+Step 2: nothing is pasted and the menu stays as it was or closes with no change",P2,R-034,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-051,Effect editing,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:01 to 0:04","1. Right-click the effect and click 「Copy」
+2. Move the playhead to 0:12
+3. Right-click the effect and click 「Paste」","Step 3: 「Paste」 is enabled
+Step 3: a copy of the effect with the same length is added at 0:12 (Q-6: record where it lands if not)",P2,R-033,PM-only: no Design frame yet (Design due 2027-01-08). Q-6.,new,New table (REQ-001)
+TC-052,Effect editing,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with effect A from 0:01 to 0:04 and effect B from 0:10 to 0:15",Right-click effect B and click 「Delete」,"Effect B is deleted
+Effect A is unchanged",P1,R-033,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-053,Effect scope,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with 「Old Movie」 from 0:02 to 0:08, its colour set to a strong preset
+3. Nothing selected","1. Move the playhead to 0:05
+2. Look at the preview","The effect shows on the main-track video V1
+It also shows on the Photo PiP PiP1, the text T1 and the sticker S1",P1,R-036,PM-only: no Design frame yet (Design due 2027-01-08). Compare with a screenshot at 0:05 before the effect was added.,new,New table (REQ-001)
+TC-054,Effect scope,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with 「Old Movie」 from 0:02 to 0:05, its colour set to a strong preset
+3. Nothing selected","1. Move the playhead to 0:06 (PiP1, T1 and S1 still on screen)
+2. Look at the preview",No item in the preview shows the effect,P2,R-036,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-055,Effect track,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with one effect from 0:10 to 0:15",Click the Display Settings button (the layer icon at the left of the PiP rows),"The filter lists 「Subtitles」, 「Text」, 「Photo PIP」, 「Animated Stickers」
+It has no entry for effects",P2,R-037,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-056,Effect track,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-main-only open in Video Editor (main track only, web/fixtures.md)
+3. Effects panel shown, playhead at 0:02","1. Click a template of 「Border」
+2. Look at the left end of the timeline rows","The effect is added on the Effect track
+No Display Settings button (layer icon) is shown",P2,R-038,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-057,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor with 「Old Movie」 from 0:10 to 0:15",Click the 「Old Movie」 effect,"The toolbar becomes the parameter bar
+It reads 「Old Movie」 │ 「Color」, 「Degree」, 「Grain」, 「Jitter」, 「Flicker」, 「Hair」 │ 「Reset」, 「Delete」
+Dividers split the three groups
+All five parameters show (none dropped or hidden behind a more button)
+The bar is centred in the toolbar and its buttons are spaced like the clip toolbar's",P1,"R-039, R-040",PM-only: no Design frame yet (Design due 2027-01-08). KC #dcaae94883e6. The order of the five follows the spec's example; the CMS order is the rule.,new,New table (REQ-001)
+TC-058,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 selected on the Effect track",Look at each parameter button of the bar,Each parameter button shows an icon above its name,P3,R-041,PM-only: no Design frame yet (Design due 2027-01-08). Q-11: the icons are not judged.,new,New table (REQ-001)
+TC-059,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 selected on the Effect track",Click 「Color」,"「Color」 shows its selected state
+A small colour panel opens right below it, styled like the Fade In / Fade Out panel
+It offers 12 preset colours and Custom",P1,R-042,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-060,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 from 0:10 to 0:15 selected, playhead at 0:12
+3. The colour panel open",Click a preset colour different from the current one,"The colour applies at once: the preview at 0:12 changes to it
+The 「Color」 button's icon shows the chosen colour",P1,R-042,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-061,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 from 0:10 to 0:15 selected, playhead at 0:12
+3. The colour panel open","1. Click Custom
+2. Pick a colour in the colour picker","Step 1: a colour picker and a HEX input show
+Step 2: the picked colour applies at once in the preview
+Step 2: the 「Color」 button's icon shows the picked colour",P2,R-042,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-062,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 from 0:10 to 0:15 selected, playhead at 0:12
+3. The colour panel open on Custom","1. Click the HEX input, clear it and type FF0000
+2. Press Enter","Step 2: red applies in the preview
+Step 2: the 「Color」 button's icon shows red
+Step 2: the input no longer has focus (typing goes nowhere)",P2,R-042,PM-only: no Design frame yet (Design due 2027-01-08). Q-9. Dismisses the HEX input.,new,New table (REQ-001)
+TC-063,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 selected, its colour red
+3. The colour panel open on Custom","1. Clear the HEX input and type ZZZ
+2. Press Enter
+3. Click outside the panel","Steps 2–3: the colour stays red in the preview and on the 「Color」 icon (Q-9)
+Steps 1–3: record what the input shows
+Steps 1–3: any other outcome is recorded as a Fail (question) for PM",P3,R-042,PM-only: no Design frame yet (Design due 2027-01-08). Q-9.,new,New table (REQ-001)
+TC-064,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 selected on the Effect track",Click 「Grain」,"「Grain」 shows its selected state, distinct from the other buttons
+A small panel opens right below it with the name 「Grain」, a slider, a number box and the unit",P1,"R-043, R-040",PM-only: no Design frame yet (Design due 2027-01-08). Q-8: the unit is not in the spec; record it.,new,New table (REQ-001)
+TC-065,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 from 0:10 to 0:15 selected, playhead at 0:12
+3. The 「Grain」 panel open",Drag the 「Grain」 slider slowly from one end to the other in one movement,"The preview changes during the drag, at several moments along it, not only when released
+The preview keeps up with the knob with no visible lag (Q-10)
+The number box follows the knob",P1,R-043,PM-only: no Design frame yet (Design due 2027-01-08). Evidence: screen recording of the whole drag. Q-10.,new,New table (REQ-001)
+TC-066,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 from 0:10 to 0:15 selected, playhead at 0:12
+3. The 「Grain」 panel open
+4. The values at the slider's two ends read","1. Click the number box, clear it and type a value halfway between the ends
+2. Press Enter","Step 2: the slider moves to the typed value
+Step 2: the preview shows the new 「Grain」
+Step 2: the number box no longer has focus",P2,R-043,PM-only: no Design frame yet (Design due 2027-01-08). Q-8. Dismisses the number box.,new,New table (REQ-001)
+TC-067,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 selected, the 「Grain」 panel open
+3. The values at the slider's two ends read","1. Type a value 10 above the upper end in the number box and press Enter
+2. Type a value 10 below the lower end and press Enter","Step 1: the value is rejected or set to the upper end, never the lower end
+Step 2: the value is rejected or set to the lower end, never the upper end",P2,R-049,PM-only: no Design frame yet (Design due 2027-01-08). KP-004. Q-8.,new,New table (REQ-001)
+TC-068,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 from 0:10 to 0:15 selected, playhead at 0:10
+3. The 「Grain」 panel open","1. Start playback
+2. While it plays, drag the 「Grain」 slider","Step 1: the 「Grain」 panel stays open
+Step 2: the value changes and the playing preview shows it",P2,R-044,PM-only: no Design frame yet (Design due 2027-01-08). Evidence: screen recording.,new,New table (REQ-001)
+TC-069,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 selected on the Effect track","1. Click 「Grain」 to open its panel
+2. Click an empty spot of the toolbar outside the panel
+3. Click 「Color」 to open the colour panel
+4. Click the same empty spot","Step 2: the 「Grain」 panel closes
+Step 4: the colour panel closes",P2,R-045,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-070,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 selected, the 「Grain」 panel open","1. Click 「Jitter」
+2. Click 「Color」","Step 1: the 「Grain」 panel is replaced by the 「Jitter」 panel
+Step 1: only one small panel is open
+Step 2: the 「Jitter」 panel is replaced by the colour panel
+Step 2: only one small panel is open",P2,R-045,PM-only: no Design frame yet (Design due 2027-01-08). KP-051.,new,New table (REQ-001)
+TC-071,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 from 0:10 to 0:15 selected
+3. The defaults of a freshly added 「Old Movie」 noted
+4. Its colour, 「Degree」, 「Grain」, 「Jitter」, 「Flicker」 and 「Hair」 all changed",Click 「Reset」,"The colour and all five parameters return to the defaults noted in Precondition 3
+The preview shows the default look",P1,R-046,PM-only: no Design frame yet (Design due 2027-01-08). Q-8.,new,New table (REQ-001)
+TC-072,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open with effect A from 0:01 to 0:04 and 「Old Movie」 from 0:10 to 0:15, 「Old Movie」 selected",Click 「Delete」 on the parameter bar,"「Old Movie」 is deleted
+Effect A is unchanged
+The toolbar returns to its default",P1,R-047,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-073,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 from 0:10 to 0:15 selected, playhead at 0:12","1. Click 「Degree」 and drag its slider
+2. Click 「Jitter」 and drag its slider
+3. Click 「Flicker」 and drag its slider
+4. Click 「Hair」 and drag its slider","Steps 1–4: each button shows its selected state and opens its own panel with its name, slider, number box and unit
+Steps 1–4: each drag changes the preview",P2,R-040,PM-only: no Design frame yet (Design due 2027-01-08). 「Grain」 is pressed by TC-064 and TC-065.,new,New table (REQ-001)
+TC-074,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open with no effect
+3. A template with no parameters and no colour found in the panel (Q-2)","1. Add that template by click
+2. Read the parameter bar","Step 2: the bar shows the effect's name │ 「Reset」, 「Delete」, with no middle group (Q-7)
+Step 2: record what the bar shows
+Step 2: any other layout is recorded as a Fail (question) for PM",P3,R-039,PM-only: no Design frame yet (Design due 2027-01-08). Q-7. Record the template's name.,new,New table (REQ-001)
+TC-075,Effects parameter bar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 from 0:10 to 0:15 selected, playhead at 0:12","1. Set 「Grain」 by typing a value and pressing Enter, and pick a preset colour
+2. Click empty timeline space
+3. Click the effect again and open 「Grain」 and 「Color」","Step 3: 「Grain」 shows the value typed in step 1
+Step 3: the 「Color」 icon shows the colour picked in step 1
+Steps 2–3: the preview at 0:12 still shows both changes",P2,R-050,PM-only: no Design frame yet (Design due 2027-01-08). KP-020.,new,New table (REQ-001)
+TC-076,Effects output,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open with 「Old Movie」 from 0:02 to 0:08 (colour changed) and a second effect from 0:12 to 0:15
+3. Screenshots of the preview at 0:05, 0:10 and 0:13","1. Export the project with the default settings
+2. Play the exported video at 0:05, 0:10 and 0:13","Step 1: the export finishes
+Step 2: at 0:05 and 0:13 the video shows the effects as the preview screenshots do, PiP1, T1 and S1 included at 0:05
+Step 2: at 0:10 no effect shows",P1,R-082,PM-only: no Design frame yet (Design due 2027-01-08). KP-012.,new,New table (REQ-001)
+TC-077,Effects output,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open with 「Old Movie」 from 0:02 to 0:08 (colour and 「Grain」 changed) and a second effect from 0:12 to 0:15","1. Wait until the project shows it is saved
+2. Reload the page
+3. Leave the editor, open the project again from My Projects
+4. Select each effect","Steps 2–3: both effects are on the Effect track at 0:02–0:08 and 0:12–0:15
+Step 4: 「Old Movie」 keeps its colour and 「Grain」 value
+Steps 2–3: the preview at 0:05 shows the effect",P1,R-081,PM-only: no Design frame yet (Design due 2027-01-08). KP-031 / KP-035 / KP-068.,new,New table (REQ-001)
+TC-078,Clip Effects entry,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor (web/fixtures.md)",Click the main-track video V1 and read the toolbar from left to right,"The toolbar reads 「Split」, 「Trim」 │ 「Enhance」, 「Adjust」, 「Clip Effects」, 「Corner」, 「BG Blur」, 「Fade In」, 「Fade Out」, 「Audio」 │ 「Delete」
+Dividers stand where │ is shown",P1,R-052,PM-only: no Design frame yet (Design due 2027-01-08). The KC Enhance V2 spec states the same order.,new,New table (REQ-001)
+TC-079,Clip Effects entry,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. The main-track video V1 selected",Look at 「Enhance」 on the toolbar,"「Enhance」's icon and text are drawn in a colour gradient, unlike the other buttons",P3,R-053,PM-only: no Design frame yet (Design due 2027-01-08). Q-11: the colours are not judged.,new,New table (REQ-001)
+TC-080,Clip Effects entry,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor (web/fixtures.md)",Click the main-track photo P1 and read the toolbar from left to right,"The toolbar reads 「Split」 │ 「Adjust」, 「Clip Effects」, 「Corner」, 「Cutout」, 「BG Blur」, 「Fade In」, 「Fade Out」 │ 「Delete」
+There is no 「Trim」, 「Enhance」 or 「Audio」",P1,R-054,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-081,Clip Effects entry,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open with a video PiP added over 0:12–0:16","1. Click the Photo PiP PiP1 and read the toolbar
+2. Click the video PiP and read the toolbar
+3. Click the text T1 and read the toolbar
+4. Click the sticker S1 and read the toolbar",Steps 1–4: no toolbar shows 「Clip Effects」,P2,R-051,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-082,Clip Effects entry,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open, the main-track video V1 selected","1. Click 「Clip Effects」 (between 「Adjust」 and 「Corner」)
+2. Scroll the list and read the category titles
+3. Click ✕ of the panel","Step 1: 「Clip Effects」 shows its selected state
+Step 1: the left panel opens a template list with a title and ✕ (record the title text, Q-17)
+Step 1: no item of the left menu is shown selected
+Step 2: the categories are 「Recently Used」, 「Retro」, 「Light」, 「Motion」, 「Entertainment」, 「Split」, 「Texture」, 「Atmosphere」, 「Nature」, 「Border」, each one row of 3 templates with 「See All」, as in the Effects panel
+Step 3: the panel closes",P1,"R-055, R-086",PM-only: no Design frame yet (Design due 2027-01-08). Q-17.,new,New table (REQ-001)
+TC-083,Clip Effects entry,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. The main-track video V1 selected, the Clip Effects list open",Look at the top of the list,"A single 「None」 cell sits at the top
+「None」 is above 「Recently Used」",P2,R-056,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-084,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open, the main-track video V1 selected, playhead at 0:05
+3. The Clip Effects list open",Click a template of 「Light」 that has parameters,"The template applies to V1: the preview at 0:05 changes
+The panel shows the next page with the effect's name and its parameters stacked vertically
+「Back」 is at the top left
+The top toolbar is still the clip toolbar (not the parameter bar)",P1,R-057,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-085,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. V1 has a clip effect, its parameter page open",Click 「Back」,"The panel returns to the Clip Effects list
+The clip effect stays on V1",P1,R-057,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-086,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. The main-track video V1 selected, the Clip Effects list open
+3. Chrome window resized to 1440 × 700 so the page cannot hold every parameter","1. Click 「Old Movie」
+2. Scroll the parameter area to its end","Step 1: the page lists 「Color」, 「Degree」, 「Grain」, 「Jitter」, 「Flicker」, 「Hair」 vertically
+Step 2: the parameter area scrolls and every parameter can be reached
+Steps 1–2: 「Reset」 stays fixed at the bottom while the area scrolls
+Steps 1–2: 「Reset」 is the only button at the bottom (no remove button)",P2,"R-058, R-060, R-040",PM-only: no Design frame yet (Design due 2027-01-08). KC #dcaae94883e6; its 「Remove Effect」 is superseded by 「None」 (2026-12-24 15:31).,new,New table (REQ-001)
+TC-087,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 applied to V1, its parameter page open, playhead at 0:05","1. Change 「Color」 to another colour
+2. Drag the 「Grain」 slider in one movement","Step 1: the preview shows the new colour at once
+Step 2: the preview changes during the drag with no visible lag (Q-10)
+Steps 1–2: the controls are those of the parameter bar (12 colours and Custom; slider with number box and unit) (Q-20)",P1,R-057,PM-only: no Design frame yet (Design due 2027-01-08). Q-10 and Q-20. Evidence: screen recording.,new,New table (REQ-001)
+TC-088,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 applied to V1 with its colour and all five parameters changed, its parameter page open
+3. The defaults of a freshly applied 「Old Movie」 noted",Click 「Reset」,"The colour and all five parameters return to the noted defaults
+The preview shows the default look
+The clip effect stays applied",P1,R-065,PM-only: no Design frame yet (Design due 2027-01-08). Q-8.,new,New table (REQ-001)
+TC-089,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Clip effect A applied to V1, its parameter page open","1. Click 「Back」
+2. Click template B in the list","Step 2: B replaces A: the parameter page shows B's name
+Step 2: V1 holds one clip effect (B) and the preview shows only B",P1,R-051,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-090,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. A clip effect applied to V1, the Clip Effects list open","1. Click 「None」
+2. Press Ctrl+Z once","Step 1: the clip effect is removed: the preview shows V1 unchanged and its clip-effect icon is gone
+Step 1: the panel stays on the list
+Step 2: the clip effect is back on V1",P1,R-059,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-091,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. The main-track video V1 selected, the Clip Effects list open
+3. A template with no parameters found (Q-2)",Click the template with no parameters,"The parameter page opens with the template's thumbnail and name
+The parameter area shows grey text 「This effect has no adjustable settings.」
+No button shows at the bottom of the page",P2,R-061,PM-only: no Design frame yet (Design due 2027-01-08). Record the template's name.,new,New table (REQ-001)
+TC-092,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 applied to V1 with 「Grain」 changed from its default (one slider release), the list open","1. Click 「Old Movie」 in the list
+2. Press Ctrl+Z once","Step 1: the parameter page opens straight away with the changed 「Grain」 value kept
+Step 2: the 「Grain」 change is undone (no step was added by step 1)",P2,R-062,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-093,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. A clip effect applied to V1, its parameter page open
+3. V2 has no clip effect",Click the main-track video V2,"The panel stays open
+It shows the Clip Effects list (V2 has no clip effect)",P2,"R-063, R-064",PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-094,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Clip effect A applied to V1 and clip effect B applied to the main-track photo P1 (B's parameter changed)
+3. V1 selected, the Clip Effects list open",Click the main-track photo P1,"The panel stays open
+It shows B's parameter page with its changed value",P2,"R-063, R-051",PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-095,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. A clip effect applied to V1, its parameter page open",Click the Photo PiP PiP1,"The Clip Effects panel closes
+The clip effect stays on V1",P2,R-064,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-096,Clip Effects parameters,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. A clip effect applied to V1, its parameter page open",Click empty space on the timeline,"The Clip Effects panel closes
+The clip effect stays on V1",P2,R-064,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-097,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects with a strongly coloured clip effect applied to V1 (the first clip) and to P1, saved
+3. Screenshots of V1's and P1's timeline thumbnails taken before applying","1. Look at V1's and P1's timeline thumbnails
+2. Open the Layer panel and look at the main-track items' thumbnails
+3. Leave the editor and look at the project's cover in My Projects","Step 1: the timeline thumbnails show the original picture, as in the screenshots
+Step 1: V1 and P1 still show the clip-effect icon
+Step 2: the Layer panel thumbnails show the original picture
+Step 3: the project cover shows the original picture, without the clip effect",P2,R-066,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-098,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. A clip effect with a changed parameter applied to V1, the panel closed, nothing selected","1. Click V1
+2. Click 「Clip Effects」 on the toolbar","The panel opens straight on V1's clip-effect parameter page, not the list
+The changed parameter value is shown",P1,R-067,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-099,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. A clip effect applied to V1",Right-click V1 on the timeline,"The menu reads 「Split」 (S), 「Trim」, 「Enhance」, 「Edit Clip Effect」, 「Add Transition」, 「Delete」 (DELETE)
+Its style is that of the current main-track clip menu",P1,R-068,PM-only: no Design frame yet (Design due 2027-01-08). The KC Enhance V2 spec says the clip's ⋯ button and the canvas open the same menu: if they open it here record whether it matches.,new,New table (REQ-001)
+TC-100,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. V2 has no clip effect",Right-click V2 on the timeline,"The menu has no 「Edit Clip Effect」
+It reads 「Split」 (S), 「Trim」, 「Enhance」, 「Add Transition」, 「Delete」 (DELETE)",P2,R-068,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-101,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. A clip effect applied to V1, the panel closed, nothing selected","1. Right-click V1
+2. Click 「Edit Clip Effect」","V1 is selected
+「Clip Effects」 on the toolbar shows its selected state
+The left panel opens on V1's clip-effect parameter page",P1,R-069,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-102,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. A clip effect applied to the main-track photo P1, the panel closed","1. Right-click P1 and read the menu
+2. Click 「Edit Clip Effect」","Step 1: the menu holds the photo's current items plus 「Edit Clip Effect」 (record every item, Q-18)
+Step 2: P1 is selected, 「Clip Effects」 shows selected and the panel opens on P1's parameter page",P2,"R-068, R-069",PM-only: no Design frame yet (Design due 2027-01-08). Q-18.,new,New table (REQ-001)
+TC-103,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. V1 with a clip effect, Fade In and Fade Out all applied
+3. Timeline zoomed so V1 is wide",Look at the bottom right of V1 on the timeline,"Three icons read, from left to right: the clip-effect icon, Fade In, Fade Out
+Each sits over a translucent black backing, like the Fade marks
+The Fade Out icon is the Fade In icon mirrored left to right",P3,R-070,PM-only: no Design frame yet (Design due 2027-01-08). The icon itself is waiting for Design (Q-11).,new,New table (REQ-001)
+TC-104,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. V1 with a clip effect only, V2 with Fade In only, P1 with nothing","1. Look at the bottom right of V1
+2. Look at the bottom right of V2
+3. Look at the bottom right of P1","Step 1: only the clip-effect icon shows
+Step 2: only the Fade In icon shows (no clip-effect icon)
+Step 3: no icon shows",P2,R-070,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-105,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. V1 with a clip effect, nothing selected, the panel closed",Click the clip-effect icon on V1,"V1 is selected, as when clicking the clip anywhere else
+The Clip Effects parameter page does not open",P2,R-071,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-106,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. V1 with a clip effect, Fade In and Fade Out
+3. A copy of V1 with Fade In and Fade Out only (no clip effect) placed as V2, for comparison","1. Zoom the timeline out step by step until V1's icons disappear
+2. Note the zoom step where V2's Fade icons disappear
+3. Zoom back in","Step 1: V1's three icons hide together, never one by one
+Step 2: V1's icons hide at a wider clip width than V2's (the clip-effect icon counts in the width)
+Step 1: V1's duration label hides when it does not fit
+Step 1: V1's thumbnail is cropped, not squashed
+Step 3: the icons and the label return",P3,R-072,PM-only: no Design frame yet (Design due 2027-01-08). Evidence: screenshots at each zoom step.,new,New table (REQ-001)
+TC-107,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. V1 with a clip effect, trimmed to 0.5 second so its icons are hidden","1. Click V1 and click 「Clip Effects」 on the toolbar
+2. Close the panel
+3. Right-click V1 and click 「Edit Clip Effect」","Step 1: the panel opens on V1's parameter page
+Step 3: the panel opens on V1's parameter page",P2,R-073,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-108,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 applied to V1 with 「Grain」 changed
+3. Playhead at 0:05","1. Select V1 and click 「Split」
+2. Open the clip-effect parameter page of each part","Step 1: both parts show the clip-effect icon
+Step 2: both parts hold 「Old Movie」 with the same changed 「Grain」
+Step 2: the preview shows the effect before and after 0:05",P2,R-074,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-109,Clip effects on the timeline,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Clip effect A on V1 and clip effect B on V2, both strongly visible","1. Add a transition between V1 and V2
+2. Play from 0:08 to 0:12","Step 1: the transition is added and both clip effects stay
+Step 2: during the transition's 1 second (0:09.5–0:10.5) the picture shows the transition and the clip effects together
+Step 2: record what plays
+Step 2: a missing clip effect during the transition is recorded as a Fail (question) for RD (Q-16)",P2,R-076,PM-only: no Design frame yet (Design due 2027-01-08). Q-16. Evidence: screen recording.,new,New table (REQ-001)
+TC-110,Clip effects output,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects with 「Old Movie」 (colour changed) on V1 and another clip effect on P1
+3. V2 without a clip effect
+4. Screenshots of the preview at 0:05, 0:15 and 0:22","1. Export the project with the default settings
+2. Play the exported video at 0:05, 0:15 and 0:22","Step 1: the export finishes
+Step 2: at 0:05 and 0:22 the clip effects show as in the preview screenshots
+Step 2: at 0:15 (V2) no clip effect shows",P1,R-084,PM-only: no Design frame yet (Design due 2027-01-08). KP-012.,new,New table (REQ-001)
+TC-111,Clip effects output,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects with 「Old Movie」 on V1 (colour and 「Grain」 changed) and a clip effect on P1","1. Wait until the project shows it is saved
+2. Reload the page
+3. Leave the editor and open the project again from My Projects
+4. Open V1's clip-effect parameter page","Steps 2–3: V1 and P1 still show the clip-effect icon and the preview shows the clip effects
+Step 4: 「Old Movie」 keeps its colour and 「Grain」 value",P1,R-083,PM-only: no Design frame yet (Design due 2027-01-08). KP-031 / KP-035.,new,New table (REQ-001)
+TC-112,Clip effects output,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects: V1 with Adjust (Saturation lowered), BG Blur on and a clip effect
+3. An effect over 0:02–0:06
+4. Playhead at 0:04","1. Look at the preview
+2. Delete the effect
+3. Undo
+4. Remove the clip effect with 「None」
+5. Undo","Step 1: the picture shows the Adjust change, the clip effect and the effect together
+Step 1: the blurred background also shows the effect (Q-15)
+Steps 2–5: record how the picture changes, to judge the order
+Steps 1–5: any order other than the PM suggestion is recorded as a Fail (question) for RD",P3,"R-036, R-057",PM-only: no Design frame yet (Design due 2027-01-08). Q-15 (the spec's open question to RD).,new,New table (REQ-001)
+TC-113,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open with no effect, playhead at 0:02","1. Click a template to add an effect
+2. Press Ctrl+Z once
+3. Press Ctrl+Shift+Z (Redo) once","Step 2: the effect is gone
+Step 3: the effect is back at 0:02–0:07",P1,R-077,PM-only: no Design frame yet (Design due 2027-01-08). Use the editor's own Undo / Redo buttons if the keys are not bound.,new,New table (REQ-001)
+TC-114,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Effect A from 0:10 to 0:15, selected","1. Click template B to replace A
+2. Undo once
+3. Redo once","Step 2: A is back at 0:10–0:15
+Step 3: B is back at 0:10–0:15",P1,R-077,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-115,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Effect A from 0:10 to 0:15, selected","1. Press Delete
+2. Undo once
+3. Redo once","Step 2: A is back at 0:10–0:15
+Step 3: A is deleted again",P1,R-077,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-116,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. V1 selected with no clip effect, the Clip Effects list open","1. Click template A
+2. Undo once
+3. Redo once","Step 2: V1 has no clip effect
+Step 3: A is applied to V1 again",P1,R-078,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-117,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Clip effect A on V1, the Clip Effects list open","1. Click template B
+2. Undo once
+3. Redo once","Step 2: A is on V1 again
+Step 3: B is on V1 again",P1,R-078,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-118,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Clip effect A on V1, the Clip Effects list open","1. Click 「None」
+2. Undo once
+3. Redo once","Step 2: A is on V1 again
+Step 3: V1 has no clip effect",P1,R-078,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-119,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 selected on the Effect track, the 「Grain」 panel open
+3. The 「Grain」 value noted","1. Drag the 「Grain」 slider in one movement with several stops and release it
+2. Undo once","Step 2: 「Grain」 returns to the value noted before the drag (one step for the whole drag)
+Step 2: the effect itself stays",P2,R-079,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-120,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 selected with 「Grain」 and 「Hair」 changed","1. Click 「Reset」
+2. Undo once","Step 2: 「Grain」 and 「Hair」 both return to their changed values at once",P2,R-079,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-121,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 selected, colour C0, 「Grain」 changed before (one step)","1. Click 「Color」 and pick preset C1
+2. Pick preset C2
+3. Click outside to close the colour panel
+4. Undo once
+5. Undo once more","Step 4: the colour is C1 (closing the panel added no step and each pick is one step, Q-14)
+Step 5: the colour is C0
+Steps 4–5: record the colours seen
+Steps 4–5: any other count of steps is recorded as a Fail (question) for PM",P2,R-079,PM-only: no Design frame yet (Design due 2027-01-08). Q-14.,new,New table (REQ-001)
+TC-122,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 on V1, its parameter page open
+3. The 「Grain」 value noted","1. Drag the 「Grain」 slider in one movement with several stops and release it
+2. Undo once","Step 2: 「Grain」 returns to the noted value
+Step 2: 「Old Movie」 stays on V1",P2,R-080,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-123,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 on V1 with 「Grain」 and 「Hair」 changed, its parameter page open","1. Click 「Reset」
+2. Undo once","Step 2: 「Grain」 and 「Hair」 both return to their changed values at once",P2,R-080,PM-only: no Design frame yet (Design due 2027-01-08).,new,New table (REQ-001)
+TC-133,Undo and Redo,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. 「Old Movie」 selected, the 「Grain」 panel open
+3. The 「Grain」 value noted","1. Type a new value in the number box and press Enter
+2. Undo once","Step 2: 「Grain」 returns to the noted value (one typed entry is one step, Q-14)
+Step 2: record the value seen
+Step 2: any other outcome is recorded as a Fail (question) for PM",P3,R-079,PM-only: no Design frame yet (Design due 2027-01-08). Q-14.,new,New table (REQ-001)
+TC-124,Premium templates,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the free test account (web/fixtures.md)
+2. Project fx-effects open in Video Editor","1. Open 「Effects」
+2. Look over the templates of every category (See All)","Templates with Usage = Purchase in the list carry the Premium mark (Q-2)
+Templates with Usage = Free carry no Premium mark
+Record the names of the marked templates",P1,R-089,PM-only: no Design frame yet (Design due 2027-01-08). Q-2: compare with the list once QA has access.,new,New table (REQ-001)
+TC-125,Premium templates,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the free test account (web/fixtures.md)
+2. Project fx-effects open, V1 selected","1. Click 「Clip Effects」
+2. Look over the templates of every category (See All)","The same templates carry the Premium mark as in the Effects panel (TC-124)
+Templates with Usage = Free carry none",P2,R-089,PM-only: no Design frame yet (Design due 2027-01-08). Q-2.,new,New table (REQ-001)
+TC-126,Premium templates,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the free test account (web/fixtures.md)
+2. Project fx-effects open with no effect, the Effects panel shown, playhead at 0:02
+3. Note the dialog Transitions shows for a Premium transition on this account",Click a template with the Premium mark,"The upgrade dialog opens, the same dialog as for a Premium transition
+No effect is added",P1,R-090,PM-only: no Design frame yet (Design due 2027-01-08). Do not buy anything in the dialog.,new,New table (REQ-001)
+TC-127,Premium templates,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the free test account (web/fixtures.md)
+2. Project fx-effects open with no effect, the Effects panel shown",Drag a template with the Premium mark onto the timeline at 0:12 and drop it,"The upgrade dialog opens
+No effect is added",P1,R-091,PM-only: no Design frame yet (Design due 2027-01-08). Do not buy anything in the dialog.,new,New table (REQ-001)
+TC-128,Premium templates,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the free test account (web/fixtures.md)
+2. Project fx-effects open, V1 selected, the Clip Effects list open",Click a template with the Premium mark,"The upgrade dialog opens, the same as in TC-126
+No clip effect is applied to V1",P1,R-092,PM-only: no Design frame yet (Design due 2027-01-08). Do not buy anything in the dialog.,new,New table (REQ-001)
+TC-129,Premium templates,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (can apply Premium templates, Q-13)
+2. Project fx-effects open with no effect, the Effects panel shown, playhead at 0:02","1. Record whether the Premium mark shows on the templates TC-124 found marked
+2. Click one of them","Step 2: the effect is added from 0:02 with no upgrade dialog
+Step 1: record the mark
+Step 1: the mark is judged against PM's answer to Q-13",P1,R-093,PM-only: no Design frame yet (Design due 2027-01-08). Q-13.,new,New table (REQ-001)
+TC-130,Premium templates,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (can apply Premium templates, Q-13)
+2. Project fx-effects open, V1 selected, the Clip Effects list open",Click a template with the Premium mark,"The clip effect is applied to V1 with no upgrade dialog
+Its parameter page opens",P1,R-093,PM-only: no Design frame yet (Design due 2027-01-08). Q-13.,new,New table (REQ-001)
+TC-131,Clip Effects entry,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. Project fx-effects open with no effect and no clip effect, in a browser profile with empty Recently Used lists","1. Add effect A from the Effects panel
+2. Select V1 and open the Clip Effects list; read 「Recently Used」
+3. Apply clip effect B to V1 and click 「Back」; read 「Recently Used」
+4. Open the Effects panel and read 「Recently Used」","Step 3: B is listed first in the Clip Effects 「Recently Used」, as Transitions records
+Steps 2 and 4: record whether A appears in the Clip Effects list and B in the Effects list (one shared list or two)
+Steps 2 and 4: either outcome is recorded as a Fail (question) for PM (Q-12)",P2,R-088,PM-only: no Design frame yet (Design due 2027-01-08). Q-12.,new,New table (REQ-001)
+TC-132,Clip Effects entry,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://demo.myedit.online (en), signed in to the main test account (web/fixtures.md)
+2. V1 selected, the Clip Effects list open","1. Move the pointer over a template of 「Retro」
+2. Move the pointer off it","Step 1: the thumbnail plays its animation
+Step 2: the normal thumbnail shows again",P3,R-087,PM-only: no Design frame yet (Design due 2027-01-08). Evidence: screen recording.,new,New table (REQ-001)

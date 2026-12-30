@@ -1,0 +1,402 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Rail and entry,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online with account A (fixtures.md)
+3. Photo Editor open on a design",Read the left rail from top to bottom,"The rail lists, in this order: Uploads, Creations, AI Generate, Text, Elements, Stock, Background
+「AI Generate」 sits directly below Creations
+Projects sits at the bottom of the rail",P1,"R-001, R-002",,new,
+TC-002,Rail and entry,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. Photo Editor open on a design",Click 「Creations」 in the rail,"The Creations panel opens and lists the account's image creations as thumbnails
+「Made with」 shows All
+The sort shows Created (New-Old)
+A search field is shown",P1,"R-008, R-014",,new,
+TC-003,Rail and entry,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, which also has video and audio creations (their names noted from the Creations page Video and Audio tabs)
+3. The Creations panel open","1. Scroll through the whole panel
+2. Type the name of one video creation in the panel's search","Step 1: no video or audio creation is listed
+Step 2: the panel shows 「No results found.」 and 「Please try a different search.」",P2,R-004,,new,
+TC-004,Thumbnails,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open",Look at three thumbnails from different tools without hovering,"Each thumbnail shows its tool's tag at its bottom left
+No name shows under any thumbnail",P2,R-005,,new,
+TC-005,Thumbnails,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, which has a creation from a tool whose name is too long for the tag (fixtures.md)
+3. The Creations panel open","1. Look at that creation's tool tag
+2. Hover the tag","Step 1: the tool name is cut with 「…」
+Step 2: the full tool name shows",P3,R-006,,new,
+TC-006,Thumbnails,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, which has Image Enhancer results with and without generative AI, and AI Removal results with and without generative AI
+3. The Creations panel open","1. Look at the tool tags of those four creations
+2. Open 「Made with」","Step 1: the tags read 「Image Enhancer」, 「Generative AI Enhance」, 「AI Removal」 and 「Generative AI Removal」, each on its own kind
+Step 2: the four names are separate options",P3,R-007,Q-1: assumes the Creations page's split tags hold in the panel; a different result is recorded as Fail (question) for PM.,new,
+TC-007,Made with,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, which has a tool with only video creations (e.g. Video Enhancer)
+3. The Creations panel open
+4. The Creations page Image tab open in another tab, its More list read",Open 「Made with」,"All is the first option
+Every tool with image creations follows, by tool name A–Z
+The order is the same as the Creations page's More list
+The tool with only video creations is not an option",P2,"R-009, R-013",,new,
+TC-008,Made with,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open","1. Open 「Made with」
+2. Choose one tool","Only that tool's image creations are listed, each tagged with that tool
+「Made with」 shows the chosen tool",P1,R-011,,new,
+TC-009,Made with,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open with one tool chosen in 「Made with」","1. Open 「Made with」
+2. Choose another tool
+3. Open 「Made with」
+4. Choose All","Step 1: the options offer one choice only, with no tag chips and no checkboxes
+Step 2: only the second tool's creations are listed (the first choice is replaced)
+Step 4: every image creation is listed again",P2,R-010,,new,
+TC-010,Made with,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, which has a tool with exactly one image creation made for this row (fixtures.md)
+3. The Creations panel open","1. Click More on that creation
+2. Click Delete
+3. Confirm the deletion
+4. Open 「Made with」",Step 4: that tool is no longer an option,P3,R-012,Uses up its creation: run after the rows that need account A's creations as they are.,new,
+TC-011,Made with,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, which has no creation of an image tool X
+3. A job of tool X started in another tab and still generating",Open 「Made with」 in the Creations panel while the job generates,"Record whether tool X is an option
+Any outcome is recorded as Fail (question) for PM, not a pass (Q-13)",P3,R-009,Q-13.,new,
+TC-012,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open with the sort at its default",Open the sort menu,"The options read, in this order: Created (New-Old), Created (Old-New), Alphabetical (A-Z), Alphabetical (Z-A)
+Created (New-Old) shows as chosen",P2,"R-014, R-068",,new,
+TC-013,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, nothing pinned
+3. The Creations panel open, 「Made with」 All, sort Created (New-Old)",Open More on the first three thumbnails and read their creation dates and times,The three creations run newest first,P1,R-015,Combination Made with=All · Sort=Created (New-Old).,new,
+TC-014,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, nothing pinned
+3. The Creations panel open, 「Made with」 All","1. Choose Created (Old-New)
+2. Open More on the first three thumbnails",The three creations run oldest first by creation date and time,P2,R-015,Combination Made with=All · Sort=Created (Old-New).,new,
+TC-015,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, nothing pinned
+3. The Creations panel open, 「Made with」 All","1. Choose Alphabetical (A-Z)
+2. Open More on the first three thumbnails",The three file names run A–Z,P2,R-015,Combination Made with=All · Sort=Alphabetical (A-Z).,new,
+TC-016,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, nothing pinned
+3. The Creations panel open, 「Made with」 All","1. Choose Alphabetical (Z-A)
+2. Open More on the first three thumbnails",The three file names run Z–A,P2,R-015,Combination Made with=All · Sort=Alphabetical (Z-A).,new,
+TC-017,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, nothing pinned
+3. The Creations panel open with one tool with three or more creations chosen in 「Made with」","1. Choose Created (New-Old)
+2. Choose Created (Old-New)
+3. Choose Alphabetical (A-Z)
+4. Choose Alphabetical (Z-A)","Step 1: only that tool's creations, newest first
+Step 2: only that tool's creations, oldest first
+Step 3: only that tool's creations, names A–Z
+Step 4: only that tool's creations, names Z–A",P2,R-015,Combinations Made with=one tool × each sort. Read dates and names on the info cards.,new,
+TC-018,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open","1. Choose Alphabetical (A-Z)
+2. Reload the page
+3. Click 「Creations」 in the rail",The sort still shows Alphabetical (A-Z) and the list runs A–Z,P2,R-016,,new,
+TC-019,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-018 done in this Chrome profile (sort Alphabetical (A-Z))
+3. A second Chrome profile signed in to account A",Open the Creations panel in Photo Editor in the second profile,The sort shows Created (New-Old),P3,R-016,The choice is kept per browser.,new,
+TC-020,Sort,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open with the sort at its default","1. Choose Created (Old-New) in the panel
+2. Open the Creations page Image tab in a new tab
+3. Choose Alphabetical (Z-A) on the Creations page
+4. Reload the editor tab and open the Creations panel","Record the Creations page's sort at step 2 and the panel's sort at step 4
+Any outcome is recorded as Fail (question) for PM, not a pass (Q-2)",P3,R-017,Q-2.,new,
+TC-021,Pin,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open",Hover a thumbnail,"More and pin show at the thumbnail's top right
+More sits to the left of pin",P2,R-018,,new,
+TC-022,Pin,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, nothing pinned
+3. The Creations panel open",Click pin on a creation in the second row or lower,"The creation moves to the front, in a row of its own
+A thin divider follows the pinned row
+The other creations start on a new row after the divider
+No 「Pinned」 label shows",P1,"R-019, R-020",,new,
+TC-023,Pin,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open, its thumbnails per row counted",Pin one creation more than fit in a row,"The pinned creations take two rows
+The divider follows the second pinned row
+The unpinned creations start on a new row",P2,R-025,Unpin them afterwards (TC-027 needs one pinned creation).,new,
+TC-024,Pin,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, three creations pinned
+3. The Creations panel open, sort Created (New-Old)",Choose Alphabetical (A-Z),"The pinned creations stay first and run A–Z among themselves
+The unpinned creations run A–Z after the divider",P2,R-024,,new,
+TC-025,Pin,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, one creation of tool X pinned
+3. The Creations panel open","1. Choose tool X in 「Made with」
+2. Choose All
+3. Type a search text that matches the pinned creation and some unpinned ones","Step 1: the pinned creation is first, before the divider
+Step 3: the pinned creation is first, before the divider",P2,R-023,,new,
+TC-026,Pin,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open
+4. The Creations page Image tab open in another tab","1. Pin creation P in the panel
+2. Reload the Creations page
+3. Pin creation Q on the Creations page
+4. Reload the editor and open the Creations panel","Step 2: creation P shows pinned on the Creations page
+Step 4: creation Q shows pinned in the panel",P1,R-022,,new,
+TC-027,Pin,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, one creation pinned
+3. The Creations panel open",Click pin on the pinned creation,The creation leaves the pinned row and returns to its place in the sorted list,P2,R-021,,new,
+TC-028,Pin,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open","1. Pin a creation
+2. Reload the page
+3. Click 「Creations」 in the rail",The creation is still pinned and first,P2,R-063,,new,
+TC-029,Search,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open, 「Made with」 All
+4. One creation's full name noted from its info card",Type that full name in the panel's search,"That creation is listed
+Creations whose names do not contain the text are not listed",P1,R-026,,new,
+TC-030,Search,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open",Type a text no creation name contains (e.g. zzqx9),"The panel shows 「No results found.」
+The panel shows 「Please try a different search.」",P2,R-027,,new,
+TC-031,Search,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open with tool X chosen in 「Made with」","1. Type the full name of a creation of tool Y
+2. Clear the field
+3. Type part of a tool X creation's name in lower case","Step 1: no creation is listed (search applies within tool X)
+Step 3: record whether the tool X creation is listed
+A step 1 result other than the assumption, and the step 3 outcome, are recorded as Fail (question) for PM (Q-3)",P2,R-028,Q-3.,new,
+TC-032,Search,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open","1. Choose tool X in 「Made with」
+2. Type a search text
+3. Click 「Text」 in the rail
+4. Click 「Creations」 in the rail
+5. Clear the search the way the panel offers","Steps 3–4: record whether the search text and the 「Made with」 choice are kept
+Step 5: record how the search clears (× or emptying the field)
+Step 5: every creation of the chosen tool is listed again
+The step 3–5 records are a Fail (question) for PM, not a pass (Q-4)",P3,R-026,Q-4.,new,
+TC-033,Info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open
+4. The creation's name on the Creations page and its image size known (fixtures.md)",Click More on a thumbnail,"An info card opens
+It shows the file name, the creation date and time, and the resolution
+It shows the buttons Download and Delete
+The file name is the creation's name on the Creations page
+The resolution is the image's pixel size",P1,"R-029, R-064",,new,
+TC-034,Info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A (a plan that removes watermarks)
+3. The info card of a normal creation open","1. Click Download
+2. Open the info card again
+3. Click Download","Step 1: a file downloads
+Step 1: the downloaded image is the thumbnail's image
+Step 1: the file extension matches the file's real format
+Step 3: the second file shows the same image
+Record the file name and format (Q-5)",P1,"R-030, R-065",Q-5: the download name is not specified (KP-070).,new,
+TC-035,Info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations page Image tab open in another tab, the Delete confirmation of creation C captured there and cancelled
+4. The Creations panel open",Click Delete on creation C's info card,"A delete confirmation opens
+Its title, text and buttons are the same as on the Creations page",P2,R-031,Compare with the Creations page's screenshot.,new,
+TC-036,Info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The delete confirmation of creation C open from the panel",Cancel the confirmation,"The confirmation closes
+Creation C is still in the panel
+Creation C is still on the Creations page after a reload",P2,R-033,,new,
+TC-037,Info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, which has a creation made for this row (fixtures.md)
+3. The delete confirmation of that creation open from the panel",Confirm the deletion,"The creation leaves the panel
+The creation is gone from the Creations page after a reload",P1,R-032,Uses up its creation.,new,
+TC-038,Info card,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations page Image tab open in another tab","1. Rename creation C on the Creations page
+2. Reload the editor and open the Creations panel
+3. Open creation C's info card
+4. Type the new name in the panel's search","Step 3: the info card shows the new name
+Step 4: creation C is listed",P3,R-067,,new,
+TC-039,Adding to the canvas,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. Photo Editor open on a design, one photo clicked in from the Stock panel to see how a click adds a photo
+4. The Creations panel open",Click a thumbnail of a portrait image,"The creation is added to the canvas the same way the Stock photo was (a new layer placed as Stock places it)
+It shows in the same orientation as its thumbnail",P1,"R-035, R-066",,new,
+TC-040,Adding to the canvas,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. Photo Editor open on a design with an empty canvas area
+4. The Creations panel open",Drag a thumbnail onto the empty canvas area and drop it,The creation is added to the canvas where it was dropped,P1,R-036,,new,
+TC-041,Adding to the canvas,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. Photo Editor open on a design with an image layer","1. Drag a Stock photo onto the middle of the image layer
+2. Undo
+3. Drag a Creations thumbnail onto the middle of the image layer
+4. Undo
+5. Drag a Stock photo onto the edge of the image layer
+6. Undo
+7. Drag a Creations thumbnail onto the edge of the image layer","Step 3: the outcome (new layer or replacement) is the same as step 1
+Step 7: the outcome is the same as step 5",P3,R-036,"KC code-derived page (Editing Service): today a drop on a layer's outer 10 % replaces it and on its middle 80 % adds a layer: a reference to compare, not the expected result.",new,
+TC-042,Generating and failed creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. An image job of another tool (e.g. the AI Image Generator page) started in another tab and still generating
+4. The Creations panel open","1. Look for the generating creation in the panel
+2. Click it
+3. Drag it onto the canvas
+4. Hover it","Step 1: it shows with the editor's existing processing look (screenshot kept)
+Steps 1–4: record where it sits, and whether a click, a drag, More or pin do anything
+The step 1–4 records are a Fail (question) for PM, not a pass (Q-6)",P2,R-037,Q-6.,new,
+TC-043,Generating and failed creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-042 done, the job still generating
+3. The Creations panel left open",Wait until the job ends in its own tab,"The creation becomes a finished thumbnail with its tool tag
+It never stays processing
+Record whether it changed without reopening the panel (Q-6)",P2,R-071,Q-6.,new,
+TC-044,Generating and failed creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with an account that has a failed image creation, shown 「Failed」 on the Creations page, its name noted (fixtures.md)
+3. The Creations panel open","1. Scroll through the panel
+2. Type the failed creation's name in the panel's search","Step 1: the failed creation is not listed
+Step 2: the panel shows 「No results found.」",P2,R-038,Needs a failed image creation; Blocked (test-data) when none exists.,new,
+TC-045,No creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account B (no creations)
+3. Photo Editor open on a design",Click 「Creations」 in the rail,"The panel shows 「You don’t have any image creations yet」 in regular weight (not bold)
+A blue 「Explore Image Tools」 button shows
+Record whether 「Made with」, the sort and the search show (Q-8)",P1,"R-039, R-041",Q-8.,new,
+TC-046,No creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-045 done (the empty panel shown)",Click 「Explore Image Tools」,"The Launcher opens in a new tab
+The editor tab stays as it was
+Record which Launcher page opens (Q-7)",P2,R-040,Q-7.,new,
+TC-047,No creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with an account that has video creations only (fixtures.md)
+3. Photo Editor open on a design",Click 「Creations」 in the rail,"The panel shows 「You don’t have any image creations yet」
+A blue 「Explore Image Tools」 button shows",P2,"R-004, R-039",,new,
+TC-048,Signed out,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out
+3. Photo Editor open on a design","1. Click 「Projects」 in the rail
+2. Close what step 1 opened
+3. Click 「Creations」 in the rail","Step 3: the panel asks for sign-in the same way the Projects panel did at step 1
+Step 3: no creation is listed",P1,R-042,,new,
+TC-049,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. Photo Editor open on a design",Click 「AI Generate」 in the rail,"The AI Image Generator panel opens
+It shows the model, the prompt, the aspect ratio, the credits and Generate
+It has the tabs Edit and Recent Gen",P1,"R-043, R-045",,new,
+TC-050,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. Photo Editor open on a design","1. Open the AI Generate panel and read its model list, default model, aspect ratios and image count options
+2. Open the embedded AI Image Generator from the Stock panel and read the same","Both read the same
+Any difference is recorded for PM (Q-14)",P2,R-044,"Q-14. Code-derived reference (KC, not confirmed): no Stable Diffusion, default Nano Banana 3, 1, 2 or 4 images with 2 by default. When the Stock panel has no entry any more, record the AI Generate values against this reference.",new,
+TC-051,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The AI Generate panel open on the Edit tab","1. Switch to another model
+2. Open the aspect ratio choices",The aspect ratios and limits shown are the new model's (the same as the embedded generator shows for that model),P2,R-073,,new,
+TC-052,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The AI Generate panel open on the Edit tab",Paste a prompt longer than the model's limit,"The panel shows the limit state
+Text over the limit is not sent without the user seeing it",P3,R-074,,new,
+TC-053,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A with enough credits, its balance noted
+3. The AI Generate panel open on the Edit tab, the credits shown on Generate noted","1. Type a prompt
+2. Click Generate","No credit-shortage dialog shows
+The panel switches to Recent Gen
+After the job the balance shown has dropped by the credits the panel showed, without a reload",P1,"R-046, R-050",,new,
+TC-054,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-053 done (results in Recent Gen)",Click a result in Recent Gen,The result is added to the canvas,P1,R-047,,new,
+TC-055,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-053 done (results in Recent Gen)",Drag a result from Recent Gen onto the canvas,The result is added to the canvas,P2,R-047,,new,
+TC-056,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-053 done
+3. Sort at Created (New-Old)","1. Click 「Creations」 in the rail
+2. Click the newest AI Generate result","Step 1: the new results come first in the list (after the pinned row, if any)
+Step 1: their tool tag reads 「AI Image Generator」
+Step 2: the result is added to the canvas",P1,"R-048, R-049",Q-9 assumption: first under the default sort and after the pinned row.,new,
+TC-057,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. TC-053 done with no reference image and more than one image, the time Generate was clicked noted
+3. The Creations panel open","1. Open More on the first new result
+2. Open More on the second new result","Each name reads 「AI Image Generator_{YYMMDD}_{HHMM}」 with the date and time Generate was clicked
+The two names end in 「-1」 and 「-2」",P2,R-034,Name rule of the Creations page spec (Output Format).,new,
+TC-058,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, one creation pinned
+3. The Creations panel sort at Created (Old-New)","1. Generate one image in the AI Generate panel
+2. Open the Creations panel
+3. Choose Alphabetical (A-Z)","Steps 2–3: record where the new result sits under each sort
+The records are a Fail (question) for PM, not a pass (Q-9)",P3,R-049,Q-9.,new,
+TC-059,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A with enough credits
+3. The AI Generate panel open on the Edit tab","1. Click Generate
+2. Click 「Creations」 in the rail while the job runs
+3. Wait for the job to end
+4. Click 「AI Generate」 in the rail","Step 3: record whether the result appears in the Creations panel
+Step 4: record the tab shown and whether the result is in Recent Gen
+The records are a Fail (question) for PM, not a pass (Q-11)",P3,R-048,Q-11.,new,
+TC-060,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed out
+3. Photo Editor open on a design","1. Click 「AI Generate」 in the rail
+2. Type a prompt
+3. Click Generate","Record what each step shows (panel, sign-in request)
+Nothing is generated while signed out
+The step records are a Fail (question) for PM, not a pass (Q-10)",P2,R-043,Q-10.,new,
+TC-061,AI Generate,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with an account whose cloud storage is already full, plan and used / total recorded (KP-067)
+3. The AI Generate panel open","1. Generate one image
+2. Reload the page
+3. Open the Creations panel","Step 1: generating is not blocked
+Step 3: the new result is not in the panel",P3,R-072,"needs: storage-full account; never fill an account, delete data or change a plan to make one (KP-067). Blocked (test-data) without it.",new,
+TC-062,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account D (Free plan) holding a creation My Library cannot preview or download on that plan, and a normal creation
+3. Photo Editor open on a design",Open the Creations panel,"The upgrade-needed creation's thumbnail carries a small premium icon at its top left
+The normal creation has no premium icon",P1,"R-051, R-052",,new,
+TC-063,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A (Creator Pro or Studio Pro) holding a creation of the same tool as account D's upgrade-needed one
+3. The Creations panel open",Click that creation,"Its thumbnail has no premium icon
+It is added to the canvas",P2,R-051,,new,
+TC-064,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account D
+3. The Creations panel open, the canvas layers noted",Click the upgrade-needed creation,"Nothing is added to the canvas
+A dialog opens with the title 「Upgrade to use this creation」
+Its text reads 「This creation has a watermark on your current plan. Upgrade to use it without a watermark and unlock all premium features.」
+It has the button 「Upgrade now」",P1,"R-053, R-057",,new,
+TC-065,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account D
+3. The Creations panel open, the canvas layers noted",Drag the upgrade-needed creation onto the canvas,"Nothing is added to the canvas
+The 「Upgrade to use this creation」 dialog opens",P1,R-054,,new,
+TC-066,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account D
+3. The Creations panel open","1. Click More on the upgrade-needed creation
+2. Click Download","Nothing downloads
+The 「Upgrade to use this creation」 dialog opens",P1,R-055,,new,
+TC-067,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account D
+3. The Creations panel open","1. Click pin on the upgrade-needed creation
+2. Type its name in the panel's search
+3. Clear the search
+4. Open its More and click Delete
+5. Cancel the confirmation","Step 1: it moves to the pinned row
+Step 2: it is listed
+Step 4: the same delete confirmation as for other creations opens
+Step 5: it stays in the panel",P2,R-056,Unpin it afterwards.,new,
+TC-068,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account D
+3. The canvas layer list noted
+4. The 「Upgrade to use this creation」 dialog open from a click on the upgrade-needed creation",Close the dialog with its close control,"The dialog closes
+The canvas and its layer list are as they were before the click",P2,R-059,,new,
+TC-069,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account D
+3. The 「Upgrade to use this creation」 dialog open",Click 「Upgrade now」,The subscription dialog opens (the same one other upgrade buttons open),P1,R-058,Do not buy: close the subscription dialog.,new,
+TC-070,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. Account D upgraded to a plan that removes the watermark (purchase with the user's go-ahead only)
+3. The Creations panel open","1. Look at the formerly upgrade-needed creation
+2. Click it","Step 1: the premium icon is gone
+Step 2: the creation is added to the canvas",P2,R-060,needs: purchase (user's go-ahead); Blocked (test-data) without it.,new,
+TC-071,Creations that need an upgrade,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with an account without Creator Pro / Studio Pro holding an Image Enhancer (Classic) result
+3. The Creations panel open","1. With free downloads left, look at the Classic result
+2. Use up the account's 3 free downloads
+3. Reopen the Creations panel and look at the Classic result
+4. Click it","Step 1: no premium icon
+Step 3: a premium icon at its top left
+Step 4: the 「Upgrade to use this creation」 dialog opens and nothing is added",P3,R-062,Q-12 assumption. needs: an account whose Classic free downloads can be used up; the step is one-way (run last).,new,
+TC-072,Product rules,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A, one creation pinned
+3. The Creations panel open with one tool chosen in 「Made with」","1. Open 「Made with」
+2. Close it
+3. Hover a pinned and an unpinned creation","Step 1: the chosen tool shows as chosen
+Step 3: the pinned creation's pin looks different from the unpinned one's",P3,R-068,,new,
+TC-073,Product rules,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open","1. Open 「Made with」
+2. Click the sort control","Step 1: the dropdown opens beside its control, without covering it, every option visible or reachable by scrolling
+Step 2: 「Made with」 closes and the sort menu opens beside its control",P3,R-069,,new,
+TC-074,Product rules,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in with account A
+3. The Creations panel open with a tool chosen, a sort chosen and a search typed","1. Resize the window to 1280 × 720
+2. Set the browser zoom to 150 %","The panel, its controls and the thumbnails stay reachable (scrolling if needed)
+The chosen tool, sort and search text are kept",P3,R-070,,new,

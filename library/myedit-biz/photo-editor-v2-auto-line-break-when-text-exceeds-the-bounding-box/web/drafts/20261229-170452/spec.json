@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/photo-editor-v2-auto-line-break-when-text-exceeds-the-bounding-box",
+  "platform": "web",
+  "title": "Photo Editor V2: Auto line-break when text exceeds the bounding box",
+  "draft": "20261229-170452",
+  "created_at": "2026-12-29T09:04:52.893Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-29",
+  "spec_files": [
+    {
+      "name": "kc-photo-editor-v2-auto-line-break-when-text-exceeds-the-bounding-box-20261229-78bc219.md",
+      "sha256": "bf49f8ae1c9dca76080da74d636353e050fc26bc726b5059556d7b0d103f7a4b",
+      "bytes": 10000
+    }
+  ],
+  "spec_set_sha256": "071d3ff573e8f425f2024fb3171e68bff0d252d50d7fe4bfa1cc99e1d8a3ccdf"
+}

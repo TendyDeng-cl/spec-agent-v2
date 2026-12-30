@@ -1,0 +1,541 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Select model menu (desktop),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, no files chosen",Read the left panel from the top,"「Select model」 is the first item of the left panel
+「Select model」 sits above 「Upload your character photo」
+A NEW badge shows beside the 「Select model」 title",P2,R-001,,new,New table (REQ-001)
+TC-002,Select model menu (desktop),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, no files chosen",Read the model menu box under 「Select model」,"「Kling 3.0 Motion Control」 is selected
+The menu box shows a model logo and the name 「Kling 3.0 Motion Control」",P1,"R-002, R-003",Q-5: the logo is checked to be present only (logos are still to come from UI).,new,New table (REQ-001)
+TC-003,Select model menu (desktop),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected",Click the model menu box,"The menu opens below the box and does not cover it
+The items are, in this order, 「Kling 3.0 Motion Control」, 「SCAIL-2」, 「Wan 2.2 Animate」
+「Kling 3.0 Motion Control」 reads 「Keep characters and clothing details perfectly stable through complex motion.」
+「SCAIL-2」 reads 「Keeps character identity stable while transferring complex motion with high temporal coherence.」
+「Wan 2.2 Animate」 reads 「Features realistic expression mimicking and seamless environment blending.」
+Each item shows a model logo
+「Kling 3.0 Motion Control」 carries a check mark
+No 「FEATURED」 or 「MORE MODELS」 group title shows",P1,"R-004, R-005, R-007",Q-5: logos checked to be present only.,new,New table (REQ-001)
+TC-004,Select model menu (desktop),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry",Click the model menu box,"The 「Kling 3.0 Motion Control」 item carries NEW
+The 「SCAIL-2」 item carries NEW
+The 「Wan 2.2 Animate」 item carries no NEW",P3,R-006,Q-14: the spec names NEW for the first two only; the Wan line rests on that assumption.,new,New table (REQ-001)
+TC-005,Select model menu (desktop),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected","1. Click the model menu box
+2. Click 「SCAIL-2」
+3. Click the model menu box again","Step 2: the menu closes
+Step 2: the menu box shows the 「SCAIL-2」 logo and name
+Step 3: 「SCAIL-2」 carries the check mark",P1,R-008,,new,New table (REQ-001)
+TC-006,Select model menu (desktop),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected","1. Click the model menu box
+2. Click 「Wan 2.2 Animate」","The menu closes
+The menu box shows the 「Wan 2.2 Animate」 logo and name",P1,R-008,,new,New table (REQ-001)
+TC-007,Select model menu (desktop),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「Wan 2.2 Animate」 selected","1. Click the model menu box
+2. Click 「Kling 3.0 Motion Control」","The menu closes
+The menu box shows the 「Kling 3.0 Motion Control」 logo and name",P2,R-008,,new,New table (REQ-001)
+TC-008,Select model menu (desktop),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected, no files chosen","1. Reload the page
+2. Open another tool from the menu
+3. Open Character Motion Swap again from its menu entry","Step 1: record the model selected after the reload
+Step 3: 「Kling 3.0 Motion Control」 is selected",P3,R-003,"Q-10: the spec does not say whether the pick survives a reload or a visit; the rows assume re-entry selects Kling 3.0 Motion Control, and the reload result is recorded for PM.",new,New table (REQ-001)
+TC-009,Mode availability,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected","1. Read the 「Choose a Mode」 cards
+2. Click the 「Keep the video background」 card","Step 1: 「Keep the photo background」 is selected
+Step 1: the 「Keep the video background」 card is shown and looks disabled
+Step 2: the mode stays 「Keep the photo background」",P1,R-009,,new,New table (REQ-001)
+TC-010,Mode availability,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected",Hover the disabled 「Keep the video background」 card,A hint shows 「Not available with the current model. Try another model to use this mode.」,P2,R-011,,new,New table (REQ-001)
+TC-011,Mode availability,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. 「Keep the video background」 selected","1. Click the model menu box
+2. Click 「Kling 3.0 Motion Control」","The mode is now 「Keep the photo background」
+The 「Keep the video background」 card looks disabled",P1,R-010,,new,New table (REQ-001)
+TC-012,Mode availability,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「Wan 2.2 Animate」 selected
+3. 「Keep the video background」 selected","1. Click the model menu box
+2. Click 「Kling 3.0 Motion Control」","The mode is now 「Keep the photo background」
+The 「Keep the video background」 card looks disabled",P2,R-010,,new,New table (REQ-001)
+TC-013,Mode availability,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected","1. Click 「Keep the video background」
+2. Click 「Keep the photo background」","Step 1: 「Keep the video background」 is selected
+Step 2: 「Keep the photo background」 is selected
+Neither card looks disabled",P1,R-013,,new,New table (REQ-001)
+TC-014,Mode availability,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「Wan 2.2 Animate」 selected","1. Click 「Keep the video background」
+2. Click 「Keep the photo background」","Step 1: 「Keep the video background」 is selected
+Step 2: 「Keep the photo background」 is selected
+Neither card looks disabled",P1,R-013,,new,New table (REQ-001)
+TC-015,Mode availability,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry",Read the two mode cards,"The cards are titled 「Keep the photo background」 and 「Keep the video background」
+Their descriptions are the same as on the build before this feature",P3,R-014,Compare with a screenshot of the current production tool taken before the run.,new,New table (REQ-001)
+TC-016,Select resolution,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected",Read the left panel below 「Choose a Mode」,"「Select resolution」 shows below 「Choose a Mode」 and above Generate
+Its options 「720p」 and 「1080p」 sit side by side
+「720p」 is selected",P1,"R-015, R-016, R-017, R-018",,new,New table (REQ-001)
+TC-017,Select resolution,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected","1. Click the model menu box
+2. Click 「SCAIL-2」",「Select resolution」 is no longer shown,P1,"R-015, R-019",,new,New table (REQ-001)
+TC-018,Select resolution,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected","1. Click the model menu box
+2. Click 「Wan 2.2 Animate」",「Select resolution」 is no longer shown,P1,"R-015, R-019",,new,New table (REQ-001)
+TC-019,Select resolution,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected","1. Click 「1080p」
+2. Pick 「SCAIL-2」 in the model menu
+3. Pick 「Kling 3.0 Motion Control」 in the model menu","Step 1: 「1080p」 is selected
+Step 3: 「Select resolution」 shows again with 「720p」 selected",P2,R-019,,new,New table (REQ-001)
+TC-020,Select resolution,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected","1. Click 「1080p」
+2. Pick 「Wan 2.2 Animate」 in the model menu
+3. Pick 「Kling 3.0 Motion Control」 in the model menu","Step 1: 「1080p」 is selected
+Step 3: 「Select resolution」 shows again with 「720p」 selected",P2,R-019,,new,New table (REQ-001)
+TC-021,Select resolution,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with a valid photo and a 5-second reference video in place","1. Pick 「Kling 3.0 Motion Control」 with 「720p」
+2. Click 「1080p」
+3. Pick 「SCAIL-2」 with each mode in turn
+4. Pick 「Wan 2.2 Animate」 with each mode in turn","Each step: record the credit line by Generate, word for word
+Any number is recorded for PM, not judged (no MX spec in this set)",P2,R-020,"Q-1: rates and the credit line are in an MX spec not supplied; this row records them.",new,New table (REQ-001)
+TC-022,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A 2.9-second MP4 of one person, 1280 × 720, under 20 MB",Choose the 2.9-second video in the reference video area,"A dialog shows 「Video Too Short」 / 「Your video must be at least 3 seconds long. Please choose a longer video.」
+After the dialog closes the video area is still empty",P1,"R-021, R-022",,new,New table (REQ-001)
+TC-023,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A 3.0-second MP4 of one person, 1280 × 720, under 20 MB",Choose the 3.0-second video in the reference video area,"No error dialog shows
+The video is shown in the reference video area",P1,R-022,Q-11: assumes the 3-second bound is accepted.,new,New table (REQ-001)
+TC-024,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A 10-second MP4 of one person, 1920 × 1080, 101 MB",Choose the 101 MB video in the reference video area,"A dialog shows 「File Size Too Large」 / 「This video exceeds the 100 MB file size limit. Please choose a smaller video.」
+After the dialog closes the video area is still empty",P1,"R-021, R-025",,new,New table (REQ-001)
+TC-025,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A 10-second MP4 of one person, 1920 × 1080, 99 MB",Choose the 99 MB video in the reference video area,"No error dialog shows
+The video is shown in the reference video area",P2,R-025,Q-11: 99 MB keeps clear of how MB is counted at the bound.,new,New table (REQ-001)
+TC-026,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A 5-second MP4 of one person, 600 × 338",Choose the 600 × 338 video in the reference video area,"A dialog shows 「Video Resolution Not Supported」 / 「This video is below the minimum supported resolution (shortest side at least 340px). Try choosing another video.」
+After the dialog closes the video area is still empty",P2,"R-021, R-027",,new,New table (REQ-001)
+TC-027,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A 5-second MP4 of one person, 604 × 340",Choose the 604 × 340 video in the reference video area,"No error dialog shows
+The video is shown in the reference video area",P2,R-027,Q-11: assumes the 340 px bound is accepted.,new,New table (REQ-001)
+TC-028,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A 5-second MP4 of one person, 3860 × 2160, under 100 MB",Choose the 3860 × 2160 video in the reference video area,"A dialog shows 「Video Resolution Not Supported」 / 「This video exceeds the supported resolution limit (longest side up to 3850px). Try choosing another video.」
+After the dialog closes the video area is still empty",P2,"R-021, R-028",,new,New table (REQ-001)
+TC-029,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A 5-second MP4 of one person, 3850 × 2166, under 100 MB",Choose the 3850 × 2166 video in the reference video area,"No error dialog shows
+The video is shown in the reference video area",P2,R-028,Q-11: assumes the 3850 px bound is accepted.,new,New table (REQ-001)
+TC-030,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A JPG of one person, 2600 × 1000 (2.6:1)",Choose the 2600 × 1000 photo in the character photo area,"A dialog shows 「Unsupported Aspect Ratio」 / 「Supported aspect ratios for this model: 1:2.5 ~ 2.5:1. Try choosing another photo.」
+After the dialog closes the photo area is still empty",P2,"R-021, R-030",,new,New table (REQ-001)
+TC-031,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A JPG of one person, 1000 × 2600 (1:2.6)",Choose the 1000 × 2600 photo in the character photo area,"A dialog shows 「Unsupported Aspect Ratio」 / 「Supported aspect ratios for this model: 1:2.5 ~ 2.5:1. Try choosing another photo.」
+After the dialog closes the photo area is still empty",P2,R-030,,new,New table (REQ-001)
+TC-032,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. Two JPGs of one person, 2500 × 1000 (2.5:1) and 1000 × 2500 (1:2.5)","1. Choose the 2500 × 1000 photo in the character photo area
+2. Replace it with the 1000 × 2500 photo","Step 1: no error dialog shows and the photo is shown
+Step 2: no error dialog shows and the new photo is shown",P2,R-030,Q-11: assumes both bounds are accepted.,new,New table (REQ-001)
+TC-033,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A JPG of one person, 199 × 300",Choose the 199 × 300 photo in the character photo area,"An error dialog shows (record its title and text word for word)
+Its text gives 200 px
+After the dialog closes the photo area is still empty",P2,"R-021, R-032",Q-8: the spec quotes no text for this existing dialog.,new,New table (REQ-001)
+TC-034,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. Two JPGs of one person, 200 × 300 and 299 × 448","1. Choose the 200 × 300 photo in the character photo area
+2. Replace it with the 299 × 448 photo","Step 1: no error dialog or message shows and the photo is shown
+Step 2: no error dialog or message shows and the new photo is shown",P2,"R-032, R-033",,new,New table (REQ-001)
+TC-035,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900 with enough credits
+2. Character Motion Swap open with 「Kling 3.0 Motion Control」, 「720p」
+3. A 250 × 375 JPG of one person in the photo area and a 5-second 1280 × 720 video of one person in the video area",Click Generate,"Generate can be clicked
+A job appears in Recent Gen and ends as a playable video",P2,R-033,Spends credits (one Kling generation).,new,New table (REQ-001)
+TC-036,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A 40-second MP4 of one person, 1280 × 720, under 100 MB",Choose the 40-second video in the reference video area,"The video is not refused with an error dialog
+Video Trimmer opens, as on the build before this feature",P1,R-024,,new,New table (REQ-001)
+TC-037,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. 「Kling 3.0 Motion Control」 selected and Video Trimmer open on a 40-second video (TC-036)","1. Drag the end handle toward the start until it stops
+2. Read the selected length
+3. Click Trim","Step 2: the selection cannot be made shorter than 3 seconds
+Step 3: the clip is in the video area with no red text",P1,R-034,,new,New table (REQ-001)
+TC-038,Per-model limits: Kling 3.0 Motion Control,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected
+3. A 2.5-second MP4 of one person, 1280 × 720","1. Choose the 2.5-second video in the reference video area
+2. Close the dialog
+3. Pick 「SCAIL-2」 in the model menu
+4. Choose the same video again","Step 1: 「Video Too Short」 shows and the video is not accepted
+Step 4: no error dialog shows and the video is shown in the video area",P1,"R-021, R-023",Shows the check uses the model selected when the file is chosen.,new,New table (REQ-001)
+TC-039,Per-model limits: SCAIL-2,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A 1.9-second MP4 of one person, 1280 × 720",Choose the 1.9-second video in the reference video area,"An error dialog shows (record its title and text word for word)
+Its text gives 2 seconds
+After the dialog closes the video area is still empty",P2,"R-021, R-023",Q-8: the spec quotes no text for this existing dialog.,new,New table (REQ-001)
+TC-040,Per-model limits: SCAIL-2,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A 10-second MP4 of one person, 1920 × 1080, 150 MB",Choose the 150 MB video in the reference video area,"No error dialog shows
+The video is shown in the reference video area",P2,R-026,,new,New table (REQ-001)
+TC-041,Per-model limits: SCAIL-2,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A 20-second MP4 of one person, 3840 × 2160, 210 MB",Choose the 210 MB video in the reference video area,"An error dialog shows (record its title and text word for word)
+Its text gives 200 MB
+After the dialog closes the video area is still empty",P2,"R-021, R-026",Q-8: the spec quotes no text for this existing dialog.,new,New table (REQ-001)
+TC-042,Per-model limits: SCAIL-2,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. Two 5-second MP4s of one person, 600 × 338 and 3860 × 2160 (under 100 MB)","1. Choose the 600 × 338 video in the reference video area
+2. Replace it with the 3860 × 2160 video","Step 1: no error dialog shows and the video is shown
+Step 2: no error dialog shows and the new video is shown",P2,R-029,Q-2: the spec gives no numbers for the current size limits; the row assumes both are accepted.,new,New table (REQ-001)
+TC-043,Per-model limits: SCAIL-2,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A JPG of one person, 2800 × 1000 (2.8:1)",Choose the 2800 × 1000 photo in the character photo area,"No error dialog shows
+The photo is shown in the photo area",P2,R-031,,new,New table (REQ-001)
+TC-044,Per-model limits: SCAIL-2,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A JPG of one person, 3200 × 1000 (3.2:1)",Choose the 3200 × 1000 photo in the character photo area,"An error dialog shows (record its title and text word for word)
+Its text gives the ratio limit of 3
+After the dialog closes the photo area is still empty",P2,"R-021, R-031",Q-8: the spec quotes no text for this existing dialog.,new,New table (REQ-001)
+TC-045,Per-model limits: SCAIL-2,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A JPG of one person, 199 × 300",Choose the 199 × 300 photo in the character photo area,"An error dialog shows (record its title and text word for word)
+Its text gives 200 px
+After the dialog closes the photo area is still empty",P2,"R-021, R-032",Q-8,new,New table (REQ-001)
+TC-046,Per-model limits: SCAIL-2,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A 40-second MP4 of one person, 1280 × 720","1. Choose the 40-second video in the reference video area
+2. In Video Trimmer, drag the end handle toward the start until it stops
+3. Read the selected length","Step 1: Video Trimmer opens, as on the build before this feature
+Step 3: the selection cannot be made shorter than 2 seconds",P2,"R-024, R-034",,new,New table (REQ-001)
+TC-047,Per-model limits: Wan 2.2 Animate,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「Wan 2.2 Animate」 selected
+3. A 1.9-second MP4 of one person, 1280 × 720",Choose the 1.9-second video in the reference video area,"An error dialog shows (record its title and text word for word)
+Its text gives 2 seconds
+After the dialog closes the video area is still empty",P2,"R-021, R-023",Q-8,new,New table (REQ-001)
+TC-048,Per-model limits: Wan 2.2 Animate,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「Wan 2.2 Animate」 selected
+3. Two MP4s of one person, 1280 × 720: one 2.5 seconds long, one 10 seconds and 150 MB","1. Choose the 2.5-second video in the reference video area
+2. Replace it with the 150 MB video","Step 1: no error dialog shows and the video is shown
+Step 2: no error dialog shows and the new video is shown",P2,"R-023, R-026",,new,New table (REQ-001)
+TC-049,Per-model limits: Wan 2.2 Animate,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「Wan 2.2 Animate」 selected
+3. A 20-second MP4 of one person, 3840 × 2160, 210 MB",Choose the 210 MB video in the reference video area,"An error dialog shows (record its title and text word for word)
+Its text gives 200 MB
+After the dialog closes the video area is still empty",P2,"R-021, R-026",Q-8,new,New table (REQ-001)
+TC-050,Per-model limits: Wan 2.2 Animate,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「Wan 2.2 Animate」 selected
+3. Two 5-second MP4s of one person, 600 × 338 and 3860 × 2160 (under 100 MB)","1. Choose the 600 × 338 video in the reference video area
+2. Replace it with the 3860 × 2160 video","Step 1: no error dialog shows and the video is shown
+Step 2: no error dialog shows and the new video is shown",P2,R-029,Q-2,new,New table (REQ-001)
+TC-051,Per-model limits: Wan 2.2 Animate,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「Wan 2.2 Animate」 selected
+3. A JPG of one person, 2800 × 1000 (2.8:1)",Choose the 2800 × 1000 photo in the character photo area,"No error dialog shows
+The photo is shown in the photo area",P2,R-031,,new,New table (REQ-001)
+TC-052,Per-model limits: Wan 2.2 Animate,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「Wan 2.2 Animate」 selected
+3. A JPG of one person, 3200 × 1000 (3.2:1)",Choose the 3200 × 1000 photo in the character photo area,"An error dialog shows (record its title and text word for word)
+Its text gives the ratio limit of 3
+After the dialog closes the photo area is still empty",P2,"R-021, R-031",Q-8,new,New table (REQ-001)
+TC-053,Per-model limits: Wan 2.2 Animate,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「Wan 2.2 Animate」 selected
+3. A JPG of one person, 199 × 300",Choose the 199 × 300 photo in the character photo area,"An error dialog shows (record its title and text word for word)
+Its text gives 200 px
+After the dialog closes the photo area is still empty",P2,"R-021, R-032",Q-8,new,New table (REQ-001)
+TC-054,Per-model limits: Wan 2.2 Animate,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「Wan 2.2 Animate」 selected
+3. A 40-second MP4 of one person, 1280 × 720","1. Choose the 40-second video in the reference video area
+2. In Video Trimmer, drag the end handle toward the start until it stops
+3. Read the selected length","Step 1: Video Trimmer opens, as on the build before this feature
+Step 3: the selection cannot be made shorter than 2 seconds",P2,"R-024, R-034",,new,New table (REQ-001)
+TC-060,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A 1000 × 1500 JPG of one person in the photo area and a 2.5-second 1280 × 720 MP4 of one person in the video area",Pick 「Kling 3.0 Motion Control」 in the model menu,"The photo and the video are still in place
+「Minimum supported video duration: 3 seconds」 shows in red under the video area
+Generate is disabled and a click on it does nothing",P1,"R-035, R-036",,new,New table (REQ-001)
+TC-061,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A 1000 × 1500 JPG of one person in the photo area and the 10-second 150 MB MP4 in the video area",Pick 「Kling 3.0 Motion Control」 in the model menu,"The video is still in place
+「The currently selected model supports videos up to 100 MB. Try choosing another video.」 shows in red under the video area
+Generate is disabled and a click on it does nothing",P1,"R-035, R-037",,new,New table (REQ-001)
+TC-062,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A 1000 × 1500 JPG of one person in the photo area and the 5-second 600 × 338 MP4 in the video area",Pick 「Kling 3.0 Motion Control」 in the model menu,"「The currently selected model requires a shortest side of at least 340px. Try choosing another video.」 shows in red under the video area
+Generate is disabled",P2,R-038,Needs TC-042 to pass first (SCAIL-2 accepts the file).,new,New table (REQ-001)
+TC-063,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A 1000 × 1500 JPG of one person in the photo area and the 5-second 3860 × 2160 MP4 in the video area",Pick 「Kling 3.0 Motion Control」 in the model menu,"「The currently selected model supports a longest side up to 3850px. Try choosing another video.」 shows in red under the video area
+Generate is disabled",P2,R-039,Needs TC-042 to pass first (SCAIL-2 accepts the file).,new,New table (REQ-001)
+TC-064,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. The 2800 × 1000 JPG in the photo area and a 5-second 1280 × 720 MP4 of one person in the video area",Pick 「Kling 3.0 Motion Control」 in the model menu,"The photo is still in place
+「The currently selected model supports image aspect ratios 1:2.5 ~ 2.5:1. Try choosing another photo.」 shows in red under the photo area, not under the video area
+Generate is disabled",P1,"R-035, R-040",,new,New table (REQ-001)
+TC-065,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. The state TC-060 ends in: 「Kling 3.0 Motion Control」, the 2.5-second video and its red text",Pick 「SCAIL-2」 in the model menu,"The red text is gone
+Generate is enabled",P1,R-041,,new,New table (REQ-001)
+TC-066,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. The state TC-060 ends in: 「Kling 3.0 Motion Control」, the 2.5-second video and its red text",Pick 「Wan 2.2 Animate」 in the model menu,"The red text is gone
+Generate is enabled",P2,R-041,,new,New table (REQ-001)
+TC-067,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. The state TC-060 ends in: 「Kling 3.0 Motion Control」, the 2.5-second video and its red text
+3. A 5-second 1280 × 720 MP4 of one person",Replace the video with the 5-second video,"The red text is gone
+Generate is enabled
+「Kling 3.0 Motion Control」 is still selected",P1,R-041,,new,New table (REQ-001)
+TC-068,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. The state TC-064 ends in: 「Kling 3.0 Motion Control」, the 2.8:1 photo and its red text
+3. A 2000 × 1000 (2:1) JPG of one person",Replace the photo with the 2:1 photo,"The red text is gone
+Generate is enabled",P2,R-041,,new,New table (REQ-001)
+TC-069,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A 250 × 375 JPG of one person in the photo area and a 5-second 1280 × 720 MP4 of one person in the video area",Pick 「Kling 3.0 Motion Control」 in the model menu,"No red text shows under the photo area
+Generate is enabled",P2,R-045,,new,New table (REQ-001)
+TC-070,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「SCAIL-2」 selected
+3. A 1000 × 1500 JPG of one person in the photo area and a 2.5-second 600 × 338 MP4 of one person in the video area",Pick 「Kling 3.0 Motion Control」 in the model menu,"Record every red text under the video area, word for word
+Assumed: 「Minimum supported video duration: 3 seconds」 and 「The currently selected model requires a shortest side of at least 340px. Try choosing another video.」 both show
+Generate is disabled",P3,R-061,Q-7: the spec does not say which text shows for two broken limits.,new,New table (REQ-001)
+TC-071,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. A Character Motion Swap template on the Home page whose reference video breaks a Kling 3.0 Motion Control limit (e.g. under 3 seconds or over 100 MB), found before the run
+3. A 1000 × 1500 JPG of one person","1. Open the template from the Home page
+2. Choose the photo in the character photo area
+3. Pick 「Kling 3.0 Motion Control」 in the model menu","Step 1: 「Wan 2.2 Animate」 is selected and the template's video is in the video area
+Step 3: the template's video is still in place
+Step 3: the red text for the limit it breaks shows under the video area (R-036 – R-039 wording)
+Step 3: Generate is disabled",P2,"R-042, R-053","Blocked (test-data) when no template video breaks a Kling limit; record the template and the limit it breaks.",new,New table (REQ-001)
+TC-072,Switching to Kling 3.0 Motion Control with files in place,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Video Trimmer with a 2.5-second 1280 × 720 clip of one person ready to hand over","1. Send the clip to Character Motion Swap with Continue Editing
+2. Pick 「SCAIL-2」 in the model menu","Step 1: the hand-over is not refused and the clip lands in the video area
+Step 1: 「Kling 3.0 Motion Control」 is selected
+Step 1: 「Minimum supported video duration: 3 seconds」 shows in red under the video area and Generate is disabled
+Step 2: the red text is gone",P2,"R-043, R-003, R-041","If Video Trimmer offers no Continue Editing to this tool, use another video tool that does and note which.",new,New table (REQ-001)
+TC-074,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en in a phone-width window (375 × 812)
+2. Character Motion Swap opened from its menu entry","1. Read the bottom fixed area
+2. Scroll the page up and down","Step 1: its top row, above 「Choose a Mode」, shows 「Select model」 with a NEW badge on the left and the model menu on the right
+Step 1: the model menu shows 「Kling 3.0 Motion Control」
+Step 2: the photo and video areas scroll in the area above
+Step 2: the bottom fixed area stays in place",P1,"R-046, R-003",,new,New table (REQ-001)
+TC-075,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en in a phone-width window (375 × 812)
+2. Character Motion Swap opened from its menu entry, 「Kling 3.0 Motion Control」 selected",Tap the model menu in the bottom fixed area,"A settings panel opens from the bottom, titled 「Select model」
+It holds the model menu box
+「Select resolution」 sits below the model menu box, with 「720p」 and 「1080p」 side by side and 「720p」 selected",P1,"R-047, R-015, R-016, R-017, R-018",,new,New table (REQ-001)
+TC-076,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en in a phone-width window (375 × 812)
+2. The 「Select model」 settings panel open with 「Kling 3.0 Motion Control」",Tap the X at the panel's top right,"The panel closes
+The main screen shows with the model menu reading 「Kling 3.0 Motion Control」",P2,R-048,,new,New table (REQ-001)
+TC-077,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en in a phone-width window (375 × 812)
+2. The 「Select model」 settings panel open with 「Kling 3.0 Motion Control」",Tap the dark area outside the panel,"The panel closes
+Nothing under the dark area is activated",P2,R-048,,new,New table (REQ-001)
+TC-078,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en in a phone-width window (375 × 812)
+2. The 「Select model」 settings panel open",Tap the model menu box in the panel,"The model list slides up from the bottom, titled 「Select model」
+It lists 「Kling 3.0 Motion Control」, 「SCAIL-2」 and 「Wan 2.2 Animate」 in this order, each with a logo and its Description (R-005 wording)
+No 「FEATURED」 or 「MORE MODELS」 group title shows",P1,"R-049, R-005, R-007",,new,New table (REQ-001)
+TC-079,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en in a phone-width window (375 × 812)
+2. 「SCAIL-2」 selected and the model list open from the settings panel","1. Tap 「Kling 3.0 Motion Control」
+2. Tap 「1080p」
+3. Tap the panel's X","Step 1: the list closes and the settings panel stays open
+Step 1: 「Select resolution」 shows with 「720p」 selected
+Step 2: 「1080p」 is selected
+Step 3: the bottom model menu reads 「Kling 3.0 Motion Control」",P1,"R-050, R-018",,new,New table (REQ-001)
+TC-080,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en in a phone-width window (375 × 812)
+2. 「Kling 3.0 Motion Control」 selected and the model list open from the settings panel",Tap 「SCAIL-2」,"The list and the settings panel close together
+The main screen shows
+The bottom model menu reads 「SCAIL-2」",P1,R-051,,new,New table (REQ-001)
+TC-081,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en in a phone-width window (375 × 812)
+2. 「Kling 3.0 Motion Control」 selected and the model list open from the settings panel",Tap 「Wan 2.2 Animate」,"The list and the settings panel close together
+The main screen shows
+The bottom model menu reads 「Wan 2.2 Animate」",P2,R-051,,new,New table (REQ-001)
+TC-082,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en in a phone-width window (375 × 812)
+2. Character Motion Swap with 「Kling 3.0 Motion Control」 selected","1. Tap the 「Keep the video background」 card
+2. Tap elsewhere on the page","Step 1: a tooltip shows 「Not available with the current model. Try another model to use this mode.」
+Step 1: the mode stays 「Keep the photo background」
+Step 2: record whether and how the tooltip closes",P2,"R-012, R-009",Q-6: how the tooltip closes is not stated; recorded for PM.,new,New table (REQ-001)
+TC-083,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en in a phone-width window (375 × 812)
+2. 「SCAIL-2」 selected with a 1000 × 1500 JPG of one person and a 2.5-second 1280 × 720 MP4 of one person in place","1. Tap the model menu in the bottom fixed area
+2. Tap the model menu box in the panel
+3. Tap 「Kling 3.0 Motion Control」
+4. Tap the panel's X","Step 3: the settings panel stays open
+Step 4: 「Minimum supported video duration: 3 seconds」 shows in red under the video area
+Step 4: Generate in the bottom fixed area is disabled",P1,"R-044, R-036",,new,New table (REQ-001)
+TC-084,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. Character Motion Swap open with 「Kling 3.0 Motion Control」 and 「1080p」 selected","1. Narrow the window to the phone-width layout (375 × 812)
+2. Open the settings panel
+3. Close it and widen the window back to 1440 × 900
+4. Pick 「SCAIL-2」 with 「Keep the video background」
+5. Narrow the window to 375 × 812 again","Step 1: the bottom model menu reads 「Kling 3.0 Motion Control」
+Step 2: 「1080p」 is still selected
+Step 3: the left panel shows 「Kling 3.0 Motion Control」 and 「1080p」
+Step 5: the bottom model menu reads 「SCAIL-2」 and 「Keep the video background」 is selected",P3,R-060,,new,New table (REQ-001)
+TC-085,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en in a phone-width window (375 × 812)
+2. 「SCAIL-2」 selected","1. Tap the model menu in the bottom fixed area
+2. Tap the panel's X","Step 1: the 「Select model」 panel holds the model menu box and no 「Select resolution」
+Step 2: the panel closes and the model menu reads 「SCAIL-2」",P2,"R-015, R-047, R-048",,new,New table (REQ-001)
+TC-102,Mobile layout (phone-width window),"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en in a phone-width window (375 × 812)
+2. The model list open from the settings panel, 「Kling 3.0 Motion Control」 selected","1. Tap the dark area above the list
+2. If the list is still open, swipe it down","Record which action closes the list and what shows after it (the settings panel or the main screen)
+「Kling 3.0 Motion Control」 is still selected",P3,R-052,Q-15: the spec does not say how the list closes without a pick; recorded for PM.,new,New table (REQ-001)
+TC-087,Template and other entries,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. A Character Motion Swap template on the Home page",Open the template from the Home page,"Character Motion Swap opens with 「Wan 2.2 Animate」 selected
+The model menu box shows the 「Wan 2.2 Animate」 logo and name
+「Select resolution」 is not shown",P1,"R-053, R-015",,new,New table (REQ-001)
+TC-088,Template and other entries,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. A UGC template made with Character Motion Swap",Open the UGC template,"Character Motion Swap opens with 「Wan 2.2 Animate」 selected
+The model menu box shows the 「Wan 2.2 Animate」 logo and name",P1,R-054,,new,New table (REQ-001)
+TC-089,Template and other entries,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900",Open Character Motion Swap from its menu entry,"Record the address the tool room opens at, word for word
+Any address is recorded for Web Commerce, not judged",P3,R-055,Q-4: the new address is TBD (KC question #5800a8697a59).,new,New table (REQ-001)
+TC-090,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900 with enough credits
+2. Character Motion Swap open with 「Kling 3.0 Motion Control」, 「Keep the photo background」, 「720p」
+3. A 1000 × 1500 JPG of one person and a 5-second 1920 × 1080 MP4 of one person in place","1. Note the credit balance and the credit line by Generate
+2. Click Generate
+3. Wait for the job to finish and play the result","Step 2: no credit-shortage dialog shows
+Step 2: the job appears in Recent Gen, as on the build before this feature
+Step 3: the result plays
+Step 3: the result's shorter side is 720 px (Q-3)
+Record the credits charged (Q-1)",P1,"R-057, R-058, R-020",Spends credits. Q-1 and Q-3.,new,New table (REQ-001)
+TC-091,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900 with enough credits
+2. Character Motion Swap open with 「Kling 3.0 Motion Control」, 「Keep the photo background」, 「1080p」
+3. A 1000 × 1500 JPG of one person and a 5-second 1920 × 1080 MP4 of one person in place","1. Note the credit balance and the credit line by Generate
+2. Click Generate
+3. Wait for the job to finish and play the result","Step 2: the job appears in Recent Gen
+Step 3: the result plays
+Step 3: the result's shorter side is 1080 px (Q-3)
+Record the credits charged (Q-1)",P1,"R-057, R-058, R-020",Spends credits. Q-1 and Q-3.,new,New table (REQ-001)
+TC-092,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900 with enough credits
+2. Character Motion Swap open with 「SCAIL-2」, 「Keep the photo background」
+3. A 1000 × 1500 JPG of one person and a 5-second 1280 × 720 MP4 of one person in place","1. Note the credit balance and the credit line by Generate
+2. Click Generate
+3. Wait for the job to finish and play the result","Step 2: the job appears in Recent Gen
+Step 3: the result plays
+Record the credits charged (Q-1)",P1,"R-057, R-020",Spends credits.,new,New table (REQ-001)
+TC-093,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900 with enough credits
+2. Character Motion Swap open with 「SCAIL-2」, 「Keep the video background」
+3. A 1000 × 1500 JPG of one person and a 5-second 1280 × 720 MP4 of one person in place","1. Note the credit balance and the credit line by Generate
+2. Click Generate
+3. Wait for the job to finish and play the result","Step 2: the job appears in Recent Gen
+Step 3: the result plays
+Record the credits charged (Q-1)",P1,"R-057, R-020",Spends credits.,new,New table (REQ-001)
+TC-094,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900 with enough credits
+2. Character Motion Swap open with 「Wan 2.2 Animate」, 「Keep the photo background」
+3. A 1000 × 1500 JPG of one person and a 5-second 1280 × 720 MP4 of one person in place","1. Note the credit balance and the credit line by Generate
+2. Click Generate
+3. Wait for the job to finish and play the result","Step 2: the job appears in Recent Gen
+Step 3: the result plays
+Record the credits charged (Q-1)",P1,"R-057, R-020",Spends credits.,new,New table (REQ-001)
+TC-095,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900 with enough credits
+2. Character Motion Swap open with 「Wan 2.2 Animate」, 「Keep the video background」
+3. A 1000 × 1500 JPG of one person and a 5-second 1280 × 720 MP4 of one person in place","1. Note the credit balance and the credit line by Generate
+2. Click Generate
+3. Wait for the job to finish and play the result","Step 2: the job appears in Recent Gen
+Step 3: the result plays
+Record the credits charged (Q-1)",P1,"R-057, R-020",Spends credits.,new,New table (REQ-001)
+TC-096,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. The Kling 3.0 Motion Control result of TC-090 finished",Open the result's preview from the tool's folder in My Library,"The info area shows a 「Model」 row reading 「Kling 3.0 Motion Control」
+The row sits as the Model row of the Creations & Uploads preview (after Tool, before Duration)",P1,R-059,The Model row's place comes from the Creations & Uploads: Preview Popup Info Revamp spec (same release).,new,New table (REQ-001)
+TC-097,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. The SCAIL-2 result of TC-092 finished",Open the result's preview from the tool's folder in My Library,The info area shows a 「Model」 row reading 「SCAIL-2」,P1,R-059,,new,New table (REQ-001)
+TC-098,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. The Wan 2.2 Animate result of TC-094 finished",Open the result's preview from the tool's folder in My Library,The info area shows a 「Model」 row reading 「Wan 2.2 Animate」,P1,R-059,,new,New table (REQ-001)
+TC-099,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. The results of TC-090, TC-092 and TC-094 finished","1. Open My Library › Recent Creations
+2. Open each of the three results' previews","Step 2: the Kling result's Model row reads 「Kling 3.0 Motion Control」
+Step 2: the SCAIL-2 result's Model row reads 「SCAIL-2」
+Step 2: the Wan result's Model row reads 「Wan 2.2 Animate」",P2,R-059,KP-037: the model name must match in both library previews.,new,New table (REQ-001)
+TC-100,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. The account has a Character Motion Swap result made before v6.1",Open that result's preview from the tool's folder in My Library,The info area shows a 「Model」 row reading 「Wan 2.2 Animate」,P2,R-062,Blocked (test-data) when the account has no result made before this build; record the result's date.,new,New table (REQ-001)
+TC-101,Generate and results,"The test site runs a build with this feature (confirmed by QA), and:
+1. Signed in on https://demo.myedit.online/en at 1440 × 900
+2. The Kling 3.0 Motion Control result of TC-090 in the tool's Recent Gen",Click the finished result card in Recent Gen,"Record whether the preview shows a 「Model」 row and what it reads
+Any outcome is recorded for PM, not judged",P3,R-059,Q-9: the spec does not say whether the Recent Gen preview shows the Model row.,new,New table (REQ-001)

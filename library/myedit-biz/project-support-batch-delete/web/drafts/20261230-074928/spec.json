@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/project-support-batch-delete",
+  "platform": "web",
+  "title": "Project: Support Batch Delete",
+  "draft": "20261230-074928",
+  "created_at": "2026-12-29T23:49:28.293Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-project-support-batch-delete-20261230-e97a6a2.md",
+      "sha256": "58550901c3225f52210486fafb8123ed64dc1d6558dbf0e9c4b664e7f19056a8",
+      "bytes": 6031
+    }
+  ],
+  "spec_set_sha256": "e195cdf1888faa1d6c3df538165133c65d33ed7dcac766288c45ea5ecddeb773"
+}

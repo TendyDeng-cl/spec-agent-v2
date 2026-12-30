@@ -1,0 +1,388 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Image Generator image result",Click the image card,"The preview opens: media on the left with ‹ › arrows, info column on the right, close at the top right
+The info column shows the file name on top, then a labeled list (label on the left, value on the right)",P1,"R-001, R-009",,new,
+TC-002,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Video Generator video result",Click the video card,"The preview opens: media on the left with ‹ › arrows, info column on the right, close at the top right
+The info column shows the file name on top, then a labeled list (label on the left, value on the right)",P1,"R-001, R-009",,new,
+TC-003,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows a 1024 × 1024 PNG upload",Click the image card,"The preview opens with media on the left and the info column on the right
+The info column shows the file name on top, then a labeled list",P1,R-002,,new,
+TC-004,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows an 8.4 s MP4 upload",Click the video card,"The preview opens with media on the left and the info column on the right
+The info column shows the file name on top, then a labeled list",P1,R-002,,new,
+TC-005,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an audio result",Click the audio card,"The audio plays on the card
+No preview popup opens",P2,R-003,,new,
+TC-006,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows an audio upload",Click the audio card,"The audio plays on the card
+No preview popup opens",P2,R-003,,new,
+TC-007,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a creation that is still generating",Click the generating card,No preview popup opens,P2,R-005,,new,
+TC-008,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a failed creation",Click the failed card,No preview popup opens,P2,R-005,,new,
+TC-009,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a video creation in its expiry countdown",Click the expiring card,No preview popup opens,P2,R-005,S06: the card shows the storage-full prompt instead (not judged here).,new,
+TC-010,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with a Free-plan QA test account
+3. Launcher › Creations shows a premium-locked creation (premium icon on the card)",Click the premium-locked card,No preview popup opens,P2,R-005,S06: the upgrade window opens instead (not judged here).,new,
+TC-011,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. The preview of a Creations image is open",Click the close control at the top right of the popup,"The preview closes
+Launcher › Creations shows the list as before",P2,R-010,,new,
+TC-012,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations lists at least three openable results
+4. The preview of the second result is open","1. Click ›
+2. Click ‹","Step 1: the preview shows the next file of the list
+Step 1: the title, rows and values name that file (they match its card)
+Step 2: the preview shows the second result again with its own title, rows and values",P1,"R-011, R-012",,new,
+TC-013,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations filtered by one tool tag (e.g. AI Image Generator) with at least two results
+4. The preview of the first result of the filtered list is open",Click › until the last file of the filtered list,"Every file shown belongs to the filtered list, in the list's order
+No file of another tool is shown",P2,R-012,,new,
+TC-014,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations with a search term that matches at least two results
+4. The preview of the first search result is open",Click › until the last search result,"Every file shown is one of the search results, in the list's order
+No file outside the search results is shown",P2,R-012,,new,
+TC-015,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations sorted in a non-default order
+4. The preview of the first result of the sorted list is open",Click › three times,The files follow the order of the sorted list,P2,R-012,,new,
+TC-016,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an image result",Open the card's More menu,"The menu lists 「Rename」, 「Open in Editor」, 「Download」, 「Delete」",P3,R-006,[KC: S06] More menu (S06 6.3) unchanged by this feature.,new,
+TC-017,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. A screenshot of an Explore item's popup taken on a build without this feature",Open the same Explore item's popup,"The popup looks the same as in the baseline screenshot
+It shows no labeled list (no 「Tool」 or 「Created」 labels)",P2,R-004,Baseline needed before the feature build reaches demo.,new,
+TC-018,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. In Launcher › Creations a generating or premium-locked creation sits between two openable results
+4. The preview of the openable result before it is open",Click ›,"Record which file the preview shows (the next openable file, the locked or generating card, or nothing)
+Skipping to the next openable file passes
+Any other outcome is recorded as Fail (question) for Q-9",P2,"R-012, R-005",Q-9.,new,
+TC-019,Open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. The preview of a Creations video is open and the video is playing","1. Click ›
+2. Click ‹ to go back to the video and play it
+3. Click the close control","Step 1: the video stops (no sound goes on)
+Step 3: the video stops when the preview closes",P2,R-063,,new,
+TC-020,Title,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Image Generator result",Open the result's preview,"The top of the info column shows the file name as the card names it, without an extension (no .png or .jpg)
+The file name has no label",P1,R-013,,new,
+TC-021,Title,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. A Creations result renamed to a short name that fits on one line",Open the result's preview,"The title shows the whole name
+No 「…」 is shown",P3,R-014,,new,
+TC-022,Title,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. A Creations result renamed (More › Rename) to a name of 128 characters",Open the result's preview,"The title stops at 2 lines and ends with 「…」
+The title does not cover the rows below it",P2,"R-014, R-016",,new,
+TC-023,Title,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. The preview of the 128-character result of TC-022 is open",Hover the title,A tooltip shows the full 128-character name,P2,"R-015, R-016",,new,
+TC-024,Title,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a batch result whose names end in -1 and -2","1. Open the preview of the -1 file
+2. Hover the title
+3. Click ›","Step 1: the title shows the name ending in 「-1」 (no extension), or 「…」 when the name needs more than 2 lines
+Step 2: the tooltip shows the full name ending in 「-1」
+Step 3: the title (or its tooltip) shows the name ending in 「-2」",P3,R-016,Q-8.,new,
+TC-025,Title,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows a JPG uploaded as photo.jpg",Open the upload's preview,"The title reads 「photo」, without 「.jpg」
+The title has no label",P1,R-013,,new,
+TC-030,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Image Generator result with a style",Open the result's preview,"Each value is on its own row, its label on the left and the value on the right
+The labels line up in one column: every value starts at the same x
+No label is cut or wrapped (「Resolution」 reads in full)",P2,"R-017, R-018",Q-7: English only.,new,
+TC-031,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a result made with the model of longest name in its tool's model list, and the several-style result of TC-037 (if one exists)",Open each result's preview,"A value too long for one line wraps inside the value column
+No value is cut or ends with 「…」
+No value runs under the label column",P3,R-019,,new,
+TC-032,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Image Generator image made with a model, a style and a prompt",Open the result's preview,"The info column reads, top to bottom: file name, 「Tool」, 「Model」, 「Style」, 「Resolution」, 「Created」, then the 「Prompt」 block",P1,"R-021, R-044",,new,
+TC-033,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a Background Removal image",Open the result's preview,"No 「Model」, 「Style」, 「Template」 or 「Prompt」 label is shown
+No row shows an empty value, 「—」 or 「None」",P1,R-022,,new,
+TC-034,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Image Generator result",Open the result's preview,"The 「Tool」 row reads 「AI Image Generator」
+The value matches the tool tag that Creations shows for this result",P1,R-023,,new,
+TC-035,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a result made by MyEdit Agent (the tool the Agent used is noted from the Agent chat)",Open the result's preview,"The 「Tool」 row names the tool the Agent used, as its tool tag reads
+No row or value mentions the Agent",P2,R-024,,new,
+TC-036,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Image Generator result made with a chosen model (e.g. GPT Image 2.5, the model noted when generating)","1. Open the result's preview
+2. Open AI Image Generator's model list in another tab","Step 1: the 「Model」 row shows the chosen model
+Step 2: the 「Model」 value is written exactly as the model list names it",P2,R-025,,new,
+TC-037,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a result made with two or more styles (the styles noted when generating)",Open the result's preview,"The 「Style」 row lists every style, joined with 「, 」 (like 「Realistic, Christmas」)",P2,R-026,Q-4: Blocked (test-data) when no tool makes such a result.,new,
+TC-038,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows a 1024 × 1024 PNG upload",Open the upload's preview and wait for the image to load,The 「Resolution」 row reads 「1024 × 1024」,P1,R-029,,new,
+TC-039,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows a 1920 × 1080 JPG upload",Open the upload's preview and wait for the image to load,The 「Resolution」 row reads 「1920 × 1080」 (width first),P2,R-029,,new,
+TC-040,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows an 8.4 s MP4 upload",Open the upload's preview,The 「Duration」 row reads 「00:08」,P1,R-030,,new,
+TC-041,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows an 8.6 s MP4 upload",Open the upload's preview,The 「Duration」 row reads 「00:09」 (rounded),P2,R-030,,new,
+TC-042,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows a 59.6 s MP4 upload",Open the upload's preview,"The 「Duration」 row reads 「01:00」
+It never reads 「00:60」",P2,R-031,,new,
+TC-043,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows a 75 s MP4 upload",Open the upload's preview,The 「Duration」 row reads 「01:15」,P3,R-030,,new,
+TC-044,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows an 8.5 s MP4 upload",Open the upload's preview,"Record the 「Duration」 value
+Any value is recorded as Fail (question) for Q-3: the spec does not say how a half second rounds",P3,R-030,Q-3.,new,
+TC-045,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows a 61-minute MP4 upload",Open the upload's preview,"Record the 「Duration」 value
+Any value is recorded as Fail (question) for Q-3: mm:ss has no hours",P3,R-030,Q-3. Blocked (test-data) if the account cannot hold a 61-minute upload.,new,
+TC-046,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. An AI Image Generator result generated now, the computer's clock time noted when it appeared in Creations",Open the result's preview,"The 「Created」 row shows the noted date and time as YYYY/MM/DD HH:mm (e.g. 2027/01/12 14:05)
+The time is the computer's local time",P1,R-032,,new,
+TC-047,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. A JPG uploaded now, the computer's clock time noted when the upload finished",Open the upload's preview,"The 「Uploaded」 row shows the noted date and time as YYYY/MM/DD HH:mm
+No 「Created」 row is shown",P1,R-033,,new,
+TC-048,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. The 「Created」 value of the TC-046 result noted","1. In Chrome DevTools › Sensors, set a time-zone override 3 hours behind the computer's zone
+2. Reload Launcher › Creations
+3. Open the TC-046 result's preview","The 「Created」 time is 3 hours earlier than the noted value (the date moves back too when the time passes midnight)",P3,R-034,Remove the override after the row.,new,
+TC-049,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Image Generator result made with a one-line prompt",Open the result's preview,"Below the rows, a block titled 「Prompt」 shows the prompt
+「Use Prompt ›」 is shown under the prompt",P1,R-035,,new,
+TC-050,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Image Generator result made with a prompt long enough for 8 lines",Open the result's preview,"The prompt shows 4 lines and ends with 「…」
+「Use Prompt ›」 is shown under it",P2,R-036,,new,
+TC-051,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. The preview of the TC-050 result is open",Hover the prompt,A tooltip shows the full prompt,P2,R-036,,new,
+TC-052,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an Artistic Avatar result",Open the result's preview,"No 「Prompt」 block is shown
+No 「Use Prompt ›」 is shown
+The 「Tool」 row is shown",P2,"R-037, R-023",,new,
+TC-053,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. A MyEdit Agent result, with a screenshot of its My Library preview taken on a build without this feature",Open the result's preview,"The 「Prompt」 block and 「Use Prompt ›」 are shown only if the baseline screenshot shows a prompt and Use Prompt
+Record what is shown for Q-1",P2,R-038,Q-1 (RD).,new,
+TC-054,Details list,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Image Generator result made with a prompt of exactly 4 lines in the info column",Open the result's preview,"The prompt shows all 4 lines
+No 「…」 is shown",P3,R-036,,new,
+TC-060,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a Background Removal image",Open the result's preview,"The rows read, in order: 「Tool」, 「Resolution」, 「Created」
+「Tool」 reads the tool's name as its tool tag shows it (Background Removal)
+No 「Use Prompt ›」 or 「Use Template ›」 is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-041, R-050",,new,
+TC-061,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an Image Enhancer image",Open the result's preview,"The rows read, in order: 「Tool」, 「Resolution」, 「Created」
+「Tool」 reads the tool's name as its tool tag shows it (Image Enhancer)
+No 「Use Prompt ›」 or 「Use Template ›」 is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-041, R-050",,new,
+TC-062,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Sound for Video video",Open the result's preview,"The rows read, in order: 「Tool」, 「Duration」, 「Created」
+「Tool」 reads the tool's name as its tool tag shows it (AI Sound for Video)
+No 「Use Prompt ›」 or 「Use Template ›」 is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-041, R-050",,new,
+TC-063,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a Video Restoration video",Open the result's preview,"The rows read, in order: 「Tool」, 「Duration」, 「Created」
+「Tool」 reads the tool's name as its tool tag shows it (Video Restoration)
+No 「Use Prompt ›」 or 「Use Template ›」 is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-041, R-050",,new,
+TC-064,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an Image to Video video made from a template",Open the result's preview,"The rows read, in order: 「Tool」, 「Duration」, 「Created」
+No 「Template」 row and no 「Use Template ›」 is shown
+No 「Prompt」 block and no 「Use Prompt ›」 is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-041, R-028, R-037, R-050",,new,
+TC-065,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a Photo Edit by Chat image (the model noted)",Open the result's preview,"The rows read, in order: 「Tool」, 「Model」, 「Resolution」, 「Created」
+「Model」 shows the noted model
+No 「Prompt」 block and no 「Use Prompt ›」 is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-042, R-037, R-050",,new,
+TC-066,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a Video Edit by Chat video (the model noted)",Open the result's preview,"The rows read, in order: 「Tool」, 「Model」, 「Duration」, 「Created」
+「Model」 shows the noted model
+No 「Use Prompt ›」 or 「Use Template ›」 is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-042, R-050",,new,
+TC-067,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Image Generator image made with a model, no style and a prompt",Open the result's preview,"The rows read, in order: 「Tool」, 「Model」, 「Resolution」, 「Created」, then the 「Prompt」 block
+「Use Prompt ›」 is under the prompt
+No 「Style」 row is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-043, R-050",,new,
+TC-068,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Video Generator video made with a model and a prompt",Open the result's preview,"The rows read, in order: 「Tool」, 「Model」, 「Duration」, 「Created」, then the 「Prompt」 block
+「Use Prompt ›」 is under the prompt
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-043, R-050",,new,
+TC-069,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an Image to Video video made in custom mode with a model and a prompt",Open the result's preview,"The rows read, in order: 「Tool」, 「Model」, 「Duration」, 「Created」, then the 「Prompt」 block
+「Use Prompt ›」 is under the prompt
+No 「Template」 row is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-043, R-050",,new,
+TC-070,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Image Generator image made with a model, one style and a prompt (the style noted)",Open the result's preview,"The rows read, in order: 「Tool」, 「Model」, 「Style」, 「Resolution」, 「Created」, then the 「Prompt」 block
+「Style」 shows the noted style name
+「Use Prompt ›」 is under the prompt
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-044, R-026, R-050",,new,
+TC-071,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Avatar image (the style noted)",Open the result's preview,"The rows read, in order: 「Tool」, 「Style」, 「Resolution」, 「Created」
+「Style」 shows the noted style name
+No 「Model」 row, no 「Prompt」 block, no 「Use Prompt ›」 or 「Use Template ›」 is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-045, R-026, R-050",,new,
+TC-072,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Cinematic Shorts video made from a template (the template name noted)",Open the result's preview,"The rows read, in order: 「Tool」, 「Template」, 「Duration」, 「Created」
+「Template」 shows the noted template name with 「Use Template ›」 under it
+No 「Prompt」 block and no 「Use Prompt ›」 is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-046, R-027, R-037, R-050, R-051",,new,
+TC-073,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Video Generator result saved before the model was stored",Open the result's preview,"The rows read, in order: 「Tool」, 「Duration」, 「Created」, then the 「Prompt」 block
+「Use Prompt ›」 is under the prompt
+No 「Model」 row, no 「—」 and no 「None」 is shown",P2,"R-047, R-060, R-061",,new,
+TC-074,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an Image to Video result (custom, with a prompt) saved before the model was stored",Open the result's preview,"The rows read, in order: 「Tool」, 「Duration」, 「Created」, then the 「Prompt」 block
+「Use Prompt ›」 is under the prompt
+No 「Model」 row, no 「—」 and no 「None」 is shown",P2,"R-047, R-060",,new,
+TC-075,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows a JPG upload",Open the upload's preview,"The rows read, in order: 「Resolution」, 「Uploaded」
+No 「Tool」, 「Model」, 「Style」, 「Template」 or 「Prompt」 is shown
+No file format (JPG) is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-048, R-039, R-040, R-050",,new,
+TC-076,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Uploads shows an MP4 upload",Open the upload's preview,"The rows read, in order: 「Duration」, 「Uploaded」
+No 「Tool」, 「Model」, 「Style」, 「Template」 or 「Prompt」 is shown
+No file format (MP4) is shown
+The bottom shows 「Open in Editor」 then 「Download」",P1,"R-049, R-039, R-040, R-050",,new,
+TC-077,Combinations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a Character Motion Swap result saved before its model was stored",Open the result's preview,The 「Model」 row reads 「Wan 2.2 Animate」,P3,R-008,Character Motion Swap's own Spec governs its rows (not read in this run). Blocked (test-data) when the account has no such old result.,new,
+TC-080,Bottom actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows an AI Image Generator result made with a prompt",Open the result's preview,"The bottom shows 「Open in Editor」 first and 「Download」 second
+The trash icon is at the bottom right
+No Use Prompt or Use Template button is at the bottom (「Use Prompt ›」 is only under the prompt)",P1,"R-020, R-007, R-055, R-056, R-057",,new,
+TC-081,Bottom actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. The preview of the TC-067 result (AI Image Generator, model and prompt noted) is open",Click 「Use Prompt ›」,"A new tab opens AI Image Generator
+The prompt box holds the noted prompt
+The noted model is selected
+The preview stays open in the first tab",P1,"R-053, R-054",,new,
+TC-082,Bottom actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. The preview of the TC-068 result (AI Video Generator, model and prompt noted) is open",Click 「Use Prompt ›」,"A new tab opens AI Video Generator
+The prompt box holds the noted prompt
+The noted model is selected",P1,"R-053, R-054",,new,
+TC-083,Bottom actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. The preview of the TC-069 result (Image to Video custom, model and prompt noted) is open",Click 「Use Prompt ›」,"A new tab opens Image to Video (not the same tab)
+The prompt box holds the noted prompt
+The noted model is selected",P1,"R-053, R-054",Today Image to Video opens in the same tab.,new,
+TC-084,Bottom actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Creations shows a Text to Video result made with a prompt (prompt noted)","1. Open the result's preview
+2. Click 「Use Prompt ›」","Step 2: a new tab opens Text to Video (not the same tab)
+Step 2: the prompt box holds the noted prompt",P2,"R-053, R-054",Today Text to Video opens in the same tab.,new,
+TC-085,Bottom actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. The preview of the TC-073 result (older AI Video Generator, no model stored, prompt noted) is open",Click 「Use Prompt ›」,"A new tab opens AI Video Generator with the noted prompt
+Record the model the tool shows: any model is recorded as Fail (question) for Q-6",P2,"R-053, R-047",Q-6.,new,
+TC-086,Bottom actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. The preview of the TC-072 result (AI Cinematic Shorts, template noted) is open",Click 「Use Template ›」,"A new tab opens AI Cinematic Shorts
+The noted template is selected
+The preview stays open in the first tab",P1,"R-052, R-051, R-054",,new,
+TC-087,Bottom actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. The preview of an AI Image Generator image is open",Click 「Open in Editor」,"A new tab opens the Photo Editor with the image on the canvas
+The new tab shows the editor and its progress at once (never about:blank)
+The Launcher tab stays where it was",P2,R-055,[KC: S06] Open in Editor rules; KP-048.,new,
+TC-088,Bottom actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. The preview of an 8.4 s MP4 upload is open",Click 「Open in Editor」,"A new tab opens the Video Editor with the video on the timeline
+The Launcher tab stays where it was",P2,R-055,[KC: S06] Open in Editor rules.,new,
+TC-089,Bottom actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account (a paid plan)
+3. The preview of an AI Video Generator video is open",Click 「Download」,"The file downloads
+The downloaded video matches the preview (content, orientation, aspect ratio, duration)",P1,"R-056, R-064",[KC: S06] Download follows S06 and today.,new,
+TC-090,Bottom actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. A screenshot of the Delete dialog taken on a build without this feature
+4. The preview of a Creations image is open",Click the trash icon at the bottom right,"The Delete dialog opens and matches the baseline screenshot (same text and buttons)",P2,R-057,Today's dialog. Do not confirm the deletion.,new,
+TC-091,Bottom actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with a Free-plan QA test account
+3. A record (screenshots and downloaded file) of 「Download」 from the same kind of result's preview on a build without this feature
+4. The preview of a Creations image is open",Click 「Download」,"The download gate (dialog or limit) is the same as in the baseline record
+The downloaded file carries the same watermark as in the baseline record",P2,R-062,,new,
+TC-095,Long content and missing data,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Chrome DevTools › Network throttling set to Slow 4G
+4. Launcher › Uploads shows a large JPG upload (over 5 MB)","1. Open the upload's preview
+2. Wait until the original image has loaded","Step 1: no 「Resolution」 row (and no empty label) while the image loads
+Step 2: the 「Resolution」 row appears with the image's width × height",P3,R-058,Remove the throttling after the row.,new,
+TC-096,Long content and missing data,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. An image whose size cannot be read (the way to make one comes from RD, Q-5)",Open the image's preview,"No 「Resolution」 row is shown
+No empty label, 「—」 or 「None」 is shown",P3,R-059,Parked: needs an unreadable-size fixture (Q-5).,new,
+TC-097,Long content and missing data,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. An older AI Avatar or AI Cinematic Shorts result saved before its style or template was stored (QA picks one from the account's older Creations)",Open the result's preview,"The missing row (「Style」 or 「Template」) is not shown
+No empty label, 「—」 or 「None」 is shown
+No value is filled in from the tool's current settings",P3,"R-060, R-061",Blocked (test-data) when the account has no such old result.,new,
+TC-100,Entry › Recent Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Recent Creations shows a Photo Edit by Chat result (the model noted)","1. Open the result's preview from Recent Creations
+2. Open the same result's preview from Launcher › Creations","Step 1: the preview shows the labeled list as in Creations (any difference recorded as Fail (question) for Q-2)
+Steps 1–2: both previews show the same 「Model」 value, the noted model",P2,R-071,"Q-2. KP-037: the model was missing in Recent Creations on demo 2026-10-08.",new,
+TC-101,Entry › Recent Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. https://demo.myedit.online (en), desktop Chrome 1440 × 900, signed in with the QA test account
+3. Launcher › Recent Creations shows an Image to Video result made in custom mode with a prompt","1. Open the result's preview from Recent Creations
+2. Click 「Use Prompt ›」","Step 2: a new tab opens Image to Video with the prompt filled in
+Step 2: the Launcher tab stays where it was",P2,R-072,Q-2. Today it opens in the same tab.,new,

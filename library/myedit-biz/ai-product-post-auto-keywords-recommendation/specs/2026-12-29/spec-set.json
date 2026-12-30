@@ -1,0 +1,13 @@
+{
+  "feature": "myedit-biz/ai-product-post-auto-keywords-recommendation",
+  "folder": "2026-12-29",
+  "received_at": "2026-12-29T08:45:18.372Z",
+  "spec_set_sha256": "8cbc02c30ab11a3a343087665235808d0ab38a64069280934cf444c7fae5ebc9",
+  "files": [
+    {
+      "name": "kc-ai-product-post-auto-keywords-recommendation-20261229-387d196.md",
+      "sha256": "425856a60470367c4a117d20b2b68fdef27205b77c2582f10a15a6664d500e2f",
+      "bytes": 10562
+    }
+  ]
+}

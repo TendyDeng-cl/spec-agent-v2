@@ -1,0 +1,241 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Crop/Rotate mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer on the canvas","1. Select the photo layer
+2. Click 「Crop/Rotate」 in the layer toolbar","Crop/Rotate mode opens with its left panel
+The toolbar above the canvas shows 「Done」 and 「Discard」
+No 「Apply」 button is shown below the canvas
+The Crop/Rotate left panel has no X at its top right",P1,"R-002, R-004, R-010",Before the change 「Apply」 sat below the canvas and the panel had an X (spec 現況; X removed by KC #b7cf155da9fa).,new,New table (REQ-001)
+TC-002,Crop/Rotate mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer on the canvas","1. Select the photo layer
+2. Open Enhance from the layer toolbar and note where 「Done」 and 「Discard」 sit
+3. Click 「Discard」
+4. Click 「Crop/Rotate」 in the layer toolbar","Step 4: 「Done」 and 「Discard」 sit in the toolbar above the canvas in the same place, order and style as in Enhance (step 2)",P3,R-004,The spec's reference is Photo Editor's Enhance (Goal). Enhance is in the photo toolbar per KC derived-editor-item-topbar-settings (code-derived).,new,New table (REQ-001)
+TC-003,Crop/Rotate mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer on the canvas
+4. Crop/Rotate mode open on the photo layer","1. Drag a crop handle inward
+2. Change the angle with the panel's rotate slider
+3. Click 「Done」","Crop/Rotate mode closes and the layer toolbar is back
+The photo layer shows the new crop and angle on the canvas",P1,R-006,The rotate slider in the panel is from KC (code-derived); use the panel's own rotate control if it differs.,new,New table (REQ-001)
+TC-004,Crop/Rotate mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer on the canvas
+4. A screenshot of the canvas taken before entering the mode
+5. Crop/Rotate mode open on the photo layer","1. Drag a crop handle inward
+2. Change the angle with the panel's rotate slider
+3. Click 「Discard」","Crop/Rotate mode closes and the layer toolbar is back
+The photo layer shows the same crop and angle as in the screenshot taken before the mode",P1,R-008,,new,New table (REQ-001)
+TC-016,Crop/Rotate mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer on the canvas
+4. Crop/Rotate mode open on the photo layer with nothing changed yet",Click 「Done」 without changing anything,"「Done」 can be clicked
+Crop/Rotate mode closes
+The photo layer is unchanged",P3,R-006,Q-3: the spec says Done works as in Enhance (where Done waits for a result). Assumption: Done can be pressed at once with no change.,new,New table (REQ-001)
+TC-009,Mask mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer on the canvas","1. Select the photo layer
+2. Click 「Mask」 in the layer toolbar","Mask mode opens with its left panel
+The toolbar above the canvas shows 「Done」 and 「Discard」
+No 「Apply」 button is shown below the canvas
+The Mask left panel has no X at its top right",P1,"R-003, R-005, R-011",Before the change 「Apply」 sat below the canvas and the panel had an X (spec 現況; X removed by KC #b7cf155da9fa).,new,New table (REQ-001)
+TC-010,Mask mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer without a mask on the canvas
+4. Mask mode open on the photo layer","1. Choose a mask shape in the left panel
+2. Click 「Done」","Mask mode closes and the layer toolbar is back
+The photo layer shows the chosen mask shape on the canvas",P1,R-007,,new,New table (REQ-001)
+TC-011,Mask mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer without a mask on the canvas
+4. A screenshot of the canvas taken before entering the mode
+5. Mask mode open on the photo layer","1. Choose a mask shape in the left panel
+2. Click 「Discard」","Mask mode closes and the layer toolbar is back
+The photo layer shows no mask shape and looks as in the screenshot taken before the mode",P1,R-009,,new,New table (REQ-001)
+TC-005,Other actions in the mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with two photo layers on the canvas
+4. Crop/Rotate mode open on the first photo layer",Click the second photo layer on the canvas,"The second photo layer is not selected
+Crop/Rotate mode stays open on the first photo layer with 「Done」 and 「Discard」 shown",P2,"R-012, R-015",,new,New table (REQ-001)
+TC-006,Other actions in the mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer on the canvas
+4. Crop/Rotate mode open on the photo layer",Click another tool button the editor shows outside the Crop/Rotate panel (for example a tool of the editor's left tool menu),"No other tool opens
+Crop/Rotate mode stays open with 「Done」 and 「Discard」 shown",P2,"R-013, R-015",,new,New table (REQ-001)
+TC-007,Other actions in the mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer on the canvas
+4. Crop/Rotate mode open on the photo layer",Click a menu of the page (an item of the top menu),"No menu opens
+Crop/Rotate mode stays open with 「Done」 and 「Discard」 shown",P2,"R-014, R-015",,new,New table (REQ-001)
+TC-012,Other actions in the mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with two photo layers on the canvas
+4. Mask mode open on the first photo layer","1. Click the second photo layer on the canvas
+2. Click another tool button the editor shows outside the Mask panel
+3. Click a menu of the page (an item of the top menu)","Step 1: the second photo layer is not selected
+Step 2: no other tool opens
+Step 3: no menu opens
+Steps 1–3: Mask mode stays open with 「Done」 and 「Discard」 shown",P2,"R-012, R-013, R-014, R-015",,new,New table (REQ-001)
+TC-008,Other actions in the mode,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer without a mask on the canvas","1. Click 「Crop/Rotate」 on the photo layer
+2. Drag a crop handle inward
+3. Press Esc
+4. If Crop/Rotate mode is still open, click 「Discard」
+5. Click 「Mask」 on the photo layer
+6. Choose a mask shape
+7. Press Esc
+8. If Mask mode is still open, click 「Discard」","Steps 3 and 7: record whether the mode stays open or closes, and whether the change is kept or dropped
+Any outcome is recorded as a Fail (question) for PM (Q-1), not a pass",P2,R-015,Q-1: the spec does not say what Esc does in the mode. In Video Editor Esc leaves like Discard (KC derived-video-editor-clip-crop).,new,New table (REQ-001)
+TC-013,Layer variants,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo as the canvas background","1. Select the background
+2. Click 「Crop/Rotate」 in the toolbar
+3. Change the angle with the panel's rotate slider
+4. Click 「Done」","Step 2: the toolbar above the canvas shows 「Done」 and 「Discard」
+Step 2: no 「Apply」 is shown below the canvas and the panel has no X at its top right
+Step 4: Crop/Rotate mode closes and the background shows the new angle",P2,"R-002, R-004, R-006, R-010",Layer variant: a photo background has Crop/Rotate per KC derived-editor-item-topbar-settings (code-derived); its panel may have only the rotate slider.,new,New table (REQ-001)
+TC-014,Layer variants,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a colour block layer on the canvas","1. Select the colour block
+2. Click 「Crop/Rotate」 in the toolbar
+3. Drag a crop handle inward
+4. Click 「Discard」","Step 2: the toolbar above the canvas shows 「Done」 and 「Discard」
+Step 2: no 「Apply」 is shown below the canvas and the panel has no X at its top right
+Step 4: Crop/Rotate mode closes and the colour block is as before the mode",P2,"R-002, R-004, R-008, R-010",Layer variant: a colour block has Crop/Rotate per KC derived-editor-item-topbar-settings (code-derived).,new,New table (REQ-001)
+TC-015,Layer variants,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a colour block layer on the canvas","1. Select the colour block
+2. Click 「Mask」 in the toolbar
+3. Choose a mask shape in the left panel
+4. Click 「Done」","Step 2: the toolbar above the canvas shows 「Done」 and 「Discard」
+Step 2: no 「Apply」 is shown below the canvas and the panel has no X at its top right
+Step 4: Mask mode closes and the colour block shows the chosen mask shape",P2,"R-003, R-005, R-007, R-011",Layer variant: a colour block has Mask per KC derived-editor-item-topbar-settings (code-derived).,new,New table (REQ-001)
+TC-020,AI Extender (embedded),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer on the canvas","1. Select the photo layer
+2. Open the embedded AI Extender for it (photo toolbar › AI Tools › AI Extender)","The embedded AI Extender opens with the photo
+No 「Extend More」 is shown at the bottom of the canvas or anywhere else",P2,R-023,The path to the embedded AI Extender is from KC derived-editor-item-topbar-settings (code-derived).,new,New table (REQ-001)
+TC-021,AI Extender (embedded),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer on the canvas
+4. The account has enough credits for one AI Extender generation
+5. The embedded AI Extender open on the photo layer with no generation yet","1. Start a generation
+2. While it runs, look at the bottom centre of the canvas and click 「Extend More」 if it shows","While the generation runs, 「Extend More」 is not shown or cannot be pressed
+No second generation starts",P2,"R-023, R-024",Credits for the generation are as before this change (not stated by this spec).,new,New table (REQ-001)
+TC-022,AI Extender (embedded),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. A Photo Editor V2 project is open with a photo layer on the canvas
+4. The embedded AI Extender open with one finished generation shown on the canvas","1. Look at the bottom of the canvas
+2. Hover each Recent Gen thumbnail","Step 1: 「Extend More」 shows at the bottom centre of the canvas
+Step 2: no Recent Gen thumbnail shows 「Extend More」, also on hover",P1,"R-020, R-021, R-023",Before the change 「Extend More」 was on the Recent Gen thumbnail (spec 現況).,new,New table (REQ-001)
+TC-023,AI Extender (embedded),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. The embedded AI Extender open in Photo Editor V2 with one finished generation shown on the canvas
+4. The Feature Room AI Extender (the AI Extender tool page) open in another tab with one finished generation",Compare where 「Extend More」 sits in the two tabs,「Extend More」 sits at the bottom centre of the canvas in both tabs in the same place,P3,R-021,The spec's reference is the Feature Room AI Extender (Goal).,new,New table (REQ-001)
+TC-024,AI Extender (embedded),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. The account has enough credits for one more AI Extender generation
+4. The embedded AI Extender open in Photo Editor V2 with one finished generation shown on the canvas",Click 「Extend More」 at the bottom of the canvas,"A new generation starts
+The new result extends the image that was on the canvas when 「Extend More」 was clicked, as before the change",P1,R-022,Credits charged are as before this change (not stated by this spec).,new,New table (REQ-001)
+TC-025,AI Extender (embedded),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. The account has enough credits for two more AI Extender generations
+4. The embedded AI Extender open in Photo Editor V2 with one finished generation shown on the canvas","1. Click 「Extend More」
+2. While the new generation runs, click 「Extend More」 again","Step 2: 「Extend More」 looks disabled
+Step 2: clicking it starts no second generation",P2,"R-024, R-031",,new,New table (REQ-001)
+TC-026,AI Extender (embedded),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. The account has enough credits for one more AI Extender generation
+4. The embedded AI Extender open in Photo Editor V2 with two finished generations in Recent Gen, the newest on the canvas","1. Click the older result's thumbnail in Recent Gen
+2. Click 「Extend More」 at the bottom of the canvas","Step 1: the canvas shows the older result
+Step 2: the new generation extends the older result, not the newest one",P2,R-022,The embedded AI Extender makes one image per press (KC derived-ai-extender-generation-rules): two presses of the generate button give two results.,new,New table (REQ-001)
+TC-027,AI Extender (embedded),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. The embedded AI Extender open in Photo Editor V2 with one finished generation shown on the canvas","1. Switch the AI Extender to its edit view so the canvas shows the original photo with the extend frame
+2. Look at the bottom of the canvas",「Extend More」 is not shown while the canvas shows no generated result,P3,R-023,The edit view (Edit tab) is from KC derived-ai-extender-generation-rules (code-derived).,new,New table (REQ-001)
+TC-028,Layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome
+3. The Chrome window set to 1280 × 720
+4. A Photo Editor V2 project is open with a photo layer on the canvas
+5. The account has enough credits for one AI Extender generation","1. Click 「Crop/Rotate」 on the photo layer
+2. Click 「Discard」
+3. Open the embedded AI Extender for the photo layer
+4. Generate once","Step 1: 「Done」 and 「Discard」 are visible and not covered, or reachable by scrolling
+Step 2: Crop/Rotate mode closes
+Step 4: 「Extend More」 is visible at the bottom centre of the canvas and not covered, or reachable by scrolling",P3,R-030,Product rule KP-052 / KP-053 (team).,new,New table (REQ-001)
+TC-030,Entry › AI Magic Designer,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. An AI Magic Designer project with a photo layer saved on the account, opened from My Projects (/ai-design-generator/edit/…)","1. Select the photo layer
+2. Click 「Crop/Rotate」 in the layer toolbar
+3. Drag a crop handle inward
+4. Click 「Discard」
+5. Click 「Crop/Rotate」 again
+6. Drag a crop handle inward
+7. Click 「Done」","Step 2: the toolbar above the canvas shows 「Done」 and 「Discard」
+Step 2: no 「Apply」 is shown below the canvas and the panel has no X at its top right
+Step 4: Crop/Rotate mode closes and the photo is as before
+Step 7: Crop/Rotate mode closes and the photo shows the new crop",P2,"R-001, R-002, R-004, R-006, R-008, R-010","UI pass (pass 12), controls of TC-001, TC-003, TC-004. New AI Magic Designer projects start in MyEdit Business (KC #f5e3e4865824): use a project saved earlier, opened from My Projects.",new,New table (REQ-001)
+TC-031,Entry › AI Magic Designer,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. An AI Magic Designer project with a photo layer without a mask saved on the account, opened from My Projects (/ai-design-generator/edit/…)","1. Select the photo layer
+2. Click 「Mask」 in the layer toolbar
+3. Choose a mask shape
+4. Click 「Discard」
+5. Click 「Mask」 again
+6. Choose a mask shape
+7. Click 「Done」","Step 2: the toolbar above the canvas shows 「Done」 and 「Discard」
+Step 2: no 「Apply」 is shown below the canvas and the panel has no X at its top right
+Step 4: Mask mode closes and the photo has no mask shape
+Step 7: Mask mode closes and the photo shows the chosen mask shape",P2,"R-001, R-003, R-005, R-007, R-009, R-011","UI pass (pass 12), controls of TC-009, TC-010, TC-011.",new,New table (REQ-001)
+TC-032,Entry › AI Magic Designer,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. An AI Magic Designer project with a photo layer saved on the account, opened from My Projects (/ai-design-generator/edit/…)
+4. The account has enough credits for two AI Extender generations","1. Select the photo layer
+2. Open the embedded AI Extender for it (photo toolbar › AI Tools › AI Extender)
+3. Generate once
+4. Click 「Extend More」 at the bottom centre of the canvas
+5. While the new generation runs, click 「Extend More」 again","Step 2: no 「Extend More」 is shown
+Step 3: 「Extend More」 shows at the bottom centre of the canvas and no Recent Gen thumbnail shows it
+Step 4: a new generation starts from the image on the canvas
+Step 5: 「Extend More」 cannot be pressed and no second generation starts",P2,"R-001, R-020, R-021, R-022, R-023, R-024","UI pass (pass 12), controls of TC-020, TC-022, TC-024, TC-025. The spec places this change in the Photo Editor's embedded AI Extender; this entry asserts the primary behaviour (KC code-derived notes show it in all three editors).",new,New table (REQ-001)
+TC-033,Entry › Create from Scratch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. Create from Scratch open with an aspect ratio chosen and a photo added to the canvas","1. Select the photo layer
+2. Click 「Crop/Rotate」 in the layer toolbar
+3. Drag a crop handle inward
+4. Click 「Discard」
+5. Click 「Crop/Rotate」 again
+6. Drag a crop handle inward
+7. Click 「Done」","Step 2: the toolbar above the canvas shows 「Done」 and 「Discard」
+Step 2: no 「Apply」 is shown below the canvas and the panel has no X at its top right
+Step 4: Crop/Rotate mode closes and the photo is as before
+Step 7: Crop/Rotate mode closes and the photo shows the new crop",P2,"R-001, R-002, R-004, R-006, R-008, R-010","UI pass (pass 12), controls of TC-001, TC-003, TC-004.",new,New table (REQ-001)
+TC-034,Entry › Create from Scratch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. Create from Scratch open with an aspect ratio chosen and a photo without a mask added to the canvas","1. Select the photo layer
+2. Click 「Mask」 in the layer toolbar
+3. Choose a mask shape
+4. Click 「Discard」
+5. Click 「Mask」 again
+6. Choose a mask shape
+7. Click 「Done」","Step 2: the toolbar above the canvas shows 「Done」 and 「Discard」
+Step 2: no 「Apply」 is shown below the canvas and the panel has no X at its top right
+Step 4: Mask mode closes and the photo has no mask shape
+Step 7: Mask mode closes and the photo shows the chosen mask shape",P2,"R-001, R-003, R-005, R-007, R-009, R-011","UI pass (pass 12), controls of TC-009, TC-010, TC-011.",new,New table (REQ-001)
+TC-035,Entry › Create from Scratch,"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. Create from Scratch open with an aspect ratio chosen and a photo added to the canvas
+4. The account has enough credits for two AI Extender generations","1. Select the photo layer
+2. Open the embedded AI Extender for it (photo toolbar › AI Tools › AI Extender)
+3. Generate once
+4. Click 「Extend More」 at the bottom centre of the canvas
+5. While the new generation runs, click 「Extend More」 again","Step 2: no 「Extend More」 is shown
+Step 3: 「Extend More」 shows at the bottom centre of the canvas and no Recent Gen thumbnail shows it
+Step 4: a new generation starts from the image on the canvas
+Step 5: 「Extend More」 cannot be pressed and no second generation starts",P2,"R-001, R-020, R-021, R-022, R-023, R-024","UI pass (pass 12), controls of TC-020, TC-022, TC-024, TC-025. The spec places this change in the Photo Editor's embedded AI Extender; this entry asserts the primary behaviour.",new,New table (REQ-001)
+TC-040,Classic Photo Editor (not in scope),"1. The test site runs a build with this feature (confirmed by QA)
+2. Signed in on https://demo.myedit.online in desktop Chrome at 1440 × 900
+3. The classic Photo Editor (Launcher › basic tools) open with a photo","1. Select the photo
+2. Open Crop/Rotate for it","「Apply」 still shows below the canvas, as before this change",P3,R-001,Q-2: the spec names only Photo Editor V2 and the two other editors. Assumption: the classic editor is unchanged (KC #f5e3e4865824 names it; KC derived-base-feature-editor-tool says it keeps Apply).,new,New table (REQ-001)

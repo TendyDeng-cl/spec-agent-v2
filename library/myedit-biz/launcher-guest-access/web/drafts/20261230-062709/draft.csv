@@ -1,0 +1,358 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. The Launcher Home URL noted beforehand from the address bar of a signed-in session",Type the Launcher Home URL into the address bar and press Enter,"Launcher Home opens in guest mode
+The page is not redirected to the signed-out homepage
+Home shows the Agent input box, Choose a design, the banner and Popular Tools",P1,"R-001, R-011",,new,
+TC-002,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. Launcher Home saved as a Chrome bookmark beforehand",Open the Launcher Home bookmark,"Launcher Home opens in guest mode
+The page is not redirected to the signed-out homepage",P2,R-002,,new,
+TC-003,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. The Start with AI URL and its tool cards noted beforehand from a signed-in session",Type the Start with AI URL into the address bar and press Enter,"Start with AI opens in guest mode
+The page is not redirected to the signed-out homepage
+Every tool card noted in the signed-in session is shown",P1,"R-003, R-012",,new,
+TC-004,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. The Agent page URL noted beforehand from a signed-in session",Type the Agent page URL into the address bar and press Enter,"The Agent page opens in guest mode
+The page is not redirected to the signed-out homepage",P1,R-004,,new,
+TC-005,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. The Create › Product URL and its tool cards noted beforehand from a signed-in session",Type the Create › Product URL into the address bar and press Enter,"Create › Product opens in guest mode
+The page is not redirected to the signed-out homepage
+Every tool card noted in the signed-in session is shown",P2,"R-005, R-013",,new,
+TC-006,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. The Create › Marketing URL and its tool cards noted beforehand from a signed-in session",Type the Create › Marketing URL into the address bar and press Enter,"Create › Marketing opens in guest mode
+The page is not redirected to the signed-out homepage
+Every tool card noted in the signed-in session is shown",P2,"R-005, R-013",,new,
+TC-007,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. The Create › AI Image URL and its tool cards noted beforehand from a signed-in session",Type the Create › AI Image URL into the address bar and press Enter,"Create › AI Image opens in guest mode
+The page is not redirected to the signed-out homepage
+Every tool card noted in the signed-in session is shown",P2,"R-005, R-013",,new,
+TC-008,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. The Create › AI Video URL and its tool cards noted beforehand from a signed-in session",Type the Create › AI Video URL into the address bar and press Enter,"Create › AI Video opens in guest mode
+The page is not redirected to the signed-out homepage
+Every tool card noted in the signed-in session is shown",P2,"R-005, R-013",,new,
+TC-009,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in with a Free test account
+3. The signed-out homepage URL noted beforehand from a signed-out session",Type the signed-out homepage URL into the address bar and press Enter,"The signed-out homepage is shown, as before this feature
+It does not redirect to the Launcher",P3,R-006,Unchanged behaviour (Routing: 不變).,new,
+TC-010,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. On the signed-out homepage",Click 「Try It Now」,"The sign-in dialog opens first
+Keep a screenshot of the dialog for TC-051",P3,R-007,Unchanged behaviour (Routing: 不變).,new,
+TC-011,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome on https://business-demo.myedit.online with the window 1200 px wide (window.innerWidth = 1200 in DevTools)
+2. Signed out (Guest)",Open the Launcher Home URL,"The Launcher is covered by the small-screen mask
+Nothing under the mask can be used",P2,R-008,"The spec gives no mask text: record the text shown, not judged.",new,
+TC-012,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome on https://business-demo.myedit.online with the window 1201 px wide (window.innerWidth = 1201 in DevTools)
+2. Signed out (Guest)",Open the Launcher Home URL,"Launcher Home opens in guest mode with no small-screen mask
+The page can be used",P2,R-009,,new,
+TC-013,Guest opens Launcher pages,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome DevTools device emulation ready for a phone and a tablet (or a real phone and tablet)
+2. Signed out (Guest)","1. Open the Launcher Home URL in phone emulation
+2. Switch to tablet emulation and reload","Step 1: the Launcher is covered by the small-screen mask
+Step 2: the Launcher is covered by the small-screen mask",P3,R-010,"Needs phone-emulation; when emulation and a real device differ, the real device decides.",new,
+TC-014,Guest enters tools from the Launcher,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Start with AI
+3. Where one tool card leads noted beforehand from a signed-in session (same card)",Click that tool card,"The same destination opens as for the signed-in user (Q-1)
+The page is not redirected to the signed-out homepage",P1,R-014,Q-1: assumption that existing navigation rules give a guest the signed-in destination.,new,
+TC-015,Guest enters tools from the Launcher,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home
+3. Where one Popular Tools card leads noted beforehand from a signed-in session (same card)",Click that Popular Tools card,"The same destination opens as for the signed-in user (Q-1)
+The page is not redirected to the signed-out homepage",P2,R-015,Q-1.,new,
+TC-016,Guest enters tools from the Launcher,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home
+3. Where the banner leads noted beforehand from a signed-in session",Click the banner,"The same destination opens as for the signed-in user (Q-1)
+The page is not redirected to the signed-out homepage",P2,R-016,Q-1. A banner with several slides: click the slide noted in the signed-in session.,new,
+TC-017,Guest enters tools from the Launcher,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home
+3. Where one Choose a design item leads noted beforehand from a signed-in session (same item)",Click that Choose a design item,"The same destination opens as for the signed-in user (Q-1)
+The page is not redirected to the signed-out homepage",P2,R-017,Q-1.,new,
+TC-018,Guest enters tools from the Launcher,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home
+3. Where Start New Design leads noted beforehand from a signed-in session",Click Start New Design,"The same destination opens as for the signed-in user (Q-1)
+The page is not redirected to the signed-out homepage",P2,R-018,Q-1.,new,
+TC-019,Guest enters tools from the Launcher,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. A tool page opened from a Launcher tool card (TC-014)
+4. What that tool page asks of a guest noted beforehand by opening the same tool from the signed-out homepage","In the tool page, use the action that asks a guest to sign in when the tool is opened from the signed-out homepage","The tool page asks for sign-in at the same step and in the same way as when opened from the signed-out homepage
+Entering from the Launcher changes no in-tool sign-in rule",P2,R-019,Tool-page sign-in rules are out of the spec's scope: only that they are unchanged is checked.,new,
+TC-020,Guest enters tools from the Launcher,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on the Launcher page that lists AI Marketing Advisor and AI Product Post","1. Click the AI Marketing Advisor card
+2. Go back to the Launcher
+3. Click the AI Product Post card","Steps 1 and 3: record what the guest gets (the sign-in dialog, the tool page, a redirect) and how far the tool lets a guest go before any sign-in
+Any outcome is recorded as a Fail (question) for PM, not a pass (Q-2)",P2,"R-019, R-020",Q-2: Knowledge Center question #da2678e6a523 closed with no answer.,new,
+TC-021,Agent as a guest,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home
+3. A small JPG image on the computer","1. Click the Agent input box
+2. Type 「A white sneaker on a wooden table」
+3. Add the JPG image as an attachment","The typed prompt shows in the input box
+The image shows as an attachment of the prompt
+No sign-in dialog opens while typing or attaching",P1,"R-021, R-022",The prompt is sample text.,new,
+TC-022,Agent as a guest,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on the Agent page
+3. A short MP4 video on the computer","1. Click the Agent input
+2. Type 「Make a 10-second product teaser」
+3. Add the MP4 video as an attachment","The typed prompt shows in the input
+The video shows as an attachment of the prompt
+No sign-in dialog opens while typing or attaching",P1,"R-021, R-022",The prompt is sample text.,new,
+TC-023,Agent as a guest,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home
+3. A prompt typed and a JPG image attached in the Home Agent input (TC-021)",Press Send,"The sign-in dialog opens
+Nothing is sent: no message or job appears in the Agent behind the dialog",P1,R-023,,new,
+TC-024,Agent as a guest,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on the Agent page
+3. A prompt typed and an MP4 video attached in the Agent page input (TC-022)",Press Send,"The sign-in dialog opens
+Nothing is sent: no message or job appears in the Agent behind the dialog",P1,R-023,,new,
+TC-025,Agent as a guest,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home
+3. The sign-in dialog opened by Send with a prompt and a JPG image in the Home Agent input (TC-023)",Click the dialog's close button,"The dialog closes and Launcher Home stays
+The user is still a guest (the Sign in button is shown)
+The prompt and the image attachment are still in the input
+Nothing is sent
+No sign-in dialog opens again by itself",P1,"R-024, R-050, R-023",,new,
+TC-026,Agent as a guest,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on the Agent page
+3. The sign-in dialog opened by Send with a prompt and an MP4 video in the Agent page input (TC-024)",Click the dialog's close button,"The dialog closes and the Agent page stays
+The user is still a guest (the Sign in button is shown)
+The prompt and the video attachment are still in the input
+Nothing is sent
+No sign-in dialog opens again by itself",P1,"R-024, R-050, R-023",,new,
+TC-027,Agent as a guest,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on the Agent page
+3. The sign-in dialog opened by Send with a prompt and an MP4 video in the Agent page input (TC-024)","1. Press Esc
+2. If the dialog is still open, click outside it","Step 1: record whether the dialog closes (Q-4)
+Step 2: record whether the dialog closes (Q-4)
+Whichever step closes the dialog: the prompt and video stay in the input, nothing is sent and the user is still a guest",P2,"R-024, R-050",Q-4: the spec does not say which ways close the dialog.,new,
+TC-028,Agent as a guest,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home
+3. A Free test account with enough credits for one Agent send
+4. The sign-in dialog opened by Send with a prompt and a JPG image in the Home Agent input (TC-023)",Sign in with the Free test account in the dialog,"The dialog closes and the user is signed in
+The prompt is sent by itself, without pressing Send again
+The sent message holds the same prompt and the image attachment
+The Header and Sidebar switch to signed-in without a full page reload",P1,"R-025, R-047",Spends the Agent's usual credits for one send.,new,
+TC-029,Agent as a guest,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on the Agent page
+3. A Free test account with enough credits for one Agent send
+4. The sign-in dialog opened by Send with a prompt and an MP4 video in the Agent page input (TC-024)",Sign in with the Free test account in the dialog,"The dialog closes and the user is signed in
+The prompt is sent by itself, without pressing Send again
+The sent message holds the same prompt and the video attachment",P1,R-025,Spends the Agent's usual credits for one send.,new,
+TC-030,Agent as a guest,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home
+3. A test account whose credits are too few for one Agent send, and the prompt it gets on Send when already signed in noted beforehand
+4. The sign-in dialog opened by Send with a prompt and a JPG image in the Home Agent input (TC-023)",Sign in with the low-credit test account in the dialog,"The same not-enough-credits prompt appears as for the account when already signed in (Q-8)
+Nothing is sent and the credit balance does not change
+The prompt and the image stay in the input",P1,R-026,Parked: needs a low-credit account (phases.json). Q-8.,new,
+TC-031,Agent as a guest,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on the Agent page
+3. A test account whose credits are too few for one Agent send, and the prompt it gets on Send when already signed in noted beforehand
+4. The sign-in dialog opened by Send with a prompt and an MP4 video in the Agent page input (TC-024)",Sign in with the low-credit test account in the dialog,"The same not-enough-credits prompt appears as for the account when already signed in (Q-8)
+Nothing is sent and the credit balance does not change
+The prompt and the video stay in the input",P1,R-026,Parked: needs a low-credit account (phases.json). Q-8.,new,
+TC-032,Header and sidebar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home","1. Read the sidebar from top to bottom
+2. Search the page with Ctrl+F for 「My Projects」, 「My Generated Assets」 and 「My Uploads」","The sidebar has no Cloud section
+None of My Projects, My Generated Assets and My Uploads is in the sidebar",P2,R-027,,new,
+TC-033,Header and sidebar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home",Scroll to the bottom of the sidebar,No cloud storage usage is shown at the bottom of the sidebar,P2,R-029,,new,
+TC-034,Header and sidebar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home",Look through the header and the sidebar and open every menu a guest can open,"「Earn Free Credits」 is not shown anywhere
+「Feedback」 is not shown anywhere",P2,R-031,Q-6: a guest has no account menu.,new,
+TC-035,Header and sidebar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home",Click the Sign in button at the top right of the header,"Before the click, a Sign in button is shown at the top right
+The sign-in dialog opens",P1,R-033,,new,
+TC-036,Header and sidebar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home",Look through the header and the sidebar,"No 「Get Credits」 is shown
+No 「Go Premium」 button is shown",P2,R-035,,new,
+TC-037,Header and sidebar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home",Look through the header,"No credit balance is shown
+No 「What's New」 is shown",P2,R-038,,new,
+TC-038,Header and sidebar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)","1. Open Launcher Home and wait 10 s
+2. Open Start with AI and wait 10 s
+3. Open the Agent page and wait 10 s",Steps 1–3: no Launcher tip bubble appears,P2,R-040,,new,
+TC-039,Header and sidebar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Start with AI
+3. A Free test account
+4. Chrome DevTools Network open with Preserve log","1. Click the Sign in button at the top right
+2. Sign in with the Free test account in the dialog","Step 1: Start with AI stays visible behind the dialog
+Step 2: the page is still Start with AI, not Launcher Home
+Step 2: the Sign in button is replaced by the avatar
+Step 2: Network shows no new document request for the page (no full page reload)",P1,"R-046, R-034, R-047, R-045",,new,
+TC-040,Header and sidebar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Just signed in through the header Sign in button on Start with AI, same tab (TC-039)",Read the sidebar and the header,"The sidebar shows the Cloud section with My Projects, My Generated Assets and My Uploads
+The cloud storage usage shows at the bottom of the sidebar
+The header shows the credit balance and 「What's New」",P2,"R-028, R-030, R-039",,new,
+TC-041,Header and sidebar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in with a Free test account, on Launcher Home",Click the avatar at the top right,"The account menu opens
+It holds 「Earn Free Credits」 and 「Feedback」",P2,R-032,,new,
+TC-042,Header and sidebar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in with a Biz Pro test account, on Launcher Home",Click 「Get Credits」,The purchase window opens on the add-on credits purchase,P2,R-036,Never complete a purchase. Needs a Biz Pro account (phases.json).,new,
+TC-043,Header and sidebar,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in with a Free test account, on Launcher Home",Click 「Get Credits」,The purchase window opens on the plan purchase,P2,R-037,Never complete a purchase.,new,
+TC-044,Personal pages by direct URL,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. The My Projects URL noted beforehand from a signed-in session",Type the My Projects URL into the address bar and press Enter,"Launcher Home is shown
+The sign-in dialog opens by itself, with no click
+The My Projects page is not shown",P1,R-042,,new,
+TC-045,Personal pages by direct URL,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. The My Generated Assets URL noted beforehand from a signed-in session",Type the My Generated Assets URL into the address bar and press Enter,"Launcher Home is shown
+The sign-in dialog opens by itself, with no click
+The My Generated Assets page is not shown",P2,R-042,,new,
+TC-046,Personal pages by direct URL,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. The My Uploads URL noted beforehand from a signed-in session",Type the My Uploads URL into the address bar and press Enter,"Launcher Home is shown
+The sign-in dialog opens by itself, with no click
+The My Uploads page is not shown",P2,R-042,,new,
+TC-047,Personal pages by direct URL,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. Launcher Home with the sign-in dialog opened by the My Projects URL (TC-044)",Click the dialog's close button,"The dialog closes and Launcher Home stays
+The user is still a guest (the Sign in button is shown)
+No sign-in dialog opens again by itself",P2,"R-043, R-050",,new,
+TC-048,Personal pages by direct URL,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. A Free test account
+4. Launcher Home with the sign-in dialog opened by the My Projects URL (TC-044)",Sign in with the Free test account in the dialog,"The dialog closes and the user is signed in
+The My Projects page opens, not Launcher Home",P1,R-044,,new,
+TC-049,Personal pages by direct URL,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. A Free test account
+4. Launcher Home with the sign-in dialog opened by the My Generated Assets URL (TC-045)",Sign in with the Free test account in the dialog,"The dialog closes and the user is signed in
+The My Generated Assets page opens, not Launcher Home",P2,R-044,,new,
+TC-050,Personal pages by direct URL,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. A Free test account
+4. Launcher Home with the sign-in dialog opened by the My Uploads URL (TC-046)",Sign in with the Free test account in the dialog,"The dialog closes and the user is signed in
+The My Uploads page opens, not Launcher Home",P2,R-044,,new,
+TC-051,Sign-in dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Start with AI
+3. The screenshot of the sign-in dialog opened by 「Try It Now」 on the signed-out homepage (TC-010)",Click the Sign in button at the top right,"The dialog is the same shared sign-in dialog as in the screenshot, with no new style
+Start with AI stays visible behind the dialog",P3,R-045,,new,
+TC-052,Sign-in dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Start with AI
+3. An e-mail address never used for a CyberLink account, with its mailbox open to QA
+4. The sign-in dialog opened by the header Sign in button","1. Switch to sign-up in the dialog
+2. Complete an Email sign-up with the new address","Step 2: the dialog closes by itself
+Step 2: a prompt tells the user to activate the account from the mailbox (record its wording, Q-3)
+Step 2: the user is not signed in (the Sign in button is still shown and the Cloud section stays hidden)
+Step 2: the page stays Start with AI",P2,R-048,"Parked: needs a new e-mail address (phases.json). Q-3: the code-derived dialog document says the dialog stays open with no prompt.",new,
+TC-053,Sign-in dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on the Agent page
+3. A Google account cleared for testing
+4. The sign-in dialog opened by Send with a prompt typed in the Agent page input",Complete Google sign-in from the dialog,"The dialog closes and the user is signed in
+The prompt is sent by itself, without pressing Send again",P2,R-049,Parked: needs a Google test account (phases.json). Spends one Agent send.,new,
+TC-054,Sign-in dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on the Agent page
+3. A Facebook account cleared for testing
+4. The sign-in dialog opened by Send with a prompt typed in the Agent page input",Complete Facebook sign-in from the dialog,"The dialog closes and the user is signed in
+The prompt is sent by itself, without pressing Send again",P2,R-049,Parked: needs a Facebook test account (phases.json). Spends one Agent send.,new,
+TC-055,Sign-in dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on the Agent page
+3. An Apple account cleared for testing
+4. The sign-in dialog opened by Send with a prompt typed in the Agent page input",Complete Apple sign-in from the dialog,"The dialog closes and the user is signed in
+The prompt is sent by itself, without pressing Send again",P2,R-049,Parked: needs an Apple test account (phases.json). Spends one Agent send.,new,
+TC-056,Sign-in dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Start with AI
+3. The sign-in dialog opened by the header Sign in button",Click the dialog's close button,"The dialog closes and Start with AI stays
+The user is still a guest (the Sign in button is shown)
+No sign-in dialog opens again by itself",P2,R-050,,new,
+TC-057,Sign-in dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in with a Free test account, on Start with AI","1. Click the avatar
+2. Click the sign-out item of the account menu",Step 2: the signed-out homepage opens,P2,R-051,Unchanged behaviour (維持現況).,new,
+TC-058,Sign-in dialog,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in with a Free test account, on Launcher Home
+3. A way to make the session expire, named by RD (Q-5)","1. Make the session expire as RD describes
+2. Click any item in the Launcher",Step 2: the signed-out homepage opens,P3,R-052,Parked: no way to expire a session on demand yet (Q-5).,new,
+TC-059,GA tracking,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on the Agent page
+3. A Free test account with enough credits for one Agent send
+4. Chrome DevTools Network open with Preserve log","1. Type a prompt in the Agent page input
+2. Press Send
+3. Sign in with the Free test account in the dialog",Step 3: the GA login request carries click_point_type 「launcher_agent_send」,P3,R-053,Evidence: the GA request in Chrome DevTools Network (Q-7). Spends one Agent send.,new,
+TC-060,GA tracking,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. A Free test account
+4. Chrome DevTools Network open with Preserve log","1. Type the My Projects URL into the address bar and press Enter
+2. Sign in with the Free test account in the dialog that opens",Step 2: the GA login request carries click_point_type 「launcher_direct_url」,P3,R-054,Evidence: the GA request in Chrome DevTools Network (Q-7).,new,
+TC-061,GA tracking,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest), on Launcher Home
+3. A Free test account
+4. Chrome DevTools Network open with Preserve log","1. Click the Sign in button at the top right
+2. Sign in with the Free test account in the dialog",Step 2: the GA login request carries click_point_type 「header_launcher」,P3,R-055,Evidence: the GA request in Chrome DevTools Network (Q-7).,new,
+TC-062,GA tracking,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed out (Guest)
+3. Chrome DevTools Network open with Preserve log",Open the Launcher Home URL,The GA page_view request carries the sign-in state 「guest」,P3,R-057,Evidence: the GA request in Chrome DevTools Network (Q-7).,new,
+TC-063,GA tracking,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in with a Free test account
+3. Chrome DevTools Network open with Preserve log",Open the Launcher Home URL,The GA page_view request carries the sign-in state 「free」,P3,R-057,Evidence: the GA request in Chrome DevTools Network (Q-7).,new,
+TC-064,GA tracking,"The test site runs a build with this feature (confirmed by QA)
+1. Chrome at 1440 × 900 on https://business-demo.myedit.online
+2. Signed in with a Biz Pro test account
+3. Chrome DevTools Network open with Preserve log",Open the Launcher Home URL,The GA page_view request carries the sign-in state 「paid」,P3,R-057,Evidence: the GA request in Chrome DevTools Network (Q-7). Needs a Biz Pro account (phases.json).,new,

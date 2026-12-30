@@ -1,0 +1,13 @@
+{
+  "feature": "myedit/photo-editor-v2-add-creations-ui-on-left-panel",
+  "folder": "2026-12-30",
+  "received_at": "2026-12-29T22:13:29.282Z",
+  "spec_set_sha256": "d52151eea3bedbe33ee5a6a549586a69ad7a6b29c8c9f96aabdee1c7a8142c46",
+  "files": [
+    {
+      "name": "kc-photo-editor-v2-add-creations-ui-on-left-panel-20261230-01a6b02.md",
+      "sha256": "5be322aac3fd69232a9d08668b0d28c4627937cb45c2ca7701dcebb140e252f9",
+      "bytes": 5762
+    }
+  ]
+}

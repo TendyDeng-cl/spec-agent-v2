@@ -1,0 +1,17 @@
+{
+  "feature": "myedit-biz/import-source-from-creations-uploads-to-all-tools",
+  "platform": "web",
+  "title": "Import Source from 'Creations' & 'Uploads' to All Tools",
+  "draft": "20261230-071608",
+  "created_at": "2026-12-29T23:16:08.922Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-30",
+  "spec_files": [
+    {
+      "name": "kc-import-source-from-creations-uploads-to-all-tools-20261230-d349fe8.md",
+      "sha256": "b81d8f633c45a03fa019600077dfdb69ac81151ad3e04c565d9d9e6233449ef9",
+      "bytes": 9382
+    }
+  ],
+  "spec_set_sha256": "6ef3c2c84ce6169f45f3472c243b8791fd2ddb3be3237f172769ae2aabbec26b"
+}

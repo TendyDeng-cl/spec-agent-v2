@@ -1,0 +1,445 @@
+ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Popup layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Creations page open on the Image tab, All selected",Click the card of a finished AI Try On image creation,"The preview popup opens
+The image is on the left with ‹ and › arrows
+The info column is on the right
+A close control is at the top right",P1,"R-001, R-007",PM-only: no Design frame read (Q-10).,new,
+TC-002,Popup layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a finished AI Image Generator image creation",Look at the info column from top to bottom,"The title (file name) is at the top, with no label
+Below it, the details are a list with one row per value, the label on the left and the value on the right
+The labels line up in one column as wide as the longest label
+「Use Prompt ›」 is under the prompt, not among the bottom buttons
+At the bottom: 「Open in Editor」 first, then 「Download」
+A trash icon is at the bottom right",P1,"R-002, R-012, R-013, R-015, R-038, R-040",PM-only: no Design frame read (Q-10).,new,
+TC-003,Popup layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a finished image creation",Click the close control at the top right of the popup,"The popup closes
+The Creations page shows the same tab, tag and list as before the popup opened",P2,R-008,PM-only: no Design frame read.,new,
+TC-004,Popup layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Creations page open on the Image tab
+5. A finished creation whose name fits on one line (note the name on its card)",Click the creation's card,"The popup title is the creation's name as on the card, with no file extension (no 「.jpg」, 「.png」)
+The name shows whole on one line, with no 「…」",P2,"R-009, R-010",PM-only: no Design frame read.,new,
+TC-005,Popup layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished image creation renamed (card More › Rename) to a 128-character name ending in 「-1」","1. Click the creation's card
+2. Hover the popup title","Step 1: the title takes 2 lines and ends with 「…」
+Step 1: the title does not push the details list out of the info column
+Step 2: a tooltip shows the full 128-character name, ending in 「-1」",P3,"R-010, R-011, R-046",PM-only: no Design frame read.,new,
+TC-006,Popup layout,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished image creation renamed to a name just long enough to need a second line (note it)",Click the creation's card,"The title shows the whole name on 2 lines with no 「…」",P3,R-010,PM-only: no Design frame read.,new,
+TC-007,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Image Generator creation made from a prompt with a noted model (fixtures.md)",Click the creation's card on the Creations › Image tab,"The rows read, in this order: 「Tool」, 「Model」, 「Resolution」, 「Created」, then the 「Prompt」 block
+Tool: 「AI Image Generator」 (the same name as the card's tool tag)
+Model: the model name used, as in the tool's model list
+Resolution: width × height, written like 「1024 × 1024」
+Created: YYYY/MM/DD HH:mm
+The 「Prompt」 block shows the prompt used, with 「Use Prompt ›」 under it
+No 「Style」 row",P1,"R-016, R-018, R-021, R-023, R-025, R-027, R-033",PM-only: no Design frame read.,new,
+TC-008,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Video Generator creation made with a saved model (fixtures.md)",Click the creation's card on the Creations › Video tab,"The rows read, in this order: 「Tool」, 「Model」, 「Duration」, 「Created」, then the 「Prompt」 block
+Tool: the same name as the card's tool tag
+Model: the model name used, as in the tool's model list
+Duration: mm:ss, written like 「00:05」
+「Use Prompt ›」 is under the prompt
+No 「Resolution」 and no 「Style」 row",P1,"R-001, R-016, R-021, R-024, R-033",PM-only: no Design frame read.,new,
+TC-009,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished Image to Video (Custom) creation made from a prompt with a noted model",Click the creation's card on the Creations › Video tab,"The rows read, in this order: 「Tool」, 「Model」, 「Duration」, 「Created」, then the 「Prompt」 block
+Model: the model name used
+「Use Prompt ›」 is under the prompt
+No 「Template」 row and no template name",P1,"R-006, R-021, R-033","PM-only: no Design frame read.
+Record the Tool value (Q-11: 「Image to Video」 or 「Image to Video (Custom)」).",new,
+TC-010,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished Photo Edit by Chat creation made through the Business Agent (fixtures.md)",Click the creation's card on the Creations › Image tab,"The rows read, in this order: 「Tool」, 「Model」, 「Resolution」, 「Created」
+Tool: 「Photo Edit by Chat」
+Model: the model name used
+The word 「Agent」 appears nowhere in the title, labels or values
+No 「Prompt」 block and no 「Use Prompt ›」 (assumption, Q-1)",P1,"R-019, R-021, R-029, R-032","PM-only: no Design frame read.
+Q-1: RD confirms whether Agent results show a prompt today; a Prompt block here is recorded as Fail (question).",new,
+TC-011,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished Video Edit by Chat creation with a noted model",Click the creation's card on the Creations › Video tab,"The rows read, in this order: 「Tool」, 「Model」, 「Duration」, 「Created」
+Tool: 「Video Edit by Chat」
+Model: the model name used
+No 「Prompt」 block and no 「Use Prompt ›」",P1,"R-021, R-032",PM-only: no Design frame read.,new,
+TC-012,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Product Background creation made with the 「Auto Scene」 style",Click the creation's card on the Creations › Image tab,"The rows read, in this order: 「Tool」, 「Style」, 「Resolution」, 「Created」
+Tool: 「AI Product Background」
+Style: 「Auto Scene」
+No 「Model」 row, no 「Prompt」 block, no 「Use Prompt ›」",P1,"R-005, R-018, R-022, R-034",PM-only: no Design frame read.,new,
+TC-013,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Product Background creation made with the 「From Image」 style",Click the creation's card,"Style: 「From Image」
+The rows read 「Tool」, 「Style」, 「Resolution」, 「Created」 in this order",P2,"R-022, R-034",PM-only: no Design frame read.,new,
+TC-014,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Product Background creation made with the 「From Text」 style",Click the creation's card,"Style: 「From Text」
+The rows read 「Tool」, 「Style」, 「Resolution」, 「Created」 in this order",P2,"R-022, R-034",PM-only: no Design frame read.,new,
+TC-015,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Product Background creation made with a style picked from the tool's style list (note its name as the tool shows it)",Click the creation's card,"Style: the noted style name, exactly as the tool shows it
+The rows read 「Tool」, 「Style」, 「Resolution」, 「Created」 in this order",P2,"R-022, R-034",PM-only: no Design frame read.,new,
+TC-016,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Try On creation",Click the creation's card,"The rows read 「Tool」, 「Resolution」, 「Created」 only, in this order
+Tool: 「AI Try On」
+No 「Model」, 「Style」 or 「Prompt」, no reuse button",P1,"R-017, R-018, R-028, R-031",PM-only: no Design frame read.,new,
+TC-017,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Virtual Model creation",Click the creation's card,"The rows read 「Tool」, 「Resolution」, 「Created」 only, in this order
+Tool: 「AI Virtual Model」
+No 「Model」, 「Style」 or 「Prompt」, no reuse button",P2,R-031,PM-only: no Design frame read.,new,
+TC-018,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished Ghost Mannequin creation",Click the creation's card,"The rows read 「Tool」, 「Resolution」, 「Created」 only, in this order
+Tool: 「Ghost Mannequin」
+No 「Model」, 「Style」 or 「Prompt」, no reuse button",P2,R-031,PM-only: no Design frame read.,new,
+TC-019,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Design Studio creation made through the Business Agent",Click the creation's card,"The rows read 「Tool」, 「Resolution」, 「Created」 only, in this order
+Tool: 「AI Design Studio」
+The word 「Agent」 appears nowhere in the title, labels or values
+No 「Prompt」 block and no 「Use Prompt ›」 (assumption, Q-1)",P1,"R-019, R-029, R-031","PM-only: no Design frame read.
+Q-1: a Prompt block here is recorded as Fail (question) for RD.",new,
+TC-020,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished Image to Video result made from a template (Image to Video Template)",Click the creation's card on the Creations › Video tab,"The rows read 「Tool」, 「Duration」, 「Created」 only, in this order
+No 「Template」 row and no template name anywhere
+No 「Use Template」 and no 「Use Prompt ›」",P1,"R-006, R-031","PM-only: no Design frame read.
+Record the Tool value (Q-11).",new,
+TC-021,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished Product Video result",Click the creation's card on the Creations › Video tab,"The rows read 「Tool」, 「Duration」, 「Created」 only, in this order
+No 「Template」 row and no template name anywhere
+No 「Use Template」 and no 「Use Prompt ›」",P2,"R-006, R-031","PM-only: no Design frame read.
+Record the Tool value (Q-11).",new,
+TC-022,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. An older AI Video Generator creation made before models were saved (fixtures.md)",Click the creation's card on the Creations › Video tab,"The rows read 「Tool」, 「Duration」, 「Created」, then the 「Prompt」 block
+「Use Prompt ›」 is under the prompt
+No 「Model」 row: no empty label, no 「—」, no 「None」",P2,"R-017, R-035",PM-only: no Design frame read.,new,
+TC-023,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. An older AI Product Background creation made before styles were saved (fixtures.md)",Click the creation's card,"The rows read 「Tool」, 「Resolution」, 「Created」 only
+No 「Style」 row: no empty label, no 「—」, no 「None」",P3,"R-017, R-039",PM-only: no Design frame read.,new,
+TC-024,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Extender creation",Click the creation's card,"「Tool」, 「Resolution」 and 「Created」 show, in this order
+Tool: the same name as the card's tool tag
+No 「Model」 and no 「Style」 row",P2,"R-017, R-030","PM-only: no Design frame read.
+Q-4: record whether a 「Prompt」 block and 「Use Prompt ›」 show.",new,
+TC-025,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Removal creation",Click the creation's card,"「Tool」, 「Resolution」 and 「Created」 show, in this order
+Tool: the same name as the card's tool tag
+No 「Model」 and no 「Style」 row",P2,R-030,"PM-only: no Design frame read.
+Q-4: record whether a 「Prompt」 block and 「Use Prompt ›」 show.",new,
+TC-026,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Replace creation",Click the creation's card,"「Tool」, 「Resolution」 and 「Created」 show, in this order
+Tool: the same name as the card's tool tag
+No 「Model」 and no 「Style」 row",P2,R-030,"PM-only: no Design frame read.
+Q-4: record whether a 「Prompt」 block and 「Use Prompt ›」 show.",new,
+TC-027,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished Flat Lay creation",Click the creation's card,"「Tool」, 「Resolution」 and 「Created」 show, in this order
+Tool: the same name as the card's tool tag
+No 「Model」 and no 「Style」 row",P2,R-030,"PM-only: no Design frame read.
+Q-4: record whether a 「Prompt」 block and 「Use Prompt ›」 show.",new,
+TC-028,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished Image Enhancer creation",Click the creation's card,"「Tool」, 「Resolution」 and 「Created」 show, in this order
+Tool: the same name as the card's tool tag
+No 「Model」 and no 「Style」 row",P2,R-030,"PM-only: no Design frame read.
+Q-4: record whether a 「Prompt」 block and 「Use Prompt ›」 show.",new,
+TC-029,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished Product Beautifier creation",Click the creation's card,"「Tool」, 「Resolution」 and 「Created」 show, in this order
+Tool: the same name as the card's tool tag
+No 「Model」 and no 「Style」 row",P2,R-030,"PM-only: no Design frame read.
+Q-4: record whether a 「Prompt」 block and 「Use Prompt ›」 show.",new,
+TC-030,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished Video Enhancer creation",Click the creation's card on the Creations › Video tab,"「Tool」, 「Duration」 and 「Created」 show, in this order
+Tool: the same name as the card's tool tag
+No 「Model」 and no 「Style」 row",P2,R-030,"PM-only: no Design frame read.
+Q-4: record whether a 「Prompt」 block and 「Use Prompt ›」 show.",new,
+TC-031,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a finished image creation","1. Note the 「Resolution」 value
+2. Click 「Download」
+3. Read the downloaded file's width and height (Windows file Properties › Details)","The 「Resolution」 value is the downloaded file's width × height, in the form 「W × H」 with spaces around 「×」",P2,R-023,"PM-only: no Design frame read.
+If the download is a different size from the original (plan gate), compare with the size the tool reported instead and note it.",new,
+TC-032,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Enough credits for one AI Image Generator result","1. Make one AI Image Generator image and note the computer's clock when the result appears
+2. Open Creations › Image and click the new creation's card","Step 2: 「Created」 reads the noted date and time in YYYY/MM/DD HH:mm, in the computer's local time (same minute, or the next one)",P2,R-025,"PM-only: no Design frame read.
+Spends credits for one image.",new,
+TC-033,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Video Generator creation made with a 5-second length (fixtures.md)","1. Click the creation's card on the Creations › Video tab
+2. Note 「Duration」 before the video has loaded
+3. Wait until the video has loaded and note 「Duration」 again","Steps 2–3: 「Duration」 reads 「00:05」 (assumption, Q-2)
+Steps 2–3: the value does not change when the video loads",P2,"R-024, R-055","PM-only: no Design frame read.
+Q-2: any other value, or a change at step 3, is recorded as Fail (question) for PM with both values.",new,
+TC-034,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished creation whose model or style name is the longest the build offers (note it)",Click the creation's card,"The long value wraps onto more lines inside the value column
+The whole name is readable: nothing is cut and there is no 「…」
+The label column keeps its width",P3,R-014,PM-only: no Design frame read.,new,
+TC-035,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Image Generator creation made from a prompt long enough to fill more than 4 lines in the info column","1. Click the creation's card
+2. Hover the prompt","Step 1: the prompt shows 4 lines and ends with 「…」
+Step 1: 「Use Prompt ›」 is right under the prompt
+Step 2: a tooltip shows the full prompt",P3,"R-027, R-040",PM-only: no Design frame read.,new,
+TC-036,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A finished AI Image Generator creation made from a one-line prompt",Click the creation's card,"The whole prompt shows, with no 「…」",P3,R-027,PM-only: no Design frame read.,new,
+TC-037,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Chrome DevTools open with network throttling set to 「Slow 3G」","1. Click the card of a finished image creation
+2. Watch the info column until the image has loaded","Step 1: before the image has loaded there is no 「Resolution」 row and no empty label (assumption, Q-7)
+Step 2: the 「Resolution」 row appears once the image has loaded, between 「Tool」 (or 「Style」 / 「Model」) and 「Created」",P3,"R-047, R-016","PM-only: no Design frame read.
+Evidence: screen recording of the load.
+Turn throttling off afterwards.",new,
+TC-038,Info rows — Creations,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. An image whose size can't be read (way to make one: Q-7, from RD)",Click the image's card,"No 「Resolution」 row: no empty label, no 「—」, no 「None」
+The other rows show as usual",P3,"R-048, R-017","PM-only: no Design frame read.
+Parked until RD names a way to cause it (Q-7).",new,
+TC-039,Info rows — Uploads,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A JPG image of known pixel size added to the Uploads page (fixtures.md)",Click the image's item on the Uploads page,"The preview popup opens with the revamped info column
+Title: the file name without 「.jpg」
+The rows read 「Resolution」 and 「Uploaded」 only, in this order
+Resolution: the file's width × height
+No 「Tool」, 「Model」, 「Style」 or 「Prompt」
+No file format (「JPG」) anywhere in the info column
+At the bottom: 「Open in Editor」 then 「Download」, and the trash icon",P1,"R-001, R-009, R-020, R-023, R-036, R-038, R-057",PM-only: no Design frame read.,new,
+TC-040,Info rows — Uploads,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. An MP4 video of known length added to the Uploads page (fixtures.md)",Click the video's item on the Uploads page,"Title: the file name without 「.mp4」
+The rows read 「Duration」 and 「Uploaded」 only, in this order
+Duration: the video's length in mm:ss
+No 「Tool」, 「Model」, 「Style」 or 「Prompt」
+No file format (「MP4」) anywhere in the info column
+At the bottom: 「Open in Editor」 then 「Download」, and the trash icon",P1,"R-001, R-020, R-024, R-037, R-038, R-057",PM-only: no Design frame read.,new,
+TC-041,Info rows — Uploads,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Uploads page open","1. Add a new image file to the Uploads page and note the computer's clock when it finishes
+2. Click the new item","Step 2: 「Uploaded」 reads the noted date and time in YYYY/MM/DD HH:mm, in the computer's local time (same minute, or the next one)",P2,R-026,PM-only: no Design frame read.,new,
+TC-042,Info rows — Uploads,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. An audio file on the Uploads page",Click the audio item (not its Download button),"No preview popup opens",P2,R-004,PM-only: no Design frame read.,new,
+TC-043,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a finished AI Image Generator creation (note its prompt and model)",Click 「Use Prompt ›」,"AI Image Generator opens in a new tab
+Its prompt field holds the noted prompt
+Its model is the noted model
+The Creations tab stays open with the popup as it was",P1,"R-040, R-041",PM-only: no Design frame read.,new,
+TC-044,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a finished AI Video Generator creation with a saved model (note its prompt and model)",Click 「Use Prompt ›」,"AI Video Generator opens in a new tab, not in the same tab
+Its prompt field holds the noted prompt
+Its model is the noted model
+The Creations tab stays open",P1,"R-041, R-042",PM-only: no Design frame read.,new,
+TC-045,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a finished Image to Video (Custom) creation (note its prompt and model)",Click 「Use Prompt ›」,"Image to Video opens in a new tab, not in the same tab
+Its prompt field holds the noted prompt
+Its model is the noted model
+The Creations tab stays open",P1,"R-041, R-042",PM-only: no Design frame read.,new,
+TC-046,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on an older AI Video Generator creation with no saved model (note its prompt)",Click 「Use Prompt ›」,"AI Video Generator opens in a new tab
+Its prompt field holds the noted prompt",P2,"R-035, R-041","PM-only: no Design frame read.
+Q-3: record which model the tool shows.",new,
+TC-047,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a finished image creation",Click 「Open in Editor」,"Photo Editor opens in a new tab with a new project holding the image on its canvas
+The Launcher tab stays where it was",P1,R-043,PM-only: no Design frame read.,new,
+TC-048,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a finished video creation",Click 「Open in Editor」,"Video Editor opens in a new tab with a new project holding the video on its timeline
+The Launcher tab stays where it was",P1,R-043,PM-only: no Design frame read.,new,
+TC-049,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on an image item of the Uploads page",Click 「Open in Editor」,"Photo Editor opens in a new tab with a new project holding the image on its canvas
+The Launcher tab stays where it was",P2,R-043,PM-only: no Design frame read.,new,
+TC-050,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a video item of the Uploads page",Click 「Open in Editor」,"Video Editor opens in a new tab with a new project holding the video on its timeline
+The Launcher tab stays where it was",P2,R-043,PM-only: no Design frame read.,new,
+TC-051,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a finished image creation (note its name)",Click 「Download」,"The image downloads
+The file name is 「myedit_business_」 followed by the noted creation name (assumption, Q-9)",P1,R-044,PM-only: no Design frame read.,new,
+TC-052,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a finished video creation (note its name)",Click 「Download」,"The video downloads
+The file name is 「myedit_business_」 followed by the noted creation name (assumption, Q-9)",P1,R-044,PM-only: no Design frame read.,new,
+TC-053,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on an image item of the Uploads page",Click 「Download」,"The image downloads",P2,R-044,"PM-only: no Design frame read.
+Q-9: record the file name.",new,
+TC-054,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a throwaway finished creation that can be deleted (fixtures.md)","1. Click the trash icon at the bottom right
+2. Confirm in the delete dialog","Step 1: today's delete confirmation dialog opens
+Step 2: the creation is no longer listed on the Creations page",P2,R-045,"PM-only: no Design frame read.
+Q-6: record whether the popup closes or shows the next item after step 2.
+Runs after every row that needs this creation.",new,
+TC-055,Actions,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on a throwaway image item of the Uploads page","1. Click the trash icon at the bottom right
+2. Confirm in the delete dialog","Step 1: today's delete confirmation dialog opens
+Step 2: the item is no longer listed on the Uploads page",P2,R-045,"PM-only: no Design frame read.
+Q-6: record whether the popup closes or shows the next item after step 2.",new,
+TC-056,Arrows,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Creations › Image tab, All selected, default sort
+5. The first creation is an AI Image Generator result and the second an AI Try On result (or note the two first tools)","1. Click the first card
+2. Click 「›」","Step 2: the popup shows the second creation of the list
+Step 2: the title and rows change to the second creation's (for AI Try On: 「Tool」, 「Resolution」, 「Created」 only, with no 「Model」 or 「Prompt」 left over)",P1,"R-053, R-054",PM-only: no Design frame read.,new,
+TC-057,Arrows,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Preview popup open on the second creation of the Creations › Image list",Click 「‹」,"The popup shows the first creation of the list
+The title and rows change to the first creation's",P1,"R-053, R-054",PM-only: no Design frame read.,new,
+TC-058,Arrows,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Creations › Image tab with the 「AI Product Background」 tag selected (at least 3 results)","1. Click the first card
+2. Click 「›」 until the last result of the tag","Every item shown is an AI Product Background result (Tool: 「AI Product Background」), in the grid's order
+No result of another tool is shown",P2,R-053,PM-only: no Design frame read.,new,
+TC-059,Arrows,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Creations › Image tab with a page search that matches 2 or 3 creations","1. Click the first result
+2. Click 「›」 through the results","Only the creations the search shows appear, in the grid's order",P2,R-053,PM-only: no Design frame read.,new,
+TC-060,Arrows,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Creations › Image tab sorted 「Alphabetical (A-Z)」","1. Click the first card
+2. Click 「›」 three times","Each step shows the next creation in A–Z order, the same order as the grid",P2,R-053,PM-only: no Design frame read.,new,
+TC-061,Arrows,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Creations › Image tab with a tag selected that has 2 results","1. Click the first card and look at 「‹」
+2. Click 「‹」 if it is shown
+3. Open the last result and look at 「›」
+4. Click 「›」 if it is shown","Record for each end whether the arrow is hidden, disabled or wraps to the other end (Q-5)
+Any outcome is recorded as Fail (question) for PM, not as a pass",P3,R-053,PM-only: no Design frame read.,new,
+TC-062,Arrows,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Uploads page holding an image item followed by a video item (or note the order)","1. Click the image item
+2. Click 「›」","Step 2: the popup shows the next item of the Uploads list
+Step 2: 「Resolution」 changes to 「Duration」, and 「Uploaded」 shows the video's time",P2,"R-053, R-054",PM-only: no Design frame read.,new,
+TC-063,Results that do not open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A video task just submitted, its card generating on Creations › Video",Click the generating card,"No preview popup opens",P2,R-049,"PM-only: no Design frame read.
+Spends credits for one video; reuse a task another row submits.",new,
+TC-064,Results that do not open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. A failed creation card on the Creations page (fixtures.md)",Click the failed card,"No preview popup opens
+Today's error dialog opens (B04 4.2)",P2,R-050,PM-only: no Design frame read.,new,
+TC-065,Results that do not open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with a test account whose cloud storage is full, with an expiring creation (fixtures.md)",Click the expiring creation's card,"No preview popup opens
+Today's storage-full dialog opens",P2,R-051,"PM-only: no Design frame read.
+Needs a storage-full account with an expiring creation (fixtures.md).",new,
+TC-066,Results that do not open the preview,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with a Biz Free test account that has a creation needing an upgrade (premium icon on its card) (fixtures.md)",Click the creation's card,"No preview popup opens
+The upgrade window 「Upgrade to use this creation」 opens",P2,R-052,"PM-only: no Design frame read.
+Needs a Free account with a watermarked creation (fixtures.md).",new,
+TC-067,Plans,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with a Biz Free test account with a creation that opens the preview (fixtures.md)","1. Download the creation from its card's More menu and note what happens (file and watermark or limit message)
+2. Open the same creation's preview and click 「Download」","Step 2: the result is the same as step 1 (the same watermark state, or the same limit message)",P3,R-056,"PM-only: no Design frame read.
+Uses up to two of the account's daily downloads.",new,
+TC-068,Small screens,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Creations page open",Resize the browser window to 1200 px wide,"The small-screen mask covers the page, as today
+No card can be clicked to open the preview",P3,R-003,PM-only: no Design frame read.,new,
+TC-069,Small screens,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome
+3. Signed in with the Biz Pro test account (fixtures.md)
+4. Creations page open","1. Resize the browser window to 1201 px wide
+2. Click the card of a finished AI Image Generator creation","Step 1: no small-screen mask
+Step 2: the popup opens with the revamped info column, every value readable and nothing cut",P3,"R-003, R-014",PM-only: no Design frame read.,new,
+TC-070,Other preview places,"1. The test site runs a build with this feature (confirmed by QA)
+2. MyEdit Biz demo (en) in Chrome at 1440 × 900
+3. Signed in with the Biz Pro test account (fixtures.md)","1. Open any other place the build shows that previews a creation (e.g. a Recent Creations row in My Library or the Creations panel of Photo Editor or Video Editor)
+2. Open a creation's preview or info card there","Record whether it shows the revamped labeled list or the earlier info line (Q-8)
+Any outcome is recorded as Fail (question) for PM, not as a pass
+When the build shows no such place, record that",P3,R-001,PM-only: no Design frame read.,new,

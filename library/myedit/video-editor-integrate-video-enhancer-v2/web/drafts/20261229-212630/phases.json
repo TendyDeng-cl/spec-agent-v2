@@ -1,0 +1,30 @@
+{
+ "draft": "20261229-212630",
+ "current": [],
+ "needs": {
+  "TC-064": ["unreadable-fps-fixture"],
+  "TC-071": ["storage-full-account"],
+  "TC-073": ["failure-fixture"],
+  "TC-108": ["failure-fixture"],
+  "TC-129": ["mailbox"],
+  "TC-130": ["failure-fixture", "mailbox"],
+  "TC-131": ["failure-fixture"],
+  "TC-132": ["failure-fixture"],
+  "TC-133": ["failure-fixture"],
+  "TC-134": ["failure-fixture"],
+  "TC-135": ["failure-fixture"],
+  "TC-136": ["failure-fixture"],
+  "TC-137": ["failure-fixture"],
+  "TC-138": ["second-plan-account"],
+  "TC-003": ["second-fresh-account"]
+ },
+ "unavailable": {
+  "unreadable-fps-fixture": "No file whose frame rate cannot be read is known; ask RD for one",
+  "failure-fixture": "A processing failure or a busy server cannot be forced from the site; ask RD for a debug switch or a known failing input",
+  "storage-full-account": "Never fill an account to make it (KP-067); needs an account that is already full",
+  "second-plan-account": "Needs a test account on another plan",
+  "mailbox": "The test account's mailbox must be readable at run time",
+  "second-fresh-account": "Needs a test account that has never selected a main-track video clip on this build"
+ },
+ "phases": []
+}
